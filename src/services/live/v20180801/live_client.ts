@@ -20,6 +20,8 @@ import { ClientConfig } from "../../../common/interface"
 import {
   DescribeCasterDisplayInfoResponse,
   DescribeLiveXP2PDetailInfoListResponse,
+  DescribeSubtitleTemplateResponse,
+  DescribeSubtitleTemplatesRequest,
   AvatarImageInfo,
   DescribeOriginStreamInfoResponse,
   DescribeLiveWatermarkRulesResponse,
@@ -44,6 +46,7 @@ import {
   DescribeDeliverBandwidthListResponse,
   DescribeStreamPackageIngestStatisticsRequest,
   DescribeLiveTranscodeDetailInfoRequest,
+  StartLiveSubtitleRequest,
   DescribeLiveSnapshotTemplatesRequest,
   CreateLiveWatermarkRuleResponse,
   AuditLabelGroupInfo,
@@ -110,9 +113,11 @@ import {
   DescribeLiveDomainPlayInfoListRequest,
   CasterInputInfo,
   DeleteLiveWatermarkRuleResponse,
+  ModifySubtitleTemplateRequest,
   DescribeAuditRulesRequest,
   DeleteCasterMarkWordInfoResponse,
   CreateAuditRuleRequest,
+  DescribeCustomDictTemplateRequest,
   DescribeLogDownloadListResponse,
   ReleaseCasterRequest,
   TransitionTypeInfo,
@@ -177,7 +182,7 @@ import {
   DescribeLiveStreamEventListResponse,
   DescribeStreamPackageRemuxStatisticsResponse,
   DescribeLiveTranscodeTotalInfoRequest,
-  StartLiveSubtitleRequest,
+  DescribeCustomDictTemplateResponse,
   CommonMixCropParams,
   DescribeLivePushAuthKeyRequest,
   DescribeCasterEmergencyStatusResponse,
@@ -195,6 +200,7 @@ import {
   DeleteLiveCallbackRuleResponse,
   DescribeLiveStreamPublishedListRequest,
   DescribeCasterDisplayInfoRequest,
+  ModifyCustomDictTemplateRequest,
   ModifyOriginStreamInfoRequest,
   DescribeStreamPackageRemuxStatisticsRequest,
   PushAuthKeyInfo,
@@ -333,7 +339,7 @@ import {
   CreateAuditKeywordsResponse,
   DescribeLivePullStreamTasksResponse,
   SendTemporaryScriptToAvatarRoomRequest,
-  ResumeDelayLiveStreamResponse,
+  CreateCustomDictTemplateRequest,
   CreateAuditKeywordLibRequest,
   DescribeAreaBillBandwidthAndFluxListRequest,
   ModifyCasterOutputInfoResponse,
@@ -343,6 +349,7 @@ import {
   DescribeRecordTaskRequest,
   LiveDomainCertBindings,
   XP2PDetailInfo,
+  DescribeCustomDictTemplatesResponse,
   ModifyLiveAvatarScriptRequest,
   VideoRedrawInput,
   DescribeCasterLayoutInfosResponse,
@@ -362,12 +369,15 @@ import {
   DescribeLiveStreamMonitorRequest,
   DescribeLiveSnapshotRulesRequest,
   StopAvatarEditingLiveRequest,
+  HotWordsTemplate,
   SwitchCasterToEmergencyRequest,
   AvatarTemporaryScriptInfo,
   DeleteLiveRecordRuleResponse,
+  CreateSubtitleTemplateResponse,
   DeleteLiveRecordRuleRequest,
   StopScreenshotTaskRequest,
   DescribePullTransformPushInfoRequest,
+  TermPhrase,
   ModifyLiveSmartEraseTemplateResponse,
   DescribeBillBandwidthAndFluxListRequest,
   AddCasterLayoutInfoRequest,
@@ -394,6 +404,7 @@ import {
   DescribeLivePlayAuthKeyResponse,
   DescribeLiveCallbackTemplatesRequest,
   CreateLivePadRuleRequest,
+  DescribeSubtitleTemplatesResponse,
   DeleteLiveSnapshotRuleRequest,
   AuditKeywordLibInfo,
   CreateLiveTimeShiftRuleRequest,
@@ -412,11 +423,13 @@ import {
   CasterLayoutInfo,
   DescribeLiveWatermarkRequest,
   DescribeLiveAvatarRoomsResponse,
+  CreateCustomDictTemplateResponse,
   MixPortraitSegmentParams,
   DescribeLiveDomainsResponse,
   ModifyLiveTimeShiftTemplateRequest,
   ModifyLiveDomainCertBindingsResponse,
   DescribeLiveRecordRulesRequest,
+  CMSSceneDetail,
   DomainDetailInfo,
   DescribeCasterUserStatusRequest,
   DescribeLiveStreamMonitorResponse,
@@ -460,6 +473,7 @@ import {
   DescribeScreenshotTaskResponse,
   ModifyPullStreamConfigRequest,
   DescribeAuditGroupTagResponse,
+  SubtitleTemplate,
   DescribeProvinceIspPlayInfoListResponse,
   DescribeLivePackageInfoResponse,
   AvatarScriptInfo,
@@ -535,7 +549,7 @@ import {
   DescribeTranscodeTaskNumRequest,
   DescribeLiveCallbackRulesResponse,
   CreateRecordTaskResponse,
-  CMSSceneDetail,
+  DescribeCustomDictTemplatesRequest,
   DescribeLiveDomainCertBindingsRequest,
   CreateLiveRecordTemplateRequest,
   CreateVideoRedrawTaskResponse,
@@ -557,11 +571,14 @@ import {
   AddCasterInputInfoRequest,
   ModifyLivePlayAuthKeyRequest,
   DescribeLiveDelayInfoListRequest,
+  ModifySubtitleTemplateResponse,
   DescribeLiveTranscodeTemplateResponse,
   DeleteAuditRuleRequest,
   DescribeScreenShotSheetNumListResponse,
   DescribeLiveSmartEraseRulesResponse,
   ModifyLivePullStreamTaskResponse,
+  CreateSubtitleTemplateRequest,
+  DescribeSubtitleTemplateRequest,
   CasterMarkWordInfo,
   DescribeLiveSnapshotRulesResponse,
   DeleteCasterRequest,
@@ -637,6 +654,7 @@ import {
   DescribeRecordTaskResponse,
   DescribeLiveSmartEraseTemplateRequest,
   CreateLiveAvatarRoomResponse,
+  ResumeDelayLiveStreamResponse,
   ModifyLiveAvatarRoomRequest,
   DescribeCasterPlayUrlRequest,
   DescribeAreaBillBandwidthAndFluxListResponse,
@@ -667,6 +685,7 @@ import {
   ModifyLivePadTemplateRequest,
   BackupStreamDetailData,
   CreateLiveSnapshotTemplateRequest,
+  ModifyCustomDictTemplateResponse,
   ModifyLiveCallbackTemplateRequest,
   SwitchAvatarEditingSceneResponse,
   DeleteCasterLayoutInfoResponse,
@@ -984,13 +1003,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 该接口用来向导播台中添加一个输入源，该输入源可以是拉流地址、或是一个文件链接
+   * 删除转码模板。
    */
-  async AddCasterInputInfo(
-    req: AddCasterInputInfoRequest,
-    cb?: (error: string, rep: AddCasterInputInfoResponse) => void
-  ): Promise<AddCasterInputInfoResponse> {
-    return this.request("AddCasterInputInfo", req, cb)
+  async DeleteLiveTranscodeTemplate(
+    req: DeleteLiveTranscodeTemplateRequest,
+    cb?: (error: string, rep: DeleteLiveTranscodeTemplateResponse) => void
+  ): Promise<DeleteLiveTranscodeTemplateResponse> {
+    return this.request("DeleteLiveTranscodeTemplate", req, cb)
   }
 
   /**
@@ -1035,13 +1054,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 删除直播智能擦除规则。
+   * 删除水印规则
    */
-  async DeleteLiveSmartEraseRule(
-    req: DeleteLiveSmartEraseRuleRequest,
-    cb?: (error: string, rep: DeleteLiveSmartEraseRuleResponse) => void
-  ): Promise<DeleteLiveSmartEraseRuleResponse> {
-    return this.request("DeleteLiveSmartEraseRule", req, cb)
+  async DeleteLiveWatermarkRule(
+    req: DeleteLiveWatermarkRuleRequest,
+    cb?: (error: string, rep: DeleteLiveWatermarkRuleResponse) => void
+  ): Promise<DeleteLiveWatermarkRuleResponse> {
+    return this.request("DeleteLiveWatermarkRule", req, cb)
   }
 
   /**
@@ -1053,6 +1072,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: ModifyLiveDomainRefererResponse) => void
   ): Promise<ModifyLiveDomainRefererResponse> {
     return this.request("ModifyLiveDomainReferer", req, cb)
+  }
+
+  /**
+   * 创建单个字幕模板。
+   */
+  async CreateCustomDictTemplate(
+    req: CreateCustomDictTemplateRequest,
+    cb?: (error: string, rep: CreateCustomDictTemplateResponse) => void
+  ): Promise<CreateCustomDictTemplateResponse> {
+    return this.request("CreateCustomDictTemplate", req, cb)
   }
 
   /**
@@ -1114,6 +1143,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DeleteAuditTemplateResponse) => void
   ): Promise<DeleteAuditTemplateResponse> {
     return this.request("DeleteAuditTemplate", req, cb)
+  }
+
+  /**
+   * 修改字幕模板。
+   */
+  async ModifySubtitleTemplate(
+    req: ModifySubtitleTemplateRequest,
+    cb?: (error: string, rep: ModifySubtitleTemplateResponse) => void
+  ): Promise<ModifySubtitleTemplateResponse> {
+    return this.request("ModifySubtitleTemplate", req, cb)
   }
 
   /**
@@ -1190,6 +1229,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: ModifyLivePlayAuthKeyResponse) => void
   ): Promise<ModifyLivePlayAuthKeyResponse> {
     return this.request("ModifyLivePlayAuthKey", req, cb)
+  }
+
+  /**
+   * 获取单个字幕模板。
+   */
+  async DescribeSubtitleTemplate(
+    req: DescribeSubtitleTemplateRequest,
+    cb?: (error: string, rep: DescribeSubtitleTemplateResponse) => void
+  ): Promise<DescribeSubtitleTemplateResponse> {
+    return this.request("DescribeSubtitleTemplate", req, cb)
   }
 
   /**
@@ -1293,13 +1342,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 删除水印规则
+   * 删除直播智能擦除规则。
    */
-  async DeleteLiveWatermarkRule(
-    req: DeleteLiveWatermarkRuleRequest,
-    cb?: (error: string, rep: DeleteLiveWatermarkRuleResponse) => void
-  ): Promise<DeleteLiveWatermarkRuleResponse> {
-    return this.request("DeleteLiveWatermarkRule", req, cb)
+  async DeleteLiveSmartEraseRule(
+    req: DeleteLiveSmartEraseRuleRequest,
+    cb?: (error: string, rep: DeleteLiveSmartEraseRuleResponse) => void
+  ): Promise<DeleteLiveSmartEraseRuleResponse> {
+    return this.request("DeleteLiveSmartEraseRule", req, cb)
   }
 
   /**
@@ -1814,6 +1863,16 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
   }
 
   /**
+   * 返回当前用户的字幕模板列表。
+   */
+  async DescribeSubtitleTemplates(
+    req?: DescribeSubtitleTemplatesRequest,
+    cb?: (error: string, rep: DescribeSubtitleTemplatesResponse) => void
+  ): Promise<DescribeSubtitleTemplatesResponse> {
+    return this.request("DescribeSubtitleTemplates", req, cb)
+  }
+
+  /**
      * 批量绑定证书对应的播放域名，并更新启用状态。
 新建自有证书将自动上传至腾讯云ssl。
      */
@@ -2080,13 +2139,13 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
   }
 
   /**
-   * 删除转码模板。
+   * 该接口用来向导播台中添加一个输入源，该输入源可以是拉流地址、或是一个文件链接
    */
-  async DeleteLiveTranscodeTemplate(
-    req: DeleteLiveTranscodeTemplateRequest,
-    cb?: (error: string, rep: DeleteLiveTranscodeTemplateResponse) => void
-  ): Promise<DeleteLiveTranscodeTemplateResponse> {
-    return this.request("DeleteLiveTranscodeTemplate", req, cb)
+  async AddCasterInputInfo(
+    req: AddCasterInputInfoRequest,
+    cb?: (error: string, rep: AddCasterInputInfoResponse) => void
+  ): Promise<AddCasterInputInfoResponse> {
+    return this.request("AddCasterInputInfo", req, cb)
   }
 
   /**
@@ -2218,6 +2277,16 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
     cb?: (error: string, rep: DeleteCasterResponse) => void
   ): Promise<DeleteCasterResponse> {
     return this.request("DeleteCaster", req, cb)
+  }
+
+  /**
+   * 调用该接口，用于临时驱动数字人播报。
+   */
+  async SendTemporaryScriptToAvatarRoom(
+    req: SendTemporaryScriptToAvatarRoomRequest,
+    cb?: (error: string, rep: SendTemporaryScriptToAvatarRoomResponse) => void
+  ): Promise<SendTemporaryScriptToAvatarRoomResponse> {
+    return this.request("SendTemporaryScriptToAvatarRoom", req, cb)
   }
 
   /**
@@ -2806,6 +2875,16 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
   }
 
   /**
+   * 返回当前用户的字幕热词模板列表。
+   */
+  async DescribeCustomDictTemplates(
+    req: DescribeCustomDictTemplatesRequest,
+    cb?: (error: string, rep: DescribeCustomDictTemplatesResponse) => void
+  ): Promise<DescribeCustomDictTemplatesResponse> {
+    return this.request("DescribeCustomDictTemplates", req, cb)
+  }
+
+  /**
    * 获取回调规则列表
    */
   async DescribeLiveCallbackRules(
@@ -3178,13 +3257,13 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
   }
 
   /**
-   * 调用该接口，用于临时驱动数字人播报。
+   * 创建单个字幕模板。
    */
-  async SendTemporaryScriptToAvatarRoom(
-    req: SendTemporaryScriptToAvatarRoomRequest,
-    cb?: (error: string, rep: SendTemporaryScriptToAvatarRoomResponse) => void
-  ): Promise<SendTemporaryScriptToAvatarRoomResponse> {
-    return this.request("SendTemporaryScriptToAvatarRoom", req, cb)
+  async CreateSubtitleTemplate(
+    req: CreateSubtitleTemplateRequest,
+    cb?: (error: string, rep: CreateSubtitleTemplateResponse) => void
+  ): Promise<CreateSubtitleTemplateResponse> {
+    return this.request("CreateSubtitleTemplate", req, cb)
   }
 
   /**
@@ -3415,6 +3494,16 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
   }
 
   /**
+   * 获取单个字幕热词模板。
+   */
+  async DescribeCustomDictTemplate(
+    req: DescribeCustomDictTemplateRequest,
+    cb?: (error: string, rep: DescribeCustomDictTemplateResponse) => void
+  ): Promise<DescribeCustomDictTemplateResponse> {
+    return this.request("DescribeCustomDictTemplate", req, cb)
+  }
+
+  /**
    * 获取直播源站的拉流IP白名单列表
    */
   async DescribeOriginWhiteIpList(
@@ -3499,6 +3588,16 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
     cb?: (error: string, rep: StartLivePadStreamResponse) => void
   ): Promise<StartLivePadStreamResponse> {
     return this.request("StartLivePadStream", req, cb)
+  }
+
+  /**
+   * 新增自定义词库模板。
+   */
+  async ModifyCustomDictTemplate(
+    req: ModifyCustomDictTemplateRequest,
+    cb?: (error: string, rep: ModifyCustomDictTemplateResponse) => void
+  ): Promise<ModifyCustomDictTemplateResponse> {
+    return this.request("ModifyCustomDictTemplate", req, cb)
   }
 
   /**

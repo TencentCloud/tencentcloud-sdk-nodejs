@@ -249,7 +249,7 @@ export class Client extends AbstractClient {
   /**
      * 查询模型列表。
 
-支持按模型 ID、模型名称、模型能力等条件筛选，支持分页和排序。
+支持按模型 ID、模型名称等条件筛选，支持分页和排序。
      */
   async DescribeModelList(
     req: DescribeModelListRequest,

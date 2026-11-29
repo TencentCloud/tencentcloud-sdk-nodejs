@@ -18,23 +18,35 @@
 import { AbstractClient } from "../../../common/abstract_client"
 import { ClientConfig } from "../../../common/interface"
 import {
-  ListWorkflowRunsRequest,
+  SearchResult,
+  GetTagsRsp,
+  CreateQueryRequest,
   GetFolderRsp,
+  ListTagsRequest,
   ListWorkspaceGroupUsersRequest,
+  ListQueryRunsRsp,
   Workflow,
   UpdateWorkspaceGroupsTagsResponse,
   ListSchemaNamesRsp,
+  GetAssetTagsRequest,
   FetchOption,
   DeleteWorkflowResponse,
+  QueryResultColumn,
+  RevokeEntityPermissionResponse,
   DeleteLocationRsp,
+  CreateTagValueInfo,
+  UpdateWorkspaceResponse,
   GetLocationResponse,
+  GrantEntityPermissionRequest,
   DeleteWorkflowRequest,
   CreateSchemaRsp,
-  GetTablesRsp,
+  TaskTypeNotebookExt,
   DeleteModelResponse,
+  AttachAssetTagItem,
   CreateWorkspaceRsp,
   RerunWorkflowRunResponse,
   Tag,
+  WorkflowTriggerConfiguration,
   ListSchemasResponse,
   CreateWorkflowRequest,
   ListViewsResponse,
@@ -42,20 +54,25 @@ import {
   DeleteModelRequest,
   CreateFileResponse,
   TaskSchedulingParameterBrief,
-  ListWorkspaceGroupsRsp,
-  TaskRunConditionRule,
+  AssetTagInfo,
+  GetQueryRequest,
+  Label,
+  AttachTagInfo,
   UnbindWorkflowBundleResponse,
   UpdateConsoleGroupRsp,
+  DeleteAnalysisSpaceRequest,
   CreateModelVersionRequest,
+  UpdateWorkspaceGroupsTagsRsp,
   GetLocationRsp,
   DeleteConsoleGroupsRsp,
+  GrantEntityPermissionRsp,
   DeleteWorkspaceResponse,
   GetModelResponse,
   TaskType,
   GetFolderResponse,
   WorkflowTaskNodeBrief,
   CreateWorkflowRsp,
-  AsyncOperation,
+  CreateTagValueResultItem,
   UpdateTableResponse,
   ListFilesRsp,
   RangePartitioning,
@@ -63,53 +80,76 @@ import {
   GetCatalogRsp,
   ListWorkflowsResponse,
   CreateCatalogRsp,
+  TagInfoResult,
+  CreateAnalysisSpaceRequest,
   InnerWorkflowTaskRunIterationBrief,
   UpdateFolderResponse,
   RerunWorkflowRunRequest,
+  TagValueItem,
   LabelBrief,
   CreateLocationRequest,
   CreateConsoleGroupRsp,
   Owner,
+  ListAnalysisSpacesRequest,
   ModelVersionInfo,
-  DeleteFileResult,
+  GetQueryResponse,
+  GetAnalysisSpaceResponse,
+  AttachAssetTagResult,
   RunActionBrief,
   ListViewNamesRsp,
   ListWorkspaceGroupUsersRsp,
+  CreateScheduledTaskRsp,
+  GetAssetTagsRsp,
   GetWorkflowTaskRunRequest,
   AddWorkspaceUsersRequest,
   UpdateWorkspaceUsersTagsRsp,
   DeleteSchemaRsp,
+  AnalysisSpaceResourceItem,
   DictItem,
+  ListQueryRunsResponse,
   DeleteConsoleGroupsRequest,
   ListCatalogsRsp,
   GetWorkflowRequest,
-  UpdateWorkspaceResponse,
+  TruncatePartitioning,
+  DeleteAnalysisSpaceRsp,
+  ListAnalysisSpacesResponse,
   UpdateWorkspaceGroupsRolesResponse,
   UpdateSchemaResponse,
   CreateFileRequest,
   UpdateTableRsp,
+  DeleteScheduledTaskRsp,
   SessionStatusQueryItem,
   ListCatalogsResponse,
+  GetSchemaRsp,
   RolePermission,
   GetModelVersionResponse,
   ListConsoleUsersRequest,
   UpdateModelResponse,
+  UpdateTagsRsp,
   GetViewRequest,
   StandardUserInfo,
+  UpdateEntityPermissionResponse,
   UpdateWorkflowRsp,
   ListLocationsResponse,
   GetTablesResponse,
   GetSchemaRequest,
+  DeleteComputeResponse,
+  TagMaskPolicyBrief,
+  UpdateScheduledTaskResponse,
   Schema,
   UpdateFolderRequest,
+  QueryStorage,
   UpdateViewRequest,
+  DeleteAnalysisSpaceResponse,
   CreateCatalogResponse,
   DeleteConsoleGroupsResponse,
   InnerWorkflowTaskRun,
   GetSessionStatusRsp,
+  QueryRun,
   UpdateWorkspaceGroupsRolesRequest,
   RemoveWorkspaceUsersRsp,
   DeleteVolumeResponse,
+  MetaCollectTriggerConfig,
   UpdateWorkspaceRoleResult,
   Partitioning,
   DeleteFileRequest,
@@ -117,13 +157,18 @@ import {
   UpdateFunctionRequest,
   ListConsoleGroupsResponse,
   ViewInfo,
+  CreateScheduledTaskResponse,
   DeleteLocationRequest,
   ListWorkspacesRsp,
   RangePartition,
   DeleteSchemaRequest,
   UpdateConsoleUsersRequest,
+  ListScheduledTaskLogsRequest,
   GetWorkflowTaskRunRsp,
+  DeleteComputeRsp,
   TrainingData,
+  ListEntityPermissionsRequest,
+  GetQueryRunRequest,
   DependOnBrief,
   FolderLocator,
   ListWorkspaceGroupsResponse,
@@ -131,8 +176,12 @@ import {
   ListTablesRsp,
   FileStorage,
   UpdateVolumeRsp,
+  UpdateTagValueInfo,
   FeatureLookup,
-  UpdateWorkspaceUsersTagsRequest,
+  CatalogAutoCollectConfig,
+  ListScheduledTaskLogsResponse,
+  GetAssetTagsResponse,
+  UpdateQueryRequest,
   MonitorMetricBrief,
   ParamInfo,
   AddWorkspaceUsersResponse,
@@ -144,25 +193,32 @@ import {
   ListWorkspacesRequest,
   CreateModelVersionResponse,
   WorkflowRunBrief,
+  ListQueriesRequest,
   FeatureTableDetail,
+  DeleteScheduledTaskResponse,
   FunctionInfo,
   ConsoleRoleInfo,
+  ConsoleGroupUserInfo,
   ListScheduledTasksResponse,
   NameIdentifier,
   ListSchemaNamesResponse,
-  SearchResult,
+  ListWorkflowRunsRequest,
   WorkflowBaseInfo,
+  GetTagsResponse,
   DeleteCatalogRsp,
   GetFileResponse,
-  UpdateWorkspaceGroupsTagsRsp,
+  ListEntityPermissionScopesResponse,
+  UpdatePolicyAttaching,
   GetWorkflowRunRsp,
   LocationInfo,
   ListConsoleGroupUsersResponse,
+  LocationUpdate,
   AddWorkspaceGroupsResponse,
+  BatchAttachAssetTagRsp,
   GetWorkspaceRsp,
   ScheduledTaskDetail,
   CreateConsoleGroupRequest,
-  GetSchemaRsp,
+  DeleteQueryRsp,
   ConsoleUserInfo,
   UpdateTableRequest,
   UserInfo,
@@ -171,26 +227,32 @@ import {
   DeleteWorkspaceRsp,
   WorkflowBrief,
   Index,
-  WorkspaceUserInfo,
+  ListAnalysisSpacesRsp,
   UpdateLocationRsp,
   FileMeta,
+  QueryConfig,
   UpdateModelVersionRsp,
   DeleteViewRsp,
-  ConsoleGroupUserInfo,
+  DeleteTagsResponse,
+  DeleteScheduledTaskRequest,
   UpdateConsoleGroupRequest,
+  AnalysisSpaceListItem,
   UpdateFunctionRsp,
   GetWorkflowResponse,
+  UpdateTagsRequest,
   UserTagInfo,
   DeleteVolumeRequest,
+  ListWorkspaceGroupsRsp,
   AdvancedDependencyConfig,
   ReadProductJsonResponse,
   FileInfo,
-  Label,
+  TaskRunConditionRule,
   TableInfo,
   ListSchemaNamesRequest,
   CreateModelRequest,
   RemoveConsoleUsersRequest,
-  CreateExperimentRequest,
+  ListEntityPermissionsResponse,
+  DeleteTagsRsp,
   GetVolumeResponse,
   CreateWorkspaceRoleResult,
   RunWorkflowResponse,
@@ -199,11 +261,13 @@ import {
   AdvancedParameter,
   ListWorkspaceRolesRequest,
   UpdateWorkspaceGroupsTagsRequest,
+  UpdateLocationRequest,
+  ListQueryRunsRequest,
   CreateVolumeResponse,
   DeleteCatalogRequest,
   CreateModelRsp,
-  TruncatePartitioning,
-  UpdateWorkspaceUsersTagsResponse,
+  ListReleasedQueriesRequest,
+  GetTagsRequest,
   CreateModelVersionRsp,
   SearchAssetResponse,
   TagInfo,
@@ -211,22 +275,30 @@ import {
   ListConsoleRolesRequest,
   ListCatalogNamesRsp,
   UserActivityInfo,
+  AssetItem,
   CommonFailItem,
+  PublishQueryResponse,
   FieldTagInfo,
   UpdateViewRsp,
   CommonTagInfo,
+  CreateTagInfo,
   UpdateWorkspaceUsersRolesResponse,
   GetTableRsp,
   ListConsoleRolesResponse,
+  RevokeEntityPermissionRequest,
+  GrantEntityPermissionResponse,
   ListWorkspaceRolesResponse,
   GetModelVersionRsp,
   DeleteTableRsp,
   CreateConsoleGroupResponse,
   DeleteLocationResponse,
   ColumnInfo,
+  CreateTagResultItem,
+  EntityTypeMeta,
   GetVolumeRequest,
   CreateWorkspaceRoleResponse,
   AddWorkspaceGroupsRequest,
+  UpdateTagsResponse,
   ListConsoleGroupUsersRequest,
   Role,
   GetViewResponse,
@@ -234,42 +306,60 @@ import {
   UpdateConsoleUsersResponse,
   UpdateModelRequest,
   ListViewNamesResponse,
+  WorkspaceUserInfo,
+  TagValueResultItem,
   DeleteModelRsp,
   CreateVolumeRequest,
+  ListEntityPermissionScopesRequest,
+  UpdateScheduledTaskRequest,
   GetWorkspaceResponse,
   RemoveConsoleUsersResponse,
+  UpdateEntityPermissionRequest,
   GetTablesRequest,
+  QueryRsp,
   RemoveWorkspaceUsersResponse,
   UpdateConsoleUsersRsp,
+  ListEntityTypeMetasResponse,
   ListModelsRequest,
   InnerWorkflowTaskRunIteration,
+  AnalysisSpacePermissionInfo,
   SparseCheckoutConfig,
   UpdateWorkspaceRoleRequest,
+  RevokeEntityPermissionRsp,
   UpdateModelRsp,
   ListPartition,
   GetWorkspaceRequest,
   ListConsoleGroupsRsp,
   GetModelRsp,
+  TagIdRelation,
   SearchAssetRsp,
   ListFilesRequest,
   ListTableNamesResponse,
   AsyncActionRsp,
   CreateLocationResponse,
+  AsyncOperation,
   UpdateWorkflowRequest,
   UpdateTableColumnResponse,
   DictDimensionInfo,
   UpdateModelVersionRequest,
-  UpdateLocationRequest,
+  UpdateSecurityTypes,
+  BatchAttachAssetTagRequest,
+  AssetFieldTagInfo,
   KillWorkflowRunResponse,
   DeleteFolderRequest,
   ListModelsRsp,
   AddConsoleUsersRsp,
   UpdateFolderRsp,
-  LocationUpdate,
+  ListReleasedQueriesRsp,
+  PermissionFailItem,
   GetFileRequest,
+  ScheduledTaskFile,
+  ListReleasedQueriesResponse,
+  CreateScheduledTaskRequest,
   ListWorkspaceRolesRsp,
   UpdateWorkspaceRequest,
   UpdateSchemaRequest,
+  CreateExperimentRequest,
   DeleteSchemaResponse,
   DeleteWorkspaceRoleResponse,
   CreateExperimentRsp,
@@ -279,44 +369,61 @@ import {
   CreateSchemaResponse,
   CreateFolderResponse,
   ListWorkflowsRsp,
+  ListEntityPermissionsRsp,
   DataMaskLabelInfo,
   DeleteTableRequest,
   ListWorkspaceGroupUsersResponse,
   DeleteWorkspaceRoleRequest,
   AddConsoleUsersRequest,
+  TaskRetryStrategy,
+  CreateAnalysisSpaceRsp,
   ListViewsRequest,
+  RemoveConsoleUsersRsp,
   KillWorkflowRunRequest,
   Highlighting,
   ListWorkflowTaskRunsResponse,
   PlatformStatusRsp,
+  GetQueryRunRsp,
   GetLocationRequest,
   UnbindWorkflowBundleRsp,
+  DeleteTagsRequest,
   RunWorkflowRequest,
   GetModelVersionRequest,
   UpdateSchemaRsp,
+  UpdateTagInfo,
   ColumnBrief,
+  UpdateWorkspaceUsersTagsRequest,
   UpdateWorkspaceUsersRolesRequest,
   DeleteFileResponse,
   DeleteViewResponse,
   ListWorkflowRunsRsp,
   DeleteWorkspaceRoleResult,
+  UpdateAnalysisSpaceRequest,
   ListLocationItem,
+  ListEntityTypeMetasRequest,
   StopComputeResponse,
   RoleBasicInfo,
   StopComputeRsp,
   FunctionResource,
+  BatchAttachAssetTagResponse,
   ModelInfo,
   UpdateWorkflowResponse,
   InnerWorkflowTaskRunListOption,
-  InnerWorkflowTaskBrief,
+  ListWorkspaceUsersResponse,
   TaskTypeProperty,
   ListTableNamesRequest,
+  AssetTagsResult,
   WorkflowBaseInfoDetail,
+  CreateTagsResponse,
   ListWorkflowsRequest,
+  QueryRunExecution,
+  CreateTagsRsp,
+  PublishQueryRequest,
   ListWorkflowRunsResponse,
   ListWorkspaceGroupsRequest,
   CreateVolumeRsp,
   ListVolumesRsp,
+  GetAnalysisSpaceRequest,
   UpdateTableColumnRsp,
   OrderBy,
   DeleteFolderRsp,
@@ -324,6 +431,7 @@ import {
   WorkflowAdvanceConfig,
   MonitorMetricItem,
   CreateWorkflowResponse,
+  ReleasedQuery,
   GetModelRequest,
   AlarmGroup,
   DeleteWorkflowRsp,
@@ -334,41 +442,55 @@ import {
   ListWorkspaceUsersRequest,
   UpdateFileResponse,
   CreateFolderRsp,
+  UpdateWorkspaceUsersTagsResponse,
   StartComputeRequest,
+  DeleteComputeRequest,
   GetFileContentRequest,
-  GetFileContentRsp,
+  PermissionGrantItem,
   DeleteFolderResponse,
   ListConsoleGroupsRequest,
-  TaskRetryStrategy,
+  QueryBrief,
+  ListQueriesRsp,
   WorkflowTriggerAdvancedConfiguration,
   BucketPartitioning,
   ListConsoleRolesRsp,
   ListConsoleUsersResponse,
-  ListWorkspaceUsersResponse,
+  InnerWorkflowTaskBrief,
   ColumnErrorMessages,
+  ListTagsRsp,
   CreateCatalogRequest,
   StartComputeRsp,
   ListViewsRsp,
+  ListEntityTypeMetasRsp,
+  ListQueriesResponse,
   ReadProductJsonRsp,
   AlarmBrief,
   GetSessionStatusResponse,
   DataMaskGroup,
   SearchAssetRequest,
+  CreateTagsRequest,
   CreateWorkspaceRoleRequest,
   FieldInfo,
   DeleteVolumeRsp,
   FileOutputConf,
+  TagValueQueryItem,
+  DeleteQueryRequest,
+  ListEntityPermissionScopesRsp,
   KVPair,
   CreateFolderRequest,
   UpdateCatalogResponse,
+  UpdateScheduledTaskRsp,
   ListSchemasRsp,
+  UpdateAnalysisSpaceResponse,
   CreateWorkspaceRequest,
+  DeleteFileResult,
   HighlightingInfo,
-  WorkflowTriggerConfiguration,
+  UpdateEntityPermissionRsp,
   AssetTagVote,
   Catalog,
-  TaskTypeNotebookExt,
+  GetTablesRsp,
   CreateModelResponse,
+  CreateAnalysisSpaceResponse,
   DeleteViewRequest,
   DataMaskStrategyInfo,
   RoleMetaData,
@@ -380,10 +502,11 @@ import {
   TagValueInfo,
   ListCatalogNamesRequest,
   SessionStatusItem,
-  RemoveConsoleUsersRsp,
+  ListWorkspacesResponse,
   DeleteWorkspaceRequest,
   StartComputeResponse,
   CreateSchemaRequest,
+  GetAnalysisSpaceRsp,
   ListTablesResponse,
   UpdateCatalogRequest,
   GetCatalogRequest,
@@ -394,20 +517,24 @@ import {
   MetaOwner,
   UnbindWorkflowBundleRequest,
   UpdateWorkspaceRsp,
+  PermissionGrant,
   ConsoleGroupInfo,
   UpdateCatalogRsp,
   UpdateWorkspaceRoleResponse,
+  UpdateAnalysisSpaceRsp,
   GetSessionStatusRequest,
   ListFilesResponse,
   WorkflowTask,
   UpdateModelVersionResponse,
   UpdateLocationResponse,
   FileArrivalConfig,
+  CreateQueryResponse,
   GetVolumeRsp,
   WorkflowRun,
   FileNode,
   ResourceGroupInfo,
   GetFolderRequest,
+  DeleteQueryResponse,
   UpdateFileRequest,
   GetWorkflowRunRequest,
   ListFeatureTablesResponse,
@@ -418,6 +545,7 @@ import {
   ListTableNamesRsp,
   UpdateConsoleGroupResponse,
   UpdateVolumeRequest,
+  GetQueryRunResponse,
   ListFeatureTablesRequest,
   ListScheduledTasksRsp,
   Fragment,
@@ -429,11 +557,14 @@ import {
   Audit,
   DeleteCatalogResponse,
   GetWorkflowTaskRunResponse,
-  ListWorkspacesResponse,
+  GetFileContentRsp,
   PermissionDetail,
   GetWorkflowRunResponse,
+  PublishQueryRsp,
   GetWorkflowRsp,
   WorkspaceGroupInfo,
+  ListTagsResponse,
+  TagItem,
   GitRepoConfig,
   ListModelsResponse,
   GetViewRsp,
@@ -444,6 +575,7 @@ import {
   AutoMlConf,
   FeatureTable,
   ReadProductJsonRequest,
+  UpdateQueryResponse,
 } from "./databuddy_models"
 
 /**
@@ -453,6 +585,16 @@ import {
 export class Client extends AbstractClient {
   constructor(clientConfig: ClientConfig) {
     super("databuddy.tencentcloudapi.com", "2026-07-15", clientConfig)
+  }
+
+  /**
+   * 批量删除标签。治理标签会转换为自定义标签而非物理删除。
+   */
+  async DeleteTags(
+    req: DeleteTagsRequest,
+    cb?: (error: string, rep: DeleteTagsResponse) => void
+  ): Promise<DeleteTagsResponse> {
+    return this.request("DeleteTags", req, cb)
   }
 
   /**
@@ -466,25 +608,43 @@ export class Client extends AbstractClient {
   }
 
   /**
-     * 修改模型信息
-使用场景：修改模型的名称或注释，按需传入NewName/NewComment字段
-前置条件：模型必须存在
-     */
-  async UpdateModel(
-    req: UpdateModelRequest,
-    cb?: (error: string, rep: UpdateModelResponse) => void
-  ): Promise<UpdateModelResponse> {
-    return this.request("UpdateModel", req, cb)
+   * 修改标签基本信息和标签值。
+   */
+  async UpdateTags(
+    req: UpdateTagsRequest,
+    cb?: (error: string, rep: UpdateTagsResponse) => void
+  ): Promise<UpdateTagsResponse> {
+    return this.request("UpdateTags", req, cb)
   }
 
   /**
-   * 查询控制台用户组列表，该接口为控制台级接口，仅支持在中心地域调用：国内站请传入 ap-guangzhou，国际站请传入 ap-singapore；其他地域调用将返回 UnsupportedRegion。
+   * 删除文件夹
    */
-  async ListConsoleGroups(
-    req: ListConsoleGroupsRequest,
-    cb?: (error: string, rep: ListConsoleGroupsResponse) => void
-  ): Promise<ListConsoleGroupsResponse> {
-    return this.request("ListConsoleGroups", req, cb)
+  async DeleteFolder(
+    req: DeleteFolderRequest,
+    cb?: (error: string, rep: DeleteFolderResponse) => void
+  ): Promise<DeleteFolderResponse> {
+    return this.request("DeleteFolder", req, cb)
+  }
+
+  /**
+   * 删除SQL脚本
+   */
+  async DeleteQuery(
+    req: DeleteQueryRequest,
+    cb?: (error: string, rep: DeleteQueryResponse) => void
+  ): Promise<DeleteQueryResponse> {
+    return this.request("DeleteQuery", req, cb)
+  }
+
+  /**
+   * 移除工作空间用户组
+   */
+  async RemoveWorkspaceGroups(
+    req: RemoveWorkspaceGroupsRequest,
+    cb?: (error: string, rep: RemoveWorkspaceGroupsResponse) => void
+  ): Promise<RemoveWorkspaceGroupsResponse> {
+    return this.request("RemoveWorkspaceGroups", req, cb)
   }
 
   /**
@@ -495,6 +655,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: ListViewsResponse) => void
   ): Promise<ListViewsResponse> {
     return this.request("ListViews", req, cb)
+  }
+
+  /**
+   * 获取分析空间详情（仅基础信息，不含资源列表）。资源列表请调用 ListAnalysisSpaceResources。
+   */
+  async GetAnalysisSpace(
+    req: GetAnalysisSpaceRequest,
+    cb?: (error: string, rep: GetAnalysisSpaceResponse) => void
+  ): Promise<GetAnalysisSpaceResponse> {
+    return this.request("GetAnalysisSpace", req, cb)
   }
 
   /**
@@ -515,6 +685,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: GetSchemaResponse) => void
   ): Promise<GetSchemaResponse> {
     return this.request("GetSchema", req, cb)
+  }
+
+  /**
+   * 获取已发布的SQL脚本列表
+   */
+  async ListReleasedQueries(
+    req: ListReleasedQueriesRequest,
+    cb?: (error: string, rep: ListReleasedQueriesResponse) => void
+  ): Promise<ListReleasedQueriesResponse> {
+    return this.request("ListReleasedQueries", req, cb)
   }
 
   /**
@@ -589,6 +769,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 获取SQL脚本的所有运行记录
+   */
+  async ListQueryRuns(
+    req: ListQueryRunsRequest,
+    cb?: (error: string, rep: ListQueryRunsResponse) => void
+  ): Promise<ListQueryRunsResponse> {
+    return this.request("ListQueryRuns", req, cb)
+  }
+
+  /**
    * 分页获取数据目录列表
    */
   async ListCatalogs(
@@ -599,13 +789,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 删除文件夹
+   * 查询实体权限类型
    */
-  async DeleteFolder(
-    req: DeleteFolderRequest,
-    cb?: (error: string, rep: DeleteFolderResponse) => void
-  ): Promise<DeleteFolderResponse> {
-    return this.request("DeleteFolder", req, cb)
+  async ListEntityPermissionScopes(
+    req: ListEntityPermissionScopesRequest,
+    cb?: (error: string, rep: ListEntityPermissionScopesResponse) => void
+  ): Promise<ListEntityPermissionScopesResponse> {
+    return this.request("ListEntityPermissionScopes", req, cb)
   }
 
   /**
@@ -616,6 +806,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CreateModelResponse) => void
   ): Promise<CreateModelResponse> {
     return this.request("CreateModel", req, cb)
+  }
+
+  /**
+   * 查询实体已授权列表
+   */
+  async ListEntityPermissions(
+    req: ListEntityPermissionsRequest,
+    cb?: (error: string, rep: ListEntityPermissionsResponse) => void
+  ): Promise<ListEntityPermissionsResponse> {
+    return this.request("ListEntityPermissions", req, cb)
   }
 
   /**
@@ -668,13 +868,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 删除模型
+   * 获取SQL脚本列表
    */
-  async DeleteModel(
-    req: DeleteModelRequest,
-    cb?: (error: string, rep: DeleteModelResponse) => void
-  ): Promise<DeleteModelResponse> {
-    return this.request("DeleteModel", req, cb)
+  async ListQueries(
+    req: ListQueriesRequest,
+    cb?: (error: string, rep: ListQueriesResponse) => void
+  ): Promise<ListQueriesResponse> {
+    return this.request("ListQueries", req, cb)
   }
 
   /**
@@ -685,6 +885,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: ListWorkflowRunsResponse) => void
   ): Promise<ListWorkflowRunsResponse> {
     return this.request("ListWorkflowRuns", req, cb)
+  }
+
+  /**
+   * 批量授予实体操作权限
+   */
+  async GrantEntityPermission(
+    req: GrantEntityPermissionRequest,
+    cb?: (error: string, rep: GrantEntityPermissionResponse) => void
+  ): Promise<GrantEntityPermissionResponse> {
+    return this.request("GrantEntityPermission", req, cb)
   }
 
   /**
@@ -715,6 +925,26 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: GetWorkspaceResponse) => void
   ): Promise<GetWorkspaceResponse> {
     return this.request("GetWorkspace", req, cb)
+  }
+
+  /**
+   * 删除计算资源
+   */
+  async DeleteCompute(
+    req: DeleteComputeRequest,
+    cb?: (error: string, rep: DeleteComputeResponse) => void
+  ): Promise<DeleteComputeResponse> {
+    return this.request("DeleteCompute", req, cb)
+  }
+
+  /**
+   * 创建数据目录接口
+   */
+  async CreateCatalog(
+    req: CreateCatalogRequest,
+    cb?: (error: string, rep: CreateCatalogResponse) => void
+  ): Promise<CreateCatalogResponse> {
+    return this.request("CreateCatalog", req, cb)
   }
 
   /**
@@ -792,6 +1022,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 删除模型
+   */
+  async DeleteModel(
+    req: DeleteModelRequest,
+    cb?: (error: string, rep: DeleteModelResponse) => void
+  ): Promise<DeleteModelResponse> {
+    return this.request("DeleteModel", req, cb)
+  }
+
+  /**
    * 更新文件夹（支持重命名+移动）
    */
   async UpdateFolder(
@@ -835,23 +1075,23 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 创建数据目录接口
+   * 获取SQL脚本运行记录的结果
    */
-  async CreateCatalog(
-    req: CreateCatalogRequest,
-    cb?: (error: string, rep: CreateCatalogResponse) => void
-  ): Promise<CreateCatalogResponse> {
-    return this.request("CreateCatalog", req, cb)
+  async GetQueryRun(
+    req: GetQueryRunRequest,
+    cb?: (error: string, rep: GetQueryRunResponse) => void
+  ): Promise<GetQueryRunResponse> {
+    return this.request("GetQueryRun", req, cb)
   }
 
   /**
-   * 创建工作空间角色
+   * 分页查询视图名称列表
    */
-  async CreateWorkspaceRole(
-    req: CreateWorkspaceRoleRequest,
-    cb?: (error: string, rep: CreateWorkspaceRoleResponse) => void
-  ): Promise<CreateWorkspaceRoleResponse> {
-    return this.request("CreateWorkspaceRole", req, cb)
+  async ListViewNames(
+    req: ListViewNamesRequest,
+    cb?: (error: string, rep: ListViewNamesResponse) => void
+  ): Promise<ListViewNamesResponse> {
+    return this.request("ListViewNames", req, cb)
   }
 
   /**
@@ -885,6 +1125,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 对多个资产批量打标，按资产维度独立处理，支持资产级标签和字段级标签同时更新。
+   */
+  async BatchAttachAssetTag(
+    req: BatchAttachAssetTagRequest,
+    cb?: (error: string, rep: BatchAttachAssetTagResponse) => void
+  ): Promise<BatchAttachAssetTagResponse> {
+    return this.request("BatchAttachAssetTag", req, cb)
+  }
+
+  /**
    * 获取文件内容。第一期：支持 FileId 定位
    */
   async GetFileContent(
@@ -895,13 +1145,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 删除view
+   * 获取SQL脚本详情
    */
-  async DeleteView(
-    req: DeleteViewRequest,
-    cb?: (error: string, rep: DeleteViewResponse) => void
-  ): Promise<DeleteViewResponse> {
-    return this.request("DeleteView", req, cb)
+  async GetQuery(
+    req: GetQueryRequest,
+    cb?: (error: string, rep: GetQueryResponse) => void
+  ): Promise<GetQueryResponse> {
+    return this.request("GetQuery", req, cb)
   }
 
   /**
@@ -915,6 +1165,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: GetLocationResponse) => void
   ): Promise<GetLocationResponse> {
     return this.request("GetLocation", req, cb)
+  }
+
+  /**
+   * 创建分析空间，可同时绑定 TABLE、SEMANTIC_MODEL、ENTITY、LOGICAL_VIEW 四类资源。后端会按资源类型校验 ResourceId 格式及上游资源有效性；创建成功后返回 AnalysisSpaceId。
+   */
+  async CreateAnalysisSpace(
+    req: CreateAnalysisSpaceRequest,
+    cb?: (error: string, rep: CreateAnalysisSpaceResponse) => void
+  ): Promise<CreateAnalysisSpaceResponse> {
+    return this.request("CreateAnalysisSpace", req, cb)
   }
 
   /**
@@ -969,6 +1229,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 删除定时任务。
+   */
+  async DeleteScheduledTask(
+    req: DeleteScheduledTaskRequest,
+    cb?: (error: string, rep: DeleteScheduledTaskResponse) => void
+  ): Promise<DeleteScheduledTaskResponse> {
+    return this.request("DeleteScheduledTask", req, cb)
+  }
+
+  /**
      * 修改数据目录信息
 使用场景：修改数据目录的注释，按需传入NewComment字段
 前置条件：数据目录必须存在
@@ -1003,18 +1273,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-     * 修改工作空间用户标签
-本接口为整体覆盖式修改：每次调用以请求中的 Tags 为准，替换指定用户的全部直绑标签，而非增量追加。
-1、传入 Tags（含 TagId/TagValueId）：替换为该批标签
-2、不传 Tags 或传入空数组（"Tags": []）：将清除 UserUins 中所有用户的全部直绑标签，且操作不可逆，请谨慎调用
-3、多个用户将共享同一批 Tags；仅修改单个用户时，UserUins 请只传该用户
-4、仅清除用户直绑（Source=1）的标签，用户从用户组继承的标签（Source=2）不受影响
-     */
-  async UpdateWorkspaceUsersTags(
-    req: UpdateWorkspaceUsersTagsRequest,
-    cb?: (error: string, rep: UpdateWorkspaceUsersTagsResponse) => void
-  ): Promise<UpdateWorkspaceUsersTagsResponse> {
-    return this.request("UpdateWorkspaceUsersTags", req, cb)
+   * 修改工作空间用户组标签
+   */
+  async UpdateWorkspaceGroupsTags(
+    req: UpdateWorkspaceGroupsTagsRequest,
+    cb?: (error: string, rep: UpdateWorkspaceGroupsTagsResponse) => void
+  ): Promise<UpdateWorkspaceGroupsTagsResponse> {
+    return this.request("UpdateWorkspaceGroupsTags", req, cb)
   }
 
   /**
@@ -1102,6 +1367,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 更新SQL脚本
+   */
+  async UpdateQuery(
+    req: UpdateQueryRequest,
+    cb?: (error: string, rep: UpdateQueryResponse) => void
+  ): Promise<UpdateQueryResponse> {
+    return this.request("UpdateQuery", req, cb)
+  }
+
+  /**
      * 删除存储位置
 使用场景：删除指定的存储位置
 前置条件：存储位置名称必须存在
@@ -1133,6 +1408,28 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: GetVolumeResponse) => void
   ): Promise<GetVolumeResponse> {
     return this.request("GetVolume", req, cb)
+  }
+
+  /**
+   * 删除分析空间（软删除）。AnalysisSpaceId 可通过 CreateAnalysisSpace、ListAnalysisSpaces 或 GetAnalysisSpace 获取。
+   */
+  async DeleteAnalysisSpace(
+    req: DeleteAnalysisSpaceRequest,
+    cb?: (error: string, rep: DeleteAnalysisSpaceResponse) => void
+  ): Promise<DeleteAnalysisSpaceResponse> {
+    return this.request("DeleteAnalysisSpace", req, cb)
+  }
+
+  /**
+     * 修改模型信息
+使用场景：修改模型的名称或注释，按需传入NewName/NewComment字段
+前置条件：模型必须存在
+     */
+  async UpdateModel(
+    req: UpdateModelRequest,
+    cb?: (error: string, rep: UpdateModelResponse) => void
+  ): Promise<UpdateModelResponse> {
+    return this.request("UpdateModel", req, cb)
   }
 
   /**
@@ -1175,13 +1472,23 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 重跑工作流
+   * 删除view
    */
-  async RerunWorkflowRun(
-    req: RerunWorkflowRunRequest,
-    cb?: (error: string, rep: RerunWorkflowRunResponse) => void
-  ): Promise<RerunWorkflowRunResponse> {
-    return this.request("RerunWorkflowRun", req, cb)
+  async DeleteView(
+    req: DeleteViewRequest,
+    cb?: (error: string, rep: DeleteViewResponse) => void
+  ): Promise<DeleteViewResponse> {
+    return this.request("DeleteView", req, cb)
+  }
+
+  /**
+   * 查询标签列表，支持按条件过滤，包含分页功能。
+   */
+  async ListTags(
+    req: ListTagsRequest,
+    cb?: (error: string, rep: ListTagsResponse) => void
+  ): Promise<ListTagsResponse> {
+    return this.request("ListTags", req, cb)
   }
 
   /**
@@ -1225,6 +1532,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 查询分析空间列表（页码分页）。企业级共享：同企业同工作空间下的成员均可见。按创建时间倒序固定排序。
+   */
+  async ListAnalysisSpaces(
+    req: ListAnalysisSpacesRequest,
+    cb?: (error: string, rep: ListAnalysisSpacesResponse) => void
+  ): Promise<ListAnalysisSpacesResponse> {
+    return this.request("ListAnalysisSpaces", req, cb)
+  }
+
+  /**
    * 创建用户组
    */
   async AddWorkspaceUsers(
@@ -1235,13 +1552,23 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 移除工作空间用户组
+   * 查询控制台用户组列表，该接口为控制台级接口，仅支持在中心地域调用：国内站请传入 ap-guangzhou，国际站请传入 ap-singapore；其他地域调用将返回 UnsupportedRegion。
    */
-  async RemoveWorkspaceGroups(
-    req: RemoveWorkspaceGroupsRequest,
-    cb?: (error: string, rep: RemoveWorkspaceGroupsResponse) => void
-  ): Promise<RemoveWorkspaceGroupsResponse> {
-    return this.request("RemoveWorkspaceGroups", req, cb)
+  async ListConsoleGroups(
+    req: ListConsoleGroupsRequest,
+    cb?: (error: string, rep: ListConsoleGroupsResponse) => void
+  ): Promise<ListConsoleGroupsResponse> {
+    return this.request("ListConsoleGroups", req, cb)
+  }
+
+  /**
+   * 创建SQL脚本
+   */
+  async CreateQuery(
+    req: CreateQueryRequest,
+    cb?: (error: string, rep: CreateQueryResponse) => void
+  ): Promise<CreateQueryResponse> {
+    return this.request("CreateQuery", req, cb)
   }
 
   /**
@@ -1305,6 +1632,26 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 重跑工作流
+   */
+  async RerunWorkflowRun(
+    req: RerunWorkflowRunRequest,
+    cb?: (error: string, rep: RerunWorkflowRunResponse) => void
+  ): Promise<RerunWorkflowRunResponse> {
+    return this.request("RerunWorkflowRun", req, cb)
+  }
+
+  /**
+   * 批量回收实体操作权限
+   */
+  async RevokeEntityPermission(
+    req: RevokeEntityPermissionRequest,
+    cb?: (error: string, rep: RevokeEntityPermissionResponse) => void
+  ): Promise<RevokeEntityPermissionResponse> {
+    return this.request("RevokeEntityPermission", req, cb)
+  }
+
+  /**
    * 删除工作空间角色
    */
   async DeleteWorkspaceRole(
@@ -1325,13 +1672,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 修改工作空间用户组标签
+   * 根据标签ID和值ID批量查询标签名称和标签值，结果与请求QueryItems保持顺序对应。
    */
-  async UpdateWorkspaceGroupsTags(
-    req: UpdateWorkspaceGroupsTagsRequest,
-    cb?: (error: string, rep: UpdateWorkspaceGroupsTagsResponse) => void
-  ): Promise<UpdateWorkspaceGroupsTagsResponse> {
-    return this.request("UpdateWorkspaceGroupsTags", req, cb)
+  async GetTags(
+    req: GetTagsRequest,
+    cb?: (error: string, rep: GetTagsResponse) => void
+  ): Promise<GetTagsResponse> {
+    return this.request("GetTags", req, cb)
   }
 
   /**
@@ -1432,6 +1779,41 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 批量查询资产的标签信息。
+   */
+  async GetAssetTags(
+    req: GetAssetTagsRequest,
+    cb?: (error: string, rep: GetAssetTagsResponse) => void
+  ): Promise<GetAssetTagsResponse> {
+    return this.request("GetAssetTags", req, cb)
+  }
+
+  /**
+   * 查询所有支持的实体类型及显示名称
+   */
+  async ListEntityTypeMetas(
+    req: ListEntityTypeMetasRequest,
+    cb?: (error: string, rep: ListEntityTypeMetasResponse) => void
+  ): Promise<ListEntityTypeMetasResponse> {
+    return this.request("ListEntityTypeMetas", req, cb)
+  }
+
+  /**
+     * 修改工作空间用户标签
+本接口为整体覆盖式修改：每次调用以请求中的 Tags 为准，替换指定用户的全部直绑标签，而非增量追加。
+1、传入 Tags（含 TagId/TagValueId）：替换为该批标签
+2、不传 Tags 或传入空数组（"Tags": []）：将清除 UserUins 中所有用户的全部直绑标签，且操作不可逆，请谨慎调用
+3、多个用户将共享同一批 Tags；仅修改单个用户时，UserUins 请只传该用户
+4、仅清除用户直绑（Source=1）的标签，用户从用户组继承的标签（Source=2）不受影响
+     */
+  async UpdateWorkspaceUsersTags(
+    req: UpdateWorkspaceUsersTagsRequest,
+    cb?: (error: string, rep: UpdateWorkspaceUsersTagsResponse) => void
+  ): Promise<UpdateWorkspaceUsersTagsResponse> {
+    return this.request("UpdateWorkspaceUsersTags", req, cb)
+  }
+
+  /**
    * 查询特征表列表
    */
   async ListFeatureTables(
@@ -1439,6 +1821,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: ListFeatureTablesResponse) => void
   ): Promise<ListFeatureTablesResponse> {
     return this.request("ListFeatureTables", req, cb)
+  }
+
+  /**
+   * 创建定时任务。
+   */
+  async CreateScheduledTask(
+    req: CreateScheduledTaskRequest,
+    cb?: (error: string, rep: CreateScheduledTaskResponse) => void
+  ): Promise<CreateScheduledTaskResponse> {
+    return this.request("CreateScheduledTask", req, cb)
   }
 
   /**
@@ -1452,6 +1844,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 更新定时任务（PATCH 语义，只传需要更新的字段）。SkillIds/ModelId 变化会在下次执行时重建沙箱 Runtime；MCPIds 变化仅刷新 prompt 软引导，不重建 Runtime。三态字段（SkillIds、MCPIds）：不传保持原值、传空串清空、传非空覆盖。
+   */
+  async UpdateScheduledTask(
+    req: UpdateScheduledTaskRequest,
+    cb?: (error: string, rep: UpdateScheduledTaskResponse) => void
+  ): Promise<UpdateScheduledTaskResponse> {
+    return this.request("UpdateScheduledTask", req, cb)
+  }
+
+  /**
    * 创建工作空间，该接口为控制台级接口，仅支持在中心地域调用：国内站请传入 ap-guangzhou，国际站请传入 ap-singapore；其他地域调用将返回 UnsupportedRegion。
    */
   async CreateWorkspace(
@@ -1459,6 +1861,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CreateWorkspaceResponse) => void
   ): Promise<CreateWorkspaceResponse> {
     return this.request("CreateWorkspace", req, cb)
+  }
+
+  /**
+   * 批量更新实体操作权限
+   */
+  async UpdateEntityPermission(
+    req: UpdateEntityPermissionRequest,
+    cb?: (error: string, rep: UpdateEntityPermissionResponse) => void
+  ): Promise<UpdateEntityPermissionResponse> {
+    return this.request("UpdateEntityPermission", req, cb)
   }
 
   /**
@@ -1502,13 +1914,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 分页查询视图名称列表
+   * 创建工作空间角色
    */
-  async ListViewNames(
-    req: ListViewNamesRequest,
-    cb?: (error: string, rep: ListViewNamesResponse) => void
-  ): Promise<ListViewNamesResponse> {
-    return this.request("ListViewNames", req, cb)
+  async CreateWorkspaceRole(
+    req: CreateWorkspaceRoleRequest,
+    cb?: (error: string, rep: CreateWorkspaceRoleResponse) => void
+  ): Promise<CreateWorkspaceRoleResponse> {
+    return this.request("CreateWorkspaceRole", req, cb)
   }
 
   /**
@@ -1519,6 +1931,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: RunWorkflowResponse) => void
   ): Promise<RunWorkflowResponse> {
     return this.request("RunWorkflow", req, cb)
+  }
+
+  /**
+   * 更新分析空间基础信息（名称、描述、示例问题）。Name 和 Description 未传时保持不变；ExampleQuestions 为必填全量覆盖字段。资源绑定更新请调用 UpdateAnalysisSpaceResources。
+   */
+  async UpdateAnalysisSpace(
+    req: UpdateAnalysisSpaceRequest,
+    cb?: (error: string, rep: UpdateAnalysisSpaceResponse) => void
+  ): Promise<UpdateAnalysisSpaceResponse> {
+    return this.request("UpdateAnalysisSpace", req, cb)
   }
 
   /**
@@ -1539,6 +1961,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: GetSessionStatusResponse) => void
   ): Promise<GetSessionStatusResponse> {
     return this.request("GetSessionStatus", req, cb)
+  }
+
+  /**
+   * 创建标签，支持批量创建标签及其标签值。
+   */
+  async CreateTags(
+    req: CreateTagsRequest,
+    cb?: (error: string, rep: CreateTagsResponse) => void
+  ): Promise<CreateTagsResponse> {
+    return this.request("CreateTags", req, cb)
   }
 
   /**
@@ -1581,6 +2013,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 发布SQL脚本
+   */
+  async PublishQuery(
+    req: PublishQueryRequest,
+    cb?: (error: string, rep: PublishQueryResponse) => void
+  ): Promise<PublishQueryResponse> {
+    return this.request("PublishQuery", req, cb)
+  }
+
+  /**
    * 查询table详情
    */
   async GetTable(
@@ -1588,5 +2030,15 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: GetTableResponse) => void
   ): Promise<GetTableResponse> {
     return this.request("GetTable", req, cb)
+  }
+
+  /**
+   * 查询执行记录列表
+   */
+  async ListScheduledTaskLogs(
+    req?: ListScheduledTaskLogsRequest,
+    cb?: (error: string, rep: ListScheduledTaskLogsResponse) => void
+  ): Promise<ListScheduledTaskLogsResponse> {
+    return this.request("ListScheduledTaskLogs", req, cb)
   }
 }

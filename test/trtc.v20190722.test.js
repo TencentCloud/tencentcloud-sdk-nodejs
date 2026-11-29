@@ -978,6 +978,16 @@ it("trtc.v20190722.UpdateVoicePrint", async function () {
     }
 })
 
+it("trtc.v20190722.VoiceDesign", async function () {
+    try {
+       const data = await client.VoiceDesign({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("trtc.v20190722.DescribePicture", async function () {
     try {
        const data = await client.DescribePicture({})

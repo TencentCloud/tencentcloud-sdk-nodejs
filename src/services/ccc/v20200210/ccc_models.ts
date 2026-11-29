@@ -1247,6 +1247,32 @@ export interface ServeParticipant {
 }
 
 /**
+ * 节假日设置
+ */
+export interface HolidaySetting {
+  /**
+   * <p>节假日国家，支持下面18个国家和地区。此参数不支持中国大陆，中国大陆节假日直接使用（AvailableWorkTimeConfig参数）。</p><p>枚举值：</p><ul><li>VN： 越南</li><li>SG： 新加坡</li><li>NG： 尼日利亚</li><li>HK： 中国香港</li><li>KR： 韩国</li><li>PT： 葡萄牙</li><li>TH： 泰国</li><li>ID： 印尼</li><li>SA： 沙特阿拉伯</li><li>MO： 中国澳门</li><li>MX： 墨西哥</li><li>ES： 西班牙</li><li>MY： 马来西亚</li><li>PH： 菲律宾</li><li>EG： 埃及</li><li>JP： 日本</li><li>BR： 巴西</li></ul>
+   */
+  Country: string
+  /**
+   * <p>节假日策略</p><p>枚举值：</p><ul><li>asIs： 不区分节假日，节假日按普通工作时段判断（默认）</li><li>skip： 节假日整天不工作 / 不外呼</li><li>custom： 自定义节假日外呼时段，改用HolidayTimeRanges这套独立时段</li></ul>
+   */
+  Policy: string
+  /**
+   * <p>节假日专用时段，仅 policy=custom 生效，最多 10 段</p>
+   */
+  HolidayTimeRanges?: Array<TimeRange>
+  /**
+   * <p>是否启用自定义节假日</p>
+   */
+  CustomHolidayEnabled?: boolean
+  /**
+   * <p>自定义节假日日期区间（含首尾），格式 2006-01-02，最多 50 段</p>
+   */
+  CustomHolidays?: Array<DateRange>
+}
+
+/**
  * PlaySoundCall返回参数结构体
  */
 export interface PlaySoundCallResponse {
@@ -4400,6 +4426,10 @@ export interface CreateAutoCalloutTaskRequest {
    * <p>智能体并发限制</p>
    */
   ConcurrencyLimit?: number
+  /**
+   * <p>国际节假日设置，暂支持以下18个国家和地区：巴西、美国、日本、埃及、菲律宾、马来西亚、西班牙、墨西哥、中国澳门、沙特阿拉伯、印尼、泰国、越南、新加坡、尼日利亚、中国香港、韩国、葡萄牙，使用此字段时AvailableWorkTimeConfig字段中DayType只能设置为EveryDay或Custom。</p>
+   */
+  HolidaySetting?: HolidaySetting
 }
 
 /**
@@ -5101,6 +5131,20 @@ export interface AvailableTimeConfig {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TimeRanges?: Array<TimeRange>
+}
+
+/**
+ * 日期范围，格式为 2027-04-13
+ */
+export interface DateRange {
+  /**
+   * <p>开始日期（包含）</p>
+   */
+  StartDate: string
+  /**
+   * <p>结束日期（包含）</p>
+   */
+  EndDate: string
 }
 
 /**

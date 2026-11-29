@@ -597,6 +597,10 @@ export interface ComputeResourceAdvanceParams {
    * <p>加入节点池的模式</p><p>枚举值：</p><ul><li>Inherit： 从节点池继承配置</li><li>OnlyJoin： 仅加入节点池，不继承配置</li></ul><p>默认值：Inherit</p>
    */
   NodePoolJoinMode?: string
+  /**
+   * <p>SSH密钥ID</p>
+   */
+  PublicKeyId?: string
 }
 
 /**
@@ -990,6 +994,20 @@ export interface InquiryPriceCreateInstanceResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 节点缩容前脚本配置
+ */
+export interface PreScaleInScriptConfig {
+  /**
+   * <p>缩容前脚本来源。取值：Custom 使用调用方传入的自定义脚本；Inherit 继承节点组配置的缩容前脚本（默认，空字符串按 Inherit 处理）。</p>
+   */
+  ScriptType?: string
+  /**
+   * <p>Base64 编码的缩容前脚本内容。ScriptType 为 Custom 时必填，解码后大小不超过 16KB；Inherit 模式下忽略。</p>
+   */
+  Script?: string
 }
 
 /**
@@ -1892,33 +1910,37 @@ export interface AddMetricScaleStrategyResponse {
  */
 export interface DescribeNodeResourceConfigFastRequest {
   /**
-   * 集群实例Id
+   * <p>集群实例Id</p>
    */
   InstanceId: string
   /**
-   * 节点类型 CORE TASK ROUTER ALL
+   * <p>节点类型 CORE TASK ROUTER ALL</p>
    */
   ResourceType: string
   /**
-   * 计费类型
+   * <p>计费类型</p>
    */
   PayMode: number
   /**
-   * 可用区ID
+   * <p>可用区ID</p>
    */
   ZoneId?: number
   /**
-   * 类型为ComputeResource和EMR以及默认，默认为EMR
+   * <p>类型为ComputeResource和EMR以及默认，默认为EMR</p>
    */
   ResourceBaseType?: string
   /**
-   * 计算资源id
+   * <p>计算资源id</p>
    */
   ComputeResourceId?: string
   /**
-   * 硬件类型
+   * <p>硬件类型</p>
    */
   HardwareResourceType?: string
+  /**
+   * <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+   */
+  NodeType?: string
 }
 
 /**
@@ -5140,7 +5162,7 @@ export interface GooseFSVolume {
  */
 export interface DescribeNodeResourceConfigFastResponse {
   /**
-   * DescribeResourceConfig接口返回值
+   * <p>DescribeResourceConfig接口返回值</p>
    */
   Data?: Array<DescribeResourceConfig>
   /**
@@ -5180,6 +5202,20 @@ export interface DescribeAutoScaleRecordsResponse {
    * 记录列表。
    */
   RecordList?: Array<AutoScaleRecord>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * AddShellScriptTask返回参数结构体
+ */
+export interface AddShellScriptTaskResponse {
+  /**
+   * <p>流程ID</p>
+   */
+  FlowId?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -7417,32 +7453,31 @@ export interface ConvertPreToPostClusterRequest {
  */
 export interface DescribeNodeDataDisksRequest {
   /**
-   * EMR集群实例ID
+   * <p>EMR集群实例ID</p>
    */
   InstanceId: string
   /**
-   * 节点CVM实例Id列表
+   * <p>节点CVM实例Id列表</p>
    */
   CvmInstanceIds: Array<string>
   /**
-   * 查询云盘的过滤条件
+   * <p>查询云盘的过滤条件</p>
    */
   Filters?: Array<Filters>
   /**
-   * 模糊搜索
+   * <p>模糊搜索</p>
    */
   InnerSearch?: string
   /**
-   * 每页返回数量，默认值为100，最大值为100。
+   * <p>每页返回数量，默认值为100，最大值为100。</p>
    */
   Limit?: number
   /**
-   * 数据偏移值
+   * <p>数据偏移值</p>
    */
   Offset?: number
   /**
-   * 场景值：
-ModifyDiskExtraPerformance ：调整数据盘额外性能
+   * <p>场景值：<br>ModifyDiskExtraPerformance ：调整数据盘额外性能</p>
    */
   Scene?: string
 }
@@ -7928,6 +7963,10 @@ export interface DescribeNodeSpecRequest {
    * <p>计算资源id</p>
    */
   ComputeResourceId?: string
+  /**
+   * <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+   */
+  NativeNodeType?: string
 }
 
 /**
@@ -8304,7 +8343,7 @@ export interface MetricTags {
  */
 export interface TerminateClusterNodesResponse {
   /**
-   * 缩容流程ID。
+   * <p>缩容流程ID。</p>
    */
   FlowId?: number
   /**
@@ -8577,22 +8616,26 @@ export interface DescribeGroupsSTDResponse {
  */
 export interface DescribeNodeDataDisksResponse {
   /**
-   * 总数量
+   * <p>总数量</p>
    */
   TotalCount?: number
   /**
-   * 云盘列表
+   * <p>云盘列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   CBSList?: Array<CBSInstance>
   /**
-   * 云盘最大容量
+   * <p>云盘最大容量</p>
    */
   MaxSize?: number
   /**
-   * 云硬盘最大额外性能值
+   * <p>云硬盘最大额外性能值</p>
    */
   MaxThroughputPerformance?: number
+  /**
+   * <p>云硬盘可调整额外性能的范围</p>
+   */
+  ExtraPerformanceRange?: Array<number | bigint>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -8936,55 +8979,55 @@ export interface ServiceProcessFunctionInfo {
  */
 export interface PreExecuteFileSettings {
   /**
-   * 脚本在COS上路径，已废弃
+   * <p>脚本在COS上路径，已废弃</p>
    */
   Path?: string
   /**
-   * 执行脚本参数
+   * <p>执行脚本参数</p>
    */
   Args?: Array<string>
   /**
-   * COS的Bucket名称，已废弃
+   * <p>COS的Bucket名称，已废弃</p>
    */
   Bucket?: string
   /**
-   * COS的Region名称，已废弃
+   * <p>COS的Region名称，已废弃</p>
    */
   Region?: string
   /**
-   * COS的Domain数据，已废弃
+   * <p>COS的Domain数据，已废弃</p>
    */
   Domain?: string
   /**
-   * 执行顺序
+   * <p>执行顺序</p>
    */
   RunOrder?: number
   /**
-   * resourceAfter 或 clusterAfter
+   * <p>resourceAfter 或 clusterAfter</p>
    */
   WhenRun?: string
   /**
-   * 脚本文件名，已废弃
+   * <p>脚本文件名，已废弃</p>
    */
   CosFileName?: string
   /**
-   * 脚本的cos地址
+   * <p>脚本的cos地址</p>
    */
   CosFileURI?: string
   /**
-   * cos的SecretId
+   * <p>cos的SecretId</p>
    */
   CosSecretId?: string
   /**
-   * Cos的SecretKey
+   * <p>Cos的SecretKey</p>
    */
   CosSecretKey?: string
   /**
-   * cos的appid，已废弃
+   * <p>cos的appid，已废弃</p>
    */
   AppId?: string
   /**
-   * 备注
+   * <p>备注</p>
    */
   Remark?: string
 }
@@ -9843,6 +9886,10 @@ export interface ScaleOutInstanceRequest {
    * <p>分区置放群组分区</p>
    */
   PartitionNumber?: number
+  /**
+   * <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+   */
+  NodeType?: string
 }
 
 /**
@@ -11317,6 +11364,32 @@ export interface PodNewParameter {
   }
    */
   Parameter: string
+}
+
+/**
+ * AddShellScriptTask请求参数结构体
+ */
+export interface AddShellScriptTaskRequest {
+  /**
+   * <p>集群实例ID</p>
+   */
+  InstanceId: string
+  /**
+   * <p>执行脚本的节点UUID列表</p>
+   */
+  HostUUIDList: Array<string>
+  /**
+   * <p>任务名</p>
+   */
+  CustomTaskName: string
+  /**
+   * <p>脚本描述信息</p>
+   */
+  ShellFileList: Array<PreExecuteFileSettings>
+  /**
+   * <p>单节点的任务超时时间</p>
+   */
+  TimeOut?: number
 }
 
 /**
@@ -13352,6 +13425,38 @@ export interface NodeHardwareInfo {
    * <p>所在节点组名称</p>
    */
   NodeGroupName?: string
+  /**
+   * <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+   */
+  NodeType?: string
+  /**
+   * <p>镜像ID</p>
+   */
+  ImageId?: string
+  /**
+   * <p>镜像名称</p>
+   */
+  ImageName?: string
+  /**
+   * <p>驱动版本</p>
+   */
+  GpuDriverVersion?: string
+  /**
+   * <p>CUDA版本</p>
+   */
+  CUDAVersion?: string
+  /**
+   * <p>CUDNN版本</p>
+   */
+  CUDNNVersion?: string
+  /**
+   * <p>实例规格</p>
+   */
+  InstanceType?: string
+  /**
+   * <p>是否已安装EMR Agent</p>
+   */
+  AgentInstalled?: boolean
 }
 
 /**
@@ -13373,31 +13478,29 @@ export interface ServiceBasicRestartInfo {
  */
 export interface TerminateClusterNodesRequest {
   /**
-   * 实例ID
+   * <p>实例ID</p>
    */
   InstanceId: string
   /**
-   * 销毁资源列表
+   * <p>销毁资源列表</p>
    */
   CvmInstanceIds: Array<string>
   /**
-   * 销毁节点类型取值范围：
-  <li>MASTER</li>
-  <li>TASK</li>
-  <li>CORE</li>
-  <li>ROUTER</li>
+   * <p>销毁节点类型取值范围：<br>  <li>MASTER</li><br>  <li>TASK</li><br>  <li>CORE</li><br>  <li>ROUTER</li></p>
    */
   NodeFlag: string
   /**
-   * 优雅缩容开关
-  <li>true:开启</li>
-  <li>false:不开启</li>
+   * <p>优雅缩容开关<br>  <li>true:开启</li><br>  <li>false:不开启</li></p>
    */
   GraceDownFlag?: boolean
   /**
-   * 优雅缩容等待时间,时间范围60到1800  单位秒
+   * <p>优雅缩容等待时间,时间范围60到1800  单位秒</p>
    */
   GraceDownTime?: number
+  /**
+   * <p>节点缩容前脚本</p>
+   */
+  PreScaleInScriptConfig?: PreScaleInScriptConfig
 }
 
 /**

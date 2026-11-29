@@ -135,6 +135,11 @@ export interface AgentItem {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AccountId?: string
+  /**
+   * 记忆开关。仅本企业自建的 Agent 下发，推送给本企业的 Agent 不下发；字段缺失 = 状态未知，不得当作关闭
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MemoryEnabled?: boolean
 }
 
 /**
@@ -1068,6 +1073,10 @@ export interface CreateAgentRequest {
    * 绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符
    */
   AccountId?: string
+  /**
+   *
+   */
+  MemoryEnabled?: boolean
 }
 
 /**
@@ -1313,7 +1322,7 @@ export interface DescribeAgentListRequest {
    */
   Limit?: number
   /**
-   * 过滤条件数组，多个 Filter 之间为 AND 关系，同一 Filter 内多个 Values 为 OR 关系
+   * 过滤条件数组，多个 Filter 之间为 AND 关系，同一 Filter 内多个 Values 为 OR 关系。新增可取的 Name=MemoryEnabled：取值 true / false（不区分大小写，也接受 1 / 0），缺省不过滤；无法识别的值返回 InvalidParameterValue.InvalidMemoryEnabled，不会静默当作不过滤；false 包含功能上线前创建的存量 Agent
    */
   Filters?: Array<Filter>
   /**

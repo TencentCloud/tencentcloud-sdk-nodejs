@@ -268,9 +268,9 @@ it("live.v20180801.DeleteLiveAvatarCloneFigure", async function () {
     }
 })
 
-it("live.v20180801.AddCasterInputInfo", async function () {
+it("live.v20180801.DeleteLiveTranscodeTemplate", async function () {
     try {
-       const data = await client.AddCasterInputInfo({})
+       const data = await client.DeleteLiveTranscodeTemplate({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -318,9 +318,9 @@ it("live.v20180801.DescribeStreamPackageOutputStatistics", async function () {
     }
 })
 
-it("live.v20180801.DeleteLiveSmartEraseRule", async function () {
+it("live.v20180801.DeleteLiveWatermarkRule", async function () {
     try {
-       const data = await client.DeleteLiveSmartEraseRule({})
+       const data = await client.DeleteLiveWatermarkRule({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -331,6 +331,16 @@ it("live.v20180801.DeleteLiveSmartEraseRule", async function () {
 it("live.v20180801.ModifyLiveDomainReferer", async function () {
     try {
        const data = await client.ModifyLiveDomainReferer({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("live.v20180801.CreateCustomDictTemplate", async function () {
+    try {
+       const data = await client.CreateCustomDictTemplate({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -391,6 +401,16 @@ it("live.v20180801.DeleteLiveSmartEraseTemplate", async function () {
 it("live.v20180801.DeleteAuditTemplate", async function () {
     try {
        const data = await client.DeleteAuditTemplate({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("live.v20180801.ModifySubtitleTemplate", async function () {
+    try {
+       const data = await client.ModifySubtitleTemplate({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -461,6 +481,16 @@ it("live.v20180801.CreateAuditTemplate", async function () {
 it("live.v20180801.ModifyLivePlayAuthKey", async function () {
     try {
        const data = await client.ModifyLivePlayAuthKey({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("live.v20180801.DescribeSubtitleTemplate", async function () {
+    try {
+       const data = await client.DescribeSubtitleTemplate({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -568,9 +598,9 @@ it("live.v20180801.DeleteCasterLayoutInfo", async function () {
     }
 })
 
-it("live.v20180801.DeleteLiveWatermarkRule", async function () {
+it("live.v20180801.DeleteLiveSmartEraseRule", async function () {
     try {
-       const data = await client.DeleteLiveWatermarkRule({})
+       const data = await client.DeleteLiveSmartEraseRule({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1068,6 +1098,16 @@ it("live.v20180801.DescribeAvatarEditingLive", async function () {
     }
 })
 
+it("live.v20180801.DescribeSubtitleTemplates", async function () {
+    try {
+       const data = await client.DescribeSubtitleTemplates({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("live.v20180801.ModifyLiveDomainCertBindings", async function () {
     try {
        const data = await client.ModifyLiveDomainCertBindings({})
@@ -1328,9 +1368,9 @@ it("live.v20180801.CreateCaster", async function () {
     }
 })
 
-it("live.v20180801.DeleteLiveTranscodeTemplate", async function () {
+it("live.v20180801.AddCasterInputInfo", async function () {
     try {
-       const data = await client.DeleteLiveTranscodeTemplate({})
+       const data = await client.AddCasterInputInfo({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1461,6 +1501,16 @@ it("live.v20180801.DescribeAIGCTaskStatus", async function () {
 it("live.v20180801.DeleteCaster", async function () {
     try {
        const data = await client.DeleteCaster({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("live.v20180801.SendTemporaryScriptToAvatarRoom", async function () {
+    try {
+       const data = await client.SendTemporaryScriptToAvatarRoom({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -2028,6 +2078,16 @@ it("live.v20180801.DeleteAuditKeywordLib", async function () {
     }
 })
 
+it("live.v20180801.DescribeCustomDictTemplates", async function () {
+    try {
+       const data = await client.DescribeCustomDictTemplates({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("live.v20180801.DescribeLiveCallbackRules", async function () {
     try {
        const data = await client.DescribeLiveCallbackRules({})
@@ -2388,9 +2448,9 @@ it("live.v20180801.ModifyLiveStreamMonitor", async function () {
     }
 })
 
-it("live.v20180801.SendTemporaryScriptToAvatarRoom", async function () {
+it("live.v20180801.CreateSubtitleTemplate", async function () {
     try {
-       const data = await client.SendTemporaryScriptToAvatarRoom({})
+       const data = await client.CreateSubtitleTemplate({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -2598,6 +2658,16 @@ it("live.v20180801.DescribeCaster", async function () {
     }
 })
 
+it("live.v20180801.DescribeCustomDictTemplate", async function () {
+    try {
+       const data = await client.DescribeCustomDictTemplate({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("live.v20180801.DescribeOriginWhiteIpList", async function () {
     try {
        const data = await client.DescribeOriginWhiteIpList({})
@@ -2671,6 +2741,16 @@ it("live.v20180801.DescribeLiveStreamPushInfoList", async function () {
 it("live.v20180801.StartLivePadStream", async function () {
     try {
        const data = await client.StartLivePadStream({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("live.v20180801.ModifyCustomDictTemplate", async function () {
+    try {
+       const data = await client.ModifyCustomDictTemplate({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

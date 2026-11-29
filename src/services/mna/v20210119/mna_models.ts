@@ -647,6 +647,14 @@ export interface DeviceBaseInfo {
    * <p>可接入地域列表。</p>
    */
   AllowedRegions?: Array<string>
+  /**
+   * <p>设备生效的可接入自有网关集群 ID 列表（已按「分组优先」计算）</p>
+   */
+  AllowedClusterIds?: Array<string>
+  /**
+   * <p>生效配置来源：Device=设备自身配置；Group=所属分组配置；非客户自有网关设备为空串</p>
+   */
+  AccessClustersSource?: string
 }
 
 /**
@@ -1298,29 +1306,37 @@ export interface DeleteCustomerGatewayClusterRequest {
  */
 export interface GroupInfo {
   /**
-   * 分组ID
+   * <p>分组ID</p>
    */
   GroupId?: string
   /**
-   * 分组名
+   * <p>分组名</p>
    */
   GroupName?: string
   /**
-   * 分组创建的时间，单位：ms
+   * <p>分组创建的时间，单位：ms</p>
    */
   CreateTime?: string
   /**
-   * 分组更新的时间，单位：ms
+   * <p>分组更新的时间，单位：ms</p>
    */
   UpdateTime?: string
   /**
-   * 分组描述
+   * <p>分组描述</p>
    */
   Description?: string
   /**
-   * 分组中的设备数量
+   * <p>分组中的设备数量</p>
    */
   DeviceNum?: number
+  /**
+   * <p>分组是否已配置可接入集群。</p><p>枚举值：</p><ul><li>0： 未配置</li><li>1： 已配置</li></ul><p>「未配置」与「已配置为空」两种状态下 AllowedClusterIds 均为空列表，需以本字段区分</p>
+   */
+  AccessClustersConfigured?: number
+  /**
+   * <p>分组配置的可接入自有网关集群 ID 列表；未配置或已配置为空均返回空列表</p>
+   */
+  AllowedClusterIds?: Array<string>
 }
 
 /**
@@ -1459,6 +1475,14 @@ export interface GatewayClusterInfo {
    * <p>网关列表。</p>
    */
   GatewayList?: Array<GatewayInfo>
+  /**
+   * <p>集群是否被禁用0：正常，1:禁用</p>
+   */
+  ManualIsolated?: number
+  /**
+   * <p>集群是否可用</p><p>枚举值：</p><ul><li>0： 可用</li><li>1： 不可用</li></ul>
+   */
+  Available?: number
 }
 
 /**

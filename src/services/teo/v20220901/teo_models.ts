@@ -356,6 +356,48 @@ export interface IPReputation {
 }
 
 /**
+ * 推理探针。
+ */
+export interface InferenceProbe {
+  /**
+   * <p>探针检查类型。</p><p>枚举值：</p><ul><li>HTTPGet： HTTP GET 方式检查；</li><li>TCPSocket： TCP 套接字方式检查；</li><li>GRPC： GRPC 方式检查。</li></ul><p>默认值：HTTPGet</p>
+   */
+  ProbeType: string
+  /**
+   * <p>HTTP GET 请求检查配置。</p><p>入参限制：<code>ProbeType</code> 取值为 <code>HTTPGet</code> 时必填。</p><p> 探测    HTTP 响应状态码大于等于 200 且小于 400 时判定为健康。</p>
+   */
+  HTTPGet?: InferenceProbeHTTPGetConfig
+  /**
+   * <p>TCP 套接字检查配置。</p><p>入参限制：<code>ProbeType</code> 取值为 <code>TCPSocket</code> 时必填。</p><p>探测成功建立 TCP 连接即视为健康。</p>
+   */
+  TCPSocket?: InferenceProbeTCPSocketConfig
+  /**
+   * <p>GRPC 检查配置。</p><p>入参限制：<code>ProbeType</code> 取值为 <code>GRPC</code> 时必填。</p><p>调用 gRPC 健康检查接口，响应的 <code>status</code> 为 <code>SERVING</code> 视为健康。</p>
+   */
+  GRPC?: InferenceProbeGRPCConfig
+  /**
+   * <p>初始延迟时间。</p><p>取值范围：[0, 600]</p><p>单位：秒</p><p>默认值：0</p>
+   */
+  InitialDelaySeconds?: number
+  /**
+   * <p>探测时间间隔。</p><p>取值范围：[1, 120]</p><p>单位：秒</p><p>默认值：10</p>
+   */
+  PeriodSeconds?: number
+  /**
+   * <p>探测超时时间</p><p>取值范围：[1, 120]</p><p>单位：秒</p><p>默认值：1</p>
+   */
+  TimeoutSeconds?: number
+  /**
+   * <p>探测成功阈值。</p><p>取值范围：[1, 120]</p><p>单位：次</p><p>默认值：1</p><p>启动探针和存活探针取值固定为 1 。</p>
+   */
+  SuccessThreshold?: number
+  /**
+   * <p>探测失败阈值。</p><p>取值范围：[1, 120]</p><p>单位：次</p><p>默认值：3</p>
+   */
+  FailureThreshold?: number
+}
+
+/**
  * CreateSecurityAPIService请求参数结构体
  */
 export interface CreateSecurityAPIServiceRequest {
@@ -1156,7 +1198,7 @@ export interface CreateInferenceServiceRequest {
    */
   Name: string
   /**
-   * <p>模型服务需要监听的端口。仅支持 1-65535 之间的整数。</p>
+   * <p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>
    */
   ListenPort: number
   /**
@@ -1611,6 +1653,16 @@ export interface EdgeKVGetRequest {
    * 键名列表。数组长度上限为 20。每个键名不能为空，长度为 1-512 个字符，支持合法 UTF-8 字符。查询单个键时传入包含一个元素的数组。
    */
   Keys: Array<string>
+}
+
+/**
+ * 推理探针 TCP 套接字检查配置。
+ */
+export interface InferenceProbeTCPSocketConfig {
+  /**
+   * <p>TCP 套接字探测端口。</p><p>默认值：0</p><p>若不填充或填充 <code>0</code> 时，则跟随服务 <code>ListenPort</code>；若填充，端口有效取值范围：<code>[1024, 9999]</code>。</p>
+   */
+  Port?: number
 }
 
 /**
@@ -6024,117 +6076,117 @@ export interface DescribeSecurityIPGroupRequest {
  */
 export interface ZoneConfig {
   /**
-   * 智能加速配置。
+   * <p>智能加速配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   SmartRouting?: SmartRoutingParameters
   /**
-   * 缓存过期时间配置。
+   * <p>缓存过期时间配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Cache?: CacheConfigParameters
   /**
-   * 浏览器缓存配置。
+   * <p>浏览器缓存配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   MaxAge?: MaxAgeParameters
   /**
-   * 节点缓存键配置。
+   * <p>节点缓存键配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   CacheKey?: CacheKeyConfigParameters
   /**
-   * 缓存预刷新配置。
+   * <p>缓存预刷新配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   CachePrefresh?: CachePrefreshParameters
   /**
-   * 离线缓存配置。
+   * <p>离线缓存配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   OfflineCache?: OfflineCacheParameters
   /**
-   * 智能压缩配置。
+   * <p>智能压缩配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Compression?: CompressionParameters
   /**
-   * 访问协议强制 HTTPS 跳转配置。
+   * <p>访问协议强制 HTTPS 跳转配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ForceRedirectHTTPS?: ForceRedirectHTTPSParameters
   /**
-   * HSTS 相关配置。
+   * <p>HSTS 相关配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   HSTS?: HSTSParameters
   /**
-   * TLS 相关配置。
+   * <p>TLS 相关配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TLSConfig?: TLSConfigParameters
   /**
-   * OCSP 装订配置。
+   * <p>OCSP 装订配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   OCSPStapling?: OCSPStaplingParameters
   /**
-   * HTTP2 相关配置。
+   * <p>HTTP2 相关配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   HTTP2?: HTTP2Parameters
   /**
-   * QUIC 访问配置。
+   * <p>QUIC 访问配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   QUIC?: QUICParameters
   /**
-   * HTTP2 回源配置。
+   * <p>HTTP2 回源配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   UpstreamHTTP2?: UpstreamHTTP2Parameters
   /**
-   * IPv6 访问配置。
+   * <p>IPv6 访问配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   IPv6?: IPv6Parameters
   /**
-   * WebSocket 配置。
+   * <p>WebSocket 配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   WebSocket?: WebSocketParameters
   /**
-   * POST 请求传输配置。
+   * <p>POST 请求传输配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   PostMaxSize?: PostMaxSizeParameters
   /**
-   * 客户端 IP 回源请求头配置。
+   * <p>客户端 IP 回源请求头配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ClientIPHeader?: ClientIPHeaderParameters
   /**
-   * 回源时是否携带客户端 IP 所属地域信息的配置。
+   * <p>回源时是否携带客户端 IP 所属地域信息的配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ClientIPCountry?: ClientIPCountryParameters
   /**
-   * gRPC 协议支持配置。
+   * <p>gRPC 协议支持配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Grpc?: GrpcParameters
   /**
-   * 网络错误日志记录配置。
+   * <p>网络错误日志记录配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   NetworkErrorLogging?: NetworkErrorLoggingParameters
   /**
-   * 中国大陆加速优化配置。
+   * <p>中国大陆加速优化配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AccelerateMainland?: AccelerateMainlandParameters
   /**
-   * 标准 Debug 配置。
+   * <p>标准 Debug 配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   StandardDebug?: StandardDebugParameters
@@ -7354,7 +7406,7 @@ export interface ModifyInferenceServiceRequest {
    */
   ServiceId: string
   /**
-   * <p>模型服务需要监听的端口。仅支持 1-65535 之间的整数。</p>
+   * <p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>
    */
   ListenPort?: number
   /**
@@ -8941,33 +8993,17 @@ export interface DescribeZoneCustomVariablesRequest {
 }
 
 /**
- * ModifyCustomErrorPage请求参数结构体
+ * 推理探针 gRPC 检查配置。
  */
-export interface ModifyCustomErrorPageRequest {
+export interface InferenceProbeGRPCConfig {
   /**
-   * <p>自定义响应页面 ID。</p>
+   * <p>探测端口</p><p>默认值：0</p><p>若不填充或填充 <code>0</code> 时，则跟随服务 <code>ListenPort</code>；若填充，端口有效取值范围：<code>[1024, 9999]</code>。</p>
    */
-  PageId: string
+  Port?: number
   /**
-   * <p>站点 ID。</p>
+   * <p>探测服务名称。</p><p>入参限制：最大长度为 256 个字符。</p><p>如果未填充，则使用 gRPC 定义的默认行为。</p>
    */
-  ZoneId: string
-  /**
-   * <p>自定义响应页面名称，名称为 2 - 60 个字符。</p>
-   */
-  Name?: string
-  /**
-   * <p>自定义响应页面描述，描述内容不超过 60 个字符。</p>
-   */
-  Description?: string
-  /**
-   * <p>自定义响应页面类型，取值有：</p><ul><li>text/html</li><li>application/json</li><li>plain/text</li><li>text/xml</li><li>text/css</li><li>text/javascript</li><li>application/javascript</li><li>text/markdown</li></ul>
-   */
-  ContentType?: string
-  /**
-   * <p>自定义响应页面内容。内容不超过 16KB。</p>
-   */
-  Content?: string
+  Service?: string
 }
 
 /**
@@ -9391,6 +9427,20 @@ export interface DescribeSecurityAPIServiceResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 推理探针 HTTP GET 请求配置。
+ */
+export interface InferenceProbeHTTPGetConfig {
+  /**
+   * <p>HTTP 探测路径。</p><p>参数格式：必须以 <code>/</code> 开头，最大长度 256 个字符。</p><p>默认值：<code>/health</code></p>
+   */
+  Path?: string
+  /**
+   * <p>HTTP 探测端口。</p><p>若不填充或填充 <code>0</code> 时，则跟随服务 <code>ListenPort</code>；若填充，端口有效取值范围：<code>[1024, 9999]</code>。</p>
+   */
+  Port?: number
 }
 
 /**
@@ -10646,6 +10696,36 @@ export interface AccountProtectionSettings {
 }
 
 /**
+ * ModifyCustomErrorPage请求参数结构体
+ */
+export interface ModifyCustomErrorPageRequest {
+  /**
+   * <p>自定义响应页面 ID。</p>
+   */
+  PageId: string
+  /**
+   * <p>站点 ID。</p>
+   */
+  ZoneId: string
+  /**
+   * <p>自定义响应页面名称，名称为 2 - 60 个字符。</p>
+   */
+  Name?: string
+  /**
+   * <p>自定义响应页面描述，描述内容不超过 60 个字符。</p>
+   */
+  Description?: string
+  /**
+   * <p>自定义响应页面类型，取值有：</p><ul><li>text/html</li><li>application/json</li><li>plain/text</li><li>text/xml</li><li>text/css</li><li>text/javascript</li><li>application/javascript</li><li>text/markdown</li></ul>
+   */
+  ContentType?: string
+  /**
+   * <p>自定义响应页面内容。内容不超过 16KB。</p>
+   */
+  Content?: string
+}
+
+/**
  * ModifyOriginACL返回参数结构体
  */
 export interface ModifyOriginACLResponse {
@@ -10685,6 +10765,10 @@ export interface InferenceContainerConfigForModify {
    * <p>容器运行时的环境变量。最多支持 50 个变量。</p>
    */
   EnvironmentVariables?: Array<InferenceEnvironmentVariable>
+  /**
+   * <p>容器健康检查配置。</p>
+   */
+  HealthCheckConfig?: InferenceHealthCheckConfig
 }
 
 /**
@@ -14274,6 +14358,24 @@ export interface ExceptUserRuleScope {
    * 跳过具体字段不去扫描的例外规则详情。如果为null，默认使用历史配置。
    */
   SkipConditions?: Array<SkipCondition>
+}
+
+/**
+ * 边缘推理健康检查配置。
+ */
+export interface InferenceHealthCheckConfig {
+  /**
+   * <p>启动探针。</p><p>若不填充，则不配置启动探针检查。</p>
+   */
+  StartupProbe?: InferenceProbe
+  /**
+   * <p>存活探针。</p><p>若不填充，则不配置存活探针检查。</p>
+   */
+  LivenessProbe?: InferenceProbe
+  /**
+   * <p>就绪探针。</p><p>若不填充，则不配置就绪探针检查。</p>
+   */
+  ReadinessProbe?: InferenceProbe
 }
 
 /**
@@ -18054,6 +18156,10 @@ export interface InferenceContainerConfig {
    * <p>容器运行时的环境变量。最多支持 50 个变量。</p>
    */
   EnvironmentVariables?: Array<InferenceEnvironmentVariable>
+  /**
+   * <p>容器健康检查配置。</p>
+   */
+  HealthCheckConfig?: InferenceHealthCheckConfig
 }
 
 /**
@@ -19785,55 +19891,59 @@ export interface DetectLengthLimitCondition {
  */
 export interface InferenceService {
   /**
-   * 推理服务 ID。
+   * <p>推理服务 ID。</p>
    */
   ServiceId?: string
   /**
-   * 推理服务的名称。
+   * <p>推理服务的名称。</p>
    */
   Name?: string
   /**
-   * 描述信息。
+   * <p>描述信息。</p>
    */
   Description?: string
   /**
-   * 模型服务需要监听的端口。仅支持 1-65535 之间的整数。
+   * <p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>
    */
   ListenPort?: number
   /**
-   * 推理服务的请求路径列表。最多支持 20 个路径。
+   * <p>推理服务的请求路径列表。最多支持 20 个路径。</p>
    */
   RequestPaths?: Array<string>
   /**
-   * 推理服务的容器配置。
+   * <p>推理服务的容器配置。</p>
    */
   Containers?: Array<InferenceContainerConfig>
   /**
-   * 推理服务的资源配置。
+   * <p>推理服务的资源配置。</p>
    */
   ResourceConfig?: InferenceResourceConfig
   /**
-   * 推理服务状态，包含以下几种状态：<li>Deploying：部署中；</li><li>Running：运行中；</li><li>Stopping：停止中；</li><li>Stopped：已停止；</li><li>Exception：异常；</li><li>Banned：被封禁。</li>
+   * <p>推理服务亲和性配置。</p>
+   */
+  AffinityConfig?: InferenceAffinityConfig
+  /**
+   * <p>推理服务状态，包含以下几种状态：<li>Deploying：部署中；</li><li>Running：运行中；</li><li>Stopping：停止中；</li><li>Stopped：已停止；</li><li>Exception：异常；</li><li>Banned：被封禁。</li></p>
    */
   Status?: string
   /**
-   * 伸缩状态。取值有：<li>Normal：稳定运行，无进行中的伸缩操作；</li><li>ScalingOut：扩容中；</li><li>ScalingIn：缩容中。</li>
+   * <p>伸缩状态。取值有：<li>Normal：稳定运行，无进行中的伸缩操作；</li><li>ScalingOut：扩容中；</li><li>ScalingIn：缩容中。</li></p>
    */
   ScalingStatus?: string
   /**
-   * 当前运行中的实例数量。
+   * <p>当前运行中的实例数量。</p>
    */
   CurrentInstanceCount?: number
   /**
-   * 推理访问地址，可通过链接访问底层模型进行推理。
+   * <p>推理访问地址，可通过链接访问底层模型进行推理。</p>
    */
   InferenceURL?: string
   /**
-   * 创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+   * <p>创建时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
    */
   CreateTime?: string
   /**
-   * 最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+   * <p>最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
    */
   UpdateTime?: string
 }

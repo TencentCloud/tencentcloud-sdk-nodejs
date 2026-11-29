@@ -684,6 +684,20 @@ export interface StopPublishCdnStreamResponse {
 }
 
 /**
+ * VoiceDesign返回参数结构体
+ */
+export interface VoiceDesignResponse {
+  /**
+   * <p>音色预览</p>
+   */
+  PreviewVoices?: Array<PreviewVoiceItem>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 云端切片的控制参数。
  */
 export interface SliceParams {
@@ -3676,6 +3690,36 @@ export interface StartStreamIngestRequest {
    * 播放任务处于空闲状态的最大时长（秒）, 不填时任务会自适应销毁，可取[0, 600]，空闲状态超过设置的 IdleTimeout 后，该播放任务会自动销毁
    */
   IdleTimeout?: number
+}
+
+/**
+ * VoiceDesign请求参数结构体
+ */
+export interface VoiceDesignRequest {
+  /**
+   * <p>TRTC的SdkAppId</p>
+   */
+  SdkAppId: number
+  /**
+   * <p>音色名字</p>
+   */
+  VoiceName: string
+  /**
+   * <p>音色描述</p>
+   */
+  Prompt: string
+  /**
+   * <p>试听文本</p>
+   */
+  PreviewText: string
+  /**
+   * <p>音色设计模型，目前仅支持flow_01_ex，请传入flow_01_ex</p>
+   */
+  Model?: string
+  /**
+   * <p>拓展参数</p>
+   */
+  ExtraParams?: string
 }
 
 /**
@@ -7500,6 +7544,20 @@ export interface DescribeAITranscriptionResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 试听声音信息
+ */
+export interface PreviewVoiceItem {
+  /**
+   * <p>音色id</p>
+   */
+  VoiceId?: string
+  /**
+   * <p>试听音频url</p>
+   */
+  PreviewAudio?: string
 }
 
 /**

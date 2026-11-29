@@ -43,6 +43,7 @@ import {
   VoiceCloneRequest,
   VoiceConversationInvokeTTS,
   StopPublishCdnStreamResponse,
+  VoiceDesignResponse,
   SliceParams,
   DescribeUserEventRequest,
   DeleteCloudModerationRequest,
@@ -174,6 +175,7 @@ import {
   TransparentData,
   DescribeRelayUsageResponse,
   StartStreamIngestRequest,
+  VoiceDesignRequest,
   TextToSpeechSSEResponse,
   DescribeRecordingUsageResponse,
   McuPassThrough,
@@ -342,6 +344,7 @@ import {
   DescribeCloudModerationRequest,
   PublishCdnParams,
   DescribeAITranscriptionResponse,
+  PreviewVoiceItem,
   ServerPushText,
   McuWaterMarkParams,
   AbnormalExperience,
@@ -1533,6 +1536,16 @@ TranscriptionMode为0时，需要保证一个房间内只发起一个任务，�
     cb?: (error: string, rep: UpdateVoicePrintResponse) => void
   ): Promise<UpdateVoicePrintResponse> {
     return this.request("UpdateVoicePrint", req, cb)
+  }
+
+  /**
+   * 声音设计
+   */
+  async VoiceDesign(
+    req: VoiceDesignRequest,
+    cb?: (error: string, rep: VoiceDesignResponse) => void
+  ): Promise<VoiceDesignResponse> {
+    return this.request("VoiceDesign", req, cb)
   }
 
   /**

@@ -50,6 +50,7 @@ import {
   CFSVolume,
   DescribeInspectionTaskResultRequest,
   InquiryPriceCreateInstanceResponse,
+  PreScaleInScriptConfig,
   DescribeHDFSStorageInfoRequest,
   LoadAutoScaleStrategy,
   DescribeMetaDBInfoResponse,
@@ -194,6 +195,7 @@ import {
   DescribeNodeResourceConfigFastResponse,
   DescribeInsightListResponse,
   DescribeAutoScaleRecordsResponse,
+  AddShellScriptTaskResponse,
   TkeLabel,
   GroupGlobalConfs,
   DescribeInspectionTaskResultResponse,
@@ -386,6 +388,7 @@ import {
   DeleteNodeResourceConfigResponse,
   ConvertPreToPostClusterResponse,
   PodNewParameter,
+  AddShellScriptTaskRequest,
   ModifyResourcesTagsResponse,
   ScaleOutServiceConfGroupsInfo,
   SetNodeResourceConfigDefaultRequest,
@@ -1129,6 +1132,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: ModifySLInstanceBasicResponse) => void
   ): Promise<ModifySLInstanceBasicResponse> {
     return this.request("ModifySLInstanceBasic", req, cb)
+  }
+
+  /**
+   * 生成集群脚本任务
+   */
+  async AddShellScriptTask(
+    req: AddShellScriptTaskRequest,
+    cb?: (error: string, rep: AddShellScriptTaskResponse) => void
+  ): Promise<AddShellScriptTaskResponse> {
+    return this.request("AddShellScriptTask", req, cb)
   }
 
   /**

@@ -18,6 +18,16 @@ const client = new tencentcloud.databuddy.v20260715.Client({
 })
 describe("databuddy.v20260715.test.js", function () {
 
+it("databuddy.v20260715.DeleteTags", async function () {
+    try {
+       const data = await client.DeleteTags({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("databuddy.v20260715.AddConsoleUsers", async function () {
     try {
        const data = await client.AddConsoleUsers({})
@@ -28,9 +38,9 @@ it("databuddy.v20260715.AddConsoleUsers", async function () {
     }
 })
 
-it("databuddy.v20260715.UpdateModel", async function () {
+it("databuddy.v20260715.UpdateTags", async function () {
     try {
-       const data = await client.UpdateModel({})
+       const data = await client.UpdateTags({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -38,9 +48,29 @@ it("databuddy.v20260715.UpdateModel", async function () {
     }
 })
 
-it("databuddy.v20260715.ListConsoleGroups", async function () {
+it("databuddy.v20260715.DeleteFolder", async function () {
     try {
-       const data = await client.ListConsoleGroups({})
+       const data = await client.DeleteFolder({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.DeleteQuery", async function () {
+    try {
+       const data = await client.DeleteQuery({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.RemoveWorkspaceGroups", async function () {
+    try {
+       const data = await client.RemoveWorkspaceGroups({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -51,6 +81,16 @@ it("databuddy.v20260715.ListConsoleGroups", async function () {
 it("databuddy.v20260715.ListViews", async function () {
     try {
        const data = await client.ListViews({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.GetAnalysisSpace", async function () {
+    try {
+       const data = await client.GetAnalysisSpace({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -71,6 +111,16 @@ it("databuddy.v20260715.ListCatalogNames", async function () {
 it("databuddy.v20260715.GetSchema", async function () {
     try {
        const data = await client.GetSchema({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.ListReleasedQueries", async function () {
+    try {
+       const data = await client.ListReleasedQueries({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -148,6 +198,16 @@ it("databuddy.v20260715.ListWorkflowTaskRuns", async function () {
     }
 })
 
+it("databuddy.v20260715.ListQueryRuns", async function () {
+    try {
+       const data = await client.ListQueryRuns({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("databuddy.v20260715.ListCatalogs", async function () {
     try {
        const data = await client.ListCatalogs({})
@@ -158,9 +218,9 @@ it("databuddy.v20260715.ListCatalogs", async function () {
     }
 })
 
-it("databuddy.v20260715.DeleteFolder", async function () {
+it("databuddy.v20260715.ListEntityPermissionScopes", async function () {
     try {
-       const data = await client.DeleteFolder({})
+       const data = await client.ListEntityPermissionScopes({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -171,6 +231,16 @@ it("databuddy.v20260715.DeleteFolder", async function () {
 it("databuddy.v20260715.CreateModel", async function () {
     try {
        const data = await client.CreateModel({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.ListEntityPermissions", async function () {
+    try {
+       const data = await client.ListEntityPermissions({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -208,9 +278,9 @@ it("databuddy.v20260715.UpdateFile", async function () {
     }
 })
 
-it("databuddy.v20260715.DeleteModel", async function () {
+it("databuddy.v20260715.ListQueries", async function () {
     try {
-       const data = await client.DeleteModel({})
+       const data = await client.ListQueries({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -221,6 +291,16 @@ it("databuddy.v20260715.DeleteModel", async function () {
 it("databuddy.v20260715.ListWorkflowRuns", async function () {
     try {
        const data = await client.ListWorkflowRuns({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.GrantEntityPermission", async function () {
+    try {
+       const data = await client.GrantEntityPermission({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -251,6 +331,26 @@ it("databuddy.v20260715.GetWorkflowTaskRun", async function () {
 it("databuddy.v20260715.GetWorkspace", async function () {
     try {
        const data = await client.GetWorkspace({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.DeleteCompute", async function () {
+    try {
+       const data = await client.DeleteCompute({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.CreateCatalog", async function () {
+    try {
+       const data = await client.CreateCatalog({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -328,6 +428,16 @@ it("databuddy.v20260715.UpdateWorkspaceUsersRoles", async function () {
     }
 })
 
+it("databuddy.v20260715.DeleteModel", async function () {
+    try {
+       const data = await client.DeleteModel({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("databuddy.v20260715.UpdateFolder", async function () {
     try {
        const data = await client.UpdateFolder({})
@@ -368,9 +478,9 @@ it("databuddy.v20260715.UpdateLocation", async function () {
     }
 })
 
-it("databuddy.v20260715.CreateCatalog", async function () {
+it("databuddy.v20260715.GetQueryRun", async function () {
     try {
-       const data = await client.CreateCatalog({})
+       const data = await client.GetQueryRun({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -378,9 +488,9 @@ it("databuddy.v20260715.CreateCatalog", async function () {
     }
 })
 
-it("databuddy.v20260715.CreateWorkspaceRole", async function () {
+it("databuddy.v20260715.ListViewNames", async function () {
     try {
-       const data = await client.CreateWorkspaceRole({})
+       const data = await client.ListViewNames({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -418,6 +528,16 @@ it("databuddy.v20260715.ListTables", async function () {
     }
 })
 
+it("databuddy.v20260715.BatchAttachAssetTag", async function () {
+    try {
+       const data = await client.BatchAttachAssetTag({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("databuddy.v20260715.GetFileContent", async function () {
     try {
        const data = await client.GetFileContent({})
@@ -428,9 +548,9 @@ it("databuddy.v20260715.GetFileContent", async function () {
     }
 })
 
-it("databuddy.v20260715.DeleteView", async function () {
+it("databuddy.v20260715.GetQuery", async function () {
     try {
-       const data = await client.DeleteView({})
+       const data = await client.GetQuery({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -441,6 +561,16 @@ it("databuddy.v20260715.DeleteView", async function () {
 it("databuddy.v20260715.GetLocation", async function () {
     try {
        const data = await client.GetLocation({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.CreateAnalysisSpace", async function () {
+    try {
+       const data = await client.CreateAnalysisSpace({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -498,6 +628,16 @@ it("databuddy.v20260715.UpdateWorkspaceRole", async function () {
     }
 })
 
+it("databuddy.v20260715.DeleteScheduledTask", async function () {
+    try {
+       const data = await client.DeleteScheduledTask({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("databuddy.v20260715.UpdateCatalog", async function () {
     try {
        const data = await client.UpdateCatalog({})
@@ -528,9 +668,9 @@ it("databuddy.v20260715.DeleteWorkspace", async function () {
     }
 })
 
-it("databuddy.v20260715.UpdateWorkspaceUsersTags", async function () {
+it("databuddy.v20260715.UpdateWorkspaceGroupsTags", async function () {
     try {
-       const data = await client.UpdateWorkspaceUsersTags({})
+       const data = await client.UpdateWorkspaceGroupsTags({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -618,6 +758,16 @@ it("databuddy.v20260715.CreateExperiment", async function () {
     }
 })
 
+it("databuddy.v20260715.UpdateQuery", async function () {
+    try {
+       const data = await client.UpdateQuery({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("databuddy.v20260715.DeleteLocation", async function () {
     try {
        const data = await client.DeleteLocation({})
@@ -648,6 +798,26 @@ it("databuddy.v20260715.GetVolume", async function () {
     }
 })
 
+it("databuddy.v20260715.DeleteAnalysisSpace", async function () {
+    try {
+       const data = await client.DeleteAnalysisSpace({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.UpdateModel", async function () {
+    try {
+       const data = await client.UpdateModel({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("databuddy.v20260715.UpdateView", async function () {
     try {
        const data = await client.UpdateView({})
@@ -668,9 +838,19 @@ it("databuddy.v20260715.DeleteFile", async function () {
     }
 })
 
-it("databuddy.v20260715.RerunWorkflowRun", async function () {
+it("databuddy.v20260715.DeleteView", async function () {
     try {
-       const data = await client.RerunWorkflowRun({})
+       const data = await client.DeleteView({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.ListTags", async function () {
+    try {
+       const data = await client.ListTags({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -718,6 +898,16 @@ it("databuddy.v20260715.StopCompute", async function () {
     }
 })
 
+it("databuddy.v20260715.ListAnalysisSpaces", async function () {
+    try {
+       const data = await client.ListAnalysisSpaces({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("databuddy.v20260715.AddWorkspaceUsers", async function () {
     try {
        const data = await client.AddWorkspaceUsers({})
@@ -728,9 +918,19 @@ it("databuddy.v20260715.AddWorkspaceUsers", async function () {
     }
 })
 
-it("databuddy.v20260715.RemoveWorkspaceGroups", async function () {
+it("databuddy.v20260715.ListConsoleGroups", async function () {
     try {
-       const data = await client.RemoveWorkspaceGroups({})
+       const data = await client.ListConsoleGroups({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.CreateQuery", async function () {
+    try {
+       const data = await client.CreateQuery({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -798,6 +998,26 @@ it("databuddy.v20260715.ReadProductJson", async function () {
     }
 })
 
+it("databuddy.v20260715.RerunWorkflowRun", async function () {
+    try {
+       const data = await client.RerunWorkflowRun({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.RevokeEntityPermission", async function () {
+    try {
+       const data = await client.RevokeEntityPermission({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("databuddy.v20260715.DeleteWorkspaceRole", async function () {
     try {
        const data = await client.DeleteWorkspaceRole({})
@@ -818,9 +1038,9 @@ it("databuddy.v20260715.ListSchemaNames", async function () {
     }
 })
 
-it("databuddy.v20260715.UpdateWorkspaceGroupsTags", async function () {
+it("databuddy.v20260715.GetTags", async function () {
     try {
-       const data = await client.UpdateWorkspaceGroupsTags({})
+       const data = await client.GetTags({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -908,9 +1128,49 @@ it("databuddy.v20260715.GetView", async function () {
     }
 })
 
+it("databuddy.v20260715.GetAssetTags", async function () {
+    try {
+       const data = await client.GetAssetTags({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.ListEntityTypeMetas", async function () {
+    try {
+       const data = await client.ListEntityTypeMetas({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.UpdateWorkspaceUsersTags", async function () {
+    try {
+       const data = await client.UpdateWorkspaceUsersTags({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("databuddy.v20260715.ListFeatureTables", async function () {
     try {
        const data = await client.ListFeatureTables({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.CreateScheduledTask", async function () {
+    try {
+       const data = await client.CreateScheduledTask({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -928,9 +1188,29 @@ it("databuddy.v20260715.GetTables", async function () {
     }
 })
 
+it("databuddy.v20260715.UpdateScheduledTask", async function () {
+    try {
+       const data = await client.UpdateScheduledTask({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("databuddy.v20260715.CreateWorkspace", async function () {
     try {
        const data = await client.CreateWorkspace({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.UpdateEntityPermission", async function () {
+    try {
+       const data = await client.UpdateEntityPermission({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -978,9 +1258,9 @@ it("databuddy.v20260715.DeleteSchema", async function () {
     }
 })
 
-it("databuddy.v20260715.ListViewNames", async function () {
+it("databuddy.v20260715.CreateWorkspaceRole", async function () {
     try {
-       const data = await client.ListViewNames({})
+       const data = await client.CreateWorkspaceRole({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -991,6 +1271,16 @@ it("databuddy.v20260715.ListViewNames", async function () {
 it("databuddy.v20260715.RunWorkflow", async function () {
     try {
        const data = await client.RunWorkflow({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.UpdateAnalysisSpace", async function () {
+    try {
+       const data = await client.UpdateAnalysisSpace({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1011,6 +1301,16 @@ it("databuddy.v20260715.GetCatalog", async function () {
 it("databuddy.v20260715.GetSessionStatus", async function () {
     try {
        const data = await client.GetSessionStatus({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.CreateTags", async function () {
+    try {
+       const data = await client.CreateTags({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1048,9 +1348,29 @@ it("databuddy.v20260715.CreateFile", async function () {
     }
 })
 
+it("databuddy.v20260715.PublishQuery", async function () {
+    try {
+       const data = await client.PublishQuery({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("databuddy.v20260715.GetTable", async function () {
     try {
        const data = await client.GetTable({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.ListScheduledTaskLogs", async function () {
+    try {
+       const data = await client.ListScheduledTaskLogs({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

@@ -678,6 +678,16 @@ it("emr.v20190103.ModifySLInstanceBasic", async function () {
     }
 })
 
+it("emr.v20190103.AddShellScriptTask", async function () {
+    try {
+       const data = await client.AddShellScriptTask({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("emr.v20190103.DescribeDynamicInstanceList", async function () {
     try {
        const data = await client.DescribeDynamicInstanceList({})

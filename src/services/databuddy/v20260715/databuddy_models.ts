@@ -16,61 +16,156 @@
  */
 
 /**
- * ListWorkflowRuns请求参数结构体
+ * 统一搜索返回结果
  */
-export interface ListWorkflowRunsRequest {
+export interface SearchResult {
   /**
-   * <p>工作空间ID，可通过 ListWorkspaces 获取。必填</p>
+   * <p>资产全名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FullName?: string
+  /**
+   * <p>资产全局ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AssetGuid?: string
+  /**
+   * <p>各资产类别下的唯一ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AssetId?: string
+  /**
+   * <p>资产名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AssetName?: string
+  /**
+   * <p>资产类型，参见ListEntityTypeMetas返回的EntityType</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AssetType?: string
+  /**
+   * <p>用户活动</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UserActivityInfo?: UserActivityInfo
+  /**
+   * <p>热度，值范围：[1,2,3,4]</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Popularity?: string
+  /**
+   * <p>资产标签</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Tags?: Array<TagInfo>
+  /**
+   * <p>责任人</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Owner?: Owner
+  /**
+   * <p>最近更新时间，毫秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ModifiedTime?: string
+  /**
+   * <p>描述</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Comment?: string
+  /**
+   * <p>工作空间ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  WorkspaceId?: string
+  /**
+   * <p>工作空间文件夹路径（废弃）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  WorkspaceFolderPath?: string
+  /**
+   * <p>高亮(废弃)</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Highlighting?: Array<Highlighting>
+  /**
+   * <p>各类资产扩展信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Properties?: Array<KVPair>
+  /**
+   * <p>工作空间文件夹路径</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  WorkspacePath?: string
+  /**
+   * <p>字段信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FieldInfo?: Array<FieldInfo>
+  /**
+   * <p>废弃</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SignalLevel?: string
+  /**
+   * <p>热度值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PopularityQuantity?: string
+  /**
+   * <p>高亮</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  HighlightingInfo?: HighlightingInfo
+  /**
+   * <p>字段标签列表，返回资产下所有字段上打的标签信息，用于展示字段级标签；每项包含 LabelId、LabelName、LabelType、FieldName、FieldType</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FieldTags?: Array<FieldTagInfo>
+  /**
+   * <p>资产别名列表。使用场景：仅指标、语义模型等业务资产支持多别名，其他资产类型返回空列表。前端可选择在资产名后面以【别名1、别名2】的形式展示</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Aliases?: Array<string>
+  /**
+   * <p>资产元数据来源。取值：METALAKE（专业版tclake）/ CONNECTION（分析版Linked Catalog）/ SETATS（Setats元数据）。仅catalog类资产（CATALOG/SCHEMA/TABLE/VIEW/MODEL/VOLUME/FUNCTION/TABLE_COLUMN）返回该字段，非catalog类资产该字段为空字符串。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CatalogSource?: string
+}
+
+/**
+ * 批量查询标签名称和值响应
+ */
+export interface GetTagsRsp {
+  /**
+   * 响应消息
+   */
+  Message?: string
+  /**
+   * 标签信息结果列表，与请求 QueryItems 保持顺序对应
+   */
+  Items?: Array<TagInfoResult>
+}
+
+/**
+ * CreateQuery请求参数结构体
+ */
+export interface CreateQueryRequest {
+  /**
+   * <p>SQL脚本名称，必填</p>
+   */
+  QueryName: string
+  /**
+   * <p>工作空间ID，必填</p>
    */
   WorkspaceId: string
   /**
-   * <p>分页页码，从 1 开始。非必填，默认 1</p>
+   * <p>父文件夹ID，根目录为空字符串。来源：ListFiles 接口返回的 FileId</p>
    */
-  PageNumber?: number
-  /**
-   * <p>每页大小。非必填，默认 10，取值范围 [10, 200]</p>
-   */
-  PageSize?: number
-  /**
-   * <p>工作流ID，精确匹配。非必填，单值</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1835/138002">ListWorkflows</a> 返回值 <code>Data</code></p>
-   */
-  WorkflowId?: string
-  /**
-   * <p>工作流名称关键字，对 WorkflowName 做模糊匹配。非必填，单值</p>
-   */
-  WorkflowNameKeyword?: string
-  /**
-   * <p>运行创建时间下界，范围匹配（CreateTime &gt;= 本值），单位：毫秒时间戳。<br>非必填，单值，对应出参 WorkflowRun.CreateTime</p>
-   */
-  CreateStartTime?: string
-  /**
-   * <p>运行创建时间上界，范围匹配（CreateTime &lt;= 本值），单位：毫秒时间戳。<br>非必填，单值，对应出参 WorkflowRun.CreateTime</p>
-   */
-  CreateEndTime?: string
-  /**
-   * <p>运行状态，精确匹配。非必填，多选（多个值之间为 OR 关系）。运行状态。CREATE(&quot;初始化&quot;), QUEUED(&quot;等待中&quot;), PENDING(&quot;准备中&quot;), RUNNING(&quot;运行中&quot;), SKIPPED(&quot;跳过运行&quot;), SUCCESS(&quot;成功&quot;), FAILED(&quot;失败&quot;), TERMINATING(&quot;终止中&quot;), TERMINATED(&quot;终止&quot;), CANCELLED(&quot;被手动终止&quot;)等</p>
-   */
-  RunStates?: Array<string>
-  /**
-   * <p>错误码，精确匹配。非必填，多选（多个值之间为 OR 关系）</p>
-   */
-  ErrorCodeStrings?: Array<string>
-  /**
-   * <p>运行人UIN，精确匹配。非必填，多选（多个值之间为 OR 关系）</p>
-   */
-  RunUserUins?: Array<string>
-  /**
-   * <p>标签名称ID，精确匹配，可通过标签相关接口获取。非必填，多选（多个值之间为 OR 关系）</p>
-   */
-  LabelKeyIds?: Array<string>
-  /**
-   * <p>标签值ID，精确匹配，可通过标签相关接口获取。非必填，多选（多个值之间为 OR 关系）</p>
-   */
-  LabelValueIds?: Array<string>
-  /**
-   * <p>排序条件，多个之间按数组顺序表示优先级。非必填，默认按 CreateTime Desc。<br>可排序字段白名单：CreateTime、EndTime、RunCostTime</p>
-   */
-  OrderBys?: Array<OrderBy>
+  ParentFolderId: string
 }
 
 /**
@@ -81,6 +176,64 @@ export interface GetFolderRsp {
    * <p>文件夹信息</p>
    */
   Folder?: FileNode
+}
+
+/**
+ * ListTags请求参数结构体
+ */
+export interface ListTagsRequest {
+  /**
+   * <p>工作空间ID（必填）</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>标签ID列表（可选，精确过滤，多个ID用数组传入）</p><p>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
+   */
+  TagIds?: Array<string>
+  /**
+   * <p>标签名称列表（可选，精确查询，多个名称用数组传入；KeyWord 优先级更高）</p>
+   */
+  TagNames?: Array<string>
+  /**
+   * <p>管控状态过滤（可选，不传则不过滤）</p><p>枚举值：</p><ul><li>1：UNCONTROLLED：未管控</li><li>2：SYSTEM_CONTROLLED：系统定义已管控</li><li>3：CUSTOMER_CONTROLLED：用户自定义已管控</li></ul>
+   */
+  Control?: number
+  /**
+   * <p>标签类型列表（可选，多选，不传默认查询类型1和2）</p><p>枚举值：</p><ul><li>1：GOVERNANCE_LABEL：治理标签</li><li>2：CUSTOM_LABEL：自定义标签</li><li>3：PROPERTY_LABEL：属性标签</li><li>4：DESENSITIZATION_LABEL：脱敏标签</li></ul>
+   */
+  Types?: Array<number | bigint>
+  /**
+   * <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+   */
+  KeyWord?: string
+  /**
+   * <p>排序方式列表（可选），不传默认按 ID 降序；每项格式为 "字段名 方向"</p><p>支持字段：</p><ul><li>CreateTime：创建时间</li><li>Id：标签ID</li></ul><p>支持方向：asc（升序）、desc（降序），不区分大小写</p><p>⚠️ 字段名或方向非法时返回参数错误</p>
+   */
+  OrderBy?: Array<string>
+  /**
+   * <p>来源类型筛选（可选，不传不过滤）</p><p>枚举值：</p><ul><li>1：系统标签（由系统初始化注入）</li><li>2：自定义标签（用户创建）</li></ul>
+   */
+  SourceTypes?: Array<number | bigint>
+  /**
+   * <p>安全规范筛选（可选，仅对 Type=4 脱敏标签有效，不传不过滤，大小写敏感）</p><p>枚举值：</p><ul><li>PII：个人身份信息</li><li>GDPR：欧盟通用数据保护条例</li><li>HIPAA：美国健康保险可携性和责任法案</li><li>PCI-DSS：支付卡行业数据安全标准</li><li>CCPA：加州消费者隐私法案</li><li>PDPA：个人数据保护法</li></ul>
+   */
+  SecurityTypes?: Array<string>
+  /**
+   * <p>策略关联状态筛选（可选，仅对 Type=4 脱敏标签有效）</p><p>枚举值：</p><ul><li>0：不过滤（默认）</li><li>1：已关联脱敏策略</li><li>2：未关联脱敏策略</li></ul>
+   */
+  PolicyBindStatus?: number
+  /**
+   * <p>是否查询租户共享标签（可选）：true-跨工作空间共享标签，false-当前工作空间标签</p>
+   */
+  Shared?: boolean
+  /**
+   * <p>页码（可选），从1开始，默认为1</p>
+   */
+  PageNumber?: number
+  /**
+   * <p>每页返回数量（可选），默认10，最小10，最大200</p>
+   */
+  PageSize?: number
 }
 
 /**
@@ -115,6 +268,32 @@ export interface ListWorkspaceGroupUsersRequest {
    * <p>每页大小</p><p>取值范围：[1, 100]</p><p>默认值：10</p>
    */
   PageSize?: number
+}
+
+/**
+ * 获取SQL脚本运行记录列表返回结果
+ */
+export interface ListQueryRunsRsp {
+  /**
+   * 运行记录列表
+   */
+  Items?: Array<QueryRun>
+  /**
+   * 分页页码
+   */
+  PageNumber?: number
+  /**
+   * 分页大小
+   */
+  PageSize?: number
+  /**
+   * 总个数
+   */
+  TotalCount?: string
+  /**
+   * 总分页页码
+   */
+  TotalPageNumber?: string
 }
 
 /**
@@ -219,6 +398,20 @@ export interface ListSchemaNamesRsp {
 }
 
 /**
+ * GetAssetTags请求参数结构体
+ */
+export interface GetAssetTagsRequest {
+  /**
+   * <p>工作空间ID（必填）</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>批量查询项列表（必填），每项指定资产类型和资产ID</p>
+   */
+  QueryItems: Array<AssetItem>
+}
+
+/**
  * 数据获取选项，用于get/list请求中控制响应返回哪些额外内容
  */
 export interface FetchOption {
@@ -276,6 +469,38 @@ export interface DeleteWorkflowResponse {
 }
 
 /**
+ * SQL脚本运行结果字段信息
+ */
+export interface QueryResultColumn {
+  /**
+   * 字段名称
+   */
+  ColumnName?: string
+  /**
+   * 字段类型
+   */
+  ColumnType?: string
+  /**
+   * 字段注释（可选）
+   */
+  Comment?: string
+}
+
+/**
+ * RevokeEntityPermission返回参数结构体
+ */
+export interface RevokeEntityPermissionResponse {
+  /**
+   * <p>响应数据</p>
+   */
+  Data?: RevokeEntityPermissionRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 删除存储位置响应
  */
 export interface DeleteLocationRsp {
@@ -283,6 +508,34 @@ export interface DeleteLocationRsp {
    * 是否成功删除
    */
   Deleted?: boolean
+}
+
+/**
+ * 创建标签值入参（CreateTagValues 接口 TagValues 列表的元素）
+ */
+export interface CreateTagValueInfo {
+  /**
+   * 标签值内容（必填）
+   */
+  TagValue: string
+  /**
+   * 标签值权重（可选，正整数，默认为 1）；值越小排序越靠前；不传或传入小于等于 0 的值时自动取默认值 1
+   */
+  Weight?: number
+}
+
+/**
+ * UpdateWorkspace返回参数结构体
+ */
+export interface UpdateWorkspaceResponse {
+  /**
+   * <p>操作结果</p>
+   */
+  Data?: UpdateWorkspaceRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -297,6 +550,20 @@ export interface GetLocationResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * GrantEntityPermission请求参数结构体
+ */
+export interface GrantEntityPermissionRequest {
+  /**
+   * <p>工作空间ID</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>授权列表，最多100条</p>
+   */
+  Grants: Array<PermissionGrantItem>
 }
 
 /**
@@ -325,14 +592,33 @@ export interface CreateSchemaRsp {
 }
 
 /**
- * 批量获取表元数据响应
+ * （本对象在TaskType内已废弃，统一使用TaskType.TaskTypePropertyList）Notebook 类型任务扩展
  */
-export interface GetTablesRsp {
+export interface TaskTypeNotebookExt {
   /**
-   * 表信息列表。注意：仅返回当前workspace有权限的catalog下的表，无权限的表会被静默跳过
+   * <p>脚本来源。取值：SCRIPT_SOURCE_LOCAL（本地）/ SCRIPT_SOURCE_GIT（Git 仓库）/<br>SCRIPT_SOURCE_CFS（CFS 文件系统）/ SCRIPT_SOURCE_COS（COS 对象存储）/<br>SCRIPT_SOURCE_WORKSPACE（工作空间）</p>
 注意：此字段可能返回 null，表示取不到有效值。
+   * @deprecated
    */
-  Items?: Array<TableInfo>
+  Source?: string
+  /**
+   * <p>前端显示使用，对执行平台无意义</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   * @deprecated
+   */
+  DisplayPath?: string
+  /**
+   * <p>Notebook 相对路径</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   * @deprecated
+   */
+  NotebookPath?: string
+  /**
+   * <p>Notebook 绝对路径</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   * @deprecated
+   */
+  NotebookAbsolutePath?: string
 }
 
 /**
@@ -347,6 +633,28 @@ export interface DeleteModelResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 单个资产打标项（BatchAttachAssetTag 接口 Items 列表的元素）
+ */
+export interface AttachAssetTagItem {
+  /**
+   * 资产类型（必填），如 TABLE、VIEW 等；来源：SearchAsset 返回的 Items[].AssetType
+   */
+  AssetType: string
+  /**
+   * 资产全局ID（必填）；来源：SearchAsset 返回的 Items[].AssetGuid
+   */
+  AssetGuid: string
+  /**
+   * 资产级标签列表（可选），单个资产上限50个
+   */
+  Tags?: Array<AttachTagInfo>
+  /**
+   * 字段级标签列表（可选），TagId=-1时视为清除标记
+   */
+  FieldTags?: Array<AssetFieldTagInfo>
 }
 
 /**
@@ -393,6 +701,72 @@ export interface Tag {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Type?: number
+}
+
+/**
+ * 工作流调度配置。
+ */
+export interface WorkflowTriggerConfiguration {
+  /**
+   * <p>调度配置ID，创建时无需传入，由服务端生成</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TriggerId?: string
+  /**
+   * <p>调度状态 启动：START，暂停：PAUSE</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SchedulerStatus?: string
+  /**
+   * <p>触发方式，</p><ul><li>定时触发：TIME_TRIGGER</li><li>持续运行：CONTINUE_RUN</li></ul><p>注意：</p><ul><li>TIME_TRIGGER 模式下，SchedulerStatus、SchedulerTimeZone、StartTime、EndTime、ConfigMode、CycleType、CrontabExpression 必填；</li><li>CONTINUE_RUN 模式下，AdvancedConfig必填；</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TriggerMode?: string
+  /**
+   * <p>调度时区</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SchedulerTimeZone?: string
+  /**
+   * <p>调度生效时间，单位：毫秒时间戳。必须小于 EndTime</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  StartTime?: string
+  /**
+   * <p>调度结束时间，单位：毫秒时间戳。必须大于 StartTime</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EndTime?: string
+  /**
+   * <p>配置方式，常规：COMMON，CRON表达式：CRON_EXPRESSION</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ConfigMode?: string
+  /**
+   * <p>周期类型：支持的类型为 ONEOFF_CYCLE: 一次性 YEAR_CYCLE: 年 MONTH_CYCLE: 月 WEEK_CYCLE: 周 DAY_CYCLE: 天<br>HOUR_CYCLE: 小时 MINUTE_CYCLE: 分钟 CRONTAB_CYCLE: crontab表达式类型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CycleType?: string
+  /**
+   * <p>cron表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CrontabExpression?: string
+  /**
+   * <p>Json格式，对账使用</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ExtraInfo?: string
+  /**
+   * <p>高级配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AdvancedConfig?: WorkflowTriggerAdvancedConfiguration
+  /**
+   * <p>工作流调度文件到达方式配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FileArrivalConfig?: FileArrivalConfig
 }
 
 /**
@@ -567,50 +941,113 @@ export interface TaskSchedulingParameterBrief {
 }
 
 /**
- * 查询工作空间用户组列表响应
+ * 资产级标签信息
  */
-export interface ListWorkspaceGroupsRsp {
+export interface AssetTagInfo {
   /**
-   * 用户组列表
+   * 标签ID
    */
-  Items?: Array<WorkspaceGroupInfo>
+  TagId?: string
   /**
-   * 当前页码
+   * 标签名称
    */
-  PageNumber?: number
+  TagName?: string
   /**
-   * 每页大小
+   * 标签值ID，属性标签可为0；TagType=4时非必填
    */
-  PageSize?: number
+  TagValueId?: string
   /**
-   * 总记录数
+   * 标签值；TagType=4时非必填
    */
-  TotalCount?: number
+  TagValue?: string
   /**
-   * 总页数
+   * 标签是否已被删除（true=已删除，前端可据此置灰展示）
    */
-  TotalPageNumber?: number
+  IsDeleted?: boolean
+  /**
+   * 标签类型；枚举值：1-治理标签，2-自定义标签，3-属性标签，4-脱敏标签
+   */
+  Type?: number
 }
 
 /**
- * 任务运行条件规则
+ * GetQuery请求参数结构体
  */
-export interface TaskRunConditionRule {
+export interface GetQueryRequest {
   /**
-   * <p>上游任务ID</p>
+   * <p>工作空间ID，必填</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>是否返回SQL脚本内容，true：返回，false：不返回，默认false</p>
+   */
+  IncludeContent?: boolean
+  /**
+   * <p>SQL脚本ID，与QueryPath二选一。来源CreateQuery / ListQueryRuns 接口返回的 QueryId</p>
+   */
+  QueryId?: string
+  /**
+   * <p>SQL脚本路径，与QueryId入参二选一</p>
+   */
+  QueryPath?: string
+  /**
+   * <p>版本id（不带就读当前版本）来源：ListCodeFileVersions 接口返回的 VersionId。不传则读取最新版本</p>
+   */
+  VersionId?: string
+}
+
+/**
+ * 标签列信息
+ */
+export interface Label {
+  /**
+   * 列名
+   */
+  ColumnName?: string
+  /**
+   * 缺失值填充
+   */
+  MissingValueImputation?: string
+  /**
+   * 数据格式
+   */
+  Format?: string
+}
+
+/**
+ * 资产级标签打标项（BatchAttachAssetTag 接口 Tags 列表的元素）
+ */
+export interface AttachTagInfo {
+  /**
+   * <p>标签ID（必填）；来源：ListTags 返回的 Items[].TagId；Type=2（自定义标签）且 CreateCustomTag=true 时可传 0，服务端按 TagName 自动创建</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  UpstreamTaskId?: string
+  TagId: number
   /**
-   * <p>上游任务名称</p>
+   * <p>标签名称；Type=2 且 CreateCustomTag=true 时必填，服务端按名称 findOrCreate；其他类型可选，仅用于日志/展示</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  UpstreamTaskName?: string
+  TagName: string
   /**
-   * <p>任务可运行条件<br>支持的状态值： - SUCCESS: 成功 - FAILED: 失败 - UPSTREAM_FAILED: 上游失败 - EXCLUDED: 排除运行</p>
+   * <p>标签值ID；来源：ListTags 返回的 Items[].TagValues[].TagValueId；Type=1 必须已存在；Type=2 可传 0（按 TagValue 自动创建，每次只创建一个）；Type=3 可为 0；Type=4 传 0</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  AllowedStates?: Array<string>
+  TagValueId: number
+  /**
+   * <p>标签值内容；Type=1 必须已存在；Type=2 非空时自动创建对应标签值；Type=3 可为空；Type=4 留空</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TagValue: string
+  /**
+   * <p>标签类型（必填）；枚举值：1-治理标签（标签和标签值必须已存在），2-自定义标签（CreateCustomTag=true 时自动创建），3-属性标签（只校验标签存在），4-脱敏标签（只校验标签存在，无标签值）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Type: number
+  /**
+   * <p>是否自动创建自定义标签（仅 Type=2 有效）；true=TagName 不存在时自动创建，TagValue 非空时自动创建标签值；false=不自动创建，TagId 必须已存在</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CreateCustomTag: boolean
 }
 
 /**
@@ -636,6 +1073,20 @@ export interface UpdateConsoleGroupRsp {
    * 操作是否成功
    */
   Status?: boolean
+}
+
+/**
+ * DeleteAnalysisSpace请求参数结构体
+ */
+export interface DeleteAnalysisSpaceRequest {
+  /**
+   * <p>分析空间唯一标识。可通过 CreateAnalysisSpace 的返回值、ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
+   */
+  AnalysisSpaceId: string
+  /**
+   * <p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
+   */
+  WorkspaceId: string
 }
 
 /**
@@ -677,6 +1128,16 @@ export interface CreateModelVersionRequest {
 }
 
 /**
+ * 修改工作空间用户组标签响应
+ */
+export interface UpdateWorkspaceGroupsTagsRsp {
+  /**
+   * 操作是否成功
+   */
+  Status?: boolean
+}
+
+/**
  * 查询存储位置详情响应
  */
 export interface GetLocationRsp {
@@ -698,6 +1159,20 @@ export interface DeleteConsoleGroupsRsp {
    * 操作是否成功
    */
   Status?: boolean
+}
+
+/**
+ * 授权实体权限响应
+ */
+export interface GrantEntityPermissionRsp {
+  /**
+   * 授权是否全部成功
+   */
+  AllSuccess?: boolean
+  /**
+   * 授权失败的项
+   */
+  FailedItems?: Array<PermissionFailItem>
 }
 
 /**
@@ -1036,29 +1511,33 @@ export interface CreateWorkflowRsp {
 }
 
 /**
- * OneFlow 透传的 Workspace 异步文件操作信息；作业状态由 Workspace 持久化和维护
+ * 创建标签值单条结果
  */
-export interface AsyncOperation {
+export interface CreateTagValueResultItem {
   /**
-   * 是否异步执行；ZIP 解压创建时为 true
-注意：此字段可能返回 null，表示取不到有效值。
+   * 标签值内容（回填请求入参 TagValues[].TagValue）
    */
-  IsAsync: boolean
+  TagValue?: string
   /**
-   * Workspace 持久化的异步作业 ID，用于查询作业进度
-注意：此字段可能返回 null，表示取不到有效值。
+   * 标签值 ID；Result=1 时非 0，Result=2 时为 0
    */
-  JobId: string
+  TagValueId?: string
   /**
-   * 调用方生成的提交幂等与链路追踪标识
-注意：此字段可能返回 null，表示取不到有效值。
+   * 处理结果状态码；1-成功，2-失败
    */
-  OperationId: string
+  Result?: number
   /**
-   * 异步作业状态：0-未指定，1-已受理，2-解压中，3-回调处理中，4-成功，5-部分失败，6-失败
-注意：此字段可能返回 null，表示取不到有效值。
+   * 是否本次新增；true-本次新建，false-已存在复用
    */
-  Status: number
+  IsNewAdd?: boolean
+  /**
+   * 失败错误码（Result=2 时非空）
+   */
+  ErrorCode?: string
+  /**
+   * 失败错误文案（Result=2 时非空）
+   */
+  ErrorMessage?: string
 }
 
 /**
@@ -1180,6 +1659,78 @@ export interface CreateCatalogRsp {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   CatalogId?: string
+  /**
+   * 采集任务是否正常配置：仅确认任务已持久化时为 true；未开启、创建失败或无法确认时为 false。不包含首次执行结果，目录创建结果不受该字段影响。
+   */
+  MetaCollectTaskConfigured?: boolean
+}
+
+/**
+ * GetTags 出参中标签信息结果
+ */
+export interface TagInfoResult {
+  /**
+   * 标签ID；对应 ListTags 返回的 Items[].TagId
+   */
+  TagId?: string
+  /**
+   * 标签名称；对应 ListTags 返回的 Items[].TagName
+   */
+  TagName?: string
+  /**
+   * 该标签下的标签值结果列表；请求时传了 TagValueIds 则仅返回对应值，未传则返回空列表
+   */
+  TagValues?: Array<TagValueResultItem>
+}
+
+/**
+ * CreateAnalysisSpace请求参数结构体
+ */
+export interface CreateAnalysisSpaceRequest {
+  /**
+   * <p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>分析空间名称（必填；同企业同 workspace 下唯一；1.UTF-8 不超过255字节（大约85个汉字。2.不含含/或\。3.ASCII 控制字符范围（0-31和 127）。4.去掉首尾空格后不能是.或..）</p>
+   */
+  Name: string
+  /**
+   * <p>分析空间描述（可选）</p>
+   */
+  Description?: string
+  /**
+   * <p>创建时同时绑定的资源列表，可选且不超过 30 条。支持 TABLE=数据表、SEMANTIC_MODEL=指标模型、ENTITY=本体实体、LOGICAL_VIEW=逻辑视图；每项传 ResourceType 和 ResourceId。</p>
+   */
+  Resources?: Array<AnalysisSpaceResourceItem>
+  /**
+   * <p>示例问题列表（可选；最多 20 条，单条长度不超过 500 字符）</p>
+   */
+  ExampleQuestions?: Array<string>
+  /**
+   * <p>分析空间类型，枚举值：1=普通空间（默认），2=临时分析空间（DataBuddy 一次性会话等临时场景）</p>
+   */
+  SpaceType?: number
+  /**
+   * <p>TC资源选择计算资源id（通过listComputeResources接口获取）</p>
+   */
+  ComputeResourceId?: string
+  /**
+   * <p>计算资源类型标签（通过listComputeResources接口获取）</p>
+   */
+  ClusterType?: string
+  /**
+   * <p>嵌出页首页图片 URL（可选；华莱士嵌出界面优化需求）。展示位置：嵌出页首页中部品牌图区。前端上传图片后拿到 URL 再传给后端，后端仅做持久化，不校验图片内容。空串=未设置首页图片。</p>
+   */
+  HomepageImage?: string
+  /**
+   * <p>嵌出页首页欢迎语（可选；华莱士嵌出界面优化需求）。展示位置：嵌出页首页顶部标题下方。建议 ≤ 30 字，空串=首页不展示欢迎语。</p>
+   */
+  WelcomeMessage?: string
+  /**
+   * <p>用户头像（只接受cos白名单cos.wedata3.hos以及随机头像CDN：cloudcache.tencent-cloud.com/qcloud/ui/static/We_Data/*.png）</p>
+   */
+  Avatar?: string
 }
 
 /**
@@ -1277,6 +1828,44 @@ export interface RerunWorkflowRunRequest {
 }
 
 /**
+ * ListTags出参中标签值条目
+ */
+export interface TagValueItem {
+  /**
+   * 标签值主键ID
+   */
+  TagValueId?: string
+  /**
+   * 所属标签ID
+   */
+  TagId?: string
+  /**
+   * 标签值内容
+   */
+  TagValue?: string
+  /**
+   * 标签值权重，正整数；值越小排序越靠前，默认为1
+   */
+  Weight?: number
+  /**
+   * 创建人腾讯云子账号UIN
+   */
+  CreateUserUin?: string
+  /**
+   * 最后修改人腾讯云子账号UIN
+   */
+  UpdateUserUin?: string
+  /**
+   * 创建时间（毫秒时间戳）
+   */
+  CreateTime?: string
+  /**
+   * 更新时间（毫秒时间戳）
+   */
+  ModifyTime?: string
+}
+
+/**
  * 标签信息
  */
 export interface LabelBrief {
@@ -1343,6 +1932,40 @@ export interface Owner {
 }
 
 /**
+ * ListAnalysisSpaces请求参数结构体
+ */
+export interface ListAnalysisSpacesRequest {
+  /**
+   * <p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>分析空间类型过滤，枚举值：1=普通空间（默认），2=临时分析空间；null/0 视为 1</p>
+   */
+  SpaceType?: number
+  /**
+   * <p>页码，从 1 开始；未传默认 1，显式传入必须大于等于 1。</p>
+   */
+  PageNumber?: number
+  /**
+   * <p>每页数量；未传默认 10，显式传入必须在 10 到 200 之间。</p>
+   */
+  PageSize?: number
+  /**
+   * <p>名称关键字</p>
+   */
+  Keyword?: string
+  /**
+   * <p>分析空间id列表（通过listAnalysisSpace接口获取）</p>
+   */
+  AnalysisSpaceIds?: Array<string>
+  /**
+   * <p>起始更新时间，毫秒时间戳</p>
+   */
+  StartUpdateTime?: number
+}
+
+/**
  * 模型版本信息
  */
 export interface ModelVersionInfo {
@@ -1393,19 +2016,45 @@ export interface ModelVersionInfo {
 }
 
 /**
- * 文件删除结果
+ * GetQuery返回参数结构体
  */
-export interface DeleteFileResult {
+export interface GetQueryResponse {
   /**
-   * <p>被删除的文件 ID</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>SQL脚本详情返回</p>
    */
-  FileId?: string
+  Data?: QueryRsp
   /**
-   * <p>删除是否成功</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Status?: boolean
+  RequestId?: string
+}
+
+/**
+ * GetAnalysisSpace返回参数结构体
+ */
+export interface GetAnalysisSpaceResponse {
+  /**
+   * <p>返回结果</p>
+   */
+  Data?: GetAnalysisSpaceRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * 单个资产打标结果
+ */
+export interface AttachAssetTagResult {
+  /**
+   * 该资产打标是否成功
+   */
+  Success?: boolean
+  /**
+   * 失败时的错误信息，成功时为空
+   */
+  Message?: string
 }
 
 /**
@@ -1487,6 +2136,30 @@ export interface ListWorkspaceGroupUsersRsp {
 }
 
 /**
+ * 创建定时任务响应
+ */
+export interface CreateScheduledTaskRsp {
+  /**
+   * 创建的任务详情
+   */
+  Task?: ScheduledTaskDetail
+}
+
+/**
+ * 根据资产查询标签响应
+ */
+export interface GetAssetTagsRsp {
+  /**
+   * 资产标签查询结果列表
+   */
+  Items?: Array<AssetTagsResult>
+  /**
+   * 总数
+   */
+  TotalCount?: number
+}
+
+/**
  * GetWorkflowTaskRun请求参数结构体
  */
 export interface GetWorkflowTaskRunRequest {
@@ -1544,6 +2217,32 @@ export interface DeleteSchemaRsp {
 }
 
 /**
+ * 资源绑定入参项。仅需传入 ResourceType 和 ResourceId；支持 TABLE、 SEMANTIC_MODEL、ENTITY、LOGICAL_VIEW，后端会按类型校验格式并反查对应上游资源。
+ */
+export interface AnalysisSpaceResourceItem {
+  /**
+   * <p>资源类型枚举：TABLE=数据表；SEMANTIC_MODEL=指标模型；ENTITY=本体实体；LOGICAL_VIEW=逻辑视图。其他值返回 InvalidParameter.InvalidParameter。</p>
+   */
+  ResourceType: string
+  /**
+   * <p>资源稳定唯一标识。TABLE 时为 catalog.schema.table 三段全名；SEMANTIC_MODEL 时为指标模型 ID 字符串；ENTITY 时为实体名称，例如 order_entity；LOGICAL_VIEW 时为逻辑视图 ID 的 int64 字符串形式。</p>
+   */
+  ResourceId: string
+  /**
+   * <p>直连TABLE类型数据的数据源id，非直连TABLE此字段为空</p>
+   */
+  ConnectionId?: string
+  /**
+   * <p>判断是否是外部数据（联邦型/直连型）-表专用</p>
+   */
+  IsExternal?: boolean
+  /**
+   * <p>数据目录来源。METALAKE（专业版tclake）/ CONNECTION（分析版Linked Catalog）/ SETATS（Setats元数据）</p>
+   */
+  CatalogSource?: string
+}
+
+/**
  * 字典项（key-value映射）
  */
 export interface DictItem {
@@ -1555,6 +2254,20 @@ export interface DictItem {
    * 字典值
    */
   Value?: string
+}
+
+/**
+ * ListQueryRuns返回参数结构体
+ */
+export interface ListQueryRunsResponse {
+  /**
+   * <p>获取SQL脚本运行记录列表返回结果</p>
+   */
+  Data?: ListQueryRunsRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -1598,13 +2311,41 @@ export interface GetWorkflowRequest {
 }
 
 /**
- * UpdateWorkspace返回参数结构体
+ * 截断分区策略
  */
-export interface UpdateWorkspaceResponse {
+export interface TruncatePartitioning {
   /**
-   * <p>操作结果</p>
+   * 字段名
    */
-  Data?: UpdateWorkspaceRsp
+  FiledName: string
+  /**
+   * 截取长度
+   */
+  Width: string
+}
+
+/**
+ * 删除分析空间响应
+ */
+export interface DeleteAnalysisSpaceRsp {
+  /**
+   * 已删除的分析空间唯一标识，与请求中的 AnalysisSpaceId 一致。
+   */
+  AnalysisSpaceId?: string
+  /**
+   * 是否删除成功
+   */
+  Status?: boolean
+}
+
+/**
+ * ListAnalysisSpaces返回参数结构体
+ */
+export interface ListAnalysisSpacesResponse {
+  /**
+   * <p>返回结果</p>
+   */
+  Data?: ListAnalysisSpacesRsp
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -1692,6 +2433,16 @@ export interface UpdateTableRsp {
 }
 
 /**
+ * 删除定时任务响应
+ */
+export interface DeleteScheduledTaskRsp {
+  /**
+   * 删除是否成功
+   */
+  Status?: boolean
+}
+
+/**
  * 查询会话任务状态的单条查询项
  */
 export interface SessionStatusQueryItem {
@@ -1718,6 +2469,17 @@ export interface ListCatalogsResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 获取schema详情的响应
+ */
+export interface GetSchemaRsp {
+  /**
+   * schema详情
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Schema?: Schema
 }
 
 /**
@@ -1789,6 +2551,20 @@ export interface UpdateModelResponse {
 }
 
 /**
+ * 修改标签响应
+ */
+export interface UpdateTagsRsp {
+  /**
+   * 响应消息
+   */
+  Message?: string
+  /**
+   * 受影响的标签ID列表
+   */
+  TagIds?: Array<string>
+}
+
+/**
  * GetView请求参数结构体
  */
 export interface GetViewRequest {
@@ -1834,6 +2610,20 @@ export interface StandardUserInfo {
    * 0: 普通用户 1: entraId用户
    */
   UserTag?: string
+}
+
+/**
+ * UpdateEntityPermission返回参数结构体
+ */
+export interface UpdateEntityPermissionResponse {
+  /**
+   * <p>响应数据</p>
+   */
+  Data?: UpdateEntityPermissionRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -1906,6 +2696,53 @@ export interface GetSchemaRequest {
 }
 
 /**
+ * DeleteCompute返回参数结构体
+ */
+export interface DeleteComputeResponse {
+  /**
+   * 删除计算资源返回结果
+   */
+  Data?: DeleteComputeRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * 标签关联的脱敏策略简要信息（ListTags 返回的 Items[].MaskPolicy）
+ */
+export interface TagMaskPolicyBrief {
+  /**
+   * 脱敏策略 ID（前端用于跳转脱敏策略详情页）
+   */
+  PolicyId?: string
+  /**
+   * 脱敏策略名称
+   */
+  PolicyName?: string
+  /**
+   * 关联建立时间（13位时间戳）
+   */
+  BindTime?: string
+}
+
+/**
+ * UpdateScheduledTask返回参数结构体
+ */
+export interface UpdateScheduledTaskResponse {
+  /**
+   * <p>更新后的定时任务详情</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Data?: UpdateScheduledTaskRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * Schema信息
  */
 export interface Schema {
@@ -1971,6 +2808,24 @@ export interface UpdateFolderRequest {
 }
 
 /**
+ * SQL脚本存储信息
+ */
+export interface QueryStorage {
+  /**
+   * <p>SQL脚本内容，Content 必须改传 base64</p>
+   */
+  Content?: string
+  /**
+   * <p>存储path</p>
+   */
+  StoragePath?: string
+  /**
+   * <p>存储类型，参考 platform_business.Workspace.StorageType</p><p>枚举值：</p><ul><li>1： 读/写请求中携带文件内容</li><li>2： 存储是cos</li></ul>
+   */
+  StorageType?: number
+}
+
+/**
  * UpdateView请求参数结构体
  */
 export interface UpdateViewRequest {
@@ -1998,6 +2853,20 @@ export interface UpdateViewRequest {
    * 新描述，可选，为空表示不修改注释
    */
   NewComment?: string
+}
+
+/**
+ * DeleteAnalysisSpace返回参数结构体
+ */
+export interface DeleteAnalysisSpaceResponse {
+  /**
+   * <p>返回结果</p>
+   */
+  Data?: DeleteAnalysisSpaceRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -2101,6 +2970,53 @@ export interface GetSessionStatusRsp {
 }
 
 /**
+ * SQL脚本运行记录
+ */
+export interface QueryRun {
+  /**
+   * <p>结束时间戳(毫秒)</p>
+   */
+  EndTime?: string
+  /**
+   * <p>运行失败的错误信息</p>
+   */
+  ErrorMessage?: string
+  /**
+   * <p>子查询执行记录</p>
+   */
+  Executions?: Array<QueryRunExecution>
+  /**
+   * <p>SQL脚本ID</p>
+   */
+  QueryId?: string
+  /**
+   * <p>运行记录ID</p>
+   */
+  RunId?: string
+  /**
+   * <p>运行记录名称</p>
+   */
+  RunName?: string
+  /**
+   * <p>开始时间戳(毫秒)</p>
+   */
+  StartTime?: string
+  /**
+   * <p>运行状态</p><p>枚举值：</p><ul><li>FAILED： 运行失败</li><li>RUNNING： 运行中</li></ul>
+   */
+  Status?: string
+  /**
+   * <p>执行耗时(毫秒)</p>
+   */
+  TimeCost?: string
+  /**
+   * <p>SQL语法标记快照：SPARK_SQL-Spark SQL语法(默认)，DORIS_SQL-Doris SQL语法</p><p>枚举值：</p><ul><li>SPARK_SQL： Spark SQL语法</li><li>DORIS_SQL： Doris SQL语法</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SqlSyntax?: string
+}
+
+/**
  * UpdateWorkspaceGroupsRoles请求参数结构体
  */
 export interface UpdateWorkspaceGroupsRolesRequest {
@@ -2148,6 +3064,61 @@ export interface DeleteVolumeResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 元数据采集调度配置
+ */
+export interface MetaCollectTriggerConfig {
+  /**
+   * <p>周期类型，必填。取值：</p><ul><li>ONE_TIME_CYCLE：一次性（不周期触发，创建时立即运行一次，CrontabExpression 不填）</li><li>HOUR_CYCLE：每小时，CrontabExpression 形如 0 30 * * * ?</li><li>DAY_CYCLE：每天，CrontabExpression 形如 0 0 2 * * ?</li><li>WEEK_CYCLE：每周，CrontabExpression 形如 0 0 2 ? * MON,THU</li><li>MONTH_CYCLE：每月，CrontabExpression 形如 0 0 2 1,15,L * ?</li></ul><p>不支持分钟级、年级周期；最小触发间隔 1 小时</p>
+   */
+  CycleType: string
+  /**
+   * <p>配置方式，选填。仅支持 COMMON（常规，按 CycleType 配置周期），不填默认 COMMON</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ConfigMode?: string
+  /**
+   * <p>Cron 表达式（Quartz 6 段：秒 分 时 日 月 周），CycleType 非 ONE_TIME_CYCLE 时必填；须与 CycleType 及 Minute / Hour / WeekDays / MonthDays 明细一致</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CrontabExpression?: string
+  /**
+   * <p>调度时区（IANA 时区名），选填，如 Asia/Shanghai、UTC；不填默认 Asia/Shanghai</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SchedulerTimeZone?: string
+  /**
+   * <p>调度生效起始时间（毫秒时间戳），选填，0 表示不限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  StartTime?: string
+  /**
+   * <p>调度生效截止时间（毫秒时间戳），选填，0 表示不限；非 0 时必须大于 StartTime</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EndTime?: string
+  /**
+   * <p>周期明细-分钟（0~59），选填；HOUR_CYCLE 时用于前端回显，须与 CrontabExpression 分钟位一致</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Minute?: number
+  /**
+   * <p>周期明细-小时（0~23），选填；DAY_CYCLE / WEEK_CYCLE / MONTH_CYCLE 时用于前端回显，须与 CrontabExpression 小时位一致</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Hour?: number
+  /**
+   * <p>周期明细-星期，选填；WEEK_CYCLE 时用于前端回显。取值 1~7（1=周一 … 7=周日），须与 CrontabExpression 星期位一致</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  WeekDays?: Array<number | bigint>
+  /**
+   * <p>周期明细-日期，选填；MONTH_CYCLE 时用于前端回显。取值 1~31，-1 表示月末（Cron 中的 L），须与 CrontabExpression 日期位一致</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MonthDays?: Array<number | bigint>
 }
 
 /**
@@ -2345,6 +3316,20 @@ export interface ViewInfo {
 }
 
 /**
+ * CreateScheduledTask返回参数结构体
+ */
+export interface CreateScheduledTaskResponse {
+  /**
+   * <p>返回结果</p>
+   */
+  Data?: CreateScheduledTaskRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DeleteLocation请求参数结构体
  */
 export interface DeleteLocationRequest {
@@ -2449,6 +3434,11 @@ export interface UpdateConsoleUsersRequest {
    */
   RoleIds: Array<string>
 }
+
+/**
+ * ListScheduledTaskLogs请求参数结构体
+ */
+export type ListScheduledTaskLogsRequest = null
 
 /**
  * GetWorkflowTaskRunRsp
@@ -2657,6 +3647,20 @@ export interface GetWorkflowTaskRunRsp {
 }
 
 /**
+ * 删除计算资源返回结果
+ */
+export interface DeleteComputeRsp {
+  /**
+   * 是否存在运行中的任务（强制删除场景下返回）
+   */
+  HasRunningTasks?: boolean
+  /**
+   * 操作是否成功
+   */
+  Status?: boolean
+}
+
+/**
  * 训练数据配置
  */
 export interface TrainingData {
@@ -2712,6 +3716,50 @@ export interface TrainingData {
    * 特征查找配置
    */
   FeatureLookup?: Array<FeatureLookup>
+}
+
+/**
+ * ListEntityPermissions请求参数结构体
+ */
+export interface ListEntityPermissionsRequest {
+  /**
+   * <p>工作空间ID</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>实体ID，目标资源的唯一标识，与 EntityType 对应；可通过对应资源类型的列表接口获取，如工作流可通过 ListWorkflows、文件/文件夹可通过 ListFiles、数据连接可通过 ListConnections、仪表盘可通过 ListDashboards、计算资源可通过 ListComputes、离线接入任务可通过 ListBatchIngestionTasks 获取。</p>
+   */
+  EntityId: string
+  /**
+   * <p>实体类型。取值范围可通过 ListEntityTypeMetas 接口查询（返回当前工作空间支持的全部实体类型），常见取值如 WORKFLOW（工作流）、FOLDER（文件夹）、FILE（文件）、DASHBOARD（仪表盘）等。</p><p>传入取值范围外的类型时，接口返回空列表而非报错。</p>
+   */
+  EntityType: string
+  /**
+   * <p>页码，默认1，小于1时按1处理</p>
+   */
+  PageNumber?: number
+  /**
+   * <p>每页数量，默认10，取值范围为 [10,200]，越界时自动收敛到边界值</p>
+   */
+  PageSize?: number
+}
+
+/**
+ * GetQueryRun请求参数结构体
+ */
+export interface GetQueryRunRequest {
+  /**
+   * <p>子查询执行ID（对应底层 JobExecutionId），必填。来源：ListQueryRuns 接口返回的 ExecutionId</p>
+   */
+  ExecutionId: string
+  /**
+   * <p>运行记录ID（对应底层 JobId），必填。来源：ListQueryRuns 接口返回的 RunId</p>
+   */
+  RunId: string
+  /**
+   * <p>工作空间ID，必填</p>
+   */
+  WorkspaceId: string
 }
 
 /**
@@ -2837,6 +3885,28 @@ export interface UpdateVolumeRsp {
 }
 
 /**
+ * 修改标签值入参
+ */
+export interface UpdateTagValueInfo {
+  /**
+   * 标签值ID（必填）；0 表示新增；来源：ListTags 返回的 Items[].TagValues[].TagValueId
+   */
+  TagValueId: number
+  /**
+   * 标签值内容（可选，不传则保持原值）
+   */
+  TagValue?: string
+  /**
+   * 标签值权重（可选，不传则保持原值）
+   */
+  Weight?: number
+  /**
+   * 删除标志：true-删除该标签值，false-保留
+   */
+  DeleteFlag?: boolean
+}
+
+/**
  * FeatureLookup
  */
 export interface FeatureLookup {
@@ -2859,21 +3929,63 @@ export interface FeatureLookup {
 }
 
 /**
- * UpdateWorkspaceUsersTags请求参数结构体
+ * 直连目录创建后的自动元数据采集配置。
  */
-export interface UpdateWorkspaceUsersTagsRequest {
+export interface CatalogAutoCollectConfig {
   /**
-   * <p>必填，用户UIN列表，单次最多100个</p>
+   * 计算资源ID，必填；目录落库后由采集编排校验，资源可用性及网络等由采集流程校验。
    */
-  UserUins: Array<string>
+  ResourceGroupId: string
   /**
-   * <p>必填，工作空间ID</p>
+   * 采集调度配置，必填；复用现有 MetaCollectTriggerConfig，目录落库后由既有采集校验。
+   */
+  TriggerConfig: MetaCollectTriggerConfig
+}
+
+/**
+ * ListScheduledTaskLogs返回参数结构体
+ */
+export interface ListScheduledTaskLogsResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * GetAssetTags返回参数结构体
+ */
+export interface GetAssetTagsResponse {
+  /**
+   * <p>返回结果</p>
+   */
+  Data?: GetAssetTagsRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * UpdateQuery请求参数结构体
+ */
+export interface UpdateQueryRequest {
+  /**
+   * <p>SQL脚本ID，必填 来源CreateQuery / ListQueryRuns 接口返回的 QueryId</p>
+   */
+  QueryId: string
+  /**
+   * <p>工作空间ID，必填</p>
    */
   WorkspaceId: string
   /**
-   * <p>待更新的标签集合（标签维度及标签值通过 ID 指定），覆盖更新语义：传入后将被覆盖为目标用户的全部直绑标签，不传或传空数组则清空目标用户的所有直绑标签。每个元素中 TagId 必填，Values[].TagValueId 必填；传入的 TagValue、Source、GroupNames 服务端不读取，无需传入。标签维度与标签值可先通过 CreateTags / CreateTagValues 创建，再通过 ListTags 获取 ID（TagId 取 Items[].TagId，TagValueId 取 Items[].TagValues[].TagValueId）。</p>
+   * <p>SQL脚本配置</p>
    */
-  Tags?: Array<UserTagInfo>
+  QueryConfig?: QueryConfig
+  /**
+   * <p>SQL脚本存储信息</p>
+   */
+  Storage?: QueryStorage
 }
 
 /**
@@ -3125,6 +4237,28 @@ export interface WorkflowRunBrief {
 }
 
 /**
+ * ListQueries请求参数结构体
+ */
+export interface ListQueriesRequest {
+  /**
+   * <p>工作空间ID，必填</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>请求的数据页数，默认值为1，取值大于等于1</p>
+   */
+  PageNumber?: number
+  /**
+   * <p>每页显示的数据条数，默认值为10，最小值为10，最大值为200</p>
+   */
+  PageSize?: number
+  /**
+   * <p>要查询的起始更新时间戳(毫秒)，可选</p>
+   */
+  StartUpdateTime?: number
+}
+
+/**
  * catalog特征表详情
  */
 export interface FeatureTableDetail {
@@ -3156,6 +4290,20 @@ export interface FeatureTableDetail {
    * <p>离线特征表对应生成的在线特征表ConnectionId</p>
    */
   ConnectionId?: string
+}
+
+/**
+ * DeleteScheduledTask返回参数结构体
+ */
+export interface DeleteScheduledTaskResponse {
+  /**
+   * <p>返回结果</p>
+   */
+  Data?: DeleteScheduledTaskRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -3234,6 +4382,32 @@ export interface ConsoleRoleInfo {
 }
 
 /**
+ * 控制台用户组成员信息（对外标准版，与内部 GroupUserInfo 解耦）
+ */
+export interface ConsoleGroupUserInfo {
+  /**
+   * 用户 UIN
+   */
+  UserUin?: string
+  /**
+   * 用户名
+   */
+  UserName?: string
+  /**
+   * 昵称
+   */
+  Nickname?: string
+  /**
+   * 创建时间
+   */
+  CreateTime?: string
+  /**
+   * 更新时间
+   */
+  UpdateTime?: string
+}
+
+/**
  * ListScheduledTasks返回参数结构体
  */
 export interface ListScheduledTasksResponse {
@@ -3299,124 +4473,61 @@ export interface ListSchemaNamesResponse {
 }
 
 /**
- * 统一搜索返回结果
+ * ListWorkflowRuns请求参数结构体
  */
-export interface SearchResult {
+export interface ListWorkflowRunsRequest {
   /**
-   * <p>资产全名</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>工作空间ID，可通过 ListWorkspaces 获取。必填</p>
    */
-  FullName?: string
+  WorkspaceId: string
   /**
-   * <p>资产全局ID</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>分页页码，从 1 开始。非必填，默认 1</p>
    */
-  AssetGuid?: string
+  PageNumber?: number
   /**
-   * <p>各资产类别下的唯一ID</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>每页大小。非必填，默认 10，取值范围 [10, 200]</p>
    */
-  AssetId?: string
+  PageSize?: number
   /**
-   * <p>资产名称</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>工作流ID，精确匹配。非必填，单值</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1835/138002">ListWorkflows</a> 返回值 <code>Data</code></p>
    */
-  AssetName?: string
+  WorkflowId?: string
   /**
-   * <p>资产类型，参见ListEntityTypeMetas返回的EntityType</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>工作流名称关键字，对 WorkflowName 做模糊匹配。非必填，单值</p>
    */
-  AssetType?: string
+  WorkflowNameKeyword?: string
   /**
-   * <p>用户活动</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>运行创建时间下界，范围匹配（CreateTime &gt;= 本值），单位：毫秒时间戳。<br>非必填，单值，对应出参 WorkflowRun.CreateTime</p>
    */
-  UserActivityInfo?: UserActivityInfo
+  CreateStartTime?: string
   /**
-   * <p>热度，值范围：[1,2,3,4]</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>运行创建时间上界，范围匹配（CreateTime &lt;= 本值），单位：毫秒时间戳。<br>非必填，单值，对应出参 WorkflowRun.CreateTime</p>
    */
-  Popularity?: string
+  CreateEndTime?: string
   /**
-   * <p>资产标签</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>运行状态，精确匹配。非必填，多选（多个值之间为 OR 关系）。运行状态。CREATE(&quot;初始化&quot;), QUEUED(&quot;等待中&quot;), PENDING(&quot;准备中&quot;), RUNNING(&quot;运行中&quot;), SKIPPED(&quot;跳过运行&quot;), SUCCESS(&quot;成功&quot;), FAILED(&quot;失败&quot;), TERMINATING(&quot;终止中&quot;), TERMINATED(&quot;终止&quot;), CANCELLED(&quot;被手动终止&quot;)等</p>
    */
-  Tags?: Array<TagInfo>
+  RunStates?: Array<string>
   /**
-   * <p>责任人</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>错误码，精确匹配。非必填，多选（多个值之间为 OR 关系）</p>
    */
-  Owner?: Owner
+  ErrorCodeStrings?: Array<string>
   /**
-   * <p>最近更新时间，毫秒时间戳</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>运行人UIN，精确匹配。非必填，多选（多个值之间为 OR 关系）</p>
    */
-  ModifiedTime?: string
+  RunUserUins?: Array<string>
   /**
-   * <p>描述</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>标签名称ID，精确匹配，可通过标签相关接口获取。非必填，多选（多个值之间为 OR 关系）</p>
    */
-  Comment?: string
+  LabelKeyIds?: Array<string>
   /**
-   * <p>工作空间ID</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>标签值ID，精确匹配，可通过标签相关接口获取。非必填，多选（多个值之间为 OR 关系）</p>
    */
-  WorkspaceId?: string
+  LabelValueIds?: Array<string>
   /**
-   * <p>工作空间文件夹路径（废弃）</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>排序条件，多个之间按数组顺序表示优先级。非必填，默认按 CreateTime Desc。<br>可排序字段白名单：CreateTime、EndTime、RunCostTime</p>
    */
-  WorkspaceFolderPath?: string
-  /**
-   * <p>高亮(废弃)</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Highlighting?: Array<Highlighting>
-  /**
-   * <p>各类资产扩展信息</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Properties?: Array<KVPair>
-  /**
-   * <p>工作空间文件夹路径</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  WorkspacePath?: string
-  /**
-   * <p>字段信息</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  FieldInfo?: Array<FieldInfo>
-  /**
-   * <p>废弃</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  SignalLevel?: string
-  /**
-   * <p>热度值</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  PopularityQuantity?: string
-  /**
-   * <p>高亮</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  HighlightingInfo?: HighlightingInfo
-  /**
-   * <p>字段标签列表，返回资产下所有字段上打的标签信息，用于展示字段级标签；每项包含 LabelId、LabelName、LabelType、FieldName、FieldType</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  FieldTags?: Array<FieldTagInfo>
-  /**
-   * <p>资产别名列表。使用场景：仅指标、语义模型等业务资产支持多别名，其他资产类型返回空列表。前端可选择在资产名后面以【别名1、别名2】的形式展示</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Aliases?: Array<string>
-  /**
-   * <p>资产元数据来源。取值：METALAKE（专业版tclake）/ CONNECTION（分析版Linked Catalog）/ SETATS（Setats元数据）。仅catalog类资产（CATALOG/SCHEMA/TABLE/VIEW/MODEL/VOLUME/FUNCTION/TABLE_COLUMN）返回该字段，非catalog类资产该字段为空字符串。</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  CatalogSource?: string
+  OrderBys?: Array<OrderBy>
 }
 
 /**
@@ -3457,6 +4568,20 @@ export interface WorkflowBaseInfo {
 }
 
 /**
+ * GetTags返回参数结构体
+ */
+export interface GetTagsResponse {
+  /**
+   * <p>返回结果</p>
+   */
+  Data?: GetTagsRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 删除数据目录描述的响应
  */
 export interface DeleteCatalogRsp {
@@ -3483,13 +4608,31 @@ export interface GetFileResponse {
 }
 
 /**
- * 修改工作空间用户组标签响应
+ * ListEntityPermissionScopes返回参数结构体
  */
-export interface UpdateWorkspaceGroupsTagsRsp {
+export interface ListEntityPermissionScopesResponse {
   /**
-   * 操作是否成功
+   * <p>返回结果</p>
    */
-  Status?: boolean
+  Data?: ListEntityPermissionScopesRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * 修改脱敏策略关联的 wrapper（三态语义：不传=保持/PolicyId非空=关联或更换/PolicyId空字符串=解绑）
+ */
+export interface UpdatePolicyAttaching {
+  /**
+   * 目标策略 ID；非空=关联/更换，空字符串=解绑；来源：ListDataMaskPolicies 返回的 Items[].PolicyId；一个脱敏标签同一时刻只能关联 1 个脱敏策略
+   */
+  PolicyId?: string
+  /**
+   * 关联调用方的工作空间 ID；关联/更换场景必填且禁止传 all；解绑场景可选
+   */
+  WorkspaceId?: string
 }
 
 /**
@@ -3544,6 +4687,32 @@ export interface ListConsoleGroupUsersResponse {
 }
 
 /**
+ * 更新location的操作单元，通过 UpdateType 指定操作类型
+ */
+export interface LocationUpdate {
+  /**
+   * 更新类型，取值：modify_location_name、modify_location_comment、modify_location_properties、modify_file_event_subscription（操作COS文件事件订阅，WeData侧联动不透传TCLake；配合请求顶层FileEventSubscription字段：有值=开启/编辑订阅，未设置=关闭订阅）
+   */
+  UpdateType: string
+  /**
+   * 新的备注，可选，UpdateType 为 modify_location_comment 时使用
+   */
+  NewComment?: string
+  /**
+   * 新增/修改的属性键值对列表，可选，UpdateType 为 modify_location_properties 时使用
+   */
+  SetProperties?: Array<KVPair>
+  /**
+   * 要移除的属性key列表，可选，UpdateType 为 modify_location_properties 时使用
+   */
+  RemoveProperties?: Array<string>
+  /**
+   * 新的名称，可选，UpdateType 为 modify_location_name 时使用
+   */
+  NewName?: string
+}
+
+/**
  * AddWorkspaceGroups返回参数结构体
  */
 export interface AddWorkspaceGroupsResponse {
@@ -3555,6 +4724,24 @@ export interface AddWorkspaceGroupsResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 批量资产打标响应（仅出参）
+ */
+export interface BatchAttachAssetTagRsp {
+  /**
+   * 打标成功的资产数量
+   */
+  SuccessCount?: number
+  /**
+   * 打标失败的资产数量
+   */
+  FailureCount?: number
+  /**
+   * 各资产打标详细结果，与入参 Items 顺序一一对应
+   */
+  Results?: Array<AttachAssetTagResult>
 }
 
 /**
@@ -3664,14 +4851,17 @@ export interface CreateConsoleGroupRequest {
 }
 
 /**
- * 获取schema详情的响应
+ * 删除SQL脚本响应
  */
-export interface GetSchemaRsp {
+export interface DeleteQueryRsp {
   /**
-   * schema详情
-注意：此字段可能返回 null，表示取不到有效值。
+   * SQL脚本ID
    */
-  Schema?: Schema
+  QueryId?: string
+  /**
+   * 操作状态：true(成功) 或 false(失败)
+   */
+  Status?: boolean
 }
 
 /**
@@ -4161,53 +5351,29 @@ export interface Index {
 }
 
 /**
- * 工作空间用户信息
+ * 查询分析空间列表响应。分页元数据在前。
  */
-export interface WorkspaceUserInfo {
+export interface ListAnalysisSpacesRsp {
   /**
-   * <p>用户UIN</p>
+   * 当前页码
    */
-  UserUin?: string
+  PageNumber?: number
   /**
-   * <p>用户名</p>
+   * 当前页大小
    */
-  UserName?: string
+  PageSize?: number
   /**
-   * <p>昵称</p>
+   * 满足条件的总条数
    */
-  Nickname?: string
+  TotalCount?: number
   /**
-   * <p>角色列表</p>
+   * 总页数
    */
-  Roles?: Array<RoleBasicInfo>
+  TotalPageNumber?: number
   /**
-   * <p>用户来源，group：用户组、user：用户</p>
+   * 分析空间列表
    */
-  UserSource?: string
-  /**
-   * <p>创建时间，毫秒时间戳</p>
-   */
-  CreateTime?: string
-  /**
-   * <p>更新时间，毫秒时间戳</p>
-   */
-  UpdateTime?: string
-  /**
-   * <p>是否主账号</p>
-   */
-  IsOwner?: boolean
-  /**
-   * <p>0: 普通用户 1: entraId用户</p>
-   */
-  UserTag?: number
-  /**
-   * <p>是否具有 admin 权限的子账号</p>
-   */
-  IsAdmin?: boolean
-  /**
-   * <p>合并后标签（用户直绑 + 用户组继承）</p>
-   */
-  Tags?: Array<UserTagInfo>
+  Items?: Array<AnalysisSpaceListItem>
 }
 
 /**
@@ -4267,6 +5433,57 @@ export interface FileMeta {
 }
 
 /**
+ * SQL脚本配置
+ */
+export interface QueryConfig {
+  /**
+   * <p>SQL脚本高级配置，base64</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AdvanceConfig?: string
+  /**
+   * <p>SQL脚本默认catalog</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DefaultCatalog?: string
+  /**
+   * <p>SQL脚本默认schema</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DefaultSchema?: string
+  /**
+   * <p>SQL脚本额外参数，json字符串</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ExtraParams?: string
+  /**
+   * <p>SQL脚本参数信息，json字符串</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Params?: string
+  /**
+   * <p>SQL脚本绑定的资源组ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ResourceId?: string
+  /**
+   * <p>SQL脚本语法标记</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SqlSyntax?: string
+  /**
+   * <p>平台集群id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ClusterId?: string
+  /**
+   * <p>默认 Catalog 的来源类型，用于区分默认 Catalog 属于哪一套 Catalog 体系，可选。长度上限 32。取值：METALAKE - TC Catalog（元数据湖 Catalog）；SETATS - Setats Catalog。空值/非法值时后端读取兜底为 METALAKE。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DefaultCatalogSource?: string
+}
+
+/**
  * 修改模型版本信息响应
  */
 export interface UpdateModelVersionRsp {
@@ -4288,29 +5505,31 @@ export interface DeleteViewRsp {
 }
 
 /**
- * 控制台用户组成员信息（对外标准版，与内部 GroupUserInfo 解耦）
+ * DeleteTags返回参数结构体
  */
-export interface ConsoleGroupUserInfo {
+export interface DeleteTagsResponse {
   /**
-   * 用户 UIN
+   * 返回结果
    */
-  UserUin?: string
+  Data?: DeleteTagsRsp
   /**
-   * 用户名
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  UserName?: string
+  RequestId?: string
+}
+
+/**
+ * DeleteScheduledTask请求参数结构体
+ */
+export interface DeleteScheduledTaskRequest {
   /**
-   * 昵称
+   * <p>工作空间 ID</p>
    */
-  Nickname?: string
+  WorkspaceId: string
   /**
-   * 创建时间
+   * <p>定时任务唯一标识；由创建接口返回的 Task.ScheduledTaskId 获取</p>
    */
-  CreateTime?: string
-  /**
-   * 更新时间
-   */
-  UpdateTime?: string
+  ScheduledTaskId: string
 }
 
 /**
@@ -4344,6 +5563,66 @@ export interface UpdateConsoleGroupRequest {
 }
 
 /**
+ * 分析空间列表项（精简视图；详情请调 GetAnalysisSpace）
+ */
+export interface AnalysisSpaceListItem {
+  /**
+   * <p>分析空间唯一标识。由 CreateAnalysisSpace 创建成功后返回；也可从 ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
+   */
+  AnalysisSpaceId?: string
+  /**
+   * <p>分析空间名称</p>
+   */
+  Name?: string
+  /**
+   * <p>分析空间描述</p>
+   */
+  Description?: string
+  /**
+   * <p>创建人 UIN</p>
+   */
+  CreateUserUin?: string
+  /**
+   * <p>创建时间，毫秒级 Unix 时间戳</p>
+   */
+  CreateTime?: string
+  /**
+   * <p>分析空间类型，枚举值：1=普通空间（默认），2=临时分析空间（DataBuddy 一次性会话等临时场景）</p>
+   */
+  SpaceType?: number
+  /**
+   * <p>分析空间绑定计算资源id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ComputeResourceId?: string
+  /**
+   * <p>分析空间绑定计算资源类型标签</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ClusterType?: string
+  /**
+   * <p>负责人名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  OwnerName?: string
+  /**
+   * <p>用户头像</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Avatar?: string
+  /**
+   * <p>最新更新人uin</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UpdateUserUin?: string
+  /**
+   * <p>最新更新时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ModifyTime?: string
+}
+
+/**
  * 修改函数信息响应
  */
 export interface UpdateFunctionRsp {
@@ -4366,6 +5645,20 @@ export interface GetWorkflowResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * UpdateTags请求参数结构体
+ */
+export interface UpdateTagsRequest {
+  /**
+   * <p>工作空间ID（必填）</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>要修改的标签列表（必填）</p>
+   */
+  Tags: Array<UpdateTagInfo>
 }
 
 /**
@@ -4406,6 +5699,32 @@ export interface DeleteVolumeRequest {
    * <p>调用时所在workspace唯一id</p>
    */
   WorkspaceId: string
+}
+
+/**
+ * 查询工作空间用户组列表响应
+ */
+export interface ListWorkspaceGroupsRsp {
+  /**
+   * 用户组列表
+   */
+  Items?: Array<WorkspaceGroupInfo>
+  /**
+   * 当前页码
+   */
+  PageNumber?: number
+  /**
+   * 每页大小
+   */
+  PageSize?: number
+  /**
+   * 总记录数
+   */
+  TotalCount?: number
+  /**
+   * 总页数
+   */
+  TotalPageNumber?: number
 }
 
 /**
@@ -4548,21 +5867,24 @@ export interface FileInfo {
 }
 
 /**
- * 标签列信息
+ * 任务运行条件规则
  */
-export interface Label {
+export interface TaskRunConditionRule {
   /**
-   * 列名
+   * <p>上游任务ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  ColumnName?: string
+  UpstreamTaskId?: string
   /**
-   * 缺失值填充
+   * <p>上游任务名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  MissingValueImputation?: string
+  UpstreamTaskName?: string
   /**
-   * 数据格式
+   * <p>任务可运行条件<br>支持的状态值： - SUCCESS: 成功 - FAILED: 失败 - UPSTREAM_FAILED: 上游失败 - EXCLUDED: 排除运行</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  Format?: string
+  AllowedStates?: Array<string>
 }
 
 /**
@@ -4726,45 +6048,31 @@ export interface RemoveConsoleUsersRequest {
 }
 
 /**
- * CreateExperiment请求参数结构体
+ * ListEntityPermissions返回参数结构体
  */
-export interface CreateExperimentRequest {
+export interface ListEntityPermissionsResponse {
   /**
-   * <p>工作空间ID（必填），可通过 ListWorkspaces 接口获取</p>
+   * <p>查询实体已授权列表返回结果</p>
    */
-  WorkspaceId: string
+  Data?: ListEntityPermissionsRsp
   /**
-   * <p>实验名称（必填），同一工作空间内唯一</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Name: string
+  RequestId?: string
+}
+
+/**
+ * 删除标签响应
+ */
+export interface DeleteTagsRsp {
   /**
-   * <p>实验类型（必填），取值：MACHINE_LEARNING（机器学习）/ CLASSIFICATION（分类）/ REGRESSION（回归）/ FORECASTING（时间序列预测）/ AGENT（智能体）。传入其他值将返回 InvalidParameter.ExperimentTypeInvalid</p>
+   * 响应消息
    */
-  Type: string
+  Message?: string
   /**
-   * <p>实验描述（可选），建议长度不超过 1024 字符</p>
+   * 物理删除成功的标签ID列表（治理标签转换为自定义标签，不在此列表中）
    */
-  Description?: string
-  /**
-   * <p>Studio目录树文件夹节点ID，即实验所在的目录节点，可通过 ListFiles 接口获取</p>
-   */
-  StudioId?: string
-  /**
-   * <p>实验标签列表（可选），key/value 均为字符串</p>
-   */
-  Tags?: Array<ExperimentTag>
-  /**
-   * <p>AutoML配置（可选，仅 Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时需要），包含评估指标、搜索空间、最大运行时间/次数/并发等</p>
-   */
-  AutoMlConf?: AutoMlConf
-  /**
-   * <p>训练数据配置（可选，仅 AutoML 类型实验需要），指定训练数据表（Catalog.Schema.Table 三段式）与目标标签列</p>
-   */
-  TrainingData?: TrainingData
-  /**
-   * <p>计算资源组ID（可选），指定实验运行所使用的计算资源，可通过 ListComputeResourceOptions 接口获取</p>
-   */
-  ResourceGroupId?: string
+  TagIds?: Array<string>
 }
 
 /**
@@ -4900,6 +6208,66 @@ export interface UpdateWorkspaceGroupsTagsRequest {
 }
 
 /**
+ * UpdateLocation请求参数结构体
+ */
+export interface UpdateLocationRequest {
+  /**
+   * 存储位置名，必填
+   */
+  LocationName: string
+  /**
+   * 更新location的操作列表，必填。通过 UpdateType 指定操作类型，支持的 UpdateType：modify_location_name（修改名称）、modify_location_comment（修改描述）、modify_location_properties（修改属性）、modify_file_event_subscription（操作COS文件事件订阅开关）
+   */
+  Updates: Array<LocationUpdate>
+  /**
+   * 调用时所在workspace唯一id，必填
+   */
+  WorkspaceId: string
+  /**
+   * COS 文件事件订阅配置，可选；不设置时不改动现有订阅（仅 COS 类型 Location 生效）。设置时：先按新配置重新订阅（同桶覆盖写，幂等），再修改 Location 元数据。与 Updates 中的 modify_file_event_subscription 配合表达开关操作：Updates 含该类型且本字段有值=开启/编辑订阅；Updates 含该类型且本字段未设置=关闭订阅；Updates 不含该类型时维持默认语义（不设置不动、设置覆盖）
+   */
+  FileEventSubscription?: CosEventSubscription
+}
+
+/**
+ * ListQueryRuns请求参数结构体
+ */
+export interface ListQueryRunsRequest {
+  /**
+   * <p>SQL脚本ID，必填。来源：CreateQuery / ListQueries 接口返回的 QueryId</p>
+   */
+  QueryId: string
+  /**
+   * <p>工作空间ID，必填</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>结束时间戳(毫秒)，可选</p>
+   */
+  EndTime?: number
+  /**
+   * <p>请求的数据页数，默认值为1，取值大于等于1</p>
+   */
+  PageNumber?: number
+  /**
+   * <p>每页显示的数据条数，默认值为10，最小值为10，最大值为200</p>
+   */
+  PageSize?: number
+  /**
+   * <p>运行记录ID列表，可选（不传返回全部）来源：ListQueryRuns 接口返回的 RunId</p>
+   */
+  RunIds?: Array<string>
+  /**
+   * <p>起始时间戳(毫秒)，可选，默认查询近30天</p>
+   */
+  StartTime?: number
+  /**
+   * <p>SQL脚本版本ID，获取指定版本下的运行记录，可选。来源：ListCodeFileVersions 接口返回的 VersionId。不传则读取最新版本</p>
+   */
+  VersionId?: string
+}
+
+/**
  * CreateVolume返回参数结构体
  */
 export interface CreateVolumeResponse {
@@ -4946,31 +6314,39 @@ export interface CreateModelRsp {
 }
 
 /**
- * 截断分区策略
+ * ListReleasedQueries请求参数结构体
  */
-export interface TruncatePartitioning {
+export interface ListReleasedQueriesRequest {
   /**
-   * 字段名
+   * <p>工作空间ID，必填</p>
    */
-  FiledName: string
+  WorkspaceId: string
   /**
-   * 截取长度
+   * <p>请求的数据页数，默认值为1，取值大于等于1</p>
    */
-  Width: string
+  PageNumber?: number
+  /**
+   * <p>每页显示的数据条数，默认值为10，最小值为10，最大值为200</p>
+   */
+  PageSize?: number
+  /**
+   * <p>SQL脚本名称，模糊搜索，可选</p>
+   */
+  QueryName?: string
 }
 
 /**
- * UpdateWorkspaceUsersTags返回参数结构体
+ * GetTags请求参数结构体
  */
-export interface UpdateWorkspaceUsersTagsResponse {
+export interface GetTagsRequest {
   /**
-   * <p>修改工作空间用户标签响应</p>
+   * <p>工作空间ID（必填）</p>
    */
-  Data?: UpdateWorkspaceUsersTagsRsp
+  WorkspaceId: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>查询项列表（必填），每项指定 TagId 和 TagValueIds 的对应关系；来源：ListTags 返回的 Items[].TagId 和 Items[].TagValues[].TagValueId</p>
    */
-  RequestId?: string
+  QueryItems: Array<TagValueQueryItem>
 }
 
 /**
@@ -5098,6 +6474,20 @@ export interface UserActivityInfo {
 }
 
 /**
+ * 资产标识项（公共结构，用于标识一个资产）
+ */
+export interface AssetItem {
+  /**
+   * <p>资产类型（必填，大小写不敏感，服务端自动转大写处理）；来源：SearchAsset 返回的 Items[].AssetType</p><p>枚举值：</p><ul><li>CATALOG：目录</li><li>SCHEMA：模式</li><li>VOLUME：卷</li><li>TABLE：表</li><li>VIEW：视图</li><li>FUNCTION：函数</li><li>MODEL：模型</li><li>MODEL_VERSION：模型版本</li><li>NOTEBOOK_FILE：笔记本</li><li>DASHBOARD：仪表板</li><li>CHAT_BI：ChatBI空间</li><li>FILE：文件</li><li>FOLDER：文件夹</li><li>GIT_FOLDER：Git文件夹</li><li>SQL_FILE：SQL文件</li><li>WORKFLOW：工作流</li><li>SCIENCE_EXPERIENCE：实验</li><li>SCIENCE_ML_SERVER：模型服务</li><li>JOB：离线数据接入任务</li><li>STREAM_TASK：实时数据接入任务</li><li>AGENT：智能体</li><li>METRIC：指标</li><li>SEMANTIC_MODEL：语义模型</li></ul>
+   */
+  AssetType: string
+  /**
+   * 资产全局ID（必填）；来源：SearchAsset 返回的 Items[].AssetGuid
+   */
+  AssetGuid: string
+}
+
+/**
  * 通用错误信息
  */
 export interface CommonFailItem {
@@ -5109,6 +6499,20 @@ export interface CommonFailItem {
    * <p>错误信息</p>
    */
   FailReason?: string
+}
+
+/**
+ * PublishQuery返回参数结构体
+ */
+export interface PublishQueryResponse {
+  /**
+   * <p>发布SQL脚本返回</p>
+   */
+  Data?: PublishQueryRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -5188,6 +6592,48 @@ export interface CommonTagInfo {
 }
 
 /**
+ * 创建标签入参（CreateTags 接口 Tags 列表的元素）
+ */
+export interface CreateTagInfo {
+  /**
+   * <p>标签名称（必填，最大长度255）</p>
+   */
+  Name: string
+  /**
+   * <p>标签描述（可选，最大长度1000）</p>
+   */
+  Description?: string
+  /**
+   * <p>管控状态（可选，默认为 1 未管控）</p><p>枚举值：</p><ul><li>1：UNCONTROLLED：未管控</li><li>2：SYSTEM_CONTROLLED：系统定义已管控</li><li>3：CUSTOMER_CONTROLLED：用户自定义已管控</li></ul>
+   */
+  Control?: number
+  /**
+   * <p>标签值列表（可选）；Type=4（脱敏标签）时非必填</p>
+   */
+  TagValues?: Array<CreateTagValueInfo>
+  /**
+   * <p>标签类型</p><p>枚举值：</p><ul><li>1：治理标签</li><li>2：自定义标签</li><li>3：属性标签</li><li>4：脱敏标签</li></ul>
+   */
+  Type?: number
+  /**
+   * <p>标签来源类型</p><p>枚举值：</p><ul><li>1：系统标签</li><li>2：自定义标签</li></ul>
+   */
+  SourceType?: number
+  /**
+   * <p>安全规范类型列表，仅对脱敏标签（Type=4）有效</p><p>枚举值：PII / GDPR / HIPAA / PCI-DSS / CCPA / PDPA</p>
+   */
+  SecurityTypes?: Array<string>
+  /**
+   * <p>关联的脱敏策略ID（仅当 Type=4 脱敏标签时有效，可空）。空字符串=不关联策略，仅创建标签</p>
+   */
+  PolicyId?: string
+  /**
+   * <p>关联调用方的工作空间ID（仅当 PolicyId 非空时有效）</p>
+   */
+  PolicyBindingWorkspaceId?: string
+}
+
+/**
  * UpdateWorkspaceUsersRoles返回参数结构体
  */
 export interface UpdateWorkspaceUsersRolesResponse {
@@ -5220,6 +6666,34 @@ export interface ListConsoleRolesResponse {
    * <p>返回结果</p>
    */
   Data?: ListConsoleRolesRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * RevokeEntityPermission请求参数结构体
+ */
+export interface RevokeEntityPermissionRequest {
+  /**
+   * <p>工作空间ID</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>回收列表，最多100条</p>
+   */
+  Grants: Array<PermissionGrantItem>
+}
+
+/**
+ * GrantEntityPermission返回参数结构体
+ */
+export interface GrantEntityPermissionResponse {
+  /**
+   * <p>响应数据</p>
+   */
+  Data?: GrantEntityPermissionRsp
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -5330,6 +6804,54 @@ export interface ColumnInfo {
 }
 
 /**
+ * 创建标签单条结果
+ */
+export interface CreateTagResultItem {
+  /**
+   * 标签名称（回填请求入参 Tags[].Name）
+   */
+  TagName?: string
+  /**
+   * 标签 ID；Result=1 时非 0，Result=2 时为 0
+   */
+  TagId?: string
+  /**
+   * 处理结果状态码；1-成功（含同名复用），2-失败
+   */
+  Result?: number
+  /**
+   * 是否本次新增；true-本次新建，false-同名已存在复用
+   */
+  IsNewAdd?: boolean
+  /**
+   * 失败错误码（Result=2 时非空）
+   */
+  ErrorCode?: string
+  /**
+   * 失败错误文案（Result=2 时非空）
+   */
+  ErrorMessage?: string
+  /**
+   * 该标签下的标签值创建结果（顺序与请求 Tags[i].TagValues[] 对应）
+   */
+  TagValues?: Array<CreateTagValueResultItem>
+}
+
+/**
+ * 实体类型元数据
+ */
+export interface EntityTypeMeta {
+  /**
+   * 实体类型，参考 ListEntityTypeMetas 返回值为准
+   */
+  EntityType?: string
+  /**
+   * 显示名称
+   */
+  DisplayName?: string
+}
+
+/**
  * GetVolume请求参数结构体
  */
 export interface GetVolumeRequest {
@@ -5385,6 +6907,20 @@ export interface AddWorkspaceGroupsRequest {
    * <p>角色ID，可通过 ListWorkspaceRoles 接口获取</p>
    */
   RoleIds: Array<string>
+}
+
+/**
+ * UpdateTags返回参数结构体
+ */
+export interface UpdateTagsResponse {
+  /**
+   * <p>返回结果</p>
+   */
+  Data?: UpdateTagsRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -5520,6 +7056,70 @@ export interface ListViewNamesResponse {
 }
 
 /**
+ * 工作空间用户信息
+ */
+export interface WorkspaceUserInfo {
+  /**
+   * <p>用户UIN</p>
+   */
+  UserUin?: string
+  /**
+   * <p>用户名</p>
+   */
+  UserName?: string
+  /**
+   * <p>昵称</p>
+   */
+  Nickname?: string
+  /**
+   * <p>角色列表</p>
+   */
+  Roles?: Array<RoleBasicInfo>
+  /**
+   * <p>用户来源，group：用户组、user：用户</p>
+   */
+  UserSource?: string
+  /**
+   * <p>创建时间，毫秒时间戳</p>
+   */
+  CreateTime?: string
+  /**
+   * <p>更新时间，毫秒时间戳</p>
+   */
+  UpdateTime?: string
+  /**
+   * <p>是否主账号</p>
+   */
+  IsOwner?: boolean
+  /**
+   * <p>0: 普通用户 1: entraId用户</p>
+   */
+  UserTag?: number
+  /**
+   * <p>是否具有 admin 权限的子账号</p>
+   */
+  IsAdmin?: boolean
+  /**
+   * <p>合并后标签（用户直绑 + 用户组继承）</p>
+   */
+  Tags?: Array<UserTagInfo>
+}
+
+/**
+ * GetTags 出参中标签值结果项
+ */
+export interface TagValueResultItem {
+  /**
+   * 标签值ID；对应 ListTags 返回的 Items[].TagValues[].TagValueId
+   */
+  TagValueId?: string
+  /**
+   * 标签值内容；对应 ListTags 返回的 Items[].TagValues[].TagValue
+   */
+  TagValue?: string
+}
+
+/**
  * 删除模型结果
  */
 export interface DeleteModelRsp {
@@ -5568,6 +7168,38 @@ export interface CreateVolumeRequest {
 }
 
 /**
+ * ListEntityPermissionScopes请求参数结构体
+ */
+export interface ListEntityPermissionScopesRequest {
+  /**
+   * <p>实体类型</p><p>枚举值：</p><ul><li>WORKFLOW： 工作流</li><li>FOLDER： 文件夹</li><li>FILE： 文件</li><li>DASHBOARD： 仪表盘</li><li>COMPUTE_RESOURCE： 计算资源</li><li>NOTEBOOK_FILE： Notebook</li><li>SQL_FILE： SQL</li><li>JOB： 离线接入</li><li>CONNECTION： 数据连接</li><li>SCIENCE_EXPERIENCE： 模型实验</li><li>SCIENCE_ML_SERVER： 模型服务</li><li>CHAT_BI： 智能分析空间</li><li>STREAM_TASK： 实时接入</li><li>METRIC： 指标</li><li>AGENT： 智能体</li><li>DATABUDDY_BUSINESS_SPACE： Databuddy业务空间</li><li>SEMANTIC_MODEL： 语义模型</li><li>KNOWLEDGE_BASE： 知识库</li></ul>
+   */
+  EntityType: string
+  /**
+   * <p>工作空间ID(建议传)</p>
+   */
+  WorkspaceId?: string
+}
+
+/**
+ * UpdateScheduledTask请求参数结构体
+ */
+export interface UpdateScheduledTaskRequest {
+  /**
+   * <p>工作空间 ID</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>定时任务唯一标识</p>
+   */
+  ScheduledTaskId: string
+  /**
+   * <p>本次编辑新上传的文件列表，在 Prompt 中通过占位符 [file:FileId/Name] 引用；只需传本次新增的文件，历史文件已在沙箱中无需重传。</p>
+   */
+  Files?: Array<ScheduledTaskFile>
+}
+
+/**
  * GetWorkspace返回参数结构体
  */
 export interface GetWorkspaceResponse {
@@ -5593,6 +7225,20 @@ export interface RemoveConsoleUsersResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * UpdateEntityPermission请求参数结构体
+ */
+export interface UpdateEntityPermissionRequest {
+  /**
+   * <p>工作空间ID</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>更新列表，最多100条</p>
+   */
+  Grants: Array<PermissionGrantItem>
 }
 
 /**
@@ -5622,6 +7268,78 @@ export interface GetTablesRequest {
 }
 
 /**
+ * SQL脚本详情返回
+ */
+export interface QueryRsp {
+  /**
+   * <p>应用ID</p>
+   */
+  AppId?: string
+  /**
+   * <p>创建时间戳(毫秒)</p>
+   */
+  CreateTime?: string
+  /**
+   * <p>SQL脚本创建人UIN</p>
+   */
+  CreateUserUin?: string
+  /**
+   * <p>SQL脚本负责人UIN</p>
+   */
+  InchargeUserUin?: string
+  /**
+   * <p>父文件夹ID，根目录为空</p>
+   */
+  ParentFolderId?: string
+  /**
+   * <p>节点全路径，由各节点名称组成，如 /aaa/bbb/ccc.sql</p>
+   */
+  Path?: string
+  /**
+   * <p>权限信息</p>
+   */
+  Permissions?: string
+  /**
+   * <p>SQL脚本配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  QueryConfig?: QueryConfig
+  /**
+   * <p>SQL脚本ID</p>
+   */
+  QueryId?: string
+  /**
+   * <p>SQL脚本名称</p>
+   */
+  QueryName?: string
+  /**
+   * <p>是否已发布</p>
+   */
+  ReleaseStatus?: boolean
+  /**
+   * <p>状态：active(活跃) 或 deleted(已删除)</p>
+   */
+  Status?: string
+  /**
+   * <p>SQL脚本存储信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Storage?: QueryStorage
+  /**
+   * <p>更新时间戳(毫秒)</p>
+   */
+  UpdateTime?: string
+  /**
+   * <p>SQL脚本最近一次操作人UIN</p>
+   */
+  UpdateUserUin?: string
+  /**
+   * <p>工作空间ID</p>
+   */
+  WorkspaceId?: string
+}
+
+/**
  * RemoveWorkspaceUsers返回参数结构体
  */
 export interface RemoveWorkspaceUsersResponse {
@@ -5643,6 +7361,20 @@ export interface UpdateConsoleUsersRsp {
    * 操作是否成功
    */
   Status?: boolean
+}
+
+/**
+ * ListEntityTypeMetas返回参数结构体
+ */
+export interface ListEntityTypeMetasResponse {
+  /**
+   * <p>查询实体类型元数据返回结果</p>
+   */
+  Data?: ListEntityTypeMetasRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -5727,6 +7459,20 @@ export interface InnerWorkflowTaskRunIteration {
 }
 
 /**
+ * 分析空间权限信息（仅供 UI 展示，非鉴权依据）。由 ACL v2 实时计算并回填；权限服务异常时为 null，前端应按最小权限兜底。
+ */
+export interface AnalysisSpacePermissionInfo {
+  /**
+   * 粗粒度权限，取值：USE=使用权限，EDIT=编辑权限，MANAGE=管理权限
+   */
+  Permission?: string
+  /**
+   * 细粒度权限点列表（当前通常为空数组）
+   */
+  AuthList?: Array<string>
+}
+
+/**
  * git检出规则
  */
 export interface SparseCheckoutConfig {
@@ -5763,6 +7509,20 @@ export interface UpdateWorkspaceRoleRequest {
    * 功能点权限
    */
   Permissions?: Array<RolePermission>
+}
+
+/**
+ * 回收实体权限响应
+ */
+export interface RevokeEntityPermissionRsp {
+  /**
+   * 是否全部成功回收
+   */
+  AllSuccess?: boolean
+  /**
+   * 回收失败的项
+   */
+  FailedItems?: Array<PermissionFailItem>
 }
 
 /**
@@ -5838,6 +7598,20 @@ export interface GetModelRsp {
    * 模型详情
    */
   Model?: ModelInfo
+}
+
+/**
+ * 创建标签的单个结果（CreateTags 返回的 Tags[] 元素）
+ */
+export interface TagIdRelation {
+  /**
+   * 创建的标签ID
+   */
+  TagId?: string
+  /**
+   * 该标签下创建的标签值ID列表
+   */
+  TagValueIds?: Array<string>
 }
 
 /**
@@ -5935,6 +7709,32 @@ export interface CreateLocationResponse {
 }
 
 /**
+ * OneFlow 透传的 Workspace 异步文件操作信息；作业状态由 Workspace 持久化和维护
+ */
+export interface AsyncOperation {
+  /**
+   * 是否异步执行；ZIP 解压创建时为 true
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  IsAsync: boolean
+  /**
+   * Workspace 持久化的异步作业 ID，用于查询作业进度
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  JobId: string
+  /**
+   * 调用方生成的提交幂等与链路追踪标识
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  OperationId: string
+  /**
+   * 异步作业状态：0-未指定，1-已受理，2-解压中，3-回调处理中，4-成功，5-部分失败，6-失败
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Status: number
+}
+
+/**
  * UpdateWorkflow请求参数结构体
  */
 export interface UpdateWorkflowRequest {
@@ -6024,25 +7824,61 @@ export interface UpdateModelVersionRequest {
 }
 
 /**
- * UpdateLocation请求参数结构体
+ * 修改安全规范的 wrapper（区分未传与显式清空）；不传该字段=保持原值；传空数组=显式清空；传非空=覆盖更新
  */
-export interface UpdateLocationRequest {
+export interface UpdateSecurityTypes {
   /**
-   * 存储位置名，必填
+   * 安全规范列表（覆盖更新；空数组 = 显式清空）；取值范围：PII / GDPR / HIPAA / PCI-DSS / CCPA / PDPA
    */
-  LocationName: string
+  SecurityTypes?: Array<string>
+}
+
+/**
+ * BatchAttachAssetTag请求参数结构体
+ */
+export interface BatchAttachAssetTagRequest {
   /**
-   * 更新location的操作列表，必填。通过 UpdateType 指定操作类型，支持的 UpdateType：modify_location_name（修改名称）、modify_location_comment（修改描述）、modify_location_properties（修改属性）、modify_file_event_subscription（操作COS文件事件订阅开关）
-   */
-  Updates: Array<LocationUpdate>
-  /**
-   * 调用时所在workspace唯一id，必填
+   * <p>工作空间ID（必填）</p>
    */
   WorkspaceId: string
   /**
-   * COS 文件事件订阅配置，可选；不设置时不改动现有订阅（仅 COS 类型 Location 生效）。设置时：先按新配置重新订阅（同桶覆盖写，幂等），再修改 Location 元数据。与 Updates 中的 modify_file_event_subscription 配合表达开关操作：Updates 含该类型且本字段有值=开启/编辑订阅；Updates 含该类型且本字段未设置=关闭订阅；Updates 不含该类型时维持默认语义（不设置不动、设置覆盖）
+   * <p>批量打标请求列表；每项指定一个资产及其标签信息</p>
    */
-  FileEventSubscription?: CosEventSubscription
+  Items?: Array<AttachAssetTagItem>
+}
+
+/**
+ * 字段级标签打标项
+ */
+export interface AssetFieldTagInfo {
+  /**
+   * 标签ID；特殊值：-1表示清除标记，服务端清除该FieldName下所有字段标签
+   */
+  TagId?: number
+  /**
+   * 标签名称
+   */
+  TagName?: string
+  /**
+   * 标签类型；枚举值：1-治理标签，2-自定义标签，3-属性标签，4-脱敏标签
+   */
+  Type?: number
+  /**
+   * 字段名称
+   */
+  FieldName?: string
+  /**
+   * 字段类型，如string、int等
+   */
+  FieldType?: string
+  /**
+   * 标签值ID；属性标签可为0
+   */
+  TagValueId?: number
+  /**
+   * 标签值；非脱敏标签必填
+   */
+  TagValue?: string
 }
 
 /**
@@ -6117,29 +7953,43 @@ export interface UpdateFolderRsp {
 }
 
 /**
- * 更新location的操作单元，通过 UpdateType 指定操作类型
+ * 获取已发布SQL脚本列表返回结果
  */
-export interface LocationUpdate {
+export interface ListReleasedQueriesRsp {
   /**
-   * 更新类型，取值：modify_location_name、modify_location_comment、modify_location_properties、modify_file_event_subscription（操作COS文件事件订阅，WeData侧联动不透传TCLake；配合请求顶层FileEventSubscription字段：有值=开启/编辑订阅，未设置=关闭订阅）
+   * 已发布SQL脚本列表
    */
-  UpdateType: string
+  Items?: Array<ReleasedQuery>
   /**
-   * 新的备注，可选，UpdateType 为 modify_location_comment 时使用
+   * 分页页码
    */
-  NewComment?: string
+  PageNumber?: number
   /**
-   * 新增/修改的属性键值对列表，可选，UpdateType 为 modify_location_properties 时使用
+   * 分页大小
    */
-  SetProperties?: Array<KVPair>
+  PageSize?: number
   /**
-   * 要移除的属性key列表，可选，UpdateType 为 modify_location_properties 时使用
+   * 总个数
    */
-  RemoveProperties?: Array<string>
+  TotalCount?: string
   /**
-   * 新的名称，可选，UpdateType 为 modify_location_name 时使用
+   * 总分页页码
    */
-  NewName?: string
+  TotalPageNumber?: string
+}
+
+/**
+ * 权限操作失败项（对齐 platform_business.FailItem{UserEntityPermission + FailReason}）
+ */
+export interface PermissionFailItem {
+  /**
+   * 失败的授权项
+   */
+  Grant?: PermissionGrantItem
+  /**
+   * 失败原因
+   */
+  FailReason?: string
 }
 
 /**
@@ -6170,6 +8020,96 @@ export interface GetFileRequest {
    * <p>文件完整路径，以 / 开头，如 /etl/daily/demo.ipynb。与 FileId 二选一</p>
    */
   FilePath?: string
+}
+
+/**
+ * 定时任务提示词中引用的文件
+ */
+export interface ScheduledTaskFile {
+  /**
+   * <p>文件标识，与 Prompt 中占位符 [file:FileId/Name] 的 FileId 一致；仅支持 [A-Za-z0-9._-]</p>
+   */
+  FileId?: string
+  /**
+   * <p>文件名，与 Prompt 中占位符 [file:FileId/Name] 的 Name 一致</p>
+   */
+  Name?: string
+  /**
+   * <p>可下载的 COS 地址（允许携带签名），仅用于一次性写入沙箱</p>
+   */
+  CosUrl?: string
+}
+
+/**
+ * ListReleasedQueries返回参数结构体
+ */
+export interface ListReleasedQueriesResponse {
+  /**
+   * <p>获取已发布SQL脚本列表返回结果</p>
+   */
+  Data?: ListReleasedQueriesRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * CreateScheduledTask请求参数结构体
+ */
+export interface CreateScheduledTaskRequest {
+  /**
+   * <p>工作空间 ID（通过listWorkSpaces接口获取）</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>任务名称，最大 256 字符</p>
+   */
+  Name: string
+  /**
+   * <p>任务提示词</p>
+   */
+  Prompt: string
+  /**
+   * <p>六段 cron 表达式</p>
+   */
+  Schedule: string
+  /**
+   * <p>会话类型：1=数据分析，2=数据工程</p>
+   */
+  SessionType: number
+  /**
+   * <p>调度类型：1=每天，2=间隔，3=单次</p>
+   */
+  ScheduleType: number
+  /**
+   * <p>数据分析任务关联的分析空间 ID（通过listAnalysisSpaces接口获取）</p>
+   */
+  AnalysisSpaceId?: string
+  /**
+   * <p>技能 ID 列表（通过listCustomSkills接口获取）</p>
+   */
+  SkillIds?: string
+  /**
+   * <p>模型 ID（通过listAIModels接口获取）</p>
+   */
+  ModelId?: string
+  /**
+   * <p>上海时区本地零点的毫秒时间戳字符串；0 表示不传</p>
+   */
+  StartTime?: string
+  /**
+   * <p>上海时区本地零点的毫秒时间戳字符串；0 表示不传</p>
+   */
+  EndTime?: string
+  /**
+   * <p>mcpid列表（mcpconnectionid），通过listMcpConnectors接口获取</p>
+   */
+  MCPIds?: string
+  /**
+   * <p>本次新上传的文件列表，在 Prompt 中通过占位符 [file:FileId/Name] 引用；创建时一次性写入任务沙箱 /root/uploads/{FileId}/{Name}，不落库。</p>
+   */
+  Files?: Array<ScheduledTaskFile>
 }
 
 /**
@@ -6244,6 +8184,48 @@ export interface UpdateSchemaRequest {
    * <p>数据目录来源，可选（Setats融合新增字段）。取值：METALAKE（专业版tclake）/ CONNECTION（分析版Linked Catalog）/ SETATS（Setats元数据）。路由优先级：显式非空CatalogSource &gt; 非空ConnectionId（视为CONNECTION）&gt; 默认METALAKE；CatalogSource非空时ConnectionId将被忽略。</p>
    */
   CatalogSource?: string
+}
+
+/**
+ * CreateExperiment请求参数结构体
+ */
+export interface CreateExperimentRequest {
+  /**
+   * <p>工作空间ID（必填），可通过 ListWorkspaces 接口获取</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>实验名称（必填），同一工作空间内唯一</p>
+   */
+  Name: string
+  /**
+   * <p>实验类型（必填），取值：MACHINE_LEARNING（机器学习）/ CLASSIFICATION（分类）/ REGRESSION（回归）/ FORECASTING（时间序列预测）/ AGENT（智能体）。传入其他值将返回 InvalidParameter.ExperimentTypeInvalid</p>
+   */
+  Type: string
+  /**
+   * <p>实验描述（可选），建议长度不超过 1024 字符</p>
+   */
+  Description?: string
+  /**
+   * <p>Studio目录树文件夹节点ID，即实验所在的目录节点，可通过 ListFiles 接口获取</p>
+   */
+  StudioId?: string
+  /**
+   * <p>实验标签列表（可选），key/value 均为字符串</p>
+   */
+  Tags?: Array<ExperimentTag>
+  /**
+   * <p>AutoML配置（可选，仅 Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时需要），包含评估指标、搜索空间、最大运行时间/次数/并发等</p>
+   */
+  AutoMlConf?: AutoMlConf
+  /**
+   * <p>训练数据配置（可选，仅 AutoML 类型实验需要），指定训练数据表（Catalog.Schema.Table 三段式）与目标标签列</p>
+   */
+  TrainingData?: TrainingData
+  /**
+   * <p>计算资源组ID（可选），指定实验运行所使用的计算资源，可通过 ListComputeResourceOptions 接口获取</p>
+   */
+  ResourceGroupId?: string
 }
 
 /**
@@ -6396,6 +8378,32 @@ export interface ListWorkflowsRsp {
 }
 
 /**
+ * 查询实体已授权列表响应
+ */
+export interface ListEntityPermissionsRsp {
+  /**
+   * 权限授予列表
+   */
+  Items?: Array<PermissionGrant>
+  /**
+   * 当前页码
+   */
+  PageNumber?: number
+  /**
+   * 每页条数
+   */
+  PageSize?: number
+  /**
+   * 总条数
+   */
+  TotalCount?: number
+  /**
+   * 总页数
+   */
+  TotalPageNumber?: number
+}
+
+/**
  * 脱敏策略绑定的敏感标签（精简视图）。相比通用 CommonTagInfo，仅保留策略视角下必要的三字段，避免序列化冗余。Type 固定为 4（DESENSITIZATION_LABEL 脱敏标签）
  */
 export interface DataMaskLabelInfo {
@@ -6486,6 +8494,48 @@ export interface AddConsoleUsersRequest {
 }
 
 /**
+ * 任务重试策略
+ */
+export interface TaskRetryStrategy {
+  /**
+   * 最多重试次数，默认3
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MaxRetryTimes?: number
+  /**
+   * 重试之间等待时间，默认5
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  RetryBetweenWaitTime?: number
+  /**
+   * 重试之间等待时间单位
+毫秒：MILLISECOND秒：SECOND分钟（默认）：MINUTE小时：HOUR
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  RetryBetweenWaitTimeUnit?: string
+  /**
+   * 任务运行失败时重试开关，默认为true
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TaskRunFailureRetrySwitch?: boolean
+  /**
+   * 任务运行超时时重试开关，默认为false
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TaskRunTimeoutRetrySwitch?: boolean
+}
+
+/**
+ * 创建分析空间响应（仅返回 Key，详情请调 GetAnalysisSpace）
+ */
+export interface CreateAnalysisSpaceRsp {
+  /**
+   * 新建分析空间唯一标识。请保存该值，用于后续 GetAnalysisSpace、UpdateAnalysisSpace、DeleteAnalysisSpace 及资源绑定相关接口。
+   */
+  AnalysisSpaceId?: string
+}
+
+/**
  * ListViews请求参数结构体
  */
 export interface ListViewsRequest {
@@ -6521,6 +8571,24 @@ export interface ListViewsRequest {
    * <p>数据目录来源，可选（Setats融合新增字段）。取值：METALAKE（专业版tclake）/ CONNECTION（分析版Linked Catalog）/ SETATS（Setats元数据）。路由优先级：显式非空CatalogSource &gt; 非空ConnectionId（视为CONNECTION）&gt; 默认METALAKE；CatalogSource非空时ConnectionId将被忽略。</p>
    */
   CatalogSource?: string
+}
+
+/**
+ * 批量移除控制台用户响应
+ */
+export interface RemoveConsoleUsersRsp {
+  /**
+   * <p>请求已完成处理；即使部分失败也为 true，逐个结果以 SuccessUins/FailItems 为准</p>
+   */
+  Status?: boolean
+  /**
+   * <p>删除成功的用户 UIN 列表</p>
+   */
+  SuccessUins?: Array<string>
+  /**
+   * <p>失败项列表（Item 为用户 UIN，FailReason 为失败原因）</p>
+   */
+  FailItems?: Array<CommonFailItem>
 }
 
 /**
@@ -6594,6 +8662,44 @@ export interface PlatformStatusRsp {
 }
 
 /**
+ * 获取SQL脚本运行记录结果返回
+ */
+export interface GetQueryRunRsp {
+  /**
+   * 执行内容
+   */
+  Content?: string
+  /**
+   * 执行耗时(毫秒)
+   */
+  CostTime?: string
+  /**
+   * 执行开始时间
+   */
+  CreateTime?: string
+  /**
+   * Dashboard 配置
+   */
+  DashBoardConf?: string
+  /**
+   * 结果数据
+   */
+  Data?: string
+  /**
+   * 结果文件路径
+   */
+  ResultFilePath?: string
+  /**
+   * 结果字段列表
+   */
+  ResultSchema?: Array<QueryResultColumn>
+  /**
+   * 结果总行数
+   */
+  TotalCount?: string
+}
+
+/**
  * GetLocation请求参数结构体
  */
 export interface GetLocationRequest {
@@ -6616,6 +8722,20 @@ export interface UnbindWorkflowBundleRsp {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Status?: boolean
+}
+
+/**
+ * DeleteTags请求参数结构体
+ */
+export interface DeleteTagsRequest {
+  /**
+   * 工作空间ID（必填）
+   */
+  WorkspaceId: string
+  /**
+   * 要删除的标签ID列表（必填）；来源：ListTags 返回的 Items[].TagId
+   */
+  TagIds: Array<string>
 }
 
 /**
@@ -6689,6 +8809,40 @@ export interface UpdateSchemaRsp {
 }
 
 /**
+ * 修改标签入参
+ */
+export interface UpdateTagInfo {
+  /**
+   * 标签ID（必填）；来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]
+   */
+  TagId: number
+  /**
+   * 标签名称（可选；系统标签 SourceType=1 不可改）
+   */
+  Name?: string
+  /**
+   * 标签描述（可选）
+   */
+  Description?: string
+  /**
+   * 管控状态（可选，不传则保持原值不变）；枚举值：1-UNCONTROLLED，2-SYSTEM_CONTROLLED，3-CUSTOMER_CONTROLLED
+   */
+  Control?: number
+  /**
+   * 标签值列表（可选；系统标签 SourceType=1 不可改）；TagValues[].TagValueId 来源：ListTags 返回的 Items[].TagValues[].TagValueId（0 表示新增）
+   */
+  TagValues?: Array<UpdateTagValueInfo>
+  /**
+   * 安全规范变更（仅 Type=4 脱敏标签有效）；不传=保持原值；传 SecurityTypes.Values=[]（空数组）=显式清空；传非空=覆盖更新；枚举值：PII/GDPR/HIPAA/PCI-DSS/CCPA/PDPA
+   */
+  SecurityTypes?: UpdateSecurityTypes
+  /**
+   * 脱敏策略关联变更（仅 Type=4 脱敏标签有效）；不传=保持原关联不动；PolicyId 非空=关联/更换；PolicyId 空字符串=解绑；⚠️ 一个脱敏标签同一时刻只能关联 1 个脱敏策略
+   */
+  Policy?: UpdatePolicyAttaching
+}
+
+/**
  * 字段简要信息，用于批量修改表字段描述时传入
  */
 export interface ColumnBrief {
@@ -6704,6 +8858,24 @@ export interface ColumnBrief {
    * 描述配置
    */
   Comment?: string
+}
+
+/**
+ * UpdateWorkspaceUsersTags请求参数结构体
+ */
+export interface UpdateWorkspaceUsersTagsRequest {
+  /**
+   * <p>必填，用户UIN列表，单次最多100个</p>
+   */
+  UserUins: Array<string>
+  /**
+   * <p>必填，工作空间ID</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>待更新的标签集合（标签维度及标签值通过 ID 指定），覆盖更新语义：传入后将被覆盖为目标用户的全部直绑标签，不传或传空数组则清空目标用户的所有直绑标签。每个元素中 TagId 必填，Values[].TagValueId 必填；传入的 TagValue、Source、GroupNames 服务端不读取，无需传入。标签维度与标签值可先通过 CreateTags / CreateTagValues 创建，再通过 ListTags 获取 ID（TagId 取 Items[].TagId，TagValueId 取 Items[].TagValues[].TagValueId）。</p>
+   */
+  Tags?: Array<UserTagInfo>
 }
 
 /**
@@ -6808,6 +8980,56 @@ export interface DeleteWorkspaceRoleResult {
 }
 
 /**
+ * UpdateAnalysisSpace请求参数结构体
+ */
+export interface UpdateAnalysisSpaceRequest {
+  /**
+   * <p>分析空间唯一标识。可通过 CreateAnalysisSpace 的返回值、ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
+   */
+  AnalysisSpaceId: string
+  /**
+   * <p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>示例问题列表（必填，采用全量覆盖语义）。调用方必须完整回传当前列表；传空数组 [] 表示清空。最多 20 条，单条长度不超过 500 字符。</p>
+   */
+  ExampleQuestions: Array<string>
+  /**
+   * <p>分析空间名称（可选；传入则更新；1.UTF-8 不超过255字节（大约85个汉字。2.不含/或\。3.ASCII 控制字符范围（0-31和 127）。4.去掉首尾空格后不能是.或..））</p>
+   */
+  Name?: string
+  /**
+   * <p>分析空间描述（可选；传入则更新）</p>
+   */
+  Description?: string
+  /**
+   * <p>分析空间计算资源id（通过listComputeResources接口获取）</p>
+   */
+  ComputeResourceId?: string
+  /**
+   * <p>计算资源类型标签（SPARK/DORIS）（通过listComputeResources接口获取）</p>
+   */
+  ClusterType?: string
+  /**
+   * <p>嵌出页首页图片 URL（可选；华莱士嵌出界面优化需求）。proto3 optional PATCH 三态：未传→不修改（保留原值）；显式传空串→清空首页图片（回到未上传态）；显式传非空→更新首页图片 URL。</p>
+   */
+  HomepageImage?: string
+  /**
+   * <p>嵌出页首页欢迎语（可选；华莱士嵌出界面优化需求）。proto3 optional PATCH 三态（语义同 HomepageImage）；建议 ≤ 30 字。</p>
+   */
+  WelcomeMessage?: string
+  /**
+   * <p>是否展示sql（0-不展示，1-展示），默认1</p>
+   */
+  ShowSql?: number
+  /**
+   * <p>用户头像（只接受cos白名单cos.wedata3.hos以及随机头像CDN：cloudcache.tencent-cloud.com/qcloud/ui/static/We_Data/*.png）</p>
+   */
+  Avatar?: string
+}
+
+/**
  * 列表条目：存储位置与其 COS 文件事件订阅平铺（前端无需二次取值/匹配）
  */
 export interface ListLocationItem {
@@ -6819,6 +9041,20 @@ export interface ListLocationItem {
    * COS 文件事件订阅明细（未订阅时为空，非空即已订阅）
    */
   FileEventSubscription?: CosEventSubscription
+}
+
+/**
+ * ListEntityTypeMetas请求参数结构体
+ */
+export interface ListEntityTypeMetasRequest {
+  /**
+   * <p>工作空间ID</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>场景类型</p><p>枚举值：</p><ul><li>0： 未指定（默认，返回空）</li><li>1： 文件系统场景</li><li>2： 最近使用场景</li><li>3： 搜索场景</li><li>4： 收藏场景</li></ul>
+   */
+  SceneType?: number
 }
 
 /**
@@ -6891,6 +9127,20 @@ export interface FunctionResource {
    * 资源路径
    */
   Uri?: string
+}
+
+/**
+ * BatchAttachAssetTag返回参数结构体
+ */
+export interface BatchAttachAssetTagResponse {
+  /**
+   * <p>返回结果</p>
+   */
+  Data?: BatchAttachAssetTagRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -6985,24 +9235,17 @@ export interface InnerWorkflowTaskRunListOption {
 }
 
 /**
- * 内嵌工作流任务简要信息（目前只有 FOR_EACH 工作流任务该字段才有值）
+ * ListWorkspaceUsers返回参数结构体
  */
-export interface InnerWorkflowTaskBrief {
+export interface ListWorkspaceUsersResponse {
   /**
-   * 任务ID
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>查询工作空间用户列表响应</p>
    */
-  TaskId?: string
+  Data?: ListWorkspaceUsersRsp
   /**
-   * 任务名称
-注意：此字段可能返回 null，表示取不到有效值。
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  TaskName?: string
-  /**
-   * 任务类型名称，请参考数据结构TaskType中TaskTypeName字段描述
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  TaskTypeName?: string
+  RequestId?: string
 }
 
 /**
@@ -7053,6 +9296,24 @@ export interface ListTableNamesRequest {
    * <p>数据目录来源，取值参考CatalogSourceEnum：METALAKE/CONNECTION/SETATS</p>
    */
   CatalogSource?: string
+}
+
+/**
+ * 资产标签查询结果（GetAssetTags 接口 Items 列表的元素）
+ */
+export interface AssetTagsResult {
+  /**
+   * 资产类型；对应 SearchAsset 返回的 Items[].AssetType
+   */
+  AssetType?: string
+  /**
+   * 资产全局ID；对应 SearchAsset 返回的 Items[].AssetGuid
+   */
+  AssetGuid?: string
+  /**
+   * 该资产上挂载的资产级标签列表
+   */
+  Tags?: Array<AssetTagInfo>
 }
 
 /**
@@ -7112,6 +9373,20 @@ export interface WorkflowBaseInfoDetail {
 }
 
 /**
+ * CreateTags返回参数结构体
+ */
+export interface CreateTagsResponse {
+  /**
+   * <p>返回结果</p>
+   */
+  Data?: CreateTagsRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ListWorkflows请求参数结构体
  */
 export interface ListWorkflowsRequest {
@@ -7159,6 +9434,89 @@ export interface ListWorkflowsRequest {
    * <p>排序条件，多个之间按数组顺序表示优先级。非必填。可排序字段白名单：CreateTime</p>
    */
   OrderBys?: Array<OrderBy>
+}
+
+/**
+ * SQL脚本子查询执行记录
+ */
+export interface QueryRunExecution {
+  /**
+   * <p>子查询执行内容</p>
+   */
+  Content?: string
+  /**
+   * <p>结束执行时间(秒)</p>
+   */
+  EndTime?: string
+  /**
+   * <p>执行失败的错误信息</p>
+   */
+  ErrorMessage?: string
+  /**
+   * <p>子查询执行ID</p>
+   */
+  ExecutionId?: string
+  /**
+   * <p>子查询名称</p>
+   */
+  ExecutionName?: string
+  /**
+   * <p>开始执行时间(秒)</p>
+   */
+  StartTime?: string
+  /**
+   * <p>子查询状态</p>
+   */
+  Status?: string
+  /**
+   * <p>执行耗时(毫秒)</p>
+   */
+  TimeCost?: string
+}
+
+/**
+ * 创建标签响应
+ */
+export interface CreateTagsRsp {
+  /**
+   * 响应消息
+   */
+  Message?: string
+  /**
+   * 创建成功的标签ID列表
+   */
+  TagIds?: Array<string>
+  /**
+   * 标签与标签值的关联关系列表
+   */
+  Tags?: Array<TagIdRelation>
+  /**
+   * 每个标签的创建结果（顺序与请求 Tags[] 一一对应）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Items?: Array<CreateTagResultItem>
+}
+
+/**
+ * PublishQuery请求参数结构体
+ */
+export interface PublishQueryRequest {
+  /**
+   * <p>SQL脚本ID，必填。来源：CreateQuery / ListQueries 接口返回的 QueryId</p>
+   */
+  QueryId: string
+  /**
+   * <p>工作空间ID，必填</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>SQL脚本配置，可选</p>
+   */
+  QueryConfig?: QueryConfig
+  /**
+   * <p>SQL脚本存储信息（含脚本内容），可选</p>
+   */
+  Storage?: QueryStorage
 }
 
 /**
@@ -7240,6 +9598,20 @@ export interface ListVolumesRsp {
    * 分页信息
    */
   NextPageToken?: string
+}
+
+/**
+ * GetAnalysisSpace请求参数结构体
+ */
+export interface GetAnalysisSpaceRequest {
+  /**
+   * <p>分析空间唯一标识。可通过 CreateAnalysisSpace 的返回值、ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
+   */
+  AnalysisSpaceId: string
+  /**
+   * <p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
+   */
+  WorkspaceId: string
 }
 
 /**
@@ -7348,6 +9720,33 @@ export interface CreateWorkflowResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 已发布SQL脚本信息
+ */
+export interface ReleasedQuery {
+  /**
+   * 节点路径，用/分隔
+   */
+  NodePath?: string
+  /**
+   * SQL脚本配置
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  QueryConfig?: QueryConfig
+  /**
+   * SQL脚本ID
+   */
+  QueryId?: string
+  /**
+   * SQL脚本名称
+   */
+  QueryName?: string
+  /**
+   * 发布版本ID
+   */
+  VersionId?: string
 }
 
 /**
@@ -7555,6 +9954,20 @@ export interface CreateFolderRsp {
 }
 
 /**
+ * UpdateWorkspaceUsersTags返回参数结构体
+ */
+export interface UpdateWorkspaceUsersTagsResponse {
+  /**
+   * <p>修改工作空间用户标签响应</p>
+   */
+  Data?: UpdateWorkspaceUsersTagsRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * StartCompute请求参数结构体
  */
 export interface StartComputeRequest {
@@ -7573,6 +9986,28 @@ export interface StartComputeRequest {
 }
 
 /**
+ * DeleteCompute请求参数结构体
+ */
+export interface DeleteComputeRequest {
+  /**
+   * 工作空间 ID
+   */
+  WorkspaceId: string
+  /**
+   * 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
+   */
+  ComputeResourceId?: string
+  /**
+   * [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
+   */
+  ResourceId?: string
+  /**
+   * 是否强制删除
+   */
+  ForceDelete?: boolean
+}
+
+/**
  * GetFileContent请求参数结构体
  */
 export interface GetFileContentRequest {
@@ -7587,37 +10022,29 @@ export interface GetFileContentRequest {
 }
 
 /**
- * 获取文件内容响应
+ * 权限授予项（对齐 platform_business.UserEntityPermission{Subject + Entity + Permission}）
  */
-export interface GetFileContentRsp {
+export interface PermissionGrantItem {
   /**
-   * 文件ID；按 FilePath 查询时回显解析结果，便于调用方缓存
+   * 必填，用户UIN或用户组ID，max_len=64
    */
-  FileId?: string
+  PrincipalUin?: string
   /**
-   * 文件名，不含路径
+   * 必填，参考 web_standard_enum.proto -> PrincipalType（User / Group / Owner）
    */
-  FileName?: string
+  PrincipalType?: string
   /**
-   * 文件全路径
+   * 必填，实体ID，max_len=128
    */
-  FilePath?: string
+  EntityId?: string
   /**
-   * 文件类型，参考 ListEntityTypeMetas 返回值为准
+   * 必填，实体类型，参考 ListEntityTypeMetas 返回值为准
    */
-  FileType?: string
+  EntityType?: string
   /**
-   * 文件大小，字节
+   * 必填，参考 web_standard_enum.proto -> PermissionType（MANAGE / EDIT / RUN / VIEW / USE）
    */
-  FileSize?: string
-  /**
-   * 文件内容，base64 编码
-   */
-  Content?: string
-  /**
-   * 内容编码方式，当前固定 base64
-   */
-  ContentEncoding?: string
+  Permission?: string
 }
 
 /**
@@ -7661,35 +10088,43 @@ export interface ListConsoleGroupsRequest {
 }
 
 /**
- * 任务重试策略
+ * SQL脚本简要信息
  */
-export interface TaskRetryStrategy {
+export interface QueryBrief {
   /**
-   * 最多重试次数，默认3
-注意：此字段可能返回 null，表示取不到有效值。
+   * SQL脚本ID
    */
-  MaxRetryTimes?: number
+  QueryId?: string
   /**
-   * 重试之间等待时间，默认5
-注意：此字段可能返回 null，表示取不到有效值。
+   * 更新时间戳(毫秒)
    */
-  RetryBetweenWaitTime?: number
+  UpdateTime?: string
+}
+
+/**
+ * 获取SQL脚本列表返回结果
+ */
+export interface ListQueriesRsp {
   /**
-   * 重试之间等待时间单位
-毫秒：MILLISECOND秒：SECOND分钟（默认）：MINUTE小时：HOUR
-注意：此字段可能返回 null，表示取不到有效值。
+   * SQL脚本列表
    */
-  RetryBetweenWaitTimeUnit?: string
+  Items?: Array<QueryBrief>
   /**
-   * 任务运行失败时重试开关，默认为true
-注意：此字段可能返回 null，表示取不到有效值。
+   * 分页页码
    */
-  TaskRunFailureRetrySwitch?: boolean
+  PageNumber?: number
   /**
-   * 任务运行超时时重试开关，默认为false
-注意：此字段可能返回 null，表示取不到有效值。
+   * 分页大小
    */
-  TaskRunTimeoutRetrySwitch?: boolean
+  PageSize?: number
+  /**
+   * 总个数
+   */
+  TotalCount?: string
+  /**
+   * 总分页页码
+   */
+  TotalPageNumber?: string
 }
 
 /**
@@ -7759,17 +10194,24 @@ export interface ListConsoleUsersResponse {
 }
 
 /**
- * ListWorkspaceUsers返回参数结构体
+ * 内嵌工作流任务简要信息（目前只有 FOR_EACH 工作流任务该字段才有值）
  */
-export interface ListWorkspaceUsersResponse {
+export interface InnerWorkflowTaskBrief {
   /**
-   * <p>查询工作空间用户列表响应</p>
+   * 任务ID
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  Data?: ListWorkspaceUsersRsp
+  TaskId?: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * 任务名称
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  RequestId?: string
+  TaskName?: string
+  /**
+   * 任务类型名称，请参考数据结构TaskType中TaskTypeName字段描述
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TaskTypeName?: string
 }
 
 /**
@@ -7784,6 +10226,36 @@ export interface ColumnErrorMessages {
    * 错误原因
    */
   ErrorMessage?: string
+}
+
+/**
+ * 查询标签列表响应
+ */
+export interface ListTagsRsp {
+  /**
+   * 响应消息
+   */
+  Message?: string
+  /**
+   * 标签列表
+   */
+  Items?: Array<TagItem>
+  /**
+   * 满足查询条件的数据总条数
+   */
+  TotalCount?: number
+  /**
+   * 当前请求的数据页数
+   */
+  PageNumber?: number
+  /**
+   * 当前请求的数据页条数
+   */
+  PageSize?: number
+  /**
+   * 满足查询条件的数据总页数
+   */
+  TotalPageNumber?: number
 }
 
 /**
@@ -7818,6 +10290,10 @@ export interface CreateCatalogRequest {
    * <p>连接侧数据目录名或数据库名，三段式数据源必填，二段式数据源（如 MySQL）不填。Doris/StarRocks/TChouse-D 等 MySQL 内核三段式数据源填写 external catalog 名称；PostgreSQL/Tencent PG/GaussDB/Hologres 等 PG 内核三段式数据源填写 databaseName；MySQL 等二段式数据源不填。</p>
    */
   ConnectionCatalogName?: string
+  /**
+   * 自动元数据采集配置，可选；仅适用于原接口创建 CONNECTION 直连目录，不参与目录创建逻辑。按外层 message presence 区分行为：未传时保持旧行为，仅创建目录，不创建采集任务；已传且配置合法时，目录创建成功后创建采集任务，并固定立即运行一次；显式传 {} 属于非法配置，但不阻塞目录创建、不回滚目录，目录保留且不创建采集任务。自动采集结果不扩展 CreateCatalogRsp；响应仍只返回 CatalogId。
+   */
+  AutoCollectConfig?: CatalogAutoCollectConfig
 }
 
 /**
@@ -7844,6 +10320,30 @@ export interface ListViewsRsp {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   NextPageToken?: string
+}
+
+/**
+ * 查询实体类型元数据列表响应
+ */
+export interface ListEntityTypeMetasRsp {
+  /**
+   * 实体类型元数据列表
+   */
+  Items?: Array<EntityTypeMeta>
+}
+
+/**
+ * ListQueries返回参数结构体
+ */
+export interface ListQueriesResponse {
+  /**
+   * <p>获取SQL脚本列表返回结果</p>
+   */
+  Data?: ListQueriesRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -8008,6 +10508,28 @@ export interface SearchAssetRequest {
 }
 
 /**
+ * CreateTags请求参数结构体
+ */
+export interface CreateTagsRequest {
+  /**
+   * <p>工作空间ID（必填）</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>要创建的标签列表（必填）</p>
+   */
+  Tags: Array<CreateTagInfo>
+  /**
+   * <p>请求来源（可选，内部标识，外部调用无需填写）</p>
+   */
+  Source?: string
+  /**
+   * <p>是否为租户共享标签（可选，默认false）；true=跨工作空间共享，false=当前工作空间私有</p>
+   */
+  Shared?: boolean
+}
+
+/**
  * CreateWorkspaceRole请求参数结构体
  */
 export interface CreateWorkspaceRoleRequest {
@@ -8087,6 +10609,44 @@ export interface FileOutputConf {
 }
 
 /**
+ * 标签和值的查询项，GetTags 接口 QueryItems 列表的元素（仅入参）
+ */
+export interface TagValueQueryItem {
+  /**
+   * 标签ID（必填）；来源：ListTags 返回的 Items[].TagId
+   */
+  TagId: string
+  /**
+   * 该标签下要查询的标签值ID列表（可选，不传则返回 TagValues 为空列表）；来源：ListTags 返回的 Items[].TagValues[].TagValueId
+   */
+  TagValueIds?: Array<string>
+}
+
+/**
+ * DeleteQuery请求参数结构体
+ */
+export interface DeleteQueryRequest {
+  /**
+   * <p>SQL脚本ID，必填 来源CreateQuery / ListQueryRuns 接口返回的 QueryId</p>
+   */
+  QueryId: string
+  /**
+   * <p>工作空间ID，必填</p>
+   */
+  WorkspaceId: string
+}
+
+/**
+ * 查询实体可授权权限范围响应
+ */
+export interface ListEntityPermissionScopesRsp {
+  /**
+   * 可授权的权限类型列表
+   */
+  Permissions?: Array<string>
+}
+
+/**
  * 扩展信息键值对
  */
 export interface KVPair {
@@ -8143,6 +10703,17 @@ export interface UpdateCatalogResponse {
 }
 
 /**
+ * 更新定时任务响应
+ */
+export interface UpdateScheduledTaskRsp {
+  /**
+   * <p>定时任务</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Task?: ScheduledTaskDetail
+}
+
+/**
  * 获取schema列表响应
  */
 export interface ListSchemasRsp {
@@ -8156,6 +10727,20 @@ export interface ListSchemasRsp {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   NextPageToken?: string
+}
+
+/**
+ * UpdateAnalysisSpace返回参数结构体
+ */
+export interface UpdateAnalysisSpaceResponse {
+  /**
+   * <p>返回结果</p>
+   */
+  Data?: UpdateAnalysisSpaceRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -8174,6 +10759,22 @@ export interface CreateWorkspaceRequest {
    * <p>工作空间描述，max_len=300</p>
    */
   Description?: string
+}
+
+/**
+ * 文件删除结果
+ */
+export interface DeleteFileResult {
+  /**
+   * <p>被删除的文件 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FileId?: string
+  /**
+   * <p>删除是否成功</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Status?: boolean
 }
 
 /**
@@ -8223,69 +10824,17 @@ export interface HighlightingInfo {
 }
 
 /**
- * 工作流调度配置。
+ * 更新实体权限响应
  */
-export interface WorkflowTriggerConfiguration {
+export interface UpdateEntityPermissionRsp {
   /**
-   * <p>调度配置ID，创建时无需传入，由服务端生成</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * 是否全部成功
    */
-  TriggerId?: string
+  AllSuccess?: boolean
   /**
-   * <p>调度状态 启动：START，暂停：PAUSE</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * 失败的项
    */
-  SchedulerStatus?: string
-  /**
-   * <p>触发方式，</p><ul><li>定时触发：TIME_TRIGGER</li><li>持续运行：CONTINUE_RUN</li></ul><p>注意：</p><ul><li>TIME_TRIGGER 模式下，SchedulerStatus、SchedulerTimeZone、StartTime、EndTime、ConfigMode、CycleType、CrontabExpression 必填；</li><li>CONTINUE_RUN 模式下，AdvancedConfig必填；</li></ul>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  TriggerMode?: string
-  /**
-   * <p>调度时区</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  SchedulerTimeZone?: string
-  /**
-   * <p>调度生效时间，单位：毫秒时间戳。必须小于 EndTime</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  StartTime?: string
-  /**
-   * <p>调度结束时间，单位：毫秒时间戳。必须大于 StartTime</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  EndTime?: string
-  /**
-   * <p>配置方式，常规：COMMON，CRON表达式：CRON_EXPRESSION</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  ConfigMode?: string
-  /**
-   * <p>周期类型：支持的类型为 ONEOFF_CYCLE: 一次性 YEAR_CYCLE: 年 MONTH_CYCLE: 月 WEEK_CYCLE: 周 DAY_CYCLE: 天<br>HOUR_CYCLE: 小时 MINUTE_CYCLE: 分钟 CRONTAB_CYCLE: crontab表达式类型</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  CycleType?: string
-  /**
-   * <p>cron表达式</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  CrontabExpression?: string
-  /**
-   * <p>Json格式，对账使用</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  ExtraInfo?: string
-  /**
-   * <p>高级配置</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  AdvancedConfig?: WorkflowTriggerAdvancedConfiguration
-  /**
-   * <p>工作流调度文件到达方式配置</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  FileArrivalConfig?: FileArrivalConfig
+  FailedItems?: Array<PermissionFailItem>
 }
 
 /**
@@ -8436,33 +10985,14 @@ export interface Catalog {
 }
 
 /**
- * （本对象在TaskType内已废弃，统一使用TaskType.TaskTypePropertyList）Notebook 类型任务扩展
+ * 批量获取表元数据响应
  */
-export interface TaskTypeNotebookExt {
+export interface GetTablesRsp {
   /**
-   * <p>脚本来源。取值：SCRIPT_SOURCE_LOCAL（本地）/ SCRIPT_SOURCE_GIT（Git 仓库）/<br>SCRIPT_SOURCE_CFS（CFS 文件系统）/ SCRIPT_SOURCE_COS（COS 对象存储）/<br>SCRIPT_SOURCE_WORKSPACE（工作空间）</p>
+   * 表信息列表。注意：仅返回当前workspace有权限的catalog下的表，无权限的表会被静默跳过
 注意：此字段可能返回 null，表示取不到有效值。
-   * @deprecated
    */
-  Source?: string
-  /**
-   * <p>前端显示使用，对执行平台无意义</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   * @deprecated
-   */
-  DisplayPath?: string
-  /**
-   * <p>Notebook 相对路径</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   * @deprecated
-   */
-  NotebookPath?: string
-  /**
-   * <p>Notebook 绝对路径</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   * @deprecated
-   */
-  NotebookAbsolutePath?: string
+  Items?: Array<TableInfo>
 }
 
 /**
@@ -8473,6 +11003,20 @@ export interface CreateModelResponse {
    * 创建返回模型信息
    */
   Data?: CreateModelRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * CreateAnalysisSpace返回参数结构体
+ */
+export interface CreateAnalysisSpaceResponse {
+  /**
+   * <p>返回结果</p>
+   */
+  Data?: CreateAnalysisSpaceRsp
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -8725,21 +11269,17 @@ export interface SessionStatusItem {
 }
 
 /**
- * 批量移除控制台用户响应
+ * ListWorkspaces返回参数结构体
  */
-export interface RemoveConsoleUsersRsp {
+export interface ListWorkspacesResponse {
   /**
-   * <p>请求已完成处理；即使部分失败也为 true，逐个结果以 SuccessUins/FailItems 为准</p>
+   * <p>工作空间列表</p>
    */
-  Status?: boolean
+  Data?: ListWorkspacesRsp
   /**
-   * <p>删除成功的用户 UIN 列表</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  SuccessUins?: Array<string>
-  /**
-   * <p>失败项列表（Item 为用户 UIN，FailReason 为失败原因）</p>
-   */
-  FailItems?: Array<CommonFailItem>
+  RequestId?: string
 }
 
 /**
@@ -8794,6 +11334,89 @@ export interface CreateSchemaRequest {
    * <p>数据目录来源，可选（Setats融合新增字段）。取值：METALAKE（专业版tclake）/ CONNECTION（分析版Linked Catalog）/ SETATS（Setats元数据）。路由优先级：显式非空CatalogSource &gt; 非空ConnectionId（视为CONNECTION）&gt; 默认METALAKE；CatalogSource非空时ConnectionId将被忽略。</p>
    */
   CatalogSource?: string
+}
+
+/**
+ * 获取分析空间详情响应（仅基础信息，不含资源列表）。资源列表请调 ListAnalysisSpaceResources。
+ */
+export interface GetAnalysisSpaceRsp {
+  /**
+   * <p>分析空间唯一标识。由 CreateAnalysisSpace 创建成功后返回；也可从 ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
+   */
+  AnalysisSpaceId?: string
+  /**
+   * <p>分析空间名称</p>
+   */
+  Name?: string
+  /**
+   * <p>分析空间描述（可能为空串）</p>
+   */
+  Description?: string
+  /**
+   * <p>创建人 UIN</p>
+   */
+  CreateUserUin?: string
+  /**
+   * <p>创建时间，毫秒级 Unix 时间戳（如 1784616382163）</p>
+   */
+  CreateTime?: string
+  /**
+   * <p>最近修改人 UIN</p>
+   */
+  UpdateUserUin?: string
+  /**
+   * <p>最近修改时间，毫秒级 Unix 时间戳（如 1784616382163）</p>
+   */
+  ModifyTime?: string
+  /**
+   * <p>示例问题列表（无示例问题时为空数组 []）</p>
+   */
+  ExampleQuestions?: Array<string>
+  /**
+   * <p>当前用户对该分析空间的权限信息（仅供 UI 展示，非鉴权依据）。权限服务异常时为 null，前端应按最小权限兜底</p>
+   */
+  PermissionInfo?: AnalysisSpacePermissionInfo
+  /**
+   * <p>绑定的私有知识库 ID（只要分析空间存在，此字段一定非空）</p>
+   */
+  KbId?: string
+  /**
+   * <p>分析空间类型，枚举值：1=普通空间（默认），2=临时分析空间（DataBuddy 一次性会话等临时场景）</p>
+   */
+  SpaceType?: number
+  /**
+   * <p>计算资源id</p>
+   */
+  ComputeResourceId?: string
+  /**
+   * <p>计算资源id类型（SPARK/DORIS）</p>
+   */
+  ClusterType?: string
+  /**
+   * <p>嵌出页首页图片 URL（华莱士嵌出界面优化需求）；空串表示未设置。DB 直读，展示在嵌出页首页中部品牌图区。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  HomepageImage?: string
+  /**
+   * <p>嵌出页首页欢迎语（华莱士嵌出界面优化需求）；空串表示未设置（首页不展示）。DB 直读，展示在嵌出页首页顶部标题下方；建议 ≤ 30 字。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  WelcomeMessage?: string
+  /**
+   * <p>sql是否展示（1-展示，0-不展示），默认1</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ShowSql?: number
+  /**
+   * <p>负责人名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  OwnerName?: string
+  /**
+   * <p>用户头像</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Avatar?: string
 }
 
 /**
@@ -9021,6 +11644,40 @@ export interface UpdateWorkspaceRsp {
 }
 
 /**
+ * PermissionGrant 权限授予（OpenAPI 规范字段），对齐 OpenAPI 权限 Grant 标准化格式
+ */
+export interface PermissionGrant {
+  /**
+   * 用户UIN或用户组ID
+   */
+  PrincipalUin?: string
+  /**
+   * 参考 web_standard_enum.proto -> PrincipalType（User / Group / Owner）
+   */
+  PrincipalType?: string
+  /**
+   * 用户名或用户组名
+   */
+  PrincipalName?: string
+  /**
+   * 参考 web_standard_enum.proto -> PermissionType（MANAGE / EDIT / RUN / VIEW / USE）
+   */
+  Permission?: string
+  /**
+   * 是否继承自父级
+   */
+  IsInherit?: boolean
+  /**
+   * 是否是实体拥有者
+   */
+  IsOwner?: boolean
+  /**
+   * 是否是系统管理员
+   */
+  IsAdmin?: boolean
+}
+
+/**
  * 控制台用户组信息（对外标准版，与内部 UserGroupRoleInfo 解耦）
  */
 export interface ConsoleGroupInfo {
@@ -9077,6 +11734,16 @@ export interface UpdateWorkspaceRoleResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 更新分析空间响应
+ */
+export interface UpdateAnalysisSpaceRsp {
+  /**
+   * 已更新的分析空间唯一标识，与请求中的 AnalysisSpaceId 一致。
+   */
+  AnalysisSpaceId?: string
 }
 
 /**
@@ -9270,6 +11937,20 @@ export interface FileArrivalConfig {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   BatchWaitTime?: string
+}
+
+/**
+ * CreateQuery返回参数结构体
+ */
+export interface CreateQueryResponse {
+  /**
+   * <p>SQL脚本详情返回</p>
+   */
+  Data?: QueryRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -9530,6 +12211,20 @@ export interface GetFolderRequest {
    * <p>文件夹定位</p>
    */
   Folder: FolderLocator
+}
+
+/**
+ * DeleteQuery返回参数结构体
+ */
+export interface DeleteQueryResponse {
+  /**
+   * <p>删除SQL脚本响应</p>
+   */
+  Data?: DeleteQueryRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -9827,6 +12522,20 @@ export interface UpdateVolumeRequest {
    * 新注释，可选，为空表示不修改注释
    */
   NewComment?: string
+}
+
+/**
+ * GetQueryRun返回参数结构体
+ */
+export interface GetQueryRunResponse {
+  /**
+   * <p>获取SQL脚本运行记录结果返回</p>
+   */
+  Data?: GetQueryRunRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -10146,17 +12855,37 @@ export interface GetWorkflowTaskRunResponse {
 }
 
 /**
- * ListWorkspaces返回参数结构体
+ * 获取文件内容响应
  */
-export interface ListWorkspacesResponse {
+export interface GetFileContentRsp {
   /**
-   * <p>工作空间列表</p>
+   * 文件ID；按 FilePath 查询时回显解析结果，便于调用方缓存
    */
-  Data?: ListWorkspacesRsp
+  FileId?: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * 文件名，不含路径
    */
-  RequestId?: string
+  FileName?: string
+  /**
+   * 文件全路径
+   */
+  FilePath?: string
+  /**
+   * 文件类型，参考 ListEntityTypeMetas 返回值为准
+   */
+  FileType?: string
+  /**
+   * 文件大小，字节
+   */
+  FileSize?: string
+  /**
+   * 文件内容，base64 编码
+   */
+  Content?: string
+  /**
+   * 内容编码方式，当前固定 base64
+   */
+  ContentEncoding?: string
 }
 
 /**
@@ -10190,6 +12919,16 @@ export interface GetWorkflowRunResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 发布SQL脚本返回
+ */
+export interface PublishQueryRsp {
+  /**
+   * 发布结果：true(成功) 或 false(失败)
+   */
+  Status?: boolean
 }
 
 /**
@@ -10299,6 +13038,82 @@ export interface WorkspaceGroupInfo {
    * <p>该组直接绑定的标签（不含继承）</p>
    */
   Tags?: Array<UserTagInfo>
+}
+
+/**
+ * ListTags返回参数结构体
+ */
+export interface ListTagsResponse {
+  /**
+   * <p>返回结果</p>
+   */
+  Data?: ListTagsRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * ListTags出参中标签条目
+ */
+export interface TagItem {
+  /**
+   * 标签主键ID
+   */
+  TagId?: string
+  /**
+   * 标签名称
+   */
+  TagName?: string
+  /**
+   * 标签描述
+   */
+  Description?: string
+  /**
+   * 工作空间：all-跨工作空间，其他值-工作空间隔离
+   */
+  WorkspaceId?: string
+  /**
+   * 管控状态；枚举值：1-UNCONTROLLED:未管控，2-SYSTEM_CONTROLLED:系统定义已管控，3-CUSTOMER_CONTROLLED:用户自定义已管控
+   */
+  Control?: number
+  /**
+   * 创建人腾讯云子账号UIN
+   */
+  CreateUserUin?: string
+  /**
+   * 最后修改人腾讯云子账号UIN
+   */
+  UpdateUserUin?: string
+  /**
+   * 创建时间（毫秒时间戳）
+   */
+  CreateTime?: string
+  /**
+   * 更新时间（毫秒时间戳）
+   */
+  ModifyTime?: string
+  /**
+   * 标签值列表；TagType=4（脱敏标签）时可为空
+   */
+  TagValues?: Array<TagValueItem>
+  /**
+   * 标签类型；枚举值：1-GOVERNANCE_LABEL:治理标签，2-CUSTOM_LABEL:自定义标签，3-PROPERTY_LABEL:属性标签，4-DESENSITIZATION_LABEL:脱敏标签
+   */
+  Type?: number
+  /**
+   * 标签来源类型：1-系统，2-自定义
+   */
+  SourceType?: number
+  /**
+   * 安全规范类型（仅Type=4有效）；枚举值：PII/GDPR/HIPAA/PCI-DSS/CCPA/PDPA
+   */
+  SecurityTypes?: Array<string>
+  /**
+   * 关联的脱敏策略简要信息（仅Type=4时回填）
+   */
+  MaskPolicy?: TagMaskPolicyBrief
 }
 
 /**
@@ -10521,4 +13336,18 @@ export interface ReadProductJsonRequest {
    * <p>沙盒sessionId</p>
    */
   SessionId?: string
+}
+
+/**
+ * UpdateQuery返回参数结构体
+ */
+export interface UpdateQueryResponse {
+  /**
+   * <p>SQL脚本详情返回</p>
+   */
+  Data?: QueryRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }

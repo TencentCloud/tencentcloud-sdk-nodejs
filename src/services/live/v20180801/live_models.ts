@@ -60,6 +60,25 @@ export interface DescribeLiveXP2PDetailInfoListResponse {
 }
 
 /**
+ * DescribeSubtitleTemplate返回参数结构体
+ */
+export interface DescribeSubtitleTemplateResponse {
+  /**
+   * <p>字幕模板。</p>
+   */
+  SubtitleTemplate?: SubtitleTemplate
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DescribeSubtitleTemplates请求参数结构体
+ */
+export type DescribeSubtitleTemplatesRequest = null
+
+/**
  * 数字人形象信息。
  */
 export interface AvatarImageInfo {
@@ -729,6 +748,28 @@ export interface DescribeLiveTranscodeDetailInfoRequest {
    * <p>结束天时间，北京时间，<br>格式：yyyymmdd。<br>注意：支持查询近1个月内的详细数据，截止到昨天，注意DayTime 与（StartDayTime，EndDayTime）必须要传一个，如果都传，会以DayTime为准 。</p>
    */
   EndDayTime?: string
+}
+
+/**
+ * StartLiveSubtitle请求参数结构体
+ */
+export interface StartLiveSubtitleRequest {
+  /**
+   * 推流路径，与推流和播放地址中的AppName保持一致，默认为 live。
+   */
+  AppName: string
+  /**
+   * 您的推流域名。
+   */
+  PushDomainName: string
+  /**
+   * 流名称。
+   */
+  StreamName: string
+  /**
+   * 操作人备注信息。
+   */
+  Operator?: string
 }
 
 /**
@@ -2267,6 +2308,16 @@ export interface DeleteLiveWatermarkRuleResponse {
 }
 
 /**
+ * ModifySubtitleTemplate请求参数结构体
+ */
+export interface ModifySubtitleTemplateRequest {
+  /**
+   * <p>直播字幕模板。</p>
+   */
+  SubtitleTemplate: SubtitleTemplate
+}
+
+/**
  * DescribeAuditRules请求参数结构体
  */
 export interface DescribeAuditRulesRequest {
@@ -2318,6 +2369,16 @@ export interface CreateAuditRuleRequest {
    * <p>流名称。 不传默认为空。</p>
    */
   StreamName?: string
+}
+
+/**
+ * DescribeCustomDictTemplate请求参数结构体
+ */
+export interface DescribeCustomDictTemplateRequest {
+  /**
+   * <p>模板 ID 。</p>
+   */
+  TemplateId: number
 }
 
 /**
@@ -3737,25 +3798,17 @@ export interface DescribeLiveTranscodeTotalInfoRequest {
 }
 
 /**
- * StartLiveSubtitle请求参数结构体
+ * DescribeCustomDictTemplate返回参数结构体
  */
-export interface StartLiveSubtitleRequest {
+export interface DescribeCustomDictTemplateResponse {
   /**
-   * 推流路径，与推流和播放地址中的AppName保持一致，默认为 live。
+   * <p>字幕模板。</p>
    */
-  AppName: string
+  CustomDictTemplate?: HotWordsTemplate
   /**
-   * 您的推流域名。
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  PushDomainName: string
-  /**
-   * 流名称。
-   */
-  StreamName: string
-  /**
-   * 操作人备注信息。
-   */
-  Operator?: string
+  RequestId?: string
 }
 
 /**
@@ -4037,6 +4090,16 @@ export interface DescribeCasterDisplayInfoRequest {
    * 导播台ID
    */
   CasterId: number
+}
+
+/**
+ * ModifyCustomDictTemplate请求参数结构体
+ */
+export interface ModifyCustomDictTemplateRequest {
+  /**
+   * <p>直播字幕模板。</p>
+   */
+  CustomDictTemplate: HotWordsTemplate
 }
 
 /**
@@ -7165,13 +7228,13 @@ export interface SendTemporaryScriptToAvatarRoomRequest {
 }
 
 /**
- * ResumeDelayLiveStream返回参数结构体
+ * CreateCustomDictTemplate请求参数结构体
  */
-export interface ResumeDelayLiveStreamResponse {
+export interface CreateCustomDictTemplateRequest {
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>字幕热词模板。</p>
    */
-  RequestId?: string
+  CustomDictTemplate: HotWordsTemplate
 }
 
 /**
@@ -7404,6 +7467,20 @@ export interface XP2PDetailInfo {
    * AppId。
    */
   AppId?: string
+}
+
+/**
+ * DescribeCustomDictTemplates返回参数结构体
+ */
+export interface DescribeCustomDictTemplatesResponse {
+  /**
+   * <p>字幕模板列表。</p>
+   */
+  CustomDictTemplates?: Array<HotWordsTemplate>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -7712,6 +7789,60 @@ export interface StopAvatarEditingLiveRequest {
 }
 
 /**
+ * 字幕热词模板。
+ */
+export interface HotWordsTemplate {
+  /**
+   * <p>模板 ID 。 CreateHotWordsTemplate 时，此参数不传。<br>ModifyHotWordsTemplate 时，此参数必传。</p>
+   */
+  TemplateId?: number
+  /**
+   * <p>模板名称。 CreateHotWordsTemplate 必填。</p>
+   */
+  Name?: string
+  /**
+   * <p>描述</p>
+   */
+  Description?: string
+  /**
+   * <p>热词|权重， 逗号分隔。</p>
+   */
+  WordList?: string
+  /**
+   * <p>创建时间。</p>
+   */
+  CreateTime?: string
+  /**
+   * <p>更新时间。</p>
+   */
+  UpdateTime?: string
+  /**
+   * <p>词库类型. hotword:热词; term:术语词库。</p>
+   */
+  Type?: string
+  /**
+   * <p>术语库id,仅当type为term时有效。</p>
+   */
+  TermBase?: string
+  /**
+   * <p>术语时有效，源语言。</p>
+   */
+  Source?: string
+  /**
+   * <p>术语时有效，目标语言。</p>
+   */
+  Target?: string
+  /**
+   * <p>术语时有效，是否双向。</p>
+   */
+  Reversible?: boolean
+  /**
+   * <p>术语时有效，术语对。</p>
+   */
+  TermPhrase?: Array<TermPhrase>
+}
+
+/**
  * SwitchCasterToEmergency请求参数结构体
  */
 export interface SwitchCasterToEmergencyRequest {
@@ -7744,6 +7875,20 @@ export interface AvatarTemporaryScriptInfo {
  * DeleteLiveRecordRule返回参数结构体
  */
 export interface DeleteLiveRecordRuleResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * CreateSubtitleTemplate返回参数结构体
+ */
+export interface CreateSubtitleTemplateResponse {
+  /**
+   * <p>模板 ID 。</p>
+   */
+  TemplateId?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -7809,6 +7954,20 @@ Oversea：则查询国外数据，
    * 可选值：  PullLivePushLive：拉流源类型为直播  PullVodPushLive：拉流源类型为点播  PullPicPushLive：拉流源类型为图片  默认：查询全部拉流源类型
    */
   SourceType?: string
+}
+
+/**
+ * 术语对
+ */
+export interface TermPhrase {
+  /**
+   * <p>源语言。</p>
+   */
+  Source?: string
+  /**
+   * <p>目标语言。</p>
+   */
+  Target?: string
 }
 
 /**
@@ -8562,6 +8721,20 @@ export interface CreateLivePadRuleRequest {
 }
 
 /**
+ * DescribeSubtitleTemplates返回参数结构体
+ */
+export interface DescribeSubtitleTemplatesResponse {
+  /**
+   * <p>字幕模板列表。</p>
+   */
+  SubtitleTemplates?: Array<SubtitleTemplate>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DeleteLiveSnapshotRule请求参数结构体
  */
 export interface DeleteLiveSnapshotRuleRequest {
@@ -8961,6 +9134,20 @@ export interface DescribeLiveAvatarRoomsResponse {
 }
 
 /**
+ * CreateCustomDictTemplate返回参数结构体
+ */
+export interface CreateCustomDictTemplateResponse {
+  /**
+   * <p>模板 ID 。</p>
+   */
+  TemplateId?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 混流抠图参数
  */
 export interface MixPortraitSegmentParams {
@@ -9077,6 +9264,20 @@ export interface ModifyLiveDomainCertBindingsResponse {
  * DescribeLiveRecordRules请求参数结构体
  */
 export type DescribeLiveRecordRulesRequest = null
+
+/**
+ * 直播审核（内容安全）场景明细。
+ */
+export interface CMSSceneDetail {
+  /**
+   * <p>策略信息</p>
+   */
+  BizInfos?: Array<CMSBizInfo>
+  /**
+   * <p>SceneID 。</p>
+   */
+  SceneID?: string
+}
 
 /**
  * 每个域名的统计信息。
@@ -10098,6 +10299,176 @@ export interface DescribeAuditGroupTagResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 字幕模板。
+ */
+export interface SubtitleTemplate {
+  /**
+   * <p>模板 ID 。 CreateSubtitleTemplate 时，此参数不传。<br>ModifySubtitleTemplate 时，此参数必传。</p>
+   */
+  TemplateId?: number
+  /**
+   * <p>模板名称。 CreateSubtitleTemplate 必填。前缀必须为subtitle ，名称总长度为9-38字节。</p>
+   */
+  TemplateName?: string
+  /**
+   * <p>字幕描述信息。</p>
+   */
+  Description?: string
+  /**
+   * <p>字体。</p>
+   */
+  Font?: string
+  /**
+   * <p>字体颜色。</p>
+   */
+  FontColor?: string
+  /**
+   * <p>是否展示背景框。0：不展示；3：展示。</p>
+   */
+  DisplayBackgroundBox?: number
+  /**
+   * <p>水平距离。</p>
+   */
+  XPositionPercent?: number
+  /**
+   * <p>垂直距离。</p>
+   */
+  YPositionPercent?: number
+  /**
+   * <p>最大显示行数。</p>
+   */
+  MaxLines?: number
+  /**
+   * <p>每行最大字数。</p>
+   */
+  MaxWordsPerLine?: number
+  /**
+   * <p>预览内容。</p>
+   */
+  PreviewContent?: string
+  /**
+   * <p>预览窗口宽。</p>
+   */
+  PreviewWindowWidth?: number
+  /**
+   * <p>预览窗口高。</p>
+   */
+  PreviewWindowHeight?: number
+  /**
+   * <p>背景框颜色。</p>
+   */
+  BackgroundBoxColor?: number
+  /**
+   * <p>背景框不透明度：0表示完全透明，100表示完全不透明。</p>
+   */
+  BackgroundBoxAlpha?: number
+  /**
+   * <p>音视频源的语言类型。<br>zh（中文）、en（英语）、ja（日语）、ko（韩语）。</p>
+   */
+  SourceLanguage?: string
+  /**
+   * <p>目标语言。</p>
+   */
+  TargetLanguage?: Array<string>
+  /**
+   * <p>int</p><p>默认值：0</p><p>模式：0.字幕、1.字幕+同声传译。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Type?: number
+  /**
+   * <p>翻译字幕字体。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TranslateSubtitleFont?: string
+  /**
+   * <p>翻译字体的颜色。</p>
+   */
+  TranslateSubtitleFontColor?: number
+  /**
+   * <p>字幕展示效果。1:延时稳态展示; 2.实时动态展示。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DisplayMode?: number
+  /**
+   * <p>字幕延迟展示时间,单位毫秒,只当display_mode为1时生效。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DelayTimeMS?: number
+  /**
+   * <p>热词 ID 。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  HotWordsConfID?: number
+  /**
+   * <p>术语库id。</p>
+   */
+  TermBaseConfID?: number
+  /**
+   * <p>字幕背景类型, 1:预置样式, 2:自定义上传。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BackgroundType?: number
+  /**
+   * <p>文本框的宽度占视频总宽度的百分比，范围是0-100。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TextBoxWidthPercent?: number
+  /**
+   * <p>背景图片的url，图片上传到cos后的地址。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BackgroudPicURL?: string
+  /**
+   * <p>背景图片距 字幕内容最左侧的距离 占视频总宽度的百分比 范围是-10000-10000。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BackgroundPicXPositionPercent?: number
+  /**
+   * <p>背景图片距 字幕内容最左上角的距离 占视频总高度的百分比 范围是-10000-10000。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BackgroundPicYPositionPercent?: number
+  /**
+   * <p>背景图片的宽度占字幕总宽度的百分比，范围是0-10000。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BackgroundPicWidthPercent?: number
+  /**
+   * <p>背景图片的高度占字幕总高度的百分比，范围是0-10000。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BackgroundPicHeightPercent?: number
+  /**
+   * <p>文本框与左侧的距离占视频总宽度的百分比，范围是0-10000</p>
+   */
+  TextBoxXPositionPercent?: number
+  /**
+   * <p>文本框与底部的距离占视频总高度的百分比，范围是0-10000</p>
+   */
+  TextBoxYPositionPercent?: number
+  /**
+   * <p>实时声译音色id,具体值需要参考腾讯云语音合成(TTS)服务支持的音色id列表。1代表同声的音色。</p>
+   */
+  AudioTranslationVoiceType?: number
+  /**
+   * <p>绑定的审核模板id</p><p>默认值：0</p><p>默认为0，代表没有绑定审核模板</p>
+   */
+  AuditConfId?: number
+  /**
+   * <p>绑定的审核模板的biztype</p>
+   */
+  AudioTextBizType?: string
+  /**
+   * <p>字幕模式</p><p>枚举值：</p><ul><li>hardsub： 压制字幕（硬字幕，默认）</li><li>softsub： 外挂字幕（HLS + WebVTT)</li></ul><p>默认值：hardsub</p>
+   */
+  Mode?: string
+  /**
+   * <p>单语或双语选项</p><p>枚举值：</p><ul><li>mono： 单语字幕</li><li>dual： 双语字幕</li></ul><p>默认值：mono</p>
+   */
+  SubtitleLangType?: string
 }
 
 /**
@@ -12015,17 +12386,17 @@ export interface CreateRecordTaskResponse {
 }
 
 /**
- * 直播审核（内容安全）场景明细。
+ * DescribeCustomDictTemplates请求参数结构体
  */
-export interface CMSSceneDetail {
+export interface DescribeCustomDictTemplatesRequest {
   /**
-   * <p>策略信息</p>
+   * <p>页码。</p>
    */
-  BizInfos?: Array<CMSBizInfo>
+  PageNum?: number
   /**
-   * <p>SceneID 。</p>
+   * <p>某页大小。</p>
    */
-  SceneID?: string
+  PageSize?: number
 }
 
 /**
@@ -12410,6 +12781,20 @@ export interface ModifyLivePlayAuthKeyRequest {
 export type DescribeLiveDelayInfoListRequest = null
 
 /**
+ * ModifySubtitleTemplate返回参数结构体
+ */
+export interface ModifySubtitleTemplateResponse {
+  /**
+   * <p>模板 ID 。</p>
+   */
+  TemplateId?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeLiveTranscodeTemplate返回参数结构体
  */
 export interface DescribeLiveTranscodeTemplateResponse {
@@ -12477,6 +12862,26 @@ export interface ModifyLivePullStreamTaskResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * CreateSubtitleTemplate请求参数结构体
+ */
+export interface CreateSubtitleTemplateRequest {
+  /**
+   * <p>字幕模板。</p>
+   */
+  SubtitleTemplate: SubtitleTemplate
+}
+
+/**
+ * DescribeSubtitleTemplate请求参数结构体
+ */
+export interface DescribeSubtitleTemplateRequest {
+  /**
+   * <p>模板 ID 。</p>
+   */
+  TemplateId: number
 }
 
 /**
@@ -14259,6 +14664,16 @@ export interface CreateLiveAvatarRoomResponse {
 }
 
 /**
+ * ResumeDelayLiveStream返回参数结构体
+ */
+export interface ResumeDelayLiveStreamResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ModifyLiveAvatarRoom请求参数结构体
  */
 export interface ModifyLiveAvatarRoomRequest {
@@ -14850,6 +15265,20 @@ export interface CreateLiveSnapshotTemplateRequest {
    * <p>Cos 文件名称。<br>如不传，实际按默认值<br>{StreamID}-screenshot-{Hour}-{Minute}-{Second}-{Width}x{Height}{Ext}<br>生效</p>
    */
   CosFileName?: string
+}
+
+/**
+ * ModifyCustomDictTemplate返回参数结构体
+ */
+export interface ModifyCustomDictTemplateResponse {
+  /**
+   * <p>模板 ID 。</p>
+   */
+  TemplateId?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
