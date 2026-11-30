@@ -108,9 +108,9 @@ it("live.v20180801.DescribeRecordTask", async function () {
     }
 })
 
-it("live.v20180801.StopCasterPvw", async function () {
+it("live.v20180801.DescribeAvatarRealtimeSession", async function () {
     try {
-       const data = await client.StopCasterPvw({})
+       const data = await client.DescribeAvatarRealtimeSession({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -268,9 +268,9 @@ it("live.v20180801.DeleteLiveAvatarCloneFigure", async function () {
     }
 })
 
-it("live.v20180801.DeleteLiveTranscodeTemplate", async function () {
+it("live.v20180801.AddCasterInputInfo", async function () {
     try {
-       const data = await client.DeleteLiveTranscodeTemplate({})
+       const data = await client.AddCasterInputInfo({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -678,6 +678,16 @@ it("live.v20180801.EnableOptimalSwitching", async function () {
     }
 })
 
+it("live.v20180801.CreateAvatarRealtimeSession", async function () {
+    try {
+       const data = await client.CreateAvatarRealtimeSession({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("live.v20180801.DeleteLiveCallbackTemplate", async function () {
     try {
        const data = await client.DeleteLiveCallbackTemplate({})
@@ -898,9 +908,9 @@ it("live.v20180801.DeleteLiveWatermark", async function () {
     }
 })
 
-it("live.v20180801.ModifyCaster", async function () {
+it("live.v20180801.InterruptAvatarRealtime", async function () {
     try {
-       const data = await client.ModifyCaster({})
+       const data = await client.InterruptAvatarRealtime({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1091,6 +1101,16 @@ it("live.v20180801.ModifyLiveAvatarRoom", async function () {
 it("live.v20180801.DescribeAvatarEditingLive", async function () {
     try {
        const data = await client.DescribeAvatarEditingLive({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("live.v20180801.SendAvatarRealtimeText", async function () {
+    try {
+       const data = await client.SendAvatarRealtimeText({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1368,9 +1388,19 @@ it("live.v20180801.CreateCaster", async function () {
     }
 })
 
-it("live.v20180801.AddCasterInputInfo", async function () {
+it("live.v20180801.DeleteLiveTranscodeTemplate", async function () {
     try {
-       const data = await client.AddCasterInputInfo({})
+       const data = await client.DeleteLiveTranscodeTemplate({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("live.v20180801.StopCasterPvw", async function () {
+    try {
+       const data = await client.StopCasterPvw({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1678,6 +1708,16 @@ it("live.v20180801.DescribeLiveDelayInfoList", async function () {
     }
 })
 
+it("live.v20180801.SwitchAvatarRealtimePrompt", async function () {
+    try {
+       const data = await client.SwitchAvatarRealtimePrompt({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("live.v20180801.DescribeLiveTimeShiftRules", async function () {
     try {
        const data = await client.DescribeLiveTimeShiftRules({})
@@ -1878,6 +1918,16 @@ it("live.v20180801.ResumeLiveStream", async function () {
     }
 })
 
+it("live.v20180801.ModifyCaster", async function () {
+    try {
+       const data = await client.ModifyCaster({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("live.v20180801.ModifyLiveSmartEraseTemplate", async function () {
     try {
        const data = await client.ModifyLiveSmartEraseTemplate({})
@@ -1941,6 +1991,16 @@ it("live.v20180801.ModifyPullStreamStatus", async function () {
 it("live.v20180801.DeleteLivePadTemplate", async function () {
     try {
        const data = await client.DeleteLivePadTemplate({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("live.v20180801.StopAvatarRealtimeSession", async function () {
+    try {
+       const data = await client.StopAvatarRealtimeSession({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

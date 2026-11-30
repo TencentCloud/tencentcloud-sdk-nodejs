@@ -39,12 +39,14 @@ import {
   DeleteEndpointResponse,
   CreateTokenPlanTeamOrderAndBuyRequest,
   CreateEndpointRequest,
+  DescribeModelCapabilityListRequest,
   DeleteTokenPlanApiKeyResponse,
   EndpointCreateDetail,
   GlossaryEntryItem,
   QuotaCreateItem,
   ModifyGlossaryEntriesResponse,
   DescribeTokenPlanResponse,
+  DescribeModelCapabilityListResponse,
   EndpointDetail,
   DescribeModelListRequest,
   DescribeTokenPlanApiKeySecretResponse,
@@ -119,6 +121,7 @@ import {
   DeleteEndpointRequest,
   RenewTokenPlanTeamOrderRequest,
   ModelSiteRegion,
+  ModelCapability,
   DescribeApiKeyResponse,
   ModifyApiKeyStatusResponse,
   CreateTokenPlanTeamOrderAndBuyResponse,
@@ -418,6 +421,18 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DeleteGlossaryResponse) => void
   ): Promise<DeleteGlossaryResponse> {
     return this.request("DeleteGlossary", req, cb)
+  }
+
+  /**
+     * 查询模型能力列表。
+
+支持查询所有能力或指定模型的能力列表，支持分页。
+     */
+  async DescribeModelCapabilityList(
+    req: DescribeModelCapabilityListRequest,
+    cb?: (error: string, rep: DescribeModelCapabilityListResponse) => void
+  ): Promise<DescribeModelCapabilityListResponse> {
+    return this.request("DescribeModelCapabilityList", req, cb)
   }
 
   /**

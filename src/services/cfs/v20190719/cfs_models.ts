@@ -184,17 +184,13 @@ export interface ModifyDataFlowResponse {
 }
 
 /**
- * DescribeMountTargets返回参数结构体
+ * CreateLifecycleDataTask返回参数结构体
  */
-export interface DescribeMountTargetsResponse {
+export interface CreateLifecycleDataTaskResponse {
   /**
-   * 挂载点详情
+   * <p>任务 ID</p>
    */
-  MountTargets?: Array<MountInfo>
-  /**
-   * 挂载点数量
-   */
-  NumberOfMountTargets?: number
+  TaskId?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -430,13 +426,41 @@ export interface AutoDeletePolicy {
 }
 
 /**
- * CreateLifecycleDataTask返回参数结构体
+ * CreateCfsFileSystem返回参数结构体
  */
-export interface CreateLifecycleDataTaskResponse {
+export interface CreateCfsFileSystemResponse {
   /**
-   * <p>任务 ID</p>
+   * <p>文件系统创建时间</p>
    */
-  TaskId?: string
+  CreationTime?: string
+  /**
+   * <p>用户自定义文件系统名称</p>
+   */
+  CreationToken?: string
+  /**
+   * <p>文件系统 ID</p>
+   */
+  FileSystemId?: string
+  /**
+   * <p>文件系统状态，可能出现状态包括：“creating”  创建中, “create_failed” 创建失败, “available” 可用, “unserviced” 不可用, “upgrading” 升级中， “deleting” 删除中。</p>
+   */
+  LifeCycleState?: string
+  /**
+   * <p>文件系统已使用容量大小，单位为 Byte</p>
+   */
+  SizeByte?: number
+  /**
+   * <p>可用区 ID</p>
+   */
+  ZoneId?: number
+  /**
+   * <p>用户自定义文件系统名称</p>
+   */
+  FsName?: string
+  /**
+   * <p>文件系统是否加密</p>
+   */
+  Encrypted?: boolean
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -756,6 +780,30 @@ export interface AutoSnapshotPolicyInfo {
 }
 
 /**
+ * UpdateFileSystemBandwidthLimit返回参数结构体
+ */
+export interface UpdateFileSystemBandwidthLimitResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DeleteAccessCert返回参数结构体
+ */
+export interface DeleteAccessCertResponse {
+  /**
+   * 凭证唯一标识
+   */
+  CertId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 入参权限组规则列表
  */
 export interface InputPermissionGroupRules {
@@ -826,6 +874,28 @@ export interface DeleteCfsPGroupRequest {
 }
 
 /**
+ * DescribeAccessCerts请求参数结构体
+ */
+export interface DescribeAccessCertsRequest {
+  /**
+   * <p>访问凭证描述</p>
+   */
+  CertDesc?: string
+  /**
+   * <p>访问凭证ID列表</p>
+   */
+  CertIds?: Array<string>
+  /**
+   * <p>起始位置</p>
+   */
+  Offset?: number
+  /**
+   * <p>长度</p>
+   */
+  Limit?: number
+}
+
+/**
  * DescribeLifecycleDataTask返回参数结构体
  */
 export interface DescribeLifecycleDataTaskResponse {
@@ -866,13 +936,39 @@ export interface UpdateCfsPGroupResponse {
 }
 
 /**
- * UpdateFileSystemBandwidthLimit返回参数结构体
+ * DescribeCfsSnapshots返回参数结构体
  */
-export interface UpdateFileSystemBandwidthLimitResponse {
+export interface DescribeCfsSnapshotsResponse {
+  /**
+   * 总个数
+   */
+  TotalCount?: number
+  /**
+   * 快照信息描述
+   */
+  Snapshots?: Array<SnapshotInfo>
+  /**
+   * 快照列表快照汇总
+   */
+  TotalSize?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * BindAutoSnapshotPolicy请求参数结构体
+ */
+export interface BindAutoSnapshotPolicyRequest {
+  /**
+   * 需要解绑的文件系统ID列表，用"," 分割，文件系统ID，通过查询文件系统列表获取；[DescribeCfsFileSystems](https://cloud.tencent.com/document/product/582/38170)
+   */
+  AutoSnapshotPolicyId: string
+  /**
+   * 解绑的快照策略ID，可以通过[DescribeAutoSnapshotPolicies](https://cloud.tencent.com/document/api/582/80208) 查询获取
+   */
+  FileSystemIds: string
 }
 
 /**
@@ -945,6 +1041,20 @@ export interface DescribeLifecyclePoliciesRequest {
    * 生命周期管理策略ID
    */
   LifecyclePolicyID?: string
+}
+
+/**
+ * UnbindAccessCert请求参数结构体
+ */
+export interface UnbindAccessCertRequest {
+  /**
+   * 访问凭证ID
+   */
+  CertId: string
+  /**
+   * 文件系统 ID
+   */
+  FileSystemId: string
 }
 
 /**
@@ -1090,6 +1200,16 @@ export interface DeleteCfsSnapshotResponse {
    * 文件系统ID
    */
   SnapshotId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * UpdateAccessCert返回参数结构体
+ */
+export interface UpdateAccessCertResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -1305,6 +1425,24 @@ export interface UpdateCfsRuleResponse {
  * DeleteMigrationTask返回参数结构体
  */
 export interface DeleteMigrationTaskResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DescribeMountTargets返回参数结构体
+ */
+export interface DescribeMountTargetsResponse {
+  /**
+   * 挂载点详情
+   */
+  MountTargets?: Array<MountInfo>
+  /**
+   * 挂载点数量
+   */
+  NumberOfMountTargets?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -1660,6 +1798,24 @@ export interface CreateAutoSnapshotPolicyResponse {
 }
 
 /**
+ * DownloadAccessCert返回参数结构体
+ */
+export interface DownloadAccessCertResponse {
+  /**
+   * <p>访问凭证</p>
+   */
+  CertData?: string
+  /**
+   * <p>访问凭证ID</p>
+   */
+  CertId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ModifyFileSystemAutoScaleUpRule返回参数结构体
  */
 export interface ModifyFileSystemAutoScaleUpRuleResponse {
@@ -1951,45 +2107,53 @@ export interface DeleteCfsFileSystemResponse {
 }
 
 /**
- * CreateCfsFileSystem返回参数结构体
+ * CFS文件系统访问凭证列表
  */
-export interface CreateCfsFileSystemResponse {
+export interface CFSCerts {
   /**
-   * <p>文件系统创建时间</p>
+   * <p>访问凭证ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  CreationTime?: string
+  CertId?: string
   /**
-   * <p>用户自定义文件系统名称</p>
+   * <p>访问凭证描述</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  CreationToken?: string
+  CertDesc?: string
   /**
-   * <p>文件系统 ID</p>
+   * <p>访问凭证状态:<br>Activating<br>Activated<br>Deactivating<br>Deactivated<br>Deleting<br>Deleted<br>Unknown</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  FileSystemId?: string
+  Status?: string
   /**
-   * <p>文件系统状态，可能出现状态包括：“creating”  创建中, “create_failed” 创建失败, “available” 可用, “unserviced” 不可用, “upgrading” 升级中， “deleting” 删除中。</p>
+   * <p>访问凭证创建人</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  LifeCycleState?: string
+  OperatorUin?: string
   /**
-   * <p>文件系统已使用容量大小，单位为 Byte</p>
+   * <p>访问凭证Hash</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  SizeByte?: number
+  CertHash?: string
   /**
-   * <p>可用区 ID</p>
+   * <p>创建时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  ZoneId?: number
+  CreateTime?: string
   /**
-   * <p>用户自定义文件系统名称</p>
+   * <p>更新时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  FsName?: string
+  UpdateTime?: string
   /**
-   * <p>文件系统是否加密</p>
+   * <p>访问凭证绑定的文件系统列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  Encrypted?: boolean
+  BindFileSystems?: Array<CFSCertBindFileSystems>
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>访问凭证类型</p>
    */
-  RequestId?: string
+  Type?: string
 }
 
 /**
@@ -2343,17 +2507,17 @@ export interface DescribeDataFlowRequest {
 }
 
 /**
- * BindAutoSnapshotPolicy请求参数结构体
+ * BindAccessCert请求参数结构体
  */
-export interface BindAutoSnapshotPolicyRequest {
+export interface BindAccessCertRequest {
   /**
-   * 需要解绑的文件系统ID列表，用"," 分割，文件系统ID，通过查询文件系统列表获取；[DescribeCfsFileSystems](https://cloud.tencent.com/document/product/582/38170)
+   * 访问凭证ID
    */
-  AutoSnapshotPolicyId: string
+  CertId: string
   /**
-   * 解绑的快照策略ID，可以通过[DescribeAutoSnapshotPolicies](https://cloud.tencent.com/document/api/582/80208) 查询获取
+   * 文件系统 ID
    */
-  FileSystemIds: string
+  FileSystemId: string
 }
 
 /**
@@ -2375,65 +2539,29 @@ export interface DescribeBucketListResponse {
 }
 
 /**
- * 挂载点信息
+ * CFS文件系统访问凭证绑定的文件系统列表
  */
-export interface MountInfo {
+export interface CFSCertBindFileSystems {
   /**
-   * <p>文件系统 ID</p>
+   * <p>文件系统ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
   FileSystemId?: string
   /**
-   * <p>挂载点 ID</p>
+   * <p>文件系统访问凭证状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  MountTargetId?: string
+  Status?: string
   /**
-   * <p>挂载点 IP</p>
+   * <p>创建时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  IpAddress?: string
+  CreateTime?: string
   /**
-   * <p>挂载根目录</p>
+   * <p>更新时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  FSID?: string
-  /**
-   * <p>挂载点状态，包括creating：创建中；available：运行中；<br>deleting：删除中；<br>create_failed： 创建失败</p>
-   */
-  LifeCycleState?: string
-  /**
-   * <p>网络类型，包括VPC,CCN</p>
-   */
-  NetworkInterface?: string
-  /**
-   * <p>私有网络 ID</p>
-   */
-  VpcId?: string
-  /**
-   * <p>私有网络名称</p>
-   */
-  VpcName?: string
-  /**
-   * <p>子网 Id</p>
-   */
-  SubnetId?: string
-  /**
-   * <p>子网名称</p>
-   */
-  SubnetName?: string
-  /**
-   * <p>CFS Turbo使用的云联网ID</p>
-   */
-  CcnID?: string
-  /**
-   * <p>云联网中CFS Turbo使用的网段</p>
-   */
-  CidrBlock?: string
-  /**
-   * <p>占用用户ip列表</p>
-   */
-  ServerList?: Array<string>
-  /**
-   * <p>是否占用超过200个ip</p>
-   */
-  ServerListTruncated?: boolean
+  UpdateTime?: string
 }
 
 /**
@@ -2572,25 +2700,17 @@ export interface CreateDataRetrievalRequest {
 }
 
 /**
- * DescribeCfsSnapshots返回参数结构体
+ * 版本控制-协议详情
  */
-export interface DescribeCfsSnapshotsResponse {
+export interface AvailableProtoStatus {
   /**
-   * 总个数
+   * 售卖状态。可选值有 sale_out 售罄、saling可售、no_saling不可销售
    */
-  TotalCount?: number
+  SaleStatus?: string
   /**
-   * 快照信息描述
+   * 协议类型。可选值有 NFS、CIFS、TURBO
    */
-  Snapshots?: Array<SnapshotInfo>
-  /**
-   * 快照列表快照汇总
-   */
-  TotalSize?: number
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
+  Protocol?: string
 }
 
 /**
@@ -2701,6 +2821,10 @@ export interface CreateCfsFileSystemRequest {
    * <p>文件系统是否加密，若留空则默认为不加密</p>
    */
   Encrypted?: boolean
+  /**
+   * <p>加密密钥 ID</p><p>仅通用系列文件系统加密时必须指定。通用系列文件系统加密为白名单功能，且非所有地域均支持，如需使用请提交工单申请。</p>
+   */
+  KmsKeyId?: string
   /**
    * <p>文件系统标签</p>
    */
@@ -3083,6 +3207,16 @@ export interface UpdateCfsFileSystemPGroupResponse {
 }
 
 /**
+ * BindAccessCert返回参数结构体
+ */
+export interface BindAccessCertResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * UpdateAutoSnapshotPolicy返回参数结构体
  */
 export interface UpdateAutoSnapshotPolicyResponse {
@@ -3237,17 +3371,65 @@ export interface SnapshotInfo {
 }
 
 /**
- * 版本控制-协议详情
+ * 挂载点信息
  */
-export interface AvailableProtoStatus {
+export interface MountInfo {
   /**
-   * 售卖状态。可选值有 sale_out 售罄、saling可售、no_saling不可销售
+   * <p>文件系统 ID</p>
    */
-  SaleStatus?: string
+  FileSystemId?: string
   /**
-   * 协议类型。可选值有 NFS、CIFS、TURBO
+   * <p>挂载点 ID</p>
    */
-  Protocol?: string
+  MountTargetId?: string
+  /**
+   * <p>挂载点 IP</p>
+   */
+  IpAddress?: string
+  /**
+   * <p>挂载根目录</p>
+   */
+  FSID?: string
+  /**
+   * <p>挂载点状态，包括creating：创建中；available：运行中；<br>deleting：删除中；<br>create_failed： 创建失败</p>
+   */
+  LifeCycleState?: string
+  /**
+   * <p>网络类型，包括VPC,CCN</p>
+   */
+  NetworkInterface?: string
+  /**
+   * <p>私有网络 ID</p>
+   */
+  VpcId?: string
+  /**
+   * <p>私有网络名称</p>
+   */
+  VpcName?: string
+  /**
+   * <p>子网 Id</p>
+   */
+  SubnetId?: string
+  /**
+   * <p>子网名称</p>
+   */
+  SubnetName?: string
+  /**
+   * <p>CFS Turbo使用的云联网ID</p>
+   */
+  CcnID?: string
+  /**
+   * <p>云联网中CFS Turbo使用的网段</p>
+   */
+  CidrBlock?: string
+  /**
+   * <p>占用用户ip列表</p>
+   */
+  ServerList?: Array<string>
+  /**
+   * <p>是否占用超过200个ip</p>
+   */
+  ServerListTruncated?: boolean
 }
 
 /**
@@ -3279,6 +3461,24 @@ export interface UpdateCfsFileSystemPGroupRequest {
 }
 
 /**
+ * DescribeAccessCerts返回参数结构体
+ */
+export interface DescribeAccessCertsResponse {
+  /**
+   * <p>访问凭证列表</p>
+   */
+  Certs?: Array<CFSCerts>
+  /**
+   * <p>访问凭证数量</p>
+   */
+  TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateMigrationTask返回参数结构体
  */
 export interface CreateMigrationTaskResponse {
@@ -3307,6 +3507,20 @@ export interface DeleteAutoSnapshotPolicyResponse {
 }
 
 /**
+ * DownloadAccessCert请求参数结构体
+ */
+export interface DownloadAccessCertRequest {
+  /**
+   * <p>访问凭证ID</p>
+   */
+  CertId: string
+  /**
+   * <p>凭证读写类型。其中，通用凭证控制仅支持下载读写凭证，配置 RO 下载将不生效，文件后缀为.pem；Turbo凭证支持下载读写凭证、只读凭证，文件后缀.key。</p><p>枚举值：</p><ul><li>RO： 只读凭证，仅Turbo系列文件系统支持，通用系列文件凭证配置后不生效。</li><li>RW： 读写凭证。</li></ul><p>默认值：RW</p>
+   */
+  AccessMode?: string
+}
+
+/**
  * DeleteCfsRule返回参数结构体
  */
 export interface DeleteCfsRuleResponse {
@@ -3322,6 +3536,20 @@ export interface DeleteCfsRuleResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * UpdateAccessCert请求参数结构体
+ */
+export interface UpdateAccessCertRequest {
+  /**
+   * <p>访问凭证ID</p>
+   */
+  CertId: string
+  /**
+   * <p>访问凭证描述</p>
+   */
+  CertDesc: string
 }
 
 /**
@@ -3514,6 +3742,16 @@ export interface TieringDetailInfo {
 }
 
 /**
+ * UnbindAccessCert返回参数结构体
+ */
+export interface UnbindAccessCertResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateLifecyclePolicy请求参数结构体
  */
 export interface CreateLifecyclePolicyRequest {
@@ -3659,6 +3897,16 @@ export interface DescribeAutoSnapshotPoliciesResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DeleteAccessCert请求参数结构体
+ */
+export interface DeleteAccessCertRequest {
+  /**
+   * 访问凭证ID
+   */
+  CertId: string
 }
 
 /**

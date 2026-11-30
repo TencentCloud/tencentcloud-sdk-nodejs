@@ -1835,21 +1835,29 @@ export interface ModifyScheduledTaskResponse {
  */
 export interface ModifyAgentRequest {
   /**
-   * Agent 业务 ID
+   * <p>Agent 业务 ID</p>
    */
   AgentId: string
   /**
-   * Agent 名称（可选，仅传递需要更新的字段）
+   * <p>Agent 名称（可选，仅传递需要更新的字段）</p>
    */
   AgentName?: string
   /**
-   * Agent 描述（可选）
+   * <p>Agent 描述（可选）</p>
    */
   Description?: string
   /**
-   * 头像 URL（可选）
+   * <p>头像 URL（可选）</p>
    */
   AvatarUrl?: string
+  /**
+   * <p>agent记忆功能开关</p>
+   */
+  MemoryEnabled?: boolean
+  /**
+   * <p>agent记忆进化开关</p>
+   */
+  MemoryEvolutionEnabled?: boolean
 }
 
 /**
@@ -2349,6 +2357,18 @@ export interface DescribeAgentResponse {
    * 绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值
    */
   AccountId?: string
+  /**
+   * 创建人 UIN（建号时落库的 SubAccountUin；主账号自建时为主账号 Uin）。未记录时缺省
+   */
+  CreatorUin?: string
+  /**
+   * 记忆开关。读路径恒下发（含 false）；字段缺失 = 状态未知，不得当作关闭。仅 DescribeAgent 读路径填充，CreateAgent / ModifyAgent 回显不下发
+   */
+  MemoryEnabled?: boolean
+  /**
+   * Agent 进化开关，口径同 MemoryEnabled。当前只存标志，不产生外部副作用
+   */
+  MemoryEvolutionEnabled?: boolean
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -3074,43 +3094,43 @@ export interface ModifyAgentRoutingResponse {
  */
 export interface ModifyAgentResponse {
   /**
-   * Agent 业务 ID
+   * <p>Agent 业务 ID</p>
    */
   AgentId?: string
   /**
-   * Agent 名称
+   * <p>Agent 名称</p>
    */
   AgentName?: string
   /**
-   * Agent 描述
+   * <p>Agent 描述</p>
    */
   Description?: string
   /**
-   * 头像 URL
+   * <p>头像 URL</p>
    */
   AvatarUrl?: string
   /**
-   * 是否调试 Agent
+   * <p>是否调试 Agent</p>
    */
   IsDebug?: boolean
   /**
-   * 创建时间（RFC3339）
+   * <p>创建时间（RFC3339）</p>
    */
   CreatedTime?: string
   /**
-   * 更新时间（RFC3339）
+   * <p>更新时间（RFC3339）</p>
    */
   ModifiedTime?: string
   /**
-   * 流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）
+   * <p>流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）</p>
    */
   RoutingSet?: Array<RoutingItem>
   /**
-   * A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）
+   * <p>A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）</p>
    */
   A2AConfig?: A2AConfig
   /**
-   * 绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值
+   * <p>绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值</p>
    */
   AccountId?: string
   /**

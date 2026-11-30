@@ -1234,6 +1234,24 @@ export interface CreateAuditImagesResponse {
 }
 
 /**
+ * StopAvatarRealtimeSession返回参数结构体
+ */
+export interface StopAvatarRealtimeSessionResponse {
+  /**
+   * <p>通道ID，通常是待实时会话流的源ID</p>
+   */
+  ChannelId?: string
+  /**
+   * <p>实时会话ID</p>
+   */
+  LiveId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeLiveCerts返回参数结构体
  */
 export interface DescribeLiveCertsResponse {
@@ -2089,47 +2107,21 @@ export interface DescribeLiveSmartEraseTemplatesResponse {
 }
 
 /**
- * DescribeCasterMarkWordInfos返回参数结构体
+ * InterruptAvatarRealtime返回参数结构体
  */
-export interface DescribeCasterMarkWordInfosResponse {
+export interface InterruptAvatarRealtimeResponse {
   /**
-   * 导播台的文本信息列表。
+   * <p>通道ID，通常是实时会话直播流的ID</p>
    */
-  MarkWordInfos?: Array<CasterMarkWordInfo>
+  ChannelId?: string
+  /**
+   * <p>实时会话ID</p>
+   */
+  LiveId?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
-}
-
-/**
- * 拉流转推任务流数据信息。
- */
-export interface TurnPushInfo {
-  /**
-   * 视频帧率，单位fps。
-   */
-  VideoFps: number
-  /**
-   * 音频帧率，单位fps。
-   */
-  AudioFps: number
-  /**
-   * 视频码率，单位bps。
-   */
-  VideoRate: number
-  /**
-   * 音频码率，单位bps。
-   */
-  AudioRate: number
-  /**
-   * 流标识。
-   */
-  StreamFlag: string
-  /**
-   * 时间，utc格式：yyyy-mm-ddTHH:MM:SSZ，参考https://cloud.tencent.com/document/product/266/11732#I。
-   */
-  Time: string
 }
 
 /**
@@ -7523,6 +7515,16 @@ export interface VideoRedrawInput {
 }
 
 /**
+ * DescribeLiveDomain请求参数结构体
+ */
+export interface DescribeLiveDomainRequest {
+  /**
+   * 域名。
+   */
+  DomainName: string
+}
+
+/**
  * DescribeCasterLayoutInfos返回参数结构体
  */
 export interface DescribeCasterLayoutInfosResponse {
@@ -7789,6 +7791,48 @@ export interface StopAvatarEditingLiveRequest {
 }
 
 /**
+ * DescribeAvatarRealtimeSession返回参数结构体
+ */
+export interface DescribeAvatarRealtimeSessionResponse {
+  /**
+   * <p>通道ID，通常是实时会话直播流ID</p>
+   */
+  ChannelId?: string
+  /**
+   * <p>实时编辑会话ID</p>
+   */
+  LiveId?: string
+  /**
+   * <p>实时会话流的状态</p><p>枚举值：</p><ul><li>waiting： 等待中</li><li>on_live： 直播中</li><li>ending： 结束中</li><li>ended： 已结束</li><li>prepared： 准备中</li><li>not_exist： 不存在</li></ul>
+   */
+  Status?: string
+  /**
+   * <p>输出Mode</p>
+   */
+  CallMode?: string
+  /**
+   * <p>创建时间</p>
+   */
+  CreatedAt?: string
+  /**
+   * <p>开播时刻</p>
+   */
+  StartTime?: string
+  /**
+   * <p>结束时间，如果还没结束则该值为0</p>
+   */
+  EndTime?: string
+  /**
+   * <p>跟踪ID，用于查日志</p>
+   */
+  TraceId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 字幕热词模板。
  */
 export interface HotWordsTemplate {
@@ -7927,6 +7971,32 @@ export interface StopScreenshotTaskRequest {
 }
 
 /**
+ * CreateAvatarRealtimeSession返回参数结构体
+ */
+export interface CreateAvatarRealtimeSessionResponse {
+  /**
+   * <p>实时编辑会话ID</p>
+   */
+  LiveId?: string
+  /**
+   * <p>实时编辑会话的状态</p><p>枚举值：</p><ul><li>waiting： 等待中</li><li>on_live： 直播中</li><li>ending： 结束中</li><li>ended： 已结束</li><li>prepared： 准备中</li></ul>
+   */
+  Status?: string
+  /**
+   * <p>通道ID，这里是待编辑的直播流的源ID</p>
+   */
+  ChannelId?: string
+  /**
+   * <p>生成的直播画面转推失败信息</p>
+   */
+  RelayError?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribePullTransformPushInfo请求参数结构体
  */
 export interface DescribePullTransformPushInfoRequest {
@@ -8044,6 +8114,40 @@ export interface AddCasterLayoutInfoRequest {
    * <p>导播台布局参数信息。</p>
    */
   LayoutInfo: CasterLayoutInfo
+}
+
+/**
+ * SendAvatarRealtimeText返回参数结构体
+ */
+export interface SendAvatarRealtimeTextResponse {
+  /**
+   * <p>通道ID，通常是待编辑的直播流的源ID</p>
+   */
+  ChannelId?: string
+  /**
+   * <p>实时编辑会话ID</p>
+   */
+  LiveId?: string
+  /**
+   * <p>数字人口播的音频链接</p>
+   */
+  AudioUrl?: string
+  /**
+   * <p>本次数字人口播时长</p><p>单位：ms</p>
+   */
+  DurationMs?: number
+  /**
+   * <p>选用大模型时的问题</p>
+   */
+  Question?: string
+  /**
+   * <p>选用大模型时的答案</p>
+   */
+  Answer?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -8849,13 +8953,39 @@ export interface SwitchCasterToEmergencyResponse {
 }
 
 /**
- * DescribeLiveDomain请求参数结构体
+ * DescribeCasterMarkWordInfos返回参数结构体
  */
-export interface DescribeLiveDomainRequest {
+export interface DescribeCasterMarkWordInfosResponse {
   /**
-   * 域名。
+   * 导播台的文本信息列表。
    */
-  DomainName: string
+  MarkWordInfos?: Array<CasterMarkWordInfo>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * 一些素材库，用于实时会话过程中增加参考图等
+ */
+export interface LiveAvatarMaterials {
+  /**
+   * <p>切换场景所需要的参考图</p>
+   */
+  ImageUri: string
+  /**
+   * <p>每张参考图的唯一标识，由调用方自己定义，核心作用是后续能定点移除这张图</p>
+   */
+  ImageId?: string
+  /**
+   * <p>切换场景的类型</p><p>枚举值：</p><ul><li>object： 加手持物或者道具</li><li>garment： 换装</li><li>background： 换背景</li></ul><p>默认值：为空，表示服务端自动识别</p>
+   */
+  Kind?: string
+  /**
+   * <p>切换场景，配合参考图，更好的呈现效果</p>
+   */
+  UserText?: string
 }
 
 /**
@@ -9585,6 +9715,32 @@ export interface ModifyCasterOutputInfoRequest {
  * DeleteLiveSmartEraseTemplate返回参数结构体
  */
 export interface DeleteLiveSmartEraseTemplateResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * SwitchAvatarRealtimePrompt返回参数结构体
+ */
+export interface SwitchAvatarRealtimePromptResponse {
+  /**
+   * <p>通道ID，通常是待编辑的直播流的源ID</p>
+   */
+  ChannelId?: string
+  /**
+   * <p>实时编辑会话ID</p>
+   */
+  LiveId?: string
+  /**
+   * <p>动作类型</p><p>枚举值：</p><ul><li>switch： 切换</li><li>remove： 删除</li></ul>
+   */
+  OpType?: string
+  /**
+   * <p>本次操作的个数</p><p>单位：个</p>
+   */
+  ImageNum?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -10797,6 +10953,16 @@ export interface DescribeLiveDomainsRequest {
 }
 
 /**
+ * StopAvatarRealtimeSession请求参数结构体
+ */
+export interface StopAvatarRealtimeSessionRequest {
+  /**
+   * <p>通道ID，通常是待发起实时会话流的源ID</p>
+   */
+  ChannelId: string
+}
+
+/**
  * 截图模板信息。
  */
 export interface SnapshotTemplateInfo {
@@ -11051,6 +11217,40 @@ export interface AvatarTimbreList {
 }
 
 /**
+ * CreateAvatarRealtimeSession请求参数结构体
+ */
+export interface CreateAvatarRealtimeSessionRequest {
+  /**
+   * <p>通道ID，这里是待编辑的直播流的源ID</p>
+   */
+  ChannelId: string
+  /**
+   * <p>各种编辑场景的参考图</p>
+   */
+  ImageUrl: string
+  /**
+   * <p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p>
+   */
+  ActionEnabled?: boolean
+  /**
+   * <p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p>
+   */
+  ActionLibraryId?: string
+  /**
+   * <p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p>
+   */
+  Moderation?: string
+  /**
+   * <p>待机动作</p><p>枚举值：</p><ul><li>true： 开启</li><li>false： 关闭</li></ul>
+   */
+  IdleMotionEnabled?: string
+  /**
+   * <p>转推目标地址：把数字人画面推到客户自己直播账号的推流地址，只支持 rtmp</p>
+   */
+  PublishCdnUrl?: string
+}
+
+/**
  * DescribePullTransformPushInfo返回参数结构体
  */
 export interface DescribePullTransformPushInfoResponse {
@@ -11278,6 +11478,24 @@ export interface CreateLiveAvatarRoomRequest {
    * <p>房间模式</p><p>枚举值：</p><ul><li>INTERACT： 交互模式</li><li>FREE： 自由模式</li><li>NORMAL： 普通模式</li></ul>
    */
   LiveMode?: string
+}
+
+/**
+ * SwitchAvatarRealtimePrompt请求参数结构体
+ */
+export interface SwitchAvatarRealtimePromptRequest {
+  /**
+   * <p>通道ID，通常是待编辑的直播流的源ID</p>
+   */
+  ChannelId: string
+  /**
+   * <p>动作类型</p><p>枚举值：</p><ul><li>switch： 切换</li><li>remove： 删除</li></ul>
+   */
+  OpType?: string
+  /**
+   * <p>切换动作的具体参数</p>
+   */
+  Images?: Array<LiveAvatarMaterials>
 }
 
 /**
@@ -12304,6 +12522,36 @@ export interface DescribeAuditImagesRequest {
    * <p>查询条目数。</p>
    */
   PageSize: number
+}
+
+/**
+ * 拉流转推任务流数据信息。
+ */
+export interface TurnPushInfo {
+  /**
+   * 视频帧率，单位fps。
+   */
+  VideoFps: number
+  /**
+   * 音频帧率，单位fps。
+   */
+  AudioFps: number
+  /**
+   * 视频码率，单位bps。
+   */
+  VideoRate: number
+  /**
+   * 音频码率，单位bps。
+   */
+  AudioRate: number
+  /**
+   * 流标识。
+   */
+  StreamFlag: string
+  /**
+   * 时间，utc格式：yyyy-mm-ddTHH:MM:SSZ，参考https://cloud.tencent.com/document/product/266/11732#I。
+   */
+  Time: string
 }
 
 /**
@@ -13731,6 +13979,16 @@ export interface PushQualityData {
 }
 
 /**
+ * InterruptAvatarRealtime请求参数结构体
+ */
+export interface InterruptAvatarRealtimeRequest {
+  /**
+   * <p>通道ID，通常是实时会话直播流的ID</p>
+   */
+  ChannelId: string
+}
+
+/**
  * DescribeLiveCert请求参数结构体
  */
 export interface DescribeLiveCertRequest {
@@ -14159,6 +14417,16 @@ export interface ModifyPullStreamConfigResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeAvatarRealtimeSession请求参数结构体
+ */
+export interface DescribeAvatarRealtimeSessionRequest {
+  /**
+   * <p>通道ID，通常是实时会话直播流ID</p>
+   */
+  ChannelId: string
 }
 
 /**
@@ -15723,6 +15991,44 @@ export interface DeleteLiveDomainResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * SendAvatarRealtimeText请求参数结构体
+ */
+export interface SendAvatarRealtimeTextRequest {
+  /**
+   * <p>通道ID，通常是实时会话直播流ID</p>
+   */
+  ChannelId: string
+  /**
+   * <p>如果EnableLLm为false，则数字人会口播该文本；如果EnableLLm为true，则数字人会根据文本内容进行回复</p>
+   */
+  Text?: string
+  /**
+   * <p>语音链接，会直接驱动数字人说话；与Text只用有一个有值，如果二者都有值，AudioUrl优先</p>
+   */
+  AudioUrl?: string
+  /**
+   * <p>控制数字人的动作</p>
+   */
+  ActionText?: string
+  /**
+   * <p>是否打断前面的对话</p><p>枚举值：</p><ul><li>ture： 打断</li><li>false： 不打断</li></ul><p>默认值：false</p>
+   */
+  Interrupt?: boolean
+  /**
+   * <p>TTS 音色，必须传入 MiniMax 支持的VoiceId</p>
+   */
+  Voice?: string
+  /**
+   * <p>语速</p>
+   */
+  Speed?: string
+  /**
+   * <p>是否使用大模型，如果不使用，则数字人会口播该文本；如果使用，则数字人会根据文本内容进行回复</p>
+   */
+  EnableLLM?: boolean
 }
 
 /**

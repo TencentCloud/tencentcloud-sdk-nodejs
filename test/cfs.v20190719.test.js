@@ -48,6 +48,16 @@ it("cfs.v20190719.DescribeCfsRules", async function () {
     }
 })
 
+it("cfs.v20190719.DeleteAccessCert", async function () {
+    try {
+       const data = await client.DeleteAccessCert({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cfs.v20190719.UpdateCfsFileSystemPGroup", async function () {
     try {
        const data = await client.UpdateCfsFileSystemPGroup({})
@@ -248,9 +258,9 @@ it("cfs.v20190719.StopMigrationTask", async function () {
     }
 })
 
-it("cfs.v20190719.CreateDataRetrieval", async function () {
+it("cfs.v20190719.DeleteDataFlow", async function () {
     try {
-       const data = await client.CreateDataRetrieval({})
+       const data = await client.DeleteDataFlow({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -328,9 +338,29 @@ it("cfs.v20190719.UpdateCfsFileSystemSizeLimit", async function () {
     }
 })
 
+it("cfs.v20190719.DownloadAccessCert", async function () {
+    try {
+       const data = await client.DownloadAccessCert({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cfs.v20190719.CreateLifecyclePolicy", async function () {
     try {
        const data = await client.CreateLifecyclePolicy({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cfs.v20190719.BindAccessCert", async function () {
+    try {
+       const data = await client.BindAccessCert({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -371,6 +401,16 @@ it("cfs.v20190719.DescribeCfsPGroups", async function () {
 it("cfs.v20190719.ModifyDataRetrieval", async function () {
     try {
        const data = await client.ModifyDataRetrieval({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cfs.v20190719.UpdateAccessCert", async function () {
+    try {
+       const data = await client.UpdateAccessCert({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -421,6 +461,16 @@ it("cfs.v20190719.ApplyPathLifecyclePolicy", async function () {
 it("cfs.v20190719.DeleteUserQuota", async function () {
     try {
        const data = await client.DeleteUserQuota({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cfs.v20190719.DescribeAccessCerts", async function () {
+    try {
+       const data = await client.DescribeAccessCerts({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -518,9 +568,9 @@ it("cfs.v20190719.DeleteCfsRule", async function () {
     }
 })
 
-it("cfs.v20190719.DeleteDataFlow", async function () {
+it("cfs.v20190719.CreateDataRetrieval", async function () {
     try {
-       const data = await client.DeleteDataFlow({})
+       const data = await client.CreateDataRetrieval({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -621,6 +671,16 @@ it("cfs.v20190719.DescribeDataRetrievalTask", async function () {
 it("cfs.v20190719.DescribeSnapshotOperationLogs", async function () {
     try {
        const data = await client.DescribeSnapshotOperationLogs({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cfs.v20190719.UnbindAccessCert", async function () {
+    try {
+       const data = await client.UnbindAccessCert({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

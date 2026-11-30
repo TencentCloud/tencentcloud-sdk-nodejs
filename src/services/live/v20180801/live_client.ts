@@ -70,6 +70,7 @@ import {
   DescribeCasterPlayUrlResponse,
   CancelCommonMixStreamResponse,
   CreateAuditImagesResponse,
+  StopAvatarRealtimeSessionResponse,
   DescribeLiveCertsResponse,
   LiveEnhanceInfo,
   ResumeDelayLiveStreamRequest,
@@ -105,8 +106,7 @@ import {
   DescribePushBandwidthAndFluxListResponse,
   DescribeLiveStreamOnlineListResponse,
   DescribeLiveSmartEraseTemplatesResponse,
-  DescribeCasterMarkWordInfosResponse,
-  TurnPushInfo,
+  InterruptAvatarRealtimeResponse,
   DescribeStreamPushInfoListResponse,
   TimeShiftTemplate,
   WatermarkInfo,
@@ -352,6 +352,7 @@ import {
   DescribeCustomDictTemplatesResponse,
   ModifyLiveAvatarScriptRequest,
   VideoRedrawInput,
+  DescribeLiveDomainRequest,
   DescribeCasterLayoutInfosResponse,
   ModifyLiveCallbackTemplateResponse,
   DescribeLiveCallbackTemplatesResponse,
@@ -369,6 +370,7 @@ import {
   DescribeLiveStreamMonitorRequest,
   DescribeLiveSnapshotRulesRequest,
   StopAvatarEditingLiveRequest,
+  DescribeAvatarRealtimeSessionResponse,
   HotWordsTemplate,
   SwitchCasterToEmergencyRequest,
   AvatarTemporaryScriptInfo,
@@ -376,11 +378,13 @@ import {
   CreateSubtitleTemplateResponse,
   DeleteLiveRecordRuleRequest,
   StopScreenshotTaskRequest,
+  CreateAvatarRealtimeSessionResponse,
   DescribePullTransformPushInfoRequest,
   TermPhrase,
   ModifyLiveSmartEraseTemplateResponse,
   DescribeBillBandwidthAndFluxListRequest,
   AddCasterLayoutInfoRequest,
+  SendAvatarRealtimeTextResponse,
   GenerateLiveAvatarScriptBroadcastResponse,
   FlvSpecialParam,
   InsertTaskTemporaryFilesRequest,
@@ -412,7 +416,8 @@ import {
   DeleteLiveAvatarScriptResponse,
   DescribeAvatarEditingLiveRequest,
   SwitchCasterToEmergencyResponse,
-  DescribeLiveDomainRequest,
+  DescribeCasterMarkWordInfosResponse,
+  LiveAvatarMaterials,
   DescribePushBandwidthAndFluxListRequest,
   CreateLiveRecordRuleRequest,
   ModifyLiveStreamMonitorRequest,
@@ -444,6 +449,7 @@ import {
   DeleteRecordTaskResponse,
   ModifyCasterOutputInfoRequest,
   DeleteLiveSmartEraseTemplateResponse,
+  SwitchAvatarRealtimePromptResponse,
   CreateLiveTranscodeRuleRequest,
   AvatarAnchorInfo,
   DropLiveStreamRequest,
@@ -485,6 +491,7 @@ import {
   AvatarBackgroundInfo,
   DescribeLiveAvatarBackgroundListResponse,
   DescribeLiveDomainsRequest,
+  StopAvatarRealtimeSessionRequest,
   SnapshotTemplateInfo,
   DescribeLiveTimeShiftBillInfoListResponse,
   DescribeAvatarEditingLiveResponse,
@@ -495,6 +502,7 @@ import {
   DeleteCasterInputInfoRequest,
   DeleteScreenshotTaskResponse,
   AvatarTimbreList,
+  CreateAvatarRealtimeSessionRequest,
   DescribePullTransformPushInfoResponse,
   DescribeLiveCloudEffectListRequest,
   StartLiveSubtitleResponse,
@@ -509,6 +517,7 @@ import {
   ModifyLivePlayAuthKeyResponse,
   DescribeLiveTimeShiftRulesResponse,
   CreateLiveAvatarRoomRequest,
+  SwitchAvatarRealtimePromptRequest,
   DeleteLiveCallbackRuleRequest,
   DescribeCasterMarkPicInfosRequest,
   DescribeAllStreamPlayInfoListResponse,
@@ -543,6 +552,7 @@ import {
   CreateLiveTimeShiftTemplateResponse,
   DeleteCasterOutputInfoResponse,
   DescribeAuditImagesRequest,
+  TurnPushInfo,
   DescribeLivePadRulesRequest,
   CopyLiveAvatarRoomResponse,
   DescribePullStreamConfigsResponse,
@@ -613,6 +623,7 @@ import {
   ModifyCasterRequest,
   DescribeCasterEmergencyStatusRequest,
   PushQualityData,
+  InterruptAvatarRealtimeRequest,
   DescribeLiveCertRequest,
   DeleteCasterLayoutInfoRequest,
   ModifyCasterMarkPicInfoResponse,
@@ -634,6 +645,7 @@ import {
   CdnPlayStatData,
   AddLiveDomainResponse,
   ModifyPullStreamConfigResponse,
+  DescribeAvatarRealtimeSessionRequest,
   CreateLiveCloudEffectRequest,
   DescribeProvinceIspPlayInfoListRequest,
   ModifyLiveAvatarRoomResponse,
@@ -706,6 +718,7 @@ import {
   DescribeTimeShiftRecordDetailResponse,
   DescribeLiveTimeShiftBillInfoListRequest,
   DeleteLiveDomainResponse,
+  SendAvatarRealtimeTextRequest,
   AddCasterMarkPicInfoRequest,
   CloseSourceStreamResponse,
   PadStreamInfo,
@@ -829,13 +842,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 该接口用来停止导播台的预监任务。
+   * 调用该接口，查询数字人直播间信息列表。
    */
-  async StopCasterPvw(
-    req: StopCasterPvwRequest,
-    cb?: (error: string, rep: StopCasterPvwResponse) => void
-  ): Promise<StopCasterPvwResponse> {
-    return this.request("StopCasterPvw", req, cb)
+  async DescribeAvatarRealtimeSession(
+    req: DescribeAvatarRealtimeSessionRequest,
+    cb?: (error: string, rep: DescribeAvatarRealtimeSessionResponse) => void
+  ): Promise<DescribeAvatarRealtimeSessionResponse> {
+    return this.request("DescribeAvatarRealtimeSession", req, cb)
   }
 
   /**
@@ -1003,13 +1016,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 删除转码模板。
+   * 该接口用来向导播台中添加一个输入源，该输入源可以是拉流地址、或是一个文件链接
    */
-  async DeleteLiveTranscodeTemplate(
-    req: DeleteLiveTranscodeTemplateRequest,
-    cb?: (error: string, rep: DeleteLiveTranscodeTemplateResponse) => void
-  ): Promise<DeleteLiveTranscodeTemplateResponse> {
-    return this.request("DeleteLiveTranscodeTemplate", req, cb)
+  async AddCasterInputInfo(
+    req: AddCasterInputInfoRequest,
+    cb?: (error: string, rep: AddCasterInputInfoResponse) => void
+  ): Promise<AddCasterInputInfoResponse> {
+    return this.request("AddCasterInputInfo", req, cb)
   }
 
   /**
@@ -1428,6 +1441,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 调用该接口，用于创建数字人直播间。
+   */
+  async CreateAvatarRealtimeSession(
+    req: CreateAvatarRealtimeSessionRequest,
+    cb?: (error: string, rep: CreateAvatarRealtimeSessionResponse) => void
+  ): Promise<CreateAvatarRealtimeSessionResponse> {
+    return this.request("CreateAvatarRealtimeSession", req, cb)
+  }
+
+  /**
    * 删除回调模板。
    */
   async DeleteLiveCallbackTemplate(
@@ -1649,13 +1672,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 该接口用来设置导播台的描述、名称、录制模板id等参数。
+   * 调用该接口，用于停止数字人直播间。
    */
-  async ModifyCaster(
-    req: ModifyCasterRequest,
-    cb?: (error: string, rep: ModifyCasterResponse) => void
-  ): Promise<ModifyCasterResponse> {
-    return this.request("ModifyCaster", req, cb)
+  async InterruptAvatarRealtime(
+    req: InterruptAvatarRealtimeRequest,
+    cb?: (error: string, rep: InterruptAvatarRealtimeResponse) => void
+  ): Promise<InterruptAvatarRealtimeResponse> {
+    return this.request("InterruptAvatarRealtime", req, cb)
   }
 
   /**
@@ -1860,6 +1883,16 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
     cb?: (error: string, rep: DescribeAvatarEditingLiveResponse) => void
   ): Promise<DescribeAvatarEditingLiveResponse> {
     return this.request("DescribeAvatarEditingLive", req, cb)
+  }
+
+  /**
+   * 调用该接口，用于临时驱动数字人播报。
+   */
+  async SendAvatarRealtimeText(
+    req: SendAvatarRealtimeTextRequest,
+    cb?: (error: string, rep: SendAvatarRealtimeTextResponse) => void
+  ): Promise<SendAvatarRealtimeTextResponse> {
+    return this.request("SendAvatarRealtimeText", req, cb)
   }
 
   /**
@@ -2139,13 +2172,23 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
   }
 
   /**
-   * 该接口用来向导播台中添加一个输入源，该输入源可以是拉流地址、或是一个文件链接
+   * 删除转码模板。
    */
-  async AddCasterInputInfo(
-    req: AddCasterInputInfoRequest,
-    cb?: (error: string, rep: AddCasterInputInfoResponse) => void
-  ): Promise<AddCasterInputInfoResponse> {
-    return this.request("AddCasterInputInfo", req, cb)
+  async DeleteLiveTranscodeTemplate(
+    req: DeleteLiveTranscodeTemplateRequest,
+    cb?: (error: string, rep: DeleteLiveTranscodeTemplateResponse) => void
+  ): Promise<DeleteLiveTranscodeTemplateResponse> {
+    return this.request("DeleteLiveTranscodeTemplate", req, cb)
+  }
+
+  /**
+   * 该接口用来停止导播台的预监任务。
+   */
+  async StopCasterPvw(
+    req: StopCasterPvwRequest,
+    cb?: (error: string, rep: StopCasterPvwResponse) => void
+  ): Promise<StopCasterPvwResponse> {
+    return this.request("StopCasterPvw", req, cb)
   }
 
   /**
@@ -2452,6 +2495,16 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
   }
 
   /**
+   * 调用该接口，用于临时驱动数字人播报。
+   */
+  async SwitchAvatarRealtimePrompt(
+    req: SwitchAvatarRealtimePromptRequest,
+    cb?: (error: string, rep: SwitchAvatarRealtimePromptResponse) => void
+  ): Promise<SwitchAvatarRealtimePromptResponse> {
+    return this.request("SwitchAvatarRealtimePrompt", req, cb)
+  }
+
+  /**
    * 获取直播时移规则列表。
    */
   async DescribeLiveTimeShiftRules(
@@ -2660,6 +2713,16 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
   }
 
   /**
+   * 该接口用来设置导播台的描述、名称、录制模板id等参数。
+   */
+  async ModifyCaster(
+    req: ModifyCasterRequest,
+    cb?: (error: string, rep: ModifyCasterResponse) => void
+  ): Promise<ModifyCasterResponse> {
+    return this.request("ModifyCaster", req, cb)
+  }
+
+  /**
    * 修改直播智能擦除模板。
    */
   async ModifyLiveSmartEraseTemplate(
@@ -2731,6 +2794,16 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
     cb?: (error: string, rep: DeleteLivePadTemplateResponse) => void
   ): Promise<DeleteLivePadTemplateResponse> {
     return this.request("DeleteLivePadTemplate", req, cb)
+  }
+
+  /**
+   * 调用该接口，用于停止数字人直播间。
+   */
+  async StopAvatarRealtimeSession(
+    req: StopAvatarRealtimeSessionRequest,
+    cb?: (error: string, rep: StopAvatarRealtimeSessionResponse) => void
+  ): Promise<StopAvatarRealtimeSessionResponse> {
+    return this.request("StopAvatarRealtimeSession", req, cb)
   }
 
   /**

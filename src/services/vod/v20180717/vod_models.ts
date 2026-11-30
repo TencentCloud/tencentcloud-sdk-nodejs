@@ -12531,6 +12531,38 @@ export interface CloneVoiceSyncResponse {
 }
 
 /**
+ * 视频拆条任务输入信息
+ */
+export interface SplitMediaTaskInput {
+  /**
+   * 视频的 ID。
+   */
+  FileId?: string
+  /**
+   * 视频拆条起始的偏移时间，单位：秒。
+<li>不填或填0，表示转码后的视频从原始视频的起始位置开始；</li>
+<li>当数值大于0时（假设为 n），表示转码后的视频从原始视频的第 n 秒位置开始；</li>
+<li>当数值小于0时（假设为 -n），表示转码后的视频从原始视频结束 n 秒前的位置开始。</li>
+   */
+  StartTimeOffset?: number
+  /**
+   * 视频拆条结束的偏移时间，单位：秒。
+<li>不填或填0，表示转码后的视频持续到原始视频的末尾终止；</li>
+<li>当数值大于0时（假设为 n），表示转码后的视频持续到原始视频第 n 秒时终止；</li>
+<li>当数值小于0时（假设为 -n），表示转码后的视频持续到原始视频结束 n 秒前终止。</li>
+   */
+  EndTimeOffset?: number
+  /**
+   * [任务流](https://cloud.tencent.com/document/product/266/33475#.E4.BB.BB.E5.8A.A1.E6.B5.81)名称，如果要对生成的新视频执行任务流时填写。
+   */
+  ProcedureName?: string
+  /**
+   * 视频拆条输出信息。
+   */
+  OutputConfig?: SplitMediaOutputConfig
+}
+
+/**
  * ImportMediaKnowledge返回参数结构体
  */
 export interface ImportMediaKnowledgeResponse {
@@ -14155,7 +14187,7 @@ export interface DeleteAigcQuotaResponse {
  */
 export interface ProcessImageAsyncTaskInput {
   /**
-   * <p>图片异步处理模板ID。可使用自定义模板ID，也可使用下列预制模板：</p><table><thead><tr><th align="right">模板编号（Definition）</th><th>模板名称</th><th>功能说明</th></tr></thead><tbody><tr><td align="right">14</td><td>图片理解</td><td>图片内容分析、辅助分类与检索</td></tr><tr><td align="right">15</td><td>AI擦除</td><td>图片中文字或水印的擦除</td></tr><tr><td align="right">16</td><td>图片修复</td><td>图片修复与瑕疵处理，老照片修复</td></tr><tr><td align="right">17</td><td>AI抠图</td><td>主体抠图、背景替换前的素材准备</td></tr><tr><td align="right">19</td><td>图片美颜</td><td>人像照片美化</td></tr><tr><td align="right">20</td><td>通用抠图</td><td>商品或主体前景提取、素材合成</td></tr><tr><td align="right">22</td><td>图片超分至4K</td><td>图片超分-超分至4K-ultra（短边2160，长边自适应），可用于优化图片清晰度、高分辨率展示、大屏素材准备</td></tr><tr><td align="right">23</td><td>图片超分至2K</td><td>图片超分-超分至2K-ultra（短边1440，长边自适应），可用于优化图片清晰度、高分辨率图片展示、素材清晰度提升</td></tr><tr><td align="right">25</td><td>图片压缩75质量</td><td>图片压缩-75%质量-JPEG，可用于网页配图、缩略图等需要控制文件体积的场景</td></tr><tr><td align="right">27</td><td>图片超分两倍超分</td><td>图片超分-两倍超分-ultra，可用于小尺寸图片放大、提高展示分辨率与清晰度</td></tr></tbody></table>
+   * <p>图片异步处理模板ID。</p>
    */
   Definition: number
   /**
@@ -15394,9 +15426,13 @@ export interface SceneAigcVideoTask {
  */
 export interface ProcessImageAsyncInputExtendedParameter {
   /**
-   * 输入模型的提示词。
+   * <p>输入模型的提示词。</p>
    */
   Prompts?: Array<string>
+  /**
+   * <p>擦除蒙版。白色区域擦除，黑色区域保留。<br>仅在通用物体人物擦除模板中有效。</p>
+   */
+  MaskInfo?: ImageMaskInfo
 }
 
 /**
@@ -27001,35 +27037,25 @@ export interface AigcAudioReferenceVideoInfo {
 }
 
 /**
- * 视频拆条任务输入信息
+ * 图片对象擦除蒙版配置
  */
-export interface SplitMediaTaskInput {
+export interface ImageMaskInfo {
   /**
-   * 视频的 ID。
+   * <p>输入的文件类型。取值有： <li>File：点播媒体文件；</li> <li>Url：可访问的 Url；</li>  <li>Base64：图片或视频转换的Base64字符串；</li></p>
+   */
+  Type?: string
+  /**
+   * <p>图片文件的媒体文件 ID，即该文件在云点播上的全局唯一标识符，在上传成功后由云点播后台分配。可以在 <a href="/document/product/266/7830">视频上传完成事件通知</a> 或 <a href="https://console.cloud.tencent.com/vod/media">云点播控制台</a> 获取该字段。当 Type 取值为 File 时，本参数有效。<br>说明：</p><ol><li>推荐使用小于7M的图片；</li><li>图片格式的取值为：jpeg，jpg, png, webp。</li></ol>
    */
   FileId?: string
   /**
-   * 视频拆条起始的偏移时间，单位：秒。
-<li>不填或填0，表示转码后的视频从原始视频的起始位置开始；</li>
-<li>当数值大于0时（假设为 n），表示转码后的视频从原始视频的第 n 秒位置开始；</li>
-<li>当数值小于0时（假设为 -n），表示转码后的视频从原始视频结束 n 秒前的位置开始。</li>
+   * <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。<br>说明：</p><ol><li>推荐使用小于7M的图片；</li><li>图片格式的取值为：jpeg，jpg, png, webp。</li></ol>
    */
-  StartTimeOffset?: number
+  Url?: string
   /**
-   * 视频拆条结束的偏移时间，单位：秒。
-<li>不填或填0，表示转码后的视频持续到原始视频的末尾终止；</li>
-<li>当数值大于0时（假设为 n），表示转码后的视频持续到原始视频第 n 秒时终止；</li>
-<li>当数值小于0时（假设为 -n），表示转码后的视频持续到原始视频结束 n 秒前终止。</li>
+   * <p>可访问的文件 Base64。当 Type 取值为 Base64 时，本参数有效。说明：</p><ol><li>所有文件的文件大小总和不能超过 7 MB，避免转为 Base64 后超出云 API 的 10 MB包大小上限；</li><li>图片格式应为：jpeg，jpg, png, webp；</li><li>不要有data:image/jpeg;base64,之类的前缀。</li></ol>
    */
-  EndTimeOffset?: number
-  /**
-   * [任务流](https://cloud.tencent.com/document/product/266/33475#.E4.BB.BB.E5.8A.A1.E6.B5.81)名称，如果要对生成的新视频执行任务流时填写。
-   */
-  ProcedureName?: string
-  /**
-   * 视频拆条输出信息。
-   */
-  OutputConfig?: SplitMediaOutputConfig
+  Base64?: string
 }
 
 /**

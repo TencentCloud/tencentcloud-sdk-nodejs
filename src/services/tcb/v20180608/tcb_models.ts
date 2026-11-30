@@ -5927,10 +5927,6 @@ export interface UpdateFunctionConfigurationRequest {
    * <p>忽略系统日志上报</p>
    */
   IgnoreSysLog?: string
-  /**
-   * <p>固定IP配置</p>
-   */
-  EipConfig?: Array<FunctionEipConfigFixed>
 }
 
 /**

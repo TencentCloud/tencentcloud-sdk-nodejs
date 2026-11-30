@@ -37,6 +37,7 @@ import {
   OrganizationUserInfo,
   AssetTag,
   DescribeAssetComponentListResponse,
+  DescribeCWPMachineProcessResponse,
   DescribeDspmRiskStrategyResponse,
   LogHighLightItem,
   DeleteImageSensitiveWhitelistRequest,
@@ -68,6 +69,7 @@ import {
   WhereFilter,
   ModifyCosAuditObjectIdentifyStatusResponse,
   VPRExplainInfo,
+  MachineSystemPkg,
   DeleteImageRegistryRequest,
   DescribeVulItemListResponse,
   ClusterCustomParameters,
@@ -110,6 +112,7 @@ import {
   AccessAIAnalysisSMTPRequest,
   TrafficSandboxDLPSystemRuleItem,
   SCFAliasInfo,
+  SuperNodeWithAppIdItem,
   DescribeExposeAssetCategoryResponse,
   DescribeAssetRiskDetailRequest,
   CreateImageRegistryListExportJobRequest,
@@ -267,6 +270,7 @@ import {
   DescribeComplianceRiskListRequest,
   UpdateAccessKeyRemarkRequest,
   DescribeImageRegistryTimedScanTaskConfigRequest,
+  DescribeVulRiskRelateHostResponse,
   AddDspmAssetManagerRequest,
   DescribeImageVulListRequest,
   RouteInfo,
@@ -278,10 +282,12 @@ import {
   DescribeRiskTrendDataResponse,
   ModifyEdrAlertIsolationRequest,
   HostVulRisk,
+  DescribeCWPMachineEnvsResponse,
   DescribeCallRecordResponse,
   DescribeIaCFileListRequest,
   CosAkSet,
   DescribeDspmIdentifyComplianceGroupDetailRequest,
+  DescribeDspmExportTaskResponse,
   AIAgentSkillInfo,
   ClusterNodeListItem,
   DescribeDspmAssetDatabasesRequest,
@@ -310,6 +316,7 @@ import {
   InstallKeySandboxSkillResponse,
   ModifyNFSScanConfResponse,
   AccessKeyRisk,
+  DescribeCWPMachineSystemsRequest,
   DBAssetVO,
   DescribeCheckConnectivityHostListRequest,
   ExposeTrendItem,
@@ -320,6 +327,7 @@ import {
   CloudFunctionItem,
   DescribeRiskCenterAssetViewWeakPasswordRiskListRequest,
   CancelEdrAlertIgnoreRequest,
+  DescribeCWPMachinePlanTasksResponse,
   DescribeClusterPodListResponse,
   ModifyLoginWhiteRecordResponse,
   DescribeSecurityGroupPolicyResponse,
@@ -354,6 +362,7 @@ import {
   DescribeDspmAssetAccountsResponse,
   CreatePublicAssetsExportJobResponse,
   ModifyNotifyAssetConfigRequest,
+  DescribeCWPMachineUsersRequest,
   DeleteCSIPMalwareScanTaskRequest,
   DescribeDspmAssetIdsResponse,
   ModifyDspmAssetSecurityAnalysisSwitchResponse,
@@ -399,6 +408,7 @@ import {
   CreateCFGRisksExportJobResponse,
   AddVulWhitelistResponse,
   FieldConfig,
+  MachineWebLocation,
   BatchModifyImageVirusWhitelistResponse,
   DescribeCustomRiskRulesResponse,
   DescribeCosRiskScanTaskResponse,
@@ -459,6 +469,7 @@ import {
   DescribeKeySandboxCredentialResponse,
   SkillScanItem,
   DescribeVULListRequest,
+  DescribeCWPMachineJarsResponse,
   ModifyNotifyMemberResponse,
   DspmAssetCount,
   CFGViewCFGRisk,
@@ -503,6 +514,7 @@ import {
   ModifyDspmAuditFilterStrategyResponse,
   DescribeRiskDetailListResponse,
   DescribeUebaUserSummaryResponse,
+  DescribeCWPMachineProcessRequest,
   DescribeRiskCenterCFGViewCFGRiskListResponse,
   DescribeComplianceStatisticsRequest,
   DescribeDspmIdentifyRuleTestResultResponse,
@@ -566,10 +578,11 @@ import {
   CategoryNode,
   ModifyDspmAssetAccountRequest,
   DescribeAssetOverviewResponse,
-  TrafficSandboxACLURLRule,
+  MachineWebFrame,
   CreateAccessKeyCheckTaskResponse,
-  DeleteDspmCkafkaConfigRequest,
+  DescribeVulFixableMachineListResponse,
   DescribeRaspLicenseListRequest,
+  DescribeCWPMachineWebFramesResponse,
   DescribeAssetLastSyncTimeRequest,
   EdrAlertTarget,
   DescribeDspmRiskResponse,
@@ -679,7 +692,7 @@ import {
   DeleteSandboxDLPRuleRequest,
   DescribeBaselineAggregatedItemListRequest,
   STSCredentialOutput,
-  DescribeDspmExportTaskResponse,
+  DescribeSkillScanAlertDetailResponse,
   DescribeRepositoryImageAssetsResponse,
   DeleteClusterRequest,
   DescribeBaselineSubTaskListResponse,
@@ -706,6 +719,7 @@ import {
   DescribeVulIgnoreRuleListRequest,
   SkillScanAlertItem,
   DspmIp,
+  DescribeCWPMachineVersionStatisticsResponse,
   DescribeCLSLogListV3Response,
   ModifyAgentRunModeResponse,
   BaselineItemRiskRecord,
@@ -796,7 +810,7 @@ import {
   CreateCosPolicyRequest,
   StandardItem,
   DescribeSandboxLLMAuditSystemRuleListResponse,
-  DescribeVulFixableMachineListResponse,
+  DeleteDspmCkafkaConfigRequest,
   DescribeLoginWhiteLearnListEDRRequest,
   DescribeImageSensitiveWhitelistResponse,
   UpdateAccessKeyAlarmStatusResponse,
@@ -820,12 +834,14 @@ import {
   DescribeProcessDaemonHostResponse,
   ModifySandboxDLPRuleStatusRequest,
   ModifyDspmIdentifyComplianceGroupStatusResponse,
+  DescribeCWPMachineWebServicesResponse,
   TrafficSandboxACLRuleInfo,
   DescribeAssetProcessListRequest,
   ModifyClusterDefendStatusRequest,
   CosRiskAlarmInfo,
   DescribeDspmAssetAccountPresetPrivilegesRequest,
   ModifyDspmIdentifyCategoryRequest,
+  DescribeCWPMachineUsersResponse,
   DescribeVdbAndPocInfoRequest,
   CosRoleAccessInfo,
   DescribeAbTestUserResponse,
@@ -836,6 +852,7 @@ import {
   DescribeSearchBugInfoRequest,
   DescribeBaselinePolicyNameExistAppidListResponse,
   DescribeOrganizationUserInfoResponse,
+  DescribeCWPMachinePortsResponse,
   DspmIdentifyRuleDetail,
   VulSpreadTrend,
   CreateBaselineAggregatedItemExportJobResponse,
@@ -871,6 +888,7 @@ import {
   Location,
   ModifyBaselinePolicyResponse,
   DescribeDspmCkafkaTopicListResponse,
+  DescribeCWPMachineSystemPkgsResponse,
   CreateAssetFilterViewRequest,
   DescribeClusterPodAssetsRequest,
   ModifyBaselineUserWeakPasswordConfRequest,
@@ -925,8 +943,10 @@ import {
   CosPermissionInfo,
   DomainInfo,
   DescribeMalwareTimingScanSettingResponse,
+  VulFixRecommendItem,
   Tag,
   DescribeCSIPMalwareScanTaskDetailResponse,
+  DescribeCWPMachineCoreModulesResponse,
   DescribeDspmAuditFilterStrategy,
   DescribeCFGRiskStatisticsRequest,
   DescribeDspmAssetSecurityAnalyseStatusResponse,
@@ -993,6 +1013,7 @@ import {
   CreateDspmIdentifyComplianceCategoryRelationResponse,
   DescribeRaspLicenseListResponse,
   OperateRiskRulePolicyResponse,
+  MachineApp,
   DescribeClusterNodeListRequest,
   DbAssetInfo,
   DescribeAIScheduleStatsRequest,
@@ -1024,6 +1045,7 @@ import {
   DescribeExposeRisksResponse,
   DimensionTrendData,
   DescribeDefaultSecurityScoreRuleResponse,
+  DescribeCWPMachineJarsRequest,
   DescribeBaselineItemRiskListResponse,
   ModifyMachinesLoginTypeResponse,
   CreateImageRegistryTimedScanTaskConfigResponse,
@@ -1068,6 +1090,7 @@ import {
   NetworkCardInfo,
   CloudFromCnt,
   BatchModifyImageRegistryTimedScanTaskConfigResponse,
+  DescribeCWPMachineWebAppsRequest,
   DspmDbAccountPrivilege,
   UserItem,
   ClbListenerListInfo,
@@ -1131,6 +1154,7 @@ import {
   DspmApproverStep,
   DeleteSandboxFileRuleRequest,
   CreateImageRegistryConnectivityTaskRequest,
+  MachineCoreModule,
   CreateAssetTagResponse,
   TrafficSandboxLLMAuditRuleInfo,
   ModifyExposureAutoTagRuleResponse,
@@ -1185,6 +1209,7 @@ import {
   ModifyAssetTagsRequest,
   CreateDspmIdentifyComplianceRuleRelationRequest,
   LogDeliveryType,
+  MachineJar,
   DescribePolicyHitDataRequest,
   DescribeSandboxDLPSystemRuleListRequest,
   RuleContentK8sAPI,
@@ -1200,7 +1225,9 @@ import {
   DescribeCSPMPayInfoResponse,
   UserAKInfo,
   MachineDetail,
+  DescribeCWPMachineInitServicesResponse,
   DescribeProcessDaemonHostRequest,
+  MachinePort,
   ModifyNetAttackSettingResponse,
   AttackStageCount,
   BaselinePolicySubCategoryConf,
@@ -1249,6 +1276,7 @@ import {
   DescribeDspmBackupSettingResponse,
   DescribeCosAkAssetResponse,
   DescribeCWPMachineOsListRequest,
+  DescribeEdrAlertListRequest,
   ModifyMachineRemarkRequest,
   ModifyEdrLogCollectPathResponse,
   DescribeTagRuleAssetsResponse,
@@ -1270,6 +1298,7 @@ import {
   DescribeMultiCloudAssetCountResponse,
   DescribeAISchedulePlanListResponse,
   BruteAttackRule,
+  DescribeCWPMachineDatabasesRequest,
   DeleteEdrLogCollectPathsRequest,
   UserDspmInfo,
   DescribeSandboxACLAlertListResponse,
@@ -1279,13 +1308,17 @@ import {
   DspmColumnPrivilege,
   DescribeCosBucketListResponse,
   ModifyDspmIdentifyLevelGroupResponse,
+  MachineWebApp,
   CreateHighBaseLineRisksExportJobRequest,
   DescribeExposeRulesResponse,
   CosRiskInfo,
   DescribeSandboxACLRuleListResponse,
   DescribeSkillScanAlertListResponse,
+  RuleContentRaspAllow,
   DescribeMachineGeneralRequest,
   DescribeHostVulItemVPRInfoRequest,
+  MachineBaseInfo,
+  DescribeVulFixRecommendListResponse,
   LicenseBindTaskDetail,
   StopProcessDaemonResponse,
   BatchModifyImageVulWhitelistResponse,
@@ -1293,9 +1326,11 @@ import {
   DescribeCWPMachinesRequest,
   BatchModifyBaselinePolicyRequest,
   ModifyLoginWhiteCustomEDRResponse,
+  TrafficSandboxACLURLRule,
   DspmIdentifyComplianceRuleRelation,
   OrderQuotaInfo,
   LogSearchInfos,
+  DescribeCWPMachineWebFramesRequest,
   CreateAssetViewRisksExportJobRequest,
   DescribeSandboxFileRuleListRequest,
   DescribeWebhookReceiverListResponse,
@@ -1345,6 +1380,7 @@ import {
   DescribeClusterContainerProcessListResponse,
   DescribeNFSScanHostRequest,
   DeleteAIScheduleResponse,
+  DescribeCWPMachineSystemPkgsRequest,
   DescribeCosOverviewResponse,
   DescribeVULRiskAdvanceCFGListResponse,
   DescribeRepositoryImageAssetsRequest,
@@ -1378,6 +1414,7 @@ import {
   DescribeDspmAssetFieldListResponse,
   ModifyWebhookPolicyRequest,
   DescribeImageAssociatedContainerListResponse,
+  MachineEnv,
   ModifyImageRegistryTimedScanTaskConfigResponse,
   DescribeAccessKeyUserListRequest,
   UpdateAlertStatusListResponse,
@@ -1404,7 +1441,8 @@ import {
   DescribeExportJobDownloadURLRequest,
   DescribeDspmAssetDatabaseListRequest,
   DescribeIaCTokenListRequest,
-  ModifyProtectionSettingRequest,
+  DescribeCWPMachineDatabasesResponse,
+  MachineWebService,
   ServerRisk,
   DeleteImageVirusWhitelistResponse,
   CheckRiskResponse,
@@ -1461,12 +1499,14 @@ import {
   DescribeImageVulListResponse,
   DescribeExposureAutoTagAttributeResponse,
   DspmIdentifyRuleStructuredTestItem,
+  MachineDatabase,
   CreateImageComponentListExportJobRequest,
   DeleteAssetFilterViewRequest,
   DescribeScanTaskRecordListRequest,
   DescribePreventUninstallGlobalConfResponse,
   DescribeRiskCenterServerRiskListRequest,
   ImageSensitiveWhitelist,
+  DescribeCWPMachineWebLocationsRequest,
   TrafficSandboxACLDstRule,
   DeleteSandboxLLMAuditRuleRequest,
   DescribeKBDetailRequest,
@@ -1484,7 +1524,7 @@ import {
   SendDspmAssetLoginSmsCodeRequest,
   InstallClusterAgentRequest,
   CreateEDRManualScanResponse,
-  DescribeVulRiskRelateHostResponse,
+  DescribeCWPMachineEnvsRequest,
   DescribePortScanTaskCountRequest,
   CreateDspmRiskExportJobRequest,
   DspmAssetDataScanDetail,
@@ -1500,6 +1540,7 @@ import {
   DeleteDspmAuditFilterStrategyResponse,
   DeleteDspmPersonalIdentifyResponse,
   DescribeHostVulOverviewResponse,
+  DescribeCWPMachineWebAppsResponse,
   DescribeVulFixedHostDetailRequest,
   ModifyExposureTagRequest,
   DescribeConfigCheckRulesRequest,
@@ -1508,8 +1549,10 @@ import {
   DescribeDspmSessionListResponse,
   VulWhitelist,
   ModifyAlarmRiskStatusRequest,
+  DescribeCWPMachineCoreModulesRequest,
   DescribeCosObjectScanTaskRequest,
   ModifyPayConfigRequest,
+  DescribeCWPMachinePlanTasksRequest,
   ModifySandboxACLRuleResponse,
   TableField,
   AgentRunModePolicy,
@@ -1621,13 +1664,14 @@ import {
   ModifyWebhookPolicyStatusResponse,
   CWPOrderList,
   CommandSandboxFileRule,
+  DescribeVulFixRecommendListRequest,
   DspmSupportedAssetType,
   DescribeExposureStatisticsItem,
   DspmAccountCount,
   ModifyDspmRiskStrategyRequest,
   CreateDspmAssetIdentifyInfoExportJobResponse,
   DescribeDspmAccessTopologyIpsResponse,
-  DescribeEdrAlertListRequest,
+  DescribeCWPMachineAppsRequest,
   DescribeRiskCenterWebsiteRiskListResponse,
   DescribeSandboxFileRuleListResponse,
   ImageVulBaseInfo,
@@ -1707,6 +1751,7 @@ import {
   ModifyAssetCoreAttributeResponse,
   CreateDspmAssetsExportJobRequest,
   ModifyDspmLogDeliveryTypeRequest,
+  DescribeCWPMachinePortsRequest,
   DescribeGatewayAssetsRequest,
   DeleteAssetFilterViewResponse,
   DescribeRiskCallRecordRequest,
@@ -1735,7 +1780,7 @@ import {
   ResetDspmAssetAccountPasswordResponse,
   WebhookReceiverBrief,
   DescribeClusterInstallCommandRequest,
-  DescribeVpcAssetsResponse,
+  AlertInfo,
   CreateSandboxACLRuleResponse,
   DescribeClusterContainerWebServiceListResponse,
   DescribeImageVirusWhitelistRequest,
@@ -1748,7 +1793,7 @@ import {
   RiskCronConfig,
   UebaCustomRule,
   DspmIdentifyCount,
-  DescribeImageRegistryScanSubTaskListResponse,
+  DescribeMandatoryVulSetRequest,
   CreateIaCAccessTokenResponse,
   DspmAssetTypeCount,
   DeleteWebhookReceiversRequest,
@@ -1765,12 +1810,14 @@ import {
   DescribeAIScheduleTaskListResponse,
   ModifyVulWhitelistConfigRequest,
   LicenseStatusItem,
+  RuleContentMemShellScan,
   TestWebhookReceiverResponse,
   ModifyDspmAssetDataScanTaskResponse,
   DescribeMachineGeneralResponse,
   DescribeClusterSummaryResponse,
   WebhookNotifyItem,
   DescribeVdbAndPocInfoResponse,
+  MachineProcess,
   TrafficSandboxEffectScope,
   DescribeBaselineMainTaskItemListRequest,
   DescribeSandboxLLMAuditAlertListResponse,
@@ -1781,6 +1828,7 @@ import {
   DescribeEdrMalwareFileResponse,
   DescribeDspmAccessRecordResponse,
   DescribeBaselineCalculatingStatisticsPolicyIDListResponse,
+  DescribeCWPMachineVersionStatisticsRequest,
   DeleteDspmCkafkaConfigResponse,
   DescribeCosAuditAppIdListRequest,
   ModifyDspmIdentifyLevelItemResponse,
@@ -1788,6 +1836,7 @@ import {
   OrderDetail,
   CreateImageVirusWhitelistResponse,
   DeleteLoginWhiteLearnEDRResponse,
+  MachineSystem,
   CreateCosObjectScanTaskRequest,
   ScanBaselinePolicyListResponse,
   UpdateClusterOwnerRequest,
@@ -1842,6 +1891,7 @@ import {
   CreateImageVulListExportJobResponse,
   DescribeTagRuleAssetsRequest,
   DescribePodContainerListRequest,
+  DescribeCWPMachineInitServicesRequest,
   ModifyUebaRuleSwitchRequest,
   DescribeAssetBaselineRiskListResponse,
   DescribeScanStatisticRequest,
@@ -1902,6 +1952,8 @@ import {
   DescribeDspmRiskDetailResponse,
   DescribeCosRiskScanTaskRequest,
   DescribeEdrAlertMultiAttackStagesRequest,
+  MachinePlanTask,
+  ModifyProtectionSettingRequest,
   ModifySandboxFileRuleStatusResponse,
   DeleteCosPolicyResponse,
   SkillScanEngineResult,
@@ -1912,6 +1964,7 @@ import {
   VULViewVULRisk,
   DescribeCVMAssetsResponse,
   DescribeBaselineIgnorePolicyListResponse,
+  DescribeCWPMachineSystemsResponse,
   ModifyShareUserAKResponse,
   CreateAllAssetsExportJobResponse,
   DescribeDspmBackupSettingRequest,
@@ -1929,7 +1982,8 @@ import {
   PortViewPortRisk,
   CreateDspmExportTaskRequest,
   DescribeUserCallRecordRequest,
-  AlertInfo,
+  DescribeVpcAssetsResponse,
+  RuleContentContainerEscape,
   DspmWhitelistStrategy,
   TrafficSandboxDLPAlertInfo,
   CreateDspmIdentifyLevelGroupRequest,
@@ -1940,7 +1994,7 @@ import {
   CopyBaselinePolicyResponse,
   ModifyReverseShellSystemPolicyConfigResponse,
   DescribeClusterAssetSyncTaskStatusRequest,
-  DescribeSkillScanAlertDetailResponse,
+  DescribeCWPMachineWebLocationsResponse,
   CommandSandboxFileRuleBase,
   DescribeRiskCenterPortViewPortRiskListRequest,
   DescribeAccessKeyUserDetailRequest,
@@ -1970,6 +2024,7 @@ import {
   VulAffectedComponent,
   TrafficSandboxInactiveAsset,
   DescribeOtherCloudAssetsRequest,
+  DescribeCWPMachineWebServicesRequest,
   DescribeAILinkSettingResponse,
   DescribeSecurityRiskTrendRequest,
   ModifySandboxLLMAuditRuleRequest,
@@ -2005,7 +2060,7 @@ import {
   DescribeCloudAssetsResponse,
   DescribeImageAssociatedAssetCountRequest,
   StopRiskCenterTaskRequest,
-  DescribeMandatoryVulSetRequest,
+  DescribeImageRegistryScanSubTaskListResponse,
   CreateImageAssociatedContainerListExportJobRequest,
   DescribeSkillScanResultResponse,
   DspmDbAssetId,
@@ -2085,6 +2140,7 @@ import {
   CreateSandboxACLRuleRequest,
   CreatePodContainerListExportJobRequest,
   DeleteCSIPMalwareScanTaskResponse,
+  DescribeCWPMachineAppsResponse,
   ServerRiskSuggestion,
   DescribeAssetSyncTaskStatusRequest,
   ImageRegistryTimedScanTaskInfo,
@@ -2093,6 +2149,7 @@ import {
   CallRecord,
   UebaUserSummary,
   CreateAssetTagRequest,
+  MachineUser,
   DescribeClusterContainerAppListRequest,
   ModifyCspmShardConfigRequest,
   CreateScanStatisticExportJobRequest,
@@ -2105,6 +2162,7 @@ import {
   DescribeClusterContainerPortListRequest,
   DeleteDspmIdentifyRuleResponse,
   ModifyDspmRiskInfoResponse,
+  MachineInitService,
   DescribeDspmAuditFilterStrategyRequest,
   DownloadDspmExportLogRequest,
   DisableAIScheduleRequest,
@@ -3346,13 +3404,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 创建命令沙箱文件访问规则
+   * 查询集群超级节点详情，返回基本信息（所属地域/可用区/资产最后更新时间/节点来源/子网/核数）与所属集群信息（集群名称/集群ID/集群状态/Kubernetes版本/Kubelet版本）。
    */
-  async CreateSandboxFileRule(
-    req: CreateSandboxFileRuleRequest,
-    cb?: (error: string, rep: CreateSandboxFileRuleResponse) => void
-  ): Promise<CreateSandboxFileRuleResponse> {
-    return this.request("CreateSandboxFileRule", req, cb)
+  async DescribeClusterSuperNodeInfo(
+    req: DescribeClusterSuperNodeInfoRequest,
+    cb?: (error: string, rep: DescribeClusterSuperNodeInfoResponse) => void
+  ): Promise<DescribeClusterSuperNodeInfoResponse> {
+    return this.request("DescribeClusterSuperNodeInfo", req, cb)
   }
 
   /**
@@ -3568,13 +3626,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查询集群超级节点详情，返回基本信息（所属地域/可用区/资产最后更新时间/节点来源/子网/核数）与所属集群信息（集群名称/集群ID/集群状态/Kubernetes版本/Kubelet版本）。
+   * 创建命令沙箱文件访问规则
    */
-  async DescribeClusterSuperNodeInfo(
-    req: DescribeClusterSuperNodeInfoRequest,
-    cb?: (error: string, rep: DescribeClusterSuperNodeInfoResponse) => void
-  ): Promise<DescribeClusterSuperNodeInfoResponse> {
-    return this.request("DescribeClusterSuperNodeInfo", req, cb)
+  async CreateSandboxFileRule(
+    req: CreateSandboxFileRuleRequest,
+    cb?: (error: string, rep: CreateSandboxFileRuleResponse) => void
+  ): Promise<CreateSandboxFileRuleResponse> {
+    return this.request("CreateSandboxFileRule", req, cb)
   }
 
   /**
@@ -3665,6 +3723,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DeleteImageRegistryTimedScanTaskConfigResponse) => void
   ): Promise<DeleteImageRegistryTimedScanTaskConfigResponse> {
     return this.request("DeleteImageRegistryTimedScanTaskConfig", req, cb)
+  }
+
+  /**
+   * 主机资产指纹-内核模块列表
+   */
+  async DescribeCWPMachineCoreModules(
+    req: DescribeCWPMachineCoreModulesRequest,
+    cb?: (error: string, rep: DescribeCWPMachineCoreModulesResponse) => void
+  ): Promise<DescribeCWPMachineCoreModulesResponse> {
+    return this.request("DescribeCWPMachineCoreModules", req, cb)
   }
 
   /**
@@ -3970,6 +4038,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 查询云边界分析-暴露路径下主机节点的漏洞列表
+   */
+  async DescribeVulRiskList(
+    req: DescribeVulRiskListRequest,
+    cb?: (error: string, rep: DescribeVulRiskListResponse) => void
+  ): Promise<DescribeVulRiskListResponse> {
+    return this.request("DescribeVulRiskList", req, cb)
+  }
+
+  /**
    * 查询风险规则详情示例
    */
   async DescribeRiskRuleDetail(
@@ -4027,6 +4105,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: ModifyNotifyAssetConfigResponse) => void
   ): Promise<ModifyNotifyAssetConfigResponse> {
     return this.request("ModifyNotifyAssetConfig", req, cb)
+  }
+
+  /**
+   * 主机资产指纹-数据库列表
+   */
+  async DescribeCWPMachineDatabases(
+    req: DescribeCWPMachineDatabasesRequest,
+    cb?: (error: string, rep: DescribeCWPMachineDatabasesResponse) => void
+  ): Promise<DescribeCWPMachineDatabasesResponse> {
+    return this.request("DescribeCWPMachineDatabases", req, cb)
   }
 
   /**
@@ -4109,6 +4197,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: ModifyNFSScanConfResponse) => void
   ): Promise<ModifyNFSScanConfResponse> {
     return this.request("ModifyNFSScanConf", req, cb)
+  }
+
+  /**
+   * 修改已有的 ACL 用户规则。未传字段保持原值，支持部分字段更新
+   */
+  async ModifySandboxACLRule(
+    req: ModifySandboxACLRuleRequest,
+    cb?: (error: string, rep: ModifySandboxACLRuleResponse) => void
+  ): Promise<ModifySandboxACLRuleResponse> {
+    return this.request("ModifySandboxACLRule", req, cb)
   }
 
   /**
@@ -4757,13 +4855,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 修改dspm数据识别模板
+   * 获取漏洞主机关联组件
    */
-  async ModifyDspmIdentifyComplianceGroup(
-    req: ModifyDspmIdentifyComplianceGroupRequest,
-    cb?: (error: string, rep: ModifyDspmIdentifyComplianceGroupResponse) => void
-  ): Promise<ModifyDspmIdentifyComplianceGroupResponse> {
-    return this.request("ModifyDspmIdentifyComplianceGroup", req, cb)
+  async DescribeVulHostRelateComponent(
+    req: DescribeVulHostRelateComponentRequest,
+    cb?: (error: string, rep: DescribeVulHostRelateComponentResponse) => void
+  ): Promise<DescribeVulHostRelateComponentResponse> {
+    return this.request("DescribeVulHostRelateComponent", req, cb)
   }
 
   /**
@@ -5037,13 +5135,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查询云边界分析-暴露路径下主机节点的漏洞列表
+   * 主机资产指纹-Web站点列表
    */
-  async DescribeVulRiskList(
-    req: DescribeVulRiskListRequest,
-    cb?: (error: string, rep: DescribeVulRiskListResponse) => void
-  ): Promise<DescribeVulRiskListResponse> {
-    return this.request("DescribeVulRiskList", req, cb)
+  async DescribeCWPMachineWebLocations(
+    req: DescribeCWPMachineWebLocationsRequest,
+    cb?: (error: string, rep: DescribeCWPMachineWebLocationsResponse) => void
+  ): Promise<DescribeCWPMachineWebLocationsResponse> {
+    return this.request("DescribeCWPMachineWebLocations", req, cb)
   }
 
   /**
@@ -5705,13 +5803,13 @@ capi 层处理流程：
   }
 
   /**
-   * 获取漏洞主机关联组件
+   * 查询云边界分析-暴露路径下主机节点的进程列表
    */
-  async DescribeVulHostRelateComponent(
-    req: DescribeVulHostRelateComponentRequest,
-    cb?: (error: string, rep: DescribeVulHostRelateComponentResponse) => void
-  ): Promise<DescribeVulHostRelateComponentResponse> {
-    return this.request("DescribeVulHostRelateComponent", req, cb)
+  async DescribeAssetProcessList(
+    req: DescribeAssetProcessListRequest,
+    cb?: (error: string, rep: DescribeAssetProcessListResponse) => void
+  ): Promise<DescribeAssetProcessListResponse> {
+    return this.request("DescribeAssetProcessList", req, cb)
   }
 
   /**
@@ -6082,6 +6180,16 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeCSIPMalwareScanTaskDetailResponse) => void
   ): Promise<DescribeCSIPMalwareScanTaskDetailResponse> {
     return this.request("DescribeCSIPMalwareScanTaskDetail", req, cb)
+  }
+
+  /**
+   * 主机资产指纹-Web应用列表
+   */
+  async DescribeCWPMachineWebApps(
+    req: DescribeCWPMachineWebAppsRequest,
+    cb?: (error: string, rep: DescribeCWPMachineWebAppsResponse) => void
+  ): Promise<DescribeCWPMachineWebAppsResponse> {
+    return this.request("DescribeCWPMachineWebApps", req, cb)
   }
 
   /**
@@ -6607,6 +6715,16 @@ capi 层处理流程：
   }
 
   /**
+   * 统计主机防护版本数量
+   */
+  async DescribeCWPMachineVersionStatistics(
+    req: DescribeCWPMachineVersionStatisticsRequest,
+    cb?: (error: string, rep: DescribeCWPMachineVersionStatisticsResponse) => void
+  ): Promise<DescribeCWPMachineVersionStatisticsResponse> {
+    return this.request("DescribeCWPMachineVersionStatistics", req, cb)
+  }
+
+  /**
      * 查询数据库访问拓扑（库级/表级）的概览卡片数据，包含来源IP数、访问账号数、被访问库数/表数、近7天与近30天访问次数。
 数据由后台预聚合产生，查询侧无聚合开销；出参 LastCalcTime 为数据最后计算时间，可据此判断数据新鲜度。
      */
@@ -7058,13 +7176,13 @@ capi 层处理流程：
   }
 
   /**
-   * 删除备份日志
+   * 主机资产指纹-Jar包列表
    */
-  async DeleteDspmBackupLogList(
-    req: DeleteDspmBackupLogListRequest,
-    cb?: (error: string, rep: DeleteDspmBackupLogListResponse) => void
-  ): Promise<DeleteDspmBackupLogListResponse> {
-    return this.request("DeleteDspmBackupLogList", req, cb)
+  async DescribeCWPMachineJars(
+    req: DescribeCWPMachineJarsRequest,
+    cb?: (error: string, rep: DescribeCWPMachineJarsResponse) => void
+  ): Promise<DescribeCWPMachineJarsResponse> {
+    return this.request("DescribeCWPMachineJars", req, cb)
   }
 
   /**
@@ -7220,13 +7338,13 @@ capi 层处理流程：
   }
 
   /**
-   * 合规标准聚合视角下云资源配置风险列表
+   * 主机列表
    */
-  async DescribeComplianceRiskList(
-    req: DescribeComplianceRiskListRequest,
-    cb?: (error: string, rep: DescribeComplianceRiskListResponse) => void
-  ): Promise<DescribeComplianceRiskListResponse> {
-    return this.request("DescribeComplianceRiskList", req, cb)
+  async DescribeCWPMachineUsers(
+    req: DescribeCWPMachineUsersRequest,
+    cb?: (error: string, rep: DescribeCWPMachineUsersResponse) => void
+  ): Promise<DescribeCWPMachineUsersResponse> {
+    return this.request("DescribeCWPMachineUsers", req, cb)
   }
 
   /**
@@ -7310,13 +7428,13 @@ capi 层处理流程：
   }
 
   /**
-   * 查询云边界分析-暴露路径下主机节点的进程列表
+   * 主机资产指纹-软件应用列表
    */
-  async DescribeAssetProcessList(
-    req: DescribeAssetProcessListRequest,
-    cb?: (error: string, rep: DescribeAssetProcessListResponse) => void
-  ): Promise<DescribeAssetProcessListResponse> {
-    return this.request("DescribeAssetProcessList", req, cb)
+  async DescribeCWPMachineApps(
+    req: DescribeCWPMachineAppsRequest,
+    cb?: (error: string, rep: DescribeCWPMachineAppsResponse) => void
+  ): Promise<DescribeCWPMachineAppsResponse> {
+    return this.request("DescribeCWPMachineApps", req, cb)
   }
 
   /**
@@ -7479,6 +7597,16 @@ capi 层处理流程：
     cb?: (error: string, rep: ModifyDspmPersonalIdentifyResponse) => void
   ): Promise<ModifyDspmPersonalIdentifyResponse> {
     return this.request("ModifyDspmPersonalIdentify", req, cb)
+  }
+
+  /**
+   * 查询Dspm身份信息
+   */
+  async DescribeDspmIdentifyInfo(
+    req: DescribeDspmIdentifyInfoRequest,
+    cb?: (error: string, rep: DescribeDspmIdentifyInfoResponse) => void
+  ): Promise<DescribeDspmIdentifyInfoResponse> {
+    return this.request("DescribeDspmIdentifyInfo", req, cb)
   }
 
   /**
@@ -8211,6 +8339,16 @@ capi 层处理流程：
   }
 
   /**
+   * 主机资产指纹-环境变量列表
+   */
+  async DescribeCWPMachineEnvs(
+    req: DescribeCWPMachineEnvsRequest,
+    cb?: (error: string, rep: DescribeCWPMachineEnvsResponse) => void
+  ): Promise<DescribeCWPMachineEnvsResponse> {
+    return this.request("DescribeCWPMachineEnvs", req, cb)
+  }
+
+  /**
    * 查询Dspm风险详情
    */
   async DescribeDspmRiskDetail(
@@ -8391,6 +8529,16 @@ capi 层处理流程：
   }
 
   /**
+   * 查询与当前待修复漏洞处于「相同资产 + 相同组件」范围内、且支持一键修复的其他漏洞，用于在用户提交修复任务前引导其合并下发，减少同一资产重复创建快照与修复任务排队。
+   */
+  async DescribeVulFixRecommendList(
+    req: DescribeVulFixRecommendListRequest,
+    cb?: (error: string, rep: DescribeVulFixRecommendListResponse) => void
+  ): Promise<DescribeVulFixRecommendListResponse> {
+    return this.request("DescribeVulFixRecommendList", req, cb)
+  }
+
+  /**
    * 更新自定义策略的开关
    */
   async ModifyUebaRuleSwitch(
@@ -8511,13 +8659,23 @@ capi 层处理流程：
   }
 
   /**
-   * 查询 Skill 安全检测计费信息，包括订单状态、总配额、已消耗配额、到期时间、支付模式等。无订单时返回零值（仅含 TimeNow 和 BetaEndTime）。试用订单通过 ModifyTrialStatus(Module=9) 领取，正式订单通过计费系统创建。后付费资源信息通过 PostPayStatus、PostPayResourceId、PostPayBeginTime 返回，与预付费订单字段相互独立，二者可同时有效（预付额度耗尽后溢出用量进入后付费）。
+   * 主机资产指纹-启动服务列表
    */
-  async DescribeSkillScanPayInfo(
-    req?: DescribeSkillScanPayInfoRequest,
-    cb?: (error: string, rep: DescribeSkillScanPayInfoResponse) => void
-  ): Promise<DescribeSkillScanPayInfoResponse> {
-    return this.request("DescribeSkillScanPayInfo", req, cb)
+  async DescribeCWPMachineInitServices(
+    req: DescribeCWPMachineInitServicesRequest,
+    cb?: (error: string, rep: DescribeCWPMachineInitServicesResponse) => void
+  ): Promise<DescribeCWPMachineInitServicesResponse> {
+    return this.request("DescribeCWPMachineInitServices", req, cb)
+  }
+
+  /**
+   * 主机资产指纹-Web应用列表
+   */
+  async DescribeCWPMachineWebServices(
+    req: DescribeCWPMachineWebServicesRequest,
+    cb?: (error: string, rep: DescribeCWPMachineWebServicesResponse) => void
+  ): Promise<DescribeCWPMachineWebServicesResponse> {
+    return this.request("DescribeCWPMachineWebServices", req, cb)
   }
 
   /**
@@ -8643,13 +8801,13 @@ capi 层处理流程：
   }
 
   /**
-   * 查询dspm字典信息列表
+   * 删除备份日志
    */
-  async DescribeDspmDictionaryList(
-    req: DescribeDspmDictionaryListRequest,
-    cb?: (error: string, rep: DescribeDspmDictionaryListResponse) => void
-  ): Promise<DescribeDspmDictionaryListResponse> {
-    return this.request("DescribeDspmDictionaryList", req, cb)
+  async DeleteDspmBackupLogList(
+    req: DeleteDspmBackupLogListRequest,
+    cb?: (error: string, rep: DeleteDspmBackupLogListResponse) => void
+  ): Promise<DeleteDspmBackupLogListResponse> {
+    return this.request("DeleteDspmBackupLogList", req, cb)
   }
 
   /**
@@ -8743,6 +8901,16 @@ capi 层处理流程：
   }
 
   /**
+   * 主机资产指纹-系统安装包列表
+   */
+  async DescribeCWPMachineSystemPkgs(
+    req: DescribeCWPMachineSystemPkgsRequest,
+    cb?: (error: string, rep: DescribeCWPMachineSystemPkgsResponse) => void
+  ): Promise<DescribeCWPMachineSystemPkgsResponse> {
+    return this.request("DescribeCWPMachineSystemPkgs", req, cb)
+  }
+
+  /**
    * 修改日志备份设置
    */
   async ModifyDspmBackupSetting(
@@ -8760,6 +8928,26 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeBaselineUserWeakPasswordConfResponse) => void
   ): Promise<DescribeBaselineUserWeakPasswordConfResponse> {
     return this.request("DescribeBaselineUserWeakPasswordConf", req, cb)
+  }
+
+  /**
+   * 主机资产指纹-端口
+   */
+  async DescribeCWPMachinePorts(
+    req: DescribeCWPMachinePortsRequest,
+    cb?: (error: string, rep: DescribeCWPMachinePortsResponse) => void
+  ): Promise<DescribeCWPMachinePortsResponse> {
+    return this.request("DescribeCWPMachinePorts", req, cb)
+  }
+
+  /**
+   * 主机资产指纹-资源监控列表
+   */
+  async DescribeCWPMachineSystems(
+    req: DescribeCWPMachineSystemsRequest,
+    cb?: (error: string, rep: DescribeCWPMachineSystemsResponse) => void
+  ): Promise<DescribeCWPMachineSystemsResponse> {
+    return this.request("DescribeCWPMachineSystems", req, cb)
   }
 
   /**
@@ -8953,6 +9141,16 @@ capi 层处理流程：
   }
 
   /**
+   * 主机资产指纹-计划任务列表
+   */
+  async DescribeCWPMachinePlanTasks(
+    req: DescribeCWPMachinePlanTasksRequest,
+    cb?: (error: string, rep: DescribeCWPMachinePlanTasksResponse) => void
+  ): Promise<DescribeCWPMachinePlanTasksResponse> {
+    return this.request("DescribeCWPMachinePlanTasks", req, cb)
+  }
+
+  /**
    * 批量删除自定义基线策略。仅支持删除 PolicyType=SELF 的策略；删除后历史风险记录保留，但不再产生新结果。
    */
   async DeleteBaselineSelfDefinedPolicyList(
@@ -8973,13 +9171,13 @@ capi 层处理流程：
   }
 
   /**
-   * 修改已有的 ACL 用户规则。未传字段保持原值，支持部分字段更新
+   * 查询 Skill 安全检测计费信息，包括订单状态、总配额、已消耗配额、到期时间、支付模式等。无订单时返回零值（仅含 TimeNow 和 BetaEndTime）。试用订单通过 ModifyTrialStatus(Module=9) 领取，正式订单通过计费系统创建。后付费资源信息通过 PostPayStatus、PostPayResourceId、PostPayBeginTime 返回，与预付费订单字段相互独立，二者可同时有效（预付额度耗尽后溢出用量进入后付费）。
    */
-  async ModifySandboxACLRule(
-    req: ModifySandboxACLRuleRequest,
-    cb?: (error: string, rep: ModifySandboxACLRuleResponse) => void
-  ): Promise<ModifySandboxACLRuleResponse> {
-    return this.request("ModifySandboxACLRule", req, cb)
+  async DescribeSkillScanPayInfo(
+    req?: DescribeSkillScanPayInfoRequest,
+    cb?: (error: string, rep: DescribeSkillScanPayInfoResponse) => void
+  ): Promise<DescribeSkillScanPayInfoResponse> {
+    return this.request("DescribeSkillScanPayInfo", req, cb)
   }
 
   /**
@@ -9323,6 +9521,16 @@ capi 层处理流程：
   }
 
   /**
+   * 主机资产指纹-Web框架列表
+   */
+  async DescribeCWPMachineWebFrames(
+    req: DescribeCWPMachineWebFramesRequest,
+    cb?: (error: string, rep: DescribeCWPMachineWebFramesResponse) => void
+  ): Promise<DescribeCWPMachineWebFramesResponse> {
+    return this.request("DescribeCWPMachineWebFrames", req, cb)
+  }
+
+  /**
    * 查询漏洞风险高级配置
    */
   async DescribeVULRiskAdvanceCFGList(
@@ -9445,6 +9653,16 @@ capi 层处理流程：
   }
 
   /**
+   * 主机资产指纹-进程列表
+   */
+  async DescribeCWPMachineProcess(
+    req: DescribeCWPMachineProcessRequest,
+    cb?: (error: string, rep: DescribeCWPMachineProcessResponse) => void
+  ): Promise<DescribeCWPMachineProcessResponse> {
+    return this.request("DescribeCWPMachineProcess", req, cb)
+  }
+
+  /**
    * 删除资产标签
    */
   async DeleteAssetTag(
@@ -9515,13 +9733,13 @@ capi 层处理流程：
   }
 
   /**
-   * 查询Dspm身份信息
+   * 查询dspm字典信息列表
    */
-  async DescribeDspmIdentifyInfo(
-    req: DescribeDspmIdentifyInfoRequest,
-    cb?: (error: string, rep: DescribeDspmIdentifyInfoResponse) => void
-  ): Promise<DescribeDspmIdentifyInfoResponse> {
-    return this.request("DescribeDspmIdentifyInfo", req, cb)
+  async DescribeDspmDictionaryList(
+    req: DescribeDspmDictionaryListRequest,
+    cb?: (error: string, rep: DescribeDspmDictionaryListResponse) => void
+  ): Promise<DescribeDspmDictionaryListResponse> {
+    return this.request("DescribeDspmDictionaryList", req, cb)
   }
 
   /**
@@ -9585,6 +9803,16 @@ capi 层处理流程：
   }
 
   /**
+   * 修改dspm数据识别模板
+   */
+  async ModifyDspmIdentifyComplianceGroup(
+    req: ModifyDspmIdentifyComplianceGroupRequest,
+    cb?: (error: string, rep: ModifyDspmIdentifyComplianceGroupResponse) => void
+  ): Promise<ModifyDspmIdentifyComplianceGroupResponse> {
+    return this.request("ModifyDspmIdentifyComplianceGroup", req, cb)
+  }
+
+  /**
    * 删除镜像仓库扫描任务
    */
   async DeleteImageRegistryScanTask(
@@ -9642,6 +9870,16 @@ capi 层处理流程：
     cb?: (error: string, rep: ModifySandboxDLPRuleResponse) => void
   ): Promise<ModifySandboxDLPRuleResponse> {
     return this.request("ModifySandboxDLPRule", req, cb)
+  }
+
+  /**
+   * 合规标准聚合视角下云资源配置风险列表
+   */
+  async DescribeComplianceRiskList(
+    req: DescribeComplianceRiskListRequest,
+    cb?: (error: string, rep: DescribeComplianceRiskListResponse) => void
+  ): Promise<DescribeComplianceRiskListResponse> {
+    return this.request("DescribeComplianceRiskList", req, cb)
   }
 
   /**

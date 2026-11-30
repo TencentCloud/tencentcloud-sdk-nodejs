@@ -1039,11 +1039,11 @@ export interface DescribeCloudStorageEventsWithAITasksResponse {
  */
 export interface SearchTopicRuleResponse {
   /**
-   * 搜索到的规则总数
+   * <p>搜索到的规则总数</p>
    */
   TotalCnt?: number
   /**
-   * 规则信息列表
+   * <p>规则信息列表</p>
    */
   Rules?: Array<TopicRuleInfo>
   /**
@@ -9018,21 +9018,25 @@ export interface DisableTopicRuleResponse {
  */
 export interface TopicRuleInfo {
   /**
-   * 规则名称
+   * <p>规则名称</p>
    */
   RuleName?: string
   /**
-   * 规则描述
+   * <p>规则描述</p>
    */
   Description?: string
   /**
-   * 创建时间
+   * <p>创建时间</p>
    */
   CreatedAt?: number
   /**
-   * 规则是否禁用
+   * <p>规则是否禁用</p>
    */
   RuleDisabled?: boolean
+  /**
+   * <p>实例id</p>
+   */
+  InstanceId?: string
 }
 
 /**
@@ -9304,11 +9308,11 @@ export interface GetCOSURLResponse {
  */
 export interface GetTopicRuleListResponse {
   /**
-   * 规则总数量
+   * <p>规则总数量</p>
    */
   TotalCnt?: number
   /**
-   * 规则列表
+   * <p>规则列表</p>
    */
   Rules?: Array<TopicRuleInfo>
   /**
@@ -11667,9 +11671,13 @@ export interface WXIoTDeviceInfo {
  */
 export interface SearchTopicRuleRequest {
   /**
-   * 规则名
+   * <p>规则名</p>
    */
   RuleName: string
+  /**
+   * <p>实例id</p>
+   */
+  InstanceId?: string
 }
 
 /**
@@ -13038,25 +13046,29 @@ export interface DescribePrivateCABindedProductsResponse {
  */
 export interface TopicRule {
   /**
-   * 规则名称。
+   * <p>规则名称。</p>
    */
   RuleName?: string
   /**
-   * 规则的SQL语句，如： SELECT * FROM 'pid/dname/event'，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw==
+   * <p>规则的SQL语句，如： SELECT * FROM &#39;pid/dname/event&#39;，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw==</p>
    */
   Sql?: string
   /**
-   * 规则描述。
+   * <p>规则描述。</p>
    */
   Description?: string
   /**
-   * 行为的JSON字符串。
+   * <p>行为的JSON字符串。</p>
    */
   Actions?: string
   /**
-   * 是否禁用规则
+   * <p>是否禁用规则</p>
    */
   RuleDisabled?: boolean
+  /**
+   * <p>实例id</p>
+   */
+  InstanceId?: string
 }
 
 /**
@@ -13345,13 +13357,17 @@ export interface CreateDeviceChannelResponse {
  */
 export interface CreateTopicRuleRequest {
   /**
-   * 规则名称
+   * <p>规则名称</p>
    */
   RuleName: string
   /**
-   * 规则内容
+   * <p>规则内容</p>
    */
   TopicRulePayload: TopicRulePayload
+  /**
+   * <p>实例id</p>
+   */
+  InstanceId?: string
 }
 
 /**
@@ -14144,13 +14160,17 @@ export interface SeeCompHighlightConfig {
  */
 export interface GetTopicRuleListRequest {
   /**
-   * 请求的页数
+   * <p>请求的页数</p>
    */
   PageNum: number
   /**
-   * 分页的大小
+   * <p>分页的大小</p>
    */
   PageSize: number
+  /**
+   * <p>实例id</p>
+   */
+  InstanceId?: string
 }
 
 /**

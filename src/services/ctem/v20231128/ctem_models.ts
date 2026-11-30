@@ -4812,6 +4812,10 @@ export interface DisplayApiSec {
    * <p>聚合视角下该组真实子项总数；非聚合视角为 0</p>
    */
   AggregationCount?: number
+  /**
+   * <p>最近复测时间</p>
+   */
+  LastCheckTime?: string
 }
 
 /**

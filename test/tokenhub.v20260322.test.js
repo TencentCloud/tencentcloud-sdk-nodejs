@@ -248,6 +248,16 @@ it("tokenhub.v20260322.DeleteGlossary", async function () {
     }
 })
 
+it("tokenhub.v20260322.DescribeModelCapabilityList", async function () {
+    try {
+       const data = await client.DescribeModelCapabilityList({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tokenhub.v20260322.DescribeEndpoint", async function () {
     try {
        const data = await client.DescribeEndpoint({})

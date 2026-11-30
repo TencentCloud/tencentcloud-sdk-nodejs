@@ -778,69 +778,52 @@ export interface AiReviewTaskProhibitedAsrResult {
  */
 export interface AdaptiveDynamicStreamingTemplate {
   /**
-   * 转自适应码流模板唯一标识。
+   * <p>转自适应码流模板唯一标识。</p>
    */
   Definition?: number
   /**
-   * 模板类型，取值范围：
-<li>Preset：系统预置模板；</li>
-<li>Custom：用户自定义模板。</li>
+   * <p>模板类型，取值范围：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
    */
   Type?: string
   /**
-   * 转自适应码流模板名称。
+   * <p>转自适应码流模板名称。</p>
    */
   Name?: string
   /**
-   * 转自适应码流模板描述信息。
+   * <p>转自适应码流模板描述信息。</p>
    */
   Comment?: string
   /**
-   * 转自适应码流格式，取值范围：
-<li>HLS，</li>
-<li>MPEG-DASH。</li>
+   * <p>转自适应码流格式，取值范围：</p><li>HLS，</li><li>MPEG-DASH。</li>
    */
   Format?: string
   /**
-   * 转自适应码流输入流参数信息，最多输入10路流。
+   * <p>转自适应码流输入流参数信息，最多输入10路流。</p>
    */
   StreamInfos?: Array<AdaptiveStreamTemplate>
   /**
-   * 是否禁止视频低码率转高码率，取值范围：
-<li>0：否，</li>
-<li>1：是。</li>
+   * <p>是否禁止视频低码率转高码率，取值范围：</p><li>0：否，</li><li>1：是。</li>
    */
   DisableHigherVideoBitrate?: number
   /**
-   * 是否禁止视频分辨率转高分辨率，取值范围：
-<li>0：否，</li>
-<li>1：是。</li>
+   * <p>是否禁止视频分辨率转高分辨率，取值范围：</p><li>0：否，</li><li>1：是。</li>
    */
   DisableHigherVideoResolution?: number
   /**
-   * 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+   * <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
    */
   CreateTime?: string
   /**
-   * 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+   * <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
    */
   UpdateTime?: string
   /**
-   * 是否为纯音频，0表示视频，1表示纯音频
+   * <p>是否为纯音频，0表示视频，1表示纯音频</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   PureAudio?: number
   /**
-   * hls 分片类型，可选值：
-<li>ts-segment：HLS+TS 切片</li>
-<li>ts-byterange：HLS+TS byte range</li>
-<li>mp4-segment：HLS+MP4 切片</li>
-<li>mp4-byterange：HLS+MP4 byte range</li>
-<li>ts-packed-audio：TS+Packed Audio</li>
-<li>mp4-packed-audio：MP4+Packed Audio</li>
-默认值：ts-segment
-
-注：自适应码流的hls分片格式已此字段为准
+   * <p>分片类型，可选值：</p><li>ts-segment：HLS+TS 切片</li><li>ts-byterange：HLS+TS byte range</li><li>mp4-segment：HLS+MP4 切片</li><li>mp4-byterange：HLS/DASH+MP4 byte range</li><li>ts-packed-audio：TS+Packed Audio</li><li>mp4-packed-audio：MP4+Packed Audio</li>DASH格式下SegmentType只能为mp4-byterange<p>默认值：ts-segment<br>注：自适应码流的hls分片格式以此字段为准</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   SegmentType?: string
@@ -1820,44 +1803,43 @@ export interface AigcAudioOutputVideoInfo {
  */
 export interface CreateWorkflowRequest {
   /**
-   * 工作流名称，最多128字符。同一个用户该名称唯一。
+   * <p>工作流名称，最多128字符。同一个用户该名称唯一。</p>
    */
   WorkflowName: string
   /**
-   * 工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。
+   * <p>工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。</p>
    */
   Trigger: WorkflowTrigger
   /**
-   * 媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。
+   * <p>媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。</p>
    */
   OutputStorage?: TaskOutputStorage
   /**
-   * 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-如果不填，表示与触发文件所在的目录一致。
+   * <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致。</p>
    */
   OutputDir?: string
   /**
-   * 媒体处理类型任务参数。
+   * <p>媒体处理类型任务参数。</p>
    */
   MediaProcessTask?: MediaProcessTaskInput
   /**
-   * 视频内容审核类型任务参数。
+   * <p>视频内容审核类型任务参数。</p>
    */
   AiContentReviewTask?: AiContentReviewTaskInput
   /**
-   * 视频内容分析类型任务参数。
+   * <p>视频内容分析类型任务参数。</p>
    */
   AiAnalysisTask?: AiAnalysisTaskInput
   /**
-   * 视频内容识别类型任务参数。
+   * <p>视频内容识别类型任务参数。</p>
    */
   AiRecognitionTask?: AiRecognitionTaskInput
   /**
-   * 任务的事件通知配置，不填代表不获取事件通知。
+   * <p>任务的事件通知配置，不填代表不获取事件通知。</p>
    */
   TaskNotifyConfig?: TaskNotifyConfig
   /**
-   * 工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。
+   * <p>工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
    */
   TaskPriority?: number
 }
@@ -2291,67 +2273,47 @@ export interface PoliticalOcrReviewTemplateInfo {
  */
 export interface CreateImageSpriteTemplateRequest {
   /**
-   * 采样类型，取值：
-<li>Percent：按百分比。</li>
-<li>Time：按时间间隔。</li>
+   * <p>采样类型，取值：</p><li>Percent：按百分比。</li><li>Time：按时间间隔。</li>
    */
   SampleType: string
   /**
-   * 采样间隔。
-<li>当 SampleType 为 Percent 时，指定采样间隔的百分比。</li>
-<li>当 SampleType 为 Time 时，指定采样间隔的时间，单位为秒。</li>
+   * <p>采样间隔。</p><li>当 SampleType 为 Percent 时，指定采样间隔的百分比。</li><li>当 SampleType 为 Time 时，指定采样间隔的时间，单位为秒。</li>
    */
   SampleInterval: number
   /**
-   * 雪碧图中小图的行数。
+   * <p>雪碧图中小图的行数。</p>
    */
   RowCount: number
   /**
-   * 雪碧图中小图的列数。
+   * <p>雪碧图中小图的列数。</p>
    */
   ColumnCount: number
   /**
-   * 雪碧图模板名称，长度限制：64 个字符。
+   * <p>雪碧图模板名称，长度限制：64 个字符。</p>
    */
   Name?: string
   /**
-   * 雪碧图中小图的宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-<li>当 Width、Height 均为 0，则分辨率同源；</li>
-<li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-<li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-<li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-默认值：0。
+   * <p>雪碧图中小图的宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
    */
   Width?: number
   /**
-   * 雪碧图中小图的高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-<li>当 Width、Height 均为 0，则分辨率同源；</li>
-<li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-<li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-<li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-默认值：0。
+   * <p>雪碧图中小图的高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
    */
   Height?: number
   /**
-   * 分辨率自适应，可选值：
-<li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li>
-<li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>
-默认值：open。
+   * <p>分辨率自适应，可选值：</p><li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li><li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>默认值：open。
    */
   ResolutionAdaptive?: string
   /**
-   * 填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：
-<li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li>
-<li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>
-默认值：black 。
+   * <p>填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：</p><li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li><li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>默认值：black 。
    */
   FillType?: string
   /**
-   * 模板描述信息，长度限制：256 个字符。
+   * <p>模板描述信息，长度限制：256 个字符。</p>
    */
   Comment?: string
   /**
-   * 图片格式，取值为 jpg、png、webp。默认为 jpg。
+   * <p>图片格式，取值为 jpg、png、webp。默认为 jpg。</p>
    */
   Format?: string
 }
@@ -2789,37 +2751,35 @@ export interface ModifyContentReviewTemplateResponse {
  */
 export interface ModifyScheduleRequest {
   /**
-   * 编排唯一标识。
+   * <p>编排唯一标识。</p>
    */
   ScheduleId: number
   /**
-   * 编排名称。
+   * <p>编排名称。</p>
    */
   ScheduleName?: string
   /**
-   * 编排绑定的触发规则。
+   * <p>编排绑定的触发规则。</p>
    */
   Trigger?: WorkflowTrigger
   /**
-   * 编排任务列表。
-注意：内部不允许部分更新，如果需要更新需全量提交编排任务列表。
+   * <p>编排任务列表。<br>注意：内部不允许部分更新，如果需要更新需全量提交编排任务列表。</p>
    */
   Activities?: Array<Activity>
   /**
-   * 媒体处理的文件输出存储位置。
+   * <p>媒体处理的文件输出存储位置。</p>
    */
   OutputStorage?: TaskOutputStorage
   /**
-   * 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾。
-注意：如果设置为空，则表示取消老配置的OutputDir值。
+   * <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。<br>注意：如果设置为空，则表示取消老配置的OutputDir值。</p>
    */
   OutputDir?: string
   /**
-   * 任务的事件通知配置。
+   * <p>任务的事件通知配置。</p>
    */
   TaskNotifyConfig?: TaskNotifyConfig
   /**
-   * 资源ID，需要保证对应资源是开启状态。
+   * <p>资源ID，需要保证对应资源是开启状态。</p>
    */
   ResourceId?: string
 }
@@ -3259,24 +3219,21 @@ export interface ModifyProcessImageTemplateRequest {
  */
 export interface TaskOutputStorage {
   /**
-   * 媒体处理输出对象存储位置的类型，支持：
-<li>COS：COS存储</li>
-<li>AWS-S3：AWS 存储，只适用于AWS任务，且要求同区域</li>
-<li> VOD：点播专业版 </li>
+   * <p>媒体处理输出对象存储位置的类型，支持：</p><li>COS：COS存储</li><li>AWS-S3：AWS 存储，只适用于AWS任务，且要求同区域</li><li> VOD：点播专业版 </li>
    */
   Type: string
   /**
-   * 当 Type 为 COS 时有效，则该项为必填，表示媒体处理 COS 输出位置。
+   * <p>当 Type 为 COS 时有效，则该项为必填，表示媒体处理 COS 输出位置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   CosOutputStorage?: CosOutputStorage
   /**
-   * 当 Type 为 AWS-S3 时有效，则该项为必填，表示媒体处理 AWS S3 输出位置。
+   * <p>当 Type 为 AWS-S3 时有效，则该项为必填，表示媒体处理 AWS S3 输出位置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   S3OutputStorage?: S3OutputStorage
   /**
-   * 当 Type 为 VOD 时有效，则该项为必填，表示媒体处理 点播专业版 输出位置。
+   * <p>当 Type 为 VOD 时有效，则该项为必填，表示媒体处理 点播专业版 输出位置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   VODOutputStorage?: VODOutputStorage
@@ -4636,15 +4593,15 @@ export interface AiExpansionConfig {
    */
   Switch?: string
   /**
-   * <p>目标比例，如 &quot;16:9&quot;</p>
+   * <p>扩图目标比例，需与 Width 或 Height 之一搭配使用，用于推算另一边（Width、Height 都指定时忽略）</p><p>入参限制：当前支持&quot;1:1&quot; &quot;3:2&quot; &quot;2:3&quot; &quot;3:4&quot; &quot;4:3&quot; &quot;4:5&quot; &quot;5:4&quot; &quot;9:16&quot; &quot;16:9&quot; &quot;21:9&quot;</p>
    */
   AspectRatio?: string
   /**
-   * <p>目标宽度（像素）</p><p>取值范围：[0, 2048]</p>
+   * <p>目标宽度，需与 Height 或 AspectRatio 搭配使用。 宽、高中较短的一边不能超过 2048（最大 4096×2048）</p><p>取值范围：[128, 4096]</p>
    */
   Width?: number
   /**
-   * <p>目标高度（像素）</p><p>取值范围：[0, 2048]</p>
+   * <p>目标高度。需与 Width 或 AspectRatio 搭配使用。 宽、高中较短的一边不能超过 2048（最大 4096×2048）</p><p>取值范围：[128, 4096]</p>
    */
   Height?: number
 }
@@ -4698,35 +4655,33 @@ export interface MediaAiAnalysisDescriptionItem {
  */
 export interface ScheduleTask {
   /**
-   * 编排任务 ID。
+   * <p>编排任务 ID。</p>
    */
   TaskId?: string
   /**
-   * 任务流状态，取值：
-<li>PROCESSING：处理中；</li>
-<li>FINISH：已完成。</li>
+   * <p>任务流状态，取值：</p><li>PROCESSING：处理中；</li><li>FINISH：已完成。</li>
    */
   Status?: string
   /**
-   * 源异常时返回非0错误码，返回0 时请使用各个具体任务的 ErrCode。
+   * <p>源异常时返回非0错误码，返回0 时请使用各个具体任务的 ErrCode。</p>
    */
   ErrCode?: number
   /**
-   * 源异常时返回对应异常Message，否则请使用各个具体任务的 Message。
+   * <p>源异常时返回对应异常Message，否则请使用各个具体任务的 Message。</p>
    */
   Message?: string
   /**
-   * 媒体处理的目标文件信息。
+   * <p>媒体处理的目标文件信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   InputInfo?: MediaInputInfo
   /**
-   * 原始视频的元信息。
+   * <p>原始视频的元信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   MetaData?: MediaMetaData
   /**
-   * 编排任务输出。
+   * <p>编排任务输出。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ActivityResultSet?: Array<ActivityResult>
@@ -4811,9 +4766,7 @@ export interface CreatePersonSampleRequest {
    */
   FaceContents?: Array<string>
   /**
-   * 素材标签
-<li>数组长度限制：20 个标签；</li>
-<li>单个标签长度限制：128 个字符。</li>
+   * 素材标签<li>数组长度限制：20 个标签；</li><li>单个标签长度限制：128 个字符。</li>
    */
   Tags?: Array<string>
 }
@@ -4979,7 +4932,7 @@ export interface CosInputInfo {
  */
 export interface CreateScheduleResponse {
   /**
-   * 编排 ID。
+   * <p>编排 ID。</p>
    */
   ScheduleId?: number
   /**
@@ -5710,77 +5663,47 @@ export interface UserDefineAsrTextReviewTemplateInfo {
  */
 export interface SubtitleBoardConfig {
   /**
-   * 字幕压制模块背景配置开关，0关闭，1开启，默认0
+   * <p>字幕压制模块背景配置开关，0关闭，1开启，默认0</p>
    */
   SubtitleBoardConfigSwitch?: number
   /**
-   * 字幕背景底板的x轴坐标位置；支持像素和百分比格式：
-
-- 像素：Npx，N范围：[-4096,4096]。
-- 百分百：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。
-
-默认值：0px。
-注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图：
-![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
-
+   * <p>字幕背景底板的x轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[-4096,4096]。- 百分比：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。默认值：0px。注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
    */
   BoardX?: number
   /**
-   * BoardX单位, 0 像素，1百分比，默认为0，像素
+   * <p>BoardX单位, 0 像素，1百分比，默认为0，像素</p>
    */
   BoardXUnit?: number
   /**
-   * 字幕背景底板的y轴坐标位置；支持像素和百分比格式：
-
-- 像素：Npx，N范围：[0,4096]。
-- 百分百：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。
-
-不传表示不开启字幕背景底板。
-注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：
-![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
-
+   * <p>字幕背景底板的y轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[0,4096]。- 百分比：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。不传表示不开启字幕背景底板。注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
    */
   BoardY?: number
   /**
-   * BoardY单位, 0 像素，1百分比，默认为0，像素
+   * <p>BoardY单位, 0 像素，1百分比，默认为0，像素</p>
    */
   BoardYUnit?: number
   /**
-   * 底板的宽度，正整数。
-- 代表像素时，取值范围：[0,4096]。
-- 代表百分数时，[0, 100]。
-开启底板且不填此值时，默认源视频宽像素的90%。
-
+   * <p>底板的宽度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认源视频宽像素的90%。</li></ul>
    */
   BoardWidth?: number
   /**
-   * 底板的宽度单位，0 像素，1百分比，默认为0，像素
-
+   * <p>底板的宽度单位，0 像素，1百分比，默认为0，像素</p>
    */
   BoardWidthUnit?: number
   /**
-   * 底板的高度，正整数。
-- 代表像素时，取值范围：[0,4096]。
-- 代表百分数时，[0, 100]。
-开启底板且不填此值时，默认为源视频高像素的15%。
-
+   * <p>底板的高度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认为源视频高像素的15%。</li></ul>
    */
   BoardHeight?: number
   /**
-   * 底板的高度单位，0 像素，1百分比，默认为0，像素
-
+   * <p>底板的高度单位，0 像素，1百分比，默认为0，像素</p>
    */
   BoardHeightUnit?: number
   /**
-   * 底板颜色。格式：0xRRGGBB，
-默认值：0x000000（黑色）。
+   * <p>底板颜色。格式：0xRRGGBB，<br>默认值：0x000000（黑色）。</p>
    */
   BoardColor?: string
   /**
-   * 字幕背景板透明度，取值范围：[0, 1]
-<li>0：完全透明</li>
-<li>1：完全不透明</li>
-默认值：0.8。
+   * <p>字幕背景板透明度，取值范围：[0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：0.8。
    */
   BoardAlpha?: number
 }
@@ -6731,41 +6654,39 @@ export interface PornAsrReviewTemplateInfoForUpdate {
  */
 export interface LiveRecordTemplate {
   /**
-   * 录制模板唯一标识。
+   * <p>录制模板唯一标识。</p>
    */
   Definition?: number
   /**
-   * HLS 配置参数
+   * <p>HLS 配置参数</p>
    */
   HLSConfigure?: HLSConfigureInfo
   /**
-   * MP4配置参数
+   * <p>MP4配置参数</p>
    */
   MP4Configure?: MP4ConfigureInfo
   /**
-   * 录制模板名称。
+   * <p>录制模板名称。</p>
    */
   Name?: string
   /**
-   * 模板描述信息。
+   * <p>模板描述信息。</p>
    */
   Comment?: string
   /**
-   * 模板类型，取值：
-<li>Preset：系统预置模板；</li>
-<li>Custom：用户自定义模板。</li>
+   * <p>模板类型，取值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
    */
   Type?: string
   /**
-   * 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+   * <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
    */
   CreateTime?: string
   /**
-   * 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+   * <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
    */
   UpdateTime?: string
   /**
-   * 录制类型，取值为video（音视频录制）、audio（纯音频录制）、auto（自动探测）。
+   * <p>录制类型，取值为video（音视频录制）、audio（纯音频录制）、auto（自动探测）。</p>
    */
   RecordType?: string
 }
@@ -6775,25 +6696,23 @@ export interface LiveRecordTemplate {
  */
 export interface DescribeSnapshotByTimeOffsetTemplatesRequest {
   /**
-   * 指定时间点截图模板唯一标识过滤条件，数组长度限制：100。
+   * <p>指定时间点截图模板唯一标识过滤条件，数组长度限制：100。</p>
    */
   Definitions?: Array<number | bigint>
   /**
-   * 分页偏移量，默认值：0。
+   * <p>分页偏移量，默认值：0。</p>
    */
   Offset?: number
   /**
-   * 返回记录条数，默认值：10，最大值：100。
+   * <p>返回记录条数，默认值：10，最大值：100。</p>
    */
   Limit?: number
   /**
-   * 模板类型过滤条件，可选值：
-<li>Preset：系统预置模板；</li>
-<li>Custom：用户自定义模板。</li>
+   * <p>模板类型过滤条件，可选值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
    */
   Type?: string
   /**
-   * 指定时间点截图模板标识过滤条件，长度限制：64 个字符。
+   * <p>指定时间点截图模板标识过滤条件，长度限制：64 个字符。</p>
    */
   Name?: string
 }
@@ -7240,7 +7159,7 @@ export interface DescribeAigcAudioTaskResponse {
  */
 export interface DisableScheduleRequest {
   /**
-   * 编排唯一表示。
+   * <p>编排唯一标识。</p>
    */
   ScheduleId: number
 }
@@ -7416,32 +7335,31 @@ export interface CreateOutputRistSettings {
  */
 export interface CreateScheduleRequest {
   /**
-   * 编排名称，最多128字符。同一个用户该名称唯一。
+   * <p>编排名称，最多128字符。同一个用户该名称唯一。</p>
    */
   ScheduleName: string
   /**
-   * 编排绑定的触发规则，当上传视频命中该规则到该对象时即触发编排。
+   * <p>编排绑定的触发规则，当上传视频命中该规则到该对象时即触发编排。</p>
    */
   Trigger: WorkflowTrigger
   /**
-   * 编排任务列表。
+   * <p>编排任务列表。</p>
    */
   Activities: Array<Activity>
   /**
-   * 媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。
+   * <p>媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。</p>
    */
   OutputStorage?: TaskOutputStorage
   /**
-   * 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-如果不填，表示与触发文件所在的目录一致。
+   * <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致。</p>
    */
   OutputDir?: string
   /**
-   * 任务的事件通知配置，不填代表不获取事件通知。
+   * <p>任务的事件通知配置，不填代表不获取事件通知。</p>
    */
   TaskNotifyConfig?: TaskNotifyConfig
   /**
-   * 资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。
+   * <p>资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。</p>
    */
   ResourceId?: string
 }
@@ -7721,32 +7639,27 @@ export interface DescribeStreamLinkEventsResponse {
  */
 export interface DescribeSmartEraseTemplatesRequest {
   /**
-   * 智能擦除模板唯一标识过滤条件，数组长度限制：100。
+   * <p>智能擦除模板唯一标识过滤条件，数组长度限制：100。</p>
    */
   Definitions?: Array<number | bigint>
   /**
-   * 分页偏移量，默认值：0。
+   * <p>分页偏移量，默认值：0。</p>
    */
   Offset?: number
   /**
-   * 返回记录条数，默认值：10，最大值：100。
+   * <p>返回记录条数，默认值：10，最大值：100。</p>
    */
   Limit?: number
   /**
-   * 模板类型过滤条件，不填则返回所有，可选值：
-   * Preset：系统预置模板；
-   * Custom：用户自定义模板。
+   * <p>模板类型过滤条件，不填则返回所有，可选值：</p><ul><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li></ul>
    */
   Type?: string
   /**
-   * 智能擦除模板擦除类型过滤条件。
-- subtitle 去字幕
-- watermark 去水印
-- privacy 隐私保护
+   * <p>智能擦除模板擦除类型过滤条件。</p><ul><li>subtitle 去字幕</li><li>watermark 去水印</li><li>privacy 隐私保护</li></ul>
    */
   EraseType?: string
   /**
-   * 智能擦除模板名过滤条件，长度限制：64 个字符。
+   * <p>智能擦除模板名过滤条件，长度限制：64 个字符。</p>
    */
   Name?: string
 }
@@ -8404,7 +8317,7 @@ export interface PornConfigureInfoForUpdate {
  */
 export interface CreateWorkflowResponse {
   /**
-   * 工作流 ID。
+   * <p>工作流 ID。</p>
    */
   WorkflowId?: number
   /**
@@ -8699,30 +8612,27 @@ export interface CreateStreamLinkOutputInfoResponse {
  */
 export interface S3InputInfo {
   /**
-   * S3 bucket。
+   * <p>S3 bucket。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   S3Bucket: string
   /**
-   * S3 bucket 对应的区域，目前支持：  
-us-east-1  
-eu-west-3
-
+   * <p>S3 bucket 对应的区域，目前支持：<br>us-east-1<br>eu-west-3</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   S3Region: string
   /**
-   * S3 bucket 中的媒体资源路径。
+   * <p>S3 bucket 中的媒体资源路径。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   S3Object: string
   /**
-   * AWS 内网访问 媒体资源的秘钥id。
+   * <p>AWS 内网访问 媒体资源的密钥id。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   S3SecretId?: string
   /**
-   * AWS 内网访问 媒体资源的秘钥key。
+   * <p>AWS 内网访问 媒体资源的密钥key。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   S3SecretKey?: string
@@ -11070,7 +10980,7 @@ export interface SharpEnhanceConfig {
  */
 export interface CreateAsrHotwordsResponse {
   /**
-   * 热词库 id
+   * <p>热词库 id</p>
    */
   HotwordsId?: string
   /**
@@ -11467,7 +11377,7 @@ export interface ModifyStreamPackageLinearAssemblyProgramRequest {
  */
 export interface ProcessImageResponse {
   /**
-   * 任务 ID。
+   * <p>任务 ID。</p>
    */
   TaskId?: string
   /**
@@ -13475,6 +13385,10 @@ export interface CreateOutputRTMPSettings {
  */
 export interface SubmitHunyuan3DTaskRequest {
   /**
+   * <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>
+   */
+  ModelVersion?: string
+  /**
    * <p>文生 3D 的提示词</p><p>入参限制：最长 1024 utf-8 字符</p>
    */
   Prompt?: string
@@ -13941,37 +13855,31 @@ export interface ManifestInfo {
  */
 export interface ComposeMediaItem {
   /**
-   * 元素类型。取值有：
-<li>Video：视频元素。</li>
-<li>Audio：音频元素。</li>
-<li>Image：图片元素。</li>
-<li>Transition：转场元素。</li>
-<li>Subtitle：字幕元素。</li>
-<li>Empty：空白元素。</li>
+   * <p>元素类型。取值有：</p><li>Video：视频元素。</li><li>Audio：音频元素。</li><li>Image：图片元素。</li><li>Transition：转场元素。</li><li>Subtitle：字幕元素。</li><li>Empty：空白元素。</li>
    */
   Type: string
   /**
-   * 视频元素，当 Type = Video 时有效。
+   * <p>视频元素，当 Type = Video 时有效。</p>
    */
   Video?: ComposeVideoItem
   /**
-   * 音频元素，当 Type = Audio 时有效。
+   * <p>音频元素，当 Type = Audio 时有效。</p>
    */
   Audio?: ComposeAudioItem
   /**
-   * 图片元素，当 Type = Image 时有效。
+   * <p>图片元素，当 Type = Image 时有效。</p>
    */
   Image?: ComposeImageItem
   /**
-   * 转场元素，当 Type = Transition 时有效。
+   * <p>转场元素，当 Type = Transition 时有效。</p>
    */
   Transition?: ComposeTransitionItem
   /**
-   * 字幕元素，当 Type = Subtitle 是有效。
+   * <p>字幕元素，当&nbsp;Type = Subtitle 时有效。</p>
    */
   Subtitle?: ComposeSubtitleItem
   /**
-   * 空白元素，当 Type = Empty 时有效。用于时间轴的占位。
+   * <p>空白元素，当 Type = Empty 时有效。用于时间轴的占位。</p>
    */
   Empty?: ComposeEmptyItem
 }
@@ -13981,56 +13889,41 @@ export interface ComposeMediaItem {
  */
 export interface AdvancedSuperResolutionConfig {
   /**
-   * 能力配置开关，可选值：
-<li>ON：开启；</li>
-<li>OFF：关闭。</li>
-默认值：ON。
+   * <p>能力配置开关，可选值：</p><li>ON：开启；</li><li>OFF：关闭。</li>默认值：ON。
    */
   Switch?: string
   /**
-   * 类型，可选值：
-<li>standard：通用超分</li>
-<li>super：高级超分super版。</li>
-<li>ultra：高级超分ultra版。</li>
-默认值：standard。
+   * <p>高级超分类型。</p><p>枚举值：</p><ul><li>standard： 通用超分</li><li>super： 高级超分super版</li><li>ultra： 高级超分ultra版</li><li>fidelity： 高级超分fidelity版</li><li>fidelity_v2： 高级超分fidelity_v2版</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Type?: string
   /**
-   * 输出图片模式，默认percent。
-<li> aspect: 超分至指定宽高的较大矩形。</li>
-<li> fixed: 超分至固定宽高，强制缩放。</li>
-<li> percent: 超分倍率，可以为小数。</li>
+   * <p>输出图片模式，默认percent。</p><li> aspect: 超分至指定宽高的较大矩形。</li><li> fixed: 超分至固定宽高，强制缩放。</li><li> percent: 超分倍率，可以为小数。</li>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Mode?: string
   /**
-   * 超分倍率，可以为小数。
-注意：当Mode等于percent时使用。
+   * <p>超分倍率，可以为小数。<br>注意：当Mode等于percent时使用。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Percent?: number
   /**
-   * 目标图片宽度，不能超过4096。
-注意：当Mode等于aspect或fixed时，优先使用此配置。
+   * <p>目标图片宽度，不能超过4096。<br>注意：当Mode等于aspect或fixed时，优先使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Width?: number
   /**
-   * 目标图片高度，不能超过4096。
-注意：当Mode等于aspect或fixed时，优先使用此配置。
+   * <p>目标图片高度，不能超过4096。<br>注意：当Mode等于aspect或fixed时，优先使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Height?: number
   /**
-   * 目标图片长边长度，不能超过4096。
-注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。
+   * <p>目标图片长边长度，不能超过4096。<br>注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   LongSide?: number
   /**
-   * 目标图片短边长度，不能超过4096。
-注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。
+   * <p>目标图片短边长度，不能超过4096。<br>注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ShortSide?: number
@@ -14417,7 +14310,7 @@ export interface LiveStreamTagRecognitionResult {
  */
 export interface ExecuteFunctionResponse {
   /**
-   * 处理结果打包后的字符串，具体与后台一同协调。
+   * <p>处理结果打包后的字符串，具体与后台一同协调。</p>
    */
   Result?: string
   /**
@@ -15412,27 +15305,23 @@ export interface AiAnalysisResult {
  */
 export interface SubtitleShadowConfig {
   /**
-   * 文字阴影配置开关，0关闭，1开启，默认0
+   * <p>文字阴影配置开关，0关闭，1开启，默认0</p>
    */
   SubtitleShadowConfigSwitch?: number
   /**
-   * 阴影宽度，默认单位像素，底层默认值为0，无阴影
-
+   * <p>阴影宽度，默认单位像素，底层默认值为0，无阴影</p>
    */
   ShadowWidth?: number
   /**
-   * 阴影宽度单位， 0 像素，1百分比，默认为0，像素
-
+   * <p>阴影宽度单位， 0 像素，1百分比，默认为0，像素</p>
    */
   ShadowWidthUnit?: number
   /**
-   * 阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）
-
+   * <p>阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）</p>
    */
   ShadowColor?: string
   /**
-   * 阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）
-
+   * <p>阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）</p>
    */
   ShadowAlpha?: number
 }
@@ -15790,55 +15679,47 @@ export interface AiAnalysisTaskReelResult {
  */
 export interface ProcessImageRequest {
   /**
-   * 图片处理的文件输入信息。
+   * <p>图片处理的文件输入信息。</p>
    */
   InputInfo?: MediaInputInfo
   /**
-   * 图片处理输出文件的目标存储。不填则继承 InputInfo 中的存储位置。
+   * <p>图片处理输出文件的目标存储。不填则继承 InputInfo 中的存储位置。</p>
    */
   OutputStorage?: TaskOutputStorage
   /**
-   * 图片处理生成的文件输出的路径。如果不填表示与 InputInfo 中文件所在的目录一致。如果是目录，如`/image/201907/`，表示继承原文件名输出到该目录。
+   * <p>图片处理生成的文件输出的路径。如果不填表示与 InputInfo 中文件所在的目录一致。如果是目录，如<code>/image/201907/</code>，表示继承原文件名输出到该目录。</p>
    */
   OutputDir?: string
   /**
-   * 输出路径，可以为相对路径或者绝对路径。
-若需定义输出路径，路径需以`.{format}`结尾。变量名请参考 [文件名变量说明](https://cloud.tencent.com/document/product/862/37039)。
-相对路径示例：
-<li>文件名_{变量名}.{format}</li>
-<li>文件名.{format}</li>
-绝对路径示例：
-<li>/自定义路径/文件名_{变量名}.{format}</li>
-如果不填，则默认为相对路径：{inputName}.{format}。
+   * <p>输出路径，可以为相对路径或者绝对路径。<br>若需定义输出路径，路径需以<code>.{format}</code>结尾。变量名请参考 <a href="https://cloud.tencent.com/document/product/862/37039">文件名变量说明</a>。<br>相对路径示例：</p><li>文件名_{变量名}.{format}</li><li>文件名.{format}</li>绝对路径示例：<li>/自定义路径/文件名_{变量名}.{format}</li>如果不填，则默认为相对路径：{inputName}.{format}。
    */
   OutputPath?: string
   /**
-   * 图片处理模板唯一标识。
-图片模板功能内测中，如需使用请提交工单申请。
+   * <p>图片处理模板唯一标识。<br>图片模板功能内测中，如需使用请提交工单申请。</p>
    */
   Definition?: number
   /**
-   * 资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。
+   * <p>资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。</p>
    */
   ResourceId?: string
   /**
-   * 图片处理参数。
+   * <p>图片处理参数。</p>
    */
   ImageTask?: ImageTaskInput
   /**
-   * 图片处理编排场景 ID。
-
-- 30000：文字水印擦除
-- 30010：图片扩展
-- 30100：换装场景
+   * <p>图片处理编排场景 ID。</p><ul><li>30000：文字水印擦除</li><li>30010：图片扩展</li><li>30100：换装场景</li><li>30030：印花提取</li><li>30040：图片修复</li></ul>
    */
   ScheduleId?: number
   /**
-   * 图片处理附加参数。
+   * <p>图片处理附加参数。</p>
    */
   AddOnParameter?: AddOnParameter
   /**
-   * 图片处理拓展参数。
+   * <p>任务的事件通知信息，不填代表不获取事件通知。</p><ul><li>当前仅支持 URL 形式回调。</li></ul>
+   */
+  TaskNotifyConfig?: TaskNotifyConfig
+  /**
+   * <p>图片处理拓展参数。</p>
    */
   StdExtInfo?: string
 }
@@ -15909,48 +15790,47 @@ export interface DeleteSmartSubtitleTemplateResponse {
  */
 export interface ResetWorkflowRequest {
   /**
-   * 工作流 ID。
+   * <p>工作流 ID。</p>
    */
   WorkflowId: number
   /**
-   * 工作流名称，最多128字符。同一个用户该名称唯一。
+   * <p>工作流名称，最多128字符。同一个用户该名称唯一。</p>
    */
   WorkflowName: string
   /**
-   * 工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。
+   * <p>工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。</p>
    */
   Trigger: WorkflowTrigger
   /**
-   * 视频处理的文件输出配置。不填则继承 Trigger 中的存储位置。
+   * <p>视频处理的文件输出配置。不填则继承 Trigger 中的存储位置。</p>
    */
   OutputStorage?: TaskOutputStorage
   /**
-   * 视频处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-如果不填，表示与触发文件所在的目录一致，即`{inputDir}`。
+   * <p>视频处理生成的文件输出的目标目录，必须以 / 开头和结尾，如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致，即<code>{inputDir}</code>。</p>
    */
   OutputDir?: string
   /**
-   * 视频处理类型任务参数。
+   * <p>视频处理类型任务参数。</p>
    */
   MediaProcessTask?: MediaProcessTaskInput
   /**
-   * 视频内容审核类型任务参数。
+   * <p>视频内容审核类型任务参数。</p>
    */
   AiContentReviewTask?: AiContentReviewTaskInput
   /**
-   * 视频内容分析类型任务参数。
+   * <p>视频内容分析类型任务参数。</p>
    */
   AiAnalysisTask?: AiAnalysisTaskInput
   /**
-   * 视频内容识别类型任务参数。
+   * <p>视频内容识别类型任务参数。</p>
    */
   AiRecognitionTask?: AiRecognitionTaskInput
   /**
-   * 工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。
+   * <p>工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
    */
   TaskPriority?: number
   /**
-   * 任务的事件通知信息，不填代表不获取事件通知。
+   * <p>任务的事件通知信息，不填代表不获取事件通知。</p>
    */
   TaskNotifyConfig?: TaskNotifyConfig
 }
@@ -17038,39 +16918,23 @@ export interface TaskStatDataItem {
  */
 export interface SpekeDrm {
   /**
-   * 资源标记，该字段内容为用户自定义；
-支持1-128个字符的数字、字母、下划线(`_`)、中划线(-)。
-该字段对应Speke请求中的cid字段。
-注：不同DRM厂商对该字段的限制有所区别（如：华曦达不支持该字段带`_`），具体规则请与DRM厂商进行确认。
+   * <p>资源标记，该字段内容为用户自定义；<br>支持1-128个字符的数字、字母、下划线(<code>_</code>)、中划线(-)。<br>该字段对应Speke请求中的cid字段。<br>注：不同DRM厂商对该字段的限制有所区别（如：华曦达不支持该字段带<code>_</code>），具体规则请与DRM厂商进行确认。</p>
    */
   ResourceId: string
   /**
-   * DRM厂商访问地址，该字段内容从DRM厂商获取。
-
-注: 不同DRM厂商对子流的数量限制不一样，如 PallyCon 限制不能超过5条子流，DRMtoday厂商最多仅支持9条子流加密
+   * <p>DRM厂商访问地址，该字段内容从DRM厂商获取。</p><p>注: 不同DRM厂商对子流的数量限制不一样，如 PallyCon 限制不能超过5条子流，DRMtoday厂商最多仅支持9条子流加密</p>
    */
   KeyServerUrl: string
   /**
-   * 加密初始化向量(十六进制32字节字符串)，该字段内容为用户自定义。
+   * <p>加密初始化向量(十六进制32字节字符串)，该字段内容为用户自定义。</p>
    */
   Vector: string
   /**
-   * 加密方式，可选值：
-cbcs：PlayReady，Widevine，FairPlay，WideVine+FairPlay，Widevine+Playready，Playready+Fairplay，Widevine+Playready+Fairplay支持；
-cenc：PlayReady，Widevine，Widevine+Playready支持；
-
-若不填
-FairPlay 默认cbcs;
-PlayReady，Widevine 默认cenc;
-WideVine+FairPlay，Playready+Fairplay，Widevine+Playready+Fairplay默认cbcs;
-Widevine+Playready默认cenc;
+   * <p>加密方式，可选值：<br>cbcs：PlayReady，Widevine，FairPlay，WideVine+FairPlay，Widevine+Playready，Playready+Fairplay，Widevine+Playready+Fairplay支持；<br>cenc：PlayReady，Widevine，Widevine+Playready支持；</p><p>若不填<br>FairPlay 默认cbcs;<br>PlayReady，Widevine 默认cenc;<br>WideVine+FairPlay，Playready+Fairplay，Widevine+Playready+Fairplay默认cbcs;<br>Widevine+Playready默认cenc;</p>
    */
   EncryptionMethod?: string
   /**
-   * 子流加密规则，默认 preset0
-preset0：全部子流使用同一个key加密；
-preset1：每个子流使用不同的key加密；
-
+   * <p>子流加密规则，默认 preset0<br>preset0：全部子流使用同一个key加密；<br>preset1：每个子流使用不同的key加密；</p>
    */
   EncryptionPreset?: string
 }
@@ -17153,25 +17017,23 @@ export interface AiReviewPornOcrTaskOutput {
  */
 export interface CreateAsrHotwordsRequest {
   /**
-   * 0 临时热词 1 文件热词
+   * <p>0 临时热词 1 文件热词</p>
    */
   Type: number
   /**
-   * 热词库名称
+   * <p>热词库名称</p>
    */
   Name: string
   /**
-   * 热词库文本，Type为 0 必选
+   * <p>热词库文本，Type为 0 必选</p>
    */
   Content?: string
   /**
-   * 热词库文件的 base64 的内容，Type 为 1 必选
-
-
+   * <p>热词库文件的 base64 的内容（可携带 data URI），Type 为 1 必选</p>
    */
   FileContent?: string
   /**
-   * 上传的文件名
+   * <p>上传的文件名</p>
    */
   FileName?: string
 }
@@ -17438,73 +17300,65 @@ export interface MediaAiAnalysisTagItem {
  */
 export interface TranscodeTemplate {
   /**
-   * 转码模板唯一标识。
+   * <p>转码模板唯一标识。</p>
    */
   Definition?: string
   /**
-   * 封装格式，取值：mp4、flv、hls、mp3、flac、ogg。
+   * <p>封装格式，取值：mp4、flv、hls、mp3、flac、ogg。</p>
    */
   Container?: string
   /**
-   * 转码模板名称。
+   * <p>转码模板名称。</p>
    */
   Name?: string
   /**
-   * 模板描述信息。
+   * <p>模板描述信息。</p>
    */
   Comment?: string
   /**
-   * 模板类型，取值：
-<li>Preset：系统预置模板；</li>
-<li>Custom：用户自定义模板。</li>
+   * <p>模板类型，取值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
    */
   Type?: string
   /**
-   * 是否去除视频数据，取值：
-<li>0：保留；</li>
-<li>1：去除。</li>
+   * <p>是否去除视频数据，取值：</p><li>0：保留；</li><li>1：去除。</li>
    */
   RemoveVideo?: number
   /**
-   * 是否去除音频数据，取值：
-<li>0：保留；</li>
-<li>1：去除。</li>
+   * <p>是否去除音频数据，取值：</p><li>0：保留；</li><li>1：去除。</li>
    */
   RemoveAudio?: number
   /**
-   * 视频流配置参数，仅当 RemoveVideo 为 0，该字段有效。
+   * <p>视频流配置参数，仅当 RemoveVideo 为 0，该字段有效。</p>
    */
   VideoTemplate?: VideoTemplateInfo
   /**
-   * 音频流配置参数，仅当 RemoveAudio 为 0，该字段有效 。
+   * <p>音频流配置参数，仅当 RemoveAudio 为 0，该字段有效 。</p>
    */
   AudioTemplate?: AudioTemplateInfo
   /**
-   * 极速高清转码参数。
+   * <p>极速高清转码参数。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TEHDConfig?: TEHDConfig
   /**
-   * 封装格式过滤条件，可选值：
-<li>Video：视频格式，可以同时包含视频流和音频流的封装格式；</li>
-<li>PureAudio：纯音频格式，只能包含音频流的封装格式板。</li>
+   * <p>封装格式过滤条件，可选值：</p><li>Video：视频格式，可以同时包含视频流和音频流的封装格式；</li><li>PureAudio：纯音频格式，只能包含音频流的封装格式。</li>
    */
   ContainerType?: string
   /**
-   * 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+   * <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
    */
   CreateTime?: string
   /**
-   * 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+   * <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
    */
   UpdateTime?: string
   /**
-   * 音视频增强配置。
+   * <p>音视频增强配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   EnhanceConfig?: EnhanceConfig
   /**
-   * 转码模板别名称。
+   * <p>转码模板别名。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AliasName?: string
@@ -17766,224 +17620,124 @@ export interface AiTryOnConfig {
  */
 export interface SubtitleTemplate {
   /**
-   * 要压制到视频中的字幕文件地址。
+   * <p>要压制到视频中的字幕文件地址。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Path?: string
   /**
-   * 指定要压制到视频中的字幕轨道，Streamindex的取值从0开始，0表示使用源视频中的第一条字幕轨。如果指定了Path，则优先使用Path。Path 和 StreamIndex 至少指定一个。
-
-- 注意：StreamIndex必须与源文件中的字幕轨索引一致。例如，源文件中的字幕轨为stream#0:3，则StreamIndex应为3，否则可能导致任务处理失败。
-
-
+   * <p>指定要压制到视频中的字幕轨道，Streamindex的取值从0开始，0表示使用源视频中的第一条字幕轨。如果指定了Path，则优先使用Path。Path 和 StreamIndex 至少指定一个。</p><ul><li>注意：StreamIndex必须与源文件中的字幕轨索引一致。例如，源文件中的字幕轨为stream#0:3，则StreamIndex应为3，否则可能导致任务处理失败。</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   StreamIndex?: number
   /**
-   * 要压制到视频中的字幕文件的输入信息，目前仅支持存储在COS的字幕文件
+   * <p>要压制到视频中的字幕文件的输入信息，目前仅支持存储在COS的字幕文件</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   SubtitleFileInput?: MediaInputInfo
   /**
-   * 压制字幕字体文件的输入信息，目前仅支持url和cos。都填时url优先于cos。填了FontFileInput时FontFileInput优先于FontType
-
+   * <p>压制字幕字体文件的输入信息，目前仅支持url和cos。都填时url优先于cos。填了FontFileInput时FontFileInput优先于FontType</p>
    */
   FontFileInput?: MediaInputInfo
   /**
-   * 字体类型，支持：
-<li>hei.ttf：黑体</li>
-<li>song.ttf：宋体</li>
-<li>kai.ttf（推荐）或 simkai.ttf：楷体</li>
-<li>msyh.ttf：微软雅黑</li>
-<li>msyhbd.ttf：微软雅黑加粗</li>
-<li>hkjgt.ttf：华康金刚体</li>
-<li>dhttx.ttf：典黑体特细</li>
-<li>xqgdzt.ttf：喜鹊古字典体</li>
-<li>qpcyt.ttf：巧拼超圆体</li>
-<li>arial.ttf：仅支持英文</li>
-<li>dinalternate.ttf：DIN Alternate Bold</li>
-<li>helveticalt.ttf：Helvetica</li>
-<li>helveticains.ttf：Helvetica Inserat</li>
-<li>trajanpro.ttf：TrajanPro-Bold</li>
-<li>korean.ttf：韩语</li>
-<li>japanese.ttf：日语</li>
-<li>thai.ttf：泰语</li>
-<li>roboto.ttf：Roboto</li>
-<li>notosans.ttf：NotoSans</li>
-<li>notosansthai.ttf：泰语NotoSansThai</li>
-<li>sarabun.ttf：泰语Sarabun</li>
-<li>kanit.ttf：泰语Kanit</li>
-<li>charmonman.ttf：泰语Charmonman</li>
-<li>notonaskharabic.ttf：阿拉伯语NotoNaskhArabic</li>
-<li>notosansdevanagari.ttf：印度语NotoSansDevanagari</li>
-<li>notosanstc.ttf：粤语思源黑体NotoSansTC</li>
-<li>notosanskr.ttf：韩语NotoSansKR</li>
-<li>gothica1.ttf：韩语GothicA1</li>
-<li>nanummyeongjo.ttf：韩语NanumMyeongjo</li>
-<li>notosansjp.ttf：日语NotoSansJP</li>
-<li>notoserifjp.ttf：日语NotoSerifJP</li>
-<li>shipporimincho.ttf：日语ShipporiMincho</li>
-默认：hei.ttf 黑体。
-<br>注意：
-<li>楷体推荐使用kai.ttf</li>
-<li>填了FontFileInput时FontFileInput优先</li>
-
+   * <p>字体类型，支持：</p><li>hei.ttf：黑体</li><li>song.ttf：宋体</li><li>kai.ttf（推荐）或 simkai.ttf：楷体</li><li>msyh.ttf：微软雅黑</li><li>msyhbd.ttf：微软雅黑加粗</li><li>hkjgt.ttf：华康金刚体</li><li>dhttx.ttf：典黑体特细</li><li>xqgdzt.ttf：喜鹊古字典体</li><li>qpcyt.ttf：巧拼超圆体</li><li>arial.ttf：仅支持英文</li><li>dinalternate.ttf：DIN Alternate Bold</li><li>helveticalt.ttf：Helvetica</li><li>helveticains.ttf：Helvetica Inserat</li><li>trajanpro.ttf：TrajanPro-Bold</li><li>korean.ttf：韩语</li><li>japanese.ttf：日语</li><li>thai.ttf：泰语</li><li>roboto.ttf：Roboto</li><li>notosans.ttf：NotoSans</li><li>notosansthai.ttf：泰语NotoSansThai</li><li>sarabun.ttf：泰语Sarabun</li><li>kanit.ttf：泰语Kanit</li><li>charmonman.ttf：泰语Charmonman</li><li>notonaskharabic.ttf：阿拉伯语NotoNaskhArabic</li><li>notosansdevanagari.ttf：印度语NotoSansDevanagari</li><li>notosanstc.ttf：粤语思源黑体NotoSansTC</li><li>notosanskr.ttf：韩语NotoSansKR</li><li>gothica1.ttf：韩语GothicA1</li><li>nanummyeongjo.ttf：韩语NanumMyeongjo</li><li>notosansjp.ttf：日语NotoSansJP</li><li>notoserifjp.ttf：日语NotoSerifJP</li><li>shipporimincho.ttf：日语ShipporiMincho</li>默认：hei.ttf 黑体。<br>注意：<li>楷体推荐使用kai.ttf</li><li>填了FontFileInput时FontFileInput优先</li>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   FontType?: string
   /**
-   * 字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：
-
-- 像素：Npx，N范围：(0,4096]。
-- 百分百：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。
-
-不填且字幕文件无设置时，默认源视频高度的5%。
-
+   * <p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：- 像素：Npx，N范围：(0,4096]。- 百分比：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。不填且字幕文件无设置时，默认源视频高度的5%。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   FontSize?: string
   /**
-   * 字体颜色，格式：0xRRGGBB，默认值：0xFFFFFF（白色）。
+   * <p>字体颜色，格式：0xRRGGBB，默认值：0xFFFFFF（白色）。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   FontColor?: string
   /**
-   * 文字透明度，取值范围：(0, 1]
-<li>0：完全透明</li>
-<li>1：完全不透明</li>
-默认值：1。
+   * <p>文字透明度，取值范围：(0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：1。
 注意：此字段可能返回 null，表示取不到有效值。
    */
   FontAlpha?: number
   /**
-   * 字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：
-
-- 像素：Npx，N范围：[0,4096]。
-- 百分百：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%*源视频高度。
-
-默认值：源视频高度*4%。
-注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：
-![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
-
+   * <p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：- 像素：Npx，N范围：[0,4096]。- 百分比：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%<em>源视频高度。默认值：源视频高度</em>4%。注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   YPos?: string
   /**
-   * 字幕背景底板的y轴坐标位置；支持像素和百分比格式：
-
-- 像素：Npx，N范围：[0,4096]。
-- 百分百：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。
-
-不传表示不开启字幕背景底板。
-注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：
-![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
-
+   * <p>字幕背景底板的y轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[0,4096]。- 百分比：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。不传表示不开启字幕背景底板。注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   BoardY?: string
   /**
-   * 底板的宽度，正整数。
-- 代表像素时，取值范围：[0,4096]。
-- 代表百分数时，[0, 100]。
-开启底板且不填此值时，默认源视频宽像素的90%。
-
+   * <p>底板的宽度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认源视频宽像素的90%。</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   BoardWidth?: number
   /**
-   * 底板的高度，正整数。
-- 代表像素时，取值范围：[0,4096]。
-- 代表百分数时，[0, 100]。
-开启底板且不填此值时，默认为源视频高像素的15%。
-
+   * <p>底板的高度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认为源视频高像素的15%。</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   BoardHeight?: number
   /**
-   * 底板颜色。格式：0xRRGGBB，
-默认值：0x000000（黑色）。
+   * <p>底板颜色。格式：0xRRGGBB，<br>默认值：0x000000（黑色）。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   BoardColor?: string
   /**
-   * 字幕背景板透明度，取值范围：[0, 1]
-<li>0：完全透明</li>
-<li>1：完全不透明</li>
-默认值：0.8。
+   * <p>字幕背景板透明度，取值范围：[0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：0.8。
 注意：此字段可能返回 null，表示取不到有效值。
    */
   BoardAlpha?: number
   /**
-   * 描边宽度。浮点数。
-- 代表像素值时， [0, 1000]。
-- 代表百分数时，[0, 100]。
-不填默认源视频高度的0.3%。
-
+   * <p>描边宽度。浮点数。</p><ul><li>代表像素值时， [0, 1000]。</li><li>代表百分数时，[0, 100]。<br>不填默认源视频高度的0.3%。</li></ul>
    */
   OutlineWidth?: number
   /**
-   * 描边颜色。6位16进制RGB。不填默认黑色。
-
+   * <p>描边颜色。6位16进制RGB。不填默认黑色。</p>
    */
   OutlineColor?: string
   /**
-   * 描边透明度。(0，1] 正浮点数。不填默认1，完全不透明
-
+   * <p>描边透明度。(0，1] 正浮点数。不填默认1，完全不透明</p>
    */
   OutlineAlpha?: number
   /**
-   * 阴影宽度。浮点数。
-- 代表像素值时， [0, 1000]。
-- 代表百分数时，[0, 100]。
-不填默认无阴影。
-
+   * <p>阴影宽度。浮点数。</p><ul><li>代表像素值时， [0, 1000]。</li><li>代表百分数时，[0, 100]。<br>不填默认无阴影。</li></ul>
    */
   ShadowWidth?: number
   /**
-   * 阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）
-
+   * <p>阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）</p>
    */
   ShadowColor?: string
   /**
-   * 阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）
-
+   * <p>阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）</p>
    */
   ShadowAlpha?: number
   /**
-   * 行间距。正整数。
-- 代表像素值时， [0, 1000]。
-- 代表百分数时，[0, 100]。不填默认0。
-
+   * <p>行间距。正整数。</p><ul><li>代表像素值时， [0, 1000]。</li><li>代表百分数时，[0, 100]。不填默认0。</li></ul>
    */
   LineSpacing?: number
   /**
-   * 对齐方式，取值：top: 顶部对齐，字幕顶部按位置固定，底部随行数变化。bottom: 底部对齐，字幕底部按位置固定，顶部随行数变化。不填默认底部对齐。
-
+   * <p>对齐方式，取值：top: 顶部对齐，字幕顶部按位置固定，底部随行数变化。bottom: 底部对齐，字幕底部按位置固定，顶部随行数变化。不填默认底部对齐。</p>
    */
   Alignment?: string
   /**
-   * 默认0。为1时BoardWidth代表百分之几，以视频宽为基准
-
+   * <p>默认0。为1时BoardWidth代表百分之几，以视频宽为基准</p>
    */
   BoardWidthUnit?: number
   /**
-   * 默认0。为1时BoardHeight代表百分之几，以视频高为基准
-
+   * <p>默认0。为1时BoardHeight代表百分之几，以视频高为基准</p>
    */
   BoardHeightUnit?: number
   /**
-   * 默认0。为1时OutlineWidth代表百分之几，以视频高为基准
-
+   * <p>默认0。为1时OutlineWidth代表百分之几，以视频高为基准</p>
    */
   OutlineWidthUnit?: number
   /**
-   * 默认0。为1时ShadowWidth代表百分之几，以视频高为基准
-
+   * <p>默认0。为1时ShadowWidth代表百分之几，以视频高为基准</p>
    */
   ShadowWidthUnit?: number
   /**
-   * 默认0。为1时LineSpacing代表百分之几，以视频高为基准
-
+   * <p>默认0。为1时LineSpacing代表百分之几，以视频高为基准</p>
    */
   LineSpacingUnit?: number
 }
@@ -18665,22 +18419,19 @@ export interface FlowRealtimeStatusRTMP {
  */
 export interface UserDefineOcrTextReviewTemplateInfo {
   /**
-   * 用户自定文本审核任务开关，可选值：
-<li>ON：开启自定义文本审核任务；</li>
-<li>OFF：关闭自定义文本审核任务。</li>
+   * <p>用户自定义文本审核任务开关，可选值：</p><li>ON：开启自定义文本审核任务；</li><li>OFF：关闭自定义文本审核任务。</li>
    */
   Switch: string
   /**
-   * 用户自定义文本过滤标签，审核结果包含选择的标签则返回结果，如果过滤标签为空，则审核结果全部返回。如果要使用标签过滤功能，添加自定义文本关键词素材时需要添加对应标签。
-标签个数最多 10 个，每个标签长度最多 16 个字符。
+   * <p>用户自定义文本过滤标签，审核结果包含选择的标签则返回结果，如果过滤标签为空，则审核结果全部返回。如果要使用标签过滤功能，添加自定义文本关键词素材时需要添加对应标签。<br>标签个数最多 10 个，每个标签长度最多 16 个字符。</p>
    */
   LabelSet?: Array<string>
   /**
-   * 判定涉嫌违规的分数阈值，当智能审核达到该分数以上，认为涉嫌违规，不填默认为 100 分。取值范围：0~100。
+   * <p>判定涉嫌违规的分数阈值，当智能审核达到该分数以上，认为涉嫌违规，不填默认为 100 分。取值范围：0~100。</p>
    */
   BlockConfidence?: number
   /**
-   * 判定需人工复核是否违规的分数阈值，当智能审核达到该分数以上，认为需人工复核，不填默认为 75 分。取值范围：0~100。
+   * <p>判定需人工复核是否违规的分数阈值，当智能审核达到该分数以上，认为需人工复核，不填默认为 75 分。取值范围：0~100。</p>
    */
   ReviewConfidence?: number
 }
@@ -19602,22 +19353,22 @@ export interface CreateVideoRedrawTaskRequest {
  */
 export interface S3OutputStorage {
   /**
-   * S3 bucket。
+   * <p>S3 bucket。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   S3Bucket: string
   /**
-   * S3 bucket 对应的区域。
+   * <p>S3 bucket 对应的区域。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   S3Region: string
   /**
-   * AWS 内网上传 媒体资源的秘钥id。
+   * <p>AWS 内网上传 媒体资源的密钥id。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   S3SecretId?: string
   /**
-   * AWS 内网上传 媒体资源的秘钥key。
+   * <p>AWS 内网上传 媒体资源的密钥key。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   S3SecretKey?: string
@@ -19628,37 +19379,19 @@ export interface S3OutputStorage {
  */
 export interface CosFileUploadTrigger {
   /**
-   * 工作流绑定的 COS Bucket 名，如 TopRankVideo-125xxx88。
+   * <p>工作流绑定的 COS Bucket 名，如 TopRankVideo-125xxx88。</p>
    */
   Bucket: string
   /**
-   * 工作流绑定的 COS Bucket 所属园区，如 ap-chongiqng。
+   * <p>工作流绑定的 COS Bucket 所属园区，如 aap-chongqing。</p>
    */
   Region: string
   /**
-   * 工作流绑定的输入路径目录，必须为绝对路径，即以 `/` 开头和结尾。如`/movie/201907/`，不填代表根目录`/`。
+   * <p>工作流绑定的输入路径目录，必须为绝对路径，即以 <code>/</code> 开头和结尾。如<code>/movie/201907/</code>，不填代表根目录<code>/</code>。</p>
    */
   Dir?: string
   /**
-   * 支持的所有格式如下：
-
-- 视频文件扩展名，支持以下选择，共15种：
-`.mp4`、`.avi`、`.mov`、`.wmv`、`.flv`、`.mkv`、`.mpg`、`.mpeg`、`.rm`、`.rmvb`、`.asf`、`.3gp`、`.webm`、`.ts`、`.m4v`
-
-- 音频文件扩展名，支持以下选择，共7种：
-`.mp3`、`.wav`、`.aac`、`.flac`、`.ogg`、`.m4a`、`.amr`
-
-- 字幕文件扩展名，支持以下选择，共2种：
-`.vtt`、`.srt`
-
-- `*`：支持任意文件格式
-
-- 不传或者传空列表：支持系统预设文件格式（视频：`.mp4`、`.ts`、`.flv`、`.wmv`、`.asf`、`.rm`、`.rmvb`、`.mpg`、`.mpeg`、`.3gp`、`.mov`、`.webm`、`.mkv`、`.avi`、`.m4v`，音频：`.mp3`、`.m4a`、`.flac`、`.ogg`、`.wav`、`.amr`、`.aac`，字幕：`.vtt`、`.srt`）
-
-**注意**：
-1. 如果传入的格式列表中有`*`则表示为支持任意文件格式。
-2. 扩展名传入时带不带`.`都可以，比如 `.mp4` 或 `mp4` 均支持。
-3. 自定义文件扩展名需满足数字、字母字符，长度在[1,64]范围内。
+   * <p>支持的所有格式如下：</p><ul><li><p>视频文件扩展名，支持以下选择，共15种：<br><code>.mp4</code>、<code>.avi</code>、<code>.mov</code>、<code>.wmv</code>、<code>.flv</code>、<code>.mkv</code>、<code>.mpg</code>、<code>.mpeg</code>、<code>.rm</code>、<code>.rmvb</code>、<code>.asf</code>、<code>.3gp</code>、<code>.webm</code>、<code>.ts</code>、<code>.m4v</code></p></li><li><p>音频文件扩展名，支持以下选择，共7种：<br><code>.mp3</code>、<code>.wav</code>、<code>.aac</code>、<code>.flac</code>、<code>.ogg</code>、<code>.m4a</code>、<code>.amr</code></p></li><li><p>字幕文件扩展名，支持以下选择，共2种：<br><code>.vtt</code>、<code>.srt</code></p></li><li><p><code>*</code>：支持任意文件格式</p></li><li><p>不传或者传空列表：支持系统预设文件格式（视频：<code>.mp4</code>、<code>.ts</code>、<code>.flv</code>、<code>.wmv</code>、<code>.asf</code>、<code>.rm</code>、<code>.rmvb</code>、<code>.mpg</code>、<code>.mpeg</code>、<code>.3gp</code>、<code>.mov</code>、<code>.webm</code>、<code>.mkv</code>、<code>.avi</code>、<code>.m4v</code>，音频：<code>.mp3</code>、<code>.m4a</code>、<code>.flac</code>、<code>.ogg</code>、<code>.wav</code>、<code>.amr</code>、<code>.aac</code>，字幕：<code>.vtt</code>、<code>.srt</code>）</p></li></ul><p><strong>注意</strong>：</p><ol><li>如果传入的格式列表中有<code>*</code>则表示为支持任意文件格式。</li><li>扩展名传入时带不带<code>.</code>都可以，比如 <code>.mp4</code> 或 <code>mp4</code> 均支持。</li><li>自定义文件扩展名需满足数字、字母字符，长度在[1,64]范围内。</li></ol>
    */
   Formats?: Array<string>
 }
@@ -22371,71 +22104,51 @@ export interface DescribeTasksResponse {
  */
 export interface ModifyImageSpriteTemplateRequest {
   /**
-   * 雪碧图模板唯一标识。
+   * <p>雪碧图模板唯一标识。</p>
    */
   Definition: number
   /**
-   * 雪碧图模板名称，长度限制：64 个字符。
+   * <p>雪碧图模板名称，长度限制：64 个字符。</p>
    */
   Name?: string
   /**
-   * 雪碧图中小图的宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-<li>当 Width、Height 均为 0，则分辨率同源；</li>
-<li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-<li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-<li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-默认值：0。
+   * <p>雪碧图中小图的宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
    */
   Width?: number
   /**
-   * 雪碧图中小图的高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-<li>当 Width、Height 均为 0，则分辨率同源；</li>
-<li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-<li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-<li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-默认值：0。
+   * <p>雪碧图中小图的高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
    */
   Height?: number
   /**
-   * 分辨率自适应，可选值：
-<li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li>
-<li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>
-默认值：open。
+   * <p>分辨率自适应，可选值：</p><li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li><li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>默认值：open。
    */
   ResolutionAdaptive?: string
   /**
-   * 采样类型，取值：
-<li>Percent：按百分比。</li>
-<li>Time：按时间间隔。</li>
+   * <p>采样类型，取值：</p><li>Percent：按百分比。</li><li>Time：按时间间隔。</li>
    */
   SampleType?: string
   /**
-   * 采样间隔。
-<li>当 SampleType 为 Percent 时，指定采样间隔的百分比。</li>
-<li>当 SampleType 为 Time 时，指定采样间隔的时间，单位为秒。</li>
+   * <p>采样间隔。</p><li>当 SampleType 为 Percent 时，指定采样间隔的百分比。</li><li>当 SampleType 为 Time 时，指定采样间隔的时间，单位为秒。</li>
    */
   SampleInterval?: number
   /**
-   * 雪碧图中小图的行数。
+   * <p>雪碧图中小图的行数。</p>
    */
   RowCount?: number
   /**
-   * 雪碧图中小图的列数。
+   * <p>雪碧图中小图的列数。</p>
    */
   ColumnCount?: number
   /**
-   * 填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：
-<li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li>
-<li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>
-默认值：black 。
+   * <p>填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：</p><li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li><li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>默认值：black 。
    */
   FillType?: string
   /**
-   * 模板描述信息，长度限制：256 个字符。
+   * <p>模板描述信息，长度限制：256 个字符。</p>
    */
   Comment?: string
   /**
-   * 图片格式，取值可以为 jpg、png、webp。
+   * <p>图片格式，取值可以为 jpg、png、webp。</p>
    */
   Format?: string
 }
@@ -22727,64 +22440,62 @@ export interface ModifySnapshotByTimeOffsetTemplateRequest {
  */
 export interface WorkflowInfo {
   /**
-   * 工作流 ID。
+   * <p>工作流 ID。</p>
    */
   WorkflowId?: number
   /**
-   * 工作流名称。
+   * <p>工作流名称。</p>
    */
   WorkflowName?: string
   /**
-   * 工作流状态，取值范围：
-<li>Enabled：已启用，</li>
-<li>Disabled：已禁用。</li>
+   * <p>工作流状态，取值范围：</p><li>Enabled：已启用，</li><li>Disabled：已禁用。</li>
    */
   Status?: string
   /**
-   * 工作流绑定的输入规则，当上传视频命中该规则到该对象时即触发工作流。
+   * <p>工作流绑定的输入规则，当上传视频命中该规则到该对象时即触发工作流。</p>
    */
   Trigger?: WorkflowTrigger
   /**
-   * 媒体处理的文件输出存储位置。
+   * <p>媒体处理的文件输出存储位置。</p>
    */
   OutputStorage?: TaskOutputStorage
   /**
-   * 媒体处理类型任务参数。
+   * <p>媒体处理类型任务参数。</p>
    */
   MediaProcessTask?: MediaProcessTaskInput
   /**
-   * 视频内容审核类型任务参数。
+   * <p>视频内容审核类型任务参数。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AiContentReviewTask?: AiContentReviewTaskInput
   /**
-   * 视频内容分析类型任务参数。
+   * <p>视频内容分析类型任务参数。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AiAnalysisTask?: AiAnalysisTaskInput
   /**
-   * 视频内容识别类型任务参数。
+   * <p>视频内容识别类型任务参数。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AiRecognitionTask?: AiRecognitionTaskInput
   /**
-   * 任务的事件通知信息，不填代表不获取事件通知。
+   * <p>任务的事件通知信息，不填代表不获取事件通知。</p>
    */
   TaskNotifyConfig?: TaskNotifyConfig
   /**
-   * 任务流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。
+   * <p>任务流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
    */
   TaskPriority?: number
   /**
-   * 媒体处理生成的文件输出的目标目录，如`/movie/201907/`。
+   * <p>媒体处理生成的文件输出的目标目录，如<code>/movie/201907/</code>。</p>
    */
   OutputDir?: string
   /**
-   * 工作流创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+   * <p>工作流创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
    */
   CreateTime?: string
   /**
-   * 工作流最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+   * <p>工作流最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
    */
   UpdateTime?: string
 }
@@ -23094,7 +22805,7 @@ export interface VoiceInfo {
    */
   Category?: string
   /**
-   * <p>性别</p><p>枚举值：</p><ul><li>male： 男</li><li>famale： 女</li></ul>
+   * <p>性别</p><p>枚举值：</p><ul><li>male： 男</li><li>female： 女</li></ul>
    */
   Gender?: string
   /**
@@ -23136,11 +22847,11 @@ export interface VoiceInfo {
  */
 export interface DescribeSnapshotByTimeOffsetTemplatesResponse {
   /**
-   * 符合过滤条件的记录总数。
+   * <p>符合过滤条件的记录总数。</p>
    */
   TotalCount?: number
   /**
-   * 指定时间点截图模板详情列表。
+   * <p>指定时间点截图模板详情列表。</p>
    */
   SnapshotByTimeOffsetTemplateSet?: Array<SnapshotByTimeOffsetTemplate>
   /**
@@ -23252,67 +22963,47 @@ export interface SmartSubtitleTaskBatchOutput {
  */
 export interface SnapshotByTimeOffsetTemplate {
   /**
-   * 时间点截图模板唯一标识。
+   * <p>时间点截图模板唯一标识。</p>
    */
   Definition?: number
   /**
-   * 模板类型，取值范围：
-<li>Preset：系统预置模板；</li>
-<li>Custom：用户自定义模板。</li>
+   * <p>模板类型，取值范围：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
    */
   Type?: string
   /**
-   * 时间点截图模板名称。
+   * <p>时间点截图模板名称。</p>
    */
   Name?: string
   /**
-   * 模板描述信息。
+   * <p>模板描述信息。</p>
    */
   Comment?: string
   /**
-   * 截图宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-<li>当 Width、Height 均为 0，则分辨率同源；</li>
-<li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-<li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-<li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-默认值：0。
+   * <p>截图宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
    */
   Width?: number
   /**
-   * 截图高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-<li>当 Width、Height 均为 0，则分辨率同源；</li>
-<li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-<li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-<li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-默认值：0。
+   * <p>截图高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
    */
   Height?: number
   /**
-   * 分辨率自适应，可选值：
-<li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li>
-<li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>
-默认值：open。
+   * <p>分辨率自适应，可选值：</p><li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li><li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>默认值：open。
    */
   ResolutionAdaptive?: string
   /**
-   * 图片格式。
+   * <p>图片格式。</p>
    */
   Format?: string
   /**
-   * 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+   * <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
    */
   CreateTime?: string
   /**
-   * 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+   * <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
    */
   UpdateTime?: string
   /**
-   * 填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：
-<li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li>
-<li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>
-<li>black：留白，保持视频宽高比不变，边缘剩余部分使用白色填充。</li>
-<li>black：高斯模糊，保持视频宽高比不变，边缘剩余部分使用高斯模糊。</li>
-默认值：black 。
+   * <p>填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：</p><li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li><li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充；</li><li>white：留白，保持视频宽高比不变，边缘剩余部分使用白色填充；</li><li>gauss：高斯模糊，保持视频宽高比不变，边缘剩余部分使用高斯模糊。</li>默认值：black 。
    */
   FillType?: string
 }
@@ -23813,11 +23504,11 @@ export interface AiAnalysisTaskHorizontalToVerticalOutput {
  */
 export interface DescribeSmartEraseTemplatesResponse {
   /**
-   * 符合过滤条件的记录总数。
+   * <p>符合过滤条件的记录总数。</p>
    */
   TotalCount?: number
   /**
-   * 智能擦除模板详情列表。
+   * <p>智能擦除模板详情列表。</p>
    */
   SmartEraseTemplateSet?: Array<SmartEraseTemplateItem>
   /**
@@ -24446,7 +24137,7 @@ export interface SubtitleEmbedConfig {
    */
   CosInputInfo?: CosInputInfo
   /**
-   * <p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：(0,4096]。</li><li>百分百：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。</li></ul><p>不填且字幕文件无设置时，默认源视频高度的5%。</p>
+   * <p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：- 像素：Npx，N范围：(0,4096]。- 百分比：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。不填且字幕文件无设置时，默认源视频高度的5%。</p>
    */
   FontSize?: number
   /**
@@ -24462,7 +24153,7 @@ export interface SubtitleEmbedConfig {
    */
   FontAlpha?: number
   /**
-   * <p>字幕x轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[-4096,4096]。</li><li>百分百：N%，N范围：[-100,100]；例如10%表示字幕x坐标=10%*源视频宽度。</li></ul><p>默认值：0px。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+   * <p>字幕x轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：- 像素：Npx，N范围：[-4096,4096]。- 百分比：N%，N范围：[-100,100]；例如10%表示字幕x坐标=10%*源视频宽度。默认值：0px。注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
    */
   PosX?: number
   /**
@@ -24470,7 +24161,7 @@ export interface SubtitleEmbedConfig {
    */
   PosXUnit?: number
   /**
-   * <p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[0,4096]。</li><li>百分百：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%*源视频高度。</li></ul><p>默认值：源视频高度*4%。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+   * <p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：- 像素：Npx，N范围：[0,4096]。- 百分比：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%<em>源视频高度。默认值：源视频高度</em>4%。注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
    */
   PosY?: number
   /**
@@ -25451,11 +25142,11 @@ export interface RecognizeAudioSentence {
  */
 export interface ExecuteFunctionRequest {
   /**
-   * 调用后端接口名称。
+   * <p>调用后端接口名称。</p>
    */
   FunctionName: string
   /**
-   * 接口参数，具体参数格式调用时与后端协调。
+   * <p>接口参数，具体参数格式调用时与后端协调。</p>
    */
   FunctionArg: string
 }
@@ -25577,17 +25268,17 @@ export interface DescribeVideoDatabaseEntryTaskDetailResponse {
  */
 export interface SimpleAesDrm {
   /**
-   * 请求解密秘钥uri地址。
+   * <p>请求解密秘钥uri地址。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Uri: string
   /**
-   * 加密key(十六进制32字节字符串)。
+   * <p>加密key(十六进制32字节字符串)。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Key: string
   /**
-   * 加密初始化向量(十六进制32字节字符串)。
+   * <p>加密初始化向量(十六进制32字节字符串)。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Vector?: string
@@ -26404,22 +26095,19 @@ export interface ModifyStreamPackageLinearAssemblyChannelResponse {
  */
 export interface UserDefineOcrTextReviewTemplateInfoForUpdate {
   /**
-   * 用户自定文本审核任务开关，可选值：
-<li>ON：开启自定义文本审核任务；</li>
-<li>OFF：关闭自定义文本审核任务。</li>
+   * <p>用户自定义文本审核任务开关，可选值：</p><li>ON：开启自定义文本审核任务；</li><li>OFF：关闭自定义文本审核任务。</li>
    */
   Switch?: string
   /**
-   * 用户自定义文本过滤标签，审核结果包含选择的标签则返回结果，如果过滤标签为空，则审核结果全部返回。如果要使用标签过滤功能，添加自定义文本关键词素材时需要添加对应标签。
-标签个数最多 10 个，每个标签长度最多 16 个字符。
+   * <p>用户自定义文本过滤标签，审核结果包含选择的标签则返回结果，如果过滤标签为空，则审核结果全部返回。如果要使用标签过滤功能，添加自定义文本关键词素材时需要添加对应标签。<br>标签个数最多 10 个，每个标签长度最多 16 个字符。</p>
    */
   LabelSet?: Array<string>
   /**
-   * 判定涉嫌违规的分数阈值，当智能审核达到该分数以上，认为涉嫌违规。取值范围：0~100。
+   * <p>判定涉嫌违规的分数阈值，当智能审核达到该分数以上，认为涉嫌违规。取值范围：0~100。</p>
    */
   BlockConfidence?: number
   /**
-   * 判定需人工复核是否违规的分数阈值，当智能审核达到该分数以上，认为需人工复核。取值范围：0~100。
+   * <p>判定需人工复核是否违规的分数阈值，当智能审核达到该分数以上，认为需人工复核。取值范围：0~100。</p>
    */
   ReviewConfidence?: number
 }
@@ -27018,16 +26706,11 @@ export interface ModifySmartSubtitleTemplateRequest {
  */
 export interface AiAnalysisTaskInput {
   /**
-   * 视频内容分析模板 ID。
+   * <p>视频内容分析模板 ID。</p>
    */
   Definition: number
   /**
-   * 扩展参数，其值为序列化的 json字符串。
-注意：此参数为定制需求参数，参考如下：
-[智能檫除](https://cloud.tencent.com/document/product/862/101530)
-[智能拆条](https://cloud.tencent.com/document/product/862/112098)
-[高光集锦](https://cloud.tencent.com/document/product/862/107280)
-[智能横转竖](https://cloud.tencent.com/document/product/862/112112)
+   * <p>扩展参数，其值为序列化的 json字符串。<br>注意：此参数为定制需求参数，参考如下：<br><a href="https://cloud.tencent.com/document/product/862/101530">智能擦除</a><br><a href="https://cloud.tencent.com/document/product/862/112098">智能拆条</a><br><a href="https://cloud.tencent.com/document/product/862/107280">高光集锦</a><br><a href="https://cloud.tencent.com/document/product/862/112112">智能横转竖</a></p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ExtendedParameter?: string
@@ -27959,7 +27642,7 @@ export interface AiPosterSuiteConfig {
    */
   CustomVariables?: Array<CustomVariable>
   /**
-   * <p>模型名称。</p><p>枚举值：</p><ul><li>suite-1.0-flash： suite-1.0-flash</li></ul>
+   * <p>模型名称。</p><p>枚举值：</p><ul><li>suite-1.0-flash： suite-1.0-flash</li><li>suite-1.0-lite： suite-1.0-lite</li></ul>
    */
   Model?: string
 }
@@ -28935,7 +28618,7 @@ export interface FrameTagConfigureInfoForUpdate {
  */
 export interface CreateImageSpriteTemplateResponse {
   /**
-   * 雪碧图模板唯一标识。
+   * <p>雪碧图模板唯一标识。</p>
    */
   Definition?: number
   /**

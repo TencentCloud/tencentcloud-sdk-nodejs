@@ -480,6 +480,10 @@ export interface CreateEndpointRequest {
    */
   ModelId: string
   /**
+   * <p>服务类型。取值：TEXT_GENERATION（文本生成）、IMAGE_GENERATION（图片生成）、VIDEO_GENERATION（视频生成）。</p>
+   */
+  ServiceType: string
+  /**
    * <p>计费方式。取值：FREE（免费体验）、TOKEN（按 Token 计费）、TPM（TPM 保障）、COMPUTE_UNIT（按算力单元计费）。</p>
    */
   ChargeType: string
@@ -499,6 +503,36 @@ export interface CreateEndpointRequest {
    * <p>自定义推理服务 id</p>
    */
   EndpointId?: string
+}
+
+/**
+ * DescribeModelCapabilityList请求参数结构体
+ */
+export interface DescribeModelCapabilityListRequest {
+  /**
+   * <p>API 来源。取值：Model（模型广场）、ApiKey（推理服务）。默认值为 Model。</p>
+   */
+  Source?: string
+  /**
+   * <p>模型 ID，不传则查询所有能力，传入则查询指定模型的能力。可通过 DescribeModelList 接口获取。</p>
+   */
+  ModelId?: string
+  /**
+   * <p>返回数量，默认为 20，最大值为 100。</p>
+   */
+  Limit?: number
+  /**
+   * <p>偏移量，默认为 0。</p>
+   */
+  Offset?: number
+  /**
+   * <p>过滤条件列表。支持的过滤字段：CapabilityName。</p>
+   */
+  Filters?: Array<RequestFilter>
+  /**
+   * <p>排序条件列表。</p>
+   */
+  Sorts?: Array<RequestSort>
 }
 
 /**
@@ -643,6 +677,24 @@ export interface DescribeTokenPlanResponse {
    * 套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）
    */
   ProductType?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DescribeModelCapabilityList返回参数结构体
+ */
+export interface DescribeModelCapabilityListResponse {
+  /**
+   * <p>能力列表。</p>
+   */
+  CapabilitySet?: Array<ModelCapability>
+  /**
+   * <p>符合条件的能力总数。</p>
+   */
+  TotalCount?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -2641,6 +2693,28 @@ export interface ModelSiteRegion {
    * 该站点下可用的地域列表，遵循腾讯云标准地域编码（如 ap-guangzhou、ap-beijing、ap-singapore、na-siliconvalley 等）。为空数组时表示该站点无可用地域。
    */
   Regions?: Array<string>
+}
+
+/**
+ * 模型能力信息
+ */
+export interface ModelCapability {
+  /**
+   * <p>能力标识。</p><p>枚举值：</p><ul><li>DeepThink： 深度思考</li><li>StructOutput： 结构化输出</li><li>WebSearch： 联网搜索</li><li>FunctionCall： Function Calling</li><li>InputText： 文本输入</li><li>InputImage： 图片输入</li><li>InputVideo： 视频输入</li><li>InputAudio： 音频输入</li><li>Input3DModelFile： 3D模型文件输入</li><li>InputFile： 文件输入</li><li>OutputText： 文本输出</li><li>OutputImage： 图片输出</li><li>OutputVideo： 视频输出</li><li>OutputAudio： 音频输出</li><li>Output3DModelFile： 3D模型文件输出</li><li>CompletionsAPI： Completions API</li><li>AnthropicAPI： Anthropic API</li><li>ResponsesAPI： Response API</li></ul>
+   */
+  CapabilityName?: string
+  /**
+   * <p>能力值。</p><p>枚举值：</p><ul><li>true： 支持</li></ul>
+   */
+  CapabilityValue?: string
+  /**
+   * <p>能力显示名称。</p>
+   */
+  DisplayName?: string
+  /**
+   * <p>能力描述。</p>
+   */
+  Description?: string
 }
 
 /**

@@ -68,9 +68,29 @@ it("makers.v20261113.DescribeProjects", async function () {
     }
 })
 
+it("makers.v20261113.RevertDeployment", async function () {
+    try {
+       const data = await client.RevertDeployment({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("makers.v20261113.DescribeEnvironments", async function () {
     try {
        const data = await client.DescribeEnvironments({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.CancelDeployment", async function () {
+    try {
+       const data = await client.CancelDeployment({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -138,6 +158,16 @@ it("makers.v20261113.DescribeZoneCustomDomains", async function () {
     }
 })
 
+it("makers.v20261113.DeleteTokens", async function () {
+    try {
+       const data = await client.DeleteTokens({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("makers.v20261113.ModifyProject", async function () {
     try {
        const data = await client.ModifyProject({})
@@ -151,6 +181,16 @@ it("makers.v20261113.ModifyProject", async function () {
 it("makers.v20261113.CreateDeployment", async function () {
     try {
        const data = await client.CreateDeployment({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.CreateTenantToken", async function () {
+    try {
+       const data = await client.CreateTenantToken({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

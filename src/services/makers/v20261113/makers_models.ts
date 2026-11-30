@@ -30,6 +30,40 @@ export interface ProjectFilter {
 }
 
 /**
+ * RevertDeployment请求参数结构体
+ */
+export interface RevertDeploymentRequest {
+  /**
+   * <p>Makers 站点 ID</p>
+   */
+  ZoneId: string
+  /**
+   * <p>项目 ID</p>
+   */
+  ProjectId: string
+  /**
+   * <p>目标部署 ID。必须是 Env 为 Production、Status 为 Success 的部署</p>
+   */
+  DeploymentId: string
+}
+
+/**
+ * 项目部署地域
+ */
+export interface Regions {
+  /**
+   * <p>中国大陆地域</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Mainland?: Array<string>
+  /**
+   * <p>海外地域</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Overseas?: Array<string>
+}
+
+/**
  * 项目最近一次部署
  */
 export interface ProjectDeployment {
@@ -135,6 +169,47 @@ export interface DeleteProjectRequest {
    * <p>项目 ID</p>
    */
   ProjectId: string
+}
+
+/**
+ * 子 API Token
+ */
+export interface TenantTokenData {
+  /**
+   * <p>Token ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TokenId?: string
+  /**
+   * <p>Token 明文。沙箱里的 CLI 用它调 Token 网关</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Token?: string
+  /**
+   * <p>Token 名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Name?: string
+  /**
+   * <p>Token 类型，恒为 tenant</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Type?: string
+  /**
+   * <p>最近活跃时间，Unix 秒。从未使用时为空</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Active?: number
+  /**
+   * <p>过期时间，Unix 秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Expired?: number
+  /**
+   * <p>创建时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CreatedOn?: string
 }
 
 /**
@@ -367,24 +442,6 @@ export interface CustomDomainItem {
 }
 
 /**
- * DescribeCosTempToken请求参数结构体
- */
-export interface DescribeCosTempTokenRequest {
-  /**
-   * <p>Makers 站点 ID</p>
-   */
-  ZoneId: string
-  /**
-   * <p>项目名称。临时路径按它拼接</p>
-   */
-  ProjectName: string
-  /**
-   * <p>项目 ID。不传 ProjectName 时用来反查项目名</p>
-   */
-  ProjectId?: string
-}
-
-/**
  * BlockProject请求参数结构体
  */
 export interface BlockProjectRequest {
@@ -423,11 +480,11 @@ export interface DescribeEnvironmentsResponse {
 }
 
 /**
- * ModifyZoneCustomDomainEnv请求参数结构体
+ * CancelDeployment请求参数结构体
  */
-export interface ModifyZoneCustomDomainEnvRequest {
+export interface CancelDeploymentRequest {
   /**
-   * <p>站点 ID</p>
+   * <p>Makers 站点 ID</p>
    */
   ZoneId: string
   /**
@@ -435,13 +492,9 @@ export interface ModifyZoneCustomDomainEnvRequest {
    */
   ProjectId: string
   /**
-   * <p>域名</p>
+   * <p>部署 ID。只能取消 Pending 或 Process 状态的部署</p>
    */
-  Domain: string
-  /**
-   * <p>目标环境 slug</p>
-   */
-  Env: string
+  DeploymentId: string
 }
 
 /**
@@ -458,6 +511,21 @@ export interface DescribeProjectsResponse {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Projects?: Array<Project>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DeleteTokens返回参数结构体
+ */
+export interface DeleteTokensResponse {
+  /**
+   * <p>删除的 Token 数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DeleteCount?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -692,6 +760,28 @@ export interface Deployment {
 }
 
 /**
+ * CreateTenantToken请求参数结构体
+ */
+export interface CreateTenantTokenRequest {
+  /**
+   * <p>Makers 站点 ID</p>
+   */
+  ZoneId: string
+  /**
+   * <p>Token 名称，1 到 128 个字符</p>
+   */
+  Name: string
+  /**
+   * <p>租户 ID，最长 64 个字符。子 Token 只能访问用同一 TenantId 创建的项目</p>
+   */
+  TenantId: string
+  /**
+   * <p>有效期，从签发时起算</p><p>取值范围：[10, 315360000]</p><p>单位：秒</p>
+   */
+  Expired: number
+}
+
+/**
  * DeleteProjectCustomDomains返回参数结构体
  */
 export interface DeleteProjectCustomDomainsResponse {
@@ -717,21 +807,21 @@ export interface DescribeProjectEnvsResponse {
 }
 
 /**
- * DescribeDeploymentLog请求参数结构体
+ * DescribeCosTempToken请求参数结构体
  */
-export interface DescribeDeploymentLogRequest {
+export interface DescribeCosTempTokenRequest {
   /**
    * <p>Makers 站点 ID</p>
    */
   ZoneId: string
   /**
-   * <p>项目 ID</p>
+   * <p>项目名称。临时路径按它拼接</p>
    */
-  ProjectId: string
+  ProjectName: string
   /**
-   * <p>部署 ID</p>
+   * <p>项目 ID。不传 ProjectName 时用来反查项目名</p>
    */
-  DeploymentId: string
+  ProjectId?: string
 }
 
 /**
@@ -824,6 +914,10 @@ export interface ModifyProjectRequest {
    * <p>Node.js 版本</p>
    */
   NodeJsVersion?: string
+  /**
+   * <p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>
+   */
+  BuildMachine?: string
 }
 
 /**
@@ -1118,6 +1212,28 @@ export interface CreateZoneCustomDomainResponse {
 }
 
 /**
+ * ModifyZoneCustomDomainEnv请求参数结构体
+ */
+export interface ModifyZoneCustomDomainEnvRequest {
+  /**
+   * <p>站点 ID</p>
+   */
+  ZoneId: string
+  /**
+   * <p>项目 ID</p>
+   */
+  ProjectId: string
+  /**
+   * <p>域名</p>
+   */
+  Domain: string
+  /**
+   * <p>目标环境 slug</p>
+   */
+  Env: string
+}
+
+/**
  * DNS 归属校验记录
  */
 export interface DnsVerification {
@@ -1220,19 +1336,21 @@ export interface CreateDeploymentResponse {
 }
 
 /**
- * 项目部署地域
+ * DeleteTokens请求参数结构体
  */
-export interface Regions {
+export interface DeleteTokensRequest {
   /**
-   * <p>中国大陆地域</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>Makers 站点 ID</p>
    */
-  Mainland?: Array<string>
+  ZoneId: string
   /**
-   * <p>海外地域</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>要删除的 Token ID 列表</p>
    */
-  Overseas?: Array<string>
+  TokenIds?: Array<string>
+  /**
+   * <p>租户 ID。传了就作废该租户下的全部子 Token</p>
+   */
+  TenantId?: string
 }
 
 /**
@@ -1312,6 +1430,39 @@ export interface ZoneDomain {
 }
 
 /**
+ * DescribeDeploymentLog请求参数结构体
+ */
+export interface DescribeDeploymentLogRequest {
+  /**
+   * <p>Makers 站点 ID</p>
+   */
+  ZoneId: string
+  /**
+   * <p>项目 ID</p>
+   */
+  ProjectId: string
+  /**
+   * <p>部署 ID</p>
+   */
+  DeploymentId: string
+}
+
+/**
+ * CancelDeployment返回参数结构体
+ */
+export interface CancelDeploymentResponse {
+  /**
+   * <p>已取消的部署 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DeploymentId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * HSTS 配置
  */
 export interface HstsConfig {
@@ -1376,6 +1527,21 @@ export interface CreateZoneCustomDomainRequest {
 }
 
 /**
+ * RevertDeployment返回参数结构体
+ */
+export interface RevertDeploymentResponse {
+  /**
+   * <p>切换后的生产部署 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DeploymentId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeEnvironments请求参数结构体
  */
 export interface DescribeEnvironmentsRequest {
@@ -1387,6 +1553,36 @@ export interface DescribeEnvironmentsRequest {
    * <p>项目 ID</p>
    */
   ProjectId: string
+}
+
+/**
+ * CreateTenantToken返回参数结构体
+ */
+export interface CreateTenantTokenResponse {
+  /**
+   * <p>签发的子 Token</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TokenData?: TenantTokenData
+  /**
+   * <p>账号 AppId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AppId?: number
+  /**
+   * <p>主账号 Uin</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Uin?: string
+  /**
+   * <p>调用方子账号 Uin</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SubAccountUin?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -1544,4 +1740,8 @@ export interface CreateProjectRequest {
    * <p>Coding 项目 ID。Provider 为 Coding 时使用</p>
    */
   CodingProjectId?: number
+  /**
+   * <p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>
+   */
+  BuildMachine?: string
 }

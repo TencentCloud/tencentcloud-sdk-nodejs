@@ -488,6 +488,7 @@ import {
   UpdateEntityPermissionRsp,
   AssetTagVote,
   Catalog,
+  AnalysisAgentHealth,
   GetTablesRsp,
   CreateModelResponse,
   CreateAnalysisSpaceResponse,

@@ -20,45 +20,49 @@
  */
 export interface AddNodeResourceConfigRequest {
   /**
-   * 集群实例Id
+   * <p>集群实例Id</p>
    */
   InstanceId: string
   /**
-   * 节点类型 CORE TASK ROUTER
+   * <p>节点类型 CORE TASK ROUTER</p>
    */
   ResourceType: string
   /**
-   * 资源详情
+   * <p>资源详情</p>
    */
   ResourceConfig: Resource
   /**
-   * 付费模式
+   * <p>付费模式</p>
    */
   PayMode: number
   /**
-   * 是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置
+   * <p>是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置</p>
    */
   IsDefault?: string
   /**
-   * 地域ID
+   * <p>地域ID</p>
    */
   ZoneId?: number
   /**
-   * 添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数
+   * <p>添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数</p>
    */
   MultipleResourceConfig?: Array<Resource>
   /**
-   * 类型为ComputeResource和EMR以及默认，默认为EMR
+   * <p>类型为ComputeResource和EMR以及默认，默认为EMR</p>
    */
   ResourceBaseType?: string
   /**
-   * 计算资源id
+   * <p>计算资源id</p>
    */
   ComputeResourceId?: string
   /**
-   * 硬件类型
+   * <p>硬件类型</p>
    */
   HardwareResourceType?: string
+  /**
+   * <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+   */
+  NodeType?: string
 }
 
 /**
@@ -12919,6 +12923,10 @@ export interface InquiryPriceScaleOutInstanceRequest {
    * <p>节点组ID</p>
    */
   NodeGroupId?: string
+  /**
+   * <p>节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+   */
+  NodeType?: string
 }
 
 /**

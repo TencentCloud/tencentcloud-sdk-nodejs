@@ -24,14 +24,14 @@ import {
   CreateLifecycleDataTaskRequest,
   DescribeCfsPGroupsResponse,
   ModifyDataFlowResponse,
-  DescribeMountTargetsResponse,
+  CreateLifecycleDataTaskResponse,
   DescribeSnapshotOperationLogsRequest,
   CreateLifecyclePolicyDownloadTaskRequest,
   MigrationTaskInfo,
   StopLifecycleDataTaskRequest,
   FileSystemClient,
   AutoDeletePolicy,
-  CreateLifecycleDataTaskResponse,
+  CreateCfsFileSystemResponse,
   ApplyPathLifecyclePolicyRequest,
   CreateAutoDeletePolicyRequest,
   ModifyFileSystemAutoScaleUpRuleRequest,
@@ -48,16 +48,21 @@ import {
   DeleteDataRetrievalRequest,
   SignUpCfsServiceResponse,
   AutoSnapshotPolicyInfo,
+  UpdateFileSystemBandwidthLimitResponse,
+  DeleteAccessCertResponse,
   InputPermissionGroupRules,
   CreateLifecyclePolicyDownloadTaskResponse,
   DescribeCfsRulesRequest,
   UpdateCfsFileSystemNameRequest,
   DeleteCfsPGroupRequest,
+  DescribeAccessCertsRequest,
   DescribeLifecycleDataTaskResponse,
   UpdateCfsPGroupResponse,
-  UpdateFileSystemBandwidthLimitResponse,
+  DescribeCfsSnapshotsResponse,
+  BindAutoSnapshotPolicyRequest,
   DataRetrievalInfo,
   DescribeLifecyclePoliciesRequest,
+  UnbindAccessCertRequest,
   DeleteAutoSnapshotPolicyRequest,
   CreateLifecyclePolicyResponse,
   UpdateCfsRuleRequest,
@@ -66,6 +71,7 @@ import {
   DeleteUserQuotaRequest,
   DescribeAvailableZoneInfoResponse,
   DeleteCfsSnapshotResponse,
+  UpdateAccessCertResponse,
   DescribeCfsFileSystemClientsResponse,
   DoDirectoryOperationResponse,
   ModifyDataRetrievalResponse,
@@ -77,6 +83,7 @@ import {
   DataRetrievalTaskInfo,
   UpdateCfsRuleResponse,
   DeleteMigrationTaskResponse,
+  DescribeMountTargetsResponse,
   DescribeLifecycleDataTaskRequest,
   DescribeSnapshotOperationLogsResponse,
   ModifyAutoDeletePolicyRequest,
@@ -95,6 +102,7 @@ import {
   PGroup,
   SetUserQuotaRequest,
   CreateAutoSnapshotPolicyResponse,
+  DownloadAccessCertResponse,
   ModifyFileSystemAutoScaleUpRuleResponse,
   DataFlowInfo,
   AvailableType,
@@ -105,7 +113,7 @@ import {
   DescribeCfsFileSystemsResponse,
   CreateCfsRuleRequest,
   DeleteCfsFileSystemResponse,
-  CreateCfsFileSystemResponse,
+  CFSCerts,
   BucketInfo,
   DeleteDataFlowResponse,
   CreateAccessCertRequest,
@@ -115,9 +123,9 @@ import {
   OverrideCfsRulesResponse,
   FileSystemInfo,
   DescribeDataFlowRequest,
-  BindAutoSnapshotPolicyRequest,
+  BindAccessCertRequest,
   DescribeBucketListResponse,
-  MountInfo,
+  CFSCertBindFileSystems,
   UpdateCfsFileSystemNameResponse,
   DescribeCfsSnapshotOverviewResponse,
   AutoScaleUpRule,
@@ -125,7 +133,7 @@ import {
   DescribeCfsFileSystemClientsRequest,
   OverrideCfsRulesRequest,
   CreateDataRetrievalRequest,
-  DescribeCfsSnapshotsResponse,
+  AvailableProtoStatus,
   DescribeCfsFileSystemsRequest,
   AvailableRegion,
   CreateCfsFileSystemRequest,
@@ -147,16 +155,20 @@ import {
   DeleteDataRetrievalResponse,
   DescribeCfsRulesResponse,
   UpdateCfsFileSystemPGroupResponse,
+  BindAccessCertResponse,
   UpdateAutoSnapshotPolicyResponse,
   FileSystemByPolicy,
   SnapshotOperateLog,
   SnapshotInfo,
-  AvailableProtoStatus,
+  MountInfo,
   BindAutoSnapshotPolicyResponse,
   UpdateCfsFileSystemPGroupRequest,
+  DescribeAccessCertsResponse,
   CreateMigrationTaskResponse,
   DeleteAutoSnapshotPolicyResponse,
+  DownloadAccessCertRequest,
   DeleteCfsRuleResponse,
+  UpdateAccessCertRequest,
   UpdateCfsSnapshotAttributeResponse,
   UpdateCfsPGroupRequest,
   DeleteDataFlowRequest,
@@ -170,6 +182,7 @@ import {
   ModifyLifecyclePolicyRequest,
   DeleteLifecyclePolicyRequest,
   TieringDetailInfo,
+  UnbindAccessCertResponse,
   CreateLifecyclePolicyRequest,
   PGroupInfo,
   CreateCfsRuleResponse,
@@ -178,6 +191,7 @@ import {
   StopMigrationTaskRequest,
   DeleteAutoDeletePolicyRequest,
   DescribeAutoSnapshotPoliciesResponse,
+  DeleteAccessCertRequest,
   ModifyDataFlowRequest,
   DescribeCfsSnapshotOverviewRequest,
   UnbindAutoSnapshotPolicyResponse,
@@ -226,6 +240,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeCfsRulesResponse) => void
   ): Promise<DescribeCfsRulesResponse> {
     return this.request("DescribeCfsRules", req, cb)
+  }
+
+  /**
+   * 删除访问凭证
+   */
+  async DeleteAccessCert(
+    req: DeleteAccessCertRequest,
+    cb?: (error: string, rep: DeleteAccessCertResponse) => void
+  ): Promise<DeleteAccessCertResponse> {
+    return this.request("DeleteAccessCert", req, cb)
   }
 
   /**
@@ -433,13 +457,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 创建数据检索
+   * 删除数据流动
    */
-  async CreateDataRetrieval(
-    req: CreateDataRetrievalRequest,
-    cb?: (error: string, rep: CreateDataRetrievalResponse) => void
-  ): Promise<CreateDataRetrievalResponse> {
-    return this.request("CreateDataRetrieval", req, cb)
+  async DeleteDataFlow(
+    req: DeleteDataFlowRequest,
+    cb?: (error: string, rep: DeleteDataFlowResponse) => void
+  ): Promise<DeleteDataFlowResponse> {
+    return this.request("DeleteDataFlow", req, cb)
   }
 
   /**
@@ -513,6 +537,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 下载访问凭证
+   */
+  async DownloadAccessCert(
+    req: DownloadAccessCertRequest,
+    cb?: (error: string, rep: DownloadAccessCertResponse) => void
+  ): Promise<DownloadAccessCertResponse> {
+    return this.request("DownloadAccessCert", req, cb)
+  }
+
+  /**
    * 创建文件存储生命周期策略
    */
   async CreateLifecyclePolicy(
@@ -520,6 +554,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CreateLifecyclePolicyResponse) => void
   ): Promise<CreateLifecyclePolicyResponse> {
     return this.request("CreateLifecyclePolicy", req, cb)
+  }
+
+  /**
+   * 绑定访问凭证
+   */
+  async BindAccessCert(
+    req: BindAccessCertRequest,
+    cb?: (error: string, rep: BindAccessCertResponse) => void
+  ): Promise<BindAccessCertResponse> {
+    return this.request("BindAccessCert", req, cb)
   }
 
   /**
@@ -560,6 +604,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: ModifyDataRetrievalResponse) => void
   ): Promise<ModifyDataRetrievalResponse> {
     return this.request("ModifyDataRetrieval", req, cb)
+  }
+
+  /**
+   * 更新访问凭证描述信息
+   */
+  async UpdateAccessCert(
+    req: UpdateAccessCertRequest,
+    cb?: (error: string, rep: UpdateAccessCertResponse) => void
+  ): Promise<UpdateAccessCertResponse> {
+    return this.request("UpdateAccessCert", req, cb)
   }
 
   /**
@@ -610,6 +664,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DeleteUserQuotaResponse) => void
   ): Promise<DeleteUserQuotaResponse> {
     return this.request("DeleteUserQuota", req, cb)
+  }
+
+  /**
+   * 查询访问凭证列表
+   */
+  async DescribeAccessCerts(
+    req: DescribeAccessCertsRequest,
+    cb?: (error: string, rep: DescribeAccessCertsResponse) => void
+  ): Promise<DescribeAccessCertsResponse> {
+    return this.request("DescribeAccessCerts", req, cb)
   }
 
   /**
@@ -703,13 +767,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 删除数据流动
+   * 创建数据检索
    */
-  async DeleteDataFlow(
-    req: DeleteDataFlowRequest,
-    cb?: (error: string, rep: DeleteDataFlowResponse) => void
-  ): Promise<DeleteDataFlowResponse> {
-    return this.request("DeleteDataFlow", req, cb)
+  async CreateDataRetrieval(
+    req: CreateDataRetrievalRequest,
+    cb?: (error: string, rep: CreateDataRetrievalResponse) => void
+  ): Promise<CreateDataRetrievalResponse> {
+    return this.request("CreateDataRetrieval", req, cb)
   }
 
   /**
@@ -814,6 +878,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeSnapshotOperationLogsResponse) => void
   ): Promise<DescribeSnapshotOperationLogsResponse> {
     return this.request("DescribeSnapshotOperationLogs", req, cb)
+  }
+
+  /**
+   * 解绑访问凭证
+   */
+  async UnbindAccessCert(
+    req: UnbindAccessCertRequest,
+    cb?: (error: string, rep: UnbindAccessCertResponse) => void
+  ): Promise<UnbindAccessCertResponse> {
+    return this.request("UnbindAccessCert", req, cb)
   }
 
   /**

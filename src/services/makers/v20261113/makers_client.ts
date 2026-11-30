@@ -19,20 +19,23 @@ import { AbstractClient } from "../../../common/abstract_client"
 import { ClientConfig } from "../../../common/interface"
 import {
   ProjectFilter,
+  RevertDeploymentRequest,
+  Regions,
   ProjectDeployment,
   DeleteProjectCustomDomainsRequest,
   DeleteProjectRequest,
+  TenantTokenData,
   CreateDeploymentRequest,
   DescribeDeploymentsRequest,
   Environment,
   DescribeProjectsRequest,
   CosCredentials,
   CustomDomainItem,
-  DescribeCosTempTokenRequest,
   BlockProjectRequest,
   DescribeEnvironmentsResponse,
-  ModifyZoneCustomDomainEnvRequest,
+  CancelDeploymentRequest,
   DescribeProjectsResponse,
+  DeleteTokensResponse,
   OwnershipVerification,
   ModifyProjectEnvsRequest,
   CustomDomainInput,
@@ -42,9 +45,10 @@ import {
   NsVerification,
   FileVerification,
   Deployment,
+  CreateTenantTokenRequest,
   DeleteProjectCustomDomainsResponse,
   DescribeProjectEnvsResponse,
-  DescribeDeploymentLogRequest,
+  DescribeCosTempTokenRequest,
   DescribeDeploymentLogResponse,
   SwitchConfig,
   DescribeZoneCustomDomainsResponse,
@@ -56,18 +60,23 @@ import {
   Project,
   CreateProjectResponse,
   CreateZoneCustomDomainResponse,
+  ModifyZoneCustomDomainEnvRequest,
   DnsVerification,
   DeleteProjectResponse,
   DescribeDeploymentsResponse,
   DescribeZoneCustomDomainsRequest,
   DescribeProjectEnvsRequest,
   CreateDeploymentResponse,
-  Regions,
+  DeleteTokensRequest,
   ZoneDomain,
+  DescribeDeploymentLogRequest,
+  CancelDeploymentResponse,
   HstsConfig,
   ProjectEnvVar,
   CreateZoneCustomDomainRequest,
+  RevertDeploymentResponse,
   DescribeEnvironmentsRequest,
+  CreateTenantTokenResponse,
   ForceRedirectConfig,
   ModifyProjectEnvsResponse,
   EnvVar,
@@ -135,6 +144,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 把生产环境切到指定的历史部署：预设域名和 Production 自定义域名指向它，并设为当前生产版本。只能切到 Env 为 Production 且 Status 为 Success 的部署，否则返回 ResourceNotFound。
+   */
+  async RevertDeployment(
+    req: RevertDeploymentRequest,
+    cb?: (error: string, rep: RevertDeploymentResponse) => void
+  ): Promise<RevertDeploymentResponse> {
+    return this.request("RevertDeployment", req, cb)
+  }
+
+  /**
    * 查询项目下的环境，含内置 Production、Preview 和自定义环境。
    */
   async DescribeEnvironments(
@@ -142,6 +161,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeEnvironmentsResponse) => void
   ): Promise<DescribeEnvironmentsResponse> {
     return this.request("DescribeEnvironments", req, cb)
+  }
+
+  /**
+   * 取消 Pending 或 Process 状态的部署。
+   */
+  async CancelDeployment(
+    req: CancelDeploymentRequest,
+    cb?: (error: string, rep: CancelDeploymentResponse) => void
+  ): Promise<CancelDeploymentResponse> {
+    return this.request("CancelDeployment", req, cb)
   }
 
   /**
@@ -205,6 +234,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 按 TokenId 删除 API Token，或按 TenantId 作废该租户下的全部子 Token。TokenIds、TenantId 至少传一个。没有匹配的 Token 时返回 FailedOperation。
+   */
+  async DeleteTokens(
+    req: DeleteTokensRequest,
+    cb?: (error: string, rep: DeleteTokensResponse) => void
+  ): Promise<DeleteTokensResponse> {
+    return this.request("DeleteTokens", req, cb)
+  }
+
+  /**
    * 修改项目名称和构建配置。未传的字段保持原值。
    */
   async ModifyProject(
@@ -222,6 +261,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CreateDeploymentResponse) => void
   ): Promise<CreateDeploymentResponse> {
     return this.request("CreateDeployment", req, cb)
+  }
+
+  /**
+   * 为租户签发子 API Token（Type 为 tenant）。子 Token 只能访问 TenantId 相同的项目。同一租户只有一个子 Token，再次签发会按新的 Expired 续期并返回同一个 Token。可用 DeleteTokens 接口按 TenantId 删除。
+   */
+  async CreateTenantToken(
+    req: CreateTenantTokenRequest,
+    cb?: (error: string, rep: CreateTenantTokenResponse) => void
+  ): Promise<CreateTenantTokenResponse> {
+    return this.request("CreateTenantToken", req, cb)
   }
 
   /**

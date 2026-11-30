@@ -3275,7 +3275,7 @@ export interface CreateIntegrationSubOrganizationActiveRecordRequest {
  */
 export interface CreateFileConvertTaskResponse {
   /**
-   * <p>接口返回的文件转换任务Id，可以调用接口<a href="https://qian.tencent.com/developers/companyApis/templatesAndFiles/GetTaskResultApi" target="_blank">查询转换任务状态</a>获取转换任务的状态和转换后的文件资源Id。</p>
+   * <p>接口返回的文件转换任务Id，可以调用接口<a href="https://qian.tencent.com/developers/companyApis/templatesAndFiles/DescribeFileConvertTask" target="_blank">查询转换任务状态</a>，获取转换任务的状态和转换后的文件资源Id。</p>
    */
   TaskId?: string
   /**
@@ -8887,17 +8887,15 @@ export interface CreateFlowGroupByFilesRequest {
  */
 export interface RemindFlowRecords {
   /**
-   * 合同流程是否可以催办：
-true - 可以，false - 不可以。
-若无法催办，将返回RemindMessage以解释原因。
+   * <p>合同流程是否可以催办：<br>true - 可以，false - 不可以。<br>若无法催办，将返回RemindMessage以解释原因。</p>
    */
   CanRemind?: boolean
   /**
-   * 合同流程ID，为32位字符串。
+   * <p>合同流程ID，为32位字符串。</p>
    */
   FlowId?: string
   /**
-   * 在合同流程无法催办的情况下，系统将返回RemindMessage以阐述原因。
+   * <p>在合同流程无法催办的情况下，系统将返回RemindMessage以阐述原因。</p>
    */
   RemindMessage?: string
 }
