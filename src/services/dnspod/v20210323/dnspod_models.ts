@@ -2943,7 +2943,7 @@ export interface CreateSubdomainValidateTXTValueResponse {
    */
   Domain?: string
   /**
-   * <p>需要添加 TXT 记录的主机记录。</p>
+   * <p>需要添加 TXT 记录的主机记录。</p><p>新增规范参数，建议优先使用SubDomain参数</p>
    * @deprecated
    */
   Subdomain?: string
@@ -2963,6 +2963,10 @@ export interface CreateSubdomainValidateTXTValueResponse {
    * <p>需要添加 TXT 记录的主机记录。</p><p>新增规范参数，建议优先使用SubDomain参数</p>
    */
   SubDomain?: string
+  /**
+   * <p>TXT 记录到期时间</p><p>参数格式：时间格式：Y-m-d H:i</p>
+   */
+  ExpireTime?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */

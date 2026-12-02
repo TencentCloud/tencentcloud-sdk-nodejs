@@ -262,25 +262,25 @@ export interface TalkEventCallbackConfig {
  */
 export interface DeviceActiveResult {
   /**
-   * 模板ID
+   * <p>模板ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
    * @deprecated
    */
   ModelId?: string
   /**
-   * SN信息
+   * <p>SN信息</p>
    */
   Sn?: string
   /**
-   * 设备激活状态，0：激活成功；50011：系统错误；50012：产品不存在；50013：设备不存在；50014：产品无权限；50015：不是音视频产品；50016：SN格式错误；50017：激活码类型错误；50018：激活次数限频；50019：激活码不足；50020：SN已暂停；
+   * <p>设备激活结果（错误码）</p><p>枚举值：</p><ul><li>0： 激活成功</li><li>50011： 系统错误</li><li>50012： 产品不存在</li><li>50013： 设备不存在</li><li>50014： 产品无权限</li><li>50015： 不是音视频产品</li><li>50016： SN格式错误</li><li>50017： 激活码类型错误</li><li>50018： 激活次数限频</li><li>50019： 激活码不足</li><li>50020： SN已暂停</li></ul>
    */
   ErrCode?: number
   /**
-   * 错误信息
+   * <p>错误信息</p>
    */
   ErrMessage?: string
   /**
-   * 过期时间
+   * <p>过期时间</p>
    */
   ExpireTime?: number
 }
@@ -1682,16 +1682,16 @@ export interface ActivateTWeTalkResponse {
  */
 export interface ActivateTWeCallLicenseResponse {
   /**
-   * 设备激活返回数据
+   * <p>设备激活返回数据</p>
    * @deprecated
    */
   DeviceList?: Array<DeviceActiveResult>
   /**
-   * 设备激活失败返回数据
+   * <p>设备激活失败返回数据</p>
    */
   FailureList?: Array<DeviceActiveResult>
   /**
-   * 设备激活成功返回数据
+   * <p>设备激活成功返回数据</p>
    */
   SuccessList?: Array<DeviceActiveResult>
   /**
@@ -13100,16 +13100,16 @@ export interface DeleteFenceBindResponse {
  */
 export interface ActivateTWeCallLicenseRequest {
   /**
-   * TWecall类型：0-体验套餐；1-基础版；3-高级版；
+   * <p>微信通话(TWeCall)激活码规格：0-体验套餐；1-基础版；3-高级版；5-纯音频</p><p>枚举值：</p><ul><li>0： 体验套餐</li><li>1： 基础版</li><li>2： 高级版</li><li>5： 纯音频</li></ul>
    */
   PkgType: number
   /**
-   * 参数已弃用，不用传参
+   * <p>参数已弃用，不用传参</p>
    * @deprecated
    */
   MiniProgramAppId?: string
   /**
-   * 设备列表
+   * <p>待激活的微信通话服务设备列表。每一个Sn必须是在平台创建的产品ID_设备名称的组合</p>
    */
   DeviceList?: Array<TWeCallInfo>
 }

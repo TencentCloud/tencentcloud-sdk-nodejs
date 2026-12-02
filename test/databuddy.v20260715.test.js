@@ -298,6 +298,16 @@ it("databuddy.v20260715.ListWorkflowRuns", async function () {
     }
 })
 
+it("databuddy.v20260715.DisableSemanticModel", async function () {
+    try {
+       const data = await client.DisableSemanticModel({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("databuddy.v20260715.GrantEntityPermission", async function () {
     try {
        const data = await client.GrantEntityPermission({})
@@ -418,9 +428,19 @@ it("databuddy.v20260715.CreateModelVersion", async function () {
     }
 })
 
-it("databuddy.v20260715.UpdateWorkspaceUsersRoles", async function () {
+it("databuddy.v20260715.GetSemanticModel", async function () {
     try {
-       const data = await client.UpdateWorkspaceUsersRoles({})
+       const data = await client.GetSemanticModel({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.ListSemanticModels", async function () {
+    try {
+       const data = await client.ListSemanticModels({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -431,6 +451,16 @@ it("databuddy.v20260715.UpdateWorkspaceUsersRoles", async function () {
 it("databuddy.v20260715.DeleteModel", async function () {
     try {
        const data = await client.DeleteModel({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.UpdateWorkspaceUsersRoles", async function () {
+    try {
+       const data = await client.UpdateWorkspaceUsersRoles({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -571,6 +601,16 @@ it("databuddy.v20260715.GetLocation", async function () {
 it("databuddy.v20260715.CreateAnalysisSpace", async function () {
     try {
        const data = await client.CreateAnalysisSpace({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.EnableSemanticModel", async function () {
+    try {
+       const data = await client.EnableSemanticModel({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -781,6 +821,16 @@ it("databuddy.v20260715.DeleteLocation", async function () {
 it("databuddy.v20260715.UnbindWorkflowBundle", async function () {
     try {
        const data = await client.UnbindWorkflowBundle({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.ExportSemanticModel", async function () {
+    try {
+       const data = await client.ExportSemanticModel({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1361,6 +1411,16 @@ it("databuddy.v20260715.PublishQuery", async function () {
 it("databuddy.v20260715.GetTable", async function () {
     try {
        const data = await client.GetTable({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.DeleteSemanticModel", async function () {
+    try {
+       const data = await client.DeleteSemanticModel({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

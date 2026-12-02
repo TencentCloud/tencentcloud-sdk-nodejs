@@ -11092,6 +11092,10 @@ export interface AfterPayInstanceInfo {
    * <p>标签结构体</p>
    */
   TagInfos?: Array<TagInfo>
+  /**
+   * <p>RCE QPS扩展包</p>
+   */
+  RCEExtendPkg?: RCEExtendPkg
 }
 
 /**

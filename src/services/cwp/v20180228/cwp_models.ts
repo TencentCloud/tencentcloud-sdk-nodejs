@@ -4778,6 +4778,10 @@ export interface HostLoginList {
    * <p>最近登录历史</p>
    */
   RecentLoginList?: Array<RecentLoginItem>
+  /**
+   * <p>机器类型</p>
+   */
+  MachineType?: string
 }
 
 /**
@@ -31836,129 +31840,121 @@ export interface UpdateMachineTagsResponse {
  */
 export interface BruteAttackInfo {
   /**
-   * 唯一Id
+   * <p>唯一Id</p>
    */
   Id?: number
   /**
-   * 主机安全客户端唯一标识UUID
+   * <p>主机安全客户端唯一标识UUID</p>
    */
   Uuid?: string
   /**
-   * 主机ip
+   * <p>主机ip</p>
    */
   MachineIp?: string
   /**
-   * 主机名
+   * <p>主机名</p>
    */
   MachineName?: string
   /**
-   * 用户名
+   * <p>用户名</p>
    */
   UserName?: string
   /**
-   * 来源ip
+   * <p>来源ip</p>
    */
   SrcIp?: string
   /**
-   * SUCCESS：破解成功；FAILED：破解失败
+   * <p>SUCCESS：破解成功；FAILED：破解失败</p>
    */
   Status?: string
   /**
-   * 国家id
+   * <p>国家id</p>
    */
   Country?: number
   /**
-   * 城市id
+   * <p>城市id</p>
    */
   City?: number
   /**
-   * 省份id
+   * <p>省份id</p>
    */
   Province?: number
   /**
-   * 创建时间
+   * <p>创建时间</p>
    */
   CreateTime?: string
   /**
-   * 0 -不阻断(客户端版本不支持)
-1 -已阻断
-2 -阻断失败(程序异常)
-3 -不阻断(内网不阻断)
-4 -可用区不支持阻断
-10-阻断中
-81-不阻断(未开启阻断)
-82-不阻断(非专业版)
-83-不阻断(已加白名单)
-86-不阻断(系统白名单)
-87-不阻断(客户端离线)
-88-不阻断(来源Ip归属相同客户)
-89-不阻断(ipv6不支持阻断)
+   * <p>0 -未阻断(客户端版本过低或阻断尝试下发中（10秒内会更新阻断状态）。)<br>1 -阻断(本次已完成。)<br>2 -阻断失败(服务暂不可用，本次未成功阻断。)<br>3 -不阻断(来源 IP 为内网 IP，为降低误拦本次未阻断。)<br>4 -不阻断(可用区不支持阻断)<br>10-阻断中<br>81-不阻断(未开启自动阻断。)<br>82-不阻断(主机防护版本不支持阻断。)<br>83-不阻断(来源 IP 命中用户白名单。)<br>86-不阻断(来源 IP 命中智能过白（威胁情报白名单），为降低误拦本次未阻断。)<br>87-不阻断(客户端离线，无法下发阻断。)<br>88-不阻断(来源 IP 命中智能过白（归属于本账号下的公网IP），为降低误拦本次未阻断。)<br>89-不阻断(来源 IP 为 IPv6，暂不支持阻断。)<br>90-不阻断(来源 IP 命中智能过白（影响客户广度较低），为降低误拦本次未阻断。)</p>
    */
   BanStatus?: number
   /**
-   * 事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件
+   * <p>事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件</p>
    */
   EventType?: number
   /**
-   * 发生次数
+   * <p>发生次数</p>
    */
   Count?: number
   /**
-   * 机器UUID
+   * <p>机器UUID</p>
    */
   Quuid?: string
   /**
-   * 是否为专业版（true/false）
+   * <p>是否为专业版（true/false）</p>
    */
   IsProVersion?: boolean
   /**
-   * 被攻击的服务的用户名
+   * <p>被攻击的服务的用户名</p>
    */
   Protocol?: string
   /**
-   * 端口
+   * <p>端口</p>
    */
   Port?: number
   /**
-   * 最近攻击时间
+   * <p>最近攻击时间</p>
    */
   ModifyTime?: string
   /**
-   * 实例ID
+   * <p>实例ID</p>
    */
   InstanceId?: string
   /**
-   * 0：待处理，1：忽略，5：已处理，6：加入白名单
+   * <p>0：待处理，1：忽略，5：已处理，6：加入白名单</p>
    */
   DataStatus?: number
   /**
-   * 附加信息
+   * <p>附加信息</p>
    */
   MachineExtraInfo?: MachineExtraInfo
   /**
-   * 地理位置中文名
+   * <p>地理位置中文名</p>
    */
   Location?: string
   /**
-   * 威胁等级：0低危，1中危，2高危
+   * <p>威胁等级：0低危，1中危，2高危</p>
    */
   RiskLevel?: number
   /**
-   * 事件来源：0--阻断规则，1--威胁情报
+   * <p>事件来源：0--阻断规则，1--威胁情报</p>
    */
   DataFrom?: number
   /**
-   * 破解状态说明
+   * <p>破解状态说明</p>
    */
   AttackStatusDesc?: string
   /**
-   * 阻断过期时间（仅阻断中事件有效）
+   * <p>阻断过期时间（仅阻断中事件有效）</p>
    */
   BanExpiredTime?: string
   /**
-   * IP分析
+   * <p>IP分析</p>
    */
   IPAnalyse?: IPAnalyse
+  /**
+   * <p>机器类型</p>
+   */
+  MachineType?: string
 }
 
 /**

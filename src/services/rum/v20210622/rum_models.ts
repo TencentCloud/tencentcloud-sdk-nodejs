@@ -3283,6 +3283,11 @@ export interface ExplorationEventItem {
    */
   NormalizedPageUrl?: string
   /**
+   * <p>来源页 URL；无来源页时省略</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Referrer?: string
+  /**
    * <p>页面标题</p>
    */
   PageTitle?: string

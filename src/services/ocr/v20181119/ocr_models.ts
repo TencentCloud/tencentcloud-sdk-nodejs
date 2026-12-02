@@ -2467,7 +2467,7 @@ export interface SubmitQuestionSplitJobRequest {
  */
 export interface QuestionSplitOCRResponse {
   /**
-   * 检测到的文本信息
+   * <p>检测到的文本信息</p>
    */
   QuestionInfo?: Array<QuestionInfo>
   /**
@@ -6158,7 +6158,7 @@ export interface SubmitMarkEssayAgentJobRequest {
    */
   QuestionConfigMap?: string
   /**
-   * <p>agent支持的类型枚举,不同类型输出结果不一样，默认为0</p><p>0:表示中英文作文批改Agent</p><p>1:表示教辅试卷题库拆录Agent(支持拆录含解析与答案的教辅（解析、答案可与正文分置首尾，或与试题混排）、多页成套标准答案试卷及带有手写批注痕迹的试题)</p>
+   * <p>agent支持的类型枚举,不同类型输出结果不一样，默认为0</p><p>0:表示中英文作文批改Agent</p><p>1:表示教辅试卷题库拆录Agent(支持拆录含解析与答案的教辅（解析、答案可与正文分置首尾，或与试题混排）、多页成套标准答案试卷及带有手写批注痕迹的试题)</p><p>2:表示教辅试卷题库拆录Agent(带坐标版)，在AgentType=1基础上支持返回每页图片、题目坐标、插图坐标、选择题选项拆分</p>
    */
   AgentType?: number
   /**
@@ -8584,36 +8584,37 @@ export interface PassInvoiceInfo {
  */
 export interface QuestionSplitOCRRequest {
   /**
-   * 图片/PDF的 Url 地址。要求图片经Base64编码后不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。
+   * <p>图片/PDF的 Url 地址。要求图片经Base64编码后不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。</p>
    */
   ImageUrl?: string
   /**
-   * 图片/PDF的 Base64 值。要求Base64不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。
+   * <p>图片/PDF的 Base64 值。要求Base64不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。</p>
    */
   ImageBase64?: string
   /**
-   * 是否开启PDF识别，默认值为false，开启后可同时支持图片和PDF的识别。
+   * <p>是否开启PDF识别，默认值为false，开启后可同时支持图片和PDF的识别。</p>
    */
   IsPdf?: boolean
   /**
-   * 需要识别的PDF页面的对应页码，仅支持PDF单页识别，当上传文件为PDF且IsPdf参数值为true时有效，默认值为1。
+   * <p>需要识别的PDF页面的对应页码，仅支持PDF单页识别，当上传文件为PDF且IsPdf参数值为true时有效，默认值为1。</p>
    */
   PdfPageNumber?: number
   /**
-   * 是否开启切边增强和弯曲矫正,默认为false不开启
+   * <p>是否开启切边增强和弯曲矫正,默认为false不开启</p>
    */
   EnableImageCrop?: boolean
   /**
-   * 是否只返回检测框，默认false
+   * <p>是否只返回检测框，默认false</p>
    */
   EnableOnlyDetectBorder?: boolean
   /**
-   * false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)  
-true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）
-
-API默认false, demo默认使用的是true
+   * <p>false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)<br>true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）</p><p>API默认false, demo默认使用的是true</p>
    */
   UseNewModel?: boolean
+  /**
+   * <p>是否开启单题跨栏检测，默认false</p><p>true:开启，跨栏检测耗时更长（+10s）<br>false:关闭</p>
+   */
+  AllowCrossColumn?: boolean
 }
 
 /**

@@ -128,6 +128,11 @@ export interface NodeOverview {
    */
   InstanceId?: string
   /**
+   * 节点内网IP。
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PrivateIp?: string
+  /**
    * 节点所在可用区信息。
 注意：此字段可能返回 null，表示取不到有效值。
    */
@@ -137,6 +142,11 @@ export interface NodeOverview {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   NodeState?: string
+  /**
+   * 节点巡检健康态(集群一致性巡检落库核销, 独立于 NodeState 生命周期态)。<li>HEALTHY：健康。</li><li>ABNORMAL：异常。</li><li>UNKNOWN：未知(从未被巡检覆盖/新加入节点)。</li>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  HealthStatus?: string
   /**
    * 镜像ID。
 注意：此字段可能返回 null，表示取不到有效值。

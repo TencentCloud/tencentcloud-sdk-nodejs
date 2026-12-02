@@ -475,7 +475,7 @@ export interface CreateBatchVideoAnnotationJobRequest {
    */
   InputStorage: BatchS3SourceInfo
   /**
-   * <p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li></ul>
+   * <p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li><li>2： 粗标注</li></ul>
    */
   AnnotationType: number
   /**
@@ -1923,7 +1923,7 @@ export interface CreateCloudRecordingRequest {
  */
 export interface RetryAnnotationTaskRequest {
   /**
-   * <p>处理项 ID，仅超时（3）或异常（4）状态可重试</p>
+   * <p>处理项 ID</p><p>取值参考：</p><ul><li><a href="https://cloud.tencent.com/document/api/1584/137347">CreateVideoAnnotationJob</a></li><li><a href="https://cloud.tencent.com/document/api/1584/137348">CreateBatchVideoAnnotationJob</a></li></ul><p>仅超时（3）或异常（4）状态可重试</p>
    */
   TaskId: string
 }

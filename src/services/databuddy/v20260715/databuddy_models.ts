@@ -567,6 +567,20 @@ export interface GrantEntityPermissionRequest {
 }
 
 /**
+ * UpdateWorkspaceGroupsRoles返回参数结构体
+ */
+export interface UpdateWorkspaceGroupsRolesResponse {
+  /**
+   * 修改工作空间用户组角色是否成功
+   */
+  Data?: PlatformStatusRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DeleteWorkflow请求参数结构体
  */
 export interface DeleteWorkflowRequest {
@@ -680,6 +694,28 @@ export interface RerunWorkflowRunResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * Force级联下线时因无权限等原因被跳过下线的对象明细（design §3.6）
+ */
+export interface SemanticSkippedOfflineItem {
+  /**
+   * <p>对象类型：METRIC / MODEL / DIMENSION / ENTITY</p>
+   */
+  ItemType?: string
+  /**
+   * <p>对象ID</p>
+   */
+  ItemId?: number
+  /**
+   * <p>对象名称（label优先，name兜底），用于前端展示</p>
+   */
+  ItemName?: string
+  /**
+   * <p>跳过原因（如「当前用户没有该指标的Manage权限，已跳过下线」），面向前端提示的可读文案</p>
+   */
+  Reason?: string
 }
 
 /**
@@ -1940,37 +1976,21 @@ export interface Owner {
 }
 
 /**
- * ListAnalysisSpaces请求参数结构体
+ * ExportYaml响应
  */
-export interface ListAnalysisSpacesRequest {
+export interface ExportYamlRsp {
   /**
-   * <p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
+   * <p>YAML</p>
    */
-  WorkspaceId: string
+  YamlContent?: string
   /**
-   * <p>分析空间类型过滤，枚举值：1=普通空间（默认），2=临时分析空间；null/0 视为 1</p>
+   * <p>类型</p>
    */
-  SpaceType?: number
+  AssetType?: string
   /**
-   * <p>页码，从 1 开始；未传默认 1，显式传入必须大于等于 1。</p>
+   * <p>名称</p>
    */
-  PageNumber?: number
-  /**
-   * <p>每页数量；未传默认 10，显式传入必须在 10 到 200 之间。</p>
-   */
-  PageSize?: number
-  /**
-   * <p>名称关键字</p>
-   */
-  Keyword?: string
-  /**
-   * <p>分析空间id列表（通过listAnalysisSpace接口获取）</p>
-   */
-  AnalysisSpaceIds?: Array<string>
-  /**
-   * <p>起始更新时间，毫秒时间戳</p>
-   */
-  StartUpdateTime?: number
+  AssetName?: string
 }
 
 /**
@@ -2049,6 +2069,24 @@ export interface GetAnalysisSpaceResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * GetSemanticModel请求参数结构体
+ */
+export interface GetSemanticModelRequest {
+  /**
+   * <p>工作空间ID</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>模型ID，可通过ListSemanticModel接口获取</p>
+   */
+  Id?: string
+  /**
+   * <p>模型名称</p>
+   */
+  Name?: string
 }
 
 /**
@@ -2361,17 +2399,104 @@ export interface ListAnalysisSpacesResponse {
 }
 
 /**
- * UpdateWorkspaceGroupsRoles返回参数结构体
+ * 维度简要信息
  */
-export interface UpdateWorkspaceGroupsRolesResponse {
+export interface SimpleDimensionVO {
   /**
-   * 修改工作空间用户组角色是否成功
+   * <p>维度ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  Data?: PlatformStatusRsp
+  Id?: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>维度标识</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  RequestId?: string
+  Name?: string
+  /**
+   * <p>维度标签</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Label?: string
+  /**
+   * <p>维度类型: 0-普通维度 1-时间维度 2-字典维度</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Type?: number
+  /**
+   * <p>维度描述</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Description?: string
+  /**
+   * <p>维度字段名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ColName?: string
+  /**
+   * <p>维度参数JSON</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TypeParam?: DimensionTypeParamVO
+  /**
+   * <p>字典编码ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DictCodeId?: string
+  /**
+   * <p>来源ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SourceId?: string
+  /**
+   * <p>来源表信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Source?: SourceVO
+  /**
+   * <p>负责人ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  OwnerId?: string
+  /**
+   * <p>负责人名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Owner?: string
+  /**
+   * <p>更新时间（毫秒时间戳）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UpdateTime?: string
+  /**
+   * <p>逻辑视图ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LogicalViewId?: string
+  /**
+   * <p>逻辑视图名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LogicalViewName?: string
+  /**
+   * <p>来源类型: 0-数据表 1-逻辑视图</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SourceCategory?: number
+  /**
+   * <p>是否有该维度的查询权限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  HasColumnPermission?: boolean
+  /**
+   * 维度关联的全部来源字段（指标详情/模型详情的维度展示用），物理表和逻辑视图均支持多个、可混合
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SourceList?: Array<DimensionSourceVO>
+  /**
+   * 关联来源数量（= SourceList 长度，单来源维度为 1）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SourceCount?: number
 }
 
 /**
@@ -2438,6 +2563,117 @@ export interface UpdateTableRsp {
    * 更新后的表信息
    */
   Table?: TableInfo
+}
+
+/**
+ * 简要指标
+ */
+export interface SimpleMetricVO {
+  /**
+   * 指标ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Id?: string
+  /**
+   * 指标英文名
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Name?: string
+  /**
+   * 指标标签
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Label?: string
+  /**
+   * 指标业务口径
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Description?: string
+  /**
+   * 指标技术口径
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CalculateDescription?: string
+  /**
+   * 指标备注
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Note?: string
+  /**
+   * 指标等级: 0-未定义 1-T1 2-T2 3-T3
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MetricLevel?: number
+  /**
+   * 指标类型: 0-简单指标 1-派生指标 2-转化指标 3-比例指标 4-累积指标等
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Type?: number
+  /**
+   * 技术负责人ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DevelopOwnerId?: string
+  /**
+   * 技术负责人名称
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DevelopOwnerName?: string
+  /**
+   * 业务负责人ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BusinessOwnerId?: string
+  /**
+   * 业务负责人名称
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BusinessOwnerName?: string
+  /**
+   * 元数据状态: 3-草稿 1-已发布 2-已下线
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MetadataStatus?: number
+  /**
+   * 指标首字母索引
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Index?: string
+  /**
+   * 偏移窗口
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  OffsetWindow?: OffsetWindowVO
+  /**
+   * 指标过滤条件
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Filter?: string
+  /**
+   * 来源ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SourceId?: string
+  /**
+   * 依赖指标SourceId列表
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  RelatedSourceIdList?: Array<string>
+  /**
+   * <p>逻辑视图 ID（与 SourceId 二选一，SourceCategory=1 时有值）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LogicalViewId?: string
+  /**
+   * <p>来源类型：0-数据源表 1-逻辑视图</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SourceCategory?: number
+  /**
+   * <p>依赖的简单指标的 LogicalViewId 列表（仅衍生指标有值，与 RelatedSourceIdList 互补：衍生指标可同时依赖数据表指标和逻辑视图指标，前端需两个列表都读取才能拿到完整的依赖来源集合）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  RelatedLogicalViewIdList?: Array<string>
 }
 
 /**
@@ -2816,21 +3052,64 @@ export interface UpdateFolderRequest {
 }
 
 /**
- * SQL脚本存储信息
+ * 维度来源绑定。一个维度可关联多个表/逻辑视图字段，每条绑定描述该来源下的字段信息；物理表和逻辑视图均支持多个、可混合。多来源必须在同一个目录（catalog）下，数据源与目录来源统一取顶层 DimensionVO 对应字段
  */
-export interface QueryStorage {
+export interface DimensionSourceVO {
   /**
-   * <p>SQL脚本内容，Content 必须改传 base64</p>
+   * 绑定记录 ID
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  Content?: string
+  Id?: string
   /**
-   * <p>存储path</p>
+   * 来源类型：0-数据表 1-逻辑视图
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  StoragePath?: string
+  SourceCategory?: number
   /**
-   * <p>存储类型，参考 platform_business.Workspace.StorageType</p><p>枚举值：</p><ul><li>1： 读/写请求中携带文件内容</li><li>2： 存储是cos</li></ul>
+   * 来源表信息（SourceCategory=0 时有值），含库名/表名/catalog
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  StorageType?: number
+  Source?: SourceVO
+  /**
+   * 逻辑视图 ID（SourceCategory=1 时有值）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LogicalViewId?: string
+  /**
+   * 逻辑视图名称（SourceCategory=1 时有值）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LogicalViewName?: string
+  /**
+   * 该来源下的维度字段名（各来源的列名可以不同）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ColName?: string
+  /**
+   * 该来源下的字段类型
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ColType?: string
+  /**
+   * 该来源下的字段描述
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ColDesc?: string
+  /**
+   * 该来源下的虚拟字段表达式；非空即虚拟字段；多来源限定同一目录，数据源/目录来源见顶层 DimensionVO 对应字段
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Expression?: string
+  /**
+   * 该来源下是否分区字段
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PartitionCol?: boolean
+  /**
+   * 是否主绑定：字典取值来源、旧协议单值字段（ColName、Source）的取值来源；SourceList 中恰有一条为 true
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PrimaryBinding?: boolean
 }
 
 /**
@@ -3235,29 +3514,21 @@ export interface GetCatalogResponse {
 }
 
 /**
- * UpdateFunction请求参数结构体
+ * SQL脚本存储信息
  */
-export interface UpdateFunctionRequest {
+export interface QueryStorage {
   /**
-   * 数据目录名称，必填
+   * <p>SQL脚本内容，Content 必须改传 base64</p>
    */
-  CatalogName: string
+  Content?: string
   /**
-   * schema名称，必填
+   * <p>存储path</p>
    */
-  SchemaName: string
+  StoragePath?: string
   /**
-   * 函数名称，必填
+   * <p>存储类型，参考 platform_business.Workspace.StorageType</p><p>枚举值：</p><ul><li>1： 读/写请求中携带文件内容</li><li>2： 存储是cos</li></ul>
    */
-  FunctionName: string
-  /**
-   * 调用时所在workspace唯一id，必填
-   */
-  WorkspaceId: string
-  /**
-   * 新描述，可选，为空表示不修改注释
-   */
-  NewComment?: string
+  StorageType?: number
 }
 
 /**
@@ -3272,6 +3543,17 @@ export interface ListConsoleGroupsResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * GetSemanticModel响应V4
+ */
+export interface GetSemanticModelRsp {
+  /**
+   * 语义模型详情
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Model?: SemanticModelVO
 }
 
 /**
@@ -3347,6 +3629,20 @@ export interface DeleteLocationRequest {
   LocationName: string
   /**
    * 调用时所在workspace唯一id，必填
+   */
+  WorkspaceId: string
+}
+
+/**
+ * DisableSemanticModel请求参数结构体
+ */
+export interface DisableSemanticModelRequest {
+  /**
+   * <p>YAML</p>
+   */
+  YamlContent: string
+  /**
+   * <p>工作空间ID</p>
    */
   WorkspaceId: string
 }
@@ -4301,6 +4597,27 @@ export interface FeatureTableDetail {
 }
 
 /**
+ * 简要逻辑视图信息
+ */
+export interface SimpleLogicalViewVO {
+  /**
+   * <p>逻辑视图ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Id?: string
+  /**
+   * <p>逻辑视图名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Name?: string
+  /**
+   * <p>逻辑视图描述</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Description?: string
+}
+
+/**
  * DeleteScheduledTask返回参数结构体
  */
 export interface DeleteScheduledTaskResponse {
@@ -4539,6 +4856,82 @@ export interface ListWorkflowRunsRequest {
 }
 
 /**
+ * 字段信息
+ */
+export interface ColVO {
+  /**
+   * 字段名
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ColName?: string
+  /**
+   * 字段属性类型: 0-DIMENSION 1-MEASURE
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ColAttributeType?: number
+  /**
+   * 字段类型
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ColType?: string
+  /**
+   * 字段描述
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ColDesc?: string
+  /**
+   * 是否分区字段
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PartitionCol?: boolean
+  /**
+   * 字典表ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DictCodeId?: string
+  /**
+   * 字典表中文名
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DictCodeName?: string
+  /**
+   * 时间精度: 1-YEAR 2-MONTH 3-DAY 4-HOUR 5-MINUTE 6-SECOND 7-MILLISECOND 8-WEEK 9-QUARTER -999-UNKNOW
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TimePrecision?: number
+  /**
+   * 关联维度标识
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DimensionName?: string
+  /**
+   * 关联维度名称
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DimensionLabel?: string
+  /**
+   * 是否选中
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Selected?: boolean
+  /**
+   * 是否表达式字段
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  IsExpression?: boolean
+  /**
+   * 表达式
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Expression?: string
+  /**
+   * 表达式字段ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ExpressionId?: string
+}
+
+/**
  * 工作流基本信息（入参用）
  */
 export interface WorkflowBaseInfo {
@@ -4616,6 +5009,20 @@ export interface GetFileResponse {
 }
 
 /**
+ * ListSemanticModels返回参数结构体
+ */
+export interface ListSemanticModelsResponse {
+  /**
+   * <p>返回结果</p>
+   */
+  Data?: ListSemanticModelsRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ListEntityPermissionScopes返回参数结构体
  */
 export interface ListEntityPermissionScopesResponse {
@@ -4627,6 +5034,22 @@ export interface ListEntityPermissionScopesResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 偏移窗口
+ */
+export interface OffsetWindowVO {
+  /**
+   * 偏移窗口值
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  OffsetWindowValue?: string
+  /**
+   * 时间单位: 1-NANOSECOND 2-MICROSECOND 3-MILLISECOND 4-SECOND 5-MINUTE 6-HOUR 7-DAY 8-WEEK 9-MONTH 10-QUARTER 11-YEAR -999-UNKNOW
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  OffsetWindowUnit?: number
 }
 
 /**
@@ -4958,25 +5381,68 @@ export interface UpdateTableRequest {
 }
 
 /**
- * 用户基本信息
+ * UpdateFunction请求参数结构体
  */
-export interface UserInfo {
+export interface UpdateFunctionRequest {
   /**
-   * <p>uin</p>
+   * 数据目录名称，必填
    */
-  UserUin?: string
+  CatalogName: string
   /**
-   * <p>子用户名称</p>
+   * schema名称，必填
    */
-  UserName?: string
+  SchemaName: string
   /**
-   * <p>子用户昵称</p>
+   * 函数名称，必填
    */
-  Nickname?: string
+  FunctionName: string
   /**
-   * <p>0: 普通用户 1: entraId用户</p>
+   * 调用时所在workspace唯一id，必填
    */
-  UserTag?: string
+  WorkspaceId: string
+  /**
+   * 新描述，可选，为空表示不修改注释
+   */
+  NewComment?: string
+}
+
+/**
+ * 数据源
+ */
+export interface SourceVO {
+  /**
+   * <p>ID</p>
+   */
+  Id?: string
+  /**
+   * <p>目录名</p>
+   */
+  CatalogName?: string
+  /**
+   * <p>库名</p>
+   */
+  DatabaseName?: string
+  /**
+   * <p>表名</p>
+   */
+  TableName?: string
+  /**
+   * <p>数据源 ID</p>
+   */
+  DatasourceId?: string
+  /**
+   * <p>表类型。直连（AccessType=1）：数据源 ConnectionType（MYSQL / DORIS / ...）；非直连（AccessType=2）：TCC / SETATS</p>
+   */
+  TableType?: string
+  /**
+   * <p>接入类型：1=DIRECT（直连数据源）2=PLATFORM（非直连 / 平台接入）</p>
+   */
+  AccessType?: number
+  /**
+   * <p>数据源名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DatasourceName?: string
 }
 
 /**
@@ -5571,6 +6037,216 @@ export interface UpdateConsoleGroupRequest {
 }
 
 /**
+ * 语义模型
+ */
+export interface SemanticModelVO {
+  /**
+   * ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Id?: string
+  /**
+   * 标识
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Name?: string
+  /**
+   * 描述
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Description?: string
+  /**
+   * 名称
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Label?: string
+  /**
+   * 元数据状态: 3-草稿 1-已发布 2-已下线
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MetadataStatus?: number
+  /**
+   * 负责人ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  OwnerId?: string
+  /**
+   * 负责人
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  OwnerName?: string
+  /**
+   * 关联指标ID列表
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  RelatedMetricIdList?: Array<string>
+  /**
+   * 关联指标列表
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  RelatedMetricList?: Array<SimpleMetricVO>
+  /**
+   * 主节点
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MainNode?: SourceVO
+  /**
+   * 节点树
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NodeTree?: NodeTreeVO
+  /**
+   * 发布人ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PublishUserId?: string
+  /**
+   * 发布人
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PublishUserName?: string
+  /**
+   * 发布时间（毫秒时间戳）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PublishTime?: string
+  /**
+   * 应用ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TenantId?: string
+  /**
+   * 主账号ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  OwnerUserId?: string
+  /**
+   * 子账号ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UserId?: string
+  /**
+   * 唯一ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UniqueId?: string
+  /**
+   * 读写权限: 0-只读 1-可读写
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PermissionStatus?: number
+  /**
+   * 表列表
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TableList?: Array<SourceVO>
+  /**
+   * YAML ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  YamlId?: string
+  /**
+   * 创建来源类型: 0-表单创建 1-YAML创建
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CreateSourceType?: number
+  /**
+   * 创建人ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CreateUserId?: string
+  /**
+   * 创建人
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CreateUserName?: string
+  /**
+   * 创建时间（毫秒时间戳）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CreateTime?: string
+  /**
+   * 更新人ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UpdateUserId?: string
+  /**
+   * 更新人
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UpdateUserName?: string
+  /**
+   * 更新时间（毫秒时间戳）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UpdateTime?: string
+  /**
+   * 工作空间ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  WorkspaceId?: string
+  /**
+   * 工作空间名
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  WorkspaceName?: string
+  /**
+   * 目录ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CatalogId?: string
+  /**
+   * 目录名
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CatalogName?: string
+  /**
+   * 权限点列表
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PermissionPoints?: Array<number | bigint>
+  /**
+   * 关联维度列表
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  RelatedDimensionList?: Array<SimpleDimensionVO>
+  /**
+   * 标签列表
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Tags?: Array<TagRefVO>
+  /**
+   * 逻辑视图列表
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LogicalViewList?: Array<SimpleLogicalViewVO>
+  /**
+   * <p>目录来源：TCC / SETATS；直连场景为空串</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CatalogSource?: string
+  /**
+   * 主表数据源类型：主表直连时为主表数据源类型（如 MYSQL / DORIS）；主表为逻辑视图时取主逻辑视图的数据源类型；平台接入（METALAKE / SETATS）或无主表时为空串
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DatasourceType?: string
+}
+
+/**
+ * GetSemanticModel返回参数结构体
+ */
+export interface GetSemanticModelResponse {
+  /**
+   * <p>返回结果</p>
+   */
+  Data?: GetSemanticModelRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 分析空间列表项（精简视图；详情请调 GetAnalysisSpace）
  */
 export interface AnalysisSpaceListItem {
@@ -5643,6 +6319,57 @@ export interface AnalysisSpaceListItem {
 }
 
 /**
+ * 节点连接
+ */
+export interface EdgeVO {
+  /**
+   * 连接ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EdgeId?: string
+  /**
+   * 来源节点ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SourceNodeId?: string
+  /**
+   * 来源handle
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SourceHandle?: string
+  /**
+   * 目标节点ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TargetNodeId?: string
+  /**
+   * 目标handle
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TargetHandle?: string
+  /**
+   * 关系列表
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EdgeRelationList?: Array<EdgeRelationVO>
+  /**
+   * 连接类型
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EdgeType?: string
+  /**
+   * join别名（YAML模型中joins[].name物化到edge的值；本体关系join_ref.name按此引用。非YAML创建或未命名时为空串）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  JoinName?: string
+  /**
+   * join描述（YAML模型中joins[].description物化到edge的值，可为空串）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  JoinDescription?: string
+}
+
+/**
  * 修改函数信息响应
  */
 export interface UpdateFunctionRsp {
@@ -5697,6 +6424,47 @@ export interface UserTagInfo {
    * <p>该标签维度下绑定的标签值集合，元素结构见 TagValueInfo。ID 模式写接口中元素 TagValueId 必填；按名称模式接口中元素 TagValue 必填；查询接口出参中回填</p>
    */
   Values?: Array<TagValueInfo>
+}
+
+/**
+ * 维度类型参数
+ */
+export interface DimensionTypeParamVO {
+  /**
+   * 时间单位: 1-NANOSECOND 2-MICROSECOND 3-MILLISECOND 4-SECOND 5-MINUTE 6-HOUR 7-DAY 8-WEEK 9-MONTH 10-QUARTER 11-YEAR -999-UNKNOW
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  WindowUnit?: number
+  /**
+   * 时间格式
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TimeFormat?: string
+  /**
+   * 时间精度: 1-YEAR 2-MONTH 3-DAY 4-HOUR 5-MINUTE 6-SECOND 7-MILLISECOND 8-WEEK 9-QUARTER -999-UNKNOW
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TimePrecision?: number
+  /**
+   * 字典表ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DictCodeId?: string
+  /**
+   * 是否开始时间
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  IsStart?: boolean
+  /**
+   * 是否结束时间
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  IsEnd?: boolean
+  /**
+   * 字典项列表
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DictItems?: Array<DictItemVO>
 }
 
 /**
@@ -5908,93 +6676,44 @@ export interface TaskRunConditionRule {
 }
 
 /**
- * 表信息
+ * ListSemanticModels响应
  */
-export interface TableInfo {
+export interface ListSemanticModelsRsp {
   /**
-   * 表名称
+   * 模型列表
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  Name?: string
+  Models?: Array<SemanticModelVO>
   /**
-   * 描述
+   * 总数
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  Comment?: string
+  TotalCount?: number
   /**
-   * 字段信息
+   * 页码
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  Columns?: Array<ColumnInfo>
+  PageNumber?: number
   /**
-   * 属性值
+   * 每页大小
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  Properties?: Array<KVPair>
+  PageSize?: number
   /**
-   * 分区
+   * 已发布总数
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  Partitioning?: Array<Partitioning>
+  PublishTotalCount?: number
   /**
-   * 索引
+   * 已下线总数
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  Indexes?: Array<Index>
+  DisableTotalCount?: number
   /**
-   * 编辑者
+   * 满足查询条件的数据总页数
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  Audit?: Audit
-  /**
-   * 表版本
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  TableFormat?: string
-  /**
-   * owner信息
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  MetaOwner?: MetaOwner
-  /**
-   * 资产全局唯一ID
-   */
-  AssetGuid?: string
-  /**
-   * 总文件数
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  FilesCount?: string
-  /**
-   * 总数据量大小
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  FilesSize?: string
-  /**
-   * 表类型
-
-- Managed 内部
-- External 外部
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  TableType?: string
-  /**
-   * 特征表类型：Online-在线表 Offline-离线表 空字符串-非特征表
-   */
-  FeatureTableType?: string
-  /**
-   * 特征表详细信息，仅当FeatureTableType不为空时有值
-   */
-  FeatureTableDetail?: FeatureTableDetail
-  /**
-   * 当前用户对该实体的权限信息
-   */
-  PermissionDetail?: PermissionDetail
-  /**
-   * 表级标签列表，仅当请求中FetchOption.FetchTags=true时返回，默认不返回
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Tags?: Array<CommonTagInfo>
+  TotalPageNumber?: number
 }
 
 /**
@@ -6380,6 +7099,48 @@ export interface CreateModelVersionRsp {
 }
 
 /**
+ * ExportSemanticModel请求参数结构体
+ */
+export interface ExportSemanticModelRequest {
+  /**
+   * <p>工作空间ID</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>语义模型 ID，可通过 ListSemanticModels 接口获取</p>
+   */
+  SemanticModelId?: string
+  /**
+   * <p>指标 ID，可通过 ListMetrics 接口获取</p>
+   */
+  MetricId?: string
+  /**
+   * <p>维度 ID，可通过 ListDimensions 接口获取</p>
+   */
+  DimensionId?: string
+  /**
+   * <p>语义模型名称</p>
+   */
+  SemanticModelName?: string
+  /**
+   * <p>指标名称</p>
+   */
+  MetricName?: string
+  /**
+   * <p>维度名称</p>
+   */
+  DimensionName?: string
+  /**
+   * <p>实体 ID，可通过 wedata 云 API 的 ListEntities 接口获取，也可改传 EntityName（实体英文名称）</p>
+   */
+  EntityId?: string
+  /**
+   * <p>实体名称</p>
+   */
+  EntityName?: string
+}
+
+/**
  * SearchAsset返回参数结构体
  */
 export interface SearchAssetResponse {
@@ -6395,37 +7156,37 @@ export interface SearchAssetResponse {
 }
 
 /**
- * 标签信息，入参时用于指定打标标签，出参时返回资产已打的标签（入参+出参共用）
+ * ListAnalysisSpaces请求参数结构体
  */
-export interface TagInfo {
+export interface ListAnalysisSpacesRequest {
   /**
-   * 标签ID（入参必填）
+   * <p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
    */
-  LabelId: string
+  WorkspaceId: string
   /**
-   * 标签名称（入参必填）
+   * <p>分析空间类型过滤，枚举值：1=普通空间（默认），2=临时分析空间；null/0 视为 1</p>
    */
-  LabelName: string
+  SpaceType?: number
   /**
-   * <p>标签类型（入参必填）</p><p>枚举值：</p><ul><li>1：GOVERNANCE_LABEL：治理标签（标签管理页手动创建）</li><li>2：CUSTOM_LABEL：自定义标签（打标时自动创建）</li><li>3：PROPERTY_LABEL：属性标签（Key-Value键值对）</li><li>4：DESENSITIZATION_LABEL：脱敏标签（与脱敏策略绑定）</li></ul>
+   * <p>页码，从 1 开始；未传默认 1，显式传入必须大于等于 1。</p>
    */
-  Type: number
+  PageNumber?: number
   /**
-   * 标签值ID（可选）；属性标签可为0；LabelType=4（脱敏标签）时非必填
+   * <p>每页数量；未传默认 10，显式传入必须在 10 到 200 之间。</p>
    */
-  LabelValueId?: string
+  PageSize?: number
   /**
-   * 标签值（可选）；LabelType=4（脱敏标签）时非必填
+   * <p>名称关键字</p>
    */
-  LabelValue?: string
+  Keyword?: string
   /**
-   * 【仅出参，入参无需填写】标签是否已被物理删除（true=已删除）
+   * <p>分析空间id列表（通过listAnalysisSpace接口获取）</p>
    */
-  IsDeleted?: boolean
+  AnalysisSpaceIds?: Array<string>
   /**
-   * 【仅入参，出参不返回】是否自动创建自定义标签（可选，默认 false）；true=当 LabelName 非空且标签不存在时，自动创建 LabelType=2（CUSTOM_LABEL）的自定义标签；false=仅使用已有标签打标，标签不存在时报错
+   * <p>起始更新时间，毫秒时间戳</p>
    */
-  CreateCustomLabel?: boolean
+  StartUpdateTime?: number
 }
 
 /**
@@ -6441,6 +7202,37 @@ export interface GetTableResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 标签引用
+ */
+export interface TagRefVO {
+  /**
+   * 标签ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LabelId?: string
+  /**
+   * 标签值ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LabelValueId?: string
+  /**
+   * 标签名称
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LabelName?: string
+  /**
+   * 标签值
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LabelValue?: string
+  /**
+   * 是否已失效
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Stale?: boolean
 }
 
 /**
@@ -7003,6 +7795,76 @@ export interface GetViewResponse {
 }
 
 /**
+ * ListSemanticModels请求参数结构体
+ */
+export interface ListSemanticModelsRequest {
+  /**
+   * <p>工作空间ID</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>模型ID列表，通过ListSemanticModels接口获取</p>
+   */
+  IdList?: Array<string>
+  /**
+   * <p>关键词</p>
+   */
+  KeyWord?: string
+  /**
+   * <p>负责人列表</p>
+   */
+  OwnerList?: Array<string>
+  /**
+   * <p>更新人列表</p>
+   */
+  UpdateUserList?: Array<string>
+  /**
+   * <p>开始更新时间</p>
+   */
+  StartUpdateTime?: string
+  /**
+   * <p>结束更新时间</p>
+   */
+  EndUpdateTime?: string
+  /**
+   * <p>元数据状态列表</p>
+   */
+  MetadataStatusList?: Array<number | bigint>
+  /**
+   * <p>排序方式</p>
+   */
+  OrderByUpdateTime?: string
+  /**
+   * <p>页码</p><p>页码，从 1 开始</p>
+   */
+  PageNumber?: number
+  /**
+   * <p>每页大小</p><p>每页返回条数，取值范围 [10, 200]，默认 10</p>
+   */
+  PageSize?: number
+  /**
+   * <p>数据源 ID 筛选，关联 t_source.datasource_id（不传=不参与筛选），可通过ListConnections接口获取</p>
+   */
+  DatasourceId?: string
+  /**
+   * <p>筛选未关联任何数据源的语义模型（DatasourceId 为空且 FilterNullDatasource=true 时生效）</p>
+   */
+  FilterNullDatasource?: boolean
+  /**
+   * <p>目录来源筛选，可选，取值: METALAKE / SETATS（非法取值报 InvalidParameterValue）。按语义模型主表（main_source_id 对应 t_source 行）的 table_type 过滤，与 SemanticModelVO.CatalogSource 归一规则一致：SETATS 仅匹配主表非直连且 table_type = 'SETATS' 的模型；METALAKE 匹配主表非直连且 table_type 非 'SETATS'（含存量空/脏 table_type 兜底）的模型；直连主表 / 无主表（含主表为逻辑视图）的模型不匹配任何 CatalogSource 筛选值。不传或空串表示不参与筛选</p>
+   */
+  CatalogSource?: string
+  /**
+   * <p>仅筛选未关联任何业务域的语义模型，默认 false。模型标签未命中任何存活业务域标签。true 时忽略 DomainIdList（两者互斥）</p>
+   */
+  OrphanOnly?: boolean
+  /**
+   * <p>业务域 ID 列表，按业务域筛选。传入后通过业务域关联的标签反查命中的语义模型 ID 集合，与入参的 IdList 取并集进行查询。业务域 ID 可通过 wedata 云 API 的 ListOntologyDomains 接口获取</p>
+   */
+  DomainIdList?: Array<number | bigint>
+}
+
+/**
  * RemoveWorkspaceGroups返回参数结构体
  */
 export interface RemoveWorkspaceGroupsResponse {
@@ -7493,6 +8355,96 @@ export interface AnalysisSpacePermissionInfo {
 }
 
 /**
+ * 表信息
+ */
+export interface TableInfo {
+  /**
+   * 表名称
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Name?: string
+  /**
+   * 描述
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Comment?: string
+  /**
+   * 字段信息
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Columns?: Array<ColumnInfo>
+  /**
+   * 属性值
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Properties?: Array<KVPair>
+  /**
+   * 分区
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Partitioning?: Array<Partitioning>
+  /**
+   * 索引
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Indexes?: Array<Index>
+  /**
+   * 编辑者
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Audit?: Audit
+  /**
+   * 表版本
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TableFormat?: string
+  /**
+   * owner信息
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MetaOwner?: MetaOwner
+  /**
+   * 资产全局唯一ID
+   */
+  AssetGuid?: string
+  /**
+   * 总文件数
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FilesCount?: string
+  /**
+   * 总数据量大小
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FilesSize?: string
+  /**
+   * 表类型
+
+- Managed 内部
+- External 外部
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TableType?: string
+  /**
+   * 特征表类型：Online-在线表 Offline-离线表 空字符串-非特征表
+   */
+  FeatureTableType?: string
+  /**
+   * 特征表详细信息，仅当FeatureTableType不为空时有值
+   */
+  FeatureTableDetail?: FeatureTableDetail
+  /**
+   * 当前用户对该实体的权限信息
+   */
+  PermissionDetail?: PermissionDetail
+  /**
+   * 表级标签列表，仅当请求中FetchOption.FetchTags=true时返回，默认不返回
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Tags?: Array<CommonTagInfo>
+}
+
+/**
  * git检出规则
  */
 export interface SparseCheckoutConfig {
@@ -7553,6 +8505,60 @@ export interface UpdateModelRsp {
    * 更新后的模型信息
    */
   Model?: ModelInfo
+}
+
+/**
+ * YAML操作响应
+ */
+export interface YamlOpRsp {
+  /**
+   * <p>成功</p>
+   */
+  Success?: boolean
+  /**
+   * <p>消息</p>
+   */
+  Message?: string
+  /**
+   * <p>汇总</p>
+   */
+  Summary?: YamlSummary
+  /**
+   * <p>模型</p>
+   */
+  Model?: YamlDetail
+  /**
+   * <p>维度</p>
+   */
+  Dimensions?: Array<YamlDetail>
+  /**
+   * <p>指标</p>
+   */
+  Metrics?: Array<YamlDetail>
+  /**
+   * <p>模型操作结果列表（YAML 用 models 数组写法时回填；YAML 用 model 单数写法时该字段为空，请读 Model）。model 与 models 在同一 YAML 内互斥；多 models 允许同时携带 metrics（通过 model_ref 归属）/ dimensions（与 model 解耦）</p>
+   */
+  Models?: Array<YamlDetail>
+  /**
+   * <p>实体操作结果列表（YAML 用 entities 数组写法时回填；YAML 用 entity 单数写法时该字段为空）。entity 与 entities 在同一 YAML 内互斥，不会同时出现</p>
+   */
+  Entities?: Array<YamlDetail>
+  /**
+   * <p>异步任务ID(Async=true时返回,同步为0)</p>
+   */
+  TaskId?: string
+  /**
+   * <p>任务状态 PENDING/RUNNING/SUCCESS/FAILED</p>
+   */
+  TaskStatus?: string
+  /**
+   * <p>错误摘要(仅FAILED时非空)</p>
+   */
+  ErrorMessage?: string
+  /**
+   * <p>Force级联下线时因无权限等原因被跳过下线的对象明细（design §3.6）。整体仍Success，这些对象未下线并在此逐项列出（含可读Reason）。同步/预算内异步等价响应均回填此字段。</p>
+   */
+  SkippedOfflineItems?: Array<SemanticSkippedOfflineItem>
 }
 
 /**
@@ -7970,6 +8976,22 @@ export interface UpdateFolderRsp {
    * <p>更新文件夹结果，true为成功</p>
    */
   Status?: boolean
+}
+
+/**
+ * 节点树
+ */
+export interface NodeTreeVO {
+  /**
+   * 节点列表
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NodeList?: Array<NodeVO>
+  /**
+   * 连接列表
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EdgeList?: Array<EdgeVO>
 }
 
 /**
@@ -8560,6 +9582,20 @@ export interface CreateAnalysisSpaceRsp {
 }
 
 /**
+ * ExportSemanticModel返回参数结构体
+ */
+export interface ExportSemanticModelResponse {
+  /**
+   * <p>返回结果</p>
+   */
+  Data?: ExportYamlRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ListViews请求参数结构体
  */
 export interface ListViewsRequest {
@@ -8823,13 +9859,17 @@ export interface GetModelVersionRequest {
 }
 
 /**
- * 修改 schema 信息响应
+ * DeleteSemanticModel返回参数结构体
  */
-export interface UpdateSchemaRsp {
+export interface DeleteSemanticModelResponse {
   /**
-   * <p>更新后的 schema 信息</p>
+   * <p>返回结果</p>
    */
-  Schema?: Schema
+  Data?: YamlOpRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -8994,13 +10034,19 @@ export interface ListWorkflowRunsRsp {
 }
 
 /**
- * 删除工作空间角色结果
+ * 获取数据表名称列表响应
  */
-export interface DeleteWorkspaceRoleResult {
+export interface ListTableNamesRsp {
   /**
-   * 删除工作空间角色是否成功
+   * 数据表名数组
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  Status?: boolean
+  Items?: Array<NameIdentifier>
+  /**
+   * 下页分页token信息(base64编码，包含offset、snapshotId等)
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NextPageToken?: string
 }
 
 /**
@@ -10036,6 +11082,28 @@ export interface DeleteComputeRequest {
 }
 
 /**
+ * YAML操作汇总
+ */
+export interface YamlSummary {
+  /**
+   * 总数
+   */
+  TotalItems?: number
+  /**
+   * 成功
+   */
+  SuccessCount?: number
+  /**
+   * 失败
+   */
+  FailedCount?: number
+  /**
+   * 操作类型
+   */
+  OperationType?: string
+}
+
+/**
  * GetFileContent请求参数结构体
  */
 export interface GetFileContentRequest {
@@ -10073,6 +11141,22 @@ export interface PermissionGrantItem {
    * 必填，参考 web_standard_enum.proto -> PermissionType（MANAGE / EDIT / RUN / VIEW / USE）
    */
   Permission?: string
+}
+
+/**
+ * 字典项
+ */
+export interface DictItemVO {
+  /**
+   * 字典键
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Key?: string
+  /**
+   * 字典值
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Value?: string
 }
 
 /**
@@ -10208,6 +11292,40 @@ export interface ListConsoleRolesRsp {
 }
 
 /**
+ * 标签信息，入参时用于指定打标标签，出参时返回资产已打的标签（入参+出参共用）
+ */
+export interface TagInfo {
+  /**
+   * 标签ID（入参必填）
+   */
+  LabelId: string
+  /**
+   * 标签名称（入参必填）
+   */
+  LabelName: string
+  /**
+   * <p>标签类型（入参必填）</p><p>枚举值：</p><ul><li>1：GOVERNANCE_LABEL：治理标签（标签管理页手动创建）</li><li>2：CUSTOM_LABEL：自定义标签（打标时自动创建）</li><li>3：PROPERTY_LABEL：属性标签（Key-Value键值对）</li><li>4：DESENSITIZATION_LABEL：脱敏标签（与脱敏策略绑定）</li></ul>
+   */
+  Type: number
+  /**
+   * 标签值ID（可选）；属性标签可为0；LabelType=4（脱敏标签）时非必填
+   */
+  LabelValueId?: string
+  /**
+   * 标签值（可选）；LabelType=4（脱敏标签）时非必填
+   */
+  LabelValue?: string
+  /**
+   * 【仅出参，入参无需填写】标签是否已被物理删除（true=已删除）
+   */
+  IsDeleted?: boolean
+  /**
+   * 【仅入参，出参不返回】是否自动创建自定义标签（可选，默认 false）；true=当 LabelName 非空且标签不存在时，自动创建 LabelType=2（CUSTOM_LABEL）的自定义标签；false=仅使用已有标签打标，标签不存在时报错
+   */
+  CreateCustomLabel?: boolean
+}
+
+/**
  * ListConsoleUsers返回参数结构体
  */
 export interface ListConsoleUsersResponse {
@@ -10254,6 +11372,27 @@ export interface ColumnErrorMessages {
    * 错误原因
    */
   ErrorMessage?: string
+}
+
+/**
+ * 表达式字段
+ */
+export interface ExpressionVO {
+  /**
+   * 字段名
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ColName?: string
+  /**
+   * 字段类型
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ColType?: string
+  /**
+   * 表达式
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Expression?: string
 }
 
 /**
@@ -10688,6 +11827,20 @@ export interface KVPair {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Value?: string
+}
+
+/**
+ * EnableSemanticModel返回参数结构体
+ */
+export interface EnableSemanticModelResponse {
+  /**
+   * <p>返回结果</p>
+   */
+  Data?: YamlOpRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -11313,6 +12466,16 @@ export interface ListCatalogNamesRequest {
 }
 
 /**
+ * 修改 schema 信息响应
+ */
+export interface UpdateSchemaRsp {
+  /**
+   * <p>更新后的 schema 信息</p>
+   */
+  Schema?: Schema
+}
+
+/**
  * 会话任务状态单条结果
  */
 export interface SessionStatusItem {
@@ -11598,6 +12761,20 @@ export interface AddConsoleUsersResponse {
 }
 
 /**
+ * EnableSemanticModel请求参数结构体
+ */
+export interface EnableSemanticModelRequest {
+  /**
+   * <p>YAML</p>
+   */
+  YamlContent: string
+  /**
+   * <p>工作空间ID</p>
+   */
+  WorkspaceId: string
+}
+
+/**
  * ListViewNames请求参数结构体
  */
 export interface ListViewNamesRequest {
@@ -11643,6 +12820,27 @@ export interface Literal {
    * 类型
    */
   DataType: string
+}
+
+/**
+ * 节点关系
+ */
+export interface EdgeRelationVO {
+  /**
+   * 来源字段名
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SourceNodeColName?: string
+  /**
+   * 目标字段名
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TargetNodeColName?: string
+  /**
+   * 关系类型
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  RelationType?: string
 }
 
 /**
@@ -12290,6 +13488,32 @@ export interface DeleteQueryResponse {
 }
 
 /**
+ * 节点
+ */
+export interface NodeVO {
+  /**
+   * 节点ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NodeId?: string
+  /**
+   * 节点类型
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NodeType?: string
+  /**
+   * 节点坐标
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Position?: string
+  /**
+   * 节点数据
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NodeData?: NodeDataVO
+}
+
+/**
  * UpdateFile请求参数结构体
  */
 export interface UpdateFileRequest {
@@ -12351,6 +13575,28 @@ export interface GetWorkflowRunRequest {
    * <p>工作流运行ID，可通过 ListWorkflowRuns 获取。必填</p>
    */
   WorkflowRunId: string
+}
+
+/**
+ * 用户基本信息
+ */
+export interface UserInfo {
+  /**
+   * <p>uin</p>
+   */
+  UserUin?: string
+  /**
+   * <p>子用户名称</p>
+   */
+  UserName?: string
+  /**
+   * <p>子用户昵称</p>
+   */
+  Nickname?: string
+  /**
+   * <p>0: 普通用户 1: entraId用户</p>
+   */
+  UserTag?: string
 }
 
 /**
@@ -12527,19 +13773,99 @@ export interface ListTablesRequest {
 }
 
 /**
- * 获取数据表名称列表响应
+ * 节点数据
  */
-export interface ListTableNamesRsp {
+export interface NodeDataVO {
   /**
-   * 数据表名数组
+   * 数据源ID
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  Items?: Array<NameIdentifier>
+  DatasourceId?: string
   /**
-   * 下页分页token信息(base64编码，包含offset、snapshotId等)
+   * 数据源名称
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  NextPageToken?: string
+  DatasourceName?: string
+  /**
+   * 数据目录名称
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CatalogName?: string
+  /**
+   * 库ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DatabaseId?: string
+  /**
+   * 库名称
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DatabaseName?: string
+  /**
+   * 表ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TableId?: string
+  /**
+   * 表名
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TableName?: string
+  /**
+   * 表中文名
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TableNameCn?: string
+  /**
+   * 表描述
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TableDesc?: string
+  /**
+   * 表类型
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TableType?: string
+  /**
+   * 是否主表
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MainNode?: boolean
+  /**
+   * 字段列表
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ColList?: Array<ColVO>
+  /**
+   * 表达式列表
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ExpressionList?: Array<ExpressionVO>
+  /**
+   * 接入类型: 0-PLATFORM
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AccessType?: number
+  /**
+   * 来源类型: 0-数据表 1-逻辑视图
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SourceCategory?: number
+  /**
+   * 逻辑视图ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LogicalViewId?: string
+}
+
+/**
+ * 删除工作空间角色结果
+ */
+export interface DeleteWorkspaceRoleResult {
+  /**
+   * 删除工作空间角色是否成功
+   */
+  Status?: boolean
 }
 
 /**
@@ -12665,6 +13991,20 @@ export interface ListScheduledTasksRsp {
 }
 
 /**
+ * DeleteSemanticModel请求参数结构体
+ */
+export interface DeleteSemanticModelRequest {
+  /**
+   * <p>YAML</p>
+   */
+  YamlContent: string
+  /**
+   * <p>工作空间ID</p>
+   */
+  WorkspaceId: string
+}
+
+/**
  * 代码片段
  */
 export interface Fragment {
@@ -12777,6 +14117,36 @@ export interface Volume {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Tags?: Array<CommonTagInfo>
+}
+
+/**
+ * YAML操作详情
+ */
+export interface YamlDetail {
+  /**
+   * 名称
+   */
+  Name?: string
+  /**
+   * 类型
+   */
+  ItemType?: string
+  /**
+   * 操作
+   */
+  OperationType?: string
+  /**
+   * 成功
+   */
+  Success?: boolean
+  /**
+   * 错误
+   */
+  ErrorMessage?: string
+  /**
+   * ID
+   */
+  Id?: string
 }
 
 /**
@@ -13398,6 +14768,20 @@ export interface ReadProductJsonRequest {
    * <p>沙盒sessionId</p>
    */
   SessionId?: string
+}
+
+/**
+ * DisableSemanticModel返回参数结构体
+ */
+export interface DisableSemanticModelResponse {
+  /**
+   * <p>返回结果</p>
+   */
+  Data?: YamlOpRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**

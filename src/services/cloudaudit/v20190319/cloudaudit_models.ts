@@ -189,27 +189,27 @@ export interface ListCosEnableRegionResponse {
  */
 export interface LookUpEventsRequest {
   /**
-   * 开始时间
+   * <p>开始时间</p>
    */
   StartTime: number
   /**
-   * 结束时间
+   * <p>结束时间</p>
    */
   EndTime: number
   /**
-   * 检索条件
+   * <p>检索条件</p>
    */
   LookupAttributes?: Array<LookupAttribute>
   /**
-   * 查看更多日志的凭证
+   * <p>查看更多日志的凭证</p>
    */
   NextToken?: string
   /**
-   * 返回日志的最大条数
+   * <p>返回日志的最大条数</p>
    */
   MaxResults?: number
   /**
-   * 操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式
+   * <p>操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式</p>
    */
   Mode?: string
 }
@@ -758,19 +758,19 @@ export interface ListCmqEnableRegionResponse {
  */
 export interface LookUpEventsResponse {
   /**
-   * 查看更多日志的凭证
+   * <p>查看更多日志的凭证</p>
    */
   NextToken?: string
   /**
-   * 日志集合
+   * <p>日志集合</p>
    */
   Events?: Array<Event>
   /**
-   * 日志集合是否结束
+   * <p>日志集合是否结束</p>
    */
   ListOver?: boolean
   /**
-   * 数量
+   * <p>数量</p>
    */
   TotalCount?: number
   /**

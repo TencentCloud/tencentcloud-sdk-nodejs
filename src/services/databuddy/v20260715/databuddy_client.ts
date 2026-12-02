@@ -38,6 +38,7 @@ import {
   UpdateWorkspaceResponse,
   GetLocationResponse,
   GrantEntityPermissionRequest,
+  UpdateWorkspaceGroupsRolesResponse,
   DeleteWorkflowRequest,
   CreateSchemaRsp,
   TaskTypeNotebookExt,
@@ -45,6 +46,7 @@ import {
   AttachAssetTagItem,
   CreateWorkspaceRsp,
   RerunWorkflowRunResponse,
+  SemanticSkippedOfflineItem,
   Tag,
   WorkflowTriggerConfiguration,
   ListSchemasResponse,
@@ -90,10 +92,11 @@ import {
   CreateLocationRequest,
   CreateConsoleGroupRsp,
   Owner,
-  ListAnalysisSpacesRequest,
+  ExportYamlRsp,
   ModelVersionInfo,
   GetQueryResponse,
   GetAnalysisSpaceResponse,
+  GetSemanticModelRequest,
   AttachAssetTagResult,
   RunActionBrief,
   ListViewNamesRsp,
@@ -113,10 +116,11 @@ import {
   TruncatePartitioning,
   DeleteAnalysisSpaceRsp,
   ListAnalysisSpacesResponse,
-  UpdateWorkspaceGroupsRolesResponse,
+  SimpleDimensionVO,
   UpdateSchemaResponse,
   CreateFileRequest,
   UpdateTableRsp,
+  SimpleMetricVO,
   DeleteScheduledTaskRsp,
   SessionStatusQueryItem,
   ListCatalogsResponse,
@@ -138,7 +142,7 @@ import {
   UpdateScheduledTaskResponse,
   Schema,
   UpdateFolderRequest,
-  QueryStorage,
+  DimensionSourceVO,
   UpdateViewRequest,
   DeleteAnalysisSpaceResponse,
   CreateCatalogResponse,
@@ -154,11 +158,13 @@ import {
   Partitioning,
   DeleteFileRequest,
   GetCatalogResponse,
-  UpdateFunctionRequest,
+  QueryStorage,
   ListConsoleGroupsResponse,
+  GetSemanticModelRsp,
   ViewInfo,
   CreateScheduledTaskResponse,
   DeleteLocationRequest,
+  DisableSemanticModelRequest,
   ListWorkspacesRsp,
   RangePartition,
   DeleteSchemaRequest,
@@ -195,6 +201,7 @@ import {
   WorkflowRunBrief,
   ListQueriesRequest,
   FeatureTableDetail,
+  SimpleLogicalViewVO,
   DeleteScheduledTaskResponse,
   FunctionInfo,
   ConsoleRoleInfo,
@@ -203,11 +210,14 @@ import {
   NameIdentifier,
   ListSchemaNamesResponse,
   ListWorkflowRunsRequest,
+  ColVO,
   WorkflowBaseInfo,
   GetTagsResponse,
   DeleteCatalogRsp,
   GetFileResponse,
+  ListSemanticModelsResponse,
   ListEntityPermissionScopesResponse,
+  OffsetWindowVO,
   UpdatePolicyAttaching,
   GetWorkflowRunRsp,
   LocationInfo,
@@ -221,7 +231,8 @@ import {
   DeleteQueryRsp,
   ConsoleUserInfo,
   UpdateTableRequest,
-  UserInfo,
+  UpdateFunctionRequest,
+  SourceVO,
   WorkflowTaskRun,
   ListFeatureTableResp,
   DeleteWorkspaceRsp,
@@ -236,18 +247,22 @@ import {
   DeleteTagsResponse,
   DeleteScheduledTaskRequest,
   UpdateConsoleGroupRequest,
+  SemanticModelVO,
+  GetSemanticModelResponse,
   AnalysisSpaceListItem,
+  EdgeVO,
   UpdateFunctionRsp,
   GetWorkflowResponse,
   UpdateTagsRequest,
   UserTagInfo,
+  DimensionTypeParamVO,
   DeleteVolumeRequest,
   ListWorkspaceGroupsRsp,
   AdvancedDependencyConfig,
   ReadProductJsonResponse,
   FileInfo,
   TaskRunConditionRule,
-  TableInfo,
+  ListSemanticModelsRsp,
   ListSchemaNamesRequest,
   CreateModelRequest,
   RemoveConsoleUsersRequest,
@@ -269,9 +284,11 @@ import {
   ListReleasedQueriesRequest,
   GetTagsRequest,
   CreateModelVersionRsp,
+  ExportSemanticModelRequest,
   SearchAssetResponse,
-  TagInfo,
+  ListAnalysisSpacesRequest,
   GetTableResponse,
+  TagRefVO,
   ListConsoleRolesRequest,
   ListCatalogNamesRsp,
   UserActivityInfo,
@@ -302,6 +319,7 @@ import {
   ListConsoleGroupUsersRequest,
   Role,
   GetViewResponse,
+  ListSemanticModelsRequest,
   RemoveWorkspaceGroupsResponse,
   UpdateConsoleUsersResponse,
   UpdateModelRequest,
@@ -323,10 +341,12 @@ import {
   ListModelsRequest,
   InnerWorkflowTaskRunIteration,
   AnalysisSpacePermissionInfo,
+  TableInfo,
   SparseCheckoutConfig,
   UpdateWorkspaceRoleRequest,
   RevokeEntityPermissionRsp,
   UpdateModelRsp,
+  YamlOpRsp,
   ListPartition,
   GetWorkspaceRequest,
   ListConsoleGroupsRsp,
@@ -350,6 +370,7 @@ import {
   ListModelsRsp,
   AddConsoleUsersRsp,
   UpdateFolderRsp,
+  NodeTreeVO,
   ListReleasedQueriesRsp,
   PermissionFailItem,
   GetFileRequest,
@@ -377,6 +398,7 @@ import {
   AddConsoleUsersRequest,
   TaskRetryStrategy,
   CreateAnalysisSpaceRsp,
+  ExportSemanticModelResponse,
   ListViewsRequest,
   RemoveConsoleUsersRsp,
   KillWorkflowRunRequest,
@@ -389,7 +411,7 @@ import {
   DeleteTagsRequest,
   RunWorkflowRequest,
   GetModelVersionRequest,
-  UpdateSchemaRsp,
+  DeleteSemanticModelResponse,
   UpdateTagInfo,
   ColumnBrief,
   UpdateWorkspaceUsersTagsRequest,
@@ -397,7 +419,7 @@ import {
   DeleteFileResponse,
   DeleteViewResponse,
   ListWorkflowRunsRsp,
-  DeleteWorkspaceRoleResult,
+  ListTableNamesRsp,
   UpdateAnalysisSpaceRequest,
   ListLocationItem,
   ListEntityTypeMetasRequest,
@@ -445,8 +467,10 @@ import {
   UpdateWorkspaceUsersTagsResponse,
   StartComputeRequest,
   DeleteComputeRequest,
+  YamlSummary,
   GetFileContentRequest,
   PermissionGrantItem,
+  DictItemVO,
   DeleteFolderResponse,
   ListConsoleGroupsRequest,
   QueryBrief,
@@ -454,9 +478,11 @@ import {
   WorkflowTriggerAdvancedConfiguration,
   BucketPartitioning,
   ListConsoleRolesRsp,
+  TagInfo,
   ListConsoleUsersResponse,
   InnerWorkflowTaskBrief,
   ColumnErrorMessages,
+  ExpressionVO,
   ListTagsRsp,
   CreateCatalogRequest,
   StartComputeRsp,
@@ -477,6 +503,7 @@ import {
   DeleteQueryRequest,
   ListEntityPermissionScopesRsp,
   KVPair,
+  EnableSemanticModelResponse,
   CreateFolderRequest,
   UpdateCatalogResponse,
   UpdateScheduledTaskRsp,
@@ -502,6 +529,7 @@ import {
   GetSchemaResponse,
   TagValueInfo,
   ListCatalogNamesRequest,
+  UpdateSchemaRsp,
   SessionStatusItem,
   ListWorkspacesResponse,
   DeleteWorkspaceRequest,
@@ -513,8 +541,10 @@ import {
   GetCatalogRequest,
   ScheduledTimeConfig,
   AddConsoleUsersResponse,
+  EnableSemanticModelRequest,
   ListViewNamesRequest,
   Literal,
+  EdgeRelationVO,
   MetaOwner,
   UnbindWorkflowBundleRequest,
   UpdateWorkspaceRsp,
@@ -536,22 +566,27 @@ import {
   ResourceGroupInfo,
   GetFolderRequest,
   DeleteQueryResponse,
+  NodeVO,
   UpdateFileRequest,
   GetWorkflowRunRequest,
+  UserInfo,
   ListFeatureTablesResponse,
   CosEventSubscription,
   ListCatalogsRequest,
   FileConfig,
   ListTablesRequest,
-  ListTableNamesRsp,
+  NodeDataVO,
+  DeleteWorkspaceRoleResult,
   UpdateConsoleGroupResponse,
   UpdateVolumeRequest,
   GetQueryRunResponse,
   ListFeatureTablesRequest,
   ListScheduledTasksRsp,
+  DeleteSemanticModelRequest,
   Fragment,
   ListSchemasRequest,
   Volume,
+  YamlDetail,
   ListWorkspaceUsersRsp,
   UpdateViewResponse,
   ListConsoleGroupUsersRsp,
@@ -576,6 +611,7 @@ import {
   AutoMlConf,
   FeatureTable,
   ReadProductJsonRequest,
+  DisableSemanticModelResponse,
   UpdateQueryResponse,
 } from "./databuddy_models"
 
@@ -889,6 +925,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 下线语义实体（YAML格式）
+   */
+  async DisableSemanticModel(
+    req: DisableSemanticModelRequest,
+    cb?: (error: string, rep: DisableSemanticModelResponse) => void
+  ): Promise<DisableSemanticModelResponse> {
+    return this.request("DisableSemanticModel", req, cb)
+  }
+
+  /**
    * 批量授予实体操作权限
    */
   async GrantEntityPermission(
@@ -1013,13 +1059,23 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 修改工作空间用户角色
+   * 查询单个语义模型详情
    */
-  async UpdateWorkspaceUsersRoles(
-    req: UpdateWorkspaceUsersRolesRequest,
-    cb?: (error: string, rep: UpdateWorkspaceUsersRolesResponse) => void
-  ): Promise<UpdateWorkspaceUsersRolesResponse> {
-    return this.request("UpdateWorkspaceUsersRoles", req, cb)
+  async GetSemanticModel(
+    req: GetSemanticModelRequest,
+    cb?: (error: string, rep: GetSemanticModelResponse) => void
+  ): Promise<GetSemanticModelResponse> {
+    return this.request("GetSemanticModel", req, cb)
+  }
+
+  /**
+   * 查询语义模型列表
+   */
+  async ListSemanticModels(
+    req: ListSemanticModelsRequest,
+    cb?: (error: string, rep: ListSemanticModelsResponse) => void
+  ): Promise<ListSemanticModelsResponse> {
+    return this.request("ListSemanticModels", req, cb)
   }
 
   /**
@@ -1030,6 +1086,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DeleteModelResponse) => void
   ): Promise<DeleteModelResponse> {
     return this.request("DeleteModel", req, cb)
+  }
+
+  /**
+   * 修改工作空间用户角色
+   */
+  async UpdateWorkspaceUsersRoles(
+    req: UpdateWorkspaceUsersRolesRequest,
+    cb?: (error: string, rep: UpdateWorkspaceUsersRolesResponse) => void
+  ): Promise<UpdateWorkspaceUsersRolesResponse> {
+    return this.request("UpdateWorkspaceUsersRoles", req, cb)
   }
 
   /**
@@ -1176,6 +1242,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CreateAnalysisSpaceResponse) => void
   ): Promise<CreateAnalysisSpaceResponse> {
     return this.request("CreateAnalysisSpace", req, cb)
+  }
+
+  /**
+   * 上线语义实体（YAML格式）
+   */
+  async EnableSemanticModel(
+    req: EnableSemanticModelRequest,
+    cb?: (error: string, rep: EnableSemanticModelResponse) => void
+  ): Promise<EnableSemanticModelResponse> {
+    return this.request("EnableSemanticModel", req, cb)
   }
 
   /**
@@ -1399,6 +1475,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: UnbindWorkflowBundleResponse) => void
   ): Promise<UnbindWorkflowBundleResponse> {
     return this.request("UnbindWorkflowBundle", req, cb)
+  }
+
+  /**
+   * 导出语义资产（YAML格式）
+   */
+  async ExportSemanticModel(
+    req: ExportSemanticModelRequest,
+    cb?: (error: string, rep: ExportSemanticModelResponse) => void
+  ): Promise<ExportSemanticModelResponse> {
+    return this.request("ExportSemanticModel", req, cb)
   }
 
   /**
@@ -2031,6 +2117,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: GetTableResponse) => void
   ): Promise<GetTableResponse> {
     return this.request("GetTable", req, cb)
+  }
+
+  /**
+   * 删除语义实体（YAML格式）
+   */
+  async DeleteSemanticModel(
+    req: DeleteSemanticModelRequest,
+    cb?: (error: string, rep: DeleteSemanticModelResponse) => void
+  ): Promise<DeleteSemanticModelResponse> {
+    return this.request("DeleteSemanticModel", req, cb)
   }
 
   /**
