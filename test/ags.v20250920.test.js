@@ -98,9 +98,9 @@ it("ags.v20250920.AcquireSandboxInstanceToken", async function () {
     }
 })
 
-it("ags.v20250920.DescribeEvents", async function () {
+it("ags.v20250920.CreateVolume", async function () {
     try {
-       const data = await client.DescribeEvents({})
+       const data = await client.CreateVolume({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -228,6 +228,16 @@ it("ags.v20250920.DescribeRegistryRecordVersionList", async function () {
     }
 })
 
+it("ags.v20250920.UpdateVolumeTemplate", async function () {
+    try {
+       const data = await client.UpdateVolumeTemplate({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("ags.v20250920.ApproveRegistryRecord", async function () {
     try {
        const data = await client.ApproveRegistryRecord({})
@@ -241,6 +251,16 @@ it("ags.v20250920.ApproveRegistryRecord", async function () {
 it("ags.v20250920.DescribeRegistryRecordList", async function () {
     try {
        const data = await client.DescribeRegistryRecordList({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("ags.v20250920.CreateVolumeTemplate", async function () {
+    try {
+       const data = await client.CreateVolumeTemplate({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -338,9 +358,9 @@ it("ags.v20250920.DeleteRegistry", async function () {
     }
 })
 
-it("ags.v20250920.ModifySession", async function () {
+it("ags.v20250920.DeleteVolume", async function () {
     try {
-       const data = await client.ModifySession({})
+       const data = await client.DeleteVolume({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -358,9 +378,29 @@ it("ags.v20250920.DeleteDeployment", async function () {
     }
 })
 
+it("ags.v20250920.DeleteVolumeTemplate", async function () {
+    try {
+       const data = await client.DeleteVolumeTemplate({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("ags.v20250920.CreateSandboxTool", async function () {
     try {
        const data = await client.CreateSandboxTool({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("ags.v20250920.DescribeVolumeTemplateList", async function () {
+    try {
+       const data = await client.DescribeVolumeTemplateList({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -488,6 +528,16 @@ it("ags.v20250920.StopSandboxInstance", async function () {
     }
 })
 
+it("ags.v20250920.DescribeEvents", async function () {
+    try {
+       const data = await client.DescribeEvents({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("ags.v20250920.UpdateRegistryRecord", async function () {
     try {
        const data = await client.UpdateRegistryRecord({})
@@ -568,6 +618,16 @@ it("ags.v20250920.DeletePreCacheImage", async function () {
     }
 })
 
+it("ags.v20250920.ModifySession", async function () {
+    try {
+       const data = await client.ModifySession({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("ags.v20250920.DescribeRegistryList", async function () {
     try {
        const data = await client.DescribeRegistryList({})
@@ -581,6 +641,16 @@ it("ags.v20250920.DescribeRegistryList", async function () {
 it("ags.v20250920.DeleteSession", async function () {
     try {
        const data = await client.DeleteSession({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("ags.v20250920.DescribeVolumeList", async function () {
+    try {
+       const data = await client.DescribeVolumeList({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -681,6 +751,16 @@ it("ags.v20250920.DescribeEventCenterEvents", async function () {
 it("ags.v20250920.DescribeSessionSpace", async function () {
     try {
        const data = await client.DescribeSessionSpace({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("ags.v20250920.UpdateVolume", async function () {
+    try {
+       const data = await client.UpdateVolume({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

@@ -4094,6 +4094,28 @@ export interface RawImageWatermarkInput {
 }
 
 /**
+ * 图像通用物体擦除配置
+ */
+export interface ImageEraseObjectConfig {
+  /**
+   * <p>能力配置开关，可选值：</p><p>ON：开启；<br>OFF：关闭。<br>默认值：ON。</p>
+   */
+  Switch?: string
+  /**
+   * <p>涂抹擦除的mask文件输入信息</p>
+   */
+  MaskInfo?: MediaInputInfo
+  /**
+   * <p>不同擦除能力的模型档位，可选值：</p><p>枚举值：</p><p>erase-lite： 偏向擦除速度和性价比<br>erase-flash： 偏向擦除效果</p>
+   */
+  Model?: string
+  /**
+   * <p>当需要进行场景化自动擦除，设定需要擦除的对象。</p>
+   */
+  ErasePrompt?: string
+}
+
+/**
  * 爆款复刻 AIGC 生视频相关参数
  */
 export interface CloneViralAIGC {
@@ -7408,10 +7430,15 @@ export interface DubbingTranslateConfig {
  */
 export interface ImageEraseConfig {
   /**
-   * 图标擦除配置。
+   * <p>图标擦除配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ImageEraseLogo?: ImageEraseLogoConfig
+  /**
+   * <p>通用图像物体擦除</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ImageEraseObject?: ImageEraseObjectConfig
 }
 
 /**
@@ -13385,7 +13412,7 @@ export interface CreateOutputRTMPSettings {
  */
 export interface SubmitHunyuan3DTaskRequest {
   /**
-   * <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>
+   * <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li></ul>
    */
   ModelVersion?: string
   /**

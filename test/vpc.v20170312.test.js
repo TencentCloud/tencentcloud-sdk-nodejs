@@ -2558,6 +2558,16 @@ it("vpc.v20170312.CreateVpcPeeringConnection", async function () {
     }
 })
 
+it("vpc.v20170312.DescribeVpnGatewaySslServerLogs", async function () {
+    try {
+       const data = await client.DescribeVpnGatewaySslServerLogs({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("vpc.v20170312.DeleteDirectConnectGatewayCcnRoutes", async function () {
     try {
        const data = await client.DeleteDirectConnectGatewayCcnRoutes({})

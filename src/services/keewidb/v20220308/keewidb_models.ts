@@ -34,6 +34,20 @@ export interface ModifyInstanceParamsResponse {
 }
 
 /**
+ * EnableReplicaReadonly请求参数结构体
+ */
+export interface EnableReplicaReadonlyRequest {
+  /**
+   * <p>实例ID。</p>
+   */
+  InstanceId: string
+  /**
+   * <p>只读路由策略。</p><p>枚举值：</p><ul><li>master： 表示只读路由至主节点。</li><li>replication： 表示只读路由至从节点。默认值为：replication。</li></ul>
+   */
+  ReadonlyPolicy?: Array<string>
+}
+
+/**
  * ModifyAutoBackupConfig返回参数结构体
  */
 export interface ModifyAutoBackupConfigResponse {
@@ -1130,6 +1144,20 @@ export interface DescribeTaskListRequest {
 }
 
 /**
+ * DisableReplicaReadonly返回参数结构体
+ */
+export interface DisableReplicaReadonlyResponse {
+  /**
+   * <p>任务ID。</p>
+   */
+  TaskId?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateInstances返回参数结构体
  */
 export interface CreateInstancesResponse {
@@ -1487,6 +1515,20 @@ export interface StartUpInstanceRequest {
    * 实例 ID。
    */
   InstanceId: string
+}
+
+/**
+ * EnableReplicaReadonly返回参数结构体
+ */
+export interface EnableReplicaReadonlyResponse {
+  /**
+   * <p>任务ID。</p>
+   */
+  TaskId?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -2469,6 +2511,16 @@ export interface DescribeInstanceAccountResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DisableReplicaReadonly请求参数结构体
+ */
+export interface DisableReplicaReadonlyRequest {
+  /**
+   * <p>实例ID。</p>
+   */
+  InstanceId: string
 }
 
 /**

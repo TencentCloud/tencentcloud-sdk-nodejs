@@ -74,6 +74,16 @@ export interface DescribeSubtitleTemplateResponse {
 }
 
 /**
+ * DeleteCustomDictTemplate返回参数结构体
+ */
+export interface DeleteCustomDictTemplateResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeSubtitleTemplates请求参数结构体
  */
 export type DescribeSubtitleTemplatesRequest = null
@@ -1638,6 +1648,16 @@ export interface StartLiveAvatarRoomRequest {
 }
 
 /**
+ * DeleteCustomDictTemplate请求参数结构体
+ */
+export interface DeleteCustomDictTemplateRequest {
+  /**
+   * 字幕模板 ID 。
+   */
+  TemplateId: number
+}
+
+/**
  * DescribeLiveWatermarkRules请求参数结构体
  */
 export type DescribeLiveWatermarkRulesRequest = null
@@ -2238,13 +2258,17 @@ export interface WatermarkInfo {
 }
 
 /**
- * DescribeLiveDomainPlayInfoList请求参数结构体
+ * DeleteCasterLayoutInfo请求参数结构体
  */
-export interface DescribeLiveDomainPlayInfoListRequest {
+export interface DeleteCasterLayoutInfoRequest {
   /**
-   * 播放域名列表。
+   * <p>导播台ID。</p>
    */
-  PlayDomains?: Array<string>
+  CasterId: number
+  /**
+   * <p>要删除的布局Index。注：待删除的Index对应的布局需存在。</p>
+   */
+  LayoutIndex: number
 }
 
 /**
@@ -2772,6 +2796,26 @@ export interface ModifyLiveTranscodeTemplateRequest {
    */
   AdaptiveChildren?: Array<ChildTemplateInfo>
   /**
+   * <p>HLS 分片类型。<br>可选值：ts、fmp4。<br>注：编码方式为 H.265 时生效。</p>
+   */
+  HlsContainerFormat?: string
+  /**
+   * <p>编码标签。<br>可选值：hvc1、hev1。<br>注：HLS 分片类型选择 fmp4 时生效。</p>
+   */
+  HlsMp4VideoCodecTag?: string
+  /**
+   * <p>人脸模糊功能。<br>0 或不传：关闭。<br>1：开启。</p>
+   */
+  OpenFaceBlur?: number
+  /**
+   * <p>响度。</p>
+   */
+  Loudness?: number
+  /**
+   * <p>直播字幕模板 Id 。</p>
+   */
+  SubtitleTemplateId?: number
+  /**
    * <p>是否智能降码，1 表示智能降码。</p>
    */
   AudienceDrivenTranscode?: number
@@ -2779,6 +2823,26 @@ export interface ModifyLiveTranscodeTemplateRequest {
    * <p>智能降码人数阈值，当 AudienceDrivenTranscode = 1 时生效。  取值范围：[100, 1000000]。</p>
    */
   AudienceThreshold?: number
+  /**
+   * <p>音频采样率</p><p>单位：Hz</p><p>仅支持枚举值 44100、48000，0表示不配置该项</p>
+   */
+  AudioSampleRate?: number
+  /**
+   * <p>音频声道：1/2</p><p>单位：路</p>
+   */
+  AudioChannels?: number
+  /**
+   * <p>是否透传 SEI 信息</p><p>0=否，1=是</p>
+   */
+  PassthroughSEI?: number
+  /**
+   * <p>无人观看时停止时长阈值</p><p>单位：秒</p><p>范围为15 ~ 86400，0表示不配置该项；只支持普通转码跟极速高清模版  自适应码率模版不支持转码停止时长。</p>
+   */
+  IdleStopTime?: number
+  /**
+   * <p>视频码率上限：101 ~ 2000kbps，0表示不配置该项</p><p>单位：kbps</p>
+   */
+  MaxVideoBitrate?: number
 }
 
 /**
@@ -2907,6 +2971,26 @@ export interface CreateLiveTranscodeTemplateRequest {
    */
   AdaptiveChildren?: Array<ChildTemplateInfo>
   /**
+   * <p>HLS 分片类型。<br>可选值：ts、fmp4、空字符串。<br>注：编码方式为 H.265 时生效；非 H.265 时可将该字段设置为空字符串。</p>
+   */
+  HlsContainerFormat?: string
+  /**
+   * <p>编码标签。<br>可选值：hvc1、hev1、空字符串。<br>注：HLS 分片类型选择 fmp4 时生效；非 fmp4 时可将该字段设置为空字符串。</p>
+   */
+  HlsMp4VideoCodecTag?: string
+  /**
+   * <p>人脸模糊功能。<br>0 或不传：关闭。<br>1：开启。</p>
+   */
+  OpenFaceBlur?: number
+  /**
+   * <p>响度。</p>
+   */
+  Loudness?: number
+  /**
+   * <p>直播字幕模板 Id 。</p>
+   */
+  SubtitleTemplateId?: number
+  /**
    * <p>是否智能降码，1 表示智能降码。如果设置了智能降码，AiTransCode  = 1、Height = 0、VideoBitrate = 0、AdaptBitratePercent、AudienceThreshold 必须传递。</p>
    */
   AudienceDrivenTranscode?: number
@@ -2914,6 +2998,26 @@ export interface CreateLiveTranscodeTemplateRequest {
    * <p>智能降码人数阈值，当 AudienceDrivenTranscode = 1 时需要传递。</p><p>取值范围：[100, 1000000]</p>
    */
   AudienceThreshold?: number
+  /**
+   * <p>音频采样率，控制音频采样频率</p><p>单位：Hz</p><p>仅支持枚举值 44100、48000，0表示不配置该项</p>
+   */
+  AudioSampleRate?: number
+  /**
+   * <p>音频声道数</p><p>单位：路</p><p>1=单声道，2=双声道</p>
+   */
+  AudioChannels?: number
+  /**
+   * <p>是否透传 SEI 信息    </p><p>0=否，1=是</p>
+   */
+  PassthroughSEI?: number
+  /**
+   * <p>无人观看时停止时长阈值</p><p>单位：秒</p><p>取之范围为15 ~ 86400，0表示不配置该项；只支持普通转码跟极速高清模版  自适应码率模版不支持转码停止时长。</p>
+   */
+  IdleStopTime?: number
+  /**
+   * <p>视频码率上限</p><p>取值范围：[101, 2000]</p><p>单位：kbps</p>
+   */
+  MaxVideoBitrate?: number
 }
 
 /**
@@ -7637,6 +7741,16 @@ export interface DescribeOriginWhiteIpListRequest {
 }
 
 /**
+ * DeleteSubtitleTemplate返回参数结构体
+ */
+export interface DeleteSubtitleTemplateResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 导播台简略信息
  */
 export interface CasterBriefInfo {
@@ -7743,6 +7857,16 @@ export interface ModifyCasterMarkWordInfoResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DeleteSubtitleTemplate请求参数结构体
+ */
+export interface DeleteSubtitleTemplateRequest {
+  /**
+   * <p>字幕模板 ID 。</p>
+   */
+  TemplateId: number
 }
 
 /**
@@ -13999,17 +14123,13 @@ export interface DescribeLiveCertRequest {
 }
 
 /**
- * DeleteCasterLayoutInfo请求参数结构体
+ * DescribeLiveDomainPlayInfoList请求参数结构体
  */
-export interface DeleteCasterLayoutInfoRequest {
+export interface DescribeLiveDomainPlayInfoListRequest {
   /**
-   * <p>导播台ID。</p>
+   * 播放域名列表。
    */
-  CasterId: number
-  /**
-   * <p>要删除的布局Index。注：待删除的Index对应的布局需存在。</p>
-   */
-  LayoutIndex: number
+  PlayDomains?: Array<string>
 }
 
 /**

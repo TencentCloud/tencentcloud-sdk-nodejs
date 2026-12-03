@@ -188,9 +188,9 @@ it("dbbrain.v20210527.ModifyAlarmPolicy", async function () {
     }
 })
 
-it("dbbrain.v20210527.DescribeInterfaceEncryptKeyV2", async function () {
+it("dbbrain.v20210527.CreateTableSpaceDataRefreshTaskV2", async function () {
     try {
-       const data = await client.DescribeInterfaceEncryptKeyV2({})
+       const data = await client.CreateTableSpaceDataRefreshTaskV2({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -271,6 +271,26 @@ it("dbbrain.v20210527.DescribeDBDiagReportContent", async function () {
 it("dbbrain.v20210527.DescribeRedisCommandCostStatistics", async function () {
     try {
        const data = await client.DescribeRedisCommandCostStatistics({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("dbbrain.v20210527.DescribeTableSpaceDataRefreshTasksV2", async function () {
+    try {
+       const data = await client.DescribeTableSpaceDataRefreshTasksV2({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("dbbrain.v20210527.DescribeInterfaceEncryptKeyV2", async function () {
+    try {
+       const data = await client.DescribeInterfaceEncryptKeyV2({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

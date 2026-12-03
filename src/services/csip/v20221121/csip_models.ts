@@ -6747,6 +6747,16 @@ export interface AccessKeyRisk {
 }
 
 /**
+ * DescribeCWPSummary请求参数结构体
+ */
+export interface DescribeCWPSummaryRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+}
+
+/**
  * DescribeCWPMachineSystems请求参数结构体
  */
 export interface DescribeCWPMachineSystemsRequest {
@@ -35817,6 +35827,48 @@ export interface DescribeVULRiskAdvanceCFGListResponse {
 }
 
 /**
+ * DescribeCWPSummary返回参数结构体
+ */
+export interface DescribeCWPSummaryResponse {
+  /**
+   * <p>暴露机器数量</p>
+   */
+  ExposedMachineCount?: number
+  /**
+   * <p>未安装主机安全Agent的机器数量</p>
+   */
+  UninstalledAgentCount?: number
+  /**
+   * <p>Agent已离线的机器数量</p>
+   */
+  OfflineAgentCount?: number
+  /**
+   * <p>基础版的机器数量</p>
+   */
+  UnauthorizedAgentCount?: number
+  /**
+   * <p>新机器数量（最近15天）</p>
+   */
+  NewMachineCount?: number
+  /**
+   * <p>未防护机器数量</p>
+   */
+  NotProtectedCount?: number
+  /**
+   * <p>多云主机统计</p>
+   */
+  CloudMachineInfo?: Array<CloudMachineInfo>
+  /**
+   * <p>剩余配额</p>
+   */
+  LeftQuota?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeRepositoryImageAssets请求参数结构体
  */
 export interface DescribeRepositoryImageAssetsRequest {
@@ -45665,21 +45717,17 @@ export interface DspmIdentifyLevelGroupItem {
 }
 
 /**
- * UpdateAccessKeyRemark返回参数结构体
+ * 多云主机资产统计
  */
-export interface UpdateAccessKeyRemarkResponse {
+export interface CloudMachineInfo {
   /**
-   * 0:成功 1:失败
+   * <p>云服务商枚举</p>
    */
-  Code?: number
+  CloudFromEnum?: string
   /**
-   * 错误信息
+   * <p>主机数量</p>
    */
-  Msg?: string
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
+  Count?: number
 }
 
 /**
@@ -51509,6 +51557,24 @@ export interface DescribeCWPMachineSystemsResponse {
    * <p>总数</p>
    */
   Total?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * UpdateAccessKeyRemark返回参数结构体
+ */
+export interface UpdateAccessKeyRemarkResponse {
+  /**
+   * 0:成功 1:失败
+   */
+  Code?: number
+  /**
+   * 错误信息
+   */
+  Msg?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */

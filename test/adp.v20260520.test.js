@@ -448,6 +448,16 @@ it("adp.v20260520.CheckLabel", async function () {
     }
 })
 
+it("adp.v20260520.DescribeResourceUsageList", async function () {
+    try {
+       const data = await client.DescribeResourceUsageList({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("adp.v20260520.ModifyMsgRecordCategory", async function () {
     try {
        const data = await client.ModifyMsgRecordCategory({})

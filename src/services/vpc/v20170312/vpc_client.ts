@@ -680,6 +680,7 @@ import {
   ResetRoutePolicyAssociationsRequest,
   CreateVpnConnRoute,
   CreatePrivateNatGatewayRequest,
+  DescribeVpnGatewaySslServerLogsRequest,
   CreateCcnRouteTablesRequest,
   CreateDefaultVpcResponse,
   ModifyVpcAttributeResponse,
@@ -820,7 +821,7 @@ import {
   DescribeIp6TranslatorQuotaResponse,
   DeleteServiceTemplateGroupRequest,
   DeleteNatGatewayResponse,
-  ReplaceSecurityGroupPoliciesRequest,
+  DescribeVpnGatewaySslServerLogsResponse,
   DeletePrivateNatGatewayRequest,
   AdjustPublicAddressRequest,
   CreateDirectConnectGatewayResponse,
@@ -1051,6 +1052,7 @@ import {
   ConflictSource,
   CreateDhcpIpRequest,
   EnableRoutesRequest,
+  ReplaceSecurityGroupPoliciesRequest,
   DeleteTrafficPackagesResponse,
   DeleteCustomerGatewayRequest,
   LockCcnBandwidthsResponse,
@@ -3910,6 +3912,16 @@ LimitTypes取值范围：
     cb?: (error: string, rep: CreateVpcPeeringConnectionResponse) => void
   ): Promise<CreateVpcPeeringConnectionResponse> {
     return this.request("CreateVpcPeeringConnection", req, cb)
+  }
+
+  /**
+   * 本接口（DescribeVpnGatewaySslServerLogs）用于查询SSL-VPN-SERVER日志。
+   */
+  async DescribeVpnGatewaySslServerLogs(
+    req: DescribeVpnGatewaySslServerLogsRequest,
+    cb?: (error: string, rep: DescribeVpnGatewaySslServerLogsResponse) => void
+  ): Promise<DescribeVpnGatewaySslServerLogsResponse> {
+    return this.request("DescribeVpnGatewaySslServerLogs", req, cb)
   }
 
   /**

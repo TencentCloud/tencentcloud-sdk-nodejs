@@ -208,125 +208,129 @@ export interface DescribeRabbitMQServerlessConsumersResponse {
  */
 export interface DescribeRabbitMQServerlessQueueDetailResponse {
   /**
-   * 实例id
+   * <p>实例id</p>
    */
   InstanceId?: string
   /**
-   * Vhost参数
+   * <p>Vhost参数</p>
    */
   VirtualHost?: string
   /**
-   * 队列名称
+   * <p>队列名称</p>
    */
   QueueName?: string
   /**
-   * 队列类型,取值classic或quorum
+   * <p>队列类型,取值classic或quorum</p>
    */
   QueueType?: string
   /**
-   * 在线消费者数量
+   * <p>在线消费者数量</p>
    */
   Consumers?: number
   /**
-   * 持久标记
+   * <p>持久标记</p>
    */
   Durable?: boolean
   /**
-   * 自动清除
+   * <p>自动清除</p>
    */
   AutoDelete?: boolean
   /**
-   * 备注
+   * <p>备注</p>
    */
   Remark?: string
   /**
-   * MessageTTL参数,classic类型专用
+   * <p>MessageTTL参数,classic类型专用</p>
    */
   MessageTTL?: number
   /**
-   * AutoExpire参数
+   * <p>AutoExpire参数</p>
    */
   AutoExpire?: number
   /**
-   * MaxLength参数
+   * <p>MaxLength参数</p>
    */
   MaxLength?: number
   /**
-   * MaxLengthBytes参数
+   * <p>MaxLengthBytes参数</p>
    */
   MaxLengthBytes?: number
   /**
-   * DeliveryLimit参数,quorum类型专用
+   * <p>DeliveryLimit参数,quorum类型专用</p>
    */
   DeliveryLimit?: number
   /**
-   * OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx
+   * <p>OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx</p>
    */
   OverflowBehaviour?: string
   /**
-   * DeadLetterExchange参数
+   * <p>DeadLetterExchange参数</p>
    */
   DeadLetterExchange?: string
   /**
-   * DeadLetterRoutingKey参数
+   * <p>DeadLetterRoutingKey参数</p>
    */
   DeadLetterRoutingKey?: string
   /**
-   * SingleActiveConsumer参数
+   * <p>SingleActiveConsumer参数</p>
    */
   SingleActiveConsumer?: boolean
   /**
-   * MaximumPriority参数,classic类型专用
+   * <p>MaximumPriority参数,classic类型专用</p>
    */
   MaximumPriority?: number
   /**
-   * LazyMode参数,classic类型专用
+   * <p>LazyMode参数,classic类型专用</p>
    */
   LazyMode?: boolean
   /**
-   * MasterLocator参数,classic类型专用
+   * <p>MasterLocator参数,classic类型专用</p>
    */
   MasterLocator?: string
   /**
-   * MaxInMemoryLength参数,quorum类型专用
+   * <p>MaxInMemoryLength参数,quorum类型专用</p>
    */
   MaxInMemoryLength?: number
   /**
-   * MaxInMemoryBytes参数,quorum类型专用
+   * <p>MaxInMemoryBytes参数,quorum类型专用</p>
    */
   MaxInMemoryBytes?: number
   /**
-   * 创建时间戳,单位秒
+   * <p>创建时间戳,单位秒</p>
    */
   CreateTime?: number
   /**
-   * 节点
+   * <p>节点</p>
    */
   Node?: string
   /**
-   * 仲裁队列死信一致性策略
+   * <p>仲裁队列死信一致性策略</p>
    */
   DeadLetterStrategy?: string
   /**
-   * 仲裁队列的领导者选举策略
+   * <p>仲裁队列的领导者选举策略</p>
    */
   QueueLeaderLocator?: string
   /**
-   * 仲裁队列的初始副本组大小
+   * <p>仲裁队列的初始副本组大小</p>
    */
   QuorumInitialGroupSize?: number
   /**
-   * 是否为独占队列
+   * <p>是否为独占队列</p>
    */
   Exclusive?: boolean
   /**
-   * 生效的策略名
+   * <p>生效的策略名</p>
    */
   Policy?: string
   /**
-   * 扩展参数 key-value
+   * <p>扩展参数 key-value</p>
    */
   Arguments?: string
+  /**
+   * <p>消费超时时间</p><p>单位：分</p><p>默认值：30</p>
+   */
+  ConsumerTimeout?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -338,35 +342,31 @@ export interface DescribeRabbitMQServerlessQueueDetailResponse {
  */
 export interface DescribeRabbitMQServerlessVirtualHostRequest {
   /**
-   * 集群实例Id
+   * <p>集群实例Id</p>
    */
   InstanceId: string
   /**
-   * vhost名,不传则查询全部
+   * <p>vhost名,不传则查询全部</p>
    */
   VirtualHost?: string
   /**
-   * 分页Offset
+   * <p>分页Offset</p>
    */
   Offset?: number
   /**
-   * 分页Limit
+   * <p>分页Limit</p>
    */
   Limit?: number
   /**
-   * search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配
+   * <p>search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配</p>
    */
   Filters?: Filter
   /**
-   * 排序依据的字段：
-MessageHeapCount - 消息堆积数；
-MessageRateInOut - 生产消费速率之和；
-MessageRateIn - 生产速率；
-MessageRateOut - 消费速率；
+   * <p>排序依据的字段：<br>MessageHeapCount - 消息堆积数；<br>MessageRateInOut - 生产消费速率之和；<br>MessageRateIn - 生产速率；<br>MessageRateOut - 消费速率；</p>
    */
   SortElement?: string
   /**
-   * 排序顺序，ascend 或 descend
+   * <p>排序顺序，asc或 desc</p>
    */
   SortOrder?: string
 }
@@ -582,94 +582,97 @@ export interface ModifyRabbitMQServerlessInstanceRequest {
  */
 export interface RabbitMQServerlessInstance {
   /**
-   * 实例Id
+   * <p>实例Id</p>
    */
   InstanceId?: string
   /**
-   * 实例名称
+   * <p>实例名称</p>
    */
   InstanceName?: string
   /**
-   * 实例版本号
+   * <p>实例版本号</p>
    */
   InstanceVersion?: string
   /**
-   * 实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败
+   * <p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p>
    */
   Status?: number
   /**
-   * TPS
+   * <p>TPS</p>
    */
   MaxTps?: number
   /**
-   * 带宽
+   * <p>带宽</p>
    */
   MaxBandWidth?: number
   /**
-   * 集群过期时间
+   * <p>集群过期时间</p>
    */
   ExpireTime?: number
   /**
-   * 自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置)
+   * <p>自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置)</p>
    */
   AutoRenewFlag?: number
   /**
-   * 0-后付费，1-预付费
+   * <p>0-后付费，1-预付费</p>
    */
   PayMode?: number
   /**
-   * 备注
+   * <p>备注</p>
    */
   Remark?: string
   /**
-   * 集群规格
+   * <p>集群规格</p>
    */
   SpecName?: string
   /**
-   * 异常信息
+   * <p>异常信息</p>
    */
   ExceptionInformation?: string
   /**
-   * 公网接入点
+   * <p>公网接入点</p>
    */
   PublicAccessEndpoint?: string
   /**
-   * 私有网络接入点
+   * <p>私有网络接入点</p>
    */
   Vpcs?: Array<RabbitMQServerlessEndpoint>
   /**
-   * 实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败
-
+   * <p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p>
    */
   ClusterStatus?: number
   /**
-   * 集群类型：1
+   * <p>集群类型：1</p>
    */
   InstanceType?: number
   /**
-   * 过期时间
+   * <p>过期时间</p>
    */
   CreateTime?: number
   /**
-   * 为了兼容托管版，固定值 0
+   * <p>为了兼容托管版，固定值 0</p>
    */
   NodeCount?: number
   /**
-   * 为了兼容托管版，固定值 0
+   * <p>为了兼容托管版，固定值 0</p>
    */
   MaxStorage?: number
   /**
-   * 隔离时间
+   * <p>隔离时间</p>
    */
   IsolatedTime?: number
   /**
-   * Serverless 扩展字段
+   * <p>Serverless 扩展字段</p>
    */
   ServerlessExt?: string
   /**
-   * 实例标签列表
+   * <p>实例标签列表</p>
    */
   Tags?: Array<RabbitMQServerlessTag>
+  /**
+   * <p>公网TLS接入点</p>
+   */
+  TlsPublicAccessEndpoint?: string
 }
 
 /**
@@ -751,17 +754,29 @@ export interface RabbitMQUser {
  */
 export interface RabbitMQServerlessAccessInfo {
   /**
-   * 公网域名
+   * <p>公网域名</p>
    */
   PublicAccessEndpoint?: string
   /**
-   * 公网状态
+   * <p>公网状态</p>
    */
   PublicDataStreamStatus?: string
   /**
-   * 公网CLB实例ID
+   * <p>公网CLB实例ID</p>
    */
   PublicClbId?: string
+  /**
+   * <p>tls端口绑定的clb</p>
+   */
+  TlsPublicClbId?: string
+  /**
+   * <p>tls公网接入点</p>
+   */
+  TlsPublicAccessEndpoint?: string
+  /**
+   * <p>tls公网接入点状态</p>
+   */
+  TlsPublicDataStreamStatus?: string
 }
 
 /**
@@ -821,11 +836,11 @@ export interface QueueQuota {
  */
 export interface DescribeRabbitMQServerlessVirtualHostResponse {
   /**
-   * 返回vhost数量
+   * <p>返回vhost数量</p>
    */
   TotalCount?: number
   /**
-   * vhost详情列表
+   * <p>vhost详情列表</p>
    */
   VirtualHostList?: Array<RabbitMQVirtualHostInfo>
   /**
@@ -1128,6 +1143,14 @@ export interface RabbitMQClusterInfo {
    * <p>消费超时时间，单位min</p>
    */
   ConsumerTimeout?: number
+  /**
+   * <p>存储加密是否开启</p>
+   */
+  StoreEncryptEnabled?: boolean
+  /**
+   * <p>开启的情况下使用的kmskeyid</p>
+   */
+  KmsKeyId?: string
 }
 
 /**
@@ -1487,15 +1510,15 @@ export interface RabbitMQVirtualHostStatistics {
  */
 export interface DescribeRabbitMQServerlessQueueDetailRequest {
   /**
-   * 实例Id
+   * <p>实例Id</p>
    */
   InstanceId: string
   /**
-   * Vhost参数
+   * <p>Vhost参数</p>
    */
   VirtualHost: string
   /**
-   * 队列名称
+   * <p>队列名称</p>
    */
   QueueName: string
 }
@@ -1685,7 +1708,7 @@ export interface RabbitMQClusterSpecInfo {
  */
 export interface ModifyRabbitMQServerlessQueueResponse {
   /**
-   * 队列名称
+   * <p>队列名称</p>
    */
   QueueName?: string
   /**
@@ -2399,31 +2422,39 @@ export interface RabbitMQExchangeListInfo {
  */
 export interface ModifyRabbitMQServerlessQueueRequest {
   /**
-   * 实例Id
+   * <p>实例Id</p>
    */
   InstanceId: string
   /**
-   * Vhost参数
+   * <p>Vhost参数</p>
    */
   VirtualHost: string
   /**
-   * 队列名称
+   * <p>队列名称</p>
    */
   QueueName: string
   /**
-   * 新修改的备注
+   * <p>新修改的备注</p>
    */
   Remark?: string
   /**
-   * MessageTTL参数单位ms,classic类型专用
+   * <p>MessageTTL参数单位ms,classic类型专用</p>
    */
   MessageTTL?: number
   /**
-   * DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。
+   * <p>DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。</p>
    */
   DeadLetterExchange?: string
   /**
-   * DeadLetterRoutingKey参数。只能包含字母、数字、"."、"-"，"@"，"_"
+   * <p>DeadLetterRoutingKey参数。只能包含字母、数字、&quot;.&quot;、&quot;-&quot;，&quot;@&quot;，&quot;_&quot;</p>
    */
   DeadLetterRoutingKey?: string
+  /**
+   * <p>投递次数</p><p>取值范围：[1, 16]</p><p>默认值：16</p>
+   */
+  DeliveryLimit?: number
+  /**
+   * <p>消费超时时间</p><p>取值范围：[30, 720]</p><p>单位：分</p>
+   */
+  ConsumerTimeout?: number
 }

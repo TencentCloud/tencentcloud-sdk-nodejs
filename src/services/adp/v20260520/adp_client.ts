@@ -65,6 +65,7 @@ import {
   DescribeMsgRecordListRequest,
   WeeklyTime,
   UsageSummary,
+  DescribeResourceUsageListResponse,
   FileVolumeMount,
   SkillReferenceSummary,
   BillingAttribute,
@@ -73,6 +74,7 @@ import {
   AgentSpec,
   ClawAgentConfig,
   ModelLimit,
+  ParamValueConfig,
   Distribution,
   CreatePluginRequest,
   ThinkModel,
@@ -92,6 +94,7 @@ import {
   MCPResourceContents,
   DescribeUsageDetailListResponse,
   DescribeAppTriggerResponse,
+  DescribeResourceUsageListRequest,
   CallMCPToolRequest,
   ModifyVariableResponse,
   DescribeKBSummaryListRequest,
@@ -120,7 +123,7 @@ import {
   DescribeConflictQASummaryListResponse,
   DescribeConversationListRequest,
   ModelDetailInfo,
-  ModifyVariableRequest,
+  ConversationSecureInput,
   DescribeConcurrencyLimitDetailListRequest,
   DescribeNodeRunDetailResponse,
   MCPPluginConfig,
@@ -165,6 +168,7 @@ import {
   CreateKBRequest,
   CreateWorkflowRunResponse,
   DeleteMsgRecordCategoryResponse,
+  CommandExecutionInfo,
   GenerateModel,
   FavoriteSkillResponse,
   SkillShare,
@@ -181,7 +185,7 @@ import {
   PauseAppTriggerRequest,
   UnfavoritePromptTemplateResponse,
   MetaValue,
-  LabelTermModifyItem,
+  ConversationSecureInputItem,
   DescribePluginResponse,
   QACreateSpec,
   ModelParameter,
@@ -197,6 +201,7 @@ import {
   Statistic,
   QASegmentHighlight,
   DescribeSkillCategoryListResponse,
+  ResourceUsage,
   LarkChannelConfig,
   TimeRange,
   DescribeConsumptionDetailListResponse,
@@ -276,6 +281,7 @@ import {
   PromptTemplateSummary,
   ExportQARequest,
   DescribeSystemVariableListRequest,
+  FixedValue,
   DescribeReleaseSummaryResponse,
   QASummary,
   MCPToolConfig,
@@ -386,7 +392,7 @@ import {
   AgentBuiltinTool,
   CreateAgentRequest,
   ConversationExperience,
-  DeletePluginResponse,
+  DescribeSkillReferenceListRequest,
   DeletePluginRequest,
   AIOptimizeModel,
   SearchFilterConfig,
@@ -479,6 +485,7 @@ import {
   DBRetrievalConfig,
   ModelBadge,
   KBModelConfig,
+  LabelTermModifyItem,
   TokenUsage,
   PlatformUsageSummary,
   DeleteLabelListResponse,
@@ -620,7 +627,7 @@ import {
   CreatePromptTemplateResponse,
   AccessKeyPassThroughConfig,
   FavoritePromptTemplateRequest,
-  DescribeSkillReferenceListRequest,
+  DeletePluginResponse,
   AppTriggerParamBindingConfig,
   CreateSkillResponse,
   DescribeAuditLogListRequest,
@@ -666,6 +673,7 @@ import {
   ConversationQuestionnaire,
   SimilarQuestionStat,
   DescribeSystemVariableListResponse,
+  ModifyVariableRequest,
   DeletePromptTemplateLabelResponse,
   AppAdvancedConf,
   KBSummary,
@@ -1112,6 +1120,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CheckLabelResponse) => void
   ): Promise<CheckLabelResponse> {
     return this.request("CheckLabel", req, cb)
+  }
+
+  /**
+   * 查询账号资源详情，返回当前各项资源的配额与用量；每条用量均带资源类型（ResourceType）与计量单位（ResourceUnit），覆盖 PU、知识库存储容量、成员、共享知识库、空间、应用、云盘、专属并发、专属TPM、专属算力、应用接口QPM 等资源
+   */
+  async DescribeResourceUsageList(
+    req: DescribeResourceUsageListRequest,
+    cb?: (error: string, rep: DescribeResourceUsageListResponse) => void
+  ): Promise<DescribeResourceUsageListResponse> {
+    return this.request("DescribeResourceUsageList", req, cb)
   }
 
   /**

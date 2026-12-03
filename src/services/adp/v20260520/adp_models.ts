@@ -155,7 +155,7 @@ export interface AgentAdvancedConfig {
  */
 export interface FinalRerankConfig {
   /**
-   * <p>模型名称</p>
+   * 模型名称
    */
   ModelName?: string
 }
@@ -1074,6 +1074,24 @@ export interface UsageSummary {
 }
 
 /**
+ * DescribeResourceUsageList返回参数结构体
+ */
+export interface DescribeResourceUsageListResponse {
+  /**
+   * <p>各项资源的配额与用量；每条记录均带资源类型（ResourceType）与计量单位（ResourceUnit），未购买的资源配额为 0</p>
+   */
+  ResourceUsage?: Array<ResourceUsage>
+  /**
+   * <p>包数量</p>
+   */
+  TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 应用沙箱中的云盘挂载配置。
  */
 export interface FileVolumeMount {
@@ -1282,6 +1300,24 @@ export interface ModelLimit {
    * <p>模型提示词长度字符数限制</p>
    */
   PromptLengthLimit?: number
+}
+
+/**
+ * 工具入参配置
+ */
+export interface ParamValueConfig {
+  /**
+   * <p>参数配置来源</p><p>取值范围：[0, 2]</p><p>默认值：1</p><p>用户指定数据来源</p>
+   */
+  ParamValueSource?: number
+  /**
+   * <p>用户指定数据</p>
+   */
+  FixedValue?: FixedValue
+  /**
+   * <p>系统参数来源</p>
+   */
+  SystemVariable?: SystemVariable
 }
 
 /**
@@ -1672,6 +1708,16 @@ export interface DescribeAppTriggerResponse {
 }
 
 /**
+ * DescribeResourceUsageList请求参数结构体
+ */
+export interface DescribeResourceUsageListRequest {
+  /**
+   * <p>空间 ID；当前版本忽略该参数，一律按企业维度聚合返回</p>
+   */
+  SpaceId?: string
+}
+
+/**
  * CallMCPTool请求参数结构体
  */
 export interface CallMCPToolRequest {
@@ -1868,6 +1914,11 @@ export interface SearchAdvancedConfig {
    * <p>最终返回结果数</p>
    */
   RecallCount?: number
+  /**
+   * <p>图谱问题分解模型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  GraphDecomposeModel?: ModelDetailInfo
 }
 
 /**
@@ -2292,17 +2343,17 @@ export interface ModelDetailInfo {
 }
 
 /**
- * ModifyVariable请求参数结构体
+ * 安全输入组件
  */
-export interface ModifyVariableRequest {
+export interface ConversationSecureInput {
   /**
-   * app_id
+   * <p>安全输入组件标题</p>
    */
-  AppId: string
+  Title?: string
   /**
-   * 变量信息
+   * <p>安全输入项</p>
    */
-  Variable?: Variable
+  ItemList?: Array<ConversationSecureInputItem>
 }
 
 /**
@@ -3200,6 +3251,11 @@ export interface ConversationContent {
    */
   File?: ConversationFileInfo
   /**
+   * <p>MCP-APP调用信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  McpApp?: ConversationMcpApp
+  /**
    * <p>选项卡列表</p>
    */
   OptionCardList?: Array<string>
@@ -3262,10 +3318,10 @@ export interface ConversationContent {
    */
   WorkflowInput?: string
   /**
-   * <p>MCP-APP调用信息</p>
+   * <p>安全输入组件</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  McpApp?: ConversationMcpApp
+  SecureInput?: ConversationSecureInput
 }
 
 /**
@@ -3392,6 +3448,44 @@ export interface DeleteMsgRecordCategoryResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 消息斜杠命令
+ */
+export interface CommandExecutionInfo {
+  /**
+   * <p>命令参数；一期为空</p>
+   */
+  Args?: string
+  /**
+   * <p>命令名，一期仅支持 goal</p>
+   */
+  Name?: string
+  /**
+   * <p>命令执行状态</p><p>枚举值：</p><ul><li>0： 未指定</li><li>1： 执行中：创建目标后进入执行状态</li><li>2： 已暂停：用户停止生成</li><li>3： 已完成：模型标记目标已达成</li><li>4： 已阻塞：模型标记遇到阻塞或系统熔断</li><li>5： 预算耗尽：执行步数预算耗尽</li><li>6： 失败：Run 执行出错或被审核中断</li></ul>
+   */
+  Status?: number
+  /**
+   * <p>命令结束原因</p>
+   */
+  Reason?: string
+  /**
+   * <p>命令运行步数</p>
+   */
+  Round?: number
+  /**
+   * <p>命令开始时间（毫秒级时间戳）</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  StartTime?: string
+  /**
+   * <p>命令结束时间（毫秒级时间戳）</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  EndTime?: string
+  /**
+   * <p>命令耗时（毫秒）</p>
+   */
+  ElapsedMs?: string
 }
 
 /**
@@ -3724,25 +3818,29 @@ export interface MetaValue {
 }
 
 /**
- * 标签标准词修改项（增量更新）
+ * 安全输入项目
  */
-export interface LabelTermModifyItem {
+export interface ConversationSecureInputItem {
   /**
-   * <p>操作类型（不可为 0，取值：1=新增，2=修改，3=删除）<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>MODIFY_ACTION_UNKNOWN</td><td>0</td><td></td></tr><tr><td>MODIFY_ACTION_CREATE</td><td>1</td><td>新增</td></tr><tr><td>MODIFY_ACTION_UPDATE</td><td>2</td><td>修改</td></tr><tr><td>MODIFY_ACTION_DELETE</td><td>3</td><td>删除</td></tr></tbody></table></p>
+   * <p>安全输入项Key</p>
    */
-  ModifyAction: number
+  Key?: string
   /**
-   * <p>同义词列表（CREATE 与 UPDATE 时传完整同义词集合，覆盖式更新）</p>
+   * <p>安全输入项显示名称</p>
    */
-  SynonymList?: Array<string>
+  Label?: string
   /**
-   * <p>标准词（CREATE 与 UPDATE 必填，DELETE 可留空）</p>
+   * <p>安全输入项描述</p>
    */
-  Term?: string
+  Description?: string
   /**
-   * <p>标准词 ID（UPDATE 与 DELETE 必填，CREATE 留空由后台生成）</p>
+   * <p>安全输入项值</p>
    */
-  TermId?: string
+  Value?: string
+  /**
+   * <p>是否必填</p>
+   */
+  IsRequired?: boolean
 }
 
 /**
@@ -4060,6 +4158,40 @@ export interface DescribeSkillCategoryListResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 单项计费资源的配额与用量
+ */
+export interface ResourceUsage {
+  /**
+   * <p>最近7天即将到期的额度</p><p>单位：无</p><p>默认值：0</p>
+   */
+  ExpiringQuota?: number
+  /**
+   * <p>配额上限；未购买时为 0；IsUnlimited 为 true 时该值无意义</p>
+   */
+  Quota?: number
+  /**
+   * <p>计量单位，同时决定 Quota/Used 的取值范围；枚举值：RESOURCE_UNIT_COUNT(1) 个、RESOURCE_UNIT_BYTE(2) 字节、RESOURCE_UNIT_PU(3) PU（仅此单位允许小数）、RESOURCE_UNIT_QPM(4) 次/分钟、RESOURCE_UNIT_TPM(5) token/分钟、RESOURCE_UNIT_CONCURRENCY(6) 并发路数、RESOURCE_UNIT_COMPUTE_UNIT(7) 计算单元</p><table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>RESOURCE_UNIT_UNSPECIFIED</td><td>0</td><td>未指定</td></tr><tr><td>RESOURCE_UNIT_COUNT</td><td>1</td><td>个（成员、空间、应用、共享知识库数量等）</td></tr><tr><td>RESOURCE_UNIT_BYTE</td><td>2</td><td>字节（知识库容量、云盘容量）</td></tr><tr><td>RESOURCE_UNIT_PU</td><td>3</td><td>PU</td></tr><tr><td>RESOURCE_UNIT_QPM</td><td>4</td><td>次/分钟（应用接口 QPM）</td></tr><tr><td>RESOURCE_UNIT_TPM</td><td>5</td><td>token/分钟（专属 TPM）</td></tr><tr><td>RESOURCE_UNIT_CONCURRENCY</td><td>6</td><td>并发路数（专属并发）</td></tr><tr><td>RESOURCE_UNIT_COMPUTE_UNIT</td><td>7</td><td>计算单元（专属算力）</td></tr></tbody></table>
+   */
+  Unit?: number
+  /**
+   * <p>已用量；规格型资源（专属并发/专属 TPM/专属算力/应用接口 QPM）无用量概念，恒为 -1</p>
+   */
+  Used?: number
+  /**
+   * <p>计费资源类型</p><p>枚举值：</p><ul><li>1： 套餐包</li><li>2： PU（资源包 PU / PU 扩容包）</li><li>3： 空间数量（工作空间扩容包）</li><li>4： 成员数量（坐席包，基础账号）</li><li>5： 知识库存储容量（知识库扩容包）</li><li>6： 共享知识库数量（知识库数量扩容包）</li><li>7： 应用数量（应用数量扩容包）</li><li>8：  云盘存储容量（云盘容量扩容包）</li><li>9： 应用接口 QPM（应用接口 QPM 并发扩容包）</li><li>10： 专属并发（规格型，无用量）</li><li>11：  专属 TPM（规格型，无用量）</li><li>12： 专属算力/计算单元（规格型，无用量）</li></ul>
+   */
+  ResourceType?: number
+  /**
+   * <p>赠送额度</p><p>单位：无</p><p>默认值：0</p><p>单位：无</p>
+   */
+  SendQuota?: number
+  /**
+   * <p>套餐包额度</p><p>单位：无</p><p>默认值：0</p>
+   */
+  PlanQuota?: number
 }
 
 /**
@@ -4867,6 +4999,10 @@ export interface SearchContext {
    * <p>访客 ID</p>
    */
   VisitorId?: string
+  /**
+   * <p>空间 ID</p>
+   */
+  SpaceId?: string
 }
 
 /**
@@ -5287,21 +5423,26 @@ export interface DeleteChannelResponse {
  */
 export interface PluginParam {
   /**
-   * 参数配置是否隐藏不可见
+   * <p>参数配置是否隐藏不可见</p>
    */
   IsGlobalHidden?: boolean
   /**
-   * 参数是否必填
+   * <p>参数是否必填</p>
    */
   IsRequired?: boolean
   /**
-   * 参数名称
+   * <p>参数名称</p>
    */
   Name?: string
   /**
-   * 参数值
+   * <p>参数值</p>
    */
   Value?: string
+  /**
+   * <p>默认值配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DefaultValueConfig?: ParamValueConfig
 }
 
 /**
@@ -5836,7 +5977,17 @@ export interface DescribeSystemVariableListRequest {
   /**
    * 应用ID
    */
-  AppId: string
+  AppId?: string
+}
+
+/**
+ * 定义工具的默认值
+ */
+export interface FixedValue {
+  /**
+   * <p>固定值</p>
+   */
+  Value?: string
 }
 
 /**
@@ -7543,7 +7694,7 @@ export interface Variable {
  */
 export interface ExpirationAwareness {
   /**
-   * <p>是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序</p>
+   * 是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序
    */
   Enabled?: boolean
 }
@@ -7792,15 +7943,15 @@ export interface KBModifyExtendFields {
  */
 export interface QARetrievalConfig {
   /**
-   * <p>置信度阈值</p>
+   * 置信度阈值
    */
   Confidence?: number
   /**
-   * <p>是否启用</p>
+   * 是否启用
    */
   Enabled?: boolean
   /**
-   * <p>返回前 N 条</p>
+   * 返回前 N 条
    */
   TopN?: number
 }
@@ -8304,13 +8455,17 @@ export interface ConversationExperience {
 }
 
 /**
- * DeletePlugin返回参数结构体
+ * DescribeSkillReferenceList请求参数结构体
  */
-export interface DeletePluginResponse {
+export interface DescribeSkillReferenceListRequest {
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>Skill ID，必填</p>
    */
-  RequestId?: string
+  SkillId: string
+  /**
+   * <p>空间ID，必填</p>
+   */
+  SpaceId: string
 }
 
 /**
@@ -8347,11 +8502,11 @@ export interface AIOptimizeModel {
  */
 export interface SearchFilterConfig {
   /**
-   * <p>是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识</p>
+   * 是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识
    */
   OnlyRetrievalSelectedLabel?: boolean
   /**
-   * <p>检索过滤</p>
+   * 检索过滤
 注意：此字段可能返回 null，表示取不到有效值。
    */
   SearchFilter?: SearchFilter
@@ -8380,45 +8535,45 @@ export interface CreateSimilarQuestionRequest {
  */
 export interface KBRetrievalConfig {
   /**
-   * <p>数据库检索配置</p>
+   * 数据库检索配置
 注意：此字段可能返回 null，表示取不到有效值。
    */
   DbRetrievalConfig?: DBRetrievalConfig
   /**
-   * <p>文档检索配置</p>
+   * 文档检索配置
 注意：此字段可能返回 null，表示取不到有效值。
    */
   DocRetrievalConfig?: DocRetrievalConfig
   /**
-   * <p>知识库 ID</p>
+   * 知识库 ID
    */
   KbId?: string
   /**
-   * <p>检索可选配置</p>
+   * 检索可选配置
 注意：此字段可能返回 null，表示取不到有效值。
    */
   OptionConfig?: RetrievalOption
   /**
-   * <p>QA 检索配置</p>
+   * QA 检索配置
 注意：此字段可能返回 null，表示取不到有效值。
    */
   QaRetrievalConfig?: QARetrievalConfig
   /**
-   * <p>rerank 配置</p>
+   * rerank 配置
 注意：此字段可能返回 null，表示取不到有效值。
    */
   RerankConfig?: RerankConfig
   /**
-   * <p>检索过滤配置</p>
+   * 检索过滤配置
 注意：此字段可能返回 null，表示取不到有效值。
    */
   SearchFilterConfig?: SearchFilterConfig
   /**
-   * <p>检索策略：1=混合，2=语义，3=关键词，4=无<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></tbody></table></p>
+   * 检索策略：1=混合，2=语义，3=关键词，4=无<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></table>
    */
   StrategyType?: number
   /**
-   * <p>text2sql 模型</p>
+   * text2sql 模型
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TextToSqlModel?: ModelDetailInfo
@@ -8935,15 +9090,15 @@ export interface ComplexBilling {
  */
 export interface DocRetrievalConfig {
   /**
-   * <p>置信度阈值</p>
+   * 置信度阈值
    */
   Confidence?: number
   /**
-   * <p>是否启用</p>
+   * 是否启用
    */
   Enabled?: boolean
   /**
-   * <p>返回前 N 条</p>
+   * 返回前 N 条
    */
   TopN?: number
 }
@@ -9049,13 +9204,13 @@ export interface ConversationFileInfo {
    */
   FileUrl: string
   /**
-   * <p>文件在沙箱中的原始路径</p>
-   */
-  LocalPath?: string
-  /**
    * <p>文件审核状态</p><p>枚举值：</p><ul><li>1： 审核中</li><li>2： 审核通过</li><li>3： 审核不通过</li></ul>
    */
   AuditStatus?: number
+  /**
+   * <p>文件在沙箱中的原始路径</p>
+   */
+  LocalPath?: string
 }
 
 /**
@@ -9586,6 +9741,10 @@ export interface ConversationMessageExtraInfo {
    */
   CanRate?: boolean
   /**
+   * <p>命令执行信息</p>
+   */
+  CommandExecutionInfo?: Array<CommandExecutionInfo>
+  /**
    * <p>消息处理开始时间戳（毫秒）</p>
    */
   EndTime?: string
@@ -9597,6 +9756,14 @@ export interface ConversationMessageExtraInfo {
    * <p>是否大模型生成</p>
    */
   IsModelGenerated?: boolean
+  /**
+   * <p>是否是子 Agent 的消息</p>
+   */
+  IsSubAgent?: boolean
+  /**
+   * <p>是否是 Agent Team 模式下的 teammate 成员</p>
+   */
+  IsTeammate?: boolean
   /**
    * <p>用户反馈标签列表</p>
    */
@@ -9614,17 +9781,9 @@ export interface ConversationMessageExtraInfo {
    */
   SubAgentRunId?: string
   /**
-   * <p>是否是子 Agent 的消息</p>
-   */
-  IsSubAgent?: boolean
-  /**
    * <p>子 Agent 线程 ID</p>
    */
   SubAgentThreadId?: string
-  /**
-   * <p>是否是 Agent Team 模式下的 teammate 成员</p>
-   */
-  IsTeammate?: boolean
   /**
    * <p>Agent Team 模式下的 teammate 名称</p>
    */
@@ -9633,6 +9792,10 @@ export interface ConversationMessageExtraInfo {
    * <p>工作流节点名称</p>
    */
   WorkflowNodeName?: string
+  /**
+   * <p>工具描述</p>
+   */
+  ToolDescription?: string
 }
 
 /**
@@ -10352,7 +10515,7 @@ export interface SearchKnowledgeRequest {
  */
 export interface DBRetrievalConfig {
   /**
-   * <p>是否启用</p>
+   * 是否启用
    */
   Enabled?: boolean
 }
@@ -10395,6 +10558,28 @@ export interface KBModelConfig {
    * <p>Schema 生成模型</p>
    */
   SchemaModel?: string
+}
+
+/**
+ * 标签标准词修改项（增量更新）
+ */
+export interface LabelTermModifyItem {
+  /**
+   * <p>操作类型（不可为 0，取值：1=新增，2=修改，3=删除）<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>MODIFY_ACTION_UNKNOWN</td><td>0</td><td></td></tr><tr><td>MODIFY_ACTION_CREATE</td><td>1</td><td>新增</td></tr><tr><td>MODIFY_ACTION_UPDATE</td><td>2</td><td>修改</td></tr><tr><td>MODIFY_ACTION_DELETE</td><td>3</td><td>删除</td></tr></tbody></table></p>
+   */
+  ModifyAction: number
+  /**
+   * <p>同义词列表（CREATE 与 UPDATE 时传完整同义词集合，覆盖式更新）</p>
+   */
+  SynonymList?: Array<string>
+  /**
+   * <p>标准词（CREATE 与 UPDATE 必填，DELETE 可留空）</p>
+   */
+  Term?: string
+  /**
+   * <p>标准词 ID（UPDATE 与 DELETE 必填，CREATE 留空由后台生成）</p>
+   */
+  TermId?: string
 }
 
 /**
@@ -10894,6 +11079,11 @@ export interface RequestParam {
    * <table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>PARAM_TYPE_STRING</td><td>0</td><td>字符串</td></tr><tr><td>PARAM_TYPE_INT</td><td>1</td><td>整数</td></tr><tr><td>PARAM_TYPE_FLOAT</td><td>2</td><td>浮点数</td></tr><tr><td>PARAM_TYPE_BOOL</td><td>3</td><td>布尔值</td></tr><tr><td>PARAM_TYPE_OBJECT</td><td>4</td><td>对象</td></tr><tr><td>PARAM_TYPE_ARRAY_STRING</td><td>5</td><td>字符串数组</td></tr><tr><td>PARAM_TYPE_ARRAY_INT</td><td>6</td><td>整数数组</td></tr><tr><td>PARAM_TYPE_ARRAY_FLOAT</td><td>7</td><td>浮点数数组</td></tr><tr><td>PARAM_TYPE_ARRAY_BOOL</td><td>8</td><td>布尔值数组</td></tr><tr><td>PARAM_TYPE_ARRAY_OBJECT</td><td>9</td><td>对象数组</td></tr><tr><td>PARAM_TYPE_ARRAY_ARRAY</td><td>20</td><td>数组嵌套</td></tr><tr><td>PARAM_TYPE_NULL</td><td>99</td><td>空值</td></tr><tr><td>PARAM_TYPE_UNSPECIFIED</td><td>100</td><td>未指定类型，用于OneOf和AnyOf场景</td></tr></tbody></table>
    */
   Type?: number
+  /**
+   * <p>默认值配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DefaultValueConfig?: ParamValueConfig
 }
 
 /**
@@ -11300,23 +11490,23 @@ export interface ModifyDocResponse {
  */
 export interface SearchFilter {
   /**
-   * <p>检索过滤类型<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_FILTER_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE</td><td>1</td><td>用户自定义标签值</td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE_ID</td><td>2</td><td>用户自定义标签值ID</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_ID</td><td>3</td><td>指定文档 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_CATEGORY_ID</td><td>4</td><td>指定文档分类 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DB_TABLE_ID</td><td>5</td><td>指定数据库表 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_KB_SCHEMA_ID</td><td>6</td><td>指定知识库 schema ID</td></tr></tbody></table></p>
+   * 检索过滤类型<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_FILTER_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE</td><td>1</td><td>用户自定义标签值</td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE_ID</td><td>2</td><td>用户自定义标签值ID</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_ID</td><td>3</td><td>指定文档 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_CATEGORY_ID</td><td>4</td><td>指定文档分类 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DB_TABLE_ID</td><td>5</td><td>指定数据库表 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_KB_SCHEMA_ID</td><td>6</td><td>指定知识库 schema ID</td></tr></table>
    */
   FilterType?: number
   /**
-   * <p>过滤值列表，根据SearchFilterType取值1：传自定义标签值；2：传自定义标签值ID；3：传文档ID；4：传分类ID</p>
+   * 过滤值列表，根据SearchFilterType取值1：传自定义标签值；2：传自定义标签值ID；3：传文档ID；4：传分类ID
    */
   FilterValueList?: Array<string>
   /**
-   * <p>用户自定义标签 ID</p>
+   * 用户自定义标签 ID
    */
   LabelId?: string
   /**
-   * <p>逻辑运算符：AND 或 OR<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>LOGIC_OPR_NOOP</td><td>0</td><td></td></tr><tr><td>LOGIC_OPR_AND</td><td>1</td><td></td></tr><tr><td>LOGIC_OPR_OR</td><td>2</td><td></td></tr></tbody></table></p>
+   * 逻辑运算符：AND 或 OR<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>LOGIC_OPR_NOOP</td><td>0</td><td></td></tr><tr><td>LOGIC_OPR_AND</td><td>1</td><td></td></tr><tr><td>LOGIC_OPR_OR</td><td>2</td><td></td></tr></table>
    */
   LogicOp?: number
   /**
-   * <p>嵌套检索过滤</p>
+   * 嵌套检索过滤
    */
   SearchFilterList?: Array<SearchFilter>
 }
@@ -12426,7 +12616,7 @@ export interface QAMetadata {
  */
 export interface GraphRAG {
   /**
-   * <p>是否启用</p>
+   * 是否启用
    */
   Enabled?: boolean
 }
@@ -13073,7 +13263,7 @@ export interface CreateSkillShareResponse {
  */
 export interface TableEnhancement {
   /**
-   * <p>是否启用</p>
+   * 是否启用
    */
   Enabled?: boolean
 }
@@ -13289,17 +13479,13 @@ export interface FavoritePromptTemplateRequest {
 }
 
 /**
- * DescribeSkillReferenceList请求参数结构体
+ * DeletePlugin返回参数结构体
  */
-export interface DescribeSkillReferenceListRequest {
+export interface DeletePluginResponse {
   /**
-   * <p>Skill ID，必填</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  SkillId: string
-  /**
-   * <p>空间ID，必填</p>
-   */
-  SpaceId: string
+  RequestId?: string
 }
 
 /**
@@ -13657,11 +13843,11 @@ export interface PluginConfig {
  */
 export interface RerankConfig {
   /**
-   * <p>是否启用</p>
+   * 是否启用
    */
   Enabled?: boolean
   /**
-   * <p>模型名称</p>
+   * 模型名称
    */
   ModelName?: string
 }
@@ -13919,17 +14105,17 @@ export interface NodeRunContent {
  */
 export interface RetrievalOption {
   /**
-   * <p>时效性检索增强配置</p>
+   * 时效性检索增强配置
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ExpirationAwareness?: ExpirationAwareness
   /**
-   * <p>GraphRAG配置</p>
+   * GraphRAG配置
 注意：此字段可能返回 null，表示取不到有效值。
    */
   GraphRag?: GraphRAG
   /**
-   * <p>表格增强配置</p>
+   * 表格增强配置
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TableEnhancement?: TableEnhancement
@@ -14215,6 +14401,20 @@ export interface DescribeSystemVariableListResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * ModifyVariable请求参数结构体
+ */
+export interface ModifyVariableRequest {
+  /**
+   * app_id
+   */
+  AppId: string
+  /**
+   * 变量信息
+   */
+  Variable?: Variable
 }
 
 /**

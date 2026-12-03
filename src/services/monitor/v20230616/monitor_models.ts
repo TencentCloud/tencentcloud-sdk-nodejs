@@ -1176,6 +1176,10 @@ export interface SessionInfo {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TaskId?: string
+  /**
+   * <p>会话已记录的推理等级</p>
+   */
+  ThinkingLevel?: string
 }
 
 /**

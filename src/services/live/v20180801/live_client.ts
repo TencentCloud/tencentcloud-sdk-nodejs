@@ -21,6 +21,7 @@ import {
   DescribeCasterDisplayInfoResponse,
   DescribeLiveXP2PDetailInfoListResponse,
   DescribeSubtitleTemplateResponse,
+  DeleteCustomDictTemplateResponse,
   DescribeSubtitleTemplatesRequest,
   AvatarImageInfo,
   DescribeOriginStreamInfoResponse,
@@ -84,6 +85,7 @@ import {
   DeleteLiveWatermarkRuleRequest,
   DescribeLiveWatermarksRequest,
   StartLiveAvatarRoomRequest,
+  DeleteCustomDictTemplateRequest,
   DescribeLiveWatermarkRulesRequest,
   EnableOptimalSwitchingRequest,
   DescribeCasterInputInfosResponse,
@@ -110,7 +112,7 @@ import {
   DescribeStreamPushInfoListResponse,
   TimeShiftTemplate,
   WatermarkInfo,
-  DescribeLiveDomainPlayInfoListRequest,
+  DeleteCasterLayoutInfoRequest,
   CasterInputInfo,
   DeleteLiveWatermarkRuleResponse,
   ModifySubtitleTemplateRequest,
@@ -361,10 +363,12 @@ import {
   AuditImageDeleteDetail,
   RestartLivePullStreamTaskRequest,
   DescribeOriginWhiteIpListRequest,
+  DeleteSubtitleTemplateResponse,
   CasterBriefInfo,
   DescribeCasterTransitionTypesRequest,
   DelayInfo,
   ModifyCasterMarkWordInfoResponse,
+  DeleteSubtitleTemplateRequest,
   EnableOptimalSwitchingResponse,
   TimeShiftSubStream,
   DescribeLiveStreamMonitorRequest,
@@ -625,7 +629,7 @@ import {
   PushQualityData,
   InterruptAvatarRealtimeRequest,
   DescribeLiveCertRequest,
-  DeleteCasterLayoutInfoRequest,
+  DescribeLiveDomainPlayInfoListRequest,
   ModifyCasterMarkPicInfoResponse,
   PlaySumStatInfo,
   DeleteAuditKeywordsResponse,
@@ -1835,14 +1839,13 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
   }
 
   /**
-     * 该接口为监控数据接口，数据采集及统计方式与计费数据不同，仅供运营分析使用，不能用于计费对账参考。
-支持查询某天或某段时间的转码详细信息。由于转码数据量较大，如果查询时间跨度太长可能会拉不到数据，可以尝试将查询时间范围缩小些再重试。
-     */
-  async DescribeLiveTranscodeDetailInfo(
-    req: DescribeLiveTranscodeDetailInfoRequest,
-    cb?: (error: string, rep: DescribeLiveTranscodeDetailInfoResponse) => void
-  ): Promise<DescribeLiveTranscodeDetailInfoResponse> {
-    return this.request("DescribeLiveTranscodeDetailInfo", req, cb)
+   * 调用该接口，获取可用的数字人形象信息列表。包括官方预制形象，以及个人定制形象。
+   */
+  async DescribeLiveAvatarImageList(
+    req?: DescribeLiveAvatarImageListRequest,
+    cb?: (error: string, rep: DescribeLiveAvatarImageListResponse) => void
+  ): Promise<DescribeLiveAvatarImageListResponse> {
+    return this.request("DescribeLiveAvatarImageList", req, cb)
   }
 
   /**
@@ -2252,6 +2255,16 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
   }
 
   /**
+   * 删除字幕模板。
+   */
+  async DeleteSubtitleTemplate(
+    req: DeleteSubtitleTemplateRequest,
+    cb?: (error: string, rep: DeleteSubtitleTemplateResponse) => void
+  ): Promise<DeleteSubtitleTemplateResponse> {
+    return this.request("DeleteSubtitleTemplate", req, cb)
+  }
+
+  /**
    * 提前结束录制，中止运行中的录制任务并生成录制文件。任务被成功终止后，本次任务将不再启动。
    */
   async StopRecordTask(
@@ -2383,13 +2396,13 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
   }
 
   /**
-   * 调用该接口，获取可用的数字人形象信息列表。包括官方预制形象，以及个人定制形象。
+   * 删除字幕热词模板。
    */
-  async DescribeLiveAvatarImageList(
-    req?: DescribeLiveAvatarImageListRequest,
-    cb?: (error: string, rep: DescribeLiveAvatarImageListResponse) => void
-  ): Promise<DescribeLiveAvatarImageListResponse> {
-    return this.request("DescribeLiveAvatarImageList", req, cb)
+  async DeleteCustomDictTemplate(
+    req: DeleteCustomDictTemplateRequest,
+    cb?: (error: string, rep: DeleteCustomDictTemplateResponse) => void
+  ): Promise<DeleteCustomDictTemplateResponse> {
+    return this.request("DeleteCustomDictTemplate", req, cb)
   }
 
   /**
@@ -2794,6 +2807,17 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
     cb?: (error: string, rep: DeleteLivePadTemplateResponse) => void
   ): Promise<DeleteLivePadTemplateResponse> {
     return this.request("DeleteLivePadTemplate", req, cb)
+  }
+
+  /**
+     * 该接口为监控数据接口，数据采集及统计方式与计费数据不同，仅供运营分析使用，不能用于计费对账参考。
+支持查询某天或某段时间的转码详细信息。由于转码数据量较大，如果查询时间跨度太长可能会拉不到数据，可以尝试将查询时间范围缩小些再重试。
+     */
+  async DescribeLiveTranscodeDetailInfo(
+    req: DescribeLiveTranscodeDetailInfoRequest,
+    cb?: (error: string, rep: DescribeLiveTranscodeDetailInfoResponse) => void
+  ): Promise<DescribeLiveTranscodeDetailInfoResponse> {
+    return this.request("DescribeLiveTranscodeDetailInfo", req, cb)
   }
 
   /**

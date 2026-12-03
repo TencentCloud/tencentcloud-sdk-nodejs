@@ -1908,9 +1908,9 @@ it("csip.v20221121.DescribeDomainAssets", async function () {
     }
 })
 
-it("csip.v20221121.ModifyNotifyAssetConfig", async function () {
+it("csip.v20221121.ModifyImageRegistryTimedScanTaskConfig", async function () {
     try {
-       const data = await client.ModifyNotifyAssetConfig({})
+       const data = await client.ModifyImageRegistryTimedScanTaskConfig({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -3188,9 +3188,9 @@ it("csip.v20221121.CheckIsUltimateVersion", async function () {
     }
 })
 
-it("csip.v20221121.ModifyImageRegistryTimedScanTaskConfig", async function () {
+it("csip.v20221121.DescribeCWPSummary", async function () {
     try {
-       const data = await client.ModifyImageRegistryTimedScanTaskConfig({})
+       const data = await client.DescribeCWPSummary({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -5651,6 +5651,16 @@ it("csip.v20221121.DescribeCosActionList", async function () {
 it("csip.v20221121.ModifyNotifyAgentOfflineDuration", async function () {
     try {
        const data = await client.ModifyNotifyAgentOfflineDuration({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("csip.v20221121.ModifyNotifyAssetConfig", async function () {
+    try {
+       const data = await client.ModifyNotifyAssetConfig({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

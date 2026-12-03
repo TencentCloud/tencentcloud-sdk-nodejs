@@ -1155,6 +1155,10 @@ export interface SREInstance {
    * <p>维护窗口</p>
    */
   MaintenanceWindow?: Array<MaintenanceWindow>
+  /**
+   * <p>标签信息</p>
+   */
+  TagInfos?: Array<InstanceTagInfo>
 }
 
 /**
@@ -1566,6 +1570,60 @@ export interface CustomGuardrailResourceRefInput {
    * <p>上述类型的管控业务资源 ID，可从 DescribeAIGWCustomGuardrailBindableResources 获取；不是审核引擎 ServiceId，也不是 Kong RouteId。请原样使用接口返回 ID。</p>
    */
   ResourceId: string
+}
+
+/**
+ * zk的系统参数描述
+ */
+export interface ZooKeeperConfigInfo {
+  /**
+   * 参数名称
+   */
+  ConfigName?: string
+  /**
+   * 当前运行参数值
+   */
+  CurrentValue?: string
+  /**
+   * 配置的类型说明	
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ConfigType?: string
+  /**
+   * 配置类型的限制描述
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ConfigTypeLimit?: string
+  /**
+   * 默认运行参数值
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DefaultValue?: string
+  /**
+   * 参数描述说明
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Desc?: string
+  /**
+   * true表示只读，不支持修改
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ReadOnly?: boolean
+  /**
+   * 对应的分组:zoo、sasl、env
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  GroupName?: string
+  /**
+   * 依赖的配置项，需要同时满足
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DependencyConfigs?: string
+  /**
+   * 分组中文显示名称
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  GroupNameDesc?: string
 }
 
 /**
@@ -10137,7 +10195,7 @@ export interface DescribeCloudNativeAPIGatewayRoutesRequest {
  */
 export interface CreateEngineResponse {
   /**
-   * 引擎实例 ID
+   * <p>引擎实例 ID</p>
    */
   InstanceId?: string
   /**
@@ -13924,178 +13982,97 @@ export interface NativeGatewayServerGroups {
  */
 export interface CreateEngineRequest {
   /**
-   * 引擎类型。参考值：
-- zookeeper
-- nacos
-- consul
-- apollo
-- eureka
-- polaris
+   * <p>引擎类型。参考值：</p><ul><li>zookeeper</li><li>nacos</li><li>consul</li><li>apollo</li><li>eureka</li><li>polaris</li></ul>
    */
   EngineType: string
   /**
-   * 引擎的开源版本。每种引擎支持的开源版本不同，请参考产品文档或者控制台购买页
+   * <p>引擎的开源版本。每种引擎支持的开源版本不同，请参考产品文档或者控制台购买页</p>
    */
   EngineVersion: string
   /**
-   * 引擎的产品版本。参考值：
-- STANDARD： 标准版
-- PROFESSIONAL: 专业版（Zookeeper）/企业版（PolarisMesh）
-
-引擎各版本及可选择的规格、节点数说明：
-apollo - STANDARD版本
-规格列表：1C2G、2C4G、4C8G、8C16G、16C32G
-节点数：1，2，3，4，5
-
-eureka - STANDARD版本
-规格列表：1C2G、2C4G、4C8G、8C16G、16C32G
-节点数：3，4，5
-
-polarismesh - STANDARD版本
-规格列表：NUM50、NUM100、NUM200、NUM500、NUM1000、NUM5000、NUM10000、NUM50000
-
-兼容原spec-xxxxxx形式的规格ID
+   * <p>引擎的产品版本。参考值：</p><ul><li>STANDARD： 标准版</li><li>PROFESSIONAL: 专业版（Zookeeper）/企业版（PolarisMesh）</li></ul><p>引擎各版本及可选择的规格、节点数说明：<br>apollo - STANDARD版本<br>规格列表：1C2G、2C4G、4C8G、8C16G、16C32G<br>节点数：1，2，3，4，5</p><p>eureka - STANDARD版本<br>规格列表：1C2G、2C4G、4C8G、8C16G、16C32G<br>节点数：3，4，5</p><p>polarismesh - STANDARD版本<br>规格列表：NUM50、NUM100、NUM200、NUM500、NUM1000、NUM5000、NUM10000、NUM50000</p><p>兼容原spec-xxxxxx形式的规格ID</p>
    */
   EngineProductVersion: string
   /**
-   * 引擎所在地域。参考值说明：
-中国区 参考值：
-- ap-guangzhou：广州
-- ap-beijing：北京
-- ap-chengdu：成都
-- ap-chongqing：重庆
-- ap-nanjing：南京
-- ap-shanghai：上海
-- ap-hongkong：香港
-- ap-taipei：台北
-亚太区 参考值：
-- ap-jakarta：雅加达
-- ap-singapore：新加坡
-北美区 参考值
-- na-siliconvalley：硅谷
-- na-ashburn: 弗吉尼亚
-金融专区 参考值
-- ap-beijing-fsi：北京金融
-- ap-shanghai-fsi：上海金融
-- ap-shenzhen-fsi：深圳金融
+   * <p>引擎所在地域。参考值说明：<br>中国区 参考值：</p><ul><li>ap-guangzhou：广州</li><li>ap-beijing：北京</li><li>ap-chengdu：成都</li><li>ap-chongqing：重庆</li><li>ap-nanjing：南京</li><li>ap-shanghai：上海</li><li>ap-hongkong：香港</li><li>ap-taipei：台北<br>亚太区 参考值：</li><li>ap-jakarta：雅加达</li><li>ap-singapore：新加坡<br>北美区 参考值</li><li>na-siliconvalley：硅谷</li><li>na-ashburn: 弗吉尼亚<br>金融专区 参考值</li><li>ap-beijing-fsi：北京金融</li><li>ap-shanghai-fsi：上海金融</li><li>ap-shenzhen-fsi：深圳金融</li></ul>
    */
   EngineRegion: string
   /**
-   * 引擎名称。参考值：
-- eurek-test
+   * <p>引擎名称。参考值：</p><ul><li>eurek-test</li></ul>
    */
   EngineName: string
   /**
-   * 付费类型。参考值：
-- 0：后付费
-- 1：预付费（接口暂不支持创建预付费实例）
+   * <p>付费类型。参考值：</p><ul><li>0：后付费</li><li>1：预付费（接口暂不支持创建预付费实例）</li></ul>
    */
   TradeType: number
   /**
-   * 引擎的节点规格 ID。参见EngineProductVersion字段说明
-北极星支持的引擎规格ID与节点数对应关系：
-基础版：
-spec-c160bas1 500
-spec-c160bas2 1000
-spec-c160bas3 2000
-spec-c160bas4 5000
-spec-c160bas5 10000
-spec-c160bas6 20000
-spec-c160bas7 50000
-企业版：
-spec-c160pro50 50
-spec-c160pro100 100
-spec-c160pro200 200
-spec-c160pro500 500
-spec-c160pro1k 1000
-spec-c160pro5k 5000
-spec-c160pro10k 10000
-spec-c160pro20k 20000
-spec-c160pro50k 50000
-开发版：
-spec-c160dev1 50
+   * <p>引擎的节点规格 ID。参见EngineProductVersion字段说明<br>北极星支持的引擎规格ID与节点数对应关系：<br>基础版：<br>spec-c160bas1 500<br>spec-c160bas2 1000<br>spec-c160bas3 2000<br>spec-c160bas4 5000<br>spec-c160bas5 10000<br>spec-c160bas6 20000<br>spec-c160bas7 50000<br>企业版：<br>spec-c160pro50 50<br>spec-c160pro100 100<br>spec-c160pro200 200<br>spec-c160pro500 500<br>spec-c160pro1k 1000<br>spec-c160pro5k 5000<br>spec-c160pro10k 10000<br>spec-c160pro20k 20000<br>spec-c160pro50k 50000<br>开发版：<br>spec-c160dev1 50</p>
    */
   EngineResourceSpec?: string
   /**
-   * 引擎的节点数量。参见EngineProductVersion字段说明
+   * <p>引擎的节点数量。参见EngineProductVersion字段说明</p>
    */
   EngineNodeNum?: number
   /**
-   * VPC ID。在 VPC 的子网内分配一个 IP 作为引擎的访问地址。参考值：
-- vpc-conz6aix
+   * <p>VPC ID。在 VPC 的子网内分配一个 IP 作为引擎的访问地址。参考值：</p><ul><li>vpc-conz6aix</li></ul>
    */
   VpcId?: string
   /**
-   * 子网 ID。在 VPC 的子网内分配一个 IP 作为引擎的访问地址。参考值：
-- subnet-ahde9me9
+   * <p>子网 ID。在 VPC 的子网内分配一个 IP 作为引擎的访问地址。参考值：</p><ul><li>subnet-ahde9me9</li></ul>
    */
   SubnetId?: string
   /**
-   * Apollo 环境配置参数列表。参数说明：
-如果创建Apollo类型，此参数为必填的环境信息列表，最多可选4个环境。环境信息参数说明：
-- Name：环境名。参考值：prod, dev, fat, uat
-- EngineResourceSpec：环境内引擎的节点规格ID。参见EngineProductVersion参数说明
-- EngineNodeNum：环境内引擎的节点数量。参见EngineProductVersion参数说明，其中prod环境支持的节点数为2，3，4，5
-- StorageCapacity：配置存储空间大小，以GB为单位，步长为5.参考值：35
-- VpcId：VPC ID。参考值：vpc-conz6aix
-- SubnetId：子网 ID。参考值：subnet-ahde9me9
+   * <p>Apollo 环境配置参数列表。参数说明：<br>如果创建Apollo类型，此参数为必填的环境信息列表，最多可选4个环境。环境信息参数说明：</p><ul><li>Name：环境名。参考值：prod, dev, fat, uat</li><li>EngineResourceSpec：环境内引擎的节点规格ID。参见EngineProductVersion参数说明</li><li>EngineNodeNum：环境内引擎的节点数量。参见EngineProductVersion参数说明，其中prod环境支持的节点数为2，3，4，5</li><li>StorageCapacity：配置存储空间大小，以GB为单位，步长为5.参考值：35</li><li>VpcId：VPC ID。参考值：vpc-conz6aix</li><li>SubnetId：子网 ID。参考值：subnet-ahde9me9</li></ul>
    */
   ApolloEnvParams?: Array<ApolloEnvParam>
   /**
-   * 引擎的标签列表。用户自定义的key/value形式，无参考值
+   * <p>引擎的标签列表。用户自定义的key/value形式，无参考值</p>
    */
   EngineTags?: Array<InstanceTagInfo>
   /**
-   * 引擎的初始账号信息。可设置参数：
-- Name：控制台初始用户名
-- Password：控制台初始密码
-- Token：引擎接口的管理员 Token
+   * <p>引擎的初始账号信息。可设置参数：</p><ul><li>Name：控制台初始用户名</li><li>Password：控制台初始密码</li><li>Token：引擎接口的管理员 Token</li></ul>
    */
   EngineAdmin?: EngineAdmin
   /**
-   * 预付费时长，以月为单位
+   * <p>预付费时长，以月为单位</p>
    */
   PrepaidPeriod?: number
   /**
-   * 自动续费标记，仅预付费使用。参考值：
-- 0：不自动续费
-- 1：自动续费
+   * <p>自动续费标记，仅预付费使用。参考值：</p><ul><li>0：不自动续费</li><li>1：自动续费</li></ul>
    */
   PrepaidRenewFlag?: number
   /**
-   * 跨地域部署的引擎地域配置详情
-zk标准版没有跨地域部署，请不要填写
-zk专业版跨地域部署开启了固定Leader所在地域，需要满足以下条件
-- 固定Leader所在地域当前仅支持跨两个地域
-- leader地域的副本数必须是3/2 + 1，5/2+1，7/2+1，也就是 2，3，4
+   * <p>跨地域部署的引擎地域配置详情<br>zk标准版没有跨地域部署，请不要填写<br>zk专业版跨地域部署开启了固定Leader所在地域，需要满足以下条件</p><ul><li>固定Leader所在地域当前仅支持跨两个地域</li><li>leader地域的副本数必须是3/2 + 1，5/2+1，7/2+1，也就是 2，3，4</li></ul>
    */
   EngineRegionInfos?: Array<EngineRegionInfo>
   /**
-   * zk标准版请填CLOUD_PREMIUM，zk标准版无法选择磁盘类型和磁盘容量，默认为CLOUD_PREMIUM
-zk专业版可以为：CLOUD_SSD,CLOUD_SSD_PLUS,CLOUD_PREMIUM
+   * <p>zk标准版请填CLOUD_PREMIUM，zk标准版无法选择磁盘类型和磁盘容量，默认为CLOUD_PREMIUM<br>zk专业版可以为：CLOUD_SSD,CLOUD_SSD_PLUS,CLOUD_PREMIUM</p>
    */
   StorageType?: string
   /**
-   * zk标准版请填50，zk标准版无法选择磁盘类型和磁盘容量，磁盘容量默认为50
+   * <p>zk标准版请填50，zk标准版无法选择磁盘类型和磁盘容量，磁盘容量默认为50</p>
    */
   StorageCapacity?: number
   /**
-   * zk专业版至多有两个盘，且磁盘的容量在50-3200之间
-如果只有一个磁盘，storageCapacity与storageOption里面的capacity应该一致
+   * <p>zk专业版至多有两个盘，且磁盘的容量在50-3200之间<br>如果只有一个磁盘，storageCapacity与storageOption里面的capacity应该一致</p>
    */
   StorageOption?: Array<StorageOption>
   /**
-   * ZK引擎实例，可用区分布约束，STRICT:强约束，PERMISSIVE: 弱约束
+   * <p>ZK引擎实例，可用区分布约束，STRICT:强约束，PERMISSIVE: 弱约束</p>
    */
   AffinityConstraint?: string
   /**
-   * 指定zone id列表
+   * <p>指定zone id列表</p>
    */
   ZoneIds?: Array<number | bigint>
   /**
-   * 地域特殊标签，用于区分相同地域，不通的业务属性
+   * <p>地域特殊标签，用于区分相同地域，不通的业务属性</p>
    */
   EngineRegionTag?: string
+  /**
+   * <p>Zookeeper 环境配置参数列表</p>
+   */
+  ZooKeeperConfigInfoList?: Array<ZooKeeperConfigInfo>
 }
 
 /**

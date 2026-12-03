@@ -13189,94 +13189,109 @@ export interface BatchForceSuccessIntegrationTaskInstancesResponse {
  */
 export interface InstanceLifeCycleOpsDto {
   /**
-   * 任务id
+   * <p>任务id</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TaskId?: string
   /**
-   * 任务名
+   * <p>任务名</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TaskName?: string
   /**
-   * 数据时间
+   * <p>数据时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   CurRunDate?: string
   /**
-   * 实例生命次数
+   * <p>实例生命次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   LifeRound?: number
   /**
-   * 运行类型 重跑/补录/周期/非周期
+   * <p>运行类型 重跑/补录/周期/非周期</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   RunType?: string
   /**
-   * 重跑次数
+   * <p>重跑次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Tries?: number
   /**
-   * 实例生命周期
+   * <p>实例生命周期</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   InstanceLifeDetailDtoList?: Array<InstanceLifeDetailDto>
   /**
-   * Runner运行状态
+   * <p>Runner运行状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   RunnerState?: string
   /**
-   * 错误码
+   * <p>错误码</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ErrorDesc?: string
   /**
-   * 错误告警级别
+   * <p>错误告警级别</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ErrorCodeLevel?: string
   /**
-   * 实例日志简略信息
+   * <p>实例日志简略信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   InstanceLogListOpsDto?: InstanceLogInfo
   /**
-   * 实例状态
+   * <p>实例状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   InstanceState?: string
   /**
-   * 调度运行方式, 0: 周期调度, 1: 空跑调度
+   * <p>调度运行方式, 0: 周期调度, 1: 空跑调度</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ScheduleRunType?: number
   /**
-   * 统一执行平台，下发执行Id
+   * <p>统一执行平台，下发执行Id</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ExecutionJobId?: string
   /**
-   * 实例运行类型: 0: 普通运行, 1: 空跑运行
+   * <p>实例运行类型: 0: 普通运行, 1: 空跑运行</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   InstanceRunType?: number
   /**
-   * 实例当前总生命周期数
+   * <p>实例当前总生命周期数</p>
    */
   TotalLifeRound?: number
   /**
-   * 任务类型
+   * <p>任务类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TaskType?: TaskTypeOpsDto
   /**
-   * 资源组id
+   * <p>资源组id</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ResourceGroup?: string
+  /**
+   * <p>Serverless 资源规格（CU）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ServerlessResourceSpec?: string
+  /**
+   * <p>Serverless 镜像 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ServerlessImageId?: string
+  /**
+   * <p>Serverless 镜像名称，按镜像 ID 查询执行平台最新值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ServerlessImageName?: string
 }
 
 /**

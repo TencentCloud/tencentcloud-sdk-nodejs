@@ -1058,9 +1058,9 @@ it("live.v20180801.DeleteLivePullStreamTask", async function () {
     }
 })
 
-it("live.v20180801.DescribeLiveTranscodeDetailInfo", async function () {
+it("live.v20180801.DescribeLiveAvatarImageList", async function () {
     try {
-       const data = await client.DescribeLiveTranscodeDetailInfo({})
+       const data = await client.DescribeLiveAvatarImageList({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1468,6 +1468,16 @@ it("live.v20180801.DescribeLiveCallbackTemplates", async function () {
     }
 })
 
+it("live.v20180801.DeleteSubtitleTemplate", async function () {
+    try {
+       const data = await client.DeleteSubtitleTemplate({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("live.v20180801.StopRecordTask", async function () {
     try {
        const data = await client.StopRecordTask({})
@@ -1598,9 +1608,9 @@ it("live.v20180801.DeleteRecordTask", async function () {
     }
 })
 
-it("live.v20180801.DescribeLiveAvatarImageList", async function () {
+it("live.v20180801.DeleteCustomDictTemplate", async function () {
     try {
-       const data = await client.DescribeLiveAvatarImageList({})
+       const data = await client.DeleteCustomDictTemplate({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1991,6 +2001,16 @@ it("live.v20180801.ModifyPullStreamStatus", async function () {
 it("live.v20180801.DeleteLivePadTemplate", async function () {
     try {
        const data = await client.DeleteLivePadTemplate({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("live.v20180801.DescribeLiveTranscodeDetailInfo", async function () {
+    try {
+       const data = await client.DescribeLiveTranscodeDetailInfo({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

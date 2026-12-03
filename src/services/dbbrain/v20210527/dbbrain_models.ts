@@ -1057,24 +1057,72 @@ export interface DescribeDBDiagReportTasksResponse {
 }
 
 /**
- * 健康报告URL信息
+ * DescribeTableSpaceDataRefreshTasksV2返回参数结构体
  */
-export interface DiagReportUrlItem {
+export interface DescribeTableSpaceDataRefreshTasksV2Response {
   /**
-   * 异步任务ID。
+   * <p>任务列表。</p>
+   */
+  Tasks?: Array<TableSpaceDataRefreshTasksTaskInfo>
+  /**
+   * <p>查询结果总数量。</p>
+   */
+  TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * TaskInfo
+ */
+export interface TableSpaceDataRefreshTasksTaskInfo {
+  /**
+   * <p>AsyncRequestId（字段详细说明待补充）</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AsyncRequestId?: number
   /**
-   * 报告下载地址。
+   * <p>InstanceId（字段详细说明待补充）</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  ReportUrl?: string
+  InstanceId?: string
   /**
-   * 链接过期时间，Unix时间戳（秒），-1表示永不过期。
+   * <p>TaskStatus（字段详细说明待补充）</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  ExpireTime?: number
+  TaskStatus?: string
+  /**
+   * <p>底层 task_item 状态，仅 mysql TableSpace 会基于该字段做 TaskStatus 兜底。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  InternalTaskStatus?: string
+  /**
+   * <p>Progress（字段详细说明待补充）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Progress?: number
+  /**
+   * <p>格式：yyyy-MM-dd HH:mm:ss。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CreateTime?: string
+  /**
+   * <p>格式：yyyy-MM-dd HH:mm:ss。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  StartTime?: string
+  /**
+   * <p>格式：yyyy-MM-dd HH:mm:ss。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EndTime?: string
+  /**
+   * <p>Item（字段详细说明待补充）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Item?: string
 }
 
 /**
@@ -2356,6 +2404,20 @@ export interface DescribeDBAuditLogsRequest {
    * <p>集群 ID，dcdb 产品以集群维度查询审计日志</p>
    */
   ClusterId?: string
+}
+
+/**
+ * SQL 涉及的表信息。包含库名与表名，用于在前端展示 SQL 涉及的表清单。
+ */
+export interface SqlExplainTableRefV2 {
+  /**
+   * <p>表名。</p>
+   */
+  TableName?: string
+  /**
+   * <p>表所在的数据库名。</p>
+   */
+  TableSchema?: string
 }
 
 /**
@@ -4606,17 +4668,27 @@ export interface CloseAuditServiceResponse {
 }
 
 /**
- * SQL 涉及的表信息。包含库名与表名，用于在前端展示 SQL 涉及的表清单。
+ * ModifyDiagDBInstanceConf请求参数结构体
  */
-export interface SqlExplainTableRefV2 {
+export interface ModifyDiagDBInstanceConfRequest {
   /**
-   * <p>表名。</p>
+   * 实例配置，包括巡检、概览开关等。
    */
-  TableName?: string
+  InstanceConfs: InstanceConfs
   /**
-   * <p>表所在的数据库名。</p>
+   * 生效实例地域，固定为"All"，代表全地域。
    */
-  TableSchema?: string
+  Regions: string
+  /**
+   * 服务产品类型，支持值包括： "mysql" - 云数据库 MySQL， "cynosdb" - 云数据库 CynosDB  for MySQL，"redis" - 云数据库 Redis。
+   */
+  Product: string
+  /**
+   * 指定更改巡检状态的实例ID。
+可通过 [DescribeDiagDBInstances](https://cloud.tencent.com/document/api/1130/57798) 接口获取。
+
+   */
+  InstanceIds?: Array<string>
 }
 
 /**
@@ -5197,27 +5269,51 @@ export interface DescribeRedisCommandCostStatisticsResponse {
 }
 
 /**
- * ModifyDiagDBInstanceConf请求参数结构体
+ * DescribeTopSpaceSchemas请求参数结构体
  */
-export interface ModifyDiagDBInstanceConfRequest {
+export interface DescribeTopSpaceSchemasRequest {
   /**
-   * 实例配置，包括巡检、概览开关等。
+   * 实例 ID。可通过 [DescribeDiagDBInstances](https://cloud.tencent.com/document/api/1130/57798) 接口获取。
    */
-  InstanceConfs: InstanceConfs
+  InstanceId: string
   /**
-   * 生效实例地域，固定为"All"，代表全地域。
+   * 返回的Top库数量，最大值为100，默认为20。
    */
-  Regions: string
+  Limit?: number
   /**
-   * 服务产品类型，支持值包括： "mysql" - 云数据库 MySQL， "cynosdb" - 云数据库 CynosDB  for MySQL，"redis" - 云数据库 Redis。
+   * 筛选Top库所用的排序字段，可选字段包含DataLength、IndexLength、TotalLength、DataFree、FragRatio、TableRows、PhysicalFileSize（仅云数据库 MySQL实例支持），云数据库 MySQL实例默认为 PhysicalFileSize，其他产品实例默认为TotalLength。
+其中：
+DataLength       - 数据长度  
+IndexLength      - 索引长度  
+TotalLength      - 总长度  
+DataFree         - 空闲空间  
+FragRatio        - 碎片率  
+TableRows        - 表行数  
+PhysicalFileSize - 物理文件大小
    */
-  Product: string
+  SortBy?: string
   /**
-   * 指定更改巡检状态的实例ID。
-可通过 [DescribeDiagDBInstances](https://cloud.tencent.com/document/api/1130/57798) 接口获取。
+   * 服务产品类型，支持值包括： "mysql" - 云数据库 MySQL， "cynosdb" - 云数据库 CynosDB  for MySQL，默认为"mysql"。
+   */
+  Product?: string
+}
 
+/**
+ * DescribeTopSpaceSchemas返回参数结构体
+ */
+export interface DescribeTopSpaceSchemasResponse {
+  /**
+   * 返回的Top库空间统计信息列表。
    */
-  InstanceIds?: Array<string>
+  TopSpaceSchemas?: Array<SchemaSpaceData>
+  /**
+   * 采集库空间数据的时间戳（秒）。
+   */
+  Timestamp?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -5934,33 +6030,13 @@ export interface InstanceInfo {
 }
 
 /**
- * DescribeTopSpaceSchemas请求参数结构体
+ * CreateMailProfile返回参数结构体
  */
-export interface DescribeTopSpaceSchemasRequest {
+export interface CreateMailProfileResponse {
   /**
-   * 实例 ID。可通过 [DescribeDiagDBInstances](https://cloud.tencent.com/document/api/1130/57798) 接口获取。
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  InstanceId: string
-  /**
-   * 返回的Top库数量，最大值为100，默认为20。
-   */
-  Limit?: number
-  /**
-   * 筛选Top库所用的排序字段，可选字段包含DataLength、IndexLength、TotalLength、DataFree、FragRatio、TableRows、PhysicalFileSize（仅云数据库 MySQL实例支持），云数据库 MySQL实例默认为 PhysicalFileSize，其他产品实例默认为TotalLength。
-其中：
-DataLength       - 数据长度  
-IndexLength      - 索引长度  
-TotalLength      - 总长度  
-DataFree         - 空闲空间  
-FragRatio        - 碎片率  
-TableRows        - 表行数  
-PhysicalFileSize - 物理文件大小
-   */
-  SortBy?: string
-  /**
-   * 服务产品类型，支持值包括： "mysql" - 云数据库 MySQL， "cynosdb" - 云数据库 CynosDB  for MySQL，默认为"mysql"。
-   */
-  Product?: string
+  RequestId?: string
 }
 
 /**
@@ -7052,21 +7128,53 @@ export interface TagPair {
 }
 
 /**
- * DescribeTopSpaceSchemas返回参数结构体
+ * DescribeTableSpaceDataRefreshTasksV2请求参数结构体
  */
-export interface DescribeTopSpaceSchemasResponse {
+export interface DescribeTableSpaceDataRefreshTasksV2Request {
   /**
-   * 返回的Top库空间统计信息列表。
+   * <p>服务产品类型，mysql, cynosdb, dcdb, mariadb, postgres, mongodb, tdstore, sqlserver</p>
    */
-  TopSpaceSchemas?: Array<SchemaSpaceData>
+  Product: string
   /**
-   * 采集库空间数据的时间戳（秒）。
+   * <p>集群 ID（dcdb 产品场景使用，与 InstanceId 二选一）。</p>
    */
-  Timestamp?: number
+  ClusterId?: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>实例 ID，可选；为空时按用户维度查询。</p>
    */
-  RequestId?: string
+  InstanceId?: string
+  /**
+   * <p>AsyncRequestIds（字段详细说明待补充）</p>
+   */
+  AsyncRequestIds?: Array<number | bigint>
+  /**
+   * <p>TaskStatuses（字段详细说明待补充）</p>
+   */
+  TaskStatuses?: Array<string>
+  /**
+   * <p>任务创建时间起始（含），格式 yyyy-MM-dd HH:mm:ss。</p>
+   */
+  StartTime?: string
+  /**
+   * <p>任务创建时间结束（含），格式 yyyy-MM-dd HH:mm:ss。</p>
+   */
+  EndTime?: string
+  /**
+   * <p>默认 CreateTime。</p>
+   */
+  OrderBy?: string
+  /**
+   * <p>默认 DESC。</p>
+   */
+  OrderDirection?: string
+  /**
+   * <p>查询开始位置（偏移量），默认 0。</p>
+   */
+  Offset?: number
+  /**
+   * <p>列表查询数量，默认 10。</p>
+   */
+  Limit?: number
 }
 
 /**
@@ -8343,6 +8451,27 @@ export interface DescribeBlockingLockTreeRequest {
 }
 
 /**
+ * 健康报告URL信息
+ */
+export interface DiagReportUrlItem {
+  /**
+   * 异步任务ID。
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AsyncRequestId?: number
+  /**
+   * 报告下载地址。
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ReportUrl?: string
+  /**
+   * 链接过期时间，Unix时间戳（秒），-1表示永不过期。
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ExpireTime?: number
+}
+
+/**
  * DescribeDBDiagReportTasks请求参数结构体
  */
 export interface DescribeDBDiagReportTasksRequest {
@@ -8833,9 +8962,13 @@ export interface DeleteSqlFiltersRequest {
 }
 
 /**
- * CreateMailProfile返回参数结构体
+ * CreateTableSpaceDataRefreshTaskV2返回参数结构体
  */
-export interface CreateMailProfileResponse {
+export interface CreateTableSpaceDataRefreshTaskV2Response {
+  /**
+   * <p>AsyncRequestId（字段详细说明待补充）</p>
+   */
+  AsyncRequestId?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -8874,6 +9007,32 @@ export interface DescribeDiagDBInstancesRequest {
    * 根据地域条件查询。
    */
   Regions?: Array<string>
+}
+
+/**
+ * CreateTableSpaceDataRefreshTaskV2请求参数结构体
+ */
+export interface CreateTableSpaceDataRefreshTaskV2Request {
+  /**
+   * <p>服务产品类型，mysql, cynosdb, dcdb, mariadb, postgres, mongodb, tdstore, sqlserver</p>
+   */
+  Product: string
+  /**
+   * <p>数据库名（SchemaName）。与 TableName 同时传入时执行单库刷新（仅刷新指定表）。</p>
+   */
+  TableSchema?: string
+  /**
+   * <p>表名（TableName）。与 TableSchema 同时传入时执行单库刷新；支持逗号分隔多个表名，</p>
+   */
+  TableName?: string
+  /**
+   * <p>集群 ID（dcdb 产品场景使用，与 InstanceId 二选一）。</p>
+   */
+  ClusterId?: string
+  /**
+   * <p>InstanceId（字段详细说明待补充）</p>
+   */
+  InstanceId?: string
 }
 
 /**

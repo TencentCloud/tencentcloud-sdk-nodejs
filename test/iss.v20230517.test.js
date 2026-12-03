@@ -358,6 +358,16 @@ it("iss.v20230517.DescribeRecordRetrieveTask", async function () {
     }
 })
 
+it("iss.v20230517.ControlCloudRecord", async function () {
+    try {
+       const data = await client.ControlCloudRecord({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("iss.v20230517.ListDeviceSnapshots", async function () {
     try {
        const data = await client.ListDeviceSnapshots({})

@@ -935,6 +935,7 @@ import {
   DescribeAccelerationDomainsRequest,
   CreateDnsRecordResponse,
   DescribeTimingL4DataRequest,
+  URLNormalizationParameters,
   DescribeTimingL4DataResponse,
   CNAMEDetail,
   OriginAuthenticationParameters,

@@ -316,6 +316,7 @@ import {
   InstallKeySandboxSkillResponse,
   ModifyNFSScanConfResponse,
   AccessKeyRisk,
+  DescribeCWPSummaryRequest,
   DescribeCWPMachineSystemsRequest,
   DBAssetVO,
   DescribeCheckConnectivityHostListRequest,
@@ -1383,6 +1384,7 @@ import {
   DescribeCWPMachineSystemPkgsRequest,
   DescribeCosOverviewResponse,
   DescribeVULRiskAdvanceCFGListResponse,
+  DescribeCWPSummaryResponse,
   DescribeRepositoryImageAssetsRequest,
   DescribeImageRegistryTimedScanTaskConfigResponse,
   CreateDspmAssetAccessTopologyExportJobRequest,
@@ -1772,7 +1774,7 @@ import {
   DescribeLoginTypeHostResponse,
   FilterDataObject,
   DspmIdentifyLevelGroupItem,
-  UpdateAccessKeyRemarkResponse,
+  CloudMachineInfo,
   CreateCosRiskScanTaskResponse,
   DescribeNatRulesResponse,
   DescribeRiskCenterRiskTrendAnalysisRequest,
@@ -1965,6 +1967,7 @@ import {
   DescribeCVMAssetsResponse,
   DescribeBaselineIgnorePolicyListResponse,
   DescribeCWPMachineSystemsResponse,
+  UpdateAccessKeyRemarkResponse,
   ModifyShareUserAKResponse,
   CreateAllAssetsExportJobResponse,
   DescribeDspmBackupSettingRequest,
@@ -4098,13 +4101,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 修改通知资产范围配置
+   * 修改镜像仓库定时扫描任务配置
    */
-  async ModifyNotifyAssetConfig(
-    req: ModifyNotifyAssetConfigRequest,
-    cb?: (error: string, rep: ModifyNotifyAssetConfigResponse) => void
-  ): Promise<ModifyNotifyAssetConfigResponse> {
-    return this.request("ModifyNotifyAssetConfig", req, cb)
+  async ModifyImageRegistryTimedScanTaskConfig(
+    req: ModifyImageRegistryTimedScanTaskConfigRequest,
+    cb?: (error: string, rep: ModifyImageRegistryTimedScanTaskConfigResponse) => void
+  ): Promise<ModifyImageRegistryTimedScanTaskConfigResponse> {
+    return this.request("ModifyImageRegistryTimedScanTaskConfig", req, cb)
   }
 
   /**
@@ -5393,13 +5396,13 @@ capi 层处理流程：
   }
 
   /**
-   * 修改镜像仓库定时扫描任务配置
+   * 主机数据概览
    */
-  async ModifyImageRegistryTimedScanTaskConfig(
-    req: ModifyImageRegistryTimedScanTaskConfigRequest,
-    cb?: (error: string, rep: ModifyImageRegistryTimedScanTaskConfigResponse) => void
-  ): Promise<ModifyImageRegistryTimedScanTaskConfigResponse> {
-    return this.request("ModifyImageRegistryTimedScanTaskConfig", req, cb)
+  async DescribeCWPSummary(
+    req: DescribeCWPSummaryRequest,
+    cb?: (error: string, rep: DescribeCWPSummaryResponse) => void
+  ): Promise<DescribeCWPSummaryResponse> {
+    return this.request("DescribeCWPSummary", req, cb)
   }
 
   /**
@@ -7876,6 +7879,16 @@ capi 层处理流程：
     cb?: (error: string, rep: ModifyNotifyAgentOfflineDurationResponse) => void
   ): Promise<ModifyNotifyAgentOfflineDurationResponse> {
     return this.request("ModifyNotifyAgentOfflineDuration", req, cb)
+  }
+
+  /**
+   * 修改通知资产范围配置
+   */
+  async ModifyNotifyAssetConfig(
+    req: ModifyNotifyAssetConfigRequest,
+    cb?: (error: string, rep: ModifyNotifyAssetConfigResponse) => void
+  ): Promise<ModifyNotifyAssetConfigResponse> {
+    return this.request("ModifyNotifyAssetConfig", req, cb)
   }
 
   /**

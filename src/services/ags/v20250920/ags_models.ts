@@ -259,6 +259,56 @@ export interface QuotaResourceInfo {
 }
 
 /**
+ * CFS 存储模板；PathPattern 表达派生规则
+ */
+export interface CfsSpec {
+  /**
+   * <p>CFS 或 Agent CFS 文件系统 ID。</p><p>参数格式：以 cfs- 开头。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FileSystemId: string
+  /**
+   * <p>CFS 文件系统内的路径模板。</p><p>参数格式：支持 ${reuse_key} 变量，派生时替换为实际复用键。</p><p>入参限制：新建存储模板时必须包含 ${reuse_key}。</p><p>历史固定路径模板仍兼容。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PathPattern: string
+}
+
+/**
+ * CreateVolume请求参数结构体
+ */
+export interface CreateVolumeRequest {
+  /**
+   * <p>数据卷名称</p>
+   */
+  VolumeName: string
+  /**
+   * <p>访问模式：ReadWriteOnce、ReadWriteMany 或 ReadOnlyMany</p><p>枚举值：</p><ul><li>ReadWriteOnce： 单实例独占读写</li><li>ReadWriteMany： 多实例共享读写</li><li>ReadOnlyMany： 多实例共享只读</li></ul>
+   */
+  AccessMode: string
+  /**
+   * <p>存储类型，例如 Cos、Cfs、AgentBucket；StorageSpec 或 Storage 中对应类型的字段必须与该值一致；Volume 必填，模板派生 Volume 从 VolumeTemplate 继承</p><p>枚举值：</p><ul><li>Cos： 使用 Cos 作为 Volume 存储后端</li><li>Cfs： 使用 Cfs 作为存储后端</li></ul>
+   */
+  StorageType: string
+  /**
+   * <p>Volume 的真实存储信息</p>
+   */
+  Storage: Storage
+  /**
+   * <p>标签</p>
+   */
+  Tags?: Array<Tag>
+  /**
+   * <p>幂等 Token，最长 64 字符</p>
+   */
+  ClientToken?: string
+  /**
+   * <p>访问底层存储使用的角色 ARN （暂未使用，目前使用沙箱工具的角色ARN）</p>
+   */
+  StorageRoleArn?: string
+}
+
+/**
  * DeletePreCacheImageCleanupPolicy返回参数结构体
  */
 export interface DeletePreCacheImageCleanupPolicyResponse {
@@ -1162,6 +1212,20 @@ export interface CreateRegistryResponse {
 }
 
 /**
+ * DeleteVolumeTemplate请求参数结构体
+ */
+export interface DeleteVolumeTemplateRequest {
+  /**
+   * <p>稳定 VolumeTemplate ID，格式 volt-xxxxxxxx</p>
+   */
+  VolumeTemplateId?: string
+  /**
+   * <p>Template 名称 </p><p>和 VolumeTemplateId 二选一</p>
+   */
+  VolumeTemplateName?: string
+}
+
+/**
  * DeleteAPIKey请求参数结构体
  */
 export interface DeleteAPIKeyRequest {
@@ -1336,6 +1400,24 @@ export interface DeleteSandboxSnapshotResponse {
 }
 
 /**
+ * DescribeVolumeTemplateList返回参数结构体
+ */
+export interface DescribeVolumeTemplateListResponse {
+  /**
+   * <p>模板列表</p>
+   */
+  VolumeTemplateSet?: Array<VolumeTemplate>
+  /**
+   * <p>符合过滤条件且调用者有权限访问的 VolumeTemplate 总数</p>
+   */
+  TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreatePreCacheImageCleanupPolicy返回参数结构体
  */
 export interface CreatePreCacheImageCleanupPolicyResponse {
@@ -1450,6 +1532,36 @@ export interface CreateDeploymentRequest {
 }
 
 /**
+ * Volume 真实存储信息；Cos、Cfs 等类型字段必须且只能设置一个
+ */
+export interface Storage {
+  /**
+   * <p>真实 COS 存储来源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Cos?: CosSource
+  /**
+   * <p>真实 CFS 存储来源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Cfs?: CfsSource
+  /**
+   * <p>AgentCBS 配置</p>
+   */
+  AgentCbs?: AgentCbsSource
+}
+
+/**
+ * UpdateVolume返回参数结构体
+ */
+export interface UpdateVolumeResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 文件存储配置
  */
 export interface CfsStorageSource {
@@ -1487,6 +1599,16 @@ export interface CreatePreCacheImageCleanupPolicyRequest {
    * <p>策略启用配置</p><p>枚举值：</p><ul><li>true： 启用策略</li><li>false： 禁用策略</li></ul><p>默认值：true</p>
    */
   Enabled?: boolean
+}
+
+/**
+ * CreateVolumeTemplate返回参数结构体
+ */
+export interface CreateVolumeTemplateResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -1566,33 +1688,24 @@ export interface DescribeSandboxToolListResponse {
 }
 
 /**
- * DescribeGPUResourceSpecs请求参数结构体
+ * COS 存储源配置
  */
-export interface DescribeGPUResourceSpecsRequest {
+export interface CosSource {
   /**
-   * <p>GPU 类型标识，例如 5090d；指定时必须同时提供 CPU、Memory、GPUNum。</p>
+   * COS 访问 Endpoint
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  GPUType?: string
+  Endpoint: string
   /**
-   * <p>CPU 核数，必须为正数；与 GPUType、Memory、GPUNum 同时提供。</p>
+   * COS Bucket 名称
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  CPU?: number
+  BucketName: string
   /**
-   * <p>主机内存 GiB，必须为正数；与 GPUType、CPU、GPUNum 同时提供。</p>
+   * 已固化的 COS Bucket 路径，不包含模板变量
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  Memory?: number
-  /**
-   * <p>单台 GPU 卡数，必须为正整数；与 GPUType、CPU、Memory 同时提供。</p>
-   */
-  GPUNum?: number
-  /**
-   * <p>分页偏移量，默认为 0，必须大于等于 0。</p>
-   */
-  Offset?: number
-  /**
-   * <p>每页条数，省略或传 0 时取 100；非零取值范围 1–500。</p>
-   */
-  Limit?: number
+  BucketPath: string
 }
 
 /**
@@ -1702,6 +1815,16 @@ export interface DescribeRegistryRecordRequest {
 }
 
 /**
+ * AgentCbs 配置
+ */
+export interface AgentCbsSpec {
+  /**
+   * <p>AgentCBS 数据盘容量。</p><p>参数格式：无前导零的正整数加 Gi 后缀。</p><p>入参限制：容量须符合支持的容量档位；新建模板时不得超过账号在当前地域的生效上限。</p>
+   */
+  Capacity?: string
+}
+
+/**
  * CancelRegistryRecord请求参数结构体
  */
 export interface CancelRegistryRecordRequest {
@@ -1721,6 +1844,98 @@ export interface CancelRegistryRecordRequest {
    * <p>动作留言；非空。</p>
    */
   Comment: string
+}
+
+/**
+ * 沙箱工具结构体
+ */
+export interface SandboxTool {
+  /**
+   * <p>沙箱工具唯一标识符</p>
+   */
+  ToolId: string
+  /**
+   * <p>沙箱工具名称，长度 1-50 字符，支持中英文、数字、下划线。同一 AppId 下沙箱工具名称必须唯一</p>
+   */
+  ToolName?: string
+  /**
+   * <p>沙箱工具类型，取值：browser（浏览器工具）、code-interpreter（代码解释器工具）、computer（计算机控制工具）、mobile（移动设备工具）</p>
+   */
+  ToolType?: string
+  /**
+   * <p>沙箱工具状态，取值：CREATING（创建中）、ACTIVE（可用）、DELETING（删除中）、FAILED（失败）</p>
+   */
+  Status?: string
+  /**
+   * <p>沙箱工具描述信息，最大长度 200 字符</p>
+   */
+  Description?: string
+  /**
+   * <p>是否常驻沙箱</p>
+   */
+  Persistent?: boolean
+  /**
+   * <p>默认超时时间，支持格式：5m、300s、1h 等，不指定则使用系统默认值（5 分钟）。最大 24 小时</p>
+   */
+  DefaultTimeoutSeconds?: number
+  /**
+   * <p>网络配置</p>
+   */
+  NetworkConfiguration?: NetworkConfiguration
+  /**
+   * <p>标签规格，包含资源标签绑定关系。用于为沙箱工具绑定标签，支持多种资源类型的标签绑定</p>
+   */
+  Tags?: Array<Tag>
+  /**
+   * <p>沙箱工具创建时间，格式：ISO8601</p>
+   */
+  CreateTime?: string
+  /**
+   * <p>沙箱工具更新时间，格式：ISO8601</p>
+   */
+  UpdateTime?: string
+  /**
+   * <p>沙箱工具绑定角色ARN</p>
+   */
+  RoleArn?: string
+  /**
+   * <p>沙箱工具中实例存储挂载配置</p>
+   */
+  StorageMounts?: Array<StorageMount>
+  /**
+   * <p>沙箱工具自定义配置</p>
+   */
+  CustomConfiguration?: CustomConfigurationDetail
+  /**
+   * <p>沙箱工具日志推送相关配置</p>
+   */
+  LogConfiguration?: LogConfiguration
+  /**
+   * <p>桌面电脑环境类沙箱配置</p>
+   */
+  ComputerConfiguration?: ComputerConfiguration
+  /**
+   * <p>用于说明沙箱工具处于该状态的原因</p>
+   */
+  StatusReason?: string
+}
+
+/**
+ * DescribeVolumeList返回参数结构体
+ */
+export interface DescribeVolumeListResponse {
+  /**
+   * <p>当前分页中符合过滤条件且调用者有权限访问的数据卷列表。</p><p>按创建时间降序排列；创建时间相同时按数据卷 ID 降序排列。无匹配数据时返回空列表。</p>
+   */
+  VolumeSet?: Array<Volume>
+  /**
+   * <p>符合过滤条件且调用者有权限访问的 Volume 总数</p>
+   */
+  TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -1824,77 +2039,49 @@ export interface DeleteSandboxToolResponse {
 }
 
 /**
- * 沙箱工具结构体
+ * CreateVolumeTemplate请求参数结构体
  */
-export interface SandboxTool {
+export interface CreateVolumeTemplateRequest {
   /**
-   * <p>沙箱工具唯一标识符</p>
+   * <p>volume 模板名称</p>
    */
-  ToolId: string
+  VolumeTemplateName: string
   /**
-   * <p>沙箱工具名称，长度 1-50 字符，支持中英文、数字、下划线。同一 AppId 下沙箱工具名称必须唯一</p>
+   * <p>访问模式：ReadWriteOnce、ReadWriteMany 或 ReadOnlyMany</p><p>枚举值：</p><ul><li>ReadWriteOnce： 单实例独占读写</li><li>ReadWriteMany： 多实例共享读写</li><li>ReadOnlyMany： 多实例共享只读</li></ul>
    */
-  ToolName?: string
+  AccessMode: string
   /**
-   * <p>沙箱工具类型，取值：browser（浏览器工具）、code-interpreter（代码解释器工具）、computer（计算机控制工具）、mobile（移动设备工具）</p>
+   * <p>回收策略：Retain 或 Delete</p><p>枚举值：</p><ul><li>Retain： 派生出的 Volume 在被沙箱使用后会保留</li><li>Delete： 派生出的 Volume 在沙箱删除后会跟随删除</li></ul>
    */
-  ToolType?: string
+  ReclaimPolicy: string
   /**
-   * <p>沙箱工具状态，取值：CREATING（创建中）、ACTIVE（可用）、DELETING（删除中）、FAILED（失败）</p>
+   * <p>模板存储规格；内部类型字段与 StorageType 一致</p>
    */
-  Status?: string
+  StorageSpec: StorageSpec
   /**
-   * <p>沙箱工具描述信息，最大长度 200 字符</p>
+   * <p>存储类型，例如 Cos、Cfs、AgentBucket、AgentCBS；StorageSpec 或 Storage 中对应类型的字段必须与该值一致</p>
    */
-  Description?: string
+  StorageType: string
   /**
-   * <p>是否常驻沙箱</p>
+   * <p>派生 Volume 名称模板，可包含 ${reuse_key}</p>
    */
-  Persistent?: boolean
+  VolumeNamePattern?: string
   /**
-   * <p>默认超时时间，支持格式：5m、300s、1h 等，不指定则使用系统默认值（5 分钟）。最大 24 小时</p>
+   * <p>预留容量字段，COS/CFS 不生效</p>
    */
-  DefaultTimeoutSeconds?: number
+  DefaultCapacity?: string
   /**
-   * <p>网络配置</p>
+   * <p>访问底层存储使用的角色 ARN</p>
    */
-  NetworkConfiguration?: NetworkConfiguration
+  StorageRoleArn?: string
   /**
-   * <p>标签规格，包含资源标签绑定关系。用于为沙箱工具绑定标签，支持多种资源类型的标签绑定</p>
+   * <p>资源标签</p>
    */
   Tags?: Array<Tag>
   /**
-   * <p>沙箱工具创建时间，格式：ISO8601</p>
+   * <p>幂等 Token，最长 64 字符</p>
    */
-  CreateTime?: string
-  /**
-   * <p>沙箱工具更新时间，格式：ISO8601</p>
-   */
-  UpdateTime?: string
-  /**
-   * <p>沙箱工具绑定角色ARN</p>
-   */
-  RoleArn?: string
-  /**
-   * <p>沙箱工具中实例存储挂载配置</p>
-   */
-  StorageMounts?: Array<StorageMount>
-  /**
-   * <p>沙箱工具自定义配置</p>
-   */
-  CustomConfiguration?: CustomConfigurationDetail
-  /**
-   * <p>沙箱工具日志推送相关配置</p>
-   */
-  LogConfiguration?: LogConfiguration
-  /**
-   * <p>桌面电脑环境类沙箱配置</p>
-   */
-  ComputerConfiguration?: ComputerConfiguration
-  /**
-   * <p>用于说明沙箱工具处于该状态的原因</p>
-   */
-  StatusReason?: string
+  ClientToken?: string
 }
 
 /**
@@ -2188,9 +2375,18 @@ export interface DeleteRegistryResponse {
 }
 
 /**
- * DescribeAPIKeyList请求参数结构体
+ * CreateDeployment返回参数结构体
  */
-export type DescribeAPIKeyListRequest = null
+export interface CreateDeploymentResponse {
+  /**
+   * <p>已创建并完成默认值物化的 Deployment。</p>
+   */
+  Deployment?: Deployment
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
 
 /**
  * UpdateSandboxInstance请求参数结构体
@@ -2325,6 +2521,28 @@ export interface CreateSessionSpaceResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * UpdateVolumeTemplate请求参数结构体
+ */
+export interface UpdateVolumeTemplateRequest {
+  /**
+   * <p>稳定 VolumeTemplate ID，格式 volt-xxxxxxxx</p>
+   */
+  VolumeTemplateId?: string
+  /**
+   * <p>标签</p>
+   */
+  Tags?: Array<Tag>
+  /**
+   * <p>默认容量</p>
+   */
+  DefaultCapacity?: string
+  /**
+   * <p>Template 名称</p><p>和VolumeTemplateId 二选一</p>
+   */
+  VolumeTemplateName?: string
 }
 
 /**
@@ -2498,6 +2716,32 @@ export interface DescribeRegistryAuditLogListRequest {
 }
 
 /**
+ * DescribeVolumeList请求参数结构体
+ */
+export interface DescribeVolumeListRequest {
+  /**
+   * <p>数据卷 ID 精确过滤列表。</p><p>参数格式：数据卷 ID 以 vol- 开头，请使用创建或查询接口返回的完整 ID。</p><p>入参限制：最多 100 个 ID，单个 ID 最长 64 个字符。</p><p>VolumeIds 非空时优先按 ID 查询，VolumeNames 不参与过滤；Filters 仍然生效。</p>
+   */
+  VolumeIds?: Array<string>
+  /**
+   * <p>数据卷名称精确过滤列表，名称在当前账号内解析。</p><p>入参限制：最多 100 个名称，单个名称最长 128 个字符。</p><p>仅在 VolumeIds 为空时按名称查询；Filters 仍然生效。</p>
+   */
+  VolumeNames?: Array<string>
+  /**
+   * <p>数据卷过滤条件。支持 volume-name（数据卷名称）、status（状态）、volume-template-id（来源存储模板 ID）、tag-key（标签键）、tag-value（标签值）及 tag:标签键（指定标签键的值）。</p><p>入参限制：最多 10 个过滤条件；每个条件的 Name 最长 64 个字符，Values 为 1～10 项，单项最长 256 个字符。status 支持 CREATING、ACTIVE、DELETING、DELETED、FAILED。</p><p>不同过滤名称之间为 AND；同名过滤条件的 Values 合并去重，值之间为 OR。标签过滤对独立数据卷使用自身标签，对模板派生数据卷使用模板标签。</p>
+   */
+  Filters?: Array<Filter>
+  /**
+   * <p>分页偏移量，从 0 开始。</p><p>默认值：0</p><p>取值须为非负整数。</p>
+   */
+  Offset?: number
+  /**
+   * <p>单次返回的数据卷数量上限。</p><p>取值范围：[1, 100]</p><p>默认值：20</p><p>未传入或传入 0 时按默认值 20 处理。</p>
+   */
+  Limit?: number
+}
+
+/**
  * 用于描述事件中心中的一条事件记录，包含事件标识、所属资源、事件类型、级别、发生时间、原因及业务扩展信息。
  */
 export interface EventItem {
@@ -2567,6 +2811,27 @@ export interface PauseSandboxInstanceRequest {
    * <p>可选。带内存暂停，恢复后保留进程和内存状态。true=带内存；false=仅磁盘；不传=系统默认（当前默认 true，带内存）。</p>
    */
   Memory?: boolean
+}
+
+/**
+ * COS 存储模板；BucketPathPattern 表达派生规则
+ */
+export interface CosSpec {
+  /**
+   * <p>COS 访问域名。</p><p>填写 default 时，系统生成默认访问域名。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Endpoint: string
+  /**
+   * <p>COS 存储桶名称。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BucketName: string
+  /**
+   * <p>COS 存储桶内的路径模板。</p><p>参数格式：支持 ${reuse_key} 变量，派生时替换为实际复用键。</p><p>入参限制：新建存储模板时必须包含 ${reuse_key}。</p><p>历史固定路径模板仍兼容。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BucketPathPattern: string
 }
 
 /**
@@ -2853,6 +3118,26 @@ export interface DescribeRegistryResponse {
 }
 
 /**
+ * VolumeTemplate 存储规格；Cos、Cfs 等类型字段必须且只能设置一个
+ */
+export interface StorageSpec {
+  /**
+   * <p>COS 模板存储规格。</p><p>入参限制：StorageType 为 Cos 时使用，与 Cfs、AgentCbs 互斥。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Cos?: CosSpec
+  /**
+   * <p>CFS 模板存储规格。</p><p>入参限制：StorageType 为 Cfs 时使用，与 Cos、AgentCbs 互斥。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Cfs?: CfsSpec
+  /**
+   * <p>AgentCBS 模板存储规格。</p><p>入参限制：StorageType 为 AgentCbs 时使用，与 Cos、Cfs 互斥。</p>
+   */
+  AgentCbs?: AgentCbsSpec
+}
+
+/**
  * ModifySessionSpace请求参数结构体
  */
 export interface ModifySessionSpaceRequest {
@@ -2999,18 +3284,9 @@ export interface DescribePreCacheImageCleanupPolicyListRequest {
 }
 
 /**
- * CreateDeployment返回参数结构体
+ * DescribeAPIKeyList请求参数结构体
  */
-export interface CreateDeploymentResponse {
-  /**
-   * <p>已创建并完成默认值物化的 Deployment。</p>
-   */
-  Deployment?: Deployment
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
-}
+export type DescribeAPIKeyListRequest = null
 
 /**
  * DeleteRegistry请求参数结构体
@@ -3046,6 +3322,30 @@ export interface GetSkillPackageDownloadURLResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DeleteVolumeTemplate返回参数结构体
+ */
+export interface DeleteVolumeTemplateResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DeleteVolume请求参数结构体
+ */
+export interface DeleteVolumeRequest {
+  /**
+   * <p>稳定 Volume ID，格式 vol-xxxxxxxx</p>
+   */
+  VolumeId?: string
+  /**
+   * <p>volume 名称</p><p> 和 VolumeId 二选一</p>
+   */
+  VolumeName?: string
 }
 
 /**
@@ -3113,6 +3413,16 @@ export interface DescribeGPUResourcesResponse {
 }
 
 /**
+ * UpdateVolumeTemplate返回参数结构体
+ */
+export interface UpdateVolumeTemplateResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * Session 快照状态
  */
 export interface SessionState {
@@ -3120,6 +3430,16 @@ export interface SessionState {
    * <p>自定义状态 JSON 对象字符串</p>
    */
   CustomState?: string
+}
+
+/**
+ * AgentCbs 配置
+ */
+export interface AgentCbsSource {
+  /**
+   * <p>AgentCbs 数据盘容量</p>
+   */
+  Capacity: string
 }
 
 /**
@@ -3198,6 +3518,36 @@ export interface DescribeSessionSpaceRequest {
    * <p>需要查询的会话空间唯一标识。</p><p>入参限制：必填，不能为空。</p><p>可通过 CreateSessionSpace 或 DescribeSessionSpaces 获取，不应自行构造。</p>
    */
   SpaceId: string
+}
+
+/**
+ * DescribeGPUResourceSpecs请求参数结构体
+ */
+export interface DescribeGPUResourceSpecsRequest {
+  /**
+   * <p>GPU 类型标识，例如 5090d；指定时必须同时提供 CPU、Memory、GPUNum。</p>
+   */
+  GPUType?: string
+  /**
+   * <p>CPU 核数，必须为正数；与 GPUType、Memory、GPUNum 同时提供。</p>
+   */
+  CPU?: number
+  /**
+   * <p>主机内存 GiB，必须为正数；与 GPUType、CPU、GPUNum 同时提供。</p>
+   */
+  Memory?: number
+  /**
+   * <p>单台 GPU 卡数，必须为正整数；与 GPUType、CPU、Memory 同时提供。</p>
+   */
+  GPUNum?: number
+  /**
+   * <p>分页偏移量，默认为 0，必须大于等于 0。</p>
+   */
+  Offset?: number
+  /**
+   * <p>每页条数，省略或传 0 时取 100；非零取值范围 1–500。</p>
+   */
+  Limit?: number
 }
 
 /**
@@ -3325,6 +3675,22 @@ export interface ImageStorageSource {
    * <p>镜像 Digest，请求时无需传入</p>
    */
   Digest?: string
+}
+
+/**
+ * CFS 存储源配置
+ */
+export interface CfsSource {
+  /**
+   * CFS 文件系统 ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FileSystemId: string
+  /**
+   * 已固化的 CFS 路径，不包含模板变量
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Path: string
 }
 
 /**
@@ -3459,6 +3825,16 @@ export interface CloudRecordLabelMutation {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Reason?: string
+}
+
+/**
+ * waa自定义配置项
+ */
+export interface WAAConfiguration {
+  /**
+   * <p>自定义waa镜像ID</p>
+   */
+  ImageId?: string
 }
 
 /**
@@ -3700,13 +4076,21 @@ export interface Capabilities {
 }
 
 /**
- * waa自定义配置项
+ * UpdateVolume请求参数结构体
  */
-export interface WAAConfiguration {
+export interface UpdateVolumeRequest {
   /**
-   * <p>自定义waa镜像ID</p>
+   * <p>稳定 Volume ID，格式 vol-xxxxxxxx</p>
    */
-  ImageId?: string
+  VolumeId?: string
+  /**
+   * <p>标签</p>
+   */
+  Tags?: Array<Tag>
+  /**
+   * <p>volume 名称</p><p> 和 VolumeId 二选一</p>
+   */
+  VolumeName?: string
 }
 
 /**
@@ -3740,6 +4124,16 @@ export interface StorageMount {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   VolumeTemplate?: VolumeTemplateRef
+}
+
+/**
+ * CreateVolume返回参数结构体
+ */
+export interface CreateVolumeResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -4087,6 +4481,86 @@ export interface CreateRegistryRecordRequest {
 }
 
 /**
+ * 沙箱存储
+ */
+export interface Volume {
+  /**
+   * <p>数据卷唯一标识。</p><p>参数格式：以 vol- 开头，后接 UUID 字符串。</p><p>请使用接口返回的完整 ID。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  VolumeId: string
+  /**
+   * <p>Volume 名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  VolumeName: string
+  /**
+   * <p>数据卷访问模式。</p><p>枚举值：</p><ul><li>ReadWriteOnce： 同一个数据卷同一时间仅允许一个沙箱实例读写挂载。</li><li>ReadWriteMany： 允许多个沙箱实例同时读写挂载同一个数据卷。</li><li>ReadOnlyMany： 允许多个沙箱实例同时只读挂载同一个数据卷。</li></ul><p>访问模式约束同一个数据卷的并发挂载能力。AgentCBS 数据卷使用 ReadWriteOnce。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AccessMode: string
+  /**
+   * <p>数据卷回收策略。</p><p>枚举值：</p><ul><li>Retain： 沙箱实例停止后保留数据卷。</li><li>Delete： 沙箱实例停止后自动删除模板派生的 ReadWriteOnce 数据卷记录；不会删除 COS/CFS 底层数据。</li></ul><p>独立创建的数据卷使用 Retain；模板派生数据卷继承模板策略。ReadWriteMany 和 ReadOnlyMany 数据卷不会因单个实例停止而自动回收。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ReclaimPolicy: string
+  /**
+   * <p>数据卷生命周期状态。</p><p>枚举值：</p><ul><li>CREATING： 创建中。</li><li>ACTIVE： 可供引用和挂载。</li><li>DELETING： 删除中。</li><li>DELETED： 已删除。</li><li>FAILED： 创建失败。</li></ul><p>该字段不区分已挂载和未挂载；ReadWriteOnce 数据卷的当前挂载实例见 MountedInstanceId。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Status: string
+  /**
+   * <p>数据卷存储类型。</p><p>枚举值：</p><ul><li>Cos： COS 对象存储。</li><li>Cfs： CFS 文件存储，包含 AgentCFS。</li><li>AgentCbs： AgentCBS 数据盘。</li></ul><p>Storage 中的对应成员与该值一致。AgentCFS 使用 Cfs 类型。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  StorageType: string
+  /**
+   * <p>真实存储信息；内部类型字段与 StorageType 一致</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Storage: Storage
+  /**
+   * <p>派生数据卷的来源存储模板 ID。</p><p>参数格式：volt-xxxxxxxx。</p><p>仅模板派生的数据卷返回；独立创建的数据卷不返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  VolumeTemplateId?: string
+  /**
+   * <p>模板派生数据卷实际使用的复用键。</p><p>与来源模板共同标识派生卷的复用身份，独立创建的数据卷不返回。未显式指定复用键时，ReadWriteOnce 使用系统生成的唯一键，ReadWriteMany 和 ReadOnlyMany 使用 <code>__shared__</code>。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ReuseKey?: string
+  /**
+   * <p>AgentCBS 数据盘容量。</p><p>参数格式：正整数后接 Gi，不包含前导零。</p><p>仅 AgentCbs 类型使用该字段；COS/CFS 数据卷不返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Capacity?: string
+  /**
+   * <p>Standalone 自有标签；派生 Volume 投影模板标签</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Tags?: Array<Tag>
+  /**
+   * <p>数据卷创建时间。</p><p>参数格式：UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CreatedAt?: string
+  /**
+   * <p>数据卷更新时间。</p><p>参数格式：UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UpdatedAt?: string
+  /**
+   * <p>数据卷预留的存储访问角色 ARN。</p><p>当前仅保存并返回该配置，不作为数据卷存储凭证来源；实际凭证仍使用 SandboxTool.RoleArn。未配置时不返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  StorageRoleArn?: string
+  /**
+   * <p>当前挂载该 ReadWriteOnce 数据卷的沙箱实例 ID。</p><p>未挂载或访问模式不是 ReadWriteOnce 时不返回。</p>
+   */
+  MountedInstanceId?: string
+}
+
+/**
  * DescribeEventCenterEvents返回参数结构体
  */
 export interface DescribeEventCenterEventsResponse {
@@ -4236,6 +4710,32 @@ export interface DeleteDeploymentResponse {
 }
 
 /**
+ * DescribeVolumeTemplateList请求参数结构体
+ */
+export interface DescribeVolumeTemplateListRequest {
+  /**
+   * <p>VolumeTemplate ID 精确过滤列表，单次最多 100 个，格式为 volt-xxxxxxxx</p>
+   */
+  VolumeTemplateIds?: Array<string>
+  /**
+   * <p>VolumeTemplate 名称精确过滤列表</p>
+   */
+  VolumeTemplateNames?: Array<string>
+  /**
+   * <p>通用过滤条件；不同 Filter 之间为 AND，同一 Filter 的 Values 之间为 OR</p>
+   */
+  Filters?: Array<Filter>
+  /**
+   * <p>分页偏移量，从 0 开始，默认值为 0</p>
+   */
+  Offset?: number
+  /**
+   * <p>单次返回数量，默认值为 20，最大值为 100</p>
+   */
+  Limit?: number
+}
+
+/**
  * SyncRegistryRecord返回参数结构体
  */
 export interface SyncRegistryRecordResponse {
@@ -4272,6 +4772,16 @@ export interface SyncRegistryRecordResponse {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ErrorMessage?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DeleteVolume返回参数结构体
+ */
+export interface DeleteVolumeResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -4512,6 +5022,77 @@ export interface DeleteSessionResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 沙箱存储模板
+ */
+export interface VolumeTemplate {
+  /**
+   * <p>存储模板 ID。</p><p>参数格式：volt-xxxxxxxx。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  VolumeTemplateId: string
+  /**
+   * <p>存储模板名称。</p><p>参数格式：仅支持小写字母、数字、连字符（-）和下划线（_），且必须以小写字母或数字开头。</p><p>入参限制：长度为 1～128 个字符；同一账号内未删除的模板名称不可重复。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  VolumeTemplateName: string
+  /**
+   * <p>派生数据卷的访问模式。</p><p>入参限制：AgentCBS 仅支持 ReadWriteOnce。</p><p>枚举值：</p><ul><li>ReadWriteOnce： 同一数据卷同一时间仅允许一个沙箱实例挂载，可读写。</li><li>ReadWriteMany： 支持多个沙箱实例读写。</li><li>ReadOnlyMany： 支持多个沙箱实例只读挂载。</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AccessMode: string
+  /**
+   * <p>派生数据卷的回收策略。</p><p>入参限制：AgentCBS 仅支持 Retain。</p><p>枚举值：</p><ul><li>Retain： 实例停止后保留数据卷。</li><li>Delete： 实例停止后回收其使用的派生 ReadWriteOnce 数据卷记录，不删除 COS/CFS 中的实际数据。</li></ul><p>ReadWriteMany 和 ReadOnlyMany 数据卷不随单个实例停止自动回收。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ReclaimPolicy: string
+  /**
+   * <p>存储模板状态。</p><p>枚举值：</p><ul><li>CREATING： 创建中。</li><li>ACTIVE： 可用。</li><li>DELETING： 删除中。</li><li>FAILED： 创建失败。</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Status: string
+  /**
+   * <p>存储模板的存储规格。</p><p>入参限制：Cos、Cfs、AgentCbs 必须且只能设置一个，并与 StorageType 对应。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  StorageSpec: StorageSpec
+  /**
+   * <p>存储类型。</p><p>入参限制：StorageSpec 中对应类型的字段必须与本字段一致。</p><p>枚举值：</p><ul><li>Cos： COS 对象存储。</li><li>Cfs： CFS 文件存储。</li><li>AgentCbs： AgentCBS 数据盘。</li></ul><p>Agent CFS 同样使用 Cfs 类型。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  StorageType: string
+  /**
+   * <p>派生数据卷的名称模板。</p><p>参数格式：支持 ${reuse_key} 变量，不支持其他变量。新建模板的派生卷名称为“模板名称-替换复用键后的名称模板”。</p><p>入参限制：最长 256 个字符。新建存储模板时必须且只能包含一次 ${reuse_key}；最终派生的数据卷名称不得超过 128 个字符。</p><p>历史模板仍兼容原有命名规则。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  VolumeNamePattern?: string
+  /**
+   * <p>AgentCBS 模板的兼容容量字段。</p><p>参数格式：AgentCBS 容量使用无前导零的正整数加 Gi 后缀。</p><p>入参限制：创建 AgentCBS 模板时应使用 StorageSpec.AgentCbs.Capacity；同时填写本字段时，两者必须一致。</p><p>更新时可通过本字段调整模板容量，仅影响此后新生成的数据卷，复用已有数据卷时容量不变。COS/CFS 不使用本字段限制容量。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DefaultCapacity?: string
+  /**
+   * <p>预留的存储访问角色 ARN。</p><p>入参限制：AgentCBS 不支持填写本字段。</p><p>当前不作为挂载鉴权角色的来源。COS 挂载使用沙箱工具的 RoleArn。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  StorageRoleArn?: string
+  /**
+   * <p>存储模板的资源标签。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Tags?: Array<Tag>
+  /**
+   * <p>存储模板创建时间。</p><p>参数格式：采用 UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CreatedAt?: string
+  /**
+   * <p>存储模板更新时间。</p><p>参数格式：采用 UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UpdatedAt?: string
 }
 
 /**

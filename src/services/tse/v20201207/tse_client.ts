@@ -66,6 +66,7 @@ import {
   CreateCloudNativeAPIGatewayCanaryRuleResponse,
   CloudNativeAPIGatewayLLMModelAPI,
   CustomGuardrailResourceRefInput,
+  ZooKeeperConfigInfo,
   DeleteGovernanceNamespacesResponse,
   Label,
   DescribeCloudNativeAPIGatewayRoutesResponse,

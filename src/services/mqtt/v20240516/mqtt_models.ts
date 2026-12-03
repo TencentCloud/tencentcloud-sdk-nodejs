@@ -135,59 +135,55 @@ export interface ModifyJWTAuthenticatorResponse {
  */
 export interface CaCertificateItem {
   /**
-   * 证书的公用名(Common Name)
+   * <p>证书的公用名(Common Name)</p>
    */
   CaCn?: string
   /**
-   * 证书内容
+   * <p>证书内容</p>
    */
   CaCertificate?: string
   /**
-   * 证书序列号
+   * <p>CA证书ID号</p>
    */
   CaSn?: string
   /**
-   * 证书格式，当前仅支持 PEM 格式
+   * <p>证书格式，当前仅支持 PEM 格式</p>
    */
   Format?: string
   /**
-   * 验证证书内容
+   * <p>验证证书内容</p>
    */
   VerificationCertificate?: string
   /**
-   * CA证书的状态
-    ACTIVE：激活
-    INACTIVE：未激活
-    REVOKED：吊销
-    PENDING_ACTIVATION：注册待激活
+   * <p>CA证书的状态<br>    ACTIVE：激活<br>    INACTIVE：未激活<br>    REVOKED：吊销<br>    PENDING_ACTIVATION：注册待激活</p>
    */
   Status?: string
   /**
-   * 上次激活时间，毫秒级时间戳 。
+   * <p>上次激活时间，毫秒级时间戳 。</p>
    */
   LastActivationTime?: number
   /**
-   * 创建时间，毫秒级时间戳 。
+   * <p>创建时间，毫秒级时间戳 。</p>
    */
   CreatedTime?: number
   /**
-   * 更新时间，毫秒级时间戳 。
+   * <p>更新时间，毫秒级时间戳 。</p>
    */
   UpdateTime?: number
   /**
-   * 上次去激活时间，毫秒级时间戳 。
+   * <p>上次去激活时间，毫秒级时间戳 。</p>
    */
   LastInactivationTime?: number
   /**
-   * Ca证书颁发者CN
+   * <p>Ca证书颁发者CN</p>
    */
   CaIssuerCn?: string
   /**
-   * 生效时间，毫秒级时间戳 。
+   * <p>生效时间，毫秒级时间戳 。</p>
    */
   NotBeforeTime?: number
   /**
-   * 失效时间，毫秒级时间戳 。
+   * <p>失效时间，毫秒级时间戳 。</p>
    */
   NotAfterTime?: number
 }
@@ -239,11 +235,11 @@ export interface ModifyAuthorizationPolicyResponse {
  */
 export interface ActivateDeviceCertificateRequest {
   /**
-   * 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+   * <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
    */
   InstanceId: string
   /**
-   * 设备证书的SN序列号，可以从 [DescribeDeviceCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。
+   * <p>设备证书的ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeDeviceCertificates</a>接口、控制台、证书文件中获得。</p>
    */
   DeviceCertificateSn: string
 }
@@ -523,54 +519,51 @@ export interface ModifyBlockRuleResponse {
  */
 export interface DescribeCaCertificateResponse {
   /**
-   * 创建时间，毫秒级时间戳 。
+   * <p>创建时间，毫秒级时间戳 。</p>
    */
   CreatedTime?: number
   /**
-   * 上次更新时间，毫秒级时间戳 。
+   * <p>上次更新时间，毫秒级时间戳 。</p>
    */
   UpdateTime?: number
   /**
-   * 失效日期，毫秒级时间戳 。
+   * <p>失效日期，毫秒级时间戳 。</p>
    */
   NotAfterTime?: number
   /**
-   * 上次激活时间，毫秒级时间戳 。
+   * <p>上次激活时间，毫秒级时间戳 。</p>
    */
   LastActivationTime?: number
   /**
-   * 上次吊销时间，毫秒级时间戳 。
+   * <p>上次吊销时间，毫秒级时间戳 。</p>
    */
   LastInactivationTime?: number
   /**
-   * CA证书状态
- ACTIVE：激活
-INACTIVE：未激活
-
+   * <p>CA证书状态<br> ACTIVE：激活<br>INACTIVE：未激活</p>
    */
   Status?: string
   /**
-   * 证书序列号
+   * <p>CA证书ID号</p>
    */
   CaSn?: string
   /**
-   * 证书的CN（Common Name），证书中用于标识主体的名称，通常是域名或组织名称
+   * <p>证书的CN（Common Name），证书中用于标识主体的名称，通常是域名或组织名称</p>
    */
   CaCn?: string
   /**
-   * 证书内容
+   * <p>证书内容</p>
    */
   CaCertificate?: string
   /**
-   * 证书格式，当仅支持PEM格式
+   * <p>证书格式，当仅支持PEM格式</p>
    */
   Format?: string
   /**
-   * Ca证书颁发者CN
+   * <p>Ca证书颁发者CN</p>
    */
   CaIssuerCn?: string
   /**
-   * 生效开始时间，毫秒级时间戳 。
+   * <p>生效开始时间，毫秒级时间戳 。</p>
    */
   NotBeforeTime?: number
   /**
@@ -584,36 +577,23 @@ INACTIVE：未激活
  */
 export interface DescribeDeviceCertificatesRequest {
   /**
-   * 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+   * <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
    */
   InstanceId: string
   /**
-   * 支持搜索参数
-ClientId：客户端id，根据实际业务使用获取
-CaSn：所属的CA证书SN序列号 可以从 [查询集群CA证书列表](https://cloud.tencent.com/document/api/1778/116206) 或者实际业务使用获取
-DeviceCertificateSn：设备证书SN序列号 可从[查询设备证书详情](https://cloud.tencent.com/document/api/1778/113748) 获取
-DeviceCertificateCn：设备证书CN 可从[查询设备证书详情](https://cloud.tencent.com/document/api/1778/113748) 获取
-OrganizationalUnit：证书OU
-NotAfterEnd：过期时间小于等于指定时间的证书
-NotAfterStart：过期时间大于等于指定时间的证书
-Status：设备证书状态     ACTIVE（激活）； INACTIVE（未激活）REVOKED（吊销）；PENDING_ACTIVATION（注册待激活）
-
+   * <p>支持搜索参数<br>ClientId：客户端id，根据实际业务使用获取<br>CaSn：所属的CA证书ID号 可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">查询集群CA证书列表</a> 或者实际业务使用获取<br>DeviceCertificateSn：设备证书ID号 可从<a href="https://cloud.tencent.com/document/api/1778/113748">查询设备证书详情</a> 获取<br>DeviceCertificateCn：设备证书CN 可从<a href="https://cloud.tencent.com/document/api/1778/113748">查询设备证书详情</a> 获取<br>OrganizationalUnit：证书OU<br>NotAfterEnd：过期时间小于等于指定时间的证书<br>NotAfterStart：过期时间大于等于指定时间的证书<br>Status：设备证书状态     ACTIVE（激活）； INACTIVE（未激活）REVOKED（吊销）；PENDING_ACTIVATION（注册待激活）</p>
    */
   Filters?: Array<Filter>
   /**
-   * 分页limit，默认20，最大100
+   * <p>分页limit，默认20，最大100</p>
    */
   Limit?: number
   /**
-   * 分页偏移量，默认0
+   * <p>分页偏移量，默认0</p>
    */
   Offset?: number
   /**
-   * 排序规则
-    CREATE_TIME_DESC, 创建时间降序
-    CREATE_TIME_ASC,创建时间升序
-    UPDATE_TIME_DESC,更新时间降序
-    UPDATE_TIME_ASC,更新时间升序
+   * <p>排序规则<br>    CREATE_TIME_DESC, 创建时间降序<br>    CREATE_TIME_ASC,创建时间升序<br>    UPDATE_TIME_DESC,更新时间降序<br>    UPDATE_TIME_ASC,更新时间升序</p>
    */
   OrderBy?: string
 }
@@ -838,7 +818,7 @@ export interface RegisterCaCertificateResponse {
    */
   InstanceId?: string
   /**
-   * <p>ca 证书的序列号</p>
+   * <p>CA证书的ID号</p>
    */
   CaSn?: string
   /**
@@ -985,15 +965,15 @@ export interface CreateDeviceIdentityRequest {
  */
 export interface RegisterDeviceCertificateResponse {
   /**
-   * 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+   * <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
    */
   InstanceId?: string
   /**
-   * 关联的CA证书SN
+   * <p>关联的CA证书ID号</p>
    */
   CaSn?: string
   /**
-   * 设备证书的SN
+   * <p>设备证书的ID号</p>
    */
   DeviceCertificateSn?: string
   /**
@@ -1896,11 +1876,11 @@ export interface DeactivateCaCertificateResponse {
  */
 export interface DeleteCaCertificateRequest {
   /**
-   * 实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+   * <p>实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
    */
   InstanceId: string
   /**
-   * CA证书序列号，可以从 [DescribeCaCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。
+   * <p>CA证书ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeCaCertificates</a>接口、控制台、证书文件中获得。</p>
    */
   CaSn: string
 }
@@ -1910,11 +1890,11 @@ export interface DeleteCaCertificateRequest {
  */
 export interface DeleteDeviceCertificateRequest {
   /**
-   * 集群id
+   * <p>集群id</p>
    */
   InstanceId: string
   /**
-   * 设备证书序列号
+   * <p>设备证书ID号</p>
    */
   DeviceCertificateSn: string
 }
@@ -2405,11 +2385,11 @@ export interface DescribeSharedSubscriptionGroupsWithSubscriptionsRequest {
  */
 export interface ActivateCaCertificateRequest {
   /**
-   * 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+   * <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
    */
   InstanceId: string
   /**
-   * CA证书的SN序列号，可以从 [DescribeCaCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。
+   * <p>CA证书的ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeCaCertificates</a>接口、控制台、证书文件中获得。</p>
    */
   CaSn: string
 }
@@ -2847,11 +2827,11 @@ export interface CreateTopicResponse {
  */
 export interface RevokedDeviceCertificateRequest {
   /**
-   * 集群id
+   * <p>集群id</p>
    */
   InstanceId: string
   /**
-   * 设备证书序列号
+   * <p>设备证书ID号</p>
    */
   DeviceCertificateSn: string
 }
@@ -2933,11 +2913,11 @@ export interface DescribeSharedSubscriptionClientRequest {
  */
 export interface DescribeCaCertificateRequest {
   /**
-   * CA证书的SN序列号，可以从 [DescribeCaCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。
+   * <p>CA证书的ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeCaCertificates</a>接口、控制台、证书文件中获得。</p>
    */
   CaSn: string
   /**
-   * 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+   * <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
    */
   InstanceId: string
 }
@@ -3009,29 +2989,27 @@ export interface SharedSubscriptionGroupWithSubscriptions {
  */
 export interface RegisterDeviceCertificateRequest {
   /**
-   * 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+   * <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
    */
   InstanceId: string
   /**
-   * 设备证书内容，可参考 [使用 CA 证书生成服务端/客户端证书](https://cloud.tencent.com/document/product/1778/114817#aab79cc8-a148-412e-beb8-9c9e158eb944) 生成
+   * <p>设备证书内容，可参考 <a href="https://cloud.tencent.com/document/product/1778/114817#aab79cc8-a148-412e-beb8-9c9e158eb944">使用 CA 证书生成服务端/客户端证书</a> 生成</p>
    */
   DeviceCertificate: string
   /**
-   * 关联的CA证书SN
+   * <p>关联的CA证书SN</p>
    */
   CaSn: string
   /**
-   * 客户端ID，需要关联该证书的客户端ID。根据实际业务使用填写
+   * <p>客户端ID，需要关联该证书的客户端ID。根据实际业务使用填写</p>
    */
   ClientId?: string
   /**
-   * 证书格式，默认为PEM，当前仅支持PEM格式
+   * <p>证书格式，默认为PEM，当前仅支持PEM格式</p>
    */
   Format?: string
   /**
-   *  客户端证书状态，默认激活状态（ACTIVE）
-ACTIVE：激活     
-INACTIVE：未激活     
+   * <p>客户端证书状态，默认激活状态（ACTIVE）<br>ACTIVE：激活<br>INACTIVE：未激活</p>
    */
   Status?: string
 }
@@ -3092,11 +3070,11 @@ export interface Filter {
  */
 export interface DeactivateDeviceCertificateRequest {
   /**
-   * 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+   * <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
    */
   InstanceId: string
   /**
-   * 设备证书的SN序列号，可以从 [DescribeDeviceCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、设备证书文件中获得。
+   * <p>设备证书的ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeDeviceCertificates</a>接口、控制台、设备证书文件中获得。</p>
    */
   DeviceCertificateSn: string
 }
@@ -3106,11 +3084,11 @@ export interface DeactivateDeviceCertificateRequest {
  */
 export interface DescribeDeviceCertificatesResponse {
   /**
-   * 总数
+   * <p>总数</p>
    */
   TotalCount?: number
   /**
-   * 设备证书列表
+   * <p>设备证书列表</p>
    */
   Data?: Array<DeviceCertificateItem>
   /**
@@ -3257,11 +3235,11 @@ export interface DeleteInstanceRequest {
  */
 export interface DescribeDeviceCertificateRequest {
   /**
-   * 设备证书的SN序列号，用于唯一标识一个设备证书。
+   * <p>设备证书的ID号，用于唯一标识一个设备证书。</p>
    */
   DeviceCertificateSn: string
   /**
-   * 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+   * <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
    */
   InstanceId: string
 }
@@ -3289,7 +3267,7 @@ export interface DeviceCertificateBackupHistoryItem {
    */
   DeviceCertificate?: string
   /**
-   * <p>设备证书SN序列号，用于唯一标识一个设备证书</p>
+   * <p>设备证书ID号，用于唯一标识一个设备证书</p>
    */
   DeviceCertificateSn?: string
   /**
@@ -3297,7 +3275,7 @@ export interface DeviceCertificateBackupHistoryItem {
    */
   DeviceCertificateCn?: string
   /**
-   * <p>签发该证书的CA证书的序列号</p>
+   * <p>签发该证书的CA证书的ID号</p>
    */
   CaSn?: string
   /**
@@ -3790,69 +3768,63 @@ export interface DescribeWillMessageRequest {
  */
 export interface DescribeDeviceCertificateResponse {
   /**
-   * 创建时间，毫秒级时间戳 。
+   * <p>创建时间，毫秒级时间戳 。</p>
    */
   CreatedTime?: number
   /**
-   * 上次更新时间，毫秒级时间戳 。
+   * <p>上次更新时间，毫秒级时间戳 。</p>
    */
   UpdateTime?: number
   /**
-   * 证书失效日期，毫秒级时间戳 。
+   * <p>证书失效日期，毫秒级时间戳 。</p>
    */
   NotAfterTime?: number
   /**
-   * 上次激活时间，毫秒级时间戳 。
+   * <p>上次激活时间，毫秒级时间戳 。</p>
    */
   LastActivationTime?: number
   /**
-   * 上次取消激活时间，毫秒级时间戳 。
+   * <p>上次取消激活时间，毫秒级时间戳 。</p>
    */
   LastInactivationTime?: number
   /**
-   * 设备证书的状态
-    ACTIVE：激活 
-    INACTIVE：未激活
-    REVOKED：吊销
-    PENDING_ACTIVATION：注册待激活
+   * <p>设备证书的状态<br>    ACTIVE：激活<br>    INACTIVE：未激活<br>    REVOKED：吊销<br>    PENDING_ACTIVATION：注册待激活</p>
    */
   Status?: string
   /**
-   * Ca证书序列号
+   * <p>Ca证书序列号</p>
    */
   CaSn?: string
   /**
-   * 设备证书序列号
+   * <p>设备证书序列号</p>
    */
   DeviceCertificateSn?: string
   /**
-   * 设备证书内容
+   * <p>设备证书内容</p>
    */
   DeviceCertificate?: string
   /**
-   * 设备证书common name
+   * <p>设备证书common name</p>
    */
   DeviceCertificateCn?: string
   /**
-   * 证书格式，当前仅支持PEM格式
+   * <p>证书格式，当前仅支持PEM格式</p>
    */
   Format?: string
   /**
-   * 客户端id
+   * <p>客户端id</p>
    */
   ClientId?: string
   /**
-   * 证书来源    
-API：手动注册   
-JITP：自动注册
+   * <p>证书来源<br>API：手动注册<br>JITP：自动注册</p>
    */
   CertificateSource?: string
   /**
-   * 证书生效开始时间，毫秒级时间戳 。
+   * <p>证书生效开始时间，毫秒级时间戳 。</p>
    */
   NotBeforeTime?: number
   /**
-   * 组织单位
+   * <p>组织单位</p>
    */
   OrganizationalUnit?: string
   /**
@@ -3888,11 +3860,11 @@ export interface DescribeInstanceListRequest {
  */
 export interface DeactivateCaCertificateRequest {
   /**
-   * 实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+   * <p>实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
    */
   InstanceId: string
   /**
-   * 证书序列号，可以从 [DescribeCaCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。
+   * <p>CA证书ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeCaCertificates</a>接口、控制台、证书文件中获得。</p>
    */
   CaSn: string
 }
@@ -4025,69 +3997,63 @@ export interface DescribeDeviceIdentityBackupHistoryResponse {
  */
 export interface DeviceCertificateItem {
   /**
-   * 客户端id
+   * <p>客户端id</p>
    */
   ClientId?: string
   /**
-   * 设备证书
+   * <p>设备证书</p>
    */
   DeviceCertificate?: string
   /**
-   * 设备证书SN序列号，用于唯一标识一个设备证书
+   * <p>设备证书ID号，用于唯一标识一个设备证书</p>
    */
   DeviceCertificateSn?: string
   /**
-   * 设备证书Cn
+   * <p>设备证书Cn</p>
    */
   DeviceCertificateCn?: string
   /**
-   * 签发该证书的CA证书的序列号
+   * <p>签发该证书的CA证书的ID号</p>
    */
   CaSn?: string
   /**
-   * 证书格式，当前仅支持PEM
+   * <p>证书格式，当前仅支持PEM</p>
    */
   Format?: string
   /**
-   * 设备证书状态
-    ACTIVE：激活
-    INACTIVE：未激活
-    REVOKED：吊销
-    PENDING_ACTIVATION：注册待激活
+   * <p>设备证书状态<br>    ACTIVE：激活<br>    INACTIVE：未激活<br>    REVOKED：吊销<br>    PENDING_ACTIVATION：注册待激活</p>
    */
   Status?: string
   /**
-   * 组织单位
+   * <p>组织单位</p>
    */
   OrganizationalUnit?: string
   /**
-   * 上次激活时间，毫秒级时间戳 。
+   * <p>上次激活时间，毫秒级时间戳 。</p>
    */
   LastActivationTime?: number
   /**
-   * 上次取消激活时间，毫秒级时间戳 。
+   * <p>上次取消激活时间，毫秒级时间戳 。</p>
    */
   LastInactivationTime?: number
   /**
-   * 创建时间，毫秒级时间戳 。
+   * <p>创建时间，毫秒级时间戳 。</p>
    */
   CreatedTime?: number
   /**
-   * 更新时间，毫秒级时间戳 。
+   * <p>更新时间，毫秒级时间戳 。</p>
    */
   UpdateTime?: number
   /**
-   * 证书来源：
-API, 手动注册   
-JITP 自动注册
+   * <p>证书来源：<br>API, 手动注册<br>JITP 自动注册</p>
    */
   CertificateSource?: string
   /**
-   * 证书失效日期，毫秒级时间戳 。
+   * <p>证书失效日期，毫秒级时间戳 。</p>
    */
   NotAfterTime?: number
   /**
-   * 证书生效开始日期，毫秒级时间戳 。
+   * <p>证书生效开始日期，毫秒级时间戳 。</p>
    */
   NotBeforeTime?: number
 }
@@ -4509,11 +4475,11 @@ export interface DescribeDeviceCertificateBackupHistoryRequest {
    */
   Destination: string
   /**
-   * <p>CA证书的SN</p>
+   * <p>CA证书的ID号</p>
    */
   CaSn?: string
   /**
-   * <p>设备证书的SN</p>
+   * <p>设备证书的ID号</p>
    */
   DeviceCertificateSn?: string
   /**

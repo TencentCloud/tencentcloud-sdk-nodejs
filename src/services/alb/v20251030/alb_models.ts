@@ -795,44 +795,41 @@ export interface DescribeListenerDetailResponse {
  */
 export interface RuleAction {
   /**
-   * 转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。
+   * <p>转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。</p>
    */
   Order: number
   /**
-   * 转发动作类型。取值：
-TargetGroup：转发至目标组。
-Redirect：重定向。
-FixedResponse：返回固定内容。
-Rewrite：重写。
-InsertHeader：写入HTTP Header。
-RemoveHeader：删除HTTP Header。
-转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。
+   * <p>转发动作类型。转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。</p><p>枚举值：</p><ul><li>TargetGroup： 转发至目标组</li><li>Redirect： 重定向</li><li>FixedResponse： 返回固定内容</li><li>Rewrite： 重写</li><li>InsertHeader： 写入HTTP Header</li><li>RemoveHeader： 删除HTTP Header</li><li>Cors： 跨域</li></ul>
    */
   Type: string
   /**
-   * 固定响应内容配置。
+   * <p>固定响应内容配置。</p>
    */
   FixedResponseConfig?: FixedResponseInfo
   /**
-   * 插入HTTP Header配置。
+   * <p>插入HTTP Header配置。</p>
    */
   InsertHeaderConfig?: InsertHTTPHeaderInfo
   /**
-   * 重定向配置。除HttpCode外，其他配置不能都使用默认值。
+   * <p>重定向配置。除HttpCode外，其他配置不能都使用默认值。</p>
    */
   RedirectConfig?: HTTPRedirectInfo
   /**
-   * 删除HTTP Header配置。
+   * <p>删除HTTP Header配置。</p>
    */
   RemoveHeaderConfig?: RemoveHTTPHeaderInfo
   /**
-   * 重写配置。
+   * <p>重写配置。</p>
    */
   RewriteConfig?: HTTPRewriteInfo
   /**
-   * 转发目标组配置。
+   * <p>转发目标组配置。</p>
    */
   TargetGroupConfig?: TargetGroupConfig
+  /**
+   * <p>CORS跨域配置</p>
+   */
+  CorsConfig?: CorsConfig
 }
 
 /**
@@ -1503,13 +1500,33 @@ export interface DeleteListenerRequest {
 }
 
 /**
- * ModifyTargetGroupAttributes返回参数结构体
+ * 转发规则CORS跨域配置
  */
-export interface ModifyTargetGroupAttributesResponse {
+export interface CorsConfig {
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>允许的访问来源列表，支持*或单个或多个值，单个值需以http://或https://开头</p>
    */
-  RequestId?: string
+  AllowOrigin?: Array<string>
+  /**
+   * <p>允许的 HTTP 方法，取值：GET，POST，PUT，DELETE，HEAD，OPTIONS，PATCH。</p>
+   */
+  AllowMethods?: Array<string>
+  /**
+   * <p>允许跨域的Header列表，支持*或单个、多个值，单个值允许大小写字母、数字，不在首尾的下划线（_）和短划线（-），最大长度 32 个字符</p>
+   */
+  AllowHeaders?: Array<string>
+  /**
+   * <p>允许暴露的 Header，支持*或单个或多个值，单个值允许大小写字母、数字，不在首尾的下划线（_）和短划线（-），最大长度32 个字符</p>
+   */
+  ExposeHeaders?: Array<string>
+  /**
+   * <p>否允许携带凭证信息。</p><p>枚举值：</p><ul><li>on： 是</li><li>off： 否</li></ul>
+   */
+  AllowCredentials?: string
+  /**
+   * <p>预检请求最大缓存时间</p><p>取值范围：[0, 2592000]</p><p>单位：秒</p>
+   */
+  MaxAge?: number
 }
 
 /**
@@ -1727,6 +1744,16 @@ export interface TargetToAdd {
    * 后端服务的权重，取值范围：**0 - 100**。默认值为**10**。如果设置权重为**0**，则不会将请求转发给该后端服务。
    */
   Weight?: number
+}
+
+/**
+ * ModifyTargetGroupAttributes返回参数结构体
+ */
+export interface ModifyTargetGroupAttributesResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**

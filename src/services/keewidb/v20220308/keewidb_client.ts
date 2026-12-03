@@ -19,6 +19,7 @@ import { AbstractClient } from "../../../common/abstract_client"
 import { ClientConfig } from "../../../common/interface"
 import {
   ModifyInstanceParamsResponse,
+  EnableReplicaReadonlyRequest,
   ModifyAutoBackupConfigResponse,
   TaskInfoDetail,
   CreateInstancesRequest,
@@ -66,6 +67,7 @@ import {
   InstanceParamHistory,
   DescribeInstanceParamRecordsRequest,
   DescribeTaskListRequest,
+  DisableReplicaReadonlyResponse,
   CreateInstancesResponse,
   KeeWiDBNode,
   DescribeConnectionConfigResponse,
@@ -81,6 +83,7 @@ import {
   DescribeProjectSecurityGroupsRequest,
   SecurityGroup,
   StartUpInstanceRequest,
+  EnableReplicaReadonlyResponse,
   DescribeMaintenanceWindowResponse,
   ResetPasswordRequest,
   ProductConf,
@@ -116,6 +119,7 @@ import {
   DescribeProxySlowLogRequest,
   DescribeProxySlowLogResponse,
   DescribeInstanceAccountResponse,
+  DisableReplicaReadonlyRequest,
   DescribeProductInfoRequest,
   DescribeInstanceParamsResponse,
   DisassociateSecurityGroupsRequest,
@@ -142,6 +146,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 本接口（EnableReplicaReadonly）用于启用副本只读功能（仅存储版支持）。
+   */
+  async EnableReplicaReadonly(
+    req: EnableReplicaReadonlyRequest,
+    cb?: (error: string, rep: EnableReplicaReadonlyResponse) => void
+  ): Promise<EnableReplicaReadonlyResponse> {
+    return this.request("EnableReplicaReadonly", req, cb)
+  }
+
+  /**
    * 本接口（DescribeInstanceNodeInfo）查询实例节点信息。
    */
   async DescribeInstanceNodeInfo(
@@ -152,7 +166,7 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 本接口（CreateInstanceAccount）用于自定义访问实例的账号。
+   * 本接口（CreateInstanceAccount）用于自定义访问实例的账号（仅存储版支持）。
    */
   async CreateInstanceAccount(
     req: CreateInstanceAccountRequest,
@@ -172,7 +186,7 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 本接口（ModifyInstanceAccount）用于修改实例账号。
+   * 本接口（ModifyInstanceAccount）用于修改实例账号（仅存储版支持）。
    */
   async ModifyInstanceAccount(
     req: ModifyInstanceAccountRequest,
@@ -202,7 +216,7 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 本接口（DescribeInstanceAccount）用于查看实例账号信息。
+   * 本接口（DescribeInstanceAccount）用于查看实例账号信息（仅存储版支持）。
    */
   async DescribeInstanceAccount(
     req: DescribeInstanceAccountRequest,
@@ -279,6 +293,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeInstanceParamRecordsResponse) => void
   ): Promise<DescribeInstanceParamRecordsResponse> {
     return this.request("DescribeInstanceParamRecords", req, cb)
+  }
+
+  /**
+   * 本接口（DisableReplicaReadonly）用于禁用副本只读功能（仅存储版支持）。
+   */
+  async DisableReplicaReadonly(
+    req: DisableReplicaReadonlyRequest,
+    cb?: (error: string, rep: DisableReplicaReadonlyResponse) => void
+  ): Promise<DisableReplicaReadonlyResponse> {
+    return this.request("DisableReplicaReadonly", req, cb)
   }
 
   /**
@@ -513,7 +537,7 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 本接口（DeleteInstanceAccount）用于删除实例自定义账号。
+   * 本接口（DeleteInstanceAccount）用于删除实例自定义账号（仅存储版支持）。
    */
   async DeleteInstanceAccount(
     req: DeleteInstanceAccountRequest,

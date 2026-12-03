@@ -181,6 +181,7 @@ import {
   FailOverOption,
   AudioSRConfig,
   RawImageWatermarkInput,
+  ImageEraseObjectConfig,
   CloneViralAIGC,
   ViewImage,
   DescribeImageSpriteTemplatesRequest,

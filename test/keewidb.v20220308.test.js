@@ -18,6 +18,16 @@ const client = new tencentcloud.keewidb.v20220308.Client({
 })
 describe("keewidb.v20220308.test.js", function () {
 
+it("keewidb.v20220308.EnableReplicaReadonly", async function () {
+    try {
+       const data = await client.EnableReplicaReadonly({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("keewidb.v20220308.DescribeInstanceNodeInfo", async function () {
     try {
        const data = await client.DescribeInstanceNodeInfo({})
@@ -151,6 +161,16 @@ it("keewidb.v20220308.DescribeInstanceBinlogs", async function () {
 it("keewidb.v20220308.DescribeInstanceParamRecords", async function () {
     try {
        const data = await client.DescribeInstanceParamRecords({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("keewidb.v20220308.DisableReplicaReadonly", async function () {
+    try {
+       const data = await client.DisableReplicaReadonly({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

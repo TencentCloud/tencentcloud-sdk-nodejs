@@ -67,6 +67,7 @@ import {
   DescribeVideoSnapshotTemplateRequest,
   CreateVLPlanResponse,
   AddRecordBackupTemplateRequest,
+  Timeline,
   DescribeVideoBitRateRequest,
   SetForbidplayChannelParam,
   DescribeUserDeviceListRequest,
@@ -100,6 +101,7 @@ import {
   DescribeVLPlanResponse,
   ListDeviceSnapshotsRequest,
   UpdateRecordPlanRequest,
+  ControlCloudRecordRequest,
   DescribeOrganizationRequest,
   DescribeVideoSnapshotConfigRequest,
   ControlRecordResponse,
@@ -113,7 +115,7 @@ import {
   RecordPlanOptData,
   EffectiveTime,
   DescribeUserDeviceListResponse,
-  Timeline,
+  ControlCloudRecordResponse,
   ListVideoSnapshotTemplateData,
   UpdateRecordBackupPlanModify,
   RecordRetrieveTaskChannelInfo,
@@ -655,6 +657,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeRecordRetrieveTaskResponse) => void
   ): Promise<DescribeRecordRetrieveTaskResponse> {
     return this.request("DescribeRecordRetrieveTask", req, cb)
+  }
+
+  /**
+   * 用于云端录像回放过程中的倍速、跳转、播放/暂停/停止等控制。
+   */
+  async ControlCloudRecord(
+    req: ControlCloudRecordRequest,
+    cb?: (error: string, rep: ControlCloudRecordResponse) => void
+  ): Promise<ControlCloudRecordResponse> {
+    return this.request("ControlCloudRecord", req, cb)
   }
 
   /**

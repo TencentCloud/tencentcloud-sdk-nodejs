@@ -259,15 +259,15 @@ export type GetLicenseStatRequest = null
  */
 export interface DescribeProjectListResponse {
   /**
-   * 项目信息数组
+   * <p>项目信息数组</p>
    */
   Projects: Array<ProjectInfo>
   /**
-   * 项目总数
+   * <p>项目总数</p>
    */
   Total: number
   /**
-   * 本次返回的项目数
+   * <p>本次返回的项目数</p>
    */
   Num: number
   /**
@@ -649,11 +649,11 @@ export interface DurationDetails {
  */
 export interface ModifyPolicyResponse {
   /**
-   * 添加关联失败的现场设备ID列表
+   * <p>添加关联失败的现场设备ID列表</p>
    */
   FailedInsertIds?: Array<string>
   /**
-   * 解除关联失败的现场设备ID列表
+   * <p>解除关联失败的现场设备ID列表</p>
    */
   FailedDeleteIds?: Array<string>
   /**
@@ -849,23 +849,23 @@ export interface DescribeAnnotationResultsResponse {
  */
 export interface GetLicensesRequest {
   /**
-   * 页码
+   * <p>页码</p>
    */
   PageNum: number
   /**
-   * 页面数量
+   * <p>页面数量</p>
    */
   PageSize: number
   /**
-   * projectId
+   * <p>项目id</p>
    */
   ProjectId?: string
   /**
-   * DeviceId
+   * <p>设备id</p>
    */
   DeviceId?: string
   /**
-   * license状态：0:未绑定；1:已绑定；2:已停服；3:已退费
+   * <p>license状态：0:未绑定；1:已绑定；2:已停服；3:已退费</p>
    */
   Status?: number
 }
@@ -1239,59 +1239,59 @@ export interface SecretInfo {
  */
 export interface GetTotalDurationResponse {
   /**
-   * 语音:min
+   * <p>语音:min</p>
    */
   Voice?: number
   /**
-   * 标清:min
+   * <p>标清:min</p>
    */
   SD?: number
   /**
-   * 高清:min
+   * <p>高清:min</p>
    */
   HD?: number
   /**
-   * 超高清:min
+   * <p>超高清:min</p>
    */
   FHD?: number
   /**
-   * 2k:min
+   * <p>2k:min</p>
    */
   TwoK?: number
   /**
-   * 4k:min
+   * <p>4k:min</p>
    */
   FourK?: number
   /**
-   * 在线时长:min
+   * <p>在线时长:min</p>
    */
   Online?: number
   /**
-   * 多网标清:min
+   * <p>多网标清:min</p>
    */
   MultiSD?: number
   /**
-   * 多网高清:min
+   * <p>多网高清:min</p>
    */
   MultiHD?: number
   /**
-   * 多网超高清:min
+   * <p>多网超高清:min</p>
    */
   MultiFHD?: number
   /**
-   * 多网2k:min
+   * <p>多网2k:min</p>
    */
   MultiTwoK?: number
   /**
-   * 多网4k:min
+   * <p>多网4k:min</p>
    */
   MultiFourK?: number
   /**
-   * 多网在线时长:min
+   * <p>多网在线时长:min</p>
    */
   MultiOnline?: number
   /**
-   * 总抵扣时长:min
+   * <p>总抵扣时长:min</p>
    */
   DeductDuration?: number
   /**
@@ -1867,19 +1867,19 @@ export interface DescribeDeviceSessionListRequest {
  */
 export interface GetTotalDurationRequest {
   /**
-   * 开始时间
+   * <p>开始时间</p>
    */
   StartTime: number
   /**
-   * 结束时间
+   * <p>结束时间</p>
    */
   EndTime: number
   /**
-   * 项目id
+   * <p>项目id</p>
    */
   ProjectId: string
   /**
-   * 设备id，不传查全部
+   * <p>设备id，不传查全部</p>
    */
   DeviceId?: string
 }
@@ -2065,23 +2065,23 @@ export interface DescribeRecentSessionListRequest {
  */
 export interface ModifyPolicyRequest {
   /**
-   * 修改权限配置的项目ID
+   * <p>修改权限配置的项目ID</p>
    */
   ProjectId: string
   /**
-   * 修改权限配置的远端设备ID
+   * <p>修改权限配置的远端设备ID</p>
    */
   RemoteDeviceId: string
   /**
-   * 权限修改涉及的现场设备ID数组
+   * <p>权限修改涉及的现场设备ID数组</p>
    */
   FieldDeviceIds: Array<string>
   /**
-   * 修改的目标权限模式，black为黑名单，white为白名单
+   * <p>修改的目标权限模式，black为黑名单，white为白名单</p>
    */
   PolicyMode: string
   /**
-   * 修改模式，add为新增（添加现场设备I关联），remove为删除（解除现场设备关联），set为设置（更新现场设备关联）
+   * <p>修改模式</p><p>枚举值：</p><ul><li>add： 新增（添加现场设备关联）</li><li>remove： 删除（解除现场设备关联）</li><li>set： 更新（更新现场设备关联）</li></ul>
    */
   ModifyMode: string
 }
@@ -2171,19 +2171,19 @@ export interface DescribePolicyRequest {
  */
 export interface ModifyProjectRequest {
   /**
-   * 目标修改项目的项目ID
+   * <p>项目ID</p>
    */
   ProjectId: string
   /**
-   * 修改后的项目名称，不填则不修改
+   * <p>修改后的项目名称，不填则不修改</p>
    */
   ProjectName?: string
   /**
-   * 修改后的项目描述，不填则不修改
+   * <p>修改后的项目描述，不填则不修改</p>
    */
   ProjectDescription?: string
   /**
-   * 修改后的权限模式，black为黑名单，white为白名单,不填则不修改
+   * <p>修改后的权限模式，black为黑名单，white为白名单,不填则不修改</p>
    */
   PolicyMode?: string
 }
@@ -2223,11 +2223,11 @@ export interface License {
  */
 export interface DescribeProjectListRequest {
   /**
-   * 每页返回的最大项目数量，不填默认为10
+   * <p>每页返回的最大项目数量，不填默认为10</p>
    */
   PageSize?: number
   /**
-   * 当前页码，不填默认为1（首页）
+   * <p>当前页码，不填默认为1（首页）</p>
    */
   PageNumber?: number
 }
@@ -2381,11 +2381,11 @@ export interface DescribeDeviceSessionDetailsRequest {
  */
 export interface GetLicensesResponse {
   /**
-   * license列表
+   * <p>license列表</p>
    */
   Licenses?: Array<License>
   /**
-   * license列表项数量
+   * <p>license列表项数量</p>
    */
   TotalCount?: number
   /**

@@ -946,23 +946,23 @@ export interface CynosdbInstanceGrp {
  */
 export interface ModifyInstanceParamRequest {
   /**
-   * 集群ID
+   * <p>集群ID</p>
    */
   ClusterId: string
   /**
-   * 实例ID
+   * <p>实例ID</p>
    */
   InstanceIds?: Array<string>
   /**
-   * 集群参数列表，例如 [{           "CurrentValue":"2",        "ParamName":"auto_increment_increment"}]
+   * <p>集群参数列表，例如 [{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;auto_increment_increment&quot;}]</p>
    */
   ClusterParamList?: Array<ModifyParamItem>
   /**
-   * 实例参数列表，例如[{           "CurrentValue":"2",        "ParamName":"innodb_stats_transient_sample_pages"}]
+   * <p>实例参数列表，例如[{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;innodb_stats_transient_sample_pages&quot;}]</p>
    */
   InstanceParamList?: Array<ModifyParamItem>
   /**
-   * yes：在运维时间窗内修改，no：立即执行（默认值）
+   * <p>yes：在运维时间窗内修改，no：立即执行（默认值）</p>
    */
   IsInMaintainPeriod?: string
 }
@@ -3668,7 +3668,11 @@ export interface DownloadLibraDBClusterListResponse {
  */
 export interface RollBackClusterResponse {
   /**
-   * 任务流ID
+   * <p>任务ID</p>
+   */
+  TaskId?: number
+  /**
+   * <p>异步任务流ID</p>
    */
   FlowId?: number
   /**
@@ -12681,15 +12685,15 @@ export interface UpgradeAnalysisInstanceVersionInfo {
  */
 export interface ModifyClusterParamRequest {
   /**
-   * 集群ID
+   * <p>集群ID</p>
    */
   ClusterId: string
   /**
-   * 要修改的参数列表。每一个元素是ParamName、CurrentValue和OldValue的组合。ParamName是参数名称，CurrentValue是当前值，OldValue是之前值且不做校验
+   * <p>要修改的参数列表。每一个元素是ParamName、CurrentValue和OldValue的组合。ParamName是参数名称，CurrentValue是当前值，OldValue是之前值且不做校验</p>
    */
   ParamList: Array<ParamItem>
   /**
-   * 维护期间执行-yes,立即执行-no
+   * <p>维护期间执行-yes,立即执行-no</p>
    */
   IsInMaintainPeriod?: string
 }
@@ -13646,41 +13650,39 @@ export interface DescribeLibraDBClusterAccountAllPrivilegesResponse {
  */
 export interface RollBackClusterRequest {
   /**
-   * 集群ID
+   * <p>集群ID</p>
    */
   ClusterId: string
   /**
-   * 回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档
+   * <p>回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档</p>
    */
   RollbackStrategy: string
   /**
-   * 备份文件ID。
-回档策略为按备份文件回档时必填。
+   * <p>备份文件ID。<br>回档策略为按备份文件回档时必填。</p>
    */
   RollbackId?: number
   /**
-   * 期望回档时间。
-回档策略为timeRollback按时间点回档时必填。
+   * <p>期望回档时间。<br>回档策略为timeRollback按时间点回档时必填。</p>
    */
   ExpectTime?: string
   /**
-   * 期望阈值（已废弃）
+   * <p>期望阈值（已废弃）</p>
    */
   ExpectTimeThresh?: number
   /**
-   * 回档数据库列表
+   * <p>回档数据库列表</p>
    */
   RollbackDatabases?: Array<RollbackDatabase>
   /**
-   * 回档数据库表列表
+   * <p>回档数据库表列表</p>
    */
   RollbackTables?: Array<RollbackTable>
   /**
-   * 按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）
+   * <p>按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）</p>
    */
   RollbackMode?: string
   /**
-   * 保险箱id
+   * <p>保险箱id</p>
    */
   VaultId?: string
 }
@@ -16066,9 +16068,13 @@ export interface TransferStoragePrepayToPostpayResponse {
  */
 export interface ModifyClusterParamResponse {
   /**
-   * 异步请求Id，用于查询结果
+   * <p>异步请求Id，用于查询结果</p>
    */
   AsyncRequestId?: string
+  /**
+   * <p>任务ID</p>
+   */
+  TaskId?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -16219,7 +16225,11 @@ export type DescribeLibraDBVersionRequest = null
  */
 export interface ModifyInstanceParamResponse {
   /**
-   * 任务ID
+   * <p>任务ID</p>
+   */
+  TaskId?: number
+  /**
+   * <p>异步任务流ID</p>
    */
   FlowId?: number
   /**

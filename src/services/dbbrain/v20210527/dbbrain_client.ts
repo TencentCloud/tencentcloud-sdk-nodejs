@@ -55,7 +55,8 @@ import {
   DescribeRedisBigKeyAnalysisTasksResponse,
   PostgresSpaceObjectItem,
   DescribeDBDiagReportTasksResponse,
-  DiagReportUrlItem,
+  DescribeTableSpaceDataRefreshTasksV2Response,
+  TableSpaceDataRefreshTasksTaskInfo,
   AddUserContactResponse,
   IndexDDLInfo,
   AuditInstanceInfo,
@@ -94,6 +95,7 @@ import {
   BlockingTrendPoint,
   AutonomyEventVo,
   DescribeDBAuditLogsRequest,
+  SqlExplainTableRefV2,
   DescribeTopSpaceTablesResponse,
   TaskInfo,
   DescribeMongoDBProcessListRequest,
@@ -181,7 +183,7 @@ import {
   InstanceItem,
   AutonomyActionVo,
   CloseAuditServiceResponse,
-  SqlExplainTableRefV2,
+  ModifyDiagDBInstanceConfRequest,
   RedisKeySpaceData,
   UpdateDatabaseAutonomyStatusResponse,
   DeleteRedisBigKeyAnalysisTasksResponse,
@@ -199,7 +201,8 @@ import {
   HealthStatus,
   DescribeAllUserContactResponse,
   DescribeRedisCommandCostStatisticsResponse,
-  ModifyDiagDBInstanceConfRequest,
+  DescribeTopSpaceSchemasRequest,
+  DescribeTopSpaceSchemasResponse,
   CancelDBAutonomyEventResponse,
   MonitorMetric,
   ProfileInfo,
@@ -222,7 +225,7 @@ import {
   AlarmProfileList,
   RedisPreKeySpaceData,
   InstanceInfo,
-  DescribeTopSpaceSchemasRequest,
+  CreateMailProfileResponse,
   TemplateInfo,
   DescribeAuditInstanceListRequest,
   DescribeTopSpaceSchemasV2Request,
@@ -269,7 +272,7 @@ import {
   CreateSqlFilterResponse,
   DescribeSlowLogUserHostStatsRequest,
   TagPair,
-  DescribeTopSpaceSchemasResponse,
+  DescribeTableSpaceDataRefreshTasksV2Request,
   DescribeDeadLockLogsRequest,
   DescribeSlowLogQueryTimeStatsResponse,
   CreateProxySessionKillTaskResponse,
@@ -305,6 +308,7 @@ import {
   DescribeUserSqlAdviceRequest,
   DescribeDBAutonomyActionResponse,
   DescribeBlockingLockTreeRequest,
+  DiagReportUrlItem,
   DescribeDBDiagReportTasksRequest,
   MonitorMetricSeriesData,
   DescribeDBPerfTimeSeriesResponse,
@@ -325,8 +329,9 @@ import {
   DescribeDBPerfTimeSeriesRequest,
   DescribeAuditLogFilesRequest,
   DeleteSqlFiltersRequest,
-  CreateMailProfileResponse,
+  CreateTableSpaceDataRefreshTaskV2Response,
   DescribeDiagDBInstancesRequest,
+  CreateTableSpaceDataRefreshTaskV2Request,
   SlowLogAgg,
   Table,
   DescribeMySqlProcessListRequest,
@@ -515,13 +520,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查询接口加密 RSA 公钥，前端用于加密敏感数据。
+   * 创建一个表空间数据刷新任务（扫描实例所有表空间信息，支持 MySQL 系列/MongoDB 等）。
    */
-  async DescribeInterfaceEncryptKeyV2(
-    req?: DescribeInterfaceEncryptKeyV2Request,
-    cb?: (error: string, rep: DescribeInterfaceEncryptKeyV2Response) => void
-  ): Promise<DescribeInterfaceEncryptKeyV2Response> {
-    return this.request("DescribeInterfaceEncryptKeyV2", req, cb)
+  async CreateTableSpaceDataRefreshTaskV2(
+    req: CreateTableSpaceDataRefreshTaskV2Request,
+    cb?: (error: string, rep: CreateTableSpaceDataRefreshTaskV2Response) => void
+  ): Promise<CreateTableSpaceDataRefreshTaskV2Response> {
+    return this.request("CreateTableSpaceDataRefreshTaskV2", req, cb)
   }
 
   /**
@@ -602,6 +607,26 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeRedisCommandCostStatisticsResponse) => void
   ): Promise<DescribeRedisCommandCostStatisticsResponse> {
     return this.request("DescribeRedisCommandCostStatistics", req, cb)
+  }
+
+  /**
+   * 查询表空间数据刷新任务列表及状态。
+   */
+  async DescribeTableSpaceDataRefreshTasksV2(
+    req: DescribeTableSpaceDataRefreshTasksV2Request,
+    cb?: (error: string, rep: DescribeTableSpaceDataRefreshTasksV2Response) => void
+  ): Promise<DescribeTableSpaceDataRefreshTasksV2Response> {
+    return this.request("DescribeTableSpaceDataRefreshTasksV2", req, cb)
+  }
+
+  /**
+   * 查询接口加密 RSA 公钥，前端用于加密敏感数据。
+   */
+  async DescribeInterfaceEncryptKeyV2(
+    req?: DescribeInterfaceEncryptKeyV2Request,
+    cb?: (error: string, rep: DescribeInterfaceEncryptKeyV2Response) => void
+  ): Promise<DescribeInterfaceEncryptKeyV2Response> {
+    return this.request("DescribeInterfaceEncryptKeyV2", req, cb)
   }
 
   /**

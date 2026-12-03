@@ -29,6 +29,8 @@ import {
   CloudSkillSourceInput,
   CreatePreCacheImageTaskResponse,
   QuotaResourceInfo,
+  CfsSpec,
+  CreateVolumeRequest,
   DeletePreCacheImageCleanupPolicyResponse,
   ResumeSandboxInstanceRequest,
   UpdatePreCacheImageCleanupPolicyRequest,
@@ -64,6 +66,7 @@ import {
   CloudVersionApprovalAction,
   VPCConfig,
   CreateRegistryResponse,
+  DeleteVolumeTemplateRequest,
   DeleteAPIKeyRequest,
   ProbeConfiguration,
   DeleteDeploymentRequest,
@@ -73,33 +76,40 @@ import {
   DescribeSessionSpacesResponse,
   DescribeRegistryRecordVersionListResponse,
   DeleteSandboxSnapshotResponse,
+  DescribeVolumeTemplateListResponse,
   CreatePreCacheImageCleanupPolicyResponse,
   DescribePreCacheImageListRequest,
   DescribeRegistryRecordVersionListRequest,
   RejectRegistryRecordRequest,
   CreateDeploymentRequest,
+  Storage,
+  UpdateVolumeResponse,
   CfsStorageSource,
   CreatePreCacheImageCleanupPolicyRequest,
+  CreateVolumeTemplateResponse,
   VolumeTemplateRef,
   StopSandboxInstanceRequest,
   GetSkillPackageDownloadURLRequest,
   DeletePreCacheImageCleanupPolicyRequest,
   DescribeSandboxToolListResponse,
-  DescribeGPUResourceSpecsRequest,
+  CosSource,
   CreateSandboxSnapshotResponse,
   DescribeGPUResourceGroupsResponse,
   DescribeQuotaOverviewResponse,
   UpdateSandboxToolResponse,
   InlineDataInfo,
   DescribeRegistryRecordRequest,
+  AgentCbsSpec,
   CancelRegistryRecordRequest,
+  SandboxTool,
+  DescribeVolumeListResponse,
   APIKeyInfo,
   DescribeSandboxToolListRequest,
   StorageSource,
   DeleteSandboxToolRequest,
   CreateAPIKeyRequest,
   DeleteSandboxToolResponse,
-  SandboxTool,
+  CreateVolumeTemplateRequest,
   DeleteSandboxSnapshotRequest,
   CreateRegistryRecordResponse,
   SessionSpaceInfo,
@@ -112,12 +122,13 @@ import {
   ModifyGPUResourceGroupRequest,
   DescribeRegistryRequest,
   DeleteRegistryResponse,
-  DescribeAPIKeyListRequest,
+  CreateDeploymentResponse,
   UpdateSandboxInstanceRequest,
   DescribeSandboxInstanceListResponse,
   EventInfo,
   GetSkillPackageUploadURLResponse,
   CreateSessionSpaceResponse,
+  UpdateVolumeTemplateRequest,
   DescribeGPUResourcesRequest,
   CLSConfig,
   UpdateRegistryRequest,
@@ -125,8 +136,10 @@ import {
   DescribeSessionsResponse,
   DescribeDeploymentListRequest,
   DescribeRegistryAuditLogListRequest,
+  DescribeVolumeListRequest,
   EventItem,
   PauseSandboxInstanceRequest,
+  CosSpec,
   DescribeRegistryRecordListResponse,
   CloudAuditLog,
   UpdateRegistryRecordRequest,
@@ -139,6 +152,7 @@ import {
   DescribeDeploymentListResponse,
   GPUResourceGroupStatistics,
   DescribeRegistryResponse,
+  StorageSpec,
   ModifySessionSpaceRequest,
   CreateSessionSpaceRequest,
   DeleteAPIKeyResponse,
@@ -146,23 +160,29 @@ import {
   OSWorldConfiguration,
   CustomConfigurationDetail,
   DescribePreCacheImageCleanupPolicyListRequest,
-  CreateDeploymentResponse,
+  DescribeAPIKeyListRequest,
   DeleteRegistryRequest,
   GetSkillPackageDownloadURLResponse,
+  DeleteVolumeTemplateResponse,
+  DeleteVolumeRequest,
   PreCacheImage,
   DescribeGPUResourcesResponse,
+  UpdateVolumeTemplateResponse,
   SessionState,
+  AgentCbsSource,
   MountOption,
   CreateSessionResponse,
   StartSandboxInstanceResponse,
   DescribeGPUResourceGroupsRequest,
   DescribeSessionSpaceRequest,
+  DescribeGPUResourceSpecsRequest,
   UpdatePreCacheImageCleanupPolicyResponse,
   DescribeSandboxInstanceListRequest,
   NetworkConfiguration,
   DescribeGPUResourceSpecsResponse,
   CloudAgentSourceInput,
   ImageStorageSource,
+  CfsSource,
   DescribeRegistryAuditLogListResponse,
   AcquireSandboxInstanceTokenResponse,
   AccountQuotaOverview,
@@ -170,6 +190,7 @@ import {
   MetadataEntry,
   DeletePreCacheImageRequest,
   CloudRecordLabelMutation,
+  WAAConfiguration,
   DescribeSandboxSnapshotListResponse,
   PauseSandboxInstanceResponse,
   DescribeSandboxInstancesRequest,
@@ -179,8 +200,9 @@ import {
   DescribeSessionSpacesRequest,
   SandboxInstance,
   Capabilities,
-  WAAConfiguration,
+  UpdateVolumeRequest,
   StorageMount,
+  CreateVolumeResponse,
   ComputerConfiguration,
   DescribeRegistryListResponse,
   UpdateRegistryRecordResponse,
@@ -193,13 +215,16 @@ import {
   DescribePreCacheImageTaskResponse,
   DeleteRegistryRecordResponse,
   CreateRegistryRecordRequest,
+  Volume,
   DescribeEventCenterEventsResponse,
   ModifySessionResponse,
   GPUResourceSpec,
   UpdateSandboxInstanceResponse,
   Deployment,
   DeleteDeploymentResponse,
+  DescribeVolumeTemplateListRequest,
   SyncRegistryRecordResponse,
+  DeleteVolumeResponse,
   DescribeSessionResponse,
   DeleteRegistryRecordRequest,
   EventPartInfo,
@@ -211,6 +236,7 @@ import {
   AppendEventRequest,
   QuotaGroupOverview,
   DeleteSessionResponse,
+  VolumeTemplate,
   LifecycleConfiguration,
   DeleteGPUResourceGroupResponse,
   PreviewRegistryRecordRequest,
@@ -324,15 +350,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-     * 查询事件列表。
-
-查询指定会话的事件流，支持按作者和起始时间筛选。
-     */
-  async DescribeEvents(
-    req: DescribeEventsRequest,
-    cb?: (error: string, rep: DescribeEventsResponse) => void
-  ): Promise<DescribeEventsResponse> {
-    return this.request("DescribeEvents", req, cb)
+   * 创建 Volume
+   */
+  async CreateVolume(
+    req: CreateVolumeRequest,
+    cb?: (error: string, rep: CreateVolumeResponse) => void
+  ): Promise<CreateVolumeResponse> {
+    return this.request("CreateVolume", req, cb)
   }
 
   /**
@@ -460,6 +484,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 更新 VolumeTemplate
+   */
+  async UpdateVolumeTemplate(
+    req: UpdateVolumeTemplateRequest,
+    cb?: (error: string, rep: UpdateVolumeTemplateResponse) => void
+  ): Promise<UpdateVolumeTemplateResponse> {
+    return this.request("UpdateVolumeTemplate", req, cb)
+  }
+
+  /**
    * 通过 Version 审批：PENDING_APPROVAL → APPROVED。Comment 必填。
    */
   async ApproveRegistryRecord(
@@ -477,6 +511,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeRegistryRecordListResponse) => void
   ): Promise<DescribeRegistryRecordListResponse> {
     return this.request("DescribeRegistryRecordList", req, cb)
+  }
+
+  /**
+   * 创建 VolumeTemplate
+   */
+  async CreateVolumeTemplate(
+    req: CreateVolumeTemplateRequest,
+    cb?: (error: string, rep: CreateVolumeTemplateResponse) => void
+  ): Promise<CreateVolumeTemplateResponse> {
+    return this.request("CreateVolumeTemplate", req, cb)
   }
 
   /**
@@ -572,13 +616,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 修改会话信息
+   * 删除 Volume
    */
-  async ModifySession(
-    req: ModifySessionRequest,
-    cb?: (error: string, rep: ModifySessionResponse) => void
-  ): Promise<ModifySessionResponse> {
-    return this.request("ModifySession", req, cb)
+  async DeleteVolume(
+    req: DeleteVolumeRequest,
+    cb?: (error: string, rep: DeleteVolumeResponse) => void
+  ): Promise<DeleteVolumeResponse> {
+    return this.request("DeleteVolume", req, cb)
   }
 
   /**
@@ -592,6 +636,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 删除 VolumeTemplate
+   */
+  async DeleteVolumeTemplate(
+    req: DeleteVolumeTemplateRequest,
+    cb?: (error: string, rep: DeleteVolumeTemplateResponse) => void
+  ): Promise<DeleteVolumeTemplateResponse> {
+    return this.request("DeleteVolumeTemplate", req, cb)
+  }
+
+  /**
    * 创建沙箱工具
    */
   async CreateSandboxTool(
@@ -599,6 +653,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CreateSandboxToolResponse) => void
   ): Promise<CreateSandboxToolResponse> {
     return this.request("CreateSandboxTool", req, cb)
+  }
+
+  /**
+   * 查询 VolumeTemplate 列表
+   */
+  async DescribeVolumeTemplateList(
+    req: DescribeVolumeTemplateListRequest,
+    cb?: (error: string, rep: DescribeVolumeTemplateListResponse) => void
+  ): Promise<DescribeVolumeTemplateListResponse> {
+    return this.request("DescribeVolumeTemplateList", req, cb)
   }
 
   /**
@@ -722,6 +786,18 @@ export class Client extends AbstractClient {
   }
 
   /**
+     * 查询事件列表。
+
+查询指定会话的事件流，支持按作者和起始时间筛选。
+     */
+  async DescribeEvents(
+    req: DescribeEventsRequest,
+    cb?: (error: string, rep: DescribeEventsResponse) => void
+  ): Promise<DescribeEventsResponse> {
+    return this.request("DescribeEvents", req, cb)
+  }
+
+  /**
    * 更新 Registry Record。两种互斥模式：①Record 更新模式：不提交任何 Source / CustomDescriptors，可通过 Description、LabelMutations 修改元数据与 Label（至少提交一项）；②Version 创建模式：提交且仅提交一种与现有 DescriptorType 匹配的内容输入，可选 VersionName / ChangeLog / SupportedHarnessVersions / Metadata，禁止 Description / LabelMutations，服务端创建下一个 Revision。PLUGIN 使用 FileSource.Type=FILE 上传原始文件；FileSource.Type=VERSION 可为 Skill 或 Plugin 复用同一 Record 下未删除且 READY 的文件版本，填写 SourceVersionId，不复制来源版本的 Metadata 或 SupportedHarnessVersions。Metadata 以 Name/Value 字符串数组传输，所有层级 key 必须小写；两项版本属性省略时分别为空对象和空列表，不继承上一版本。取代原 ChangeRegistryRecordStableVersion / RollbackRegistryRecordVersion / Create*RegistryRecordVersion。
    */
   async UpdateRegistryRecord(
@@ -805,6 +881,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 修改会话信息
+   */
+  async ModifySession(
+    req: ModifySessionRequest,
+    cb?: (error: string, rep: ModifySessionResponse) => void
+  ): Promise<ModifySessionResponse> {
+    return this.request("ModifySession", req, cb)
+  }
+
+  /**
    * 分页查询当前租户可见的 Registry 列表。
    */
   async DescribeRegistryList(
@@ -822,6 +908,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DeleteSessionResponse) => void
   ): Promise<DeleteSessionResponse> {
     return this.request("DeleteSession", req, cb)
+  }
+
+  /**
+   * 查询 Volume 列表
+   */
+  async DescribeVolumeList(
+    req: DescribeVolumeListRequest,
+    cb?: (error: string, rep: DescribeVolumeListResponse) => void
+  ): Promise<DescribeVolumeListResponse> {
+    return this.request("DescribeVolumeList", req, cb)
   }
 
   /**
@@ -925,6 +1021,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeSessionSpaceResponse) => void
   ): Promise<DescribeSessionSpaceResponse> {
     return this.request("DescribeSessionSpace", req, cb)
+  }
+
+  /**
+   * 更新 Volume
+   */
+  async UpdateVolume(
+    req: UpdateVolumeRequest,
+    cb?: (error: string, rep: UpdateVolumeResponse) => void
+  ): Promise<UpdateVolumeResponse> {
+    return this.request("UpdateVolume", req, cb)
   }
 
   /**

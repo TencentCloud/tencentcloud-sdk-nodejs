@@ -3666,6 +3666,18 @@ export interface MultimodalDocParseResponse {
    */
   ResultUrl?: string
   /**
+   * <p>解析失败的页码列表。</p>
+   */
+  FailedPages?: Array<ReconstructDocumentFailedPage>
+  /**
+   * <p>解析成功页数。</p>
+   */
+  SuccessPageNum?: number
+  /**
+   * <p>解析失败页数。</p>
+   */
+  FailPageNum?: number
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -3948,7 +3960,7 @@ export interface MultimodalDocParseRequest {
    */
   ResultType?: number
   /**
-   * <p>是否支持子图解析。</p><p></p><p>默认值：false</p>
+   * <p>是否支持子图解析。仅输入格式为 Markdown 时生效，且子图需使用 Markdown 图片语法传入。</p><p></p><p>默认值：false</p>
    */
   EnableSubImg?: boolean
   /**
@@ -8287,6 +8299,10 @@ export interface RecognizeTableAccurateOCRRequest {
    * <p>是否使用新模型</p><p>枚举值：</p><ul><li>false： 使用当前默认模型，耗时短且支持坐标返回</li><li>true： 使用新模型，复杂表格识别效果更好，耗时稍长</li></ul><p>默认值：false</p>
    */
   UseNewModel?: boolean
+  /**
+   * <p>是否输出单元格坐标。注：仅当UseNewModel=true时支持。</p><p>默认值：false</p>
+   */
+  EnableTableCellCoord?: boolean
 }
 
 /**
@@ -10672,7 +10688,7 @@ export interface SubmitMultimodalDocParseJobRequest {
    */
   ResultType?: number
   /**
-   * <p>是否开启子图提取，默认为 false。</p>
+   * <p>是否支持子图解析。仅输入格式为 Markdown 时生效，且子图需使用 Markdown 图片语法传入。</p><p></p><p>默认值：false</p>
    */
   EnableSubImg?: boolean
   /**
