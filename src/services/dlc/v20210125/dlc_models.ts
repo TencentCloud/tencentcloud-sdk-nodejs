@@ -5446,11 +5446,11 @@ export interface CheckQueueNameRequest {
  */
 export interface DataGovernPolicy {
   /**
-   * 治理规则类型，Customize: 自定义；Intelligence: 智能治理
+   * <p>治理规则类型，Customize: 自定义；Intelligence: 智能治理</p>
    */
   RuleType?: string
   /**
-   * 治理引擎
+   * <p>治理引擎</p>
    */
   GovernEngine?: string
 }
@@ -6385,23 +6385,23 @@ export interface DescribeEngineNetworksRequest {
  */
 export interface GenerateCreateMangedTableSqlRequest {
   /**
-   * 表基本信息
+   * <p>表基本信息</p>
    */
   TableBaseInfo: TableBaseInfo
   /**
-   * 表字段信息
+   * <p>表字段信息</p>
    */
   Columns: Array<TColumn>
   /**
-   * 表分区信息
+   * <p>表分区信息</p>
    */
   Partitions?: Array<TPartition>
   /**
-   * 表属性信息
+   * <p>表属性信息</p>
    */
   Properties?: Array<Property>
   /**
-   * V2 upsert表 upsert键
+   * <p>V2 upsert表 upsert键</p>
    */
   UpsertKeys?: Array<string>
 }
@@ -6522,58 +6522,58 @@ export interface ClusterGroup {
  */
 export interface TableResponseInfo {
   /**
-   * 数据表基本信息。
+   * <p>数据表基本信息。</p>
    */
   TableBaseInfo?: TableBaseInfo
   /**
-   * 数据表列信息。
+   * <p>数据表列信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Columns?: Array<Column>
   /**
-   * 数据表分块信息。
+   * <p>数据表分块信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Partitions?: Array<Partition>
   /**
-   * 数据存储路径。
+   * <p>数据存储路径。</p>
    */
   Location?: string
   /**
-   * 数据表属性信息。
+   * <p>数据表属性信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Properties?: Array<Property>
   /**
-   * 数据表更新时间, 单位: ms。
+   * <p>数据表更新时间, 单位: ms。</p>
    */
   ModifiedTime?: string
   /**
-   * 数据表创建时间,单位: ms。
+   * <p>数据表创建时间,单位: ms。</p>
    */
   CreateTime?: string
   /**
-   * 数据格式。
+   * <p>数据格式。</p>
    */
   InputFormat?: string
   /**
-   * 数据表存储大小（单位：Byte）
+   * <p>数据表存储大小（单位：Byte）</p>
    */
   StorageSize?: number
   /**
-   * 数据表行数
+   * <p>数据表行数</p>
    */
   RecordCount?: number
   /**
-   * xxxx
+   * <p>xxxx</p>
    */
   MapMaterializedViewName?: string
   /**
-   * 访问热点
+   * <p>访问热点</p>
    */
   HeatValue?: number
   /**
-   * InputFormat的缩写
+   * <p>InputFormat的缩写</p>
    */
   InputFormatShort?: string
 }
@@ -7382,23 +7382,23 @@ export interface PauseStandardEngineResourceGroupsRequest {
  */
 export interface GenerateInternalTableRequest {
   /**
-   * 表基本信息
+   * <p>表基本信息</p>
    */
   TableBaseInfo: TableBaseInfo
   /**
-   * 字段信息
+   * <p>字段信息</p>
    */
   Columns: Array<TColumn>
   /**
-   * 分区信息
+   * <p>分区信息</p>
    */
   Partitions?: Array<TPartition>
   /**
-   * 属性
+   * <p>属性</p>
    */
   Properties?: Array<Property>
   /**
-   * V2 upsert表 upsert键
+   * <p>V2 upsert表 upsert键</p>
    */
   UpsertKeys?: Array<string>
 }
@@ -10407,6 +10407,14 @@ export interface CreateJobFromDefinitionRequest {
    * <p>作业定义 ID（由 CreateJobDefinition 返回）。必填。</p>
    */
   JobDefinitionId: string
+  /**
+   * <p>任务渠道标签：非空则覆盖定义上的渠道，否则继承定义值。</p>
+   */
+  JobSource?: string
+  /**
+   * <p>任务子渠道标签：非空则覆盖定义上的子渠道，否则继承定义值。</p>
+   */
+  SourceExtra?: string
 }
 
 /**
@@ -11203,11 +11211,11 @@ export interface DescribeMlflowServerPodsResponse {
  */
 export interface GenerateInternalTableResponse {
   /**
-   * 返回sql
+   * <p>返回sql</p>
    */
   Execution?: Execution
   /**
-   * 是否tciceberg
+   * <p>是否tciceberg</p>
    */
   IsTIcebergSql?: boolean
   /**
@@ -12080,6 +12088,10 @@ export interface RerunBenchmarkTaskRequest {
  * DescribeForbiddenTablePro返回参数结构体
  */
 export interface DescribeForbiddenTableProResponse {
+  /**
+   * <p>被禁用的表属性列表，该列表的属性不可进行增删改操作</p>
+   */
+  ForbiddenTableProperties?: Array<string>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -16825,6 +16837,14 @@ export interface ModifyJobDefinitionRequest {
    * <p>计算仓库 ID。仅目标 RunMode=WAREHOUSE 时可传（必填）；未传 RunMode 或目标为 JOB 时禁止传。</p>
    */
   WarehouseId?: string
+  /**
+   * <p>任务渠道标签：创建后不可变，仅幂等回显（传不同值报错）。</p>
+   */
+  JobSource?: string
+  /**
+   * <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+   */
+  SourceExtra?: string
 }
 
 /**
@@ -17158,23 +17178,23 @@ export interface SpecInfo {
  */
 export interface AssignMangedTablePropertiesRequest {
   /**
-   * 表基本信息
+   * <p>表基本信息</p>
    */
   TableBaseInfo: TableBaseInfo
   /**
-   * 表字段信息
+   * <p>表字段信息</p>
    */
   Columns: Array<TColumn>
   /**
-   * 表分区信息
+   * <p>表分区信息</p>
    */
   Partitions?: Array<TPartition>
   /**
-   * 表属性信息
+   * <p>表属性信息</p>
    */
   Properties?: Array<Property>
   /**
-   * V2 upsert表 upsert键
+   * <p>V2 upsert表 upsert键</p>
    */
   UpsertKeys?: Array<string>
 }
@@ -22035,7 +22055,7 @@ export type DescribeThirdPartyAccessUserRequest = null
  */
 export interface AssignMangedTablePropertiesResponse {
   /**
-   * 分配的原生表表属性
+   * <p>分配的原生表表属性</p>
    */
   Properties?: Array<Property>
   /**
@@ -27003,6 +27023,14 @@ export interface CreateJobDefinitionRequest {
    * <p>计算仓库 ID。RunMode=WAREHOUSE 时必填（仓库需可启动）；RunMode=JOB 时禁止传。</p>
    */
   WarehouseId?: string
+  /**
+   * <p>任务渠道标签：调用方传入则用，否则兜底 UNKNOWN。</p>
+   */
+  JobSource?: string
+  /**
+   * <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+   */
+  SourceExtra?: string
 }
 
 /**
@@ -27111,6 +27139,7 @@ export interface TableBaseInfo {
   /**
    * 智能数据治理配置项
 注意：此字段可能返回 null，表示取不到有效值。
+   * @deprecated
    */
   SmartPolicy?: SmartPolicy
   /**
@@ -27226,7 +27255,7 @@ export interface WarehouseInfo {
  */
 export interface GenerateCreateMangedTableSqlResponse {
   /**
-   * 创建托管存储内表sql语句描述
+   * <p>创建托管存储内表sql语句描述</p>
    */
   Execution?: Execution
   /**
@@ -31090,6 +31119,14 @@ export interface CreateJobRequest {
    */
   ExecutionId?: string
   /**
+   * <p>任务渠道标签：调用方传入则用，否则兜底 UNKNOWN。</p>
+   */
+  JobSource?: string
+  /**
+   * <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+   */
+  SourceExtra?: string
+  /**
    * <p>运行模式，必填。WAREHOUSE / JOB.</p>
    */
   RunMode?: string
@@ -32113,7 +32150,7 @@ export interface DescribeTasksAnalysisRequest {
  */
 export interface ResourceConf {
   /**
-   * 当为TCLake优化资源时，优化任务的并行度
+   * <p>当为TCLake优化资源时，优化任务的并行度</p>
    */
   Parallelism?: number
 }

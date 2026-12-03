@@ -18,338 +18,373 @@
 import { AbstractClient } from "../../../common/abstract_client"
 import { ClientConfig } from "../../../common/interface"
 import {
-  CreateCloudNativeAPIGatewayMCPToolRequest,
-  CheckCloudNativeAPIGatewayMCPToolVersionExistRequest,
-  CompareCloudNativeAPIGatewayMCPToolVersionResponse,
-  BindCloudNativeAPIGatewaySecretKeyResponse,
-  CNAPIGwSecretKeyList,
-  DescribeCloudNativeAPIGatewayLLMTokenUsageStatisticsResponse,
-  DescribeCloudNativeAPIGatewayLLMModelServicesRequest,
-  CustomGuardrailScopeInput,
-  DeleteCloudNativeAPIGatewayMCPToolResponse,
-  DescribeAIGWCustomGuardrailHitsResult,
-  CreateCloudNativeAPIGatewayMCPServerRequest,
-  ModifyCloudNativeAPIGatewayMCPToolACLResponse,
-  DescribeCloudNativeAPIGatewaySecretKeyListResponse,
+  CreateOrModifyCloudNativeAPIGatewayIPRestrictionRequest,
   CustomGuardrailPolicyBinding,
-  AIGWMCPUpstreamInfo,
-  AIGWLLMTokenUsageItem,
-  DeleteCloudNativeAPIGatewayMCPToolRequest,
   AIGWRedisConfig,
-  CustomGuardrailBehaviorConfigInput,
-  DescribeAIGWCustomGuardrailCapabilitiesResult,
+  CustomGuardrailBindableResource,
   AIGWIntentRoute,
-  Filter,
-  AIGWFallbackServiceItem,
-  DeleteCloudNativeAPIGatewayIPRestrictionRequest,
-  AIGWLatencyPriorityRouteRule,
-  AIGWChangeSummary,
+  AIGWCreateMCPRouteResult,
   AIGWBasicCredentialConfig,
-  DescribeCloudNativeAPIGatewayAIQuotaRequest,
   AIGWGatewayVerifyOAuthConfig,
   AIGWConsumerGroupBrief,
-  DeleteCloudNativeAPIGatewayConsumerResponse,
+  DescribeCloudNativeAPIGatewayLLMTokenUsageStatisticsRequest,
   RemoveCloudNativeAPIGatewayConsumerGroupAuthResponse,
   AIGWRerankMaxDocumentsConfig,
-  DefaultKongRoute,
-  DescribeAIGWLLMModelAPIIPRestrictionRequest,
-  AIGWKVMatch,
-  AIGWLengthLimitConfig,
+  KeyValue,
+  AIGWLLMCacheConfig,
   CNAPIGwAIServiceSourceList,
-  DescribeCloudNativeAPIGatewayConsumerRequest,
-  DescribeCloudNativeAPIGatewayLLMModelServiceRequest,
   AIGWACLSubject,
-  DescribeCloudNativeAPIGatewayMCPToolVersionListResponse,
-  CloudNativeAPIGatewayLLMModelServiceRouteWeightedStrategy,
-  CNAPIGwParseMCPToolsResult,
-  ModifyCloudNativeAPIGatewaySecretKeyResponse,
-  AddCloudNativeAPIGatewayConsumerInGroupResponse,
-  AIGWRouteModelServiceConfig,
-  AIGWTagFilter,
   CreateCloudNativeAPIGatewayMCPRouteRequest,
-  DescribeCloudNativeAPIGatewayMCPToolResponse,
-  CloudNativeAPIGatewayLLMModelParamCheckInfo,
-  DescribeCloudNativeAPIGatewayMCPToolACLListResponse,
-  DescribeCloudNativeAPIGatewayMCPServerListRequest,
-  DescribeAIGWCustomGuardrailPolicyResponse,
-  ModifyCloudNativeAPIGatewayConsumerGroupResponse,
-  ModifyCloudNativeAPIGatewayMCPRouteStatusResponse,
-  CreateCloudNativeAPIGatewayConsumerGroupRequest,
-  CNAPIGwSecretKey,
-  ModifyCloudNativeAPIGatewayLLMModelAPIResponse,
-  DescribeAIGWCustomGuardrailBindableResourcesResponse,
-  CustomGuardrailFilterConfigInput,
-  CNAPIGwConsumer,
-  AIGWLogConfig,
-  KongServicePreview,
-  CNAPIGwAIServiceSourceInfo,
-  ModifyCloudNativeAPIGatewayMCPToolACLRequest,
-  DescribeCloudNativeAPIGatewayMCPServerResponse,
+  ModifyCloudNativeAPIGatewayLLMModelServiceRequest,
+  ModifyCloudNativeAPIGatewayMCPServerRequest,
   AIGWMCPServerList,
   AIGWJWTCredentialConfig,
-  DescribeCloudNativeAPIGatewayLLMModelServiceResponse,
-  ExportAIGWCustomGuardrailHitsResult,
-  DescribeAIGWCustomGuardrailHitsResponse,
+  DescribeCloudNativeAPIGatewayLLMCacheOverviewRequest,
   AIGWOIDCAuthPluginConfig,
-  AIGWTopConsumersItem,
-  RemoveCloudNativeAPIGatewayConsumerInGroupRequest,
-  AIGWHeaderRule,
-  DescribeCloudNativeAPIGatewayLLMModelServicesResponse,
-  CreateCloudNativeAPIGatewayLLMModelServiceRequest,
-  DescribeAIGWCustomGuardrailPolicyResult,
+  CustomGuardrailPolicyFilter,
   CreateCloudNativeAPIGatewayLLMModelAPIRequest,
-  AIGWCustomHeaderCredentialConfig,
-  CNAPIGwMCPToolParam,
-  AIGWOAuthAuthPluginConfig,
-  DescribeCloudNativeAPIGatewayConsumerGroupRequest,
   DescribeAIGWCustomGuardrailCapabilitiesResponse,
-  CreateOrModifyCloudNativeAPIGatewayIPRestrictionResponse,
-  AIGWJWTAuthPluginConfig,
-  CNAPIGwMCPToolImportTaskResult,
-  DescribeCNGWServicesWithRoutesResponse,
-  CloudNativeAPIGatewayLLMModelAPI,
-  DescribeCloudNativeAPIGatewayLLMModelAPIsRequest,
-  AIGWMCPServerParamRewriteRule,
-  AIGWModelRewriteRule,
-  AIGWQuota,
-  CNAPIGwCreateCommonResult,
-  CloudNativeAPIGatewayLLMModelServiceRoute,
-  CNAPIGwConsumerGroup,
-  CreateCloudNativeAPIGatewayLLMModelServiceResponse,
-  CustomGuardrailServiceConfigInput,
-  CustomGuardrailBindableResource,
-  AIGWMCPServerACLResult,
-  CustomGuardrailCapabilityLimits,
-  DescribeAIGWCustomGuardrailPolicyListResponse,
-  DescribeCloudNativeAPIGatewayMCPToolImportTaskResponse,
-  ModifyCloudNativeAPIGatewayConsumerResponse,
-  AIGWLogDesensitizeConfig,
-  AIGWBearerTokenCredentialConfig,
-  AIGWQuotaSubItem,
-  AIGWCreateMCPRouteResult,
-  DescribeCloudNativeAPIGatewayConsumerResponse,
-  AIGWMCPSessionConfig,
-  AIGWMCPServerAuthResult,
-  DescribeCloudNativeAPIGatewayMCPToolACLListRequest,
-  DeleteCloudNativeAPIGatewayMCPToolVersionResponse,
-  DescribeCloudNativeAPIGatewayMCPToolListRequest,
-  DeleteCloudNativeAPIGatewayMCPServerResponse,
-  AIGWModelScope,
-  AIGWIntentRouteRule,
-  AIGWSmartBalanceConfig,
-  ModifyCloudNativeAPIGatewayMCPToolRequest,
-  DeleteCloudNativeAPIGatewayLLMModelAPIRequest,
-  CustomGuardrailAuthConfig,
-  ListCloudNativeAPIGatewayLLMModelAPI,
-  CustomGuardrailHitFilter,
-  DescribeCloudNativeAPIGatewayMCPRouteListResponse,
-  AIGWQuotaList,
-  KongRoutePreview,
-  DescribeCloudNativeAPIGatewayMCPToolsFromFileRequest,
-  AIGWOIDCCredentialConfig,
-  AIGWLoadBalanceConfig,
-  CreateCloudNativeAPIGatewayConsumerGroupResponse,
-  DescribeCloudNativeAPIGatewayIPRestrictionRequest,
-  DescribeCloudNativeAPIGatewayLLMModelAPIResponse,
-  AutoSecretKey,
-  ModifyCloudNativeAPIGatewayMCPServerStatusResponse,
-  CustomGuardrailSyncFailure,
-  AIGWMCPUpstreamInfoDetail,
-  AIGWMCPRouteListResult,
-  DescribeCloudNativeAPIGatewayLLMModelAPIRequest,
-  CustomGuardrailFieldMappingInput,
-  AIGWLLMResourceDimension,
-  CustomGuardrailAuthConfigPatch,
-  KVMapping,
-  CustomGuardrailFilterConfig,
-  CustomGuardrailBehaviorConfig,
-  ModifyCloudNativeAPIGatewayMCPRouteResponse,
-  ModifyCloudNativeAPIGatewayMCPToolStatusResponse,
-  AIGWMCPToolVersion,
-  CNAPIGwAIServiceSourceAuth,
-  AIGWTokenLengthRoute,
-  CustomGuardrailResourceRef,
-  ListFilter,
-  DescribeCloudNativeAPIGatewayMCPToolsFromFileResponse,
-  DescribeKongIpRestrictionResult,
-  CustomGuardrailDecisionConfigPatch,
-  AIGWCacheAwareRouteCandidate,
-  CNAPIGwAIServiceSource,
-  ModifyCloudNativeAPIGatewayAIServiceSourceResponse,
-  AIGWLLMHealthCheckSetting,
-  CustomGuardrailServiceConfig,
-  DescribeCloudNativeAPIGatewayAIQuotaResponse,
-  DescribeCloudNativeAPIGatewayAIServiceSourceListRequest,
-  ModifyCloudNativeAPIGatewayMCPServerACLResponse,
-  DescribeAIGWCustomGuardrailPolicyRequest,
-  DescribeCloudNativeAPIGatewayIPRestrictionResponse,
-  DescribeCloudNativeAPIGatewayMCPToolVersionRequest,
-  DeleteCloudNativeAPIGatewayMCPServerRequest,
-  DeleteAIGWCustomGuardrailPolicyResponse,
-  CreateAIGWCustomGuardrailPolicyRequest,
-  KongTarget,
-  ModifyCloudNativeAPIGatewayMCPServerACLRequest,
-  DeleteCloudNativeAPIGatewayMCPToolVersionRequest,
-  ModifyCloudNativeAPIGatewayLLMModelServiceRequest,
-  DescribeCloudNativeAPIGatewayMCPToolRequest,
-  AIGWLLMIPRestrictionResult,
-  RollbackCloudNativeAPIGatewayMCPToolVersionRequest,
-  CreateCloudNativeAPIGatewaySecretKeyRequest,
-  AIGWQuotaDetail,
-  DescribeAIGWCustomGuardrailBindableResourcesRequest,
   KongServiceWithRoutes,
-  AIGWCacheAwareRouteConfig,
-  CustomGuardrailFieldMapping,
-  DescribeCloudNativeAPIGatewayMCPToolVersionListRequest,
-  CreateCloudNativeAPIGatewayMCPServerResponse,
-  UpdateCloudNativeAPIGatewayMCPToolsRequest,
-  AIGWHealthCheckSetting,
-  AIGWLLMTokenUsageStatisticsResult,
   CreateCloudNativeAPIGatewayConsumerRequest,
+  CloudNativeAPIGatewayLLMModelAPI,
+  CustomGuardrailResourceRefInput,
+  AIGWQuota,
+  AIGWLogDesensitizeConfig,
+  AIGWQuotaSubItem,
+  AIGWMCPSessionConfig,
+  DeleteCloudNativeAPIGatewayLLMModelServiceResponse,
+  AIGWIntentRouteRule,
+  DescribeCloudNativeAPIGatewayMCPToolImportTaskResponse,
+  AIGWQuotaList,
+  DescribeCloudNativeAPIGatewayMCPToolsFromFileRequest,
+  KongTarget,
+  CustomGuardrailFieldMappingInput,
+  KVMapping,
+  ApplyCloudNativeAPIGatewayLLMCacheRequest,
+  AIGWTokenLengthRoute,
+  ExportAIGWCustomGuardrailHitsRequest,
+  DescribeCloudNativeAPIGatewayMCPToolVersionListRequest,
+  CNAPIGwAIServiceSource,
+  ModifyCloudNativeAPIGatewayConsumerResponse,
+  RollbackCloudNativeAPIGatewayMCPToolVersionRequest,
+  CreateAIGWCustomGuardrailPolicyRequest,
+  DeleteCloudNativeAPIGatewaySecretKeyResponse,
+  DescribeCloudNativeAPIGatewayMCPToolRequest,
+  AIGWQuotaDetail,
+  ListFilter,
+  AIGWConsumerGroupAIQuotaAllocationResult,
   ModifyCloudNativeAPIGatewayMCPServerStatusRequest,
-  ModifyCloudNativeAPIGatewayMCPToolResponse,
-  CustomGuardrailServiceConfigPatch,
-  DeleteCloudNativeAPIGatewayMCPRouteRequest,
-  DescribeCloudNativeAPIGatewaySecretKeyListRequest,
-  AIGWCrossServiceFallbackConfig,
-  DescribeCloudNativeAPIGatewaySecretKeyRequest,
   AIGWUpstreamTLSConfig,
   CustomGuardrailFilterConfigPatch,
-  AIGWConsumerModelScope,
-  ModifyAIGWCustomGuardrailPolicyResult,
-  CustomGuardrailScope,
-  DescribeCloudNativeAPIGatewayLLMModelAPIsResponse,
-  CompareCloudNativeAPIGatewayMCPToolVersionRequest,
-  UpdateCloudNativeAPIGatewayMCPToolsResponse,
-  AddCloudNativeAPIGatewayConsumerInGroupRequest,
-  KeyValue,
-  CreateCloudNativeAPIGatewayConsumerResponse,
-  AIGWMCPRoute,
-  CustomGuardrailResourceRefInput,
-  CloudNativeAPIGatewayLLMModelServiceRouteModelNameStrategy,
-  DeleteCloudNativeAPIGatewayLLMModelAPIResponse,
-  CustomGuardrailPolicy,
+  CustomGuardrailHit,
+  DescribeAIGWCustomGuardrailPolicyResult,
   AIGWSimpleSecretKey,
   ModifyAIGWLLMModelAPIIPRestrictionRequest,
-  DescribeCloudNativeAPIGatewayMCPServerAuthRequest,
-  DescribeCloudNativeAPIGatewayMCPServerListResponse,
-  AIGWLLMTokenUsageListResult,
-  ModifyAIGWCustomGuardrailPolicyResponse,
-  DescribeCloudNativeAPIGatewayMCPServerAuthResponse,
   DescribeAIGWCustomGuardrailCapabilitiesRequest,
   CNAPIGwMCPToolImportResult,
-  ModifyCloudNativeAPIGatewayMCPRouteRequest,
-  CNAPIGwMCPToolPreview,
-  CNAPIGwMCPTool,
-  ModifyCloudNativeAPIGatewayAIServiceSourceRequest,
-  AIGWMCPToolACLItem,
-  CreateOrModifyCloudNativeAPIGatewayIPRestrictionRequest,
-  DescribeCloudNativeAPIGatewayAIQuotaListRequest,
-  DeleteCloudNativeAPIGatewayLLMModelServiceResponse,
-  ListCloudNativeAPIGatewayLLMModelService,
+  DescribeAIGWCustomGuardrailHitsRequest,
   DescribeCNGWServicesWithRoutesRequest,
-  DescribeCloudNativeAPIGatewaySecretKeyResponse,
-  DescribeCloudNativeAPIGatewayMCPServerACLResponse,
-  DescribeCloudNativeAPIGatewayAIServiceSourceListResponse,
-  ModifyCloudNativeAPIGatewayMCPServerRequest,
-  DescribeCloudNativeAPIGatewayLLMTokenUsageStatisticsRequest,
-  DescribeAIGWCustomGuardrailPolicyListResult,
   DescribeCloudNativeAPIGatewayMCPRouteListRequest,
   ModifyCloudNativeAPIGatewayMCPServerResponse,
   CheckCloudNativeAPIGatewayMCPRouteMatchRequest,
-  AIGWLLMQuotaFallbackTrigger,
-  RemoveCloudNativeAPIGatewayConsumerGroupAuthRequest,
   AIGWModelNameRoute,
-  CustomGuardrailHit,
-  CustomGuardrailAuthConfigInput,
-  CustomGuardrailFieldMappingPatch,
+  DeleteCloudNativeAPIGatewayConsumerRequest,
+  AIGWConsumerGroupAIQuotaListResult,
+  KongServiceRoute,
+  CNAPIGwMCPToolList,
+  AIGWOAuthCredentialConfig,
+  DescribeAIGWConsumerGroupAIQuotaListResponse,
+  AIGWExactCacheConfig,
+  DescribeCloudNativeAPIGatewayMCPToolVersionListResponse,
+  DescribeCloudNativeAPIGatewayMCPServerListRequest,
+  DescribeCloudNativeAPIGatewayConsumerGroupResponse,
+  DescribeCloudNativeAPIGatewayAIServiceSourceListRequest,
+  DescribeCloudNativeAPIGatewayLLMTokenUsageListRequest,
+  BindCloudNativeAPIGatewaySecretKeyRequest,
+  AIGWLLMModelServiceSubRoute,
+  AIGWForwardDesensitizeConfig,
+  KongUserTagKV,
+  AIGWQuotaRelationListItem,
+  DescribeCloudNativeAPIGatewayMCPServerListResponse,
+  ModifyAIGWLLMModelAPIIPRestrictionResponse,
+  DeleteCloudNativeAPIGatewayLLMCacheResponse,
+  DescribeAIGWCustomGuardrailPolicyListRequest,
+  AIGWGatewayVerifyConfig,
+  CreateCloudNativeAPIGatewayMCPToolRequest,
+  DescribeCloudNativeAPIGatewayLLMModelServicesResponse,
+  DescribeCloudNativeAPIGatewaySecretKeyListResponse,
+  AIGWLLMTokenUsageItem,
+  DeleteCloudNativeAPIGatewayAIQuotaResponse,
+  AIGWFallbackServiceItem,
+  DescribeCloudNativeAPIGatewayIPRestrictionRequest,
+  DeleteCloudNativeAPIGatewayConsumerResponse,
+  AIGWKVMatch,
+  DescribeCloudNativeAPIGatewayMCPServerAuthResponse,
+  RemoveCloudNativeAPIGatewayConsumerGroupAuthRequest,
+  CloudNativeAPIGatewayLLMModelServiceRouteWeightedStrategy,
+  AddCloudNativeAPIGatewayConsumerInGroupResponse,
+  AIGWRouteModelServiceConfig,
+  AIGWTagFilter,
+  DescribeAIGWCustomGuardrailPolicyRequest,
+  AIGWMCPToolVersionList,
+  CNAPIGwSecretKey,
+  ModifyCloudNativeAPIGatewayLLMModelAPIResponse,
+  KongServicePreview,
+  CreateCloudNativeAPIGatewayLLMModelServiceResponse,
+  UpdateCloudNativeAPIGatewayMCPToolsRequest,
+  RemoveCloudNativeAPIGatewayConsumerInGroupRequest,
+  AIGWHeaderRule,
+  DescribeCloudNativeAPIGatewayLLMCacheOverviewResponse,
+  AIGWCustomHeaderCredentialConfig,
+  ModifyCloudNativeAPIGatewayMCPServerACLRequest,
+  CustomGuardrailPolicy,
+  DeleteCloudNativeAPIGatewayMCPRouteResponse,
+  DescribeAIGWCustomGuardrailPolicyListResponse,
+  DescribeCloudNativeAPIGatewayConsumerResponse,
+  DefaultKongRoute,
+  DeleteCloudNativeAPIGatewayMCPToolVersionResponse,
+  ModifyCloudNativeAPIGatewayMCPToolACLResponse,
+  KongRoutePreview,
+  AIGWLoadBalanceConfig,
+  CustomGuardrailSyncFailure,
+  AIGWMCPUpstreamInfoDetail,
+  CustomGuardrailAuthConfigPatch,
+  CustomGuardrailFilterConfig,
+  DescribeAIGWConsumerGroupAIQuotaAllocationResponse,
+  AIGWMCPToolVersion,
+  CustomGuardrailResourceRef,
+  ModifyCloudNativeAPIGatewayAIServiceSourceResponse,
+  AIGWLLMHealthCheckSetting,
+  AIGWSensitiveWordRoute,
+  DescribeCloudNativeAPIGatewayMCPServerACLRequest,
+  AIGWLLMIPRestrictionResult,
+  CreateCloudNativeAPIGatewaySecretKeyRequest,
+  ModifyAIGWCustomGuardrailPolicyRequest,
+  ModifyCloudNativeAPIGatewayMCPToolACLRequest,
+  AIGWHealthCheckSetting,
+  DeleteCloudNativeAPIGatewayMCPRouteRequest,
+  AIGWModifyAIQuotaResult,
+  DescribeCloudNativeAPIGatewayMCPToolVersionResponse,
+  DeleteCloudNativeAPIGatewayAIQuotaRequest,
+  ModifyCloudNativeAPIGatewayLLMModelServiceResponse,
+  CNAPIGwMCPTool,
+  ModifyCloudNativeAPIGatewayAIServiceSourceRequest,
+  ModifyCloudNativeAPIGatewayMCPRouteRequest,
+  CreateCloudNativeAPIGatewayConsumerResponse,
+  DescribeCloudNativeAPIGatewayAIServiceSourceListResponse,
+  DescribeAIGWCustomGuardrailPolicyListResult,
   AIGWMCPToolACLListResult,
-  AddCloudNativeAPIGatewayConsumerGroupAuthResponse,
-  KongUpstreamInfo,
-  DescribeCloudNativeAPIGatewaySecretKeyValueResponse,
-  AIGWMCPServerRequestRewriteConfig,
   ExportAIGWCustomGuardrailHitsResponse,
   AIGWAuthModelScopeItem,
-  AIGWMCPRouteCheckResult,
   CustomGuardrailDecisionConfigInput,
-  DeleteCloudNativeAPIGatewayConsumerRequest,
+  CreateCloudNativeAPIGatewayAIQuotaRequest,
+  CustomGuardrailAuthConfigInput,
+  AIGWTokenLengthRouteRule,
+  CloudNativeAPIGatewayLLMModelService,
+  RollbackCloudNativeAPIGatewayMCPToolVersionResponse,
+  CheckCloudNativeAPIGatewayMCPToolVersionExistResponse,
+  CheckCloudNativeAPIGatewayMCPRouteMatchResponse,
+  ModifyCloudNativeAPIGatewayMCPServerAuthRequest,
+  DescribeAIGWConsumerGroupAIQuotaListRequest,
+  AddCloudNativeAPIGatewayConsumerGroupAuthRequest,
+  CreateCloudNativeAPIGatewayMCPToolResponse,
+  CNAPIGwMCPToolPreview,
+  DeleteAIGWCustomGuardrailPolicyResponse,
+  DescribeAIGWLLMModelAPIIPRestrictionResponse,
+  DeleteCloudNativeAPIGatewayIPRestrictionResponse,
+  DescribeCloudNativeAPIGatewayLLMTokenUsageListResponse,
+  CustomGuardrailScopeInput,
+  CompareCloudNativeAPIGatewayMCPToolVersionResponse,
+  AIGWMCPUpstreamInfo,
+  DeleteCloudNativeAPIGatewayMCPToolRequest,
+  DescribeAIGWCustomGuardrailCapabilitiesResult,
+  DescribeCloudNativeAPIGatewaySecretKeyValueRequest,
+  AIGWLatencyPriorityRouteRule,
+  AIGWChangeSummary,
+  DescribeAIGWLLMModelAPIIPRestrictionRequest,
+  DescribeCloudNativeAPIGatewaySecretKeyResponse,
+  AIGWLLMCacheConfigList,
+  ModifyCloudNativeAPIGatewaySecretKeyResponse,
+  DescribeAIGWCustomGuardrailPolicyResponse,
+  CreateCloudNativeAPIGatewayConsumerGroupRequest,
+  DescribeAIGWCustomGuardrailBindableResourcesResponse,
+  AIGWLogConfig,
+  CNAPIGwAIServiceSourceInfo,
+  DescribeCloudNativeAPIGatewayLLMModelServiceResponse,
+  ExportAIGWCustomGuardrailHitsResult,
+  DescribeAIGWCustomGuardrailHitsResponse,
+  ModifyCloudNativeAPIGatewayMCPRouteResponse,
+  CheckCloudNativeAPIGatewayAIQuotaConflictResponse,
+  DescribeCloudNativeAPIGatewayConsumerGroupRequest,
+  AIGWQuotaAlarmStatistics,
+  DeleteCloudNativeAPIGatewayLLMModelAPIRequest,
+  DescribeCNGWServicesWithRoutesResponse,
+  CustomGuardrailScope,
+  DescribeCloudNativeAPIGatewayLLMModelAPIsRequest,
+  CNAPIGwCreateCommonResult,
+  CloudNativeAPIGatewayLLMModelServiceRoute,
+  CNAPIGwConsumerGroup,
+  AIGWMCPServerACLResult,
+  CustomGuardrailCapabilityLimits,
+  CheckCloudNativeAPIGatewayAIQuotaConflictRequest,
+  CreateCloudNativeAPIGatewayAIServiceSourceResponse,
+  ModifyCloudNativeAPIGatewayMCPRouteStatusResponse,
+  AIGWSmartBalanceConfig,
+  DescribeCloudNativeAPIGatewayMCPToolACLListRequest,
+  CustomGuardrailAuthConfig,
+  ApplyCloudNativeAPIGatewayLLMCacheResponse,
+  CustomGuardrailHitFilter,
+  AIGWOIDCCredentialConfig,
+  CreateCloudNativeAPIGatewayConsumerGroupResponse,
+  UpdateCloudNativeAPIGatewayMCPToolsResponse,
+  DescribeCloudNativeAPIGatewayLLMModelAPIResponse,
+  AIGWMCPRouteListResult,
+  ModifyAIGWCustomGuardrailPolicyResult,
+  CustomGuardrailBehaviorConfig,
+  DescribeCloudNativeAPIGatewayLLMCacheResponse,
+  AIGWCacheAwareRouteCandidate,
+  CheckCloudNativeAPIGatewayMCPToolVersionExistRequest,
+  CustomGuardrailServiceConfig,
+  DescribeCloudNativeAPIGatewayLLMCacheListResponse,
+  DescribeCloudNativeAPIGatewayIPRestrictionResponse,
+  DescribeCloudNativeAPIGatewayMCPToolVersionRequest,
+  DescribeCloudNativeAPIGatewayMCPServerResponse,
+  DescribeCloudNativeAPIGatewayLLMModelServicesRequest,
+  CreateCloudNativeAPIGatewayMCPServerResponse,
+  ModifyCloudNativeAPIGatewayMCPToolResponse,
+  RemoveCloudNativeAPIGatewayConsumerInGroupResponse,
+  AIGWConsumerModelScope,
+  DescribeCloudNativeAPIGatewayLLMModelAPIsResponse,
+  AIGWSemanticCacheConfig,
+  DescribeCloudNativeAPIGatewayMCPServerACLResponse,
+  ModifyCloudNativeAPIGatewayAIQuotaRequest,
+  ModifyAIGWCustomGuardrailPolicyResponse,
+  ModifyCloudNativeAPIGatewaySecretKeyRequest,
+  AIGWMCPToolACLItem,
+  DescribeCloudNativeAPIGatewayLLMTokenUsageStatisticsResponse,
+  DescribeCloudNativeAPIGatewayAIQuotaListRequest,
+  ListCloudNativeAPIGatewayLLMModelService,
+  AIGWLLMQuotaFallbackTrigger,
+  CustomGuardrailFieldMappingPatch,
+  AddCloudNativeAPIGatewayConsumerGroupAuthResponse,
+  AIGWMCPRouteCheckResult,
+  DeleteCloudNativeAPIGatewayMCPServerRequest,
   CloudNativeAPIGatewayLLMModelFallbackRule,
-  ExportAIGWCustomGuardrailHitsRequest,
-  CustomGuardrailBehaviorConfigPatch,
   CreateCloudNativeAPIGatewayMCPRouteResponse,
+  DeleteCloudNativeAPIGatewayAIServiceSourceResponse,
+  DescribeCloudNativeAPIGatewayLLMModelAPIRequest,
+  DeleteCloudNativeAPIGatewayLLMCacheRequest,
+  CreateAIGWCustomGuardrailPolicyResponse,
+  ModifyCloudNativeAPIGatewayConsumerGroupRequest,
+  AIGWQueryParamCredentialConfig,
+  AIGWPriorityScheduleConfig,
+  AIGWMCPServerParamRewriteConfig,
+  AIGWLatencyPriorityConfig,
+  KongUpstreamInfo,
+  ModifyCloudNativeAPIGatewayMCPToolStatusRequest,
+  DescribeCloudNativeAPIGatewayAIQuotaResponse,
+  CloudNativeAPIGatewayLLMModelParamCheckInfo,
+  AIGWAKSKCredentialConfig,
+  DeleteCloudNativeAPIGatewayAIServiceSourceRequest,
+  DescribeCloudNativeAPIGatewayMCPServerAuthRequest,
+  DeleteCloudNativeAPIGatewayLLMModelServiceRequest,
+  DescribeCloudNativeAPIGatewayMCPToolImportTaskRequest,
+  DeleteCloudNativeAPIGatewayConsumerGroupResponse,
+  DeleteCloudNativeAPIGatewayMCPToolVersionRequest,
+  CNAPIGwSecretKeyList,
+  DeleteCloudNativeAPIGatewayMCPToolResponse,
+  DescribeAIGWCustomGuardrailHitsResult,
+  CreateCloudNativeAPIGatewayMCPServerRequest,
+  AIGWOAuthAuthPluginConfig,
+  DescribeCloudNativeAPIGatewayMCPToolResponse,
+  CustomGuardrailBehaviorConfigInput,
+  DeleteCloudNativeAPIGatewayIPRestrictionRequest,
+  CustomGuardrailDecisionConfigPatch,
+  AIGWLengthLimitConfig,
+  DeleteCloudNativeAPIGatewayConsumerGroupRequest,
+  DescribeCloudNativeAPIGatewayLLMModelServiceRequest,
+  AIGWMCPServerParamRewriteRule,
+  ModifyCloudNativeAPIGatewayMCPServerAuthResponse,
+  DeleteCloudNativeAPIGatewaySecretKeyRequest,
+  CNAPIGwConsumer,
+  DescribeAIGWCustomGuardrailBindableResourcesRequest,
+  CreateCloudNativeAPIGatewayLLMModelServiceRequest,
+  ModifyCloudNativeAPIGatewayAIQuotaResponse,
+  AIGWCacheAwareRouteConfig,
+  CNAPIGwMCPToolParam,
+  ModifyCloudNativeAPIGatewayMCPServerACLResponse,
+  CreateOrModifyCloudNativeAPIGatewayIPRestrictionResponse,
+  AIGWJWTAuthPluginConfig,
+  CNAPIGwMCPToolImportTaskResult,
+  AIGWModelRewriteRule,
+  CustomGuardrailServiceConfigInput,
+  CreateCloudNativeAPIGatewayAIQuotaResponse,
+  ModifyCloudNativeAPIGatewayConsumerRequest,
+  CustomGuardrailFilterConfigInput,
+  AIGWMCPServerAuthResult,
+  DescribeCloudNativeAPIGatewayMCPToolListRequest,
+  DeleteCloudNativeAPIGatewayMCPServerResponse,
+  AIGWModelScope,
+  CNAPIGwParseMCPToolsResult,
+  ModifyCloudNativeAPIGatewayMCPToolRequest,
+  ListCloudNativeAPIGatewayLLMModelAPI,
+  DescribeCloudNativeAPIGatewayMCPRouteListResponse,
+  AutoSecretKey,
+  AIGWLLMCacheConfigStatistics,
+  ModifyCloudNativeAPIGatewayMCPServerStatusResponse,
+  DescribeAIGWConsumerGroupAIQuotaAllocationRequest,
+  AIGWLLMResourceDimension,
+  DescribeCloudNativeAPIGatewaySecretKeyListRequest,
+  AIGWBearerTokenCredentialConfig,
+  CNAPIGwAIServiceSourceAuth,
+  DescribeKongIpRestrictionResult,
+  AIGWVDBConfig,
+  AIGWCommonResult,
+  DescribeCloudNativeAPIGatewayMCPToolACLListResponse,
+  CustomGuardrailFieldMapping,
+  AIGWLLMTokenUsageStatisticsResult,
+  CustomGuardrailServiceConfigPatch,
+  AIGWCrossServiceFallbackConfig,
+  DescribeCloudNativeAPIGatewayLLMCacheRequest,
+  CompareCloudNativeAPIGatewayMCPToolVersionRequest,
+  AIGWESConfig,
+  AddCloudNativeAPIGatewayConsumerInGroupRequest,
+  DescribeCloudNativeAPIGatewayMCPToolsFromFileResponse,
+  AIGWMCPRoute,
+  CloudNativeAPIGatewayLLMModelServiceRouteModelNameStrategy,
+  DeleteCloudNativeAPIGatewayLLMModelAPIResponse,
+  UnbindCloudNativeAPIGatewaySecretKeyResponse,
+  AIGWLLMTokenUsageListResult,
+  Filter,
+  ModifyCloudNativeAPIGatewayConsumerGroupResponse,
+  DescribeCloudNativeAPIGatewayLLMCacheListRequest,
+  DescribeCloudNativeAPIGatewayAIQuotaRequest,
+  DescribeCloudNativeAPIGatewaySecretKeyRequest,
+  AIGWMCPServerRequestRewriteConfig,
+  ModifyCloudNativeAPIGatewayMCPToolStatusResponse,
+  CustomGuardrailBehaviorConfigPatch,
   ModifyCloudNativeAPIGatewayMCPRouteStatusRequest,
   AIGWLLMQuotaLimit,
   AIGWCustomDesensitizeRule,
   CreateAIGWCustomGuardrailPolicyResult,
-  CreateCloudNativeAPIGatewaySecretKeyResponse,
-  KongServiceRoute,
-  DeleteCloudNativeAPIGatewaySecretKeyResponse,
-  CNAPIGwMCPToolList,
-  ModifyAIGWCustomGuardrailPolicyRequest,
-  DescribeAIGWCustomGuardrailPolicyListRequest,
-  DeleteCloudNativeAPIGatewayAIServiceSourceResponse,
-  UnbindCloudNativeAPIGatewaySecretKeyResponse,
   CreateCloudNativeAPIGatewayAIServiceSourceRequest,
   DeleteAIGWCustomGuardrailPolicyResult,
-  AIGWTokenLengthRouteRule,
-  AIGWOAuthCredentialConfig,
-  CreateAIGWCustomGuardrailPolicyResponse,
-  DescribeCloudNativeAPIGatewaySecretKeyValueRequest,
-  DescribeCloudNativeAPIGatewayMCPToolVersionResponse,
-  ModifyCloudNativeAPIGatewayConsumerGroupRequest,
-  DeleteCloudNativeAPIGatewayMCPRouteResponse,
   UnbindCloudNativeAPIGatewaySecretKeyRequest,
-  AIGWQueryParamCredentialConfig,
-  AIGWPriorityScheduleConfig,
+  BindCloudNativeAPIGatewaySecretKeyResponse,
   DescribeCloudNativeAPIGatewayMCPToolListResponse,
-  CloudNativeAPIGatewayLLMModelService,
-  DeleteCloudNativeAPIGatewayConsumerGroupRequest,
-  AIGWMCPServerParamRewriteConfig,
-  AIGWMCPToolVersionList,
-  DescribeCloudNativeAPIGatewayConsumerGroupResponse,
-  RollbackCloudNativeAPIGatewayMCPToolVersionResponse,
-  CheckCloudNativeAPIGatewayMCPToolVersionExistResponse,
-  CheckCloudNativeAPIGatewayMCPRouteMatchResponse,
-  AIGWLatencyPriorityConfig,
-  ModifyCloudNativeAPIGatewayMCPServerAuthRequest,
+  DescribeCloudNativeAPIGatewayConsumerRequest,
+  AIGWTopConsumersItem,
   DescribeCloudNativeAPIGatewayMCPServerRequest,
   DescribeAIGWCustomGuardrailBindableResourcesResult,
-  DescribeCloudNativeAPIGatewayLLMTokenUsageListRequest,
-  BindCloudNativeAPIGatewaySecretKeyRequest,
-  ModifyCloudNativeAPIGatewayMCPToolStatusRequest,
-  AddCloudNativeAPIGatewayConsumerGroupAuthRequest,
   DescribeCloudNativeAPIGatewayAIQuotaListResponse,
-  AIGWLLMModelServiceSubRoute,
-  DescribeAIGWCustomGuardrailHitsRequest,
-  ModifyCloudNativeAPIGatewayConsumerRequest,
-  AIGWForwardDesensitizeConfig,
-  AIGWSensitiveWordRoute,
-  AIGWAKSKCredentialConfig,
-  CreateCloudNativeAPIGatewayMCPToolResponse,
-  KongUserTagKV,
+  DescribeCloudNativeAPIGatewaySecretKeyValueResponse,
   CustomGuardrailDecisionConfig,
-  DeleteCloudNativeAPIGatewayAIServiceSourceRequest,
-  ModifyAIGWLLMModelAPIIPRestrictionResponse,
-  ModifyCloudNativeAPIGatewayLLMModelServiceResponse,
-  CustomGuardrailPolicyFilter,
   CreateCloudNativeAPIGatewayLLMModelAPIResponse,
-  RemoveCloudNativeAPIGatewayConsumerInGroupResponse,
-  AIGWGatewayVerifyConfig,
-  DeleteCloudNativeAPIGatewaySecretKeyRequest,
-  CreateCloudNativeAPIGatewayAIServiceSourceResponse,
-  DescribeAIGWLLMModelAPIIPRestrictionResponse,
-  DeleteCloudNativeAPIGatewayLLMModelServiceRequest,
-  DeleteCloudNativeAPIGatewayIPRestrictionResponse,
-  DescribeCloudNativeAPIGatewayMCPToolImportTaskRequest,
-  DeleteAIGWCustomGuardrailPolicyRequest,
-  DeleteCloudNativeAPIGatewayConsumerGroupResponse,
-  DescribeCloudNativeAPIGatewayMCPServerACLRequest,
-  ModifyCloudNativeAPIGatewayLLMModelAPIRequest,
-  ModifyCloudNativeAPIGatewayMCPServerAuthResponse,
-  AIGWCAMCredentialConfig,
   AIGWMCPServer,
-  DescribeCloudNativeAPIGatewayLLMTokenUsageListResponse,
-  ModifyCloudNativeAPIGatewaySecretKeyRequest,
+  DeleteAIGWCustomGuardrailPolicyRequest,
+  ModifyCloudNativeAPIGatewayLLMModelAPIRequest,
+  AIGWCAMCredentialConfig,
+  CreateCloudNativeAPIGatewaySecretKeyResponse,
 } from "./cngw_models"
 
 /**
@@ -384,6 +419,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 删除模型API 缓存策略
+   */
+  async DeleteCloudNativeAPIGatewayLLMCache(
+    req: DeleteCloudNativeAPIGatewayLLMCacheRequest,
+    cb?: (error: string, rep: DeleteCloudNativeAPIGatewayLLMCacheResponse) => void
+  ): Promise<DeleteCloudNativeAPIGatewayLLMCacheResponse> {
+    return this.request("DeleteCloudNativeAPIGatewayLLMCache", req, cb)
+  }
+
+  /**
      * 按一种业务资源类型分页查询绑定候选及 Route 占用情况。编辑策略时传 PolicyId 排除自身占用，选择时同时检查 Supported 和 Occupied。当前屏蔽的 Dify/Custom Agent、Legacy SSE MCP 不进入可绑定列表。创建策略时使用 ResourceId，不使用 RouteIds。
 
 本产品为 cngw，版本为 2023-04-18。公共参数及签名按云 API 规范配置；在 API Explorer 选择目标环境，示例正文仅为业务参数，中文诊断示例以公共参数 Language=zh-CN 为前提。响应业务字段统一位于 Response.Result，Response.RequestId 为云 API 请求 ID；HTTP 成功不代表 Result.Success=true。示例 ID、域名和鉴权值均为占位内容，须替换为实际值。
@@ -393,6 +438,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeAIGWCustomGuardrailBindableResourcesResponse) => void
   ): Promise<DescribeAIGWCustomGuardrailBindableResourcesResponse> {
     return this.request("DescribeAIGWCustomGuardrailBindableResources", req, cb)
+  }
+
+  /**
+   * 分页查询模型API缓存策略列表
+   */
+  async DescribeCloudNativeAPIGatewayLLMCacheList(
+    req: DescribeCloudNativeAPIGatewayLLMCacheListRequest,
+    cb?: (error: string, rep: DescribeCloudNativeAPIGatewayLLMCacheListResponse) => void
+  ): Promise<DescribeCloudNativeAPIGatewayLLMCacheListResponse> {
+    return this.request("DescribeCloudNativeAPIGatewayLLMCacheList", req, cb)
   }
 
   /**
@@ -505,6 +560,18 @@ export class Client extends AbstractClient {
   }
 
   /**
+     * 检查AI网关配额是否冲突
+
+支持 ConsumerGroup。只检查同网关、同资源、同配额类型和同周期的规则是否已存在，停用规则也占用组合；Result=true 表示冲突，不检查上下级分配预算。
+     */
+  async CheckCloudNativeAPIGatewayAIQuotaConflict(
+    req: CheckCloudNativeAPIGatewayAIQuotaConflictRequest,
+    cb?: (error: string, rep: CheckCloudNativeAPIGatewayAIQuotaConflictResponse) => void
+  ): Promise<CheckCloudNativeAPIGatewayAIQuotaConflictResponse> {
+    return this.request("CheckCloudNativeAPIGatewayAIQuotaConflict", req, cb)
+  }
+
+  /**
    * 批量导入从OpenAPI文件中解析的MCP Tools
    */
   async UpdateCloudNativeAPIGatewayMCPTools(
@@ -522,6 +589,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: ModifyCloudNativeAPIGatewayMCPServerStatusResponse) => void
   ): Promise<ModifyCloudNativeAPIGatewayMCPServerStatusResponse> {
     return this.request("ModifyCloudNativeAPIGatewayMCPServerStatus", req, cb)
+  }
+
+  /**
+   * 删除 LLM 模型服务（被模型 API 绑定时需先解绑）。
+   */
+  async DeleteCloudNativeAPIGatewayLLMModelService(
+    req: DeleteCloudNativeAPIGatewayLLMModelServiceRequest,
+    cb?: (error: string, rep: DeleteCloudNativeAPIGatewayLLMModelServiceResponse) => void
+  ): Promise<DeleteCloudNativeAPIGatewayLLMModelServiceResponse> {
+    return this.request("DeleteCloudNativeAPIGatewayLLMModelService", req, cb)
   }
 
   /**
@@ -609,6 +686,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeCloudNativeAPIGatewayMCPServerResponse) => void
   ): Promise<DescribeCloudNativeAPIGatewayMCPServerResponse> {
     return this.request("DescribeCloudNativeAPIGatewayMCPServer", req, cb)
+  }
+
+  /**
+   * 查询 模型API 缓存策略
+   */
+  async DescribeCloudNativeAPIGatewayLLMCache(
+    req: DescribeCloudNativeAPIGatewayLLMCacheRequest,
+    cb?: (error: string, rep: DescribeCloudNativeAPIGatewayLLMCacheResponse) => void
+  ): Promise<DescribeCloudNativeAPIGatewayLLMCacheResponse> {
+    return this.request("DescribeCloudNativeAPIGatewayLLMCache", req, cb)
   }
 
   /**
@@ -833,6 +920,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 创建 模型API 缓存策略
+   */
+  async ApplyCloudNativeAPIGatewayLLMCache(
+    req: ApplyCloudNativeAPIGatewayLLMCacheRequest,
+    cb?: (error: string, rep: ApplyCloudNativeAPIGatewayLLMCacheResponse) => void
+  ): Promise<ApplyCloudNativeAPIGatewayLLMCacheResponse> {
+    return this.request("ApplyCloudNativeAPIGatewayLLMCache", req, cb)
+  }
+
+  /**
    * 删除云原生网关AI服务来源
    */
   async DeleteCloudNativeAPIGatewayAIServiceSource(
@@ -905,13 +1002,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 创建或编辑云原生网关访问控制
+   * 查询创建或修改消费者组配额时的配置参考。按同配额类型和同周期返回 AllocatedQuota 及可选 SuggestedQuotaLimit，不读取实际用量、不预占额度、不阻止保存。无有效配额祖先时省略 SuggestedQuotaLimit，表示无上级限额约束。要求网关不低于 3.9.8、目标组 active 且非系统未分组节点。
    */
-  async CreateOrModifyCloudNativeAPIGatewayIPRestriction(
-    req: CreateOrModifyCloudNativeAPIGatewayIPRestrictionRequest,
-    cb?: (error: string, rep: CreateOrModifyCloudNativeAPIGatewayIPRestrictionResponse) => void
-  ): Promise<CreateOrModifyCloudNativeAPIGatewayIPRestrictionResponse> {
-    return this.request("CreateOrModifyCloudNativeAPIGatewayIPRestriction", req, cb)
+  async DescribeAIGWConsumerGroupAIQuotaAllocation(
+    req: DescribeAIGWConsumerGroupAIQuotaAllocationRequest,
+    cb?: (error: string, rep: DescribeAIGWConsumerGroupAIQuotaAllocationResponse) => void
+  ): Promise<DescribeAIGWConsumerGroupAIQuotaAllocationResponse> {
+    return this.request("DescribeAIGWConsumerGroupAIQuotaAllocation", req, cb)
   }
 
   /**
@@ -956,13 +1053,27 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 删除 LLM 模型服务（被模型 API 绑定时需先解绑）。
-   */
-  async DeleteCloudNativeAPIGatewayLLMModelService(
-    req: DeleteCloudNativeAPIGatewayLLMModelServiceRequest,
-    cb?: (error: string, rep: DeleteCloudNativeAPIGatewayLLMModelServiceResponse) => void
-  ): Promise<DeleteCloudNativeAPIGatewayLLMModelServiceResponse> {
-    return this.request("DeleteCloudNativeAPIGatewayLLMModelService", req, cb)
+     * 删除AI网关配额
+
+按规则 Id 删除 Consumer 或 ConsumerGroup 配额；组织失效后仍可删除其规则。成功无业务 Result 字段。
+     */
+  async DeleteCloudNativeAPIGatewayAIQuota(
+    req: DeleteCloudNativeAPIGatewayAIQuotaRequest,
+    cb?: (error: string, rep: DeleteCloudNativeAPIGatewayAIQuotaResponse) => void
+  ): Promise<DeleteCloudNativeAPIGatewayAIQuotaResponse> {
+    return this.request("DeleteCloudNativeAPIGatewayAIQuota", req, cb)
+  }
+
+  /**
+     * 修改AI网关配额
+
+根据规则 Id 修改，不能更换资源绑定。除 GatewayId、Id 外均可选；仅停用时可清理失效组规则。ConsumerGroup 只支持 Reject，修改规则不强校验上下级分配预算。
+     */
+  async ModifyCloudNativeAPIGatewayAIQuota(
+    req: ModifyCloudNativeAPIGatewayAIQuotaRequest,
+    cb?: (error: string, rep: ModifyCloudNativeAPIGatewayAIQuotaResponse) => void
+  ): Promise<ModifyCloudNativeAPIGatewayAIQuotaResponse> {
+    return this.request("ModifyCloudNativeAPIGatewayAIQuota", req, cb)
   }
 
   /**
@@ -988,7 +1099,7 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 创建或整体覆盖指定模型 API 的 IP 黑白名单配置。PUT 覆盖语义（每次以请求值为最终态）。
+   * 为指定模型 API 启用、更新或关闭 IP 黑白名单。启用时须提供名单类型和 IP 地址列表。每次请求整体覆盖原配置。
    */
   async ModifyAIGWLLMModelAPIIPRestriction(
     req: ModifyAIGWLLMModelAPIIPRestrictionRequest,
@@ -1070,6 +1181,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 按当前组与祖先或下级组与直属成员的关系查询实际配额规则、用量和告警。返回启用及停用规则，不为无规则资源补零，不返回 DefaultPolicy。先筛选再分页，告警统计覆盖完整关系范围。自定义和同步组织均按全部父边及全部成员归属确定范围，不按 IsPrimary 筛选，重复资源去重。网关版本不低于 3.9.8，失效组可读取规则。
+   */
+  async DescribeAIGWConsumerGroupAIQuotaList(
+    req: DescribeAIGWConsumerGroupAIQuotaListRequest,
+    cb?: (error: string, rep: DescribeAIGWConsumerGroupAIQuotaListResponse) => void
+  ): Promise<DescribeAIGWConsumerGroupAIQuotaListResponse> {
+    return this.request("DescribeAIGWConsumerGroupAIQuotaList", req, cb)
+  }
+
+  /**
    * AI网关修改MCP Tool上下线状态
    */
   async ModifyCloudNativeAPIGatewayMCPToolStatus(
@@ -1115,13 +1236,15 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查询指定模型 API 的 IP 黑白名单配置。
-   */
-  async DescribeAIGWLLMModelAPIIPRestriction(
-    req: DescribeAIGWLLMModelAPIIPRestrictionRequest,
-    cb?: (error: string, rep: DescribeAIGWLLMModelAPIIPRestrictionResponse) => void
-  ): Promise<DescribeAIGWLLMModelAPIIPRestrictionResponse> {
-    return this.request("DescribeAIGWLLMModelAPIIPRestriction", req, cb)
+     * 创建AI网关配额
+
+支持消费者和消费者组配额。组配额要求网关版本不低于 3.9.8、组处于 active 且不是系统未分组节点；允许超过上下级预算建议保存。
+     */
+  async CreateCloudNativeAPIGatewayAIQuota(
+    req: CreateCloudNativeAPIGatewayAIQuotaRequest,
+    cb?: (error: string, rep: CreateCloudNativeAPIGatewayAIQuotaResponse) => void
+  ): Promise<CreateCloudNativeAPIGatewayAIQuotaResponse> {
+    return this.request("CreateCloudNativeAPIGatewayAIQuota", req, cb)
   }
 
   /**
@@ -1152,6 +1275,26 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeCNGWServicesWithRoutesResponse) => void
   ): Promise<DescribeCNGWServicesWithRoutesResponse> {
     return this.request("DescribeCNGWServicesWithRoutes", req, cb)
+  }
+
+  /**
+   * 创建或编辑云原生网关访问控制
+   */
+  async CreateOrModifyCloudNativeAPIGatewayIPRestriction(
+    req: CreateOrModifyCloudNativeAPIGatewayIPRestrictionRequest,
+    cb?: (error: string, rep: CreateOrModifyCloudNativeAPIGatewayIPRestrictionResponse) => void
+  ): Promise<CreateOrModifyCloudNativeAPIGatewayIPRestrictionResponse> {
+    return this.request("CreateOrModifyCloudNativeAPIGatewayIPRestriction", req, cb)
+  }
+
+  /**
+   * 查询模型API缓存策略配置汇总信息
+   */
+  async DescribeCloudNativeAPIGatewayLLMCacheOverview(
+    req: DescribeCloudNativeAPIGatewayLLMCacheOverviewRequest,
+    cb?: (error: string, rep: DescribeCloudNativeAPIGatewayLLMCacheOverviewResponse) => void
+  ): Promise<DescribeCloudNativeAPIGatewayLLMCacheOverviewResponse> {
+    return this.request("DescribeCloudNativeAPIGatewayLLMCacheOverview", req, cb)
   }
 
   /**
@@ -1238,6 +1381,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: AddCloudNativeAPIGatewayConsumerGroupAuthResponse) => void
   ): Promise<AddCloudNativeAPIGatewayConsumerGroupAuthResponse> {
     return this.request("AddCloudNativeAPIGatewayConsumerGroupAuth", req, cb)
+  }
+
+  /**
+   * 查询指定模型 API 的 IP 黑白名单配置。已配置时返回启用状态、名单类型和地址列表。
+   */
+  async DescribeAIGWLLMModelAPIIPRestriction(
+    req: DescribeAIGWLLMModelAPIIPRestrictionRequest,
+    cb?: (error: string, rep: DescribeAIGWLLMModelAPIIPRestrictionResponse) => void
+  ): Promise<DescribeAIGWLLMModelAPIIPRestrictionResponse> {
+    return this.request("DescribeAIGWLLMModelAPIIPRestriction", req, cb)
   }
 
   /**

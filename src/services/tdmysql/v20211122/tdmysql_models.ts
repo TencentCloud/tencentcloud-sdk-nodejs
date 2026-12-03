@@ -50,7 +50,7 @@ export interface CreateDBInstancesRequest {
   /**
    * <p>创建实例区域</p>
    */
-  Zone: string
+  Zone?: string
   /**
    * <p>全能型副本数量</p>
    */
@@ -344,12 +344,20 @@ export interface ModifyDBInstanceRequest {
    * <p>全功能型副本数，取值范围1-3</p>
    */
   FullReplications?: number
+  /**
+   * <p>切换时间：0 立即执行（默认）；1 维护时间内执行（闪断动作仅在实例维护窗口内发起）</p>
+   */
+  WaitSwitch?: number
 }
 
 /**
  * ModifyInstanceNetwork返回参数结构体
  */
 export interface ModifyInstanceNetworkResponse {
+  /**
+   * <p>异步任务id</p>
+   */
+  FlowId?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -425,6 +433,36 @@ export interface DescribeSlowLogsRequest {
    * 排序条件，根据业务字段不同，可选排序字段不一样
    */
   OrderBy?: string
+}
+
+/**
+ * ModifyPasswordComplexity请求参数结构体
+ */
+export interface ModifyPasswordComplexityRequest {
+  /**
+   * <p>实例名</p>
+   */
+  InstanceId: string
+  /**
+   * <p>是否开启密码复杂度</p>
+   */
+  Enable: boolean
+  /**
+   * <p>大写和小写字符最小个数</p><p>取值范围：[1, 16]</p>
+   */
+  MixedCaseCount?: number
+  /**
+   * <p>数字字符最小长度</p><p>取值范围：[1, 16]</p>
+   */
+  NumberCount?: number
+  /**
+   * <p>特殊字符最小长度</p><p>取值范围：[1, 16]</p>
+   */
+  SpecialCharCount?: number
+  /**
+   * <p>密码最小长度</p><p>取值范围：[8, 64]</p>
+   */
+  Length?: number
 }
 
 /**
@@ -917,6 +955,40 @@ export interface DescribeFlowResponse {
    * <p>running表示进行中；success表示成功；paused表示暂停；failed表示失败</p>
    */
   Status?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DescribePasswordComplexity返回参数结构体
+ */
+export interface DescribePasswordComplexityResponse {
+  /**
+   * <p>实例id</p>
+   */
+  InstanceId?: string
+  /**
+   * <p>是否开启密码复杂度</p>
+   */
+  Enable?: boolean
+  /**
+   * <p>大写和小写字符的最小长度</p>
+   */
+  MixedCaseCount?: number
+  /**
+   * <p>数字字符的最小长度</p>
+   */
+  NumberCount?: number
+  /**
+   * <p>特殊字符的最小长度</p>
+   */
+  SpecialCharCount?: number
+  /**
+   * <p>密码的最小长度</p>
+   */
+  Length?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -1919,6 +1991,14 @@ export interface DescribeDBInstanceDetailResponse {
    * <p>字符集的排序规则</p>
    */
   Collation?: string
+  /**
+   * <p>过期时间</p>
+   */
+  OfflineTime?: string
+  /**
+   * <p>全部 hybrid 节点磁盘购买规格之和，单位 GB；等于 Disk × StorageNodeNum</p><p>单位：GB</p>
+   */
+  InstanceTotalDisk?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -3540,6 +3620,10 @@ export interface ExpandInstanceRequest {
    * <p>全能型副本数，取值范围包括1-3</p>
    */
   FullReplications?: number
+  /**
+   * <p>切换时间：0 立即执行（默认）；1 维护时间内执行闪断动作</p><p>取值范围：[0, 1]</p><p>单位：无</p>
+   */
+  WaitSwitch?: number
 }
 
 /**
@@ -3816,6 +3900,20 @@ export interface DatabaseProcedure {
 }
 
 /**
+ * ModifyPasswordComplexity返回参数结构体
+ */
+export interface ModifyPasswordComplexityResponse {
+  /**
+   * <p>任务id</p>
+   */
+  FlowId?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeDBEngines返回参数结构体
  */
 export interface DescribeDBEnginesResponse {
@@ -3989,23 +4087,23 @@ export interface CreateStandbyDBInstanceResponse {
  */
 export interface ModifyInstanceNetworkRequest {
   /**
-   * 实例ID
+   * <p>实例ID</p>
    */
   InstanceId: string
   /**
-   * 希望转到的VPC网络的VpcId
+   * <p>希望转到的VPC网络的VpcId</p>
    */
   VpcId: string
   /**
-   * 希望转到的VPC网络的子网ID
+   * <p>希望转到的VPC网络的子网ID</p>
    */
   SubnetId: string
   /**
-   * VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。
+   * <p>VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。</p>
    */
   VipReleaseDelay?: number
   /**
-   * 指定vip变更，不填表示随机vip
+   * <p>指定vip变更，不填表示随机vip</p>
    */
   Vip?: string
 }
@@ -4086,6 +4184,16 @@ export interface ConstraintRange {
    * 约束类型为section时的最大值
    */
   Max: string
+}
+
+/**
+ * DescribePasswordComplexity请求参数结构体
+ */
+export interface DescribePasswordComplexityRequest {
+  /**
+   * <p>实例id</p>
+   */
+  InstanceId: string
 }
 
 /**
@@ -4531,6 +4639,10 @@ export interface UpgradeInstanceRequest {
    * <p>磁盘类型，需要修改磁盘类型时传</p>
    */
   StorageType?: string
+  /**
+   * <p>切换时间：0 立即执行（默认）；1 维护时间内执行闪断动作</p><p>取值范围：[0, 1]</p><p>单位：无</p>
+   */
+  WaitSwitch?: number
 }
 
 /**

@@ -98,6 +98,16 @@ it("ioa.v20220601.DescribeSoftwareInformation", async function () {
     }
 })
 
+it("ioa.v20220601.DeleteBusinessResource", async function () {
+    try {
+       const data = await client.DeleteBusinessResource({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("ioa.v20220601.DescribeResourceGrantedAccountGroups", async function () {
     try {
        const data = await client.DescribeResourceGrantedAccountGroups({})

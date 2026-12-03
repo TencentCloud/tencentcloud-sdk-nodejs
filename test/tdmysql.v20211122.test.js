@@ -118,6 +118,16 @@ it("tdmysql.v20211122.DescribeDBEngines", async function () {
     }
 })
 
+it("tdmysql.v20211122.DescribePasswordComplexity", async function () {
+    try {
+       const data = await client.DescribePasswordComplexity({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tdmysql.v20211122.DescribeUsers", async function () {
     try {
        const data = await client.DescribeUsers({})
@@ -381,6 +391,16 @@ it("tdmysql.v20211122.DescribeDBSAvailableRecoveryTime", async function () {
 it("tdmysql.v20211122.DeleteDBSBackupSets", async function () {
     try {
        const data = await client.DeleteDBSBackupSets({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tdmysql.v20211122.ModifyPasswordComplexity", async function () {
+    try {
+       const data = await client.ModifyPasswordComplexity({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

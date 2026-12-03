@@ -47,7 +47,9 @@ export class Client extends AbstractClient {
   }
 
   /**
-     * https://ecc.tencentcloudapi.com/?Action=EHOCR
+     * 产品规划
+
+https://ecc.tencentcloudapi.com/?Action=EHOCR
 图像识别批改接口
      */
   async EHOCR(
@@ -58,15 +60,19 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 纯文本英语作文批改
-   */
+     * 产品规划
+
+纯文本英语作文批改
+     */
   async ECC(req: ECCRequest, cb?: (error: string, rep: ECCResponse) => void): Promise<ECCResponse> {
     return this.request("ECC", req, cb)
   }
 
   /**
-   * 异步任务结果查询接口
-   */
+     * 产品规划
+
+异步任务结果查询接口
+     */
   async DescribeTask(
     req: DescribeTaskRequest,
     cb?: (error: string, rep: DescribeTaskResponse) => void
@@ -75,7 +81,9 @@ export class Client extends AbstractClient {
   }
 
   /**
-     * https://ecc.tencentcloudapi.com/?Action=CorrectMultiImage
+     * 产品规划
+
+https://ecc.tencentcloudapi.com/?Action=CorrectMultiImage
 多图像识别批改接口
      */
   async CorrectMultiImage(

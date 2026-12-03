@@ -20,49 +20,53 @@
  */
 export interface SaleParam {
   /**
-   * 售卖参数标识
+   * <p>售卖参数标识</p>
    */
   ParamKey: string
   /**
-   * 售卖参数的展示名称
+   * <p>售卖参数的展示名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ParamKeyName: string
   /**
-   * 参数 Id
+   * <p>参数 Id</p>
    */
   ParamId?: string
   /**
-   * 参数值 Id
+   * <p>参数值 Id</p>
    */
   ParamValueId?: string
   /**
-   * 售卖参数值，当ParamType=Quant时，该值有可能为Null
+   * <p>售卖参数值，当ParamType=Quant时，该值有可能为Null</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ParamValue?: string
   /**
-   * 售卖参数值的展示名称
+   * <p>售卖参数值的展示名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ParamValueName?: string
   /**
-   * 售卖参数的类型，目前支持枚举类Enum/数量类Quant
+   * <p>售卖参数的类型，目前支持枚举类Enum/数量类Quant</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ParamType?: string
   /**
-   * 模块ID
+   * <p>模块ID</p>
    */
   ModuleId?: string
   /**
-   * 模块key
+   * <p>模块key</p>
    */
   ModuleKey?: string
   /**
-   * 模块名称
+   * <p>模块名称</p>
    */
   ModuleName?: string
+  /**
+   * <p>规格单位</p>
+   */
+  ParamUnit?: string
 }
 
 /**
@@ -237,6 +241,10 @@ export interface LicenseData {
    * <p>License 前端展示信息。key、value 形式，比如可传入，颁发机构：XXXX 有限公司</p>
    */
   Metadata?: Array<DisplayMetadata>
+  /**
+   * <p>用量类型</p>
+   */
+  DosageType?: string
 }
 
 /**

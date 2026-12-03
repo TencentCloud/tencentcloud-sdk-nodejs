@@ -6316,6 +6316,10 @@ export interface CreateTrainingTaskRequest {
    */
   CallbackUrl?: string
   /**
+   * <p>配置调度策略</p>
+   */
+  SchedulePolicy?: SchedulePolicy
+  /**
    * <p>编码后的任务启动命令，与StartCmdInfo同时配置时，仅当前参数生效</p>
    */
   EncodedStartCmdInfo?: EncodedStartCmdInfo
@@ -14939,6 +14943,11 @@ export interface SchedulePolicy {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   PriorityClass?: string
+  /**
+   * <p>异常重启次数</p><p>取值范围：[0, 100]</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BackOffLimit?: number
 }
 
 /**

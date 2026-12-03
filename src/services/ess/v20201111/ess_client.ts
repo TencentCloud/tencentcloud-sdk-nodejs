@@ -232,6 +232,7 @@ import {
   DescribeContractComparisonTaskRequest,
   DescribeFlowBriefsRequest,
   CreateInformationExtractionWebUrlResponse,
+  SchemeUrlSignConfig,
   CreateFlowGroupSignReviewRequest,
   Admin,
   Caller,

@@ -32,6 +32,7 @@ import {
   DescribeDBEnginesRequest,
   RestartDBInstancesResponse,
   DescribeSlowLogsRequest,
+  ModifyPasswordComplexityRequest,
   ModifyInstanceNameRequest,
   DescribeUserPrivilegesResponse,
   DescribeDBSecurityGroupsResponse,
@@ -53,6 +54,7 @@ import {
   DescribeInstanceSSLStatusResponse,
   DeleteDBSBackupSetsResponse,
   DescribeFlowResponse,
+  DescribePasswordComplexityResponse,
   MaintenanceWindowInfo,
   DescribeStandbyDBInstanceRelationDetailRequest,
   DescribeDBSBackupStatisticsDetailResponse,
@@ -151,6 +153,7 @@ import {
   AutoScalingConfig,
   ModifyDBInstanceResponse,
   DatabaseProcedure,
+  ModifyPasswordComplexityResponse,
   DescribeDBEnginesResponse,
   ModifyAutoRenewFlagRequest,
   ResetUsersPasswordResponse,
@@ -164,6 +167,7 @@ import {
   BackupPolicyModelInput,
   DescribeDBInstancesResponse,
   ConstraintRange,
+  DescribePasswordComplexityRequest,
   BreakStandbyDBInstanceRelationRequest,
   CreateStandbyDBInstanceRequest,
   RestartDBInstancesRequest,
@@ -291,6 +295,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeDBEnginesResponse) => void
   ): Promise<DescribeDBEnginesResponse> {
     return this.request("DescribeDBEngines", req, cb)
+  }
+
+  /**
+   * 查询实例的密码复杂度
+   */
+  async DescribePasswordComplexity(
+    req: DescribePasswordComplexityRequest,
+    cb?: (error: string, rep: DescribePasswordComplexityResponse) => void
+  ): Promise<DescribePasswordComplexityResponse> {
+    return this.request("DescribePasswordComplexity", req, cb)
   }
 
   /**
@@ -561,6 +575,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DeleteDBSBackupSetsResponse) => void
   ): Promise<DeleteDBSBackupSetsResponse> {
     return this.request("DeleteDBSBackupSets", req, cb)
+  }
+
+  /**
+   * 修改密码复杂度
+   */
+  async ModifyPasswordComplexity(
+    req: ModifyPasswordComplexityRequest,
+    cb?: (error: string, rep: ModifyPasswordComplexityResponse) => void
+  ): Promise<ModifyPasswordComplexityResponse> {
+    return this.request("ModifyPasswordComplexity", req, cb)
   }
 
   /**

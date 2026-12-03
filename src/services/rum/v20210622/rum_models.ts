@@ -4499,6 +4499,10 @@ export interface DescribeTDEMDialExecutionDetailResponse {
    */
   Probes?: Array<DialProbe>
   /**
+   * <p>执行拨测的客户端操作系统，例如 Android、iOS 或 Mac OS X。</p>
+   */
+  Os?: string
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -10812,6 +10816,10 @@ export interface DialProbe {
    * <p>目标 IP 所属运营商。与客户端运营商无关。无法解析时为未知。</p>
    */
   Operator?: string
+  /**
+   * <p>目标探测状态。例如，ok 表示探测成功。</p>
+   */
+  Status?: string
 }
 
 /**
@@ -12431,6 +12439,10 @@ export interface DialExecution {
    * <p>所属用户会话 ID</p>
    */
   SessionId?: string
+  /**
+   * <p>执行拨测的客户端操作系统，例如 Android、iOS 或 Mac OS X。</p>
+   */
+  Os?: string
 }
 
 /**

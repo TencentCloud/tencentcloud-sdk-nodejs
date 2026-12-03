@@ -216,23 +216,23 @@ export interface AccessPointInfo {
  */
 export interface AddL3ConnRequest {
   /**
-   * 设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255
+   * <p>设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p>
    */
   Cidr1: string
   /**
-   * 设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255
+   * <p>设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p>
    */
   Cidr2: string
   /**
-   * CIDR1对应的设备ID
+   * <p>CIDR1对应的设备ID</p>
    */
   DeviceId1: string
   /**
-   * CIDR2对应的设备ID
+   * <p>CIDR2对应的设备ID</p>
    */
   DeviceId2: string
   /**
-   * 规则描述
+   * <p>规则描述</p>
    */
   Description?: string
 }
@@ -562,26 +562,26 @@ export interface GetActiveDeviceCountResponse {
  */
 export interface DestIpInfo {
   /**
-   * 时间：s
+   * <p>时间：s</p>
    */
   Time: string
   /**
-   * 网关IP
+   * <p>网关IP</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   GatewayIp: string
   /**
-   * 网关地址
+   * <p>网关地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   GatewaySite: string
   /**
-   * 目标IP数量
+   * <p>目标IP数量</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   IpCount: number
   /**
-   * 目标IP列表
+   * <p>目标IP列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   IpList: Array<string>
@@ -801,23 +801,19 @@ export interface DeleteApplicationResponse {
  */
 export interface GetGroupDetailRequest {
   /**
-   * 分组ID
+   * <p>分组ID</p>
    */
   GroupId: string
   /**
-   * 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备	
-示例值：1
-
+   * <p>每页显示记录数。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
    */
   PageSize: number
   /**
-   * 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备	
-示例值：10
-
+   * <p>页码。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
    */
   PageNumber: number
   /**
-   * 搜索关键字
+   * <p>搜索关键字</p>
    */
   KeyWord?: string
 }
@@ -911,7 +907,7 @@ export interface UpdateCustomerGatewayClusterResponse {
  */
 export interface AddL3ConnResponse {
   /**
-   * 互通规则ID
+   * <p>互通规则ID</p>
    */
   L3ConnId?: string
   /**
@@ -925,11 +921,11 @@ export interface AddL3ConnResponse {
  */
 export interface GetHardwareInfoRequest {
   /**
-   * 厂商名称
+   * <p>厂商名称</p>
    */
   Vendor: string
   /**
-   * 设备SN序列号
+   * <p>设备SN序列号</p>
    */
   SN: string
 }
@@ -1174,7 +1170,7 @@ export interface AddCustomerGatewayClusterRequest {
    */
   BigArea: string
   /**
-   * <p>地域标识。最大 32 字符。例如 ap-guangzhou。</p>
+   * <p>地域标识。最大 32 字符，例如 ap-guangzhou，具体取值可联系产品同学获取。</p>
    */
   RegionId?: string
 }
@@ -1274,15 +1270,15 @@ export interface UpdateCustomerGatewayClusterRequest {
  */
 export interface GetL3ConnListResponse {
   /**
-   * 互通规则列表
+   * <p>互通规则列表</p>
    */
   L3ConnList?: Array<L3ConnInfo>
   /**
-   * 设备总记录条数
+   * <p>互通规则总条数</p>
    */
   Length?: number
   /**
-   * 总页数
+   * <p>总页数</p>
    */
   TotalPage?: number
   /**
@@ -1644,15 +1640,15 @@ export interface GetStatisticDataByNameRequest {
  */
 export interface SetNotifyUrlRequest {
   /**
-   * 告警通知回调url
+   * <p>告警通知回调url</p>
    */
   NotifyUrl: string
   /**
-   * 告警通知回调key
+   * <p>告警通知回调key</p>
    */
   CallbackKey: string
   /**
-   * 流量包的告警阈值
+   * <p>流量包的告警阈值，设置阈值时则Url和Key不能为空</p><p>单位：%</p>
    */
   AlarmValue?: number
 }
@@ -1696,15 +1692,15 @@ export interface ModifyDeviceAccessRegionsRequest {
  */
 export interface SlotNetInfo {
   /**
-   * 网卡名
+   * <p>网卡名</p>
    */
   NetInfoName?: string
   /**
-   * 公网IP
+   * <p>公网IP</p>
    */
   PublicIP?: string
   /**
-   * 指标数据（bps/ms/%）
+   * <p>指标数据</p>
    */
   Current?: number
 }
@@ -1770,73 +1766,59 @@ export interface VendorHardware {
  */
 export interface DeviceNetInfo {
   /**
-   * 网络类型：
-0:数据
-1:Wi-Fi
-2:有线
+   * <p>网络类型：<br>0:数据<br>1:Wi-Fi<br>2:有线</p>
    */
   Type?: number
   /**
-   * 启用/禁用
+   * <p>启用/禁用</p>
    */
   DataEnable?: boolean
   /**
-   * 上行限速
+   * <p>上行限速，单位bps</p>
    */
   UploadLimit?: string
   /**
-   * 下行限速
+   * <p>下行限速，单位bps</p>
    */
   DownloadLimit?: string
   /**
-   * 接收实时速率
+   * <p>接收实时速率</p><p>单位：bps</p>
    */
   DataRx?: number
   /**
-   * 发送实时速率
+   * <p>发送实时速率</p><p>单位：bps</p>
    */
   DataTx?: number
   /**
-   * 运营商类型：
-1: 中国移动；
-2: 中国电信; 
-3: 中国联通
+   * <p>运营商类型：<br>1: 中国移动；<br>2: 中国电信;<br>3: 中国联通</p>
    */
   Vendor?: number
   /**
-   * 连接状态：
-0:无连接
-1:连接中
-2:已连接
+   * <p>连接状态：<br>0:无连接<br>1:连接中<br>2:已连接</p>
    */
   State?: number
   /**
-   * 公网IP
+   * <p>公网IP</p>
    */
   PublicIp?: string
   /**
-   * 信号强度/单位：dbm
+   * <p>信号强度/单位：dbm</p>
    */
   SignalStrength?: number
   /**
-   * 数据网络类型：
--1 ：无效值   
-2：2G 
-3：3G 
-4：4G 
-5：5G
+   * <p>数据网络类型：<br>-1 ：无效值<br>2：2G<br>3：3G<br>4：4G<br>5：5G</p>
    */
   Rat?: number
   /**
-   * 网卡名
+   * <p>网卡名</p>
    */
   NetInfoName?: string
   /**
-   * 下行实时速率（浮点数类型代替上一版本DataRx的整型）
+   * <p>下行实时速率（浮点数类型代替上一版本DataRx的整型）</p><p>单位：bps</p>
    */
   DownRate?: number
   /**
-   * 上行实时速率（浮点数类型代替上一版本TxRate的整型）
+   * <p>上行实时速率（浮点数类型代替上一版本TxRate的整型）</p><p>单位：bps</p>
    */
   UpRate?: number
 }
@@ -2013,23 +1995,23 @@ export interface AddCustomerGatewayClusterResponse {
  */
 export interface DeviceDetails {
   /**
-   * 设备基本信息
+   * <p>设备基本信息</p>
    */
   DeviceBaseInfo?: DeviceBaseInfo
   /**
-   * 设备网络信息
+   * <p>设备网络信息</p>
    */
   DeviceNetInfo?: Array<DeviceNetInfo>
   /**
-   * 聚合服务器地址
+   * <p>聚合服务器地址</p>
    */
   GatewaySite?: string
   /**
-   * 业务下行速率
+   * <p>业务下行速率</p><p>单位：bps</p>
    */
   BusinessDownRate?: number
   /**
-   * 业务上行速率
+   * <p>业务上行速率</p><p>单位：bps</p>
    */
   BusinessUpRate?: number
 }
@@ -2039,22 +2021,19 @@ export interface DeviceDetails {
  */
 export interface GetHardwareInfoResponse {
   /**
-   * license授权有效期 
-0：月度授权 
-1：永久授权 
--1：未知
+   * <p>license授权有效期<br>0：月度授权<br>1：永久授权<br>-1：未知</p>
    */
   LicensePayMode?: number
   /**
-   * 付费方 0：客户付费 1：厂商付费
+   * <p>付费方 0：客户付费 1：厂商付费</p>
    */
   Payer?: number
   /**
-   * 硬件序列号
+   * <p>硬件序列号</p>
    */
   SN?: string
   /**
-   * 厂商名称
+   * <p>厂商名称</p>
    */
   Vendor?: string
   /**
@@ -2108,11 +2087,11 @@ export interface GetMultiFlowStatisticRequest {
    */
   DeviceIds: Array<string>
   /**
-   * <p>1659514436</p>
+   * <p>开始时间</p>
    */
   BeginTime: number
   /**
-   * <p>1659515000</p>
+   * <p>结束时间</p>
    */
   EndTime: number
   /**
@@ -2190,45 +2169,31 @@ export interface GetFlowStatisticByRegionRequest {
  */
 export interface OrderFlowPackageRequest {
   /**
-   * 流量包规格类型。可取值如下：
-DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、
-DEVICE_3_FLOW_100G、
-DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。
-档位也影响流量包可绑定的设备数量上限：
-20G：最多绑定1个设备
-50G：最多绑定2个设备
-100G：最多绑定3个设备
-500G：最多绑定5个设备
+   * <p>流量包规格类型。可取值如下：<br>DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、<br>DEVICE_3_FLOW_100G、<br>DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。<br>档位也影响流量包可绑定的设备数量上限：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p>
    */
   PackageType: string
   /**
-   * 流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：
-20G：最多绑定1个设备
-50G：最多绑定2个设备
-100G：最多绑定3个设备
-500G：最多绑定5个设备
+   * <p>流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p>
    */
   DeviceList: Array<string>
   /**
-   * 是否自动续费，该选项和流量截断冲突，只能开启一个
+   * <p>是否自动续费，该选项和流量截断冲突，只能开启一个</p>
    */
   AutoRenewFlag: boolean
   /**
-   * 区域标识，0：中国境内，1：中国境外
+   * <p>区域标识，0：中国境内，1：中国境外</p>
    */
   PackageRegion: number
   /**
-   * 是否开启流量截断功能，该选项和自动续费冲突
+   * <p>是否开启流量截断功能，该选项和自动续费冲突</p>
    */
   FlowTruncFlag?: boolean
   /**
-   * 是否自动选择代金券，默认false。
-有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。
+   * <p>是否自动选择代金券，默认false。<br>有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。</p>
    */
   AutoVoucher?: boolean
   /**
-   * 指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。
-注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券
+   * <p>指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。<br>注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券</p>
    */
   VoucherIds?: Array<string>
 }
@@ -2238,19 +2203,19 @@ DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。
  */
 export interface GetGroupDetailResponse {
   /**
-   * 分组基本信息
+   * <p>分组基本信息</p>
    */
   GroupInfo?: GroupInfo
   /**
-   * 分组中设备列表
+   * <p>分组中设备列表</p>
    */
   DeviceInfos?: Array<DeviceBaseInfo>
   /**
-   * 设备总记录条数
+   * <p>设备总记录条数</p>
    */
   Length?: number
   /**
-   * 总页数
+   * <p>总页数</p>
    */
   TotalPage?: number
   /**
@@ -2274,15 +2239,15 @@ export interface UpdateGroupResponse {
  */
 export interface GetL3ConnListRequest {
   /**
-   * 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备
+   * <p>每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
    */
   PageSize: number
   /**
-   * 当前查看页码，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备
+   * <p>当前查看页码，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
    */
   PageNumber: number
   /**
-   * 搜索分组的DeviceId，为空时匹配所有分组
+   * <p>搜索分组的DeviceId，为空时匹配所有分组</p>
    */
   DeviceId?: string
 }
@@ -2414,48 +2379,39 @@ export interface GetHardwareListResponse {
  */
 export interface AddDeviceRequest {
   /**
-   * 新建设备的名称
+   * <p>新建设备的名称</p>
    */
   DeviceName: string
   /**
-   * 新建设备的备注
+   * <p>新建设备的备注</p>
    */
   Remark?: string
   /**
-   * 新建设备的base64密钥字符串，非必选，如果不填写则由系统自动生成
+   * <p>新建设备的base64密钥字符串，非必选，如果不填写则由系统自动生成</p>
    */
   DataKey?: string
   /**
-   * 是否设置预置密钥。
-true：设置预置密钥；
-false：不设置预置密钥。
+   * <p>是否设置预置密钥。<br>true：设置预置密钥；<br>false：不设置预置密钥。</p>
    */
   Encrypted?: boolean
   /**
-   * 接入环境。0：公有云网关；1：自有网关；2：公有云网关和自有网关。不填默认公有云网关。
-具体含义：
-公有云网关：即该设备只能接入公有云网关（就近接入）
-自有网关：即该设备只能接入已经注册上线的自有网关（就近接入或固定ip接入）
-公有云网关和自有网关：即该设备同时可以接入公有云网关和已经注册上线的自有网关（就近接入或固定ip接入）
+   * <p>接入环境。0：公有云网关；1：自有网关；2：公有云网关和自有网关。不填默认公有云网关。<br>具体含义：<br>公有云网关：即该设备只能接入公有云网关（就近接入）<br>自有网关：即该设备只能接入已经注册上线的自有网关（就近接入或固定ip接入）<br>公有云网关和自有网关：即该设备同时可以接入公有云网关和已经注册上线的自有网关（就近接入或固定ip接入）</p>
    */
   AccessScope?: number
   /**
-   * license付费方式： 
-0，月度授权 
-1，永久授权 
-若不传则默认为月度授权，永久授权设备需要调用OrderPerLicense接口支付授权费，否则设备无法使用
+   * <p>license付费方式：<br>0，月度授权<br>1，永久授权<br>若不传则默认为月度授权，永久授权设备需要调用OrderPerLicense接口支付授权费，否则设备无法使用</p>
    */
   LicensePayMode?: number
   /**
-   * 设备分组名称，非必选，预留参数，需要分组时传入GroupId
+   * <p>设备分组名称，非必选，预留参数，需要分组时传入GroupId</p>
    */
   GroupName?: string
   /**
-   * 设备分组ID，非必选，如果不填写则默认设备无分组
+   * <p>设备分组ID，非必选，如果不填写则默认设备无分组</p>
    */
   GroupId?: string
   /**
-   * 设备无流量包处理方式，0: 按量付费，1: 截断加速
+   * <p>设备无流量包处理方式，0: 按量付费，1: 截断加速</p>
    */
   FlowTrunc?: number
 }
@@ -2663,7 +2619,7 @@ export interface UpdateApplicationInfoResponse {
  */
 export interface OrderFlowPackageResponse {
   /**
-   * 流量包的唯一资源ID
+   * <p>流量包的唯一资源ID</p>
    */
   ResourceId?: string
   /**
@@ -2733,7 +2689,7 @@ export interface DeleteCustomerGatewayClusterResponse {
  */
 export interface GetMonitorDataByNameResponse {
   /**
-   * 文件下载链接
+   * <p>文件下载链接</p>
    */
   FilePath?: string
   /**
@@ -2799,7 +2755,7 @@ export interface GetStatisticDataRequest {
    */
   DeviceList?: Array<string>
   /**
-   * <p>设备分组ID，若不指定分组则不传，按分组下载数据时使用</p>
+   * <p>设备分组ID，可通过查询分组列表接口获取或在控制台分组页查看。若不指定分组则不传，按分组下载数据时使用</p>
    */
   GroupId?: string
 }
@@ -2935,15 +2891,15 @@ export interface GetFlowStatisticRequest {
  */
 export interface AddDeviceResponse {
   /**
-   * 经过加密算法加密后的base64格式密钥
+   * <p>经过加密算法加密后的base64格式密钥</p>
    */
   DataKey?: string
   /**
-   * 设备ID
+   * <p>设备ID</p>
    */
   DeviceId?: string
   /**
-   * 签名字符串
+   * <p>签名字符串</p>
    */
   Signature?: string
   /**
@@ -3001,19 +2957,19 @@ export interface GetActiveDeviceCountRequest {
  */
 export interface GetMonitorDataByNameRequest {
   /**
-   * 设备名称
+   * <p>设备名称</p>
    */
   DeviceName: string
   /**
-   * 开始时间
+   * <p>开始时间</p>
    */
   BeginTime: number
   /**
-   * 结束时间
+   * <p>结束时间</p>
    */
   EndTime: number
   /**
-   * 网关类型。0：公有云网关；1：自有网关。不传默认为0。
+   * <p>网关类型。0：公有云网关；1：自有网关。不传默认为0。</p>
    */
   GatewayType?: number
 }

@@ -350,27 +350,27 @@ export interface EventPublisherDTO {
  */
 export interface GovDatasourceInfo {
   /**
-   * 数据源id
+   * <p>数据源id</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   DatasourceId?: string
   /**
-   * 数据源名称
+   * <p>数据源名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   DatasourceName?: string
   /**
-   * 数据源集群ID
+   * <p>数据源集群ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   DatasourceClusterId?: string
   /**
-   * 数据源urn
+   * <p>数据源urn</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   DatasourceUrn?: string
   /**
-   * 数据源环境
+   * <p>数据源环境</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   DatasourceEnv?: string
@@ -1568,6 +1568,417 @@ export interface TriggerManualTasksRequest {
    * 时间类型，DATA_TIME：数据时间、SCHEDULE_TIME：计划调度时间, 为空时会被当成DATA_TIME处理
    */
   TimeType?: string
+}
+
+/**
+ * 表的元数据信息
+ */
+export interface TableMetaNoColumn {
+  /**
+   * <p>表的全局唯一ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TableId?: string
+  /**
+   * <p>表名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TableName?: string
+  /**
+   * <p>责任人</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TableOwnerName?: string
+  /**
+   * <p>数据源全局唯一ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DatasourceId?: number
+  /**
+   * <p>所属集群名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ClusterName?: string
+  /**
+   * <p>数据源名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DatasourceName?: string
+  /**
+   * <p>数据库名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DatabaseName?: string
+  /**
+   * <p>表路径</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TablePath?: string
+  /**
+   * <p>表中文名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TableNameCn?: string
+  /**
+   * <p>元数据租户ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MetastoreId?: number
+  /**
+   * <p>技术类型，可用值:HIVE,MYSQL,KAFKA, HBASE</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MetastoreType?: string
+  /**
+   * <p>表描述</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Description?: string
+  /**
+   * <p>列分隔符</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ColumnSeparator?: string
+  /**
+   * <p>存储格式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  StorageFormat?: string
+  /**
+   * <p>存储量，字节数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  StorageSize?: number
+  /**
+   * <p>表类型，如hive MANAGED_TABLE;EXTERNAL_TABLE</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TableType?: string
+  /**
+   * <p>创建时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CreateTime?: string
+  /**
+   * <p>最近数据变更时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ModifyTime?: string
+  /**
+   * <p>最近DDL变更时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DdlModifyTime?: string
+  /**
+   * <p>数据最后访问时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LastAccessTime?: string
+  /**
+   * <p>所属项目英文名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ProjectName?: string
+  /**
+   * <p>所属数据目录id（可能多个）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BizCatalogIds?: Array<string>
+  /**
+   * <p>所属数据目录（可能多个）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BizCatalogNames?: Array<string>
+  /**
+   * <p>true已收藏/false表示未收藏状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  HasFavorite?: boolean
+  /**
+   * <p>存储量，已转为适合的单位展示</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  StorageSizeWithUnit?: string
+  /**
+   * <p>数据源引擎的实例ID：如EMR集群实例ID/数据源实例ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  InstanceId?: string
+  /**
+   * <p>数据来源技术类型：HIVE/MYSQL/HBASE/KAFKA等</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TechnologyType?: string
+  /**
+   * <p>表英文名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TableNameEn?: string
+  /**
+   * <p>项目Id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ProjectId?: string
+  /**
+   * <p>Kafka Topic 分区数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Partitions?: string
+  /**
+   * <p>Kafka Topic 副本数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ReplicationFactor?: string
+  /**
+   * <p>所属项目英中文名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ProjectDisplayName?: string
+  /**
+   * <p>数据最后修改时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DataModifyTime?: string
+  /**
+   * <p>集群ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ClusterId?: string
+  /**
+   * <p>当前用户是否有管理员权限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  HasAdminAuthority?: boolean
+  /**
+   * <p>数据源展示名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DatasourceDisplayName?: string
+  /**
+   * <p>数据库ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DatabaseId?: string
+  /**
+   * <p>租户下对表的收藏总次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FavoriteCount?: number
+  /**
+   * <p>租户下对表的点赞总次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LikeCount?: number
+  /**
+   * <p>true已点赞/false表示未点赞状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  HasLike?: boolean
+  /**
+   * <p>表的资产评分</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TablePropertyScore?: TablePropertyScore
+  /**
+   * <p>表的热度值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TableHeat?: TableHeat
+  /**
+   * <p>数据源ownerProjectId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  OwnerProjectId?: string
+  /**
+   * <p>表负责人ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TableOwnerId?: string
+  /**
+   * <p>系统源-CLUSTER, DB-自定义源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DataSourceCategory?: string
+  /**
+   * <p>表采集类型<br>TABLE, VIEW, MANAGED_TABLE(Hive管理表), EXTERNAL_TABLE(Hive外部表), VIRTUAL_VIEW(虚拟视图), MATERIALIZED_VIEW(物化视图), LATERAL_VIEW, INDEX_TABLE(索引表), END_SELECT(查询结构), INSTANCE(中间临时表类型(数据血缘)), CDW(CDW表类型)</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MetaCrawlType?: string
+  /**
+   * <p>是否视图</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  IsView?: boolean
+  /**
+   * <p>存储位置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Location?: string
+  /**
+   * <p>生命周期</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LifeCycleTime?: number
+  /**
+   * <p>判断是否是分区表1 是 0否</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  IsPartitionTable?: number
+  /**
+   * <p>分区字段 key</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PartitionColumns?: Array<string>
+  /**
+   * <p>分区时间格式：yyyy-MM-dd</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DateFormat?: string
+  /**
+   * <p>生命周期-分区保留天数【分区保留策略时有效】</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PartitionExpireDays?: number
+  /**
+   * <p>表附属信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TableProperties?: Array<TableMetaProperty>
+  /**
+   * <p>环境，取值 prod或者 dev</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Environment?: string
+  /**
+   * <p>数据库模式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Schema?: string
+  /**
+   * <p>关联数据眼信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CollectDatasourceList?: Array<GovDatasourceInfo>
+  /**
+   * <p>采集任务id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CollectJobId?: string
+  /**
+   * <p>采集任务名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CollectJobName?: string
+  /**
+   * <p>数据源urn</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Urn?: string
+  /**
+   * <p>是否有修改业务权限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  HasBizPermission?: boolean
+  /**
+   * <p>引擎侧创建人</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  OwnerByEngine?: string
+  /**
+   * <p>用户无映射账户，请先完成账户映射后再来申请。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ErrorTips?: string
+  /**
+   * <p>是否支持select or ddl</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  IfSupportCreateAndDDL?: CreateAndDDLSupport
+  /**
+   * <p>资产来源 历史默认值都是CRAWLER</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DataFromType?: string
+  /**
+   * <p>引擎侧责任人</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EngineOwner?: string
+  /**
+   * <p>数据分层UUID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DataLayerUuid?: string
+  /**
+   * <p>数据分层名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DataLayerName?: string
+  /**
+   * <p>字段数量</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ColumnCount?: number
+  /**
+   * <p>权限标记</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TablePermissionFlag?: boolean
+  /**
+   * <p>资产状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AssetStatus?: number
+  /**
+   * <p>资产等级</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AssetLevel?: number
+  /**
+   * <p>资产code</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AssetCode?: string
+  /**
+   * <p>审批状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AssetAuditStatus?: string
+  /**
+   * <p>发布时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PublishedTime?: string
+  /**
+   * <p>标签列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TagInfoList?: Array<LabelTag>
+  /**
+   * <p>标签值选择列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LabelValueSelections?: Array<LabelValueSelection>
+  /**
+   * <p>命名空间 - 对应TC-Catalog</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Namespace?: string
+  /**
+   * <p>Catalog来源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MetaFrom?: string
+  /**
+   * <p>引擎侧创建者</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EngineCreator?: string
+  /**
+   * <p>项目状态：0：禁用，1：启用，-3:禁用中，2：启用中</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ProjectStatus?: number
 }
 
 /**
@@ -3068,35 +3479,35 @@ export interface CheckTaskNameExistRequest {
  */
 export interface TablePropertyScore {
   /**
-   * 表ID
+   * <p>表ID</p>
    */
   TableId?: string
   /**
-   * 统计日期
+   * <p>统计日期</p>
    */
   DayTime?: string
   /**
-   * 表完整性评分
+   * <p>表完整性评分</p>
    */
   Integrity?: number
   /**
-   * 表保障性评分
+   * <p>表保障性评分</p>
    */
   Safety?: number
   /**
-   * 表及时性评分
+   * <p>表及时性评分</p>
    */
   Timeliness?: number
   /**
-   * 表稳定性评分
+   * <p>表稳定性评分</p>
    */
   Stability?: number
   /**
-   * 表规范性评分
+   * <p>表规范性评分</p>
    */
   Normative?: number
   /**
-   * 资产评分平均分
+   * <p>资产评分平均分</p>
    */
   Average?: number
 }
@@ -10718,16 +11129,46 @@ false 否
 }
 
 /**
+ * 操作返回结果
+ */
+export interface OperationOpsDto {
+  /**
+   * 操作是否成功
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Result?: boolean
+  /**
+   * 操作结果详情
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ResultMsg?: string
+  /**
+   * 操作失败类型
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ErrorId?: string
+  /**
+   * 操作失败描述
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ErrorDesc?: string
+  /**
+   * 异步操作记录id
+   */
+  AsyncActionId?: string
+}
+
+/**
  * 表附加信息
  */
 export interface TableMetaProperty {
   /**
-   * 属性的key
+   * <p>属性的key</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Key?: string
   /**
-   * 属性的值
+   * <p>属性的值</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Value?: string
@@ -16257,33 +16698,23 @@ export interface BatchResumeIntegrationTasksRequest {
 }
 
 /**
- * 操作返回结果
+ * DescribeTableMetasWithoutColumn返回参数结构体
  */
-export interface OperationOpsDto {
+export interface DescribeTableMetasWithoutColumnResponse {
   /**
-   * 操作是否成功
+   * <p>表元数据</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  Result?: boolean
+  TableMetas?: Array<TableMetaNoColumn>
   /**
-   * 操作结果详情
+   * <p>总条数</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  ResultMsg?: string
+  TotalCount?: number
   /**
-   * 操作失败类型
-注意：此字段可能返回 null，表示取不到有效值。
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  ErrorId?: string
-  /**
-   * 操作失败描述
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  ErrorDesc?: string
-  /**
-   * 异步操作记录id
-   */
-  AsyncActionId?: string
+  RequestId?: string
 }
 
 /**
@@ -19667,6 +20098,28 @@ export interface ModifyTaskAlarmRegularResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeTableMetasWithoutColumn请求参数结构体
+ */
+export interface DescribeTableMetasWithoutColumnRequest {
+  /**
+   * <p>分页页码</p>
+   */
+  PageNumber?: number
+  /**
+   * <p>分页大小</p>
+   */
+  PageSize?: number
+  /**
+   * <p>过滤字段:dbName-数据库名称bizCatalogIds-资产目录IDDataLayerUuid-数仓分层IDownerAccount-负责人IDassetStatus-资产状态：1-已上架 0-未上架assetLevel-资产等级：40-核心30-重要 20-一般 10-临时 msTypes-数据源类型：例如TENCENT_MYSQL-腾讯云MySQL，数据源类型ID可参考[  {    &quot;DisplayName&quot;: &quot;TCHouse-P&quot;,    &quot;Id&quot;: &quot;TCHOUSE_P&quot;  },  {    &quot;DisplayName&quot;: &quot;Iceberg&quot;,    &quot;Id&quot;: &quot;ICEBERG&quot;  },  {    &quot;DisplayName&quot;: &quot;Hive&quot;,    &quot;Id&quot;: &quot;HIVE&quot;  },  {    &quot;DisplayName&quot;: &quot;HBase&quot;,    &quot;Id&quot;: &quot;HBASE&quot;  },  {    &quot;DisplayName&quot;: &quot;DLC&quot;,    &quot;Id&quot;: &quot;DLC&quot;  },  {    &quot;DisplayName&quot;: &quot;腾讯云MySQL&quot;,    &quot;Id&quot;: &quot;TENCENT_MYSQL&quot;  },  {    &quot;DisplayName&quot;: &quot;TCHouse-D&quot;,    &quot;Id&quot;: &quot;TCHOUSE_D&quot;  },  {    &quot;DisplayName&quot;: &quot;TCHouse-C&quot;,    &quot;Id&quot;: &quot;TCHOUSE_C&quot;  },  {    &quot;DisplayName&quot;: &quot;EMR StarRocks&quot;,    &quot;Id&quot;: &quot;EMR_STARROCKS&quot;  },  {    &quot;DisplayName&quot;: &quot;Doris&quot;,    &quot;Id&quot;: &quot;DORIS&quot;  },  {    &quot;DisplayName&quot;: &quot;MySQL&quot;,    &quot;Id&quot;: &quot;MYSQL&quot;  },  {    &quot;DisplayName&quot;: &quot;Oracle&quot;,    &quot;Id&quot;: &quot;ORACLE&quot;  },  {    &quot;DisplayName&quot;: &quot;PostgreSQL&quot;,    &quot;Id&quot;: &quot;POSTGRE&quot;  },  {    &quot;DisplayName&quot;: &quot;SQL Server&quot;,    &quot;Id&quot;: &quot;SQLSERVER&quot;  },  {    &quot;DisplayName&quot;: &quot;TDSQL PostgreSQL&quot;,    &quot;Id&quot;: &quot;TDSQL_POSTGRE&quot;  },  {    &quot;DisplayName&quot;: &quot;Greenplum&quot;,    &quot;Id&quot;: &quot;GREENPLUM&quot;  },  {    &quot;DisplayName&quot;: &quot;StarRocks&quot;,    &quot;Id&quot;: &quot;STARROCKS&quot;  },  {    &quot;DisplayName&quot;: &quot;ClickHouse&quot;,    &quot;Id&quot;: &quot;CLICKHOUSE&quot;  },  {    &quot;DisplayName&quot;: &quot;INFLUXDB&quot;,    &quot;Id&quot;: &quot;INFLUXDB&quot;  },  {    &quot;DisplayName&quot;: &quot;达梦DM&quot;,    &quot;Id&quot;: &quot;DM&quot;  },  {    &quot;DisplayName&quot;: &quot;OceanBase&quot;,    &quot;Id&quot;: &quot;OCEANBASE&quot;  },  {    &quot;DisplayName&quot;: &quot;TDSQL MySQL&quot;,    &quot;Id&quot;: &quot;TDSQL_MYSQL&quot;  },  {    &quot;DisplayName&quot;: &quot;GaussDB&quot;,    &quot;Id&quot;: &quot;GAUSSDB&quot;  }]projectIds-归属项目IDkeyword-关键字，支持表名/表中文名/数据库名</p>
+   */
+  Filters?: Array<Filter>
+  /**
+   * <p>排序字段</p>
+   */
+  OrderFields?: Array<OrderField>
 }
 
 /**
@@ -31823,22 +32276,22 @@ export interface DescribeInstanceLastLogResponse {
  */
 export interface TableHeat {
   /**
-   * 表ID
+   * <p>表ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TableId?: string
   /**
-   * 统计日期
+   * <p>统计日期</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   DayTime?: string
   /**
-   * 表热度
+   * <p>表热度</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Heat?: number
   /**
-   * 表热度最大值
+   * <p>表热度最大值</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   MaxHeat?: number
@@ -32868,11 +33321,11 @@ export interface DescribeRuleExecDetailResponse {
  */
 export interface Filter {
   /**
-   * 过滤字段名称
+   * <p>过滤字段名称</p>
    */
   Name?: string
   /**
-   * 过滤值列表
+   * <p>过滤值列表</p>
    */
   Values?: Array<string>
 }

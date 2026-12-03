@@ -29,8 +29,10 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 速算题目批改接口，根据用户上传的图片或图片的URL识别图片中的数学算式，进而给出算式的正确性评估。
-   */
+     * 产品规划
+
+速算题目批改接口，根据用户上传的图片或图片的URL识别图片中的数学算式，进而给出算式的正确性评估。
+     */
   async Evaluation(
     req: EvaluationRequest,
     cb?: (error: string, rep: EvaluationResponse) => void

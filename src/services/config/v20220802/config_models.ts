@@ -309,29 +309,36 @@ export interface ListConfigRulesResponse {
  */
 export interface SystemCompliancePack {
   /**
-   * 合规包ID
+   * <p>合规包ID</p>
    */
-  CompliancePackId: string
+  CompliancePackId?: string
   /**
-   * 名称
+   * <p>名称</p>
    */
-  CompliancePackName: string
+  CompliancePackName?: string
   /**
-   * 描述
+   * <p>描述</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  Description: string
+  Description?: string
   /**
-   * 合规包风险等级1：高风险。
-2：中风险。
-3：低风险。
+   * <p>合规包风险等级1：高风险。<br>2：中风险。<br>3：低风险。</p>
    */
-  RiskLevel: number
+  RiskLevel?: number
   /**
-   * 合规包规则信息
+   * <p>合规包规则信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  ConfigRules: Array<CompliancePackRuleForManage>
+  ConfigRules?: Array<CompliancePackRuleForManage>
+  /**
+   * <p>合规包英文字段</p>
+   */
+  CompliancePackNameEn?: string
+  /**
+   * <p>描述英文字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DescriptionEn?: string
 }
 
 /**
@@ -1097,6 +1104,14 @@ export interface DescribeSystemCompliancePackResponse {
    */
   ConfigRules?: Array<CompliancePackRuleForManage>
   /**
+   * <p>合规包名称英文字段</p>
+   */
+  CompliancePackNameEn?: string
+  /**
+   * <p>描述英文字段</p>
+   */
+  DescriptionEn?: string
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -1438,25 +1453,37 @@ export interface TriggerType {
  */
 export interface ConfigResource {
   /**
-   * 产品
+   * <p>产品</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  Product: string
+  Product?: string
   /**
-   * 产品名
+   * <p>产品名</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  ProductName: string
+  ProductName?: string
   /**
-   * 资源类型
+   * <p>资源类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  ResourceType: string
+  ResourceType?: string
   /**
-   * 资源类型名
+   * <p>资源类型名</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  ResourceTypeName: string
+  ResourceTypeName?: string
+  /**
+   * <p>跳转链接</p>
+   */
+  LinkUrl?: string
+  /**
+   * <p>资源类型英文字段</p>
+   */
+  ResourceTypeNameEn?: string
+  /**
+   * <p>产品名称英文字段</p>
+   */
+  ProductNameEn?: string
 }
 
 /**
@@ -1586,30 +1613,38 @@ export interface UpdateConfigRuleRequest {
  */
 export interface UserConfigResource {
   /**
-   * 产品
+   * <p>产品</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  Product: string
+  Product?: string
   /**
-   * 产品名
+   * <p>产品名</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  ProductName: string
+  ProductName?: string
   /**
-   * 资源类型
+   * <p>资源类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  ResourceType: string
+  ResourceType?: string
   /**
-   * 资源类型名
+   * <p>资源类型名</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  ResourceTypeName: string
+  ResourceTypeName?: string
   /**
-   * 更新时间
+   * <p>更新时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  UpdateTime: string
+  UpdateTime?: string
+  /**
+   * <p>资源类型英文字段</p>
+   */
+  ResourceTypeNameEn?: string
+  /**
+   * <p>产品名称英文字段</p>
+   */
+  ProductNameEn?: string
 }
 
 /**
@@ -1796,6 +1831,18 @@ export interface SystemConfigRule {
    * <p>规则类型</p>
    */
   IdentifierType?: string
+  /**
+   * <p>规则名称英文字段</p>
+   */
+  RuleNameEn?: string
+  /**
+   * <p>标签英文字段</p>
+   */
+  LabelEn?: Array<string>
+  /**
+   * <p>描述英文字段</p>
+   */
+  DescriptionEn?: string
 }
 
 /**
@@ -2485,6 +2532,14 @@ export interface CompliancePackRuleForManage {
    * <p>资源类型</p>
    */
   ResourceTypes?: Array<string>
+  /**
+   * <p>描述英文字段</p>
+   */
+  DescriptionEn?: string
+  /**
+   * <p>规则名称英文字段</p>
+   */
+  RuleNameEn?: string
 }
 
 /**

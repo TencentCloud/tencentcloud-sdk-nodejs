@@ -63,6 +63,7 @@ import {
   DescribeRealViewSchemaPageResponse,
   ColumnLineageInfo,
   TriggerManualTasksRequest,
+  TableMetaNoColumn,
   TaskLineageInfoPair,
   BindProjectExecutorResourceRequest,
   JudgeResourceFileResponse,
@@ -297,6 +298,7 @@ import {
   DescribeRuleExecLogResponse,
   ParamInfo,
   DescribeDsFolderTreeRequest,
+  OperationOpsDto,
   TableMetaProperty,
   BatchDeleteIntegrationTasksRequest,
   KillOpsMakePlanInstancesResponse,
@@ -451,7 +453,7 @@ import {
   SubmitWorkflow,
   TableLineage,
   BatchResumeIntegrationTasksRequest,
-  OperationOpsDto,
+  DescribeTableMetasWithoutColumnResponse,
   DeleteTaskAlarmRegularResponse,
   DeleteWorkflowByIdRequest,
   ProjectBaseInfoOpsRequest,
@@ -557,6 +559,7 @@ import {
   DescribeRoleListRequest,
   ExecutorResourcePackageInfo,
   ModifyTaskAlarmRegularResponse,
+  DescribeTableMetasWithoutColumnRequest,
   InstanceSearchCondition,
   CreateRuleResponse,
   ModifyTaskLinksResponse,
@@ -2876,6 +2879,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeRulesByPageResponse) => void
   ): Promise<DescribeRulesByPageResponse> {
     return this.request("DescribeRulesByPage", req, cb)
+  }
+
+  /**
+   * 获取不带字段信息的表元数据list
+   */
+  async DescribeTableMetasWithoutColumn(
+    req: DescribeTableMetasWithoutColumnRequest,
+    cb?: (error: string, rep: DescribeTableMetasWithoutColumnResponse) => void
+  ): Promise<DescribeTableMetasWithoutColumnResponse> {
+    return this.request("DescribeTableMetasWithoutColumn", req, cb)
   }
 
   /**

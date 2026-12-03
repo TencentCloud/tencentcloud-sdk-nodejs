@@ -2259,6 +2259,16 @@ export interface DescribeDeviceInfoRequest {
 }
 
 /**
+ * DeleteBusinessResource返回参数结构体
+ */
+export interface DeleteBusinessResourceResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ExportSoftwareInformationList返回参数结构体
  */
 export interface ExportSoftwareInformationListResponse {
@@ -4412,6 +4422,16 @@ export interface SimpleRule {
    * 表达式间逻辑关系
    */
   Relation?: string
+}
+
+/**
+ * DeleteBusinessResource请求参数结构体
+ */
+export interface DeleteBusinessResourceRequest {
+  /**
+   * <p>删除的业务资源id数组(只支持32位)</p>
+   */
+  ServiceId: Array<number | bigint>
 }
 
 /**

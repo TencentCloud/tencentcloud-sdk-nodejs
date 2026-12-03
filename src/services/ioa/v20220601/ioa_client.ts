@@ -91,6 +91,7 @@ import {
   ModifyBusinessResourceResponse,
   CreateBusinessResourceRequest,
   DescribeDeviceInfoRequest,
+  DeleteBusinessResourceResponse,
   ExportSoftwareInformationListResponse,
   CreateBusinessResourceData,
   DescribePublicEncryptKeyResponse,
@@ -181,6 +182,7 @@ import {
   DeleteDeliveryServerResponse,
   DescribeDirectAccountGroupResourcesResponse,
   SimpleRule,
+  DeleteBusinessResourceRequest,
   DescribeDLPFileDetectTaskResultRequest,
   DescribeDeviceDetailListRequest,
   DeviceServiceInfo,
@@ -319,6 +321,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeSoftwareInformationResponse) => void
   ): Promise<DescribeSoftwareInformationResponse> {
     return this.request("DescribeSoftwareInformation", req, cb)
+  }
+
+  /**
+   * 删除对应的业务资源，会进行权限校验,私有化调用path为：capi/GatewayResource/DeleteBusinessResource
+   */
+  async DeleteBusinessResource(
+    req: DeleteBusinessResourceRequest,
+    cb?: (error: string, rep: DeleteBusinessResourceResponse) => void
+  ): Promise<DeleteBusinessResourceResponse> {
+    return this.request("DeleteBusinessResource", req, cb)
   }
 
   /**
