@@ -1246,69 +1246,85 @@ export interface ApiKeyDetail {
  */
 export interface UsageDetailItem {
   /**
-   * 主账号 UIN。
+   * <p>主账号 UIN。</p>
    */
   Uin?: string
   /**
-   * 模型名称。
+   * <p>模型名称。</p>
    */
   ModelName?: string
   /**
-   * APIKey ID。
+   * <p>APIKey ID。</p>
    */
   ApiKeyId?: string
   /**
-   * APIKey 名称。
+   * <p>APIKey 名称。</p>
    */
   ApiKeyName?: string
   /**
-   * 请求 ID。
+   * <p>请求 ID。</p>
    */
   RequestId?: string
   /**
-   * 请求时间（RFC3339 格式）。
+   * <p>请求时间（RFC3339 格式）。</p>
    */
   RequestTime?: string
   /**
-   * 输入 token 数。
+   * <p>输入 token 数。</p>
    */
   InputToken?: number
   /**
-   * 缓存 token 数。
+   * <p>缓存 token 数。</p>
    */
   CacheToken?: number
   /**
-   * 输出 token 数。
+   * <p>输出 token 数。</p>
    */
   OutputToken?: number
   /**
-   * 总 token 数。
+   * <p>总 token 数。</p>
    */
   TotalToken?: number
   /**
-   * 未命中缓存输入消耗额度。单位说明如下：
-- 套餐类型为专业套餐（enterprise），单位取值为积分；
-- 套餐类型轻享套餐（enterprise-auto），单位取值为 token。
+   * <p>未命中缓存输入消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>
    */
   InputQuota?: string
   /**
-   * 缓存消耗额度。单位说明如下：
-- 套餐类型为专业套餐（enterprise），单位取值为积分；
-- 套餐类型轻享套餐（enterprise-auto），单位取值为 token。
+   * <p>缓存消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>
    */
   CacheQuota?: string
   /**
-   * 输出消耗额度。单位说明如下：
-- 套餐类型为专业套餐（enterprise），单位取值为积分；
-- 套餐类型轻享套餐（enterprise-auto），单位取值为 token。
+   * <p>输出消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>
    */
   OutputQuota?: string
   /**
-   * 总消耗额度。单位说明如下：
-- 套餐类型为专业套餐（enterprise），单位取值为积分；
-- 套餐类型轻享套餐（enterprise-auto），单位取值为 token。
+   * <p>总消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>
    */
   TotalQuota?: string
+  /**
+   * <p>协议类型，如 /plan/v3/chat/completions</p>
+   */
+  Protocol?: string
+  /**
+   * <p>客户端会话标识（X-Session-ID 原值，≤256 字节）</p>
+   */
+  SessionId?: string
+  /**
+   * <p>写缓存（5 分钟 TTL）积分</p>
+   */
+  CacheWrite5mQuota?: string
+  /**
+   * <p>写缓存（1 小时 TTL）积分</p>
+   */
+  CacheWrite1hQuota?: string
+  /**
+   * <p>写缓存（5 分钟 TTL）token 数。</p>
+   */
+  CacheWrite5mToken?: number
+  /**
+   * <p>写缓存（1 小时 TTL）token 数。</p>
+   */
+  CacheWrite1hToken?: number
 }
 
 /**

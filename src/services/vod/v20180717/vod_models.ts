@@ -30064,6 +30064,10 @@ export interface SearchMediaBySemanticsRequest {
    */
   Categories?: Array<string>
   /**
+   * <p>分类 ID 集合，匹配集合指定 ID 的分类及其所有子类。</p><li>数组长度限制：10。</li>
+   */
+  ClassIds?: Array<number | bigint>
+  /**
    * <p>标签集合，匹配集合中任意元素。</p><p>入参限制：单个标签长度限制：32个字符。数组长度限制：16。</p>
    */
   Tags?: Array<string>

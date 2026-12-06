@@ -229,52 +229,56 @@ export interface ModifyTagRetentionRuleRequest {
  */
 export interface ReplicationPolicyInfo {
   /**
-   * 策略ID
+   * <p>策略ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ID?: number
   /**
-   * 策略名字
+   * <p>策略名字</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Name?: string
   /**
-   * 策略描述信息
+   * <p>策略描述信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Description?: string
   /**
-   * 策略过滤条件
+   * <p>策略过滤条件</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Filters?: Array<PolicyFilter>
   /**
-   * 是否覆盖对端同名镜像
+   * <p>是否覆盖对端同名镜像</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Override?: boolean
   /**
-   * 是否开启
+   * <p>是否删除对端同名镜像</p>
+   */
+  Deletion?: boolean
+  /**
+   * <p>是否开启</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Enabled?: boolean
   /**
-   * 源信息
+   * <p>源信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   SrcResource?: string
   /**
-   * 目的资源
+   * <p>目的资源</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   DestResource?: string
   /**
-   * 创建时间
+   * <p>创建时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   CreationTime?: string
   /**
-   * 更新时间
+   * <p>更新时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   UpdateTime?: string

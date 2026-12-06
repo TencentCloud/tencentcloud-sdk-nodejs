@@ -10118,91 +10118,91 @@ export interface DeleteMachineResponse {
  */
 export interface RansomDefenseEvent {
   /**
-   * 事件id
+   * <p>事件id</p>
    */
   Id?: number
   /**
-   * 主机uuid
+   * <p>主机uuid</p>
    */
   Uuid?: string
   /**
-   * cvm uuid
+   * <p>cvm uuid</p>
    */
   Quuid?: string
   /**
-   * 主机名称
+   * <p>主机名称</p>
    */
   HostName?: string
   /**
-   * 事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份
+   * <p>事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份</p>
    */
   Status?: number
   /**
-   * 被篡改文件路径
+   * <p>被篡改文件路径</p>
    */
   BaitFilePath?: string
   /**
-   * 恶意文件路径
+   * <p>恶意文件路径</p>
    */
   FilePath?: string
   /**
-   * 恶意进程id
+   * <p>恶意进程id</p>
    */
   Pid?: number
   /**
-   * 恶意进程参数
+   * <p>恶意进程参数</p>
    */
   PidParam?: string
   /**
-   * 恶意文件大小
+   * <p>恶意文件大小</p>
    */
   FileSize?: number
   /**
-   * 恶意文件md5
+   * <p>恶意文件md5</p>
    */
   FileMd5?: string
   /**
-   * 事件类型：0加密勒索，1文件篡改
+   * <p>事件类型：0加密勒索，1文件篡改</p>
    */
   Type?: number
   /**
-   * 事件发送时间
+   * <p>事件发送时间</p>
    */
   CreateTime?: string
   /**
-   * cvm 实例id
+   * <p>cvm 实例id</p>
    */
   InstanceId?: string
   /**
-   * 事件修改事件
+   * <p>事件修改事件</p>
    */
   ModifyTime?: string
   /**
-   * 策略id
+   * <p>策略id</p>
    */
   StrategyId?: number
   /**
-   * 策略名称
+   * <p>策略名称</p>
    */
   StrategyName?: string
   /**
-   * 主机外网ip
+   * <p>主机外网ip</p>
    */
   HostIp?: string
   /**
-   * 主机内网ip
+   * <p>主机内网ip</p>
    */
   WanIp?: string
   /**
-   * 进程树 base64 json
+   * <p>进程树 base64 json</p>
    */
   PsTree?: string
   /**
-   * 进程启动时间
+   * <p>进程启动时间</p>
    */
   ProcessStartTime?: string
   /**
-   * 主机拥有快照备份数
+   * <p>主机拥有快照备份数</p>
    */
   SnapshotNum?: number
 }
@@ -12872,34 +12872,31 @@ export interface ModifyMaliciousRequestWhiteListRequest {
  */
 export interface DescribeRansomDefenseEventsListRequest {
   /**
-   * 分页参数 最大100条
+   * <p>分页参数 最大100条</p>
    */
   Limit: number
   /**
-   * 分页参数
+   * <p>分页参数</p>
    */
   Offset: number
   /**
-   * 过滤条件。
-<li>HostName- string- 主机名称</li>
-<li>Status - Uint64 - 0待处理，1已处理，2已信任</li>
-<li>HostIp- String - 主机ip</li>
+   * <p>过滤条件。</p><li>HostName- string- 主机名称</li><li>Status - Uint64 - 0待处理，1已处理，2已信任</li><li>HostIp- String - 主机ip</li>
    */
   Filters?: Array<Filters>
   /**
-   * 排序方法 ASC DESC
+   * <p>排序方法 ASC DESC</p>
    */
   Order?: string
   /**
-   * 排序字段支持CreateTime
+   * <p>排序字段支持CreateTime</p>
    */
   By?: string
   /**
-   * 事件创建起始时间
+   * <p>事件创建起始时间</p>
    */
   CreateBeginTime?: string
   /**
-   * 事件创建结束时间
+   * <p>事件创建结束时间</p>
    */
   CreateEndTime?: string
 }
@@ -23059,11 +23056,11 @@ export interface VulIgnoreRule {
  */
 export interface DescribeRansomDefenseEventsListResponse {
   /**
-   * 事件列表
+   * <p>事件列表</p>
    */
   List?: Array<RansomDefenseEvent>
   /**
-   * 分页查询记录总数
+   * <p>分页查询记录总数</p>
    */
   TotalCount?: number
   /**
@@ -24097,30 +24094,23 @@ export interface IgnoreBaselineRule {
  */
 export interface DescribeBaselineItemDetectListRequest {
   /**
-   * <li>HostId - string - 是否必填：否 - 主机Id</li>
-<li>RuleId - int64 - 是否必填：否 - 规则Id</li>
-<li>PolicyId - int64 - 是否必填：否 - 规则Id</li>
-<li>ItemName - string - 是否必填：否 - 项名称</li>
-<li>DetectStatus - int - 是否必填：否 - 检测状态</li>
-<li>Level - int - 是否必填：否 - 风险等级</li>
-<li>StartTime - string - 是否必填：否 - 开始时间</li>
-<li>EndTime - string - 是否必填：否 - 结束时间</li>
+   * <li>HostId - string - 是否必填：否 - 主机Id</li><li>RuleId - int64 - 是否必填：否 - 规则Id</li><li>PolicyId - int64 - 是否必填：否 - 规则Id</li><li>ItemName - string - 是否必填：否 - 项名称</li><li>DetectStatus - int - 是否必填：否 - 检测状态</li><li>Level - int - 是否必填：否 - 风险等级</li><li>StartTime - string - 是否必填：否 - 开始时间</li><li>EndTime - string - 是否必填：否 - 结束时间</li>
    */
   Filters?: Array<Filter>
   /**
-   * 限制条数,默认10,最大100
+   * <p>限制条数,默认10,最大100</p>
    */
   Limit?: number
   /**
-   * 偏移量,默认0
+   * <p>偏移量,默认0</p>
    */
   Offset?: number
   /**
-   * 排序方式: [ASC:升序|DESC:降序]
+   * <p>排序方式: [ASC:升序|DESC:降序]</p>
    */
   Order?: string
   /**
-   * 可选排序列: [HostCount|FirstTime|LastTime]
+   * <p>可选排序列: [HostCount|FirstTime|LastTime]</p>
    */
   By?: string
 }
@@ -32020,11 +32010,11 @@ export interface UpdateMachineTagsRequest {
  */
 export interface DescribeBaselineItemDetectListResponse {
   /**
-   * 总数
+   * <p>总数</p>
    */
   Total?: number
   /**
-   * 无
+   * <p>无</p>
    */
   List?: Array<BaselineItemDetect>
   /**

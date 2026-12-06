@@ -2721,6 +2721,11 @@ export interface PartitionInfo {
    */
   ExpireTime?: string
   /**
+   * <p>资源隔离时间，格式：yyyy-MM-dd HH:mm:ss。仅分区处于隔离中时返回该字段，用于展示分区被隔离后多久会被自动删除；未隔离或已恢复的分区不返回该字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  IsolatedTime?: string
+  /**
    * <p>资源池形态：SYSTEM（系统）/ USER（用户）/ EXTERNAL_TKE（纳管外部 TKE 集群）</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
@@ -3213,7 +3218,7 @@ export interface CreatePartitionQueueRequest {
    */
   QueueType: number
   /**
-   * <p>队列编码（不可变 code）：透传时按 RFC1123 校验并作为队列的固定标识；未透传时系统自动生成（格式 dlc-rg-xxxxxxxx）。落库后不可修改</p>
+   * <p>队列名称</p>
    */
   QueueName?: string
   /**
@@ -3224,6 +3229,14 @@ export interface CreatePartitionQueueRequest {
    * <p>队列描述</p>
    */
   Description?: string
+  /**
+   * <p>创建同时开通混合弹性（可选，仅 true 生效）：开通后队列可按需弹性扩容，超出包月配额部分按量计费。仅独占型（QueueType=1）且单一标准 CU 计费项的队列允许开通，共享型携带返回 InvalidParameterValue.HybridQueueNotExclusive</p>
+   */
+  HybridElasticEnabled?: boolean
+  /**
+   * <p>混合弹性上限（CU，可选）：HybridElasticEnabled=true 时必传；须大于 0、为采购对齐单元的整数倍且不超过全局护栏 hybrid_elastic_max_cu</p>
+   */
+  MaxElasticCu?: number
 }
 
 /**
@@ -5393,6 +5406,15 @@ export interface QueueInfo {
    * <p>队列类型：1-独占型，2-共享型</p>
    */
   QueueType?: number
+  /**
+   * <p>队列混合计费弹性状态（由队列开关与分区按量身份状态派生）</p><p>枚举值：</p><ul><li>NONE：未开通</li><li>PENDING：已提交开通，等待分区按量身份创建完成</li><li>ENABLED：已开通，分区按量身份运行中</li><li>FROZEN：已开通，但分区按量身份非运行中（欠费冻结等），弹性量已清零，恢复前不可扩容</li></ul>
+   */
+  HybridElasticStatus?: string
+  /**
+   * <p>队列级混合弹性上限（CU），开通（HybridElasticEnabled=true）/修改（MaxElasticCu）时指定</p><p>仅 PENDING / ENABLED / FROZEN 状态的队列返回；未开通（NONE）或已关闭（自然回落中）时省略</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MaxElasticCu?: number
 }
 
 /**
@@ -12399,33 +12421,41 @@ export interface DescribeSparkSessionBatchSQLCostResponse {
  */
 export interface ModifyPartitionQueueRequest {
   /**
-   * 资源队列ID
+   * <p>资源队列ID</p>
    */
   Id: number
   /**
-   * 分区编码
+   * <p>分区编码</p>
    */
   PartitionCode?: string
   /**
-   * 队列编码（不可变 code）：与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新
+   * <p>队列编码（不可变 code）：可选。传入时作为与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新；携带混合弹性参数（HybridElasticEnabled 或 MaxElasticCu）时必传，否则返回 InvalidParameterValue.QueueNameRequiredForHybridElastic</p>
    */
   QueueName?: string
   /**
-   * 队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复
+   * <p>队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复</p>
    */
   Alias?: string
   /**
-   * 队列描述
+   * <p>队列描述</p>
    */
   Description?: string
   /**
-   * 资源规格列表，定义队列的资源类型及大小范围
+   * <p>资源规格列表，定义队列的资源类型及大小范围。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p>
    */
   ResourceUsages?: Array<ResourceUsage>
   /**
-   * 队列类型：1-独占型，2-共享型
+   * <p>队列类型：1-独占型，2-共享型。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p>
    */
   QueueType?: number
+  /**
+   * <p>队列混合弹性上限（CU，可选）：HybridElasticEnabled=true（开通）时必传；只传本字段（不传开关）时仅已开通混合弹性的队列允许修改。须大于 0、为采购对齐单元的整数倍且不超过全局护栏 hybrid_elastic_max_cu。仅传 MaxElasticCu（不传 QueueType / ResourceUsages / HybridElasticEnabled）时只更新上限，不触发队列配额刷新；已有弹性量高于新上限时不会被立即缩减，由后续缩容决策自然回落</p>
+   */
+  MaxElasticCu?: number
+  /**
+   * <p>混合弹性开关（可选）：true=开通混合弹性（须同时传 MaxElasticCu；身份已存在直接生效，否则首开下单，ON 状态队列幂等更新上限）；false=关闭（停止该队列的扩容信号，已有弹性量与机器由缩容自然回落，计量上报不受影响；待回调状态拒绝）。开关操作必须是纯弹性请求：不得与 QueueType / ResourceUsages / Alias / Description 同传。仅独占型非 default 队列允许携带混合弹性参数</p>
+   */
+  HybridElasticEnabled?: boolean
 }
 
 /**

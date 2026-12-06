@@ -405,7 +405,7 @@ export interface ConnectorInfo {
    */
   EnterpriseId?: string
   /**
-   * <p>连接器类型：MCP_SERVER / A2A / API_SERVICE</p>
+   * <p>连接器类型：MCP_SERVER / A2A / API_SERVICE / CUSTOM</p>
    */
   Type?: string
   /**

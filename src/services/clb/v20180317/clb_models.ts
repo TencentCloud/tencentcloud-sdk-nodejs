@@ -114,6 +114,24 @@ export interface ModelRouterModel {
 }
 
 /**
+ * CMR实例的QoS配置。
+ */
+export interface QoSConfig {
+  /**
+   * <p>是否开启QoS功能</p>
+   */
+  Enabled?: boolean
+  /**
+   * <p>实例级别的业务默认优先级</p><p>取值范围：[0, 2]</p><p>默认值：0</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。</p>
+   */
+  DefaultPriority?: number
+  /**
+   * <p>实例绑定生文模型的各优先级水位配置</p>
+   */
+  ModelWatermarks?: Array<ModelWatermarks>
+}
+
+/**
  * DescribeLoadBalancerTraffic返回参数结构体
  */
 export interface DescribeLoadBalancerTrafficResponse {
@@ -1616,7 +1634,7 @@ export interface ModifyModelRouterAttributesRequest {
    */
   Bandwidth?: number
   /**
-   * <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li></ul>
+   * <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li><li>realtime： 实时语音；选择此能力时需要提供 RealtimeConfig</li></ul>
    */
   Capability?: string
   /**
@@ -1651,6 +1669,14 @@ export interface ModifyModelRouterAttributesRequest {
    * <p>监听端口</p><p>取值范围：[1, 65535]</p>
    */
   Port?: number
+  /**
+   * <p>Realtime 路由配置。Capability=realtime 时需要提供，用于局部更新 realtime 能力配置。</p><p>入参限制：仅 Capability=realtime 时允许设置；不能与其他能力配置、ModelRouterName、RateLimitConfig、RouterSetting、Schema、Port、CertId、Bandwidth 或 RedirectConfig 同时修改。</p><p>未提供的子字段保留旧值；切换策略时清理旧策略参数，显式 0 生效。不接受 null。</p>
+   */
+  RealtimeConfig?: RealtimeConfig
+  /**
+   * <p>QoS配置</p>
+   */
+  QoSConfig?: QoSConfig
 }
 
 /**
@@ -1848,6 +1874,23 @@ OPEN：公网属性， INTERNAL：内网属性。
 <li> TargetCount：绑定的后端服务数量</li>
    */
   AdditionalFields?: Array<string>
+}
+
+/**
+ * CMR实例对于其绑定生文模型的各优先级分流水位配置。
+
+该配置生效需同时满足：1、实例级别QoS功能开关打开；2、生文BYOK模型的RPM/TPM容量配置不为空。
+BYOK模型容量紧缺状态下，某优先级的请求到达网关后，将根据生文BYOK模型的RPM/TPM容量配置与当前该模型的RPM/TPM统计值计算该生文BYOK模型的利用率。若利用率到达该优先级的水位配置，则将该请求分流至用户配置的Fallback链路上的其他模型，保障更高优先级的请求QoS。
+ */
+export interface ModelWatermarks {
+  /**
+   * <p>BYOK模型的对外名称</p><p>BYOK模型的对外名称也即用户请求访问的模型名称。仅支持生文模型。</p>
+   */
+  ModelName: string
+  /**
+   * <p>指定名称的BYOK模型的各优先级水位配置</p><p>需满足0 &lt; W(2) ≤ W(1) ≤ W(0) ≤ 100，即更高优先级的水位配置必须大于等于低一级优先级的水位配置。</p>
+   */
+  Watermarks: Array<Watermarks>
 }
 
 /**
@@ -4212,6 +4255,21 @@ export interface DescribeClusterResourcesRequest {
 <li> idle - String 是否必填：否 - （过滤条件）按照是否闲置过滤，如"True","False"。</li>
    */
   Filters?: Array<Filter>
+}
+
+/**
+ * 生文BYOK模型各优先级的分流水位配置。
+某优先级的请求到达网关后，若当前BYOK模型的水位到达用户为该优先级配置的分流水位，如有Fallback链路配置，则提前Fallback至其他模型组，以保障更高优先级业务的QoS。
+ */
+export interface Watermarks {
+  /**
+   * <p>欲分流请求的优先级</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。</p>
+   */
+  Priority: number
+  /**
+   * <p>BYOK模型的分流水位，单位为%（百分比）</p><p>取值范围：[0, 100]</p><p>欲分流的优先级请求到达后，请求的BYOK模型的水位到达此配置值时，将提前分流该优先级的请求至用户配置的Fallback链路上的其他模型。</p>
+   */
+  Watermark: number
 }
 
 /**
