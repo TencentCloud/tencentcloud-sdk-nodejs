@@ -8735,7 +8735,7 @@ export interface QuestionSplitOCRRequest {
    */
   EnableOnlyDetectBorder?: boolean
   /**
-   * <p>false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)<br>true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）</p><p>默认true</p>
+   * <p>模型选择，默认true<br>true:  使用hunyuan多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）<br>false: 使用youtu模型(结构化信息更全面，但手写答案坐标精度一般)</p>
    */
   UseNewModel?: boolean
   /**
@@ -9508,19 +9508,27 @@ export interface VerifyBizLicenseEnterprise4Request {
   /**
    * <p>统一社会信用代码</p>
    */
-  CreditCode: string
+  CreditCode?: string
   /**
    * <p>企业名称</p>
    */
-  EntName: string
+  EntName?: string
   /**
    * <p>法人代表</p>
    */
-  LrName: string
+  LrName?: string
   /**
    * <p>注册登记证件号码</p>
    */
-  IdNum: string
+  IdNum?: string
+  /**
+   * <p>请求体被加密后的密文（Base64 编码）。支持将 CreditCode、EntName、LrName、IdNum 中任意一个、多个或全部字段组成 JSON 后整包加密。启用加密时，本参数与 Encryption 均必填；已加密字段在外层传 &quot;&quot;，其余字段在外层传明文。不加密时无需传入。 示例值：/9j/cpA8uWgtLjDSY.....HmPx1Lt1A==</p>
+   */
+  EncryptedBody?: string
+  /**
+   * <p>敏感数据加密信息，具体结构见左侧链接。对四要素中任意一个、多个或全部字段进行加密时，本参数与 EncryptedBody 均必填；不加密时无需传入。</p>
+   */
+  Encryption?: Encryption
 }
 
 /**

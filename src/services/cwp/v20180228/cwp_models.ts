@@ -5859,23 +5859,23 @@ export interface DescribeSecurityDynamicsRequest {
  */
 export interface CheckBashRuleParamsRequest {
   /**
-   * 校验内容 Name或Rule ，两个都要校验时逗号分割
+   * <p>校验内容 Name或Rule ，两个都要校验时逗号分割</p>
    */
   CheckField: string
   /**
-   * 在事件列表中新增白名时需要提交事件ID
+   * <p>在事件列表中新增白名时需要提交事件ID</p>
    */
   EventId?: number
   /**
-   * 填入的规则名称
+   * <p>填入的规则名称</p>
    */
   Name?: string
   /**
-   * 用户填入的正则表达式："正则表达式" 需与 "提交EventId对应的命令内容" 相匹配
+   * <p>用户填入的正则表达式：&quot;正则表达式&quot; 需与 &quot;提交EventId对应的命令内容&quot; 相匹配</p>
    */
   Rule?: string
   /**
-   * 编辑时传的规则id
+   * <p>编辑时传的规则id</p>
    */
   Id?: number
 }
@@ -8220,34 +8220,23 @@ export interface Place {
  */
 export interface DescribeReverseShellEventsRequest {
   /**
-   * 返回数量，最大值为100。
+   * <p>返回数量，最大值为100。</p>
    */
   Limit?: number
   /**
-   * 偏移量，默认为0。
+   * <p>偏移量，默认为0。</p>
    */
   Offset?: number
   /**
-   * 过滤条件。
-<li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li>
-<li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li>
-<li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li>
-<li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li>
-<li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li>
-<li>Uuid - String - 是否必填：否 - 主机UUID</li>
-<li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li>
-<li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li>
-<li>ID - String - 是否必填：否 - 事件ID(支持多个)</li>
-<li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li>
-<li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li>
+   * <p>过滤条件。</p><li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li><li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li><li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li><li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li><li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li><li>Uuid - String - 是否必填：否 - 主机UUID</li><li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li><li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li><li>ID - String - 是否必填：否 - 事件ID(支持多个)</li><li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li><li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li>
    */
   Filters?: Array<Filter>
   /**
-   * 排序方式：根据请求次数排序：asc-升序/desc-降序
+   * <p>排序方式：根据请求次数排序：asc-升序/desc-降序</p>
    */
   Order?: string
   /**
-   * 排序字段：CreateTime-发生时间
+   * <p>排序字段：CreateTime-发生时间</p>
    */
   By?: string
 }
@@ -8507,11 +8496,11 @@ export interface DescribeAssetRecentMachineInfoRequest {
  */
 export interface CheckBashRuleParamsResponse {
   /**
-   * 0=校验通过  1=规则名称校验不通过 2=正则表达式校验不通过
+   * <p>0=校验通过  1=规则名称校验不通过 2=正则表达式校验不通过</p>
    */
   ErrCode?: number
   /**
-   * 校验信息
+   * <p>校验信息</p>
    */
   ErrMsg?: string
   /**
@@ -9169,7 +9158,7 @@ export interface DescribeAssetSystemPackageListResponse {
  */
 export interface DescribeRaspEventDetailTCSSResponse {
   /**
-   * 应用防护事件详情
+   * <p>应用防护事件详情</p>
    */
   Data?: RaspEventDetail
   /**
@@ -10578,11 +10567,11 @@ export interface BaselineDetectParam {
  */
 export interface DescribeBashEventsResponse {
   /**
-   * 总条数
+   * <p>总条数</p>
    */
   TotalCount?: number
   /**
-   * 高危命令事件列表
+   * <p>高危命令事件列表</p>
    */
   List?: Array<BashEvent>
   /**
@@ -10716,32 +10705,23 @@ export interface DescribeTrialReportResponse {
  */
 export interface DescribeBashEventsRequest {
   /**
-   * 返回数量，默认为10，最大值为100。
+   * <p>返回数量，默认为10，最大值为100。</p>
    */
   Limit?: number
   /**
-   * 过滤条件。
-<li>HostName - String - 是否必填：否 - 主机名</li>
-<li>Hostip - String - 是否必填：否 - 主机内网IP</li>
-<li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li>
-<li>RuleName - String - 是否必填：否 - 策略名称</li>
-<li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li>
-<li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li>
-<li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li>
-<li>StartTime - String - 是否必填：否 - 开始时间</li>
-<li>EndTime - String - 是否必填：否 - 结束时间</li>
+   * <p>过滤条件。</p><li>HostName - String - 是否必填：否 - 主机名</li><li>Hostip - String - 是否必填：否 - 主机内网IP</li><li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li><li>RuleName - String - 是否必填：否 - 策略名称</li><li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li><li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li><li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li><li>StartTime - String - 是否必填：否 - 开始时间</li><li>EndTime - String - 是否必填：否 - 结束时间</li>
    */
   Filters?: Array<Filter>
   /**
-   * 偏移量，默认为0。
+   * <p>偏移量，默认为0。</p>
    */
   Offset?: number
   /**
-   * 排序方式：根据请求次数排序：asc-升序/desc-降序
+   * <p>排序方式：根据请求次数排序：asc-升序/desc-降序</p>
    */
   Order?: string
   /**
-   * 排序字段：CreateTime-发生时间。ModifyTime-处理时间
+   * <p>排序字段：CreateTime-发生时间。ModifyTime-处理时间</p>
    */
   By?: string
 }
@@ -11911,7 +11891,7 @@ export interface DescribeRansomDefenseMachineStrategyInfoResponse {
  */
 export interface DescribeReverseShellEventInfoResponse {
   /**
-   * 反弹shell详情信息
+   * <p>反弹shell详情信息</p>
    */
   ReverseShellEventInfo?: ReverseShellEventInfo
   /**
@@ -19194,7 +19174,7 @@ export interface ExportSecurityTrendsResponse {
  */
 export interface DescribeReverseShellEventInfoRequest {
   /**
-   * 事件id
+   * <p>事件id</p>
    */
   Id: number
 }
@@ -20180,37 +20160,35 @@ export interface ExportAssetInitServiceListResponse {
  */
 export interface ModifyFileTamperRuleRequest {
   /**
-   * 规则名称
+   * <p>规则名称</p>
    */
   Name: string
   /**
-   * 规则内容
+   * <p>规则内容</p>
    */
   Rules: Array<FileTamperRule>
   /**
-   * 是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空
+   * <p>是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空</p>
    */
   IsGlobal: number
   /**
-   * 启用状态 0: 启用 1: 已关闭
+   * <p>启用状态 0: 启用 1: 已关闭</p>
    */
   Status: number
   /**
-   * 规则id  不填或者0表示新增
+   * <p>规则id  不填或者0表示新增</p>
    */
   Id?: number
   /**
-   * 影响的主机uuid集合
+   * <p>影响的主机uuid集合</p>
    */
   Uuids?: Array<string>
   /**
-   * 风险等级 0：无， 1: 高危， 2:中危， 3: 低危
+   * <p>风险等级 0：无， 1: 高危， 2:中危， 3: 低危</p>
    */
   Level?: number
   /**
-   * 加白处理类型
-<li>cur 仅对当前加白</li>
-<li>all 所有符合条件加白</li>
+   * <p>加白处理类型</p><li>cur 仅对当前加白</li><li>all 所有符合条件加白</li>
    */
   AddWhiteType?: string
 }
@@ -25611,11 +25589,11 @@ export interface DescribePrivilegeRulesResponse {
  */
 export interface DescribeReverseShellEventsResponse {
   /**
-   * 列表内容
+   * <p>列表内容</p>
    */
   List?: Array<ReverseShell>
   /**
-   * 总条数
+   * <p>总条数</p>
    */
   TotalCount?: number
   /**
@@ -26512,7 +26490,7 @@ export interface CreateBaselineStrategyResponse {
  */
 export interface DescribeRaspEventDetailTCSSRequest {
   /**
-   * 漏洞事件id
+   * <p>漏洞事件id</p>
    */
   Id?: number
 }

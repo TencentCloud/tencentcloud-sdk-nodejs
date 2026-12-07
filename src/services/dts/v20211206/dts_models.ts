@@ -127,7 +127,7 @@ export interface SubscribeInfo {
    */
   InstanceStatus?: string
   /**
-   * <p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining, 按量转包年包月中 post2PrePayIng</p>
+   * <p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
    */
   Status?: string
   /**
@@ -196,6 +196,41 @@ export interface SubscribeInfo {
    * <p>新版订阅消费端路由阶段</p>
    */
   ConsumerRoutePhase?: string
+  /**
+   * <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SrcShardCount?: number
+  /**
+   * <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BilledShardCount?: number
+  /**
+   * <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NextBilledShardCount?: number
+  /**
+   * <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NextBilledShardTime?: string
+  /**
+   * <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PurchaseMode?: string
+  /**
+   * <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PendingPaymentExpireTime?: string
+  /**
+   * <p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  HasUnpaidOrder?: boolean
 }
 
 /**
@@ -447,6 +482,44 @@ export interface PartitionAssignment {
 }
 
 /**
+ * 每个检查步骤里的具体检查项
+ */
+export interface DetailCheckItem {
+  /**
+   * 检查项的名称，如：源实例权限检查
+   */
+  CheckItemName?: string
+  /**
+   * 检查项详细内容
+   */
+  Description?: string
+  /**
+   * pass(通过)，failed(失败), warning(校验有警告，但仍通过)
+   */
+  CheckResult?: string
+  /**
+   * 检查项失败原因
+   */
+  FailureReason?: string
+  /**
+   * 解决方案
+   */
+  Solution?: string
+  /**
+   * 运行报错日志
+   */
+  ErrorLog?: Array<string>
+  /**
+   * 详细帮助的文档链接
+   */
+  HelpDoc?: Array<string>
+  /**
+   * 跳过风险文案
+   */
+  SkipInfo?: string
+}
+
+/**
  * mongodb行校验不一致详细信息
  */
 export interface RowsCountDifference {
@@ -523,6 +596,24 @@ export interface ResizeSyncJobResponse {
  * StopMigrateJob返回参数结构体
  */
 export interface StopMigrateJobResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DescribeMigrateAccountList返回参数结构体
+ */
+export interface DescribeMigrateAccountListResponse {
+  /**
+   * <p>账号数量</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>账号详情</p>
+   */
+  Items?: Array<SourceAccountItem>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -1036,6 +1127,14 @@ export interface DescribeSyncCompareDiffItemsResponse {
    */
   Items?: Array<DiffChunkItem>
   /**
+   * <p>完整不一致详情下载URL，仅前端下载使用。</p>
+   */
+  DownloadUrl?: string
+  /**
+   * <p>完整不一致行数</p>
+   */
+  FullCount?: number
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -1340,11 +1439,11 @@ export interface SyncJobInfo {
    */
   ExpectRunTime?: string
   /**
-   * <p>支持的所有操作</p>
+   * <p>支持的所有操作，待支付任务可返回PayEvent（去支付）</p>
    */
   AllActions?: Array<string>
   /**
-   * <p>当前状态能进行的操作</p>
+   * <p>当前状态能进行的操作，待支付任务可返回PayEvent（去支付）</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Actions?: Array<string>
@@ -1421,7 +1520,7 @@ export interface SyncJobInfo {
    */
   StartTime?: string
   /**
-   * <p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、Unknown(未知)</p>
+   * <p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、SwappingDirection(调反中)、Unknown(未知)</p>
    */
   Status?: string
   /**
@@ -1437,7 +1536,7 @@ export interface SyncJobInfo {
    */
   Detail?: SyncDetailInfo
   /**
-   * <p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)</p>
+   * <p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)、PendingPayment(待支付)</p>
    */
   TradeStatus?: string
   /**
@@ -1464,6 +1563,57 @@ export interface SyncJobInfo {
    * <p>全量导出可重入标识：enum::&quot;yes&quot;/&quot;no&quot;。yes表示当前任务可重入、no表示当前任务处于全量导出且不可重入阶段；如果在该值为no时重启任务导出流程不支持断点续传</p>
    */
   DumperResumeCtrl?: string
+  /**
+   * <p>同步拓扑。单向同步任务不返回该字段。</p><p>枚举值：</p><ul><li>oneWay： 单向同步</li><li>twoWay： 双向同步</li></ul>
+   */
+  SyncTopology?: string
+  /**
+   * <p>任务组id，组内正向、反向链路共用同一个值。单向同步任务不返回该字段</p>
+   */
+  GroupId?: string
+  /**
+   * <p>任务组内各链路的信息，仅双向同步任务的组记录返回该字段</p>
+   */
+  GroupMembers?: Array<SyncJobInfo>
+  /**
+   * <p>链路在任务组内的角色，仅GroupMembers内的成员记录返回该字段。</p><p>枚举值：</p><ul><li>forward： 正向链路</li><li>reverse： 反向链路</li></ul>
+   */
+  GroupMemberType?: string
+  /**
+   * <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SrcShardCount?: number
+  /**
+   * <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BilledShardCount?: number
+  /**
+   * <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NextBilledShardCount?: number
+  /**
+   * <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NextBilledShardTime?: string
+  /**
+   * <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PurchaseMode?: string
+  /**
+   * <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PendingPaymentExpireTime?: string
+  /**
+   * <p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  HasUnpaidOrder?: boolean
 }
 
 /**
@@ -1590,7 +1740,7 @@ export interface CreateMigrationServiceRequest {
   /**
    * <p>实例规格，包括：small、medium、large、xlarge、2xlarge。当前未计费链路仅支持medium字段值。不同规格类型参考<a href="https://cloud.tencent.com/document/product/571/18736">计费概述</a></p>
    */
-  InstanceClass: string
+  InstanceClass?: string
   /**
    * <p>购买数量，范围为[1,15]，默认为1</p>
    */
@@ -1603,44 +1753,29 @@ export interface CreateMigrationServiceRequest {
    * <p>标签信息</p>
    */
   Tags?: Array<TagItem>
+  /**
+   * <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的迁移任务并返回任务id，规格、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+   */
+  PurchaseMode?: string
+  /**
+   * <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+   */
+  SrcShardCount?: number
 }
 
 /**
- * 每个检查步骤里的具体检查项
+ * 不一致的表的校验结果
  */
-export interface DetailCheckItem {
+export interface CompareTableInfo {
   /**
-   * 检查项的名称，如：源实例权限检查
+   * 不一致表的数量
    */
-  CheckItemName?: string
+  TotalCount?: number
   /**
-   * 检查项详细内容
+   * 不一致的表的校验结果详情
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  Description?: string
-  /**
-   * pass(通过)，failed(失败), warning(校验有警告，但仍通过)
-   */
-  CheckResult?: string
-  /**
-   * 检查项失败原因
-   */
-  FailureReason?: string
-  /**
-   * 解决方案
-   */
-  Solution?: string
-  /**
-   * 运行报错日志
-   */
-  ErrorLog?: Array<string>
-  /**
-   * 详细帮助的文档链接
-   */
-  HelpDoc?: Array<string>
-  /**
-   * 跳过风险文案
-   */
-  SkipInfo?: string
+  Items?: Array<CompareTableResult>
 }
 
 /**
@@ -2040,7 +2175,7 @@ export interface DescribeSubscribeDetailResponse {
    */
   InstanceStatus?: string
   /**
-   * <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng</p>
+   * <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
    */
   Status?: string
   /**
@@ -2149,6 +2284,41 @@ export interface DescribeSubscribeDetailResponse {
    */
   InstanceClass?: string
   /**
+   * <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SrcShardCount?: number
+  /**
+   * <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BilledShardCount?: number
+  /**
+   * <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NextBilledShardCount?: number
+  /**
+   * <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NextBilledShardTime?: string
+  /**
+   * <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PurchaseMode?: string
+  /**
+   * <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PendingPaymentExpireTime?: string
+  /**
+   * <p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  HasUnpaidOrder?: boolean
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -2181,7 +2351,7 @@ export interface TradeInfo {
    */
   InstanceClass?: string
   /**
-   * <p>计费任务状态， normal(计费或待计费)、resizing(变配中)、reversing(冲正中，比较短暂的状态)、isolating(隔离中，比较短暂的状态)、isolated(已隔离)、offlining(下线中)、offlined(已下线)、notBilled(未计费)</p>
+   * <p>计费任务状态， normal(计费或待计费)、resizing(变配中)、reversing(冲正中，比较短暂的状态)、isolating(隔离中，比较短暂的状态)、isolated(已隔离)、offlining(下线中)、offlined(已下线)、notBilled(未计费)、pendingPayment(待支付)</p>
    */
   TradeStatus?: string
   /**
@@ -2443,6 +2613,10 @@ export interface MigrateOption {
    * <p>跳过报错的DDL策略</p>
    */
   SkipDdlOnError?: SkipDdlOnError
+  /**
+   * <p>账号列表</p>
+   */
+  AccountList?: Array<AccountOption>
 }
 
 /**
@@ -2478,6 +2652,14 @@ export interface DescribeCompareDiffItemsResponse {
    */
   TotalCount?: number
   /**
+   * <p>完整不一致行数</p>
+   */
+  FullCount?: number
+  /**
+   * <p>完整不一致详情下载URL，仅前端下载使用。</p>
+   */
+  DownloadUrl?: string
+  /**
    * <p>查询结果详情</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
@@ -2507,32 +2689,32 @@ export interface CreateSubscribeResponse {
  */
 export interface CompareOptions {
   /**
-   * 对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck
+   * <p>对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck</p>
    */
   Method?: string
   /**
-   * 抽样比例;范围0,100。默认为100
+   * <p>抽样比例;范围0,100。默认为100</p>
    */
   SampleRate?: number
   /**
-   * 线程数，取值1-8，默认为1
+   * <p>线程数，取值1-8，默认为1</p>
    */
   ThreadCount?: number
   /**
-   * 对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。
+   * <p>对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。</p>
    */
   Type?: string
   /**
-   * 校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持) 
+   * <p>校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持)</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   CompareMode?: Array<string>
   /**
-   * 复检次数
+   * <p>复检次数</p>
    */
   ReCheckTime?: number
   /**
-   * 复检时间间隔，单位为分钟，取值 1-60
+   * <p>复检时间间隔，单位为分钟，取值 1-60</p>
    */
   ReCheckInterval?: number
 }
@@ -2632,27 +2814,27 @@ export interface DestroyMigrateJobResponse {
  */
 export interface ProcessProgress {
   /**
-   * 步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等
+   * <p>步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等</p>
    */
   Status?: string
   /**
-   * 进度信息
+   * <p>进度信息</p>
    */
   Percent?: number
   /**
-   * 总的步骤数
+   * <p>总的步骤数</p>
    */
   StepAll?: number
   /**
-   * 当前进行的步骤
+   * <p>当前进行的步骤</p>
    */
   StepNow?: number
   /**
-   * 当前步骤输出提示信息
+   * <p>当前步骤输出提示信息</p>
    */
   Message?: string
   /**
-   * 步骤信息
+   * <p>步骤信息</p>
    */
   Steps?: Array<StepDetailInfo>
 }
@@ -3320,7 +3502,7 @@ export interface CompareObjectItem {
  */
 export interface ConfigureSyncJobRequest {
   /**
-   * <p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。</p>
+   * <p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。双向同步任务须传主任务id。</p>
    */
   JobId: string
   /**
@@ -3336,7 +3518,7 @@ export interface ConfigureSyncJobRequest {
    */
   Objects: Objects
   /**
-   * <p>同步任务名称</p>
+   * <p>同步任务名称，长度限制为[1,128]</p>
    */
   JobName?: string
   /**
@@ -3384,9 +3566,17 @@ export interface ConfigureSyncJobRequest {
    */
   Options?: Options
   /**
+   * <p>反向链路的同步选项，仅SyncTopology为twoWay时有效。其中仅ConflictHandleType、ConflictHandleOption对反向链路生效，InitType需不传或传None(仅增量)，其余字段传入无效、由后端按正向配置自动生成。其他入参均作用于正向链路。</p>
+   */
+  ReverseOptions?: Options
+  /**
    * <p>自动重试的时间段、可设置5至720分钟、0表示不重试</p>
    */
   AutoRetryTimeRangeMinutes?: number
+  /**
+   * <p>同步拓扑，须与任务创建时的拓扑一致，否则报错。不传视为oneWay。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>
+   */
+  SyncTopology?: string
 }
 
 /**
@@ -3616,17 +3806,29 @@ export interface StopMigrateJobRequest {
 }
 
 /**
- * DDL/DML 过滤规则
+ * 账号详情
  */
-export interface OpFilter {
+export interface AccountOption {
   /**
-   * DML 白名单
+   * <p>源端账号</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  OpTypes?: Array<string>
+  SrcAccount?: string
   /**
-   * DDL 白名单
+   * <p>源端账号对应的权限</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  DdlOptions?: Array<DdlOption>
+  SrcGrants?: string
+  /**
+   * <p>目标端账号</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DstAccount?: string
+  /**
+   * <p>目标端账号对应的权限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DstGrants?: string
 }
 
 /**
@@ -3645,11 +3847,21 @@ export interface RecoverSyncJobRequest {
  */
 export interface SubscribeCheckStepTip {
   /**
-   * 错误或告警的详细信息
+   * <p>错误码</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Code?: string
+  /**
+   * <p>错误或告警的详细信息</p>
    */
   Message?: string
   /**
-   * 帮助文档
+   * <p>解决方式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Solution?: string
+  /**
+   * <p>帮助文档</p>
    */
   HelpDoc?: string
 }
@@ -3826,6 +4038,31 @@ export interface JobItem {
    * <p>全量导出可重入标识：enum::&quot;yes&quot;/&quot;no&quot;。yes表示当前任务可重入、no表示当前任务处于全量导出且不可重入阶段；如果在该值为no时重启任务导出流程不支持断点续传</p>
    */
   DumperResumeCtrl?: string
+  /**
+   * <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SrcShardCount?: number
+  /**
+   * <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BilledShardCount?: number
+  /**
+   * <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PurchaseMode?: string
+  /**
+   * <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PendingPaymentExpireTime?: string
+  /**
+   * <p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  HasUnpaidOrder?: boolean
 }
 
 /**
@@ -3855,6 +4092,20 @@ export interface ModifiedSubscribeObject {
    * 订阅数据库中表(或集合)的名称。如果 ObjectsType 为 1，那么此字段为必填，且不为空；
    */
   TableNames?: Array<string>
+}
+
+/**
+ * 账号信息
+ */
+export interface SourceAccountItem {
+  /**
+   * <p>账号</p>
+   */
+  Account?: string
+  /**
+   * <p>权限</p>
+   */
+  Grants?: string
 }
 
 /**
@@ -4030,6 +4281,10 @@ export interface SyncDetailInfo {
    * <p>任务的错误和解决方案信息</p>
    */
   ErrInfo?: ErrInfo
+  /**
+   * <p>不能发起调反操作的原因，仅双向同步任务的组记录在不可调反时返回</p>
+   */
+  CauseOfSwapDisable?: string
 }
 
 /**
@@ -4324,18 +4579,25 @@ export interface PauseSyncJobResponse {
 }
 
 /**
- * 不一致的表的校验结果
+ * DescribeMigrateAccountList请求参数结构体
  */
-export interface CompareTableInfo {
+export interface DescribeMigrateAccountListRequest {
   /**
-   * 不一致表的数量
+   * <p>任务ID</p>
    */
-  TotalCount?: number
+  JobId: string
   /**
-   * 不一致的表的校验结果详情
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>账号</p>
    */
-  Items?: Array<CompareTableResult>
+  Account?: string
+  /**
+   * <p>分页</p>
+   */
+  Limit?: number
+  /**
+   * <p>页大小</p>
+   */
+  Offset?: number
 }
 
 /**
@@ -4800,7 +5062,7 @@ export interface DescribeCompareDiffItemsRequest {
  */
 export interface CreateSyncJobResponse {
   /**
-   * 同步任务ids
+   * <p>同步任务ids</p>
    */
   JobIds?: Array<string>
   /**
@@ -4853,6 +5115,20 @@ export interface RateLimit {
    * <p>增量导入BPS限制，单位MB/s，MongoDB专用。上限120</p>
    */
   SinkerBps?: number
+}
+
+/**
+ * DDL/DML 过滤规则
+ */
+export interface OpFilter {
+  /**
+   * DML 白名单
+   */
+  OpTypes?: Array<string>
+  /**
+   * DDL 白名单
+   */
+  DdlOptions?: Array<DdlOption>
 }
 
 /**
@@ -5129,6 +5405,31 @@ export interface DescribeMigrationDetailResponse {
    */
   RateLimitOption?: RateLimitOption
   /**
+   * <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SrcShardCount?: number
+  /**
+   * <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BilledShardCount?: number
+  /**
+   * <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PurchaseMode?: string
+  /**
+   * <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PendingPaymentExpireTime?: string
+  /**
+   * <p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  HasUnpaidOrder?: boolean
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -5200,7 +5501,7 @@ export interface CreateSubscribeRequest {
   /**
    * <p>付费方式，枚举值：0-包年包月，1-按量计费</p>
    */
-  PayType: number
+  PayType?: number
   /**
    * <p>购买时长。当 payType 为包年包月时，该项需要填，单位为月，最小值为 1，最大值为 120。不填默认1</p>
    */
@@ -5218,7 +5519,7 @@ export interface CreateSubscribeRequest {
    */
   Tags?: Array<TagItem>
   /**
-   * <p>任务名，自定义</p>
+   * <p>任务名，自定义，长度限制为[1,128]</p>
    */
   Name?: string
   /**
@@ -5229,6 +5530,14 @@ export interface CreateSubscribeRequest {
    * <p>订阅实例规格，当前仅支持small、medium、large</p>
    */
   InstanceClass?: string
+  /**
+   * <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的订阅任务并返回任务id，付费模式、时长、标签等在确认购买时再指定，仅SubscribeVersion为kafkaPro时支持。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+   */
+  PurchaseMode?: string
+  /**
+   * <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+   */
+  SrcShardCount?: number
 }
 
 /**
@@ -5534,7 +5843,7 @@ export interface Endpoint {
    */
   Role?: string
   /**
-   * <p>数据库内核类型，tdsql中用于区分不同内核：percona,mariadb,mysql。注意TDSQL-C MySQL、TDSQL PostgreSQL无需填写此项值。</p>
+   * <p>数据库内核类型，tdsql中用于区分不同内核：percona,mariadb,mysql。注意TDSQL-C MySQL、TDSQL PostgreSQL无需填写此项值。<br>特别强调，通过API调用创建配置任务时，对于tdsql需要根据所选的内核版本选择对应的内核类型，mariadb、percona、mysql，对应mariadb10.1，percona 5.7，mysql 8.0</p>
    */
   DbKernel?: string
   /**
@@ -5832,57 +6141,69 @@ export interface StepDetailInfo {
  */
 export interface CreateSyncJobRequest {
   /**
-   * 付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)
-   */
-  PayMode: string
-  /**
-   * 源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版)等。
+   * <p>源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>
    */
   SrcDatabaseType: string
   /**
-   * 源端数据库所在地域,如ap-guangzhou
+   * <p>源端数据库所在地域,如ap-guangzhou</p>
    */
   SrcRegion: string
   /**
-   * 目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版)等。
+   * <p>目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>
    */
   DstDatabaseType: string
   /**
-   * 目标端数据库所在地域,如ap-guangzhou
+   * <p>目标端数据库所在地域,如ap-guangzhou</p>
    */
   DstRegion: string
   /**
-   * 同步任务规格，Standard:标准版，目前仅支持Standard规格。
+   * <p>付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)</p>
+   */
+  PayMode?: string
+  /**
+   * <p>同步任务规格，Standard:标准版，目前仅支持Standard规格。</p>
    */
   Specification?: string
   /**
-   * 购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]
+   * <p>购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]</p>
    */
   TimeSpan?: number
   /**
-   * 标签信息
+   * <p>标签信息</p>
    */
   Tags?: Array<TagItem>
   /**
-   * 一次购买的同步任务数量，取值范围为[1, 10]，默认为1
+   * <p>一次购买的同步任务数量，取值范围为[1, 10]，默认为1</p>
    */
   Count?: number
   /**
-   * 自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）
+   * <p>自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）</p>
    */
   AutoRenew?: number
   /**
-   * 同步链路规格，如micro,small,medium,large，默认为medium
+   * <p>同步链路规格，如micro,small,medium,large，默认为medium</p>
    */
   InstanceClass?: string
   /**
-   * 同步任务名称
+   * <p>同步任务名称，长度限制为[1,128]</p>
    */
   JobName?: string
   /**
-   * 创建类似任务的现有任务Id
+   * <p>同步拓扑，取值为twoWay时Count须为2，创建正向、反向两条链路，JobIds返回2个id，配置任务时传主任务id。仅支持mysql、cynosdbmysql两两组合的同地域链路。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>
+   */
+  SyncTopology?: string
+  /**
+   * <p>创建类似任务的现有任务Id</p>
    */
   ExistedJobId?: string
+  /**
+   * <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的同步任务并返回任务id，规格、付费模式、时长、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+   */
+  PurchaseMode?: string
+  /**
+   * <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+   */
+  SrcShardCount?: number
 }
 
 /**
@@ -6191,6 +6512,10 @@ export interface CompareDetailInfo {
    * <p>增量阶段表的校验进度</p>
    */
   IncDifference?: CompareTableInfo
+  /**
+   * <p>增量阶段同步中表的信息</p>
+   */
+  InFlight?: CompareTableInfo
 }
 
 /**
@@ -6226,7 +6551,7 @@ export interface DescribeSubscribeJobsRequest {
    */
   Product?: string
   /**
-   * <p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining，按量转包年包月中 post2PrePayIng</p>
+   * <p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining，按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
    */
   Status?: Array<string>
   /**

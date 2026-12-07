@@ -46,6 +46,48 @@ export interface DescribeCloudAppCosInfoRequest {
 }
 
 /**
+ * DescribePlatformHTTPServiceCachePurgeTask请求参数结构体
+ */
+export interface DescribePlatformHTTPServiceCachePurgeTaskRequest {
+  /**
+   * <p>平台id</p>
+   */
+  PlatformId: string
+  /**
+   * <p>HTTPService域名</p>
+   */
+  Domain: string
+  /**
+   * <p>缓存类型</p><p>枚举值：</p><ul><li>EO： EO缓存</li><li>CDN： CDN缓存</li></ul><p>默认值：EO</p>
+   */
+  CacheType?: string
+  /**
+   * <p>任务id，PurgeHTTPServiceCache返回的TaskId，可选</p>
+   */
+  TaskId?: string
+  /**
+   * <p>按刷新类型过滤</p><p>枚举值：</p><ul><li>PURGE_URL： URL 刷新</li><li>PURGE_PREFIX： 目录刷新</li><li>PURGE_HOST： Hostname 刷新</li></ul>
+   */
+  PurgeType?: string
+  /**
+   * <p>查询开始时间，TaskId为空时，默认开始时间是7天前</p><p>参数格式：格式 YYYY-MM-DDTHH:mm:ss±HH:mmZ，时区为 UTC+0</p>
+   */
+  StartTime?: string
+  /**
+   * <p>查询结束时间，TaskId为空时，默认结束时间是当前</p><p>参数格式：格式 YYYY-MM-DDTHH:mm:ss±HH:mmZ，时区为 UTC+0</p>
+   */
+  EndTime?: string
+  /**
+   * <p>分页偏移量。默认 0</p>
+   */
+  Offset?: number
+  /**
+   * <p>分页限制。默认20，最大值1000</p>
+   */
+  Limit?: number
+}
+
+/**
  * DeleteProvider返回参数结构体
  */
 export interface DeleteProviderResponse {
@@ -2082,6 +2124,32 @@ export interface ModifyUserResp {
 }
 
 /**
+ * PurgePlatformHTTPServiceCache请求参数结构体
+ */
+export interface PurgePlatformHTTPServiceCacheRequest {
+  /**
+   * <p>平台id</p>
+   */
+  PlatformId: string
+  /**
+   * <p>HTTPService域名</p>
+   */
+  Domain: string
+  /**
+   * <p>Targets</p><p>参数格式：Targets 刷新目标列表，语义随 PurgeType 变化</p><p>入参限制：单次请求最多传 20 个 Target，单条 URL/prefix/host 最长 2048</p>
+   */
+  Targets: Array<string>
+  /**
+   * <p>需要刷新的缓存类型：CDN 或 EO</p><p>枚举值：</p><ul><li>EO： EO缓存</li><li>CDN： CDN缓存</li></ul><p>默认值：EO</p>
+   */
+  CacheType?: string
+  /**
+   * <p>PurgeType 刷新方式（purge 粒度），TCBCDN仅支持purge_url</p><p>枚举值：</p><ul><li>PURGE_URL： URL 列表（需含协议，如 https://a.com/b.jpg）</li><li>PURGE_PREFIX： URL 前缀列表（需含协议，如 https://a.com/dir/），仅EO支持</li><li>PURGE_HOST： Hostname 列表（可为 host 或 http(s)://host），仅EO支持</li></ul><p>默认值：PURGE_URL</p>
+   */
+  PurgeType?: string
+}
+
+/**
  * DescribeTable请求参数结构体
  */
 export interface DescribeTableRequest {
@@ -2697,11 +2765,11 @@ export interface ModifyEnvPlanRequest {
  */
 export interface HTTPServiceRuleCondition {
   /**
-   * <p>Target 匹配对象</p><p>枚举值：</p><ul><li>url_path： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>file_extension： 请求文件扩展名（EO 从 path 中解析），例：jpg</li><li>full_uri： 完整 URI（路径 + 查询串），例：/download?type=hd</li></ul>
+   * <p>Target 匹配对象</p><p>枚举值：</p><ul><li>URL_PATH： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>FILE_EXTENSION： 请求文件扩展名（EO 从 path 中解析），例：jpg</li><li>FULL_URI： 完整 URI（路径 + 查询串），例：/download?type=hd</li></ul>
    */
   Target?: string
   /**
-   * <p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>prefix：  前缀匹配</li><li>suffix： 后缀匹配</li><li>contains： 包含匹配</li><li>exact： 精确匹配</li></ul>
+   * <p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>PREFIX：  前缀匹配</li><li>SUFFIX： 后缀匹配</li><li>CONTAINS： 包含匹配</li><li>EXACT： 精确匹配</li></ul>
    */
   MatchType?: string
   /**
@@ -3570,6 +3638,36 @@ export interface DescribeResourcePermissionResult {
 }
 
 /**
+ * HTTPServiceSecurityRule 安全规则条目
+ */
+export interface HTTPServiceSecurityRule {
+  /**
+   * <p>前端自定义描述，最多 128 字节</p>
+   */
+  Description?: string
+  /**
+   * <p>规则开关：nil/true 启用，false 禁用</p>
+   */
+  Enable?: boolean
+  /**
+   * <p>规则类型</p><p>枚举值：</p><ul><li>BASIC： 基础防护</li><li>PRECISE： 精确匹配防护</li></ul><p>默认值：BASIC</p>
+   */
+  RuleType?: string
+  /**
+   * <p>处置动作</p><p>枚举值：</p><ul><li>DENY： 拦截</li><li>OBSERVE： 观察</li><li>ALLOW： 放行</li></ul><p>默认值：DENY</p>
+   */
+  Action?: string
+  /**
+   * <p>规则优先级，仅 PRECISE 支持 Priority，数值越小优先级越高；同优先级按动作顺序 OBSERVE&gt;ALLOW&gt;DENY</p><p>取值范围：[0, 100]</p><p>默认值：0</p>
+   */
+  Priority?: number
+  /**
+   * <p>基础防护与精确匹配统一条件结构；BASIC 仅允许 1 条，PRECISE 最多 20 条</p>
+   */
+  Conditions?: Array<HTTPServiceSecurityRuleCondition>
+}
+
+/**
  * ResetPGAccountPassword返回参数结构体
  */
 export interface ResetPGAccountPasswordResponse {
@@ -3658,11 +3756,11 @@ export interface DescribeBillingInfoRequest {
  */
 export interface HTTPServiceRouteQPSPolicy {
   /**
-   * QPS值，每秒请求次数
+   * <p>总QPS限制，0 或者-1 表示不限制</p><p>取值范围：[100, 100000]</p><p>默认值：0</p>
    */
   QPSTotal?: number
   /**
-   * 客户端限频配置
+   * <p>客户端限频配置</p>
    */
   QPSPerClient?: HTTPServiceQPSPerClient
 }
@@ -6162,6 +6260,18 @@ export interface ListPGUserMigrationsResponse {
 }
 
 /**
+ * HTTPServiceSecuritySet 安全防控配置（域名维度）。
+承载三类安全能力：RefererControl 防盗链 / IPControl IP 黑白名单 / UAControl UA 过滤。
+仅支持自定义域名；Rules 按数组顺序为优先级顺序，Rules[n-1] 优先级最高（命中即短路后续规则）。
+ */
+export interface HTTPServiceSecuritySet {
+  /**
+   * <p>安全规则列表</p><p>入参限制：基础最多 50 条，精确最多 5 条</p>
+   */
+  Rules?: Array<HTTPServiceSecurityRule>
+}
+
+/**
  * CreatePlatformHTTPServiceRoute请求参数结构体
  */
 export interface CreatePlatformHTTPServiceRouteRequest {
@@ -6558,7 +6668,7 @@ export interface HTTPServiceQPSPerClient {
    */
   LimitBy?: string
   /**
-   * <p>限制QPS值，每秒请求次数</p>
+   * <p>客户端限频值，0或者-1不限制</p><p>取值范围：[0, 30]</p>
    */
   LimitValue?: number
 }
@@ -8158,6 +8268,24 @@ export interface EmailSmtpConfig {
 }
 
 /**
+ * PurgePlatformHTTPServiceCache返回参数结构体
+ */
+export interface PurgePlatformHTTPServiceCacheResponse {
+  /**
+   * <p>需要刷新的缓存类型：TCBCDN 或 EO</p><p>枚举值：</p><ul><li>EO： EO缓存</li><li>CDN： CDN缓存</li></ul>
+   */
+  CacheType?: string
+  /**
+   * <p>刷新任务ID</p>
+   */
+  TaskId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * HTTP访问服务路由添加header
  */
 export interface HTTPServiceHeaderToAdd {
@@ -8505,21 +8633,25 @@ export interface DescribeEnvAccountCircleRequest {
 }
 
 /**
- * ModifyPlatformHTTPServiceRoute请求参数结构体
+ * DescribePlatformHTTPServiceCachePurgeTask返回参数结构体
  */
-export interface ModifyPlatformHTTPServiceRouteRequest {
+export interface DescribePlatformHTTPServiceCachePurgeTaskResponse {
   /**
-   * <p>平台id</p>
+   * <p>任务列表</p>
    */
-  PlatformId: string
+  Tasks?: Array<HTTPServiceCachePurgeTask>
   /**
-   * <p>域名路由信息</p>
+   * <p>域名总数，分页查询使用总数判断是否已经拉取到所有数据</p>
    */
-  Domain: HTTPServiceDomainParam
+  TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
- * HTTPService 路由扩展字段
+ * HTTPService 路由扩展字段，支持自定义headers、缓存配置、安全防护配置
  */
 export interface HTTPServiceExtension {
   /**
@@ -8530,6 +8662,10 @@ export interface HTTPServiceExtension {
    * <p>HTTPService 缓存配置，仅限自定义域名配置。包含Cache 节点缓存 / MaxAge 浏览器缓存 / CacheKey 自定义缓存键</p>
    */
   Cache?: HTTPServiceCacheSet
+  /**
+   * <p>安全防控配置，支持 RefererControl 防盗链、IPControl IP 黑白名单、UAControl UA 过滤三个模块</p>
+   */
+  Security?: HTTPServiceSecuritySet
 }
 
 /**
@@ -8778,6 +8914,28 @@ export interface DestroyEnvResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * HTTPService安全规则匹配条件（必填）
+ */
+export interface HTTPServiceSecurityRuleCondition {
+  /**
+   * <p>Target 匹配对象</p><p>枚举值：</p><ul><li>URL_PATH： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>FULL_URI： 完整 URI（路径 + 查询串），例：/download?type=hd</li><li>METHOD： 请求方法</li><li>HOST： 请求 Host</li><li>CLIENT_IP： 客户端 IP</li><li>REFERER： Referer 请求头，values规范：不需要 http(s):// 开头，填写形如 www.test.com</li><li>UA： User-Agent 请求头</li><li>HEADER： 自定义请求头</li></ul>
+   */
+  Target?: string
+  /**
+   * <p>Key 自定义请求头名称，仅 Target=HEADER 时必填</p>
+   */
+  Key?: string
+  /**
+   * <p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>EQ： 等于</li><li>NE： 不等于</li><li>WILDCARD_MATCH： 通配符匹配</li><li>WILDCARD_NOT_MATCH： 通配符不匹配</li><li>EMPTY： 为空</li><li>NOT_EMPTY： 不为空</li><li>EXISTS： 存在</li><li>NOT_EXISTS： 不存在</li></ul>
+   */
+  MatchType?: string
+  /**
+   * <p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：单项 1~1024 字节，最多 30 条</p>
+   */
+  Values?: Array<string>
 }
 
 /**
@@ -9733,6 +9891,20 @@ export interface DescribePlatformCreditsUsageDetailResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * ModifyPlatformHTTPServiceRoute请求参数结构体
+ */
+export interface ModifyPlatformHTTPServiceRouteRequest {
+  /**
+   * <p>平台id</p>
+   */
+  PlatformId: string
+  /**
+   * <p>域名路由信息</p>
+   */
+  Domain: HTTPServiceDomainParam
 }
 
 /**

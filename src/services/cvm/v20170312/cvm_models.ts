@@ -606,170 +606,25 @@ export interface ChcHost {
 }
 
 /**
- * 描述维修任务的相关信息
+ * ModifyInstancesVpcAttribute请求参数结构体
  */
-export interface RepairTaskInfo {
+export interface ModifyInstancesVpcAttributeRequest {
   /**
-   * 维修任务ID
+   * <p>待操作的实例ID数组。可通过 <a href="https://cloud.tencent.com/document/api/213/15728">DescribeInstances</a> 接口返回值中的<code>InstanceId</code>获取。</p>
    */
-  TaskId?: string
+  InstanceIds: Array<string>
   /**
-   * 实例ID
+   * <p>私有网络相关信息配置，通过该参数指定私有网络的ID，子网ID，私有网络ip等信息。<br><li>当指定私有网络ID和子网ID（子网必须在实例所在的可用区）与指定实例所在私有网络不一致时，会将实例迁移至指定的私有网络的子网下。</li><li>可通过<code>PrivateIpAddresses</code>指定私有网络子网IP，若需指定则所有已指定的实例均需要指定子网IP，此时<code>InstanceIds</code>与<code>PrivateIpAddresses</code>一一对应。</li><li>不指定<code>PrivateIpAddresses</code>时随机分配私有网络子网IP。</li></p>
    */
-  InstanceId?: string
+  VirtualPrivateCloud: VirtualPrivateCloud
   /**
-   * 实例名称
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>是否对运行中的实例选择强制关机。默认为true。</p>
    */
-  Alias?: string
+  ForceStop?: boolean
   /**
-   * 任务类型ID，与任务类型中文名的对应关系如下：
-
-- `101`：实例运行隐患
-- `102`：实例运行异常
-- `103`：实例硬盘异常
-- `104`：实例网络连接异常
-- `105`：实例运行预警
-- `106`：实例硬盘预警
-- `107`：实例维护升级
-
-各任务类型的具体含义，可参考 [维修任务分类](https://cloud.tencent.com/document/product/213/67789#.E7.BB.B4.E4.BF.AE.E4.BB.BB.E5.8A.A1.E5.88.86.E7.B1.BB)。
+   * <p>是否保留主机名。</p><p>默认值：true</p>
    */
-  TaskTypeId?: number
-  /**
-   * 任务类型中文名
-   */
-  TaskTypeName?: string
-  /**
-   * 任务状态ID，与任务状态中文名的对应关系如下：
-
-- `1`：待授权
-- `2`：处理中
-- `3`：已结束
-- `4`：已预约
-- `5`：已取消
-- `6`：已避免
-
-各任务状态的具体含义，可参考 [任务状态](https://cloud.tencent.com/document/product/213/67789#.E4.BB.BB.E5.8A.A1.E7.8A.B6.E6.80.81)。
-   */
-  TaskStatus?: number
-  /**
-   * 设备状态ID，与设备状态中文名的对应关系如下：
-
-- `1`：故障中
-- `2`：处理中
-- `3`：正常
-- `4`：已预约
-- `5`：已取消
-- `6`：已避免
-   */
-  DeviceStatus?: number
-  /**
-   * 操作状态ID，与操作状态中文名的对应关系如下：
-
-- `1`：未授权
-- `2`：已授权
-- `3`：已处理
-- `4`：已预约
-- `5`：已取消
-- `6`：已避免
-   */
-  OperateStatus?: number
-  /**
-   * 任务创建时间
-   */
-  CreateTime?: string
-  /**
-   * 任务授权时间
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  AuthTime?: string
-  /**
-   * 任务结束时间
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  EndTime?: string
-  /**
-   * 任务详情
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  TaskDetail?: string
-  /**
-   * 可用区
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Zone?: string
-  /**
-   * 地域
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Region?: string
-  /**
-   * 所在私有网络ID
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  VpcId?: string
-  /**
-   * 所在私有网络名称
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  VpcName?: string
-  /**
-   * 所在子网ID
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  SubnetId?: string
-  /**
-   * 所在子网名称
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  SubnetName?: string
-  /**
-   * 实例公网IP
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  WanIp?: string
-  /**
-   * 实例内网IP
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  LanIp?: string
-  /**
-   * 产品类型，支持取值：
-
-- `CVM`：云服务器
-- `CDH`：专用宿主机
-- `CPM2.0`：裸金属云服务器
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Product?: string
-  /**
-   * 任务子类型
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  TaskSubType?: string
-  /**
-   * 任务授权类型，当前`AuthType`和维修任务提供的授权选项的对应关系如下：
-
-- `"1"`：仅提供【在线迁移授权】
-- `"2"`：仅提供【停机授权】
-- `"3"`：仅提供【在线换盘授权】
-- `"4"`：提供【停机换盘授权】（默认）、【弃盘迁移授权】（可选）
-- `"5"`：提供【停机授权】（默认）、【弃盘迁移授权】（可选）
-- `"6"`：仅提供【在线维护授权】
-- `"7"`：提供【在线维护授权】（默认）、【停机授权】（可选）
-- `"8"`：仅提供【弃盘迁移授权】
-   */
-  AuthType?: number
-  /**
-   * 授权渠道，支持取值：
-
-- `Waiting_auth`：待授权
-- `Customer_auth`：客户操作授权
-- `System_mandatory_auth`：系统默认授权
-- `Pre_policy_auth`：预置策略授权
-   */
-  AuthSource?: string
+  ReserveHostName?: boolean
 }
 
 /**
@@ -1102,6 +957,16 @@ export interface AllocateHostsRequest {
    * 标签描述列表。通过指定该参数可以同时绑定标签到相应的资源实例。
    */
   TagSpecification?: Array<TagSpecification>
+}
+
+/**
+ * RemoveChcDeployVpc返回参数结构体
+ */
+export interface RemoveChcDeployVpcResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -1740,6 +1605,173 @@ export interface ModifyImageAttributeRequest {
 }
 
 /**
+ * 描述维修任务的相关信息
+ */
+export interface RepairTaskInfo {
+  /**
+   * 维修任务ID
+   */
+  TaskId?: string
+  /**
+   * 实例ID
+   */
+  InstanceId?: string
+  /**
+   * 实例名称
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Alias?: string
+  /**
+   * 任务类型ID，与任务类型中文名的对应关系如下：
+
+- `101`：实例运行隐患
+- `102`：实例运行异常
+- `103`：实例硬盘异常
+- `104`：实例网络连接异常
+- `105`：实例运行预警
+- `106`：实例硬盘预警
+- `107`：实例维护升级
+
+各任务类型的具体含义，可参考 [维修任务分类](https://cloud.tencent.com/document/product/213/67789#.E7.BB.B4.E4.BF.AE.E4.BB.BB.E5.8A.A1.E5.88.86.E7.B1.BB)。
+   */
+  TaskTypeId?: number
+  /**
+   * 任务类型中文名
+   */
+  TaskTypeName?: string
+  /**
+   * 任务状态ID，与任务状态中文名的对应关系如下：
+
+- `1`：待授权
+- `2`：处理中
+- `3`：已结束
+- `4`：已预约
+- `5`：已取消
+- `6`：已避免
+
+各任务状态的具体含义，可参考 [任务状态](https://cloud.tencent.com/document/product/213/67789#.E4.BB.BB.E5.8A.A1.E7.8A.B6.E6.80.81)。
+   */
+  TaskStatus?: number
+  /**
+   * 设备状态ID，与设备状态中文名的对应关系如下：
+
+- `1`：故障中
+- `2`：处理中
+- `3`：正常
+- `4`：已预约
+- `5`：已取消
+- `6`：已避免
+   */
+  DeviceStatus?: number
+  /**
+   * 操作状态ID，与操作状态中文名的对应关系如下：
+
+- `1`：未授权
+- `2`：已授权
+- `3`：已处理
+- `4`：已预约
+- `5`：已取消
+- `6`：已避免
+   */
+  OperateStatus?: number
+  /**
+   * 任务创建时间
+   */
+  CreateTime?: string
+  /**
+   * 任务授权时间
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AuthTime?: string
+  /**
+   * 任务结束时间
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EndTime?: string
+  /**
+   * 任务详情
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TaskDetail?: string
+  /**
+   * 可用区
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Zone?: string
+  /**
+   * 地域
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Region?: string
+  /**
+   * 所在私有网络ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  VpcId?: string
+  /**
+   * 所在私有网络名称
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  VpcName?: string
+  /**
+   * 所在子网ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SubnetId?: string
+  /**
+   * 所在子网名称
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SubnetName?: string
+  /**
+   * 实例公网IP
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  WanIp?: string
+  /**
+   * 实例内网IP
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LanIp?: string
+  /**
+   * 产品类型，支持取值：
+
+- `CVM`：云服务器
+- `CDH`：专用宿主机
+- `CPM2.0`：裸金属云服务器
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Product?: string
+  /**
+   * 任务子类型
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TaskSubType?: string
+  /**
+   * 任务授权类型，当前`AuthType`和维修任务提供的授权选项的对应关系如下：
+
+- `"1"`：仅提供【在线迁移授权】
+- `"2"`：仅提供【停机授权】
+- `"3"`：仅提供【在线换盘授权】
+- `"4"`：提供【停机换盘授权】（默认）、【弃盘迁移授权】（可选）
+- `"5"`：提供【停机授权】（默认）、【弃盘迁移授权】（可选）
+- `"6"`：仅提供【在线维护授权】
+- `"7"`：提供【在线维护授权】（默认）、【停机授权】（可选）
+- `"8"`：仅提供【弃盘迁移授权】
+   */
+  AuthType?: number
+  /**
+   * 授权渠道，支持取值：
+
+- `Waiting_auth`：待授权
+- `Customer_auth`：客户操作授权
+- `System_mandatory_auth`：系统默认授权
+- `Pre_policy_auth`：预置策略授权
+   */
+  AuthSource?: string
+}
+
+/**
  * EnterRescueMode请求参数结构体
  */
 export interface EnterRescueModeRequest {
@@ -1813,6 +1845,26 @@ export interface TerminateResourcePoolPacksResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeChcImportTask请求参数结构体
+ */
+export interface DescribeChcImportTaskRequest {
+  /**
+   * <p>ImportChcHosts 接口返回的 TaskId</p>
+   */
+  TaskId: string
+}
+
+/**
+ * ImportChcHosts请求参数结构体
+ */
+export interface ImportChcHostsRequest {
+  /**
+   * <p>待导入的服务器信息</p><p>批量导入最多 100 台设备</p>
+   */
+  ChcHosts: Array<ImportChcHost>
 }
 
 /**
@@ -2566,13 +2618,9 @@ export interface DescribeImageSharePermissionResponse {
 }
 
 /**
- * DescribeInstancesAttributes返回参数结构体
+ * DeleteLaunchTemplateVersions返回参数结构体
  */
-export interface DescribeInstancesAttributesResponse {
-  /**
-   * 指定的实例属性列表
-   */
-  InstanceSet?: Array<InstanceAttribute>
+export interface DeleteLaunchTemplateVersionsResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -4221,6 +4269,32 @@ export interface DescribeLaunchTemplatesRequest {
 }
 
 /**
+ * 单个 CHC 导入任务结果详情
+ */
+export interface ChcImportResult {
+  /**
+   * <p>服务器设备序列号</p>
+   */
+  SerialNumber?: string
+  /**
+   * <p>CHC 唯一标识</p><p>仅当成功导入后值不为空</p>
+   */
+  ChcId?: string
+  /**
+   * <p>服务器导入结果</p><p>枚举值：</p><ul><li>SUCCESS： 导入成功</li><li>FAILED： 导入失败</li><li>UNKNOWN： 未知异常，请联系技术支持</li></ul>
+   */
+  Result?: string
+  /**
+   * <p>导入错误码</p><p>枚举值：</p><ul><li>SN_NOT_FOUND_IN_CMDB： 该设备 SN 在 CMDB 中未找到，请确认设备已完成上架</li><li>INVALID_BUSINESS_MODULE： 该设备所属业务模块不正确，请确认设备已完成上架</li><li>SN_ALREADY_EXISTS： 该设备 SN 已导入，请勿重复操作</li></ul><p>仅当导入任务失败时值不为空；当 Result=UNKNOWN 时为空字符串</p>
+   */
+  ErrorCode?: string
+  /**
+   * <p>导入错误信息</p><p>与错误码一一对应，人工可读信息</p>
+   */
+  ErrorMsg?: string
+}
+
+/**
  * ResetInstancesInternetMaxBandwidth请求参数结构体
  */
 export interface ResetInstancesInternetMaxBandwidthRequest {
@@ -4258,9 +4332,13 @@ export interface InstanceFamilyConfig {
 }
 
 /**
- * RemoveChcDeployVpc返回参数结构体
+ * ImportChcHosts返回参数结构体
  */
-export interface RemoveChcDeployVpcResponse {
+export interface ImportChcHostsResponse {
+  /**
+   * <p>导入任务 TaskId，可以通过 DescribeChcImportTask 接口查询导入结果</p>
+   */
+  TaskId?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -4875,9 +4953,13 @@ export interface DescribeTaskInfoResponse {
 export type DescribeDisasterRecoverGroupQuotaRequest = null
 
 /**
- * DeleteLaunchTemplateVersions返回参数结构体
+ * DescribeInstancesAttributes返回参数结构体
  */
-export interface DeleteLaunchTemplateVersionsResponse {
+export interface DescribeInstancesAttributesResponse {
+  /**
+   * 指定的实例属性列表
+   */
+  InstanceSet?: Array<InstanceAttribute>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -4895,25 +4977,49 @@ export interface StartInstancesResponse {
 }
 
 /**
- * ModifyInstancesVpcAttribute请求参数结构体
+ * 导入 CHC 物理服务器信息
  */
-export interface ModifyInstancesVpcAttributeRequest {
+export interface ImportChcHost {
   /**
-   * <p>待操作的实例ID数组。可通过 <a href="https://cloud.tencent.com/document/api/213/15728">DescribeInstances</a> 接口返回值中的<code>InstanceId</code>获取。</p>
+   * <p>服务器设备序列号</p>
    */
-  InstanceIds: Array<string>
+  SerialNumber: string
   /**
-   * <p>私有网络相关信息配置，通过该参数指定私有网络的ID，子网ID，私有网络ip等信息。<br><li>当指定私有网络ID和子网ID（子网必须在实例所在的可用区）与指定实例所在私有网络不一致时，会将实例迁移至指定的私有网络的子网下。</li><li>可通过<code>PrivateIpAddresses</code>指定私有网络子网IP，若需指定则所有已指定的实例均需要指定子网IP，此时<code>InstanceIds</code>与<code>PrivateIpAddresses</code>一一对应。</li><li>不指定<code>PrivateIpAddresses</code>时随机分配私有网络子网IP。</li></p>
+   * <p>服务器核心数</p>
    */
-  VirtualPrivateCloud: VirtualPrivateCloud
+  Cpu: number
   /**
-   * <p>是否对运行中的实例选择强制关机。默认为true。</p>
+   * <p>服务器内存大小</p><p>单位：GB</p>
    */
-  ForceStop?: boolean
+  Memory: number
   /**
-   * <p>是否保留主机名。</p><p>默认值：true</p>
+   * <p>服务器硬盘描述</p>
    */
-  ReserveHostName?: boolean
+  Disk: string
+  /**
+   * <p>服务器网卡带宽</p><p>枚举值：</p><ul><li>1G： 1Gbps</li><li>10G： 10Gbps</li><li>25G： 25Gbps</li><li>50G： 50Gbps</li><li>100G： 100Gbps</li><li>200G： 200Gbps</li></ul>
+   */
+  NetworkCardBandwidth: string
+  /**
+   * <p>服务器硬件架构</p><p>枚举值：</p><ul><li>X86： x86 架构</li><li>ARM： ARM 架构</li></ul>
+   */
+  Architecture: string
+  /**
+   * <p>服务器启动模式</p><p>枚举值：</p><ul><li>LEGACY： Legacy BIOS 启动方式</li><li>UEFI： UEFI 启动方式</li></ul><p>如 BIOS 中修改了启动模式，请调用 ModifyChcAttribute 接口进行修改</p>
+   */
+  BootMode: string
+  /**
+   * <p>服务器设备型号</p>
+   */
+  DeviceType: string
+  /**
+   * <p>服务器带外账号</p><p>无带外时传空字符串</p>
+   */
+  BmcUser: string
+  /**
+   * <p>服务器带外密码</p><p>无带外时传空字符串</p>
+   */
+  Password: string
 }
 
 /**
@@ -6026,6 +6132,24 @@ export interface SyncImage {
    * 地域
    */
   Region: string
+}
+
+/**
+ * DescribeChcImportTask返回参数结构体
+ */
+export interface DescribeChcImportTaskResponse {
+  /**
+   * <p>导入任务状态</p><p>枚举值：</p><ul><li>RUNNING： 导入任务运行中</li><li>SUCCESS： 全部导入成功</li><li>FAILED： 全部导入失败</li><li>PARTIALLY_FAILED： 部分导入失败</li></ul>
+   */
+  TaskStatus?: string
+  /**
+   * <p>导入任务详情，SN 维度的结果。如果任务为 RUNNING 状态，此字段值为空数组 []</p>
+   */
+  TaskResultSet?: Array<ChcImportResult>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**

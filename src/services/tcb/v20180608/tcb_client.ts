@@ -19,6 +19,7 @@ import { AbstractClient } from "../../../common/abstract_client"
 import { ClientConfig } from "../../../common/interface"
 import {
   DescribeCloudAppCosInfoRequest,
+  DescribePlatformHTTPServiceCachePurgeTaskRequest,
   DeleteProviderResponse,
   DbInstance,
   DescribeEnvLimitRequest,
@@ -96,6 +97,7 @@ import {
   VerificationConfig,
   StorageInfo,
   ModifyUserResp,
+  PurgePlatformHTTPServiceCacheRequest,
   DescribeTableRequest,
   DescribeCloudAppCosInfoResponse,
   DescribePlatformCreditsUsageResponse,
@@ -160,6 +162,7 @@ import {
   Tag,
   MigrationInput,
   DescribeResourcePermissionResult,
+  HTTPServiceSecurityRule,
   ResetPGAccountPasswordResponse,
   VPCWhiteListConfig,
   CreateCustomLoginKeyRequest,
@@ -273,6 +276,7 @@ import {
   ModifyEnvPlanResponse,
   DescribeCreditsUsageDetailResponse,
   ListPGUserMigrationsResponse,
+  HTTPServiceSecuritySet,
   CreatePlatformHTTPServiceRouteRequest,
   LogObject,
   DestroyStaticStoreResponse,
@@ -351,6 +355,7 @@ import {
   RepairPGUserMigrationHistoryRequest,
   LogResObject,
   EmailSmtpConfig,
+  PurgePlatformHTTPServiceCacheResponse,
   HTTPServiceHeaderToAdd,
   DescribeAuthDomainsResponse,
   UpgradePGInstanceToDedicatedRequest,
@@ -368,7 +373,7 @@ import {
   KVPair,
   DeleteAIModelResponse,
   DescribeEnvAccountCircleRequest,
-  ModifyPlatformHTTPServiceRouteRequest,
+  DescribePlatformHTTPServiceCachePurgeTaskResponse,
   HTTPServiceExtension,
   DeleteApiKeyResponse,
   ModifyClientResponse,
@@ -384,6 +389,7 @@ import {
   DeleteFunctionResponse,
   DestroyEnvRequest,
   DestroyEnvResponse,
+  HTTPServiceSecurityRuleCondition,
   ListTablesResponse,
   UpgradePGInstanceToDedicatedResponse,
   DescribeEnvPlansRequest,
@@ -430,6 +436,7 @@ import {
   DescribeCreditsUsageResponse,
   DescribeDatabaseACLResponse,
   DescribePlatformCreditsUsageDetailResponse,
+  ModifyPlatformHTTPServiceRouteRequest,
   DescribeManagedAIModelListRequest,
   AIModelGroup,
   ModifyStorageSourceRequest,
@@ -729,6 +736,16 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
   }
 
   /**
+   * 本接口DescribePlatformHTTPServiceCachePurgeTask为只读查询，不修改任何缓存或平台资源，仅返回指定平台下域名缓存刷新任务的状态与时间等信息。通过PurgePlatformHTTPServiceCache清除域名缓存后，可通过此接口传入任务id可查询清除任务状态、时间、缓存类型等信息。也可通过此接口查询历史任务记录。
+   */
+  async DescribePlatformHTTPServiceCachePurgeTask(
+    req: DescribePlatformHTTPServiceCachePurgeTaskRequest,
+    cb?: (error: string, rep: DescribePlatformHTTPServiceCachePurgeTaskResponse) => void
+  ): Promise<DescribePlatformHTTPServiceCachePurgeTaskResponse> {
+    return this.request("DescribePlatformHTTPServiceCachePurgeTask", req, cb)
+  }
+
+  /**
    * 查询资源点模式下的资源点用量及原始用量明细
    */
   async DescribeCreditsUsageDetail(
@@ -798,21 +815,6 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
     cb?: (error: string, rep: CreateStaticStoreResponse) => void
   ): Promise<CreateStaticStoreResponse> {
     return this.request("CreateStaticStore", req, cb)
-  }
-
-  /**
-     * 根据指定指标名称，查询某环境在指定时间范围内的监控数据，返回按统计粒度聚合后的时序数据。
-指标时效性说明：
-本接口返回的指标均为基于采集上报的准实时监控数据，最小统计粒度 5 分钟，单点上报延迟一般为分钟级，并非按天或按小时结算的用量账单，二者口径不可混用。
-请求数、调用次数、流量、QPS、响应时间、错误数、并发与资源用量等运行类指标（如数据库读写、云函数调用、云托管服务、身份认证与网关调用、大模型 Token 消耗、环境总 QPS 等），均为运行时实时计数或采样，按 5 分钟粒度聚合上报，延迟通常为分钟级。
-容量类指标（如数据库容量、关系型数据库容量、内存使用量、存储容量、知识库容量等）为当前占用的准实时快照，反映的是周期内的资源占用情况。
-用户登录日活（DayActive* 系列）为按天聚合指标，当天数值随登录行为持续累积，跨天后趋于稳定，不以 5 分钟粒度细分为瞬时值。
-     */
-  async DescribeCurveData(
-    req: DescribeCurveDataRequest,
-    cb?: (error: string, rep: DescribeCurveDataResponse) => void
-  ): Promise<DescribeCurveDataResponse> {
-    return this.request("DescribeCurveData", req, cb)
   }
 
   /**
@@ -1146,13 +1148,18 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
   }
 
   /**
-   * 销毁静态托管资源，该接口创建异步销毁任务，资源最终状态可从DestroyStaticStore接口查看
-   */
-  async DestroyStaticStore(
-    req: DestroyStaticStoreRequest,
-    cb?: (error: string, rep: DestroyStaticStoreResponse) => void
-  ): Promise<DestroyStaticStoreResponse> {
-    return this.request("DestroyStaticStore", req, cb)
+     * 根据指定指标名称，查询某环境在指定时间范围内的监控数据，返回按统计粒度聚合后的时序数据。
+指标时效性说明：
+本接口返回的指标均为基于采集上报的准实时监控数据，最小统计粒度 5 分钟，单点上报延迟一般为分钟级，并非按天或按小时结算的用量账单，二者口径不可混用。
+请求数、调用次数、流量、QPS、响应时间、错误数、并发与资源用量等运行类指标（如数据库读写、云函数调用、云托管服务、身份认证与网关调用、大模型 Token 消耗、环境总 QPS 等），均为运行时实时计数或采样，按 5 分钟粒度聚合上报，延迟通常为分钟级。
+容量类指标（如数据库容量、关系型数据库容量、内存使用量、存储容量、知识库容量等）为当前占用的准实时快照，反映的是周期内的资源占用情况。
+用户登录日活（DayActive* 系列）为按天聚合指标，当天数值随登录行为持续累积，跨天后趋于稳定，不以 5 分钟粒度细分为瞬时值。
+     */
+  async DescribeCurveData(
+    req: DescribeCurveDataRequest,
+    cb?: (error: string, rep: DescribeCurveDataResponse) => void
+  ): Promise<DescribeCurveDataResponse> {
+    return this.request("DescribeCurveData", req, cb)
   }
 
   /**
@@ -1196,6 +1203,16 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
     cb?: (error: string, rep: CreateFunctionResponse) => void
   ): Promise<CreateFunctionResponse> {
     return this.request("CreateFunction", req, cb)
+  }
+
+  /**
+   * 销毁静态托管资源，该接口创建异步销毁任务，资源最终状态可从DestroyStaticStore接口查看
+   */
+  async DestroyStaticStore(
+    req: DestroyStaticStoreRequest,
+    cb?: (error: string, rep: DestroyStaticStoreResponse) => void
+  ): Promise<DestroyStaticStoreResponse> {
+    return this.request("DestroyStaticStore", req, cb)
   }
 
   /**
@@ -1566,6 +1583,16 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
     cb?: (error: string, rep: DescribeEnvAccountCircleResponse) => void
   ): Promise<DescribeEnvAccountCircleResponse> {
     return this.request("DescribeEnvAccountCircle", req, cb)
+  }
+
+  /**
+   * 本接口PurgePlatformHTTPServiceCache为异步操作，清除指定平台下 HTTPService 域名的缓存，操作不可逆，仅影响指定 Domain 的缓存命中，不影响源站数据。用于清除HTTP访问服务域名缓存。支持刷新CDN和EO两种类型。清除缓存后会生成任务id，通过DescribePlatformHTTPServiceCachePurgeTask传入任务id可查询任务进度和详细信息。
+   */
+  async PurgePlatformHTTPServiceCache(
+    req: PurgePlatformHTTPServiceCacheRequest,
+    cb?: (error: string, rep: PurgePlatformHTTPServiceCacheResponse) => void
+  ): Promise<PurgePlatformHTTPServiceCacheResponse> {
+    return this.request("PurgePlatformHTTPServiceCache", req, cb)
   }
 
   /**

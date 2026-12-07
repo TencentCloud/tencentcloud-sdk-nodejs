@@ -32,6 +32,7 @@ import {
   CreateSearchViewRequest,
   DescribeAgentConfigsResponse,
   CheckFunctionRequest,
+  CreateApiKeyResponse,
   ModifyNetworkApplicationResponse,
   NetInfo,
   CreateLogsetRequest,
@@ -101,6 +102,7 @@ import {
   DeleteConfigResponse,
   CreateDeliverCloudFunctionRequest,
   ModifyDlcDeliverResponse,
+  DeleteApiKeyRequest,
   ModifyDashboardResponse,
   ModifyResourceGraphRequest,
   DescribeMetricSubscribesResponse,
@@ -230,7 +232,7 @@ import {
   ModifyScheduledSqlResponse,
   QueryRangeMetricRequest,
   MetaTagInfo,
-  DescribeMachineGroupsRequest,
+  DescribeExportsRequest,
   EBPFEndpoint,
   DescribeConfigsResponse,
   ExtractRuleInfo,
@@ -246,7 +248,7 @@ import {
   DeleteResourceGraphRequest,
   DescribePartitionsResponse,
   ModifyHostMetricConfigResponse,
-  DescribeMetricCorrectDimensionResponse,
+  DescribeConsumerOffsetsRequest,
   TopologyNode,
   ModifyAlarmNoticeRequest,
   ToolCallFunction,
@@ -260,7 +262,7 @@ import {
   FilterRuleInfo,
   DescribeEsRechargesResponse,
   AdvanceFilterRuleInfo,
-  ContainerFileInfo,
+  DescribeMachineGroupConfigsResponse,
   CheckRechargeKafkaServerRequest,
   DeleteDashboardSubscribeResponse,
   DescribeLogHistogramResponse,
@@ -279,6 +281,7 @@ import {
   SearchS3RechargeInfoRequest,
   DescribeConsumerResponse,
   EstimateRebuildIndexTaskRequest,
+  DescribeApiKeyResponse,
   EsTimeInfo,
   DescribeClusterBaseMetricConfigsResponse,
   TargetTopicConfig,
@@ -327,11 +330,12 @@ import {
   ModifyConsoleSharingResponse,
   EstimateRebuildIndexTaskResponse,
   LogConfigInfo,
+  ApiKeyListItem,
   DeleteDashboardRequest,
   CreateCosRechargeResponse,
   AIAnalysisDataScope,
   NoticeReceiver,
-  Ckafka,
+  Column,
   MultiCondition,
   Filter,
   SearchViewInfo,
@@ -443,6 +447,7 @@ import {
   ChatCompletionsRequest,
   DeleteNetworkApplicationRequest,
   CreateS3RechargeResponse,
+  ModifyApiKeyStatusRequest,
   LogsetInfo,
   CreateExportRequest,
   DashboardTemplateVariable,
@@ -506,7 +511,7 @@ import {
   MonitorTime,
   ModifyAgentApplicationResponse,
   ApplyConfigToMachineGroupRequest,
-  DescribeMachineGroupConfigsResponse,
+  ContainerFileInfo,
   DescribeConfigExtrasRequest,
   DescribeMachineGroupConfigsRequest,
   RelatedTopicItem,
@@ -540,6 +545,7 @@ import {
   CreateAgentApplicationRequest,
   RelationLogset,
   SearchCosRechargeInfoRequest,
+  Ckafka,
   DescribeNoticeContentsRequest,
   QueryMetricRequest,
   DescribeDlcDeliversRequest,
@@ -556,7 +562,7 @@ import {
   TopologyEdge,
   CreateConsoleRequest,
   DeleteMachineGroupInfoRequest,
-  ModifyNoticeContentResponse,
+  DescribeApiKeysResponse,
   DescribeResourceGraphIngestTaskFailureDetailResponse,
   SearchLogRequest,
   ServiceLogConfigInfo,
@@ -564,6 +570,7 @@ import {
   DescribeSearchViewsResponse,
   CreateS3RechargeRequest,
   DescribeAlarmShieldsRequest,
+  ModifyNoticeContentResponse,
   CreateRecordingRuleYamlTaskResponse,
   DescribeTopicsResponse,
   EBPFCollectFilters,
@@ -571,6 +578,7 @@ import {
   CreateRemoteWriteTaskResponse,
   DescribeRebuildIndexTasksRequest,
   DlcDeliverInfo,
+  DeleteApiKeyResponse,
   DescribeShippersRequest,
   DescribeCloudProductLogTasksResponse,
   HostMetricItem,
@@ -583,7 +591,7 @@ import {
   Relabeling,
   GetAlarmLogResponse,
   CreateDashboardSubscribeResponse,
-  DescribeExportsRequest,
+  DescribeMachineGroupsRequest,
   AlarmTarget,
   DescribeResourceGraphDetailResponse,
   CreateKafkaRechargeResponse,
@@ -605,6 +613,7 @@ import {
   DeleteResourceGraphResponse,
   DeleteSearchViewResponse,
   DeleteConfigRequest,
+  DescribeApiKeysRequest,
   AnalysisDimensional,
   DeleteWebCallbackRequest,
   LogRechargeRuleInfo,
@@ -612,6 +621,7 @@ import {
   SourceTopicInfo,
   ModifyAlarmShieldRequest,
   AlarmNoticeDeliverConfig,
+  ModifyApiKeyStatusResponse,
   DeleteConfigExtraRequest,
   CreateCLSDeliverTaskResponse,
   DeleteRemoteWriteTaskRequest,
@@ -624,7 +634,7 @@ import {
   ModifyCloudProductLogCollectionRequest,
   DeleteRemoteWriteTaskResponse,
   OpenClawServiceResponse,
-  Column,
+  DescribeApiKeyRequest,
   DescribeDataTransformInfoRequest,
   AlarmShieldCount,
   CreateRebuildIndexTaskRequest,
@@ -671,7 +681,7 @@ import {
   DescribeResourceGraphIngestTaskFailureDetailRequest,
   DescribeResourceGraphTkeClusterStatusResponse,
   DescribeKafkaConsumerGroupDetailRequest,
-  DescribeConsumerOffsetsRequest,
+  DescribeMetricCorrectDimensionResponse,
   DeleteConsoleRequest,
   ModifyConfigExtraRequest,
   CreateDataTransformRequest,
@@ -690,6 +700,7 @@ import {
   HostFileInfo,
   ModifyCLSDeliverTaskRequest,
   DescribeSplunkPreviewResponse,
+  CreateApiKeyRequest,
 } from "./cls_models"
 
 /**
@@ -1685,6 +1696,16 @@ API 中 Region 填写任意一个地域均可开通所有地域的 CLS，建议�
   }
 
   /**
+   * 本接口用于创建API Key
+   */
+  async CreateApiKey(
+    req: CreateApiKeyRequest,
+    cb?: (error: string, rep: CreateApiKeyResponse) => void
+  ): Promise<CreateApiKeyResponse> {
+    return this.request("CreateApiKey", req, cb)
+  }
+
+  /**
    * 本接口用于删除仪表盘
    */
   async DeleteDashboard(
@@ -1742,6 +1763,16 @@ API 中 Region 填写任意一个地域均可开通所有地域的 CLS，建议�
     cb?: (error: string, rep: DeleteWebCallbackResponse) => void
   ): Promise<DeleteWebCallbackResponse> {
     return this.request("DeleteWebCallback", req, cb)
+  }
+
+  /**
+   * 获取Splunk投递任务列表
+   */
+  async DescribeSplunkDelivers(
+    req: DescribeSplunkDeliversRequest,
+    cb?: (error: string, rep: DescribeSplunkDeliversResponse) => void
+  ): Promise<DescribeSplunkDeliversResponse> {
+    return this.request("DescribeSplunkDelivers", req, cb)
   }
 
   /**
@@ -1845,13 +1876,13 @@ API 中 Region 填写任意一个地域均可开通所有地域的 CLS，建议�
   }
 
   /**
-   * 获取告警屏蔽配置规则
+   * 本接口用于删除API Key
    */
-  async DescribeAlarmShields(
-    req: DescribeAlarmShieldsRequest,
-    cb?: (error: string, rep: DescribeAlarmShieldsResponse) => void
-  ): Promise<DescribeAlarmShieldsResponse> {
-    return this.request("DescribeAlarmShields", req, cb)
+  async DeleteApiKey(
+    req: DeleteApiKeyRequest,
+    cb?: (error: string, rep: DeleteApiKeyResponse) => void
+  ): Promise<DeleteApiKeyResponse> {
+    return this.request("DeleteApiKey", req, cb)
   }
 
   /**
@@ -2055,13 +2086,13 @@ API 中 Region 填写任意一个地域均可开通所有地域的 CLS，建议�
   }
 
   /**
-   * 获取Splunk投递任务列表
+   * 本接口用于查询API Key信息列表
    */
-  async DescribeSplunkDelivers(
-    req: DescribeSplunkDeliversRequest,
-    cb?: (error: string, rep: DescribeSplunkDeliversResponse) => void
-  ): Promise<DescribeSplunkDeliversResponse> {
-    return this.request("DescribeSplunkDelivers", req, cb)
+  async DescribeApiKeys(
+    req: DescribeApiKeysRequest,
+    cb?: (error: string, rep: DescribeApiKeysResponse) => void
+  ): Promise<DescribeApiKeysResponse> {
+    return this.request("DescribeApiKeys", req, cb)
   }
 
   /**
@@ -2387,6 +2418,16 @@ API 中 Region 填写任意一个地域均可开通所有地域的 CLS，建议�
     cb?: (error: string, rep: QueryRangeMetricResponse) => void
   ): Promise<QueryRangeMetricResponse> {
     return this.request("QueryRangeMetric", req, cb)
+  }
+
+  /**
+   * 本接口用于查询API Key信息
+   */
+  async DescribeApiKey(
+    req: DescribeApiKeyRequest,
+    cb?: (error: string, rep: DescribeApiKeyResponse) => void
+  ): Promise<DescribeApiKeyResponse> {
+    return this.request("DescribeApiKey", req, cb)
   }
 
   /**
@@ -2733,6 +2774,16 @@ API 中 Region 填写任意一个地域均可开通所有地域的 CLS，建议�
   }
 
   /**
+   * 本接口用于修改API Key状态
+   */
+  async ModifyApiKeyStatus(
+    req: ModifyApiKeyStatusRequest,
+    cb?: (error: string, rep: ModifyApiKeyStatusResponse) => void
+  ): Promise<ModifyApiKeyStatusResponse> {
+    return this.request("ModifyApiKeyStatus", req, cb)
+  }
+
+  /**
    * 获取投递规则信息列表
    */
   async DescribeConsumers(
@@ -3075,6 +3126,16 @@ cls.pb.cc cls.pb.h cls.proto
     cb?: (error: string, rep: CreateMetricConfigResponse) => void
   ): Promise<CreateMetricConfigResponse> {
     return this.request("CreateMetricConfig", req, cb)
+  }
+
+  /**
+   * 获取告警屏蔽配置规则
+   */
+  async DescribeAlarmShields(
+    req: DescribeAlarmShieldsRequest,
+    cb?: (error: string, rep: DescribeAlarmShieldsResponse) => void
+  ): Promise<DescribeAlarmShieldsResponse> {
+    return this.request("DescribeAlarmShields", req, cb)
   }
 
   /**

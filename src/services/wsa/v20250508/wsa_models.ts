@@ -24,7 +24,7 @@ export interface SearchProRequest {
    */
   Query: string
   /**
-   * <p>返回结果类型，不传默认为0。（<strong>通用版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>0： 公开网页信源结果<pre><code>  注：旗舰版在此模式下会额外返回一部分不影响接口耗时的“优质权威垂直信源”结果。</code></pre></li><li>1： 优质权威垂直信源结果</li><li>2： 混合结果</li></ul>
+   * <p>返回结果类型，不传默认为0。（<strong>仅旗舰版支持该参数</strong>）</p><p>枚举值：</p><ul><li>0： 公开网页信源结果<pre><code>  注：旗舰版在此模式下会额外返回一部分不影响接口耗时的“优质权威垂直信源”结果。</code></pre></li><li>1： 优质权威垂直信源结果</li><li>2： 混合结果</li></ul>
    */
   Mode?: number
   /**
@@ -70,7 +70,7 @@ export interface SearchProResponse {
    */
   Pages?: Array<string>
   /**
-   * <p>用户版本：lite/standard/flagship（极速/标准/旗舰）</p>
+   * <p>用户版本：general/flagship（通用/旗舰）</p>
    */
   Version?: string
   /**

@@ -348,6 +348,16 @@ it("mps.v20190612.DescribeLiveRecordTemplates", async function () {
     }
 })
 
+it("mps.v20190612.CreateAgentWhiteModelTask", async function () {
+    try {
+       const data = await client.CreateAgentWhiteModelTask({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("mps.v20190612.DeleteAsrHotwords", async function () {
     try {
        const data = await client.DeleteAsrHotwords({})
@@ -908,16 +918,6 @@ it("mps.v20190612.DeleteQualityControlTemplate", async function () {
     }
 })
 
-it("mps.v20190612.SubmitHunyuan3DTask", async function () {
-    try {
-       const data = await client.SubmitHunyuan3DTask({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
 it("mps.v20190612.ModifyDocToVideoTaskStatus", async function () {
     try {
        const data = await client.ModifyDocToVideoTaskStatus({})
@@ -1428,6 +1428,16 @@ it("mps.v20190612.DeleteBlindWatermarkTemplate", async function () {
     }
 })
 
+it("mps.v20190612.DescribeBlindWatermarkTemplates", async function () {
+    try {
+       const data = await client.DescribeBlindWatermarkTemplates({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("mps.v20190612.ModifyWatermarkTemplate", async function () {
     try {
        const data = await client.ModifyWatermarkTemplate({})
@@ -1818,9 +1828,9 @@ it("mps.v20190612.ParseNotification", async function () {
     }
 })
 
-it("mps.v20190612.DescribeBlindWatermarkTemplates", async function () {
+it("mps.v20190612.DescribeAgentWhiteModelTask", async function () {
     try {
-       const data = await client.DescribeBlindWatermarkTemplates({})
+       const data = await client.DescribeAgentWhiteModelTask({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -2071,16 +2081,6 @@ it("mps.v20190612.TextTranslation", async function () {
 it("mps.v20190612.ActivateStreamPackage", async function () {
     try {
        const data = await client.ActivateStreamPackage({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("mps.v20190612.QueryHunyuan3DTask", async function () {
-    try {
-       const data = await client.QueryHunyuan3DTask({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

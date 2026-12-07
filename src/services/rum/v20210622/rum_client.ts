@@ -70,6 +70,7 @@ import {
   StopInstanceResponse,
   ModifyTDEMSampleConfigRequest,
   DescribeTDEMMetricTrendRequest,
+  TDEMApmBinding,
   MetricTrendPoint,
   CreateStarProjectRequest,
   DescribeDataSetUrlStatisticsV2Request,

@@ -288,6 +288,16 @@ it("cvm.v20170312.DescribeInstancesModification", async function () {
     }
 })
 
+it("cvm.v20170312.DescribeChcImportTask", async function () {
+    try {
+       const data = await client.DescribeChcImportTask({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cvm.v20170312.ExitRescueMode", async function () {
     try {
        const data = await client.ExitRescueMode({})
@@ -351,6 +361,16 @@ it("cvm.v20170312.CreateLaunchTemplate", async function () {
 it("cvm.v20170312.ModifyDisasterRecoverGroupAttribute", async function () {
     try {
        const data = await client.ModifyDisasterRecoverGroupAttribute({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cvm.v20170312.ImportChcHosts", async function () {
+    try {
+       const data = await client.ImportChcHosts({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

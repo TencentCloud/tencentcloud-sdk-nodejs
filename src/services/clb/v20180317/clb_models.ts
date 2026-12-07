@@ -1929,6 +1929,10 @@ export interface RegenerateKeysRequest {
    * <p>Key的ID列表</p>
    */
   KeyIds?: Array<string>
+  /**
+   * <p>旧Key到期时间</p><p>取值范围：[0, 720]</p><p>单位：小时</p>
+   */
+  OldKeyRetentionPeriod?: number
 }
 
 /**
@@ -2205,6 +2209,10 @@ export interface RegenerateKeysResponse {
    * <p>重新生成后的Key的信息</p>
    */
   RegeneratedKeys?: Array<RegeneratedKey>
+  /**
+   * <p>跳过的Key</p>
+   */
+  SkippedKeyIds?: Array<string>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -2942,6 +2950,24 @@ export interface MultiModalityAttachments {
    * <p>附件类型</p><p>枚举值：</p><ul><li>image： 图像</li><li>pdf： pdf（文件）</li><li>video： 视频</li><li>audio： 音频，仅用于 RequestPath=/v1/realtime，Data 为 PCM WAV 纯 Base64</li></ul>
    */
   Type: string
+}
+
+/**
+ * Key信息
+ */
+export interface Credential {
+  /**
+   * <p>凭证类型</p><p>枚举值：</p><ul><li>Current： 当前凭证</li><li>Previous： 旧凭证，还在保留期内</li></ul>
+   */
+  Type?: string
+  /**
+   * <p>凭证明文</p>
+   */
+  Key?: string
+  /**
+   * <p>Type 为 Current 时为空；Type 为 Previous 为旧凭证失效时间</p>
+   */
+  ExpireTime?: string
 }
 
 /**
@@ -4134,7 +4160,7 @@ export interface KeyInfo {
    */
   RateLimitConfig?: RateLimitConfigForKey
   /**
-   * <p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li></ul>
+   * <p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li><li>Disabled： 禁用</li></ul>
    */
   Status?: string
   /**
@@ -4149,6 +4175,26 @@ export interface KeyInfo {
    * <p>所属的用户组名称</p>
    */
   UserGroupName?: string
+  /**
+   * <p>Key信息</p>
+   */
+  Credentials?: Array<Credential>
+  /**
+   * <p>是否为导入的Key，导入的Key不支持轮换</p>
+   */
+  IsExternal?: boolean
+  /**
+   * <p>上次轮换时间</p>
+   */
+  LastRotationTime?: string
+  /**
+   * <p>上次轮换结果</p>
+   */
+  LastRotationResult?: string
+  /**
+   * <p>下次轮换时间</p>
+   */
+  NextRotationTime?: string
 }
 
 /**
@@ -6916,6 +6962,10 @@ export interface RegeneratedKey {
    * <p>Key的ID</p>
    */
   KeyId?: string
+  /**
+   * <p>旧Key过期时间</p>
+   */
+  OldKeyExpireTime?: string
 }
 
 /**

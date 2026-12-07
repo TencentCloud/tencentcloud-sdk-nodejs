@@ -238,6 +238,16 @@ it("tcb.v20180608.UpgradePGInstanceToDedicated", async function () {
     }
 })
 
+it("tcb.v20180608.DescribePlatformHTTPServiceCachePurgeTask", async function () {
+    try {
+       const data = await client.DescribePlatformHTTPServiceCachePurgeTask({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tcb.v20180608.DescribeCreditsUsageDetail", async function () {
     try {
        const data = await client.DescribeCreditsUsageDetail({})
@@ -301,16 +311,6 @@ it("tcb.v20180608.CreateUser", async function () {
 it("tcb.v20180608.CreateStaticStore", async function () {
     try {
        const data = await client.CreateStaticStore({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("tcb.v20180608.DescribeCurveData", async function () {
-    try {
-       const data = await client.DescribeCurveData({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -598,9 +598,9 @@ it("tcb.v20180608.CreateBillDeal", async function () {
     }
 })
 
-it("tcb.v20180608.DestroyStaticStore", async function () {
+it("tcb.v20180608.DescribeCurveData", async function () {
     try {
-       const data = await client.DestroyStaticStore({})
+       const data = await client.DescribeCurveData({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -641,6 +641,16 @@ it("tcb.v20180608.DescribeEnvLimit", async function () {
 it("tcb.v20180608.CreateFunction", async function () {
     try {
        const data = await client.CreateFunction({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tcb.v20180608.DestroyStaticStore", async function () {
+    try {
+       const data = await client.DestroyStaticStore({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -941,6 +951,16 @@ it("tcb.v20180608.DescribeResourcePermission", async function () {
 it("tcb.v20180608.DescribeEnvAccountCircle", async function () {
     try {
        const data = await client.DescribeEnvAccountCircle({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tcb.v20180608.PurgePlatformHTTPServiceCache", async function () {
+    try {
+       const data = await client.PurgePlatformHTTPServiceCache({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

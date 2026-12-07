@@ -244,6 +244,10 @@ export interface ProcessParams {
    */
   Edition?: string
   /**
+   * <p>产出类型清单，取值由标注模式定义</p>
+   */
+  OutputList?: Array<string>
+  /**
    * <p>通用扩展参数，json格式字符串</p>
    */
   ExtraParams?: string
@@ -696,6 +700,10 @@ export interface DescribeAnnotationJobsRequest {
    * <p>按输入路径前缀过滤，不传不过滤</p>
    */
   InputPath?: string
+  /**
+   * <p>任务 ID 列表</p>
+   */
+  JobIds?: Array<string>
 }
 
 /**
@@ -823,7 +831,7 @@ export interface DescribeAnnotationResultsResponse {
    */
   ErrorMsg?: string
   /**
-   * <p>标注结果 JSON 原文，非成功状态为空</p>
+   * <p>标注结果文件访问清单，非成功状态为空</p>
    */
   Result?: string
   /**

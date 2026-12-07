@@ -3532,6 +3532,10 @@ export interface CreateClustersRequest {
    */
   AutoArchiveDelayHours?: number
   /**
+   * <p>存储架构类型。 </p><p>枚举值：</p><ul><li>1.0： 1.0版本，默认值</li><li>2.0： 2.0版本</li></ul>
+   */
+  StorageVersion?: string
+  /**
    * <p>集群级别，可空。例如 P0, P1。（可忽略该字段）</p>
    */
   ClusterLevel?: string

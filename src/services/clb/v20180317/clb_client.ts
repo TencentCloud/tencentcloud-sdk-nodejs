@@ -141,6 +141,7 @@ import {
   BatchModifyTargetWeightResponse,
   DescribeLoadBalancerOverviewResponse,
   MultiModalityAttachments,
+  Credential,
   ModifyRuleRequest,
   DescribeModelRouterResourcePackagesRequest,
   ModifyModelAttributesRequest,

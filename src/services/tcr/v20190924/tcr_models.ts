@@ -3719,25 +3719,29 @@ export interface CreateInstanceRequest {
  */
 export interface ReplicationRule {
   /**
-   * 同步规则名称
+   * <p>同步规则名称</p>
    */
   Name: string
   /**
-   * 目标命名空间
+   * <p>目标命名空间</p>
    */
   DestNamespace: string
   /**
-   * 是否覆盖
+   * <p>是否覆盖</p>
    */
   Override: boolean
   /**
-   * 同步过滤条件
+   * <p>同步过滤条件</p>
    */
   Filters: Array<ReplicationFilter>
   /**
-   * 是否同步删除事件
+   * <p>是否同步删除事件</p>
    */
   Deletion?: boolean
+  /**
+   * <p>是否开启配置</p>
+   */
+  Enabled?: boolean
 }
 
 /**

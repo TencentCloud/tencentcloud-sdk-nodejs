@@ -108,6 +108,16 @@ it("hai.v20230812.DescribeInstances", async function () {
     }
 })
 
+it("hai.v20230812.DescribeMuskPrompts", async function () {
+    try {
+       const data = await client.DescribeMuskPrompts({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("hai.v20230812.RunInstances", async function () {
     try {
        const data = await client.RunInstances({})
@@ -158,9 +168,9 @@ it("hai.v20230812.ResetInstancesPassword", async function () {
     }
 })
 
-it("hai.v20230812.DescribeMuskPrompts", async function () {
+it("hai.v20230812.RenewInferService", async function () {
     try {
-       const data = await client.DescribeMuskPrompts({})
+       const data = await client.RenewInferService({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

@@ -75,8 +75,10 @@ import {
   AdBreakInfo,
   CreateAiFissionTaskResponse,
   DescribeAgentRecordTaskRequest,
+  CreateAgentWhiteModelTaskRequest,
   ScheduleAnalysisTaskResult,
   ModifyOutputInfo,
+  SmartSubtitleTaskAsrFullTextSegmentItem,
   MediaSnapshotByTimeOffsetItem,
   SmartSubtitleTaskAsrFullTextResult,
   NumberFormat,
@@ -116,6 +118,7 @@ import {
   CreateInputHLSPullSettings,
   ChangeVoiceResponse,
   DeleteStreamLinkSecurityGroupRequest,
+  WhiteModelContent,
   ContentReviewTemplateItem,
   ModifySmartEraseTemplateResponse,
   ModifyStreamLinkFlowResponse,
@@ -183,7 +186,6 @@ import {
   RawImageWatermarkInput,
   ImageEraseObjectConfig,
   CloneViralAIGC,
-  ViewImage,
   DescribeImageSpriteTemplatesRequest,
   AIDubbingTaskOutput,
   FissionTaskInfo,
@@ -227,6 +229,7 @@ import {
   UpdateVoiceRequest,
   DescribeInputSRTSettings,
   AiAnalysisTaskCoverResult,
+  WhiteModelUsage,
   AudioBeautifyConfig,
   TextToSpeechResponse,
   CreateStreamLinkSecurityGroupRequest,
@@ -326,6 +329,7 @@ import {
   FaceConfigureInfo,
   DescribeStreamLinkEventsResponse,
   DescribeSmartEraseTemplatesRequest,
+  CreateStreamPackageSSAIChannelResponse,
   StartStreamPackageLinearAssemblyChannelRequest,
   PoliticalAsrReviewTemplateInfoForUpdate,
   DescribeStreamLinkFlowStatisticsRequest,
@@ -367,7 +371,6 @@ import {
   DescribeMDPMPSUserInfoRequest,
   SSAIChannelInfo,
   Speakers,
-  WorkflowTrigger,
   CreateAgentRecordTaskRequest,
   DescribeBlindWatermarkTemplatesRequest,
   PureSubtitleTransResultOutput,
@@ -480,13 +483,13 @@ import {
   ProcessImageResponse,
   DescribeRTSPPullSourceAddress,
   DescribeStreamPackageLinearAssemblyChannelAlertsResponse,
-  QueryHunyuan3DTaskRequest,
   DashManifestInfo,
   VideoDramaCosInfo,
   DescribeOutputRTSPPullSettings,
   SourceAlert,
   CreateBlindWatermarkTemplateResponse,
   AiRecognitionTaskOcrFullTextResult,
+  DescribeAgentWhiteModelTaskRequest,
   AiAnalysisTaskSegmentOutput,
   ModifyProcessImageTemplateResponse,
   ComposeVideoItem,
@@ -553,7 +556,7 @@ import {
   AnimatedGraphicsTemplate,
   CreateInput,
   CreateOutputRTMPSettings,
-  SubmitHunyuan3DTaskRequest,
+  WorkflowTrigger,
   HLSPullSourceAddress,
   DescribeStreamPackageSourceLocationRequest,
   QueryProjectRequest,
@@ -693,7 +696,7 @@ import {
   BlindWatermarkConfig,
   MosaicInput,
   DeleteAsrHotwordsResponse,
-  SmartSubtitleTaskAsrFullTextSegmentItem,
+  DescribeAgentWhiteModelTaskResponse,
   QualityControlItem,
   TaskStatDataItem,
   SpekeDrm,
@@ -787,7 +790,6 @@ import {
   CreateSubtitleEmbedTemplateResponse,
   ImageTaskInfo,
   CreateStreamPackageSourceLocationResponse,
-  QueryHunyuan3DTaskResponse,
   DeleteSmartSubtitleTemplateRequest,
   DescribeStreamPackageLinearAssemblyProgramSchedulesRequest,
   CreateAIAnalysisTemplateResponse,
@@ -816,7 +818,7 @@ import {
   AsrFullTextConfigureInfo,
   AiAnalysisTaskVideoRemakeResult,
   ArtifactRepairConfig,
-  CreateStreamPackageSSAIChannelResponse,
+  CreateAgentWhiteModelTaskResponse,
   SyncDubbingOutputOption,
   CreateAIRecognitionTemplateRequest,
   DescribeTaskDetailRequest,
@@ -895,7 +897,6 @@ import {
   UserDefineFaceReviewTemplateInfoForUpdate,
   DescribeInputRTMPSettings,
   CreateProcessImageTemplateResponse,
-  File3D,
   CloneViralPersona,
   AigcVideoReferenceAudioInfo,
   DeleteProcessImageTemplateResponse,
@@ -1114,7 +1115,6 @@ import {
   CreateStreamPackageLinearAssemblyProgramResponse,
   ModifyDocToVideoTaskStatusRequest,
   PoliticalAsrReviewTemplateInfo,
-  SubmitHunyuan3DTaskResponse,
   DeleteProcessImageTemplateRequest,
   SmartSubtitlesTaskInput,
   CreateAnimatedGraphicsTemplateResponse,
@@ -1324,7 +1324,7 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 同步接口，使用该接口从参考音频克隆一个音色
+   * 同步接口，使用该接口从参考音频克隆音色。克隆/设计音色数量上限默认100
    */
   async CloneVoice(
     req: CloneVoiceRequest,
@@ -1536,6 +1536,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeLiveRecordTemplatesResponse) => void
   ): Promise<DescribeLiveRecordTemplatesResponse> {
     return this.request("DescribeLiveRecordTemplates", req, cb)
+  }
+
+  /**
+   * 调用该接口，用于创建Agent白模任务。任务和产物只保留 14 天，如需长期保留请及时下载保存。
+   */
+  async CreateAgentWhiteModelTask(
+    req: CreateAgentWhiteModelTaskRequest,
+    cb?: (error: string, rep: CreateAgentWhiteModelTaskResponse) => void
+  ): Promise<CreateAgentWhiteModelTaskResponse> {
+    return this.request("CreateAgentWhiteModelTask", req, cb)
   }
 
   /**
@@ -2104,16 +2114,6 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 提交创建混元3D的任务
-   */
-  async SubmitHunyuan3DTask(
-    req: SubmitHunyuan3DTaskRequest,
-    cb?: (error: string, rep: SubmitHunyuan3DTaskResponse) => void
-  ): Promise<SubmitHunyuan3DTaskResponse> {
-    return this.request("SubmitHunyuan3DTask", req, cb)
-  }
-
-  /**
      * 修改 AIGC 文档生视频任务状态。
 
 包含 confirm（确认当前阶段）和 regenerate（重新生成当前阶段）两种动作含义。
@@ -2634,6 +2634,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 查询用户自定义数字水印模板，支持根据条件，分页查询。
+   */
+  async DescribeBlindWatermarkTemplates(
+    req: DescribeBlindWatermarkTemplatesRequest,
+    cb?: (error: string, rep: DescribeBlindWatermarkTemplatesResponse) => void
+  ): Promise<DescribeBlindWatermarkTemplatesResponse> {
+    return this.request("DescribeBlindWatermarkTemplates", req, cb)
+  }
+
+  /**
    * 修改用户自定义水印模板，水印类型不允许修改。
    */
   async ModifyWatermarkTemplate(
@@ -3053,13 +3063,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查询用户自定义数字水印模板，支持根据条件，分页查询。
+   * 调用该接口，用于查询Agent录制任务的进度以及获取生成结果。
    */
-  async DescribeBlindWatermarkTemplates(
-    req: DescribeBlindWatermarkTemplatesRequest,
-    cb?: (error: string, rep: DescribeBlindWatermarkTemplatesResponse) => void
-  ): Promise<DescribeBlindWatermarkTemplatesResponse> {
-    return this.request("DescribeBlindWatermarkTemplates", req, cb)
+  async DescribeAgentWhiteModelTask(
+    req: DescribeAgentWhiteModelTaskRequest,
+    cb?: (error: string, rep: DescribeAgentWhiteModelTaskResponse) => void
+  ): Promise<DescribeAgentWhiteModelTaskResponse> {
+    return this.request("DescribeAgentWhiteModelTask", req, cb)
   }
 
   /**
@@ -3319,16 +3329,6 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: ActivateStreamPackageResponse) => void
   ): Promise<ActivateStreamPackageResponse> {
     return this.request("ActivateStreamPackage", req, cb)
-  }
-
-  /**
-   * 查询混元3D任务对应的结果
-   */
-  async QueryHunyuan3DTask(
-    req: QueryHunyuan3DTaskRequest,
-    cb?: (error: string, rep: QueryHunyuan3DTaskResponse) => void
-  ): Promise<QueryHunyuan3DTaskResponse> {
-    return this.request("QueryHunyuan3DTask", req, cb)
   }
 
   /**

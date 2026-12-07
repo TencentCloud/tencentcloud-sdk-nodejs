@@ -700,6 +700,10 @@ export interface AlarmNotifyHistory {
    * <p>通知类型，无数据、失效通知不返回该字段。</p><p>枚举值：</p><ul><li>Recovery： 恢复</li><li>FirstTrigger： 首次触发</li><li>ContinueTrigger： 持续触发</li></ul>
    */
   NotifyType?: string
+  /**
+   * <p>1=存在或无法判定，0=按策略库查不到</p>
+   */
+  PolicyExists?: number
 }
 
 /**

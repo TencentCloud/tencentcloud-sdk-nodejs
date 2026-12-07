@@ -72,6 +72,7 @@ import {
   Instance,
   InquirePriceUpdateServiceConfigsRequest,
   CreateInferServiceByTemplateResponse,
+  RenewInferServiceResponse,
   CreateMuskPromptResponse,
   ServiceMetaData,
   ResetInstancesPasswordRequest,
@@ -97,6 +98,7 @@ import {
   DescribeApplicationsRequest,
   CreateApplicationRequest,
   ContainerInfo,
+  RenewInferServiceRequest,
   UpdateServiceConfigsRequest,
   COSStorage,
   DescribeScenesRequest,
@@ -210,6 +212,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 获取prompt任务列表
+   */
+  async DescribeMuskPrompts(
+    req: DescribeMuskPromptsRequest,
+    cb?: (error: string, rep: DescribeMuskPromptsResponse) => void
+  ): Promise<DescribeMuskPromptsResponse> {
+    return this.request("DescribeMuskPrompts", req, cb)
+  }
+
+  /**
    * 本接口 (RunInstances) 用于创建一个或多个指定配置的实例。
    */
   async RunInstances(
@@ -261,13 +273,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 获取prompt任务列表
+   * 续费包年包月推理服务(PREPAID 专用)。POSTPAID 服务调用返回 PostpaidByHourNotSupportRenew。
    */
-  async DescribeMuskPrompts(
-    req: DescribeMuskPromptsRequest,
-    cb?: (error: string, rep: DescribeMuskPromptsResponse) => void
-  ): Promise<DescribeMuskPromptsResponse> {
-    return this.request("DescribeMuskPrompts", req, cb)
+  async RenewInferService(
+    req: RenewInferServiceRequest,
+    cb?: (error: string, rep: RenewInferServiceResponse) => void
+  ): Promise<RenewInferServiceResponse> {
+    return this.request("RenewInferService", req, cb)
   }
 
   /**

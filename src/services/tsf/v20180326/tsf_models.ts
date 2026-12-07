@@ -3258,10 +3258,12 @@ export interface DescribePublicConfigRequest {
 export interface ImageRepository {
   /**
    * 仓库名,含命名空间,如tsf/nginx
+   * @deprecated
    */
   Reponame?: string
   /**
    * 仓库类型
+   * @deprecated
    */
   Repotype?: string
   /**
@@ -5874,201 +5876,312 @@ export interface DescribeGroupUseDetailResponse {
  */
 export interface ContainerGroupDeploy {
   /**
-   * 部署组id
+   * <p>部署组id</p>
    */
   GroupId?: string
   /**
-   * 分组名称
+   * <p>分组名称</p>
    */
   GroupName?: string
   /**
-   * 实例总数
+   * <p>实例总数</p>
    */
   InstanceNum?: number
   /**
-   * 已启动实例总数
+   * <p>已启动实例总数</p>
    */
   CurrentNum?: number
   /**
-   * 镜像server
+   * <p>镜像server</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Server?: string
   /**
-   * 镜像名，如/tsf/nginx
+   * <p>无</p>
 注意：此字段可能返回 null，表示取不到有效值。
+   * @deprecated
    */
   Reponame?: string
   /**
-   * 镜像版本名称
+   * <p>镜像版本名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TagName?: string
   /**
-   * 业务容器初始分配的 CPU 核数，对应 K8S request
+   * <p>业务容器初始分配的 CPU 核数，对应 K8S request</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   CpuRequest?: string
   /**
-   * 业务容器最大分配的 CPU 核数，对应 K8S limit
+   * <p>业务容器最大分配的 CPU 核数，对应 K8S limit</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   CpuLimit?: string
   /**
-   * 业务容器初始分配的内存 MiB 数，对应 K8S request
+   * <p>业务容器初始分配的内存 MiB 数，对应 K8S request</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   MemRequest?: string
   /**
-   * 业务容器最大分配的内存 MiB 数，对应 K8S limit
+   * <p>业务容器最大分配的内存 MiB 数，对应 K8S limit</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   MemLimit?: string
   /**
-   * 0:公网 1:集群内访问 2：NodePort
+   * <p>0:公网 1:集群内访问 2：NodePort</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AccessType?: number
   /**
-   * 端口映射
+   * <p>端口映射</p>
    */
   ProtocolPorts?: Array<ProtocolPort>
   /**
-   * 更新方式：0:快速更新 1:滚动更新
+   * <p>更新方式：0:快速更新 1:滚动更新</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   UpdateType?: number
   /**
-   * 更新间隔,单位秒
+   * <p>更新间隔,单位秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   UpdateIvl?: number
   /**
-   * jvm参数
+   * <p>jvm参数</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   JvmOpts?: string
   /**
-   * 子网id
+   * <p>子网id</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   SubnetId?: string
   /**
-   * agent容器初始分配的 CPU 核数，对应 K8S request
+   * <p>agent容器初始分配的 CPU 核数，对应 K8S request</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AgentCpuRequest?: string
   /**
-   * agent容器最大分配的 CPU 核数，对应 K8S limit
+   * <p>agent容器最大分配的 CPU 核数，对应 K8S limit</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AgentCpuLimit?: string
   /**
-   * agent容器初始分配的内存 MiB 数，对应 K8S request
+   * <p>agent容器初始分配的内存 MiB 数，对应 K8S request</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AgentMemRequest?: string
   /**
-   * agent容器最大分配的内存 MiB 数，对应 K8S limit
+   * <p>agent容器最大分配的内存 MiB 数，对应 K8S limit</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AgentMemLimit?: string
   /**
-   * istioproxy容器初始分配的 CPU 核数，对应 K8S request
+   * <p>istioproxy容器初始分配的 CPU 核数，对应 K8S request</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   IstioCpuRequest?: string
   /**
-   * istioproxy容器最大分配的 CPU 核数，对应 K8S limit
+   * <p>istioproxy容器最大分配的 CPU 核数，对应 K8S limit</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   IstioCpuLimit?: string
   /**
-   * istioproxy容器初始分配的内存 MiB 数，对应 K8S request
+   * <p>istioproxy容器初始分配的内存 MiB 数，对应 K8S request</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   IstioMemRequest?: string
   /**
-   * istioproxy容器最大分配的内存 MiB 数，对应 K8S limit
+   * <p>istioproxy容器最大分配的内存 MiB 数，对应 K8S limit</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   IstioMemLimit?: string
   /**
-   * 部署组的环境变量数组，这里没有展示 tsf 使用的环境变量，只展示了用户设置的环境变量。
+   * <p>部署组的环境变量数组，这里没有展示 tsf 使用的环境变量，只展示了用户设置的环境变量。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Envs?: Array<Env>
   /**
-   * 健康检查配置信息，若不指定该参数，则默认不设置健康检查。
+   * <p>健康检查配置信息，若不指定该参数，则默认不设置健康检查。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   HealthCheckSettings?: HealthCheckSettings
   /**
-   * 是否部署Agent容器
+   * <p>是否部署Agent容器</p>
    */
   DeployAgent?: boolean
   /**
-   * 部署组备注
+   * <p>部署组备注</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Alias?: string
   /**
-   * 是否创建 k8s service
+   * <p>是否创建 k8s service</p>
    */
   DisableService?: boolean
   /**
-   * service 是否为 headless 类型
+   * <p>service 是否为 headless 类型</p>
    */
   HeadlessService?: boolean
   /**
-   * TcrRepoInfo值
+   * <p>TcrRepoInfo值</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TcrRepoInfo?: TcrRepoInfo
   /**
-   * 数据卷信息，数组结构
+   * <p>数据卷信息，数组结构</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   VolumeInfos?: Array<VolumeInfo>
   /**
-   * 数据卷挂载信息，list
+   * <p>数据卷挂载信息，list</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   VolumeMountInfos?: Array<VolumeMountInfo>
   /**
-   * KubeInjectEnable值
+   * <p>KubeInjectEnable值</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   KubeInjectEnable?: boolean
   /**
-   * 仓库类型 (person, tcr)
+   * <p>仓库类型 (person, tcr)</p>
    */
   RepoType?: string
   /**
-   * 预热配置设置
+   * <p>预热配置设置</p>
    */
   WarmupSetting?: WarmupSetting
   /**
-   * Envoy网关服务配置
+   * <p>Envoy网关服务配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   GatewayConfig?: GatewayConfig
   /**
-   * 容器名称
+   * <p>容器名称</p>
    */
   ContainerName?: string
   /**
-   * 附加容器列表
+   * <p>附加容器列表</p>
    */
   AdditionalContainerList?: Array<GroupContainerInfo>
   /**
-   * 内部容器列表
+   * <p>内部容器列表</p>
    */
   InternalContainerList?: Array<GroupContainerInfo>
   /**
-   * service列表
+   * <p>service列表</p>
    */
   ServiceSettingList?: Array<ServiceSetting>
+  /**
+   * <p>mesh版本选择</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MeshSidecarVersion?: string
+  /**
+   * <p>工作负载类型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ContainerKind?: string
+  /**
+   * <p>容器平台集群 ID；空则回落为 ClusterId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CpClusterId?: string
+  /**
+   * <p>部署描述</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DeployDesc?: string
+  /**
+   * <p>镜像拉取 Secret 名称列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ImagePullSecretList?: Array<string>
+  /**
+   * <p>实际使用的 K8s 命名空间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  K8sNamespaceName?: string
+  /**
+   * <p>可观测配置（agent 资源、业务日志配置等）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ObservabilityConfig?: ObservabilityConfig
+  /**
+   * <p>StatefulSet 滚动更新 partition</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Partition?: number
+  /**
+   * <p>StatefulSet Pod 管理策略</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PodManagementPolicyType?: string
+  /**
+   * <p>DB 中镜像仓库名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  RepoNameFromDB?: string
+  /**
+   * <p>Pod 重启策略</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  RestartPolicy?: string
+  /**
+   * <p>容器启动参数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  RunArg?: string
+  /**
+   * <p>容器启动命令</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  RunCommand?: string
+  /**
+   * <p>服务治理配置（开关、类型、Mesh/Istio 等）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ServiceGovernanceConfig?: ServiceGovernanceConfig
+  /**
+   * <p>是否开启静态 IP</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  StaticIpEnabled?: boolean
+  /**
+   * <p>DB 中镜像 tag</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TagNameFromDB?: string
+  /**
+   * <p>TSF 内置环境变量名列表（展示用）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TsfDefaultEnvs?: Array<string>
+  /**
+   * <p>已更新实例数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UpdatedNum?: number
+  /**
+   * <p>数据卷定义列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  VolumeInfoList?: Array<VolumeInfo>
+  /**
+   * <p>数据卷挂载列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  VolumeMountInfoList?: Array<VolumeMountInfo>
+  /**
+   * <p>生命周期钩子</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LifeCycleHookList?: Array<LifeCycleHook>
+  /**
+   * <p>是否特权容器</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PrivilegeContainerEnable?: boolean
 }
 
 /**
@@ -12559,6 +12672,7 @@ export interface ContainerGroupDetail {
   /**
    * 镜像名，如/tsf/nginx
 注意：此字段可能返回 null，表示取不到有效值。
+   * @deprecated
    */
   Reponame?: string
   /**
@@ -15848,6 +15962,67 @@ export interface ReleasePublicConfigRequest {
    * 发布描述，最多支持200个字符。
    */
   ReleaseDesc?: string
+}
+
+/**
+ * 可观测配置（agent 资源、业务日志配置等）
+ */
+export interface ObservabilityConfig {
+  /**
+   * <p>业务日志配置 ID 列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BusinessLogConfigIdList?: Array<string>
+  /**
+   * <p>业务日志投递配置 ID 列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BusinessLogDeliveryConfigIdList?: Array<string>
+  /**
+   * <p>Agent 容器 CPU request</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AgentCpuRequest?: string
+  /**
+   * <p>Agent 容器 CPU limit</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AgentCpuLimit?: string
+  /**
+   * <p>Agent 容器内存 request</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AgentMemRequest?: string
+  /**
+   * <p>Agent 容器内存 limit</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AgentMemLimit?: string
+  /**
+   * <p>Agent 完整镜像地址（CDI/部署侧填充）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FullImagePath?: string
+  /**
+   * <p>Agent 容器名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ContainerName?: string
+  /**
+   * <p>Agent 全量环境变量（含平台内置）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AllEnvs?: Array<Env>
+  /**
+   * <p>Agent 全量挂载</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AllVolumeMountInfos?: Array<VolumeMountInfo>
+  /**
+   * <p>是否开启可观测</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EnableTelemetry?: boolean
 }
 
 /**

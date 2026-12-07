@@ -1690,6 +1690,20 @@ export interface DescribeImageReviewUsageDataResponse {
 }
 
 /**
+ * 图片审核次数统计数据。
+ */
+export interface ImageReviewUsageDataItem {
+  /**
+   * 数据所在时间区间的开始时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#52)。如：当时间粒度为天，2018-12-01T00:00:00+08:00，表示2018年12月1日（含）到2018年12月2日（不含）区间。
+   */
+  Time: string
+  /**
+   * 次数。
+   */
+  Count: number
+}
+
+/**
  * 临时凭证
  */
 export interface TempCertificate {
@@ -8211,45 +8225,25 @@ export interface PornAsrReviewTemplateInfo {
 }
 
 /**
- * 视频拆条结果。
+ * 爆款复刻内容/风格参数。
  */
-export interface AiRecognitionTaskSegmentResult {
+export interface CloneViralContent {
   /**
-   * 任务状态，有 PROCESSING，SUCCESS 和 FAIL 三种。
+   * <p>自定义提示词，对生成视频的要求。</p>
    */
-  Status?: string
+  UserPrompt?: string
   /**
-   * 错误码，空字符串表示成功，其他值表示失败，取值请参考 [视频处理类错误码](https://cloud.tencent.com/document/product/266/50368#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81) 列表。
+   * <p>生成视频的目标语言。</p><p>枚举值：</p><ul><li>zh： 中文。</li><li>en： 英文。</li><li>ja： 日文。</li><li>ko： 韩文。</li><li>es： 西班牙文。</li><li>pt： 葡萄牙文。</li><li>instrumental： 纯音乐无口播。</li></ul><p>默认值：不指定。</p>
    */
-  ErrCodeExt?: string
+  Language?: string
   /**
-   * 错误码，0 表示成功，其他值表示失败（该字段已不推荐使用，建议使用新的错误码字段 ErrCodeExt）。
+   * <p>目标市场。</p><p>枚举值：</p><ul><li>north_america： 北美。</li><li>europe： 欧洲。</li><li>china： 中国。</li><li>japan： 日本。</li><li>korea： 韩国。</li><li>sea： 东南亚。</li><li>brazil： 巴西。</li></ul><p>默认值：不指定。</p>
    */
-  ErrCode?: number
+  Market?: string
   /**
-   * 错误信息。
+   * <p>裂变程度。</p><p>枚举值：</p><ul><li>exact： 精准1:1复刻。</li><li>low： 低。</li><li>medium： 中等。</li><li>high： 高。</li></ul>
    */
-  Message?: string
-  /**
-   * 视频拆条任务输入信息。
-   */
-  Input?: AiRecognitionTaskSegmentResultInput
-  /**
-   * 视频拆条任务输出信息。
-   */
-  Output?: AiRecognitionTaskSegmentResultOutput
-  /**
-   * 视频拆条任务进度，取值范围 [0-100] 。
-   */
-  Progress?: number
-  /**
-   * 视频拆条任务开始执行的时间，采用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
-   */
-  BeginProcessTime?: string
-  /**
-   * 视频拆条任务执行完毕的时间，采用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
-   */
-  FinishTime?: string
+  FissionLevel?: string
 }
 
 /**
@@ -10018,6 +10012,44 @@ export interface RebuildAudioInfo {
    * 音频降噪控制参数。
    */
   AudioDenoiseInfo?: AudioDenoiseInfo
+}
+
+/**
+ * 爆款复刻输出配置信息。
+ */
+export interface CloneViralOutputConfig {
+  /**
+   * <p>存储模式。</p><p>枚举值：</p><ul><li>Temporary： 临时存储，生成的视频文件不会存储到云点播，可在事件通知中获取到临时访问的 URL，有效期 7 天。</li><li>Permanent： 永久存储，生成的视频文件将存储到云点播，可在事件通知中获取到 FileId。</li></ul><p>默认值：Temporary</p>
+   */
+  StorageMode?: string
+  /**
+   * <p>输出媒体文件名，最长 64 个字符。缺省由系统指定生成文件名。</p>
+   */
+  MediaName?: string
+  /**
+   * <p>分类ID，用于对媒体进行分类管理，可通过 <a href="/document/product/266/7812">创建分类</a> 接口，创建分类，获得分类 ID。<li>默认值：0，表示其他分类。</li></p>
+   */
+  ClassId?: number
+  /**
+   * <p>输出文件的过期时间，超过该时间文件将被删除，默认为永久不过期，格式按照 ISO 8601标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p>
+   */
+  ExpireTime?: string
+  /**
+   * <p>输出时长，必须为整数；0 表示跟随参考视频。</p><p>单位：秒。</p><p>未传或为 0 时跟随参考视频，非零时 flash 支持 4 至 15 秒、script+pro 支持 4 至 30 秒、motion+pro 支持 4 至 120 秒，且不能超过参考视频时长，负数、小数和超出当前模式档位范围的值均会报参数错误。</p>
+   */
+  Duration?: number
+  /**
+   * <p>分辨率。 </p><p>入参限制：支持 720P、1080P</p>
+   */
+  Resolution?: string
+  /**
+   * <p>宽高比。</p><p>入参限制：16:9、4:3、1:1、3:4、9:16、21:9、adaptive。adaptive 仅 pro 支持。为空时按参考视频方向选择。</p>
+   */
+  AspectRatio?: string
+  /**
+   * <p>模式。</p><p>枚举值：</p><ul><li>pro： 专业版</li><li>flash： 高级版</li></ul><p>默认值：flash</p>
+   */
+  ModelTier?: string
 }
 
 /**
@@ -13495,6 +13527,65 @@ export interface DesignVoiceAsyncRequest {
 }
 
 /**
+ * CreateAIRecognitionTemplate请求参数结构体
+ */
+export interface CreateAIRecognitionTemplateRequest {
+  /**
+   * <b>点播[应用](/document/product/266/14574) ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b>
+   */
+  SubAppId?: number
+  /**
+   * 音视频内容识别模板名称，长度限制：64 个字符。
+   */
+  Name?: string
+  /**
+   * 音视频内容识别模板描述信息，长度限制：256 个字符。
+   */
+  Comment?: string
+  /**
+   * 视频片头片尾识别控制参数。
+   */
+  HeadTailConfigure?: HeadTailConfigureInfo
+  /**
+   * 视频拆条识别控制参数。
+   */
+  SegmentConfigure?: SegmentConfigureInfo
+  /**
+   * 人脸识别控制参数。
+   */
+  FaceConfigure?: FaceConfigureInfo
+  /**
+   * 文本全文识别控制参数。
+   */
+  OcrFullTextConfigure?: OcrFullTextConfigureInfo
+  /**
+   * 文本关键词识别控制参数。
+   */
+  OcrWordsConfigure?: OcrWordsConfigureInfo
+  /**
+   * 语音全文识别控制参数。
+<font color=red>注意：本参数已不再维护，推荐使用 AsrTranslateConfigure 参数发起语音翻译识别（当 DstLanguage 不填或填空字符串时，则不进行翻译，计费项和语音全文识别一致）。</font> 
+   */
+  AsrFullTextConfigure?: AsrFullTextConfigureInfo
+  /**
+   * 语音关键词识别控制参数。
+   */
+  AsrWordsConfigure?: AsrWordsConfigureInfo
+  /**
+   * 语音翻译识别控制参数。
+   */
+  AsrTranslateConfigure?: AsrTranslateConfigureInfo
+  /**
+   * 物体识别控制参数。
+   */
+  ObjectConfigure?: ObjectConfigureInfo
+  /**
+   * 截帧间隔，单位为秒。当不填时，默认截帧间隔为 1 秒，最小值为 0.5 秒。
+   */
+  ScreenshotInterval?: number
+}
+
+/**
  * 图片水印模板
  */
 export interface ImageWatermarkTemplate {
@@ -14196,17 +14287,37 @@ export interface ProcessImageAsyncTaskInput {
 }
 
 /**
- * 图片审核次数统计数据。
+ * 爆款复刻任务输入信息。
  */
-export interface ImageReviewUsageDataItem {
+export interface CloneViralTaskInput {
   /**
-   * 数据所在时间区间的开始时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#52)。如：当时间粒度为天，2018-12-01T00:00:00+08:00，表示2018年12月1日（含）到2018年12月2日（不含）区间。
+   * <p>爆款复刻输入文件信息。</p>
    */
-  Time: string
+  FileInfos?: Array<CloneViralInputFileInfo>
   /**
-   * 次数。
+   * <p>生成模式。</p><p>枚举值：</p><ul><li>script： 脚本级爆款复刻。</li><li>motion： 动作级爆款复刻。</li></ul><p>默认值：script</p>
    */
-  Count: number
+  Mode?: string
+  /**
+   * <p>产品信息。当生成模式 为 script 和 motion 时必填。</p>
+   */
+  Product?: CloneViralProduct
+  /**
+   * <p>内容/风格相关参数。</p>
+   */
+  Content?: CloneViralContent
+  /**
+   * <p>模特形象相关参数。</p>
+   */
+  Persona?: CloneViralPersona
+  /**
+   * <p>其他参考素材（如背景、服装）。</p>
+   */
+  Reference?: CloneViralReference
+  /**
+   * <p>输出配置信息。</p>
+   */
+  OutputConfig?: CloneViralOutputConfig
 }
 
 /**
@@ -18388,6 +18499,44 @@ export interface AiReviewPoliticalAsrTaskInput {
 }
 
 /**
+ * 爆款复刻任务输出文件信息。
+ */
+export interface CloneViralTaskOutputFileInfo {
+  /**
+   * <p>存储模式。</p><p>枚举值：</p><ul><li>Temporary： 临时存储，生成的视频文件不会存储到云点播，可在事件通知中获取到临时访问的 URL，有效期 7 天。</li><li>Permanent： 永久存储，生成的视频文件将存储到云点播，可在事件通知中获取到 FileId。</li></ul><p>默认值：Temporary</p>
+   */
+  StorageMode?: string
+  /**
+   * <p>输出媒体文件名，最长 64 个字符。缺省由系统指定生成文件名。</p>
+   */
+  MediaName?: string
+  /**
+   * <p>分类ID，用于对媒体进行分类管理，可通过 <a href="/document/product/266/7812">创建分类</a> 接口，创建分类，获得分类 ID。<li>默认值：0，表示其他分类。</li></p>
+   */
+  ClassId?: number
+  /**
+   * <p>输出文件的过期时间，超过该时间文件将被删除，默认为永久不过期，格式按照 ISO 8601标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p>
+   */
+  ExpireTime?: string
+  /**
+   * <p>文件类型，例如 mp4、flv 等。</p>
+   */
+  FileType?: string
+  /**
+   * <p>媒体文件 ID。当 StorageMode 为 Permanent 时有效。</p>
+   */
+  FileId?: string
+  /**
+   * <p>媒体文件播放地址。</p>
+   */
+  FileUrl?: string
+  /**
+   * <p>输出视频的元信息。</p>
+   */
+  MetaData?: MediaMetaData
+}
+
+/**
  * 提取盲水印输入信息
  */
 export interface ExtractBlindWatermarkInputInfo {
@@ -19656,7 +19805,7 @@ export interface AigcImageTaskInputFileInfo {
    */
   FileId?: string
   /**
-   * <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。<br>说明：</p><ol><li>推荐使用小于7M的图片；</li><li>图片格式的取值为：jpeg，jpg, png, webp。</li></ol>
+   * <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。说明：1. 推荐使用小于7MB的图片；2. 图片格式的取值为：jpeg，jpg, png, webp。</p>
    */
   Url?: string
   /**
@@ -20925,6 +21074,10 @@ export interface EventContent {
    * <p>AIGC 混元 3D 任务信息，仅当 EventType 为 AigcHunyuan3DTaskComplete，该字段有值。</p>
    */
   AigcHunyuan3DCompleteEvent?: AigcHunyuan3DTask
+  /**
+   * <p>爆款复刻任务信息，仅当 EventType 为CloneViralComplete，该字段有值。</p>
+   */
+  CloneViralCompleteEvent?: CloneViralTask
 }
 
 /**
@@ -20951,6 +21104,24 @@ export interface HighlightsConfigureInfoForUpdate {
 <li>OFF：关闭智能精彩片段任务。</li>
    */
   Switch?: string
+}
+
+/**
+ * 爆款复刻输入文件信息。
+ */
+export interface CloneViralInputFileInfo {
+  /**
+   * <p>输入的视频文件类型。取值有： <li>File：点播媒体文件；</li> <li>Url：可访问的 Url；</li></p>
+   */
+  Type?: string
+  /**
+   * <p>媒体文件 ID，即该文件在云点播上的全局唯一标识符，在上传成功后由云点播后台分配。可以在 <a href="/document/product/266/7830">视频上传完成事件通知</a> 或 <a href="https://console.cloud.tencent.com/vod/media">云点播控制台</a> 获取该字段。当 Type 取值为 File 时，本参数有效。</p>
+   */
+  FileId?: string
+  /**
+   * <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。</p>
+   */
+  Url?: string
 }
 
 /**
@@ -21308,6 +21479,16 @@ export interface CreateAigcApiTokenRequest {
 }
 
 /**
+ * 爆款复刻输出信息。
+ */
+export interface CloneViralTaskOutput {
+  /**
+   * <p>爆款复刻输出文件信息。</p>
+   */
+  FileInfos?: Array<CloneViralTaskOutputFileInfo>
+}
+
+/**
  * DescribeDrmDataKey请求参数结构体
  */
 export interface DescribeDrmDataKeyRequest {
@@ -21466,62 +21647,45 @@ export interface ExtractTraceWatermarkResponse {
 }
 
 /**
- * CreateAIRecognitionTemplate请求参数结构体
+ * 视频拆条结果。
  */
-export interface CreateAIRecognitionTemplateRequest {
+export interface AiRecognitionTaskSegmentResult {
   /**
-   * <b>点播[应用](/document/product/266/14574) ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b>
+   * 任务状态，有 PROCESSING，SUCCESS 和 FAIL 三种。
    */
-  SubAppId?: number
+  Status?: string
   /**
-   * 音视频内容识别模板名称，长度限制：64 个字符。
+   * 错误码，空字符串表示成功，其他值表示失败，取值请参考 [视频处理类错误码](https://cloud.tencent.com/document/product/266/50368#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81) 列表。
    */
-  Name?: string
+  ErrCodeExt?: string
   /**
-   * 音视频内容识别模板描述信息，长度限制：256 个字符。
+   * 错误码，0 表示成功，其他值表示失败（该字段已不推荐使用，建议使用新的错误码字段 ErrCodeExt）。
    */
-  Comment?: string
+  ErrCode?: number
   /**
-   * 视频片头片尾识别控制参数。
+   * 错误信息。
    */
-  HeadTailConfigure?: HeadTailConfigureInfo
+  Message?: string
   /**
-   * 视频拆条识别控制参数。
+   * 视频拆条任务输入信息。
    */
-  SegmentConfigure?: SegmentConfigureInfo
+  Input?: AiRecognitionTaskSegmentResultInput
   /**
-   * 人脸识别控制参数。
+   * 视频拆条任务输出信息。
    */
-  FaceConfigure?: FaceConfigureInfo
+  Output?: AiRecognitionTaskSegmentResultOutput
   /**
-   * 文本全文识别控制参数。
+   * 视频拆条任务进度，取值范围 [0-100] 。
    */
-  OcrFullTextConfigure?: OcrFullTextConfigureInfo
+  Progress?: number
   /**
-   * 文本关键词识别控制参数。
+   * 视频拆条任务开始执行的时间，采用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
    */
-  OcrWordsConfigure?: OcrWordsConfigureInfo
+  BeginProcessTime?: string
   /**
-   * 语音全文识别控制参数。
-<font color=red>注意：本参数已不再维护，推荐使用 AsrTranslateConfigure 参数发起语音翻译识别（当 DstLanguage 不填或填空字符串时，则不进行翻译，计费项和语音全文识别一致）。</font> 
+   * 视频拆条任务执行完毕的时间，采用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
    */
-  AsrFullTextConfigure?: AsrFullTextConfigureInfo
-  /**
-   * 语音关键词识别控制参数。
-   */
-  AsrWordsConfigure?: AsrWordsConfigureInfo
-  /**
-   * 语音翻译识别控制参数。
-   */
-  AsrTranslateConfigure?: AsrTranslateConfigureInfo
-  /**
-   * 物体识别控制参数。
-   */
-  ObjectConfigure?: ObjectConfigureInfo
-  /**
-   * 截帧间隔，单位为秒。当不填时，默认截帧间隔为 1 秒，最小值为 0.5 秒。
-   */
-  ScreenshotInterval?: number
+  FinishTime?: string
 }
 
 /**
@@ -21728,6 +21892,10 @@ export interface PullUploadRequest {
    * <p>媒体存储路径，以/开头。<br>只有<a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的子应用可以指定存储路径。</p>
    */
   MediaStoragePath?: string
+  /**
+   * <p>标签。</p>
+   */
+  Tags?: Array<string>
 }
 
 /**
@@ -23433,6 +23601,10 @@ export interface DescribeTaskDetailResponse {
    */
   SearchMediaBySemanticsAsync?: SearchMediaBySemanticsAsync
   /**
+   * <p>爆款复刻信息，仅当 TaskType 为 CloneViral 时，该字段有值。</p>
+   */
+  CloneViralTask?: CloneViralTask
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -23588,6 +23760,32 @@ export interface CreateProcedureTemplateResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 爆款复刻模特形象。
+ */
+export interface CloneViralPersona {
+  /**
+   * <p>模特性别</p><p>枚举值：</p><ul><li>male： 男性。</li><li>female： 女性。</li><li>any： 任何性别。</li></ul>
+   */
+  Gender?: string
+  /**
+   * <p>年龄段。</p><p>枚举值：</p><ul><li>teenager： 少年。</li><li>youth： 青年。</li><li>middle_aged： 中年。</li><li>senior： 老年。</li></ul>
+   */
+  Age?: string
+  /**
+   * <p>外观特征。</p><p>枚举值：</p><ul><li>caucasian： 高加索。</li><li>asian： 亚裔。</li><li>latino： 拉丁。</li><li>african： 非裔。</li><li>middle_eastern： 中东。</li></ul>
+   */
+  Ethnicity?: string
+  /**
+   * <p>体型。</p><p>枚举值：</p><ul><li>slim： 苗条。</li><li>standard： 标准。</li><li>athletic： 运动型。</li><li>chubby： 圆润。</li></ul>
+   */
+  BodyType?: string
+  /**
+   * <p>人物图片文件信息。</p>
+   */
+  Images?: Array<CloneViralInputFileInfo>
 }
 
 /**
@@ -24586,6 +24784,20 @@ export interface ProhibitedOcrReviewTemplateInfoForUpdate {
    * 判定需人工复核是否违规的分数阈值，当审核达到该分数以上，认为需人工复核，不填默认为 75 分。取值范围：0~100。
    */
   ReviewConfidence?: number
+}
+
+/**
+ * 动作级补充素材：服饰套装 / 背景。
+ */
+export interface CloneViralReference {
+  /**
+   * <p>服饰套装参考图文件信息，多套按视频中的分段换装。</p>
+   */
+  Outfits?: Array<CloneViralInputFileInfo>
+  /**
+   * <p>背景/场景参考图文件信息。</p>
+   */
+  Backgrounds?: Array<CloneViralInputFileInfo>
 }
 
 /**
@@ -26987,6 +27199,52 @@ export interface CLSLogsetInfo {
    * 日志集名。
    */
   LogsetName?: string
+}
+
+/**
+ * 爆款复刻任务信息。
+ */
+export interface CloneViralTask {
+  /**
+   * <p>任务 ID。</p>
+   */
+  TaskId?: string
+  /**
+   * <p>任务状态，取值：<li>PROCESSING：处理中；</li><li>FINISH：已完成。</li></p>
+   */
+  Status?: string
+  /**
+   * <p>错误码。源异常时返回非0错误码，返回0时请使用各个具体任务的 ErrCode。</p>
+   */
+  ErrCode?: number
+  /**
+   * <p>扩展错误码。</p>
+   */
+  ErrCodeExt?: string
+  /**
+   * <p>错误信息。</p>
+   */
+  Message?: string
+  /**
+   * <p>任务进度，取值范围 [0-100] 。</p>
+   */
+  Progress?: number
+  /**
+   * <p>爆款复制任务输入信息。</p>
+   */
+  Input?: CloneViralTaskInput
+  /**
+   * <p>爆款复制任务输出信息。</p>
+   */
+  Output?: CloneViralTaskOutput
+  /**
+   * <p>来源上下文，用于透传用户请求信息，任务流状态变更回调将返回该字段值，最长 1000 个字符。</p>
+   */
+  SessionContext?: string
+  /**
+   * <p>用于去重的识别码，如果七天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>
+   */
+  SessionId?: string
 }
 
 /**
@@ -30195,21 +30453,6 @@ export interface HDRInfo {
 }
 
 /**
- * 视频编辑极速高清参数配置。
- */
-export interface EditMediaTEHDConfig {
-  /**
-   * 极速高清类型，可选值：<li>TEHD-100 表示极速高清-100;</li> <li>OFF 表示关闭极速高清。</li>不填表示 OFF。
-   */
-  Type: string
-  /**
-   * 视频码率上限，当 Type 指定了极速高清类型时有效。
-不填或填0表示由云点播自动设置码率上限。
-   */
-  MaxVideoBitrate?: number
-}
-
-/**
  * 智能识别结果。
  */
 export interface AiRecognitionResult {
@@ -30269,4 +30512,33 @@ export interface AiRecognitionResult {
  ObjectRecognition 时有效。
    */
   ObjectTask?: AiRecognitionTaskObjectResult
+}
+
+/**
+ * 视频编辑极速高清参数配置。
+ */
+export interface EditMediaTEHDConfig {
+  /**
+   * 极速高清类型，可选值：<li>TEHD-100 表示极速高清-100;</li> <li>OFF 表示关闭极速高清。</li>不填表示 OFF。
+   */
+  Type: string
+  /**
+   * 视频码率上限，当 Type 指定了极速高清类型时有效。
+不填或填0表示由云点播自动设置码率上限。
+   */
+  MaxVideoBitrate?: number
+}
+
+/**
+ * 爆款复刻产品信息。
+ */
+export interface CloneViralProduct {
+  /**
+   * <p>产品描述。</p>
+   */
+  Description?: string
+  /**
+   * <p>产品图的输入信息。</p>
+   */
+  Images?: Array<CloneViralInputFileInfo>
 }

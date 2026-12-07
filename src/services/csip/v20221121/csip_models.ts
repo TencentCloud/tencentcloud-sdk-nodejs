@@ -70,15 +70,15 @@ Status：处理状态，可选值：PENDING（未处理） / HANDLED（已处理
  */
 export interface ExposeRiskItem {
   /**
-   * 规则类型
+   * <p>规则类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>
    */
   RuleType?: string
   /**
-   * 风险等级
+   * <p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
    */
   Severity?: string
   /**
-   * 规则名称
+   * <p>规则名称</p>
    */
   Title?: string
 }
@@ -416,7 +416,7 @@ export interface DescribeCosBucketBillingInfoResponse {
  */
 export interface DescribeExposeRulesRequest {
   /**
-   * 过滤项
+   * <p>过滤项</p>
    */
   Filters?: Array<Filters>
 }
@@ -1535,23 +1535,23 @@ export interface DescribeRiskRulesRequest {
    */
   MemberId?: Array<string>
   /**
-   * 过滤内容
+   * <p>过滤内容</p>
    */
   Filters?: Array<Filters>
   /**
-   * 分页大小
+   * <p>分页大小</p>
    */
   Limit?: number
   /**
-   * 偏移量
+   * <p>偏移量</p>
    */
   Offset?: number
   /**
-   * 排序类型
+   * <p>排序类型</p>
    */
   Order?: string
   /**
-   * 排序字段
+   * <p>排序字段</p>
    */
   By?: string
 }
@@ -2505,11 +2505,11 @@ export interface UebaUserSummaryElement {
  */
 export interface DescribeExposuresResponse {
   /**
-   * 云边界分析资产数量
+   * <p>云边界分析资产数量</p>
    */
   TotalCount?: number
   /**
-   * 云边界分析资产列表
+   * <p>云边界分析资产列表</p>
    */
   ExposeList?: Array<ExposesItem>
   /**
@@ -2651,7 +2651,7 @@ export interface Place {
  */
 export interface ModifyRiskScanCronConfigResponse {
   /**
-   * <p>操作返回</p>
+   * <p>操作返回</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
    */
   Message?: string
   /**
@@ -3351,23 +3351,23 @@ export interface DescribeSecurityScoreRuleResponse {
  */
 export interface PortDetectInfo {
   /**
-   * 主机地址(ip或者域名)
+   * <p>主机地址(ip或者域名)</p>
    */
   Host?: string
   /**
-   * 端口
+   * <p>端口</p>
    */
   Port?: number
   /**
-   * 协议
+   * <p>协议</p>
    */
   Protocol?: string
   /**
-   * 状态
+   * <p>状态</p><p>枚举值：</p><ul><li>open： 开放</li><li>acl： 限制访问</li><li>close： 无法访问</li></ul>
    */
   Status?: string
   /**
-   * 最近发现时间
+   * <p>最近发现时间</p>
    */
   UpdateTime?: string
 }
@@ -6407,21 +6407,29 @@ export interface DescribeBackendScanEngineRegionListRequest {
  */
 export interface TaskInfo {
   /**
-   * 检测时间
+   * <p>检测时间</p>
    */
   ScanTime?: string
   /**
-   * 任务ID
+   * <p>任务ID</p>
    */
   TaskID?: string
   /**
-   * 任务状态
+   * <p>任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务进行中</li></ul>
    */
   Status?: string
   /**
-   * 任务进度
+   * <p>任务进度</p>
    */
   Progress?: number
+  /**
+   * <p>子任务总数量</p>
+   */
+  SubTaskTotal?: number
+  /**
+   * <p>已完成的子任务数量</p>
+   */
+  SubTaskFinished?: number
 }
 
 /**
@@ -7357,19 +7365,19 @@ OFF：禁用
  */
 export interface DescribeAssetRiskListResponse {
   /**
-   * 资产视角下风险数量
+   * <p>资产视角下风险数量</p>
    */
   TotalCount?: number
   /**
-   * 资产视角下风险列表
+   * <p>资产视角下风险列表</p>
    */
   AssetRiskList?: Array<AssetRiskItem>
   /**
-   * 等保规范名称集合
+   * <p>等保规范名称集合</p>
    */
   StandardNameList?: Array<StandardItem>
   /**
-   * 资产类型集合
+   * <p>资产类型集合</p>
    */
   AssetTypeList?: Array<AttributeOptionSet>
   /**
@@ -7660,23 +7668,23 @@ export interface DescribeAssetRiskListRequest {
    */
   MemberId?: Array<string>
   /**
-   * 过滤内容
+   * <p>过滤内容</p>
    */
   Filters?: Array<Filters>
   /**
-   * 分页大小
+   * <p>分页大小</p>
    */
   Limit?: number
   /**
-   * 偏移量
+   * <p>偏移量</p>
    */
   Offset?: number
   /**
-   * 排序类型
+   * <p>排序类型</p>
    */
   Order?: string
   /**
-   * 排序字段
+   * <p>排序字段</p>
    */
   By?: string
 }
@@ -11454,7 +11462,7 @@ export interface ImageRegistryDetectionHostParam {
  */
 export interface ModifyExposureTagResponse {
   /**
-   * 更新标签操作返回信息
+   * <p>更新标签操作返回信息</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
    */
   Message?: string
   /**
@@ -11714,11 +11722,11 @@ export interface ModifyDspmAuditFilterStrategyResponse {
  */
 export interface DescribeRiskDetailListResponse {
   /**
-   * 资产视角下风险详情数量
+   * <p>资产视角下风险详情数量</p>
    */
   TotalCount?: number
   /**
-   * 资产视角下风险详情列表
+   * <p>资产视角下风险详情列表</p>
    */
   AssetRiskDetailList?: Array<RiskDetailItem>
   /**
@@ -12467,19 +12475,19 @@ SCANNED_NO_VUL：非首次扫描，没有漏洞
  */
 export interface ExposeRuleItem {
   /**
-   * 规则类型
+   * <p>规则类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>
    */
   RuleType?: string
   /**
-   * 风险等级
+   * <p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
    */
   Severity?: string
   /**
-   * 规则名称
+   * <p>规则名称</p>
    */
   Title?: string
   /**
-   * 修复建议
+   * <p>修复建议</p>
    */
   FixAdvice?: string
 }
@@ -14581,27 +14589,27 @@ export interface DescribeBaselineMainTaskListResponse {
  */
 export interface DescribeConfigCheckRulesResponse {
   /**
-   * 风险规则数量
+   * <p>风险规则数量</p>
    */
   TotalCount?: number
   /**
-   * 风险规则列表
+   * <p>风险规则列表</p>
    */
   RuleList?: Array<RiskRuleInfo>
   /**
-   * 云厂商类型选项
+   * <p>云厂商类型选项</p>
    */
   ProviderList?: Array<AttributeOptionSet>
   /**
-   * 风险等级类型选项
+   * <p>风险等级类型选项</p>
    */
   RiskLevelList?: Array<AttributeOptionSet>
   /**
-   * 处置分类选项
+   * <p>处置分类选项</p>
    */
   DispositionTypeList?: Array<AttributeOptionSet>
   /**
-   * 检查类型选项
+   * <p>检查类型选项</p>
    */
   CheckTypeList?: Array<AttributeOptionSet>
   /**
@@ -17007,20 +17015,15 @@ export interface TagCount {
  */
 export interface DescribeSkillScanResultRequest {
   /**
-   * ZIP 文件的 SHA256 Hash
-参数格式：sha256:<64位hex>
+   * <p>ZIP 文件的 SHA256 Hash<br>参数格式：sha256:&lt;64位hex&gt;</p>
    */
   ContentHash: string
   /**
-   * 指定引擎版本号
-取值参考：由 CreateSkillScan 接口返回
+   * <p>指定引擎版本号<br>取值参考：由 CreateSkillScan 接口返回</p>
    */
   EngineVersion: number
   /**
-   * 报告签名地址有效期
-单位：小时
-默认值：8760（1年）
-补充说明：对返回的 ReportURL 生效
+   * <p>报告签名地址有效期<br>单位：小时<br>默认值：8760（1年）<br>补充说明：对返回的 ReportURL 生效</p>
    */
   ReportURLExpireHours?: number
 }
@@ -20508,7 +20511,7 @@ export interface ScanTaskRecordItem {
    */
   TaskID?: string
   /**
-   * <p>任务状态</p>
+   * <p>任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务运行中</li></ul>
    */
   Status?: string
   /**
@@ -20528,7 +20531,7 @@ export interface ScanTaskRecordItem {
    */
   EndTime?: string
   /**
-   * <p>任务来源</p>
+   * <p>任务来源</p><p>枚举值：</p><ul><li>cspm_cron： 周期检测任务</li><li>cspm_manual： 手动检测任务</li><li>cspm_increment_asset： 增量资产检测任务</li></ul>
    */
   TaskSource?: string
 }
@@ -23368,23 +23371,23 @@ export interface ExportJobItem {
  */
 export interface DescribeAlertListResponse {
   /**
-   * 全量告警列表
+   * <p>全量告警列表</p>
    */
   AlertList?: Array<AlertInfo>
   /**
-   * 告警大类数量
+   * <p>告警大类数量</p>
    */
   AlertTypeCount?: Array<TagCount>
   /**
-   * 告警总数
+   * <p>告警总数</p>
    */
   TotalCount?: number
   /**
-   * 0：succeed 1：timeout
+   * <p>0：succeed 1：timeout</p>
    */
   ReturnCode?: number
   /**
-   * 返回状态信息
+   * <p>返回状态信息</p>
    */
   ReturnMsg?: string
   /**
@@ -25056,35 +25059,35 @@ export interface DescribeCWPTaskDurationRequest {
  */
 export interface RiskRuleItem {
   /**
-   * 风险检查项ID
+   * <p>风险检查项ID</p>
    */
   ItemId?: string
   /**
-   * 云厂商名称
+   * <p>云厂商名称</p>
    */
   Provider?: string
   /**
-   * 实例类型
+   * <p>实例类型</p>
    */
   InstanceType?: string
   /**
-   * 实例类型名称
+   * <p>实例类型名称</p>
    */
   InstanceName?: string
   /**
-   * 风险名称
+   * <p>风险名称</p>
    */
   RiskTitle?: string
   /**
-   * 检查类型
+   * <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 鉴权管控</li></ul>
    */
   CheckType?: string
   /**
-   * 风险等级
+   * <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
    */
   Severity?: string
   /**
-   * 风险危害
+   * <p>风险危害</p>
    */
   RiskInfluence?: string
 }
@@ -25354,39 +25357,39 @@ export interface CreateDspmAuditFilterStrategyResponse {
  */
 export interface RiskRuleInfo {
   /**
-   * 风险检查项ID
+   * <p>风险检查项ID</p>
    */
   RuleID?: string
   /**
-   * 云厂商名称
+   * <p>云厂商名称</p>
    */
   Provider?: string
   /**
-   * 实例类型
+   * <p>实例类型</p>
    */
   InstanceType?: string
   /**
-   * 风险名称
+   * <p>风险名称</p>
    */
   RiskTitle?: string
   /**
-   * 检查类型
+   * <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
    */
   CheckType?: string
   /**
-   * 风险等级
+   * <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
    */
   RiskLevel?: string
   /**
-   * 风险危害
+   * <p>风险危害</p>
    */
   RiskInfluence?: string
   /**
-   * 风险修复指引报告链接
+   * <p>风险修复指引报告链接</p>
    */
   RiskFixAdvance?: string
   /**
-   * 边界管控
+   * <p>边界管控</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>
    */
   DispositionType?: string
 }
@@ -26592,7 +26595,7 @@ export interface DisableAIScheduleResponse {
  */
 export interface DescribeExposeRisksResponse {
   /**
-   * 边界待处理风险列表
+   * <p>边界待处理风险列表</p>
    */
   ExposeRiskList?: Array<ExposeRiskItem>
   /**
@@ -28471,11 +28474,11 @@ export interface DeleteExposureAutoTagRuleResponse {
  */
 export interface CustomRiskRuleDetailItem {
   /**
-   * 规则开启状态
+   * <p>规则开启状态</p><p>枚举值：</p><ul><li>enable： 已开启</li><li>disable： 已关闭</li></ul>
    */
   Status?: string
   /**
-   * 租户ID
+   * <p>租户ID</p>
    */
   AppID?: number
 }
@@ -28571,11 +28574,11 @@ export interface ImageVirusWhitelistDetail {
  */
 export interface DescribePortDetectListResponse {
   /**
-   * 端口探测数量
+   * <p>端口探测数量</p>
    */
   TotalCount?: number
   /**
-   * 端口探测列表
+   * <p>端口探测列表</p>
    */
   PortDetectList?: Array<PortDetectInfo>
   /**
@@ -29027,15 +29030,15 @@ export interface ModifyAssetTagsResponse {
  */
 export interface DescribeRiskRulesResponse {
   /**
-   * 风险规则数量
+   * <p>风险规则数量</p>
    */
   TotalCount?: number
   /**
-   * 风险规则列表
+   * <p>风险规则列表</p>
    */
   RiskRuleList?: Array<RiskRuleItem>
   /**
-   * 实例类型选项
+   * <p>实例类型选项</p>
    */
   InstanceTypeList?: Array<AttributeOptionSet>
   /**
@@ -29513,7 +29516,7 @@ MONITOR：告警
  */
 export interface ModifyExposureAutoTagRuleResponse {
   /**
-   * <p>操作结果</p>
+   * <p>操作结果</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
    */
   Message?: string
   /**
@@ -29772,7 +29775,7 @@ export interface ModifyNFSScanHostRequest {
  */
 export interface DescribeAssetSyncTaskStatusResponse {
   /**
-   * 资产同步任务状态
+   * <p>资产同步任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务进行中</li></ul>
    */
   TaskStatus?: string
   /**
@@ -32916,7 +32919,7 @@ export interface DescribeProcessDaemonGlobalConfRequest {
  */
 export interface CheckRiskRequest {
   /**
-   * 风险ID
+   * <p>风险ID</p>
    */
   RiskDetailId: number
   /**
@@ -34070,7 +34073,7 @@ export interface CreateHighBaseLineRisksExportJobRequest {
  */
 export interface DescribeExposeRulesResponse {
   /**
-   * 边界规则列表
+   * <p>边界规则列表</p>
    */
   ExposeRuleList?: Array<ExposeRuleItem>
   /**
@@ -35659,7 +35662,7 @@ export interface ImageScanRegistryFilter {
  */
 export interface ComplianceCheckTypeItem {
   /**
-   * <p>检查类型</p>
+   * <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
    */
   CheckType?: string
   /**
@@ -37813,7 +37816,7 @@ export interface DeleteImageVirusWhitelistResponse {
  */
 export interface CheckRiskResponse {
   /**
-   * 风险操作返回信息
+   * <p>风险操作返回信息</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
    */
   Message?: string
   /**
@@ -39924,11 +39927,11 @@ export interface DescribeVulFixedHostDetailRequest {
  */
 export interface ModifyExposureTagRequest {
   /**
-   * 云边界分析ID集合
+   * <p>云边界分析ID集合</p>
    */
   ExposureIDs: Array<number | bigint>
   /**
-   * 标签
+   * <p>标签</p>
    */
   Tag: string
   /**
@@ -39936,7 +39939,7 @@ export interface ModifyExposureTagRequest {
    */
   MemberId?: Array<string>
   /**
-   * 备注
+   * <p>备注</p>
    */
   Comment?: string
 }
@@ -39950,23 +39953,23 @@ export interface DescribeConfigCheckRulesRequest {
    */
   MemberId?: Array<string>
   /**
-   * 过滤内容
+   * <p>过滤内容</p>
    */
   Filters?: Array<Filters>
   /**
-   * 分页大小
+   * <p>分页大小</p>
    */
   Limit?: number
   /**
-   * 偏移量
+   * <p>偏移量</p>
    */
   Offset?: number
   /**
-   * 排序类型
+   * <p>排序类型</p>
    */
   Order?: string
   /**
-   * 排序字段
+   * <p>排序字段</p>
    */
   By?: string
 }
@@ -41296,7 +41299,7 @@ export interface AssetRiskItem {
    */
   UpdateTime?: string
   /**
-   * <p>风险状态</p>
+   * <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
    */
   RiskStatus?: number
   /**
@@ -41304,11 +41307,11 @@ export interface AssetRiskItem {
    */
   RiskTitle?: string
   /**
-   * <p>检查类型</p>
+   * <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
    */
   CheckType?: string
   /**
-   * <p>风险等级</p>
+   * <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
    */
   Severity?: string
   /**
@@ -41316,7 +41319,7 @@ export interface AssetRiskItem {
    */
   RiskRuleId?: string
   /**
-   * <p>处置分类</p>
+   * <p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优</li></ul>
    */
   Classify?: string
   /**
@@ -41472,7 +41475,7 @@ export interface RiskDetailItem {
    */
   UpdateTime?: string
   /**
-   * <p>风险状态</p>
+   * <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
    */
   RiskStatus?: number
   /**
@@ -41512,7 +41515,7 @@ export interface RiskDetailItem {
    */
   RiskRuleId?: string
   /**
-   * <p>风险验证状态</p>
+   * <p>风险验证状态</p><p>枚举值：</p><ul><li>completed： 已完成</li><li>failed： 已失败</li><li>running： 验证中</li></ul>
    */
   CheckStatus?: string
   /**
@@ -43059,19 +43062,19 @@ export interface DspmSupportedAssetType {
  */
 export interface DescribeExposureStatisticsItem {
   /**
-   * 风险标题
+   * <p>风险标题</p>
    */
   Title?: string
   /**
-   * 风险等级
+   * <p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
    */
   Severity?: string
   /**
-   * 风险类型
+   * <p>风险类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>
    */
   RuleType?: string
   /**
-   * 关联风险数量
+   * <p>关联风险数量</p>
    */
   RiskCount?: number
 }
@@ -43752,11 +43755,11 @@ export interface CheckViewRiskItem {
    */
   RiskTitle?: string
   /**
-   * <p>检查类型</p>
+   * <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
    */
   CheckType?: string
   /**
-   * <p>风险等级</p>
+   * <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
    */
   Severity?: string
   /**
@@ -43776,7 +43779,7 @@ export interface CheckViewRiskItem {
    */
   Provider?: string
   /**
-   * <p>风险状态</p>
+   * <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
    */
   RiskStatus?: number
   /**
@@ -43796,7 +43799,7 @@ export interface CheckViewRiskItem {
    */
   EventType?: string
   /**
-   * <p>处置分类</p>
+   * <p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>
    */
   Classify?: string
   /**
@@ -44999,23 +45002,23 @@ export interface DescribeExposuresRequest {
    */
   MemberId?: Array<string>
   /**
-   * 过滤内容
+   * <p>过滤内容</p>
    */
   Filters?: Array<Filters>
   /**
-   * 分页大小
+   * <p>分页大小</p>
    */
   Limit?: number
   /**
-   * 偏移量
+   * <p>偏移量</p>
    */
   Offset?: number
   /**
-   * 排序类型
+   * <p>排序类型</p>
    */
   Order?: string
   /**
-   * 排序字段
+   * <p>排序字段</p>
    */
   By?: string
 }
@@ -45166,6 +45169,10 @@ export interface CustomRiskRuleItem {
    * <p>规则默认开启状态</p>
    */
   EnableDefault?: number
+  /**
+   * <p>规则是否支持自定义</p><p>枚举值：</p><ul><li>0： 不支持</li><li>1： 支持</li></ul>
+   */
+  SupportParams?: number
 }
 
 /**
@@ -45993,6 +46000,10 @@ CSIP:云安全中心
    * 语句检索
    */
   LogSearch?: string
+  /**
+   * 告警名称英文（临时支持中国站英文版）
+   */
+  NameEn?: string
 }
 
 /**
@@ -46190,7 +46201,7 @@ export interface RiskCronConfig {
    */
   PlanContent?: string
   /**
-   * <p>周期扫描开启状态</p>
+   * <p>周期扫描开启状态</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 已开启</li><li>2： 已关闭</li></ul>
    */
   CronStatus?: number
   /**
@@ -52357,7 +52368,7 @@ export interface TrafficRuleState {
  */
 export interface DescribePortDetectListRequest {
   /**
-   * 边界分析ID
+   * <p>边界分析ID</p>
    */
   ExposureID: number
   /**
@@ -52365,11 +52376,11 @@ export interface DescribePortDetectListRequest {
    */
   MemberId?: Array<string>
   /**
-   * 分页大小
+   * <p>分页大小</p>
    */
   Limit?: number
   /**
-   * 偏移量
+   * <p>偏移量</p>
    */
   Offset?: number
 }
@@ -52537,11 +52548,11 @@ export interface DescribeTCRInstanceListRequest {
  */
 export interface DescribeAlertListRequest {
   /**
-   * 标签搜索筛选
+   * <p>标签搜索筛选</p>
    */
   Filter: Filter
   /**
-   * 集团账号的成员id
+   * <p>集团账号的成员id</p>
    */
   MemberId?: Array<string>
   /**
@@ -52549,7 +52560,7 @@ export interface DescribeAlertListRequest {
    */
   OperatedMemberId?: Array<string>
   /**
-   * 0:默认全部 1:资产ID 2:域名
+   * <p>0:默认全部 1:资产ID 2:域名</p>
    */
   AssetType?: number
 }
@@ -52597,11 +52608,11 @@ export interface ExposesItem {
    */
   Port?: string
   /**
-   * <p>开放</p>
+   * <p>开放</p><p>枚举值：</p><ul><li>close： 无法访问</li><li>open： 完全开放</li><li>acl： 受限访问</li></ul>
    */
   Status?: string
   /**
-   * <p>风险类型</p>
+   * <p>风险类型</p><p>枚举值：</p><ul><li>high_risk_port： 高危端口</li><li>no_standard_port： 非标端口</li><li>no_waf_protection： 未接入WAF防护</li><li>other： 其他</li></ul>
    */
   RiskType?: string
   /**
@@ -52669,7 +52680,7 @@ export interface ExposesItem {
    */
   DisplayRiskType?: string
   /**
-   * <p>扫描任务状态</p>
+   * <p>扫描任务状态</p><p>枚举值：</p><ul><li>running： 任务运行中</li><li>finish： 任务已完成</li><li>fail： 任务已失败</li><li>stop： 任务已停止</li><li>unknown： 未知</li></ul>
    */
   ScanTaskStatus?: string
   /**
@@ -52701,7 +52712,7 @@ export interface ExposesItem {
    */
   PortDetectResult?: string
   /**
-   * <p>标签</p>
+   * <p>标签</p><p>枚举值：</p><ul><li>legit_business： 合理业务</li><li>to_governance： 需要治理</li><li>temporary_open： 临时开放</li></ul>
    */
   Tag?: string
   /**
@@ -53837,11 +53848,11 @@ export interface DescribeExposeRisksRequest {
    */
   MemberId?: Array<string>
   /**
-   * 边界资产ID
+   * <p>边界资产ID</p>
    */
   ExposureID?: number
   /**
-   * 过滤条件
+   * <p>过滤条件</p>
    */
   Filters?: Array<Filters>
 }
@@ -54408,16 +54419,11 @@ export interface CreateImageAssociatedContainerListExportJobRequest {
  */
 export interface DescribeSkillScanResultResponse {
   /**
-   * 检测状态
-枚举值：
-SUCCESS：检测完成，有结果
-SCANNING：检测进行中
-NOT_FOUND：无检测记录
-FAILED：检测失败
+   * <p>检测状态<br>枚举值：<br>SUCCESS：检测完成，有结果<br>SCANNING：检测进行中<br>NOT_FOUND：无检测记录<br>FAILED：检测失败</p>
    */
   Status?: string
   /**
-   * 检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash
+   * <p>检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash</p>
    */
   Data?: SkillScanItem
   /**
@@ -54788,7 +54794,7 @@ export interface DescribeDspmIdentifyComplianceCategoryRuleListResponse {
  */
 export interface DescribeRiskDetailListRequest {
   /**
-   * 风险规则ID
+   * <p>风险规则ID</p>
    */
   RiskRuleId: string
   /**
@@ -54796,27 +54802,27 @@ export interface DescribeRiskDetailListRequest {
    */
   MemberId?: Array<string>
   /**
-   * 过滤内容
+   * <p>过滤内容</p>
    */
   Filters?: Array<Filters>
   /**
-   * 分页大小
+   * <p>分页大小</p>
    */
   Limit?: number
   /**
-   * 偏移量
+   * <p>偏移量</p>
    */
   Offset?: number
   /**
-   * 排序类型
+   * <p>排序类型</p>
    */
   Order?: string
   /**
-   * 排序字段
+   * <p>排序字段</p>
    */
   By?: string
   /**
-   * 实例ID
+   * <p>实例ID</p>
    */
   InstanceId?: string
 }
@@ -56253,7 +56259,7 @@ export interface ServerRiskSuggestion {
  */
 export interface DescribeAssetSyncTaskStatusRequest {
   /**
-   * ["csip-xsjdjss"]
+   * <p>[&quot;csip-xsjdjss&quot;]</p>
    */
   TaskIDs: Array<string>
   /**

@@ -1960,6 +1960,32 @@ export interface DescribeTDEMMetricTrendRequest {
 }
 
 /**
+ * APM绑定参数
+ */
+export interface TDEMApmBinding {
+  /**
+   * <p>序号</p>
+   */
+  Id?: number
+  /**
+   * <p>apm实例所在的地域ID</p>
+   */
+  ApmRegionId?: number
+  /**
+   * <p>apm实例所在的地域</p>
+   */
+  ApmRegion?: string
+  /**
+   * <p>apm实例ID</p>
+   */
+  ApmInstanceId?: string
+  /**
+   * <p>apm实例名称</p>
+   */
+  ApmInstanceName?: string
+}
+
+/**
  * 分析指标趋势点
  */
 export interface MetricTrendPoint {
@@ -5747,6 +5773,10 @@ export interface ApplicationItem {
    * <p>该应用绑定的腾讯云 APM 实例 ID 列表。空数组表示未绑定。</p>
    */
   ApmInstanceIds?: Array<string>
+  /**
+   * <p>绑定的apm实例列表</p>
+   */
+  ApmBindings?: Array<TDEMApmBinding>
 }
 
 /**
@@ -8647,6 +8677,10 @@ export interface ModifyTDEMApplicationRequest {
    * <p>APM 实例 ID 列表</p>
    */
   ApmInstanceIds?: Array<string>
+  /**
+   * <p>apm实例绑定，传空数组则认为解绑</p>
+   */
+  ApmBindings?: Array<TDEMApmBinding>
 }
 
 /**

@@ -998,6 +998,16 @@ it("cls.v20201016.OpenKafkaConsumer", async function () {
     }
 })
 
+it("cls.v20201016.CreateApiKey", async function () {
+    try {
+       const data = await client.CreateApiKey({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cls.v20201016.DeleteDashboard", async function () {
     try {
        const data = await client.DeleteDashboard({})
@@ -1051,6 +1061,16 @@ it("cls.v20201016.CreateNetworkApplication", async function () {
 it("cls.v20201016.DeleteWebCallback", async function () {
     try {
        const data = await client.DeleteWebCallback({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cls.v20201016.DescribeSplunkDelivers", async function () {
+    try {
+       const data = await client.DescribeSplunkDelivers({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1158,9 +1178,9 @@ it("cls.v20201016.ModifyConfig", async function () {
     }
 })
 
-it("cls.v20201016.DescribeAlarmShields", async function () {
+it("cls.v20201016.DeleteApiKey", async function () {
     try {
-       const data = await client.DescribeAlarmShields({})
+       const data = await client.DeleteApiKey({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1368,9 +1388,9 @@ it("cls.v20201016.ModifyResourceGraphEntityTopicsRelation", async function () {
     }
 })
 
-it("cls.v20201016.DescribeSplunkDelivers", async function () {
+it("cls.v20201016.DescribeApiKeys", async function () {
     try {
-       const data = await client.DescribeSplunkDelivers({})
+       const data = await client.DescribeApiKeys({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1681,6 +1701,16 @@ it("cls.v20201016.CreateWebCallback", async function () {
 it("cls.v20201016.QueryRangeMetric", async function () {
     try {
        const data = await client.QueryRangeMetric({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cls.v20201016.DescribeApiKey", async function () {
+    try {
+       const data = await client.DescribeApiKey({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -2028,6 +2058,16 @@ it("cls.v20201016.GetMetricLabelValues", async function () {
     }
 })
 
+it("cls.v20201016.ModifyApiKeyStatus", async function () {
+    try {
+       const data = await client.ModifyApiKeyStatus({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cls.v20201016.DescribeConsumers", async function () {
     try {
        const data = await client.DescribeConsumers({})
@@ -2221,6 +2261,16 @@ it("cls.v20201016.DescribeConsumer", async function () {
 it("cls.v20201016.CreateMetricConfig", async function () {
     try {
        const data = await client.CreateMetricConfig({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cls.v20201016.DescribeAlarmShields", async function () {
+    try {
+       const data = await client.DescribeAlarmShields({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

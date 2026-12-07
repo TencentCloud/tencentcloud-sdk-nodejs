@@ -23,6 +23,7 @@ import {
   UpdateDescriptionResponse,
   DescribeSecretResponse,
   DescribeSupportedProductsRequest,
+  SecretAccount,
   GetSecretValueRequest,
   DeleteSecretRequest,
   CreateSecretRequest,

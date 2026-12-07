@@ -4771,6 +4771,10 @@ export interface CreateAvatarEditingLiveResponse {
    */
   ChannelId?: string
   /**
+   * <p>转推任务ID</p>
+   */
+  RelayTaskId?: string
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -15812,6 +15816,10 @@ export interface CreateAvatarEditingLiveRequest {
    * <p>支持的编辑类型</p><p>枚举值：</p><ul><li>style_transfer： 整体风格迁移</li><li>virtual_tryon： 虚拟试穿</li><li>subject_replacement： 主体替换</li><li>background_replacement： 背景替换</li></ul><p>默认值：style_transfer</p>
    */
   EditingType?: string
+  /**
+   * <p>转推给cdn的url地址</p>
+   */
+  PublishCdnUrl?: string
 }
 
 /**

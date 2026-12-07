@@ -41,11 +41,13 @@ import {
   ResumeSyncJobRequest,
   ModifySubscribeObjectsRequest,
   PartitionAssignment,
+  DetailCheckItem,
   RowsCountDifference,
   DifferenceOwnerDetail,
   DescribeSyncCompareTasksRequest,
   ResizeSyncJobResponse,
   StopMigrateJobResponse,
+  DescribeMigrateAccountListResponse,
   CreateSubscribeCheckJobRequest,
   ResumeMigrateJobResponse,
   DifferenceItem,
@@ -100,7 +102,7 @@ import {
   ModifySyncJobConfigRequest,
   ContinueMigrateJobResponse,
   CreateMigrationServiceRequest,
-  DetailCheckItem,
+  CompareTableInfo,
   DescribeCompareTasksRequest,
   DestroyIsolatedSubscribeRequest,
   ResetSubscribeResponse,
@@ -182,7 +184,7 @@ import {
   ProcessStepTip,
   ModifyCompareTaskRequest,
   StopMigrateJobRequest,
-  OpFilter,
+  AccountOption,
   RecoverSyncJobRequest,
   SubscribeCheckStepTip,
   Database,
@@ -190,6 +192,7 @@ import {
   JobItem,
   DestroyIsolatedSubscribeResponse,
   ModifiedSubscribeObject,
+  SourceAccountItem,
   DescribeSyncCompareDiffItemsRequest,
   DescribeCompareTasksResponse,
   ResumeSubscribeResponse,
@@ -209,7 +212,7 @@ import {
   SubscribeObject,
   ResumeMigrateJobRequest,
   PauseSyncJobResponse,
-  CompareTableInfo,
+  DescribeMigrateAccountListRequest,
   DescribeSubscribeCheckJobRequest,
   View,
   MonitorInfo,
@@ -228,6 +231,7 @@ import {
   DescribeCompareDiffItemsRequest,
   CreateSyncJobResponse,
   RateLimit,
+  OpFilter,
   ModifySyncCompareTaskNameRequest,
   CreateCompareTaskRequest,
   ErrInfo,
@@ -298,6 +302,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: ResumeSubscribeResponse) => void
   ): Promise<ResumeSubscribeResponse> {
     return this.request("ResumeSubscribe", req, cb)
+  }
+
+  /**
+   * 查询实例所有的账号以及权限
+   */
+  async DescribeMigrateAccountList(
+    req: DescribeMigrateAccountListRequest,
+    cb?: (error: string, rep: DescribeMigrateAccountListResponse) => void
+  ): Promise<DescribeMigrateAccountListResponse> {
+    return this.request("DescribeMigrateAccountList", req, cb)
   }
 
   /**

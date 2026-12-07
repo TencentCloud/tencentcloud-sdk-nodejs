@@ -17200,11 +17200,11 @@ export interface DescribeAssetImageSimpleListResponse {
  */
 export interface DescribeComplianceAssetPolicyItemListResponse {
   /**
-   * 返回检测项的总数。如果用户未启用基线检查，此处返回0。
+   * <p>返回检测项的总数。如果用户未启用基线检查，此处返回0。</p>
    */
   TotalCount?: number
   /**
-   * 返回某个资产下的检测项的列表。
+   * <p>返回某个资产下的检测项的列表。</p>
    */
   AssetPolicyItemList?: Array<ComplianceAssetPolicyItem>
   /**
@@ -22952,24 +22952,23 @@ export interface DescribeCompliancePolicyItemAffectedAssetListResponse {
  */
 export interface DescribeComplianceAssetPolicyItemListRequest {
   /**
-   * 客户资产的ID。
+   * <p>客户资产的ID。</p>
    */
   CustomerAssetId: number
   /**
-   * 起始偏移量，默认为0。
+   * <p>起始偏移量，默认为0。</p>
    */
   Offset?: number
   /**
-   * 要获取的数据量，默认为10，最大为100。
+   * <p>要获取的数据量，默认为10，最大为100。</p>
    */
   Limit?: number
   /**
-   * 过滤器列表。Name字段支持
-RiskLevel， AppId
+   * <p>过滤器列表。Name字段支持<br>RiskLevel， AppId</p>
    */
   Filters?: Array<ComplianceFilters>
   /**
-   * 资产类型 <li>ASSET_CONTAINER Docker容器</li> <li>ASSET_IMAGE Docker镜像</li> <li>ASSET_HOST Docker主机</li> <li>ASSET_K8S Kubernetes</li> <li>ASSET_CONTAINERD Containerd主机</li> <li>ASSET_CONTAINERD_CONTAINER Containerd容器</li>
+   * <p>资产类型 <li>ASSET_CONTAINER Docker容器</li> <li>ASSET_IMAGE Docker镜像</li> <li>ASSET_HOST Docker主机</li> <li>ASSET_K8S Kubernetes</li> <li>ASSET_CONTAINERD Containerd主机</li> <li>ASSET_CONTAINERD_CONTAINER Containerd容器</li></p>
    */
   AssetType?: string
 }

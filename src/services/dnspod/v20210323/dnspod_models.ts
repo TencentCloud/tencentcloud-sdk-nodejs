@@ -36,7 +36,7 @@ export interface CreateRecordRequest {
    */
   Value: string
   /**
-   * <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p>
+   * <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p>
    */
   DomainId?: number
   /**
@@ -44,7 +44,7 @@ export interface CreateRecordRequest {
    */
   SubDomain?: string
   /**
-   * <p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，英文字符串，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>
+   * <p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>
    */
   RecordLineId?: string
   /**
@@ -52,7 +52,7 @@ export interface CreateRecordRequest {
    */
   MX?: number
   /**
-   * <p>TTL，范围1-604800，不同套餐域名最小值不同。</p>
+   * <p>TTL，范围1-604800（单位：秒），不同套餐域名最小值不同。</p>
    */
   TTL?: number
   /**
@@ -122,7 +122,7 @@ export interface CreateSubdomainValidateTXTValueRequest {
  */
 export interface CreateTXTRecordResponse {
   /**
-   * 记录ID
+   * <p>记录ID</p>
    */
   RecordId?: number
   /**
@@ -364,11 +364,11 @@ export interface DownloadSnapshotRequest {
  */
 export interface CreateRecordBatchResponse {
   /**
-   * 批量添加域名信息
+   * <p>批量添加域名信息</p>
    */
   DetailList?: Array<CreateRecordBatchDetail>
   /**
-   * 批量任务的ID
+   * <p>批量任务的ID</p>
    */
   JobId?: number
   /**
@@ -660,7 +660,7 @@ export interface PayOrderWithBalanceResponse {
  */
 export interface DescribeRecordTypeResponse {
   /**
-   * 记录类型列表
+   * <p>记录类型列表</p>
    */
   TypeList?: Array<string>
   /**
@@ -918,11 +918,11 @@ export interface DomainInfo {
  */
 export interface CreateDomainBatchRequest {
   /**
-   * 域名数组
+   * <p>域名数组</p>
    */
   DomainList: Array<string>
   /**
-   * 每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。
+   * <p>每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。</p>
    */
   RecordValue?: string
 }
@@ -1440,7 +1440,7 @@ export interface DeleteShareDomainResponse {
  */
 export interface DescribeDomainAndRecordListResponse {
   /**
-   * 域名列表
+   * <p>域名列表</p>
    */
   DetailList?: Array<BatchSearchDomainInfo>
   /**
@@ -1784,11 +1784,11 @@ export interface DescribeDomainVipListRequest {
  */
 export interface CreateRecordBatchRequest {
   /**
-   * 域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId
+   * <p>域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId</p>
    */
   DomainIdList: Array<string>
   /**
-   * 记录数组
+   * <p>记录数组</p>
    */
   RecordList: Array<AddRecordBatch>
 }
@@ -3091,9 +3091,7 @@ export interface CreateAndPayDealResponse {
  */
 export interface DescribeRecordTypeRequest {
   /**
-   * 域名等级。
-+ 旧套餐：D_FREE、D_PLUS、D_EXTRA、D_EXPERT、D_ULTRA 分别对应免费套餐、个人豪华、企业1、企业2、企业3。
-+ 新套餐：DP_FREE、DP_PLUS、DP_EXTRA、DP_EXPERT、DP_ULTRA 分别对应新免费、个人专业版、企业创业版、企业标准版、企业旗舰版。
+   * <p>域名等级。</p><ul><li>旧套餐：D_FREE、D_PLUS、D_EXTRA、D_EXPERT、D_ULTRA 分别对应免费套餐、个人豪华、企业1、企业2、企业3。</li><li>新套餐：DP_FREE、DP_PLUS、DP_EXTRA、DP_EXPERT、DP_ULTRA 分别对应新免费、个人专业版、企业创业版、企业标准版、企业旗舰版。</li></ul>
    */
   DomainGrade: string
 }
@@ -3224,11 +3222,11 @@ export interface DescribeDomainPreviewResponse {
  */
 export interface CreateDomainBatchResponse {
   /**
-   * 批量添加域名信息
+   * <p>批量添加域名信息</p>
    */
   DetailList?: Array<CreateDomainBatchDetail>
   /**
-   * 批量任务的ID
+   * <p>批量任务的ID</p>
    */
   JobId?: number
   /**
@@ -3874,43 +3872,43 @@ export interface PayOrderWithBalanceRequest {
  */
 export interface CreateTXTRecordRequest {
   /**
-   * 域名
+   * <p>域名</p>
    */
   Domain: string
   /**
-   * 记录线路
+   * <p>记录线路</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56167">DescribeRecordLineList</a></p>
    */
   RecordLine: string
   /**
-   * 记录值，如 IP : 200.200.200.200， CNAME : cname.dnspod.com.， MX : mail.dnspod.com.。
+   * <p>记录值，如 TXT：v=spf1 a mx ~all，IP : 200.200.200.200， CNAME : cname.dnspod.com.， MX : mail.dnspod.com.。</p>
    */
   Value: string
   /**
-   * 域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。
+   * <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56172">DescribeDomainList</a></p>
    */
   DomainId?: number
   /**
-   * 主机记录，如 www，如果不传，默认为 @。
+   * <p>主机记录，如 www，如果不传，默认为 @。</p>
    */
   SubDomain?: string
   /**
-   * 线路的 ID，英文字符串，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。
+   * <p>线路的 ID，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56167">DescribeRecordLineList</a></p>
    */
   RecordLineId?: string
   /**
-   * TTL，范围1-604800，不同套餐域名最小值不同。
+   * <p>TTL，范围1-604800（单位：秒），不同套餐域名最小值不同。</p>
    */
   TTL?: number
   /**
-   * 记录初始状态，取值范围为 ENABLE 和 DISABLE 。默认为 ENABLE ，如果传入 DISABLE，解析不会生效，也不会验证负载均衡的限制。
+   * <p>记录初始状态，取值范围为 ENABLE 和 DISABLE 。默认为 ENABLE ，如果传入 DISABLE，解析不会生效，也不会验证负载均衡的限制。</p>
    */
   Status?: string
   /**
-   * 备注
+   * <p>备注</p>
    */
   Remark?: string
   /**
-   * 记录分组 Id。
+   * <p>记录分组 Id。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/83225">DescribeRecordGroupList</a></p>
    */
   GroupId?: number
 }
@@ -4346,46 +4344,43 @@ export interface PackageDetailItem {
  */
 export interface DescribeDomainAndRecordListRequest {
   /**
-   * 搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain > GroupIdList  > DomainList > DomainIdList。
+   * <p>搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain &gt; GroupIdList  &gt; DomainList &gt; DomainIdList。</p>
    */
   AllDomain?: string
   /**
-   * 要搜索的域名列表。
+   * <p>要搜索的域名列表。</p>
    */
   DomainList?: Array<string>
   /**
-   * 要搜索的域名 ID 列表。
+   * <p>要搜索的域名 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p>
    */
   DomainIdList?: Array<number | bigint>
   /**
-   * 要搜索的域名分组 ID 列表。
+   * <p>要搜索的域名分组 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/80523">DescribeDomainGroupList</a></p>
    */
   GroupIdList?: Array<number | bigint>
   /**
-   * 记录类型筛选
+   * <p>记录类型筛选</p>
    */
   RecordType?: string
   /**
-   * 子域名筛选
+   * <p>子域名筛选</p>
    */
   SubKeyword?: string
   /**
-   * 记录值筛选
+   * <p>记录值筛选</p>
    */
   ValueKeyword?: string
   /**
-   * 线路筛选
+   * <p>线路筛选</p>
    */
   Area?: string
   /**
-   * 备注筛选
+   * <p>备注筛选</p>
    */
   Remark?: string
   /**
-   * 记录状态筛选
-1：正常
-0：暂停
-
+   * <p>记录状态筛选<br>1：正常<br>0：暂停</p>
    */
   Enabled?: string
 }
@@ -4395,7 +4390,7 @@ export interface DescribeDomainAndRecordListRequest {
  */
 export interface DescribeRecordGroupListResponse {
   /**
-   * 分组列表
+   * <p>分组列表</p>
    */
   GroupList?: Array<RecordGroupInfo>
   /**
@@ -4803,19 +4798,19 @@ export interface ModifyDynamicDNSRequest {
  */
 export interface DescribeRecordGroupListRequest {
   /**
-   * 域名
+   * <p>域名</p>
    */
   Domain: string
   /**
-   * 域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。可以通过接口DescribeDomainList查到所有的Domain以及DomainId
+   * <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。可以通过接口DescribeDomainList查到所有的Domain以及DomainId</p>
    */
   DomainId?: number
   /**
-   * 分页开始位置
+   * <p>分页开始位置</p><p>默认值：0</p>
    */
   Offset?: number
   /**
-   * 分页每页数
+   * <p>分页每页数</p><p>默认值：10</p>
    */
   Limit?: number
 }
@@ -5849,7 +5844,7 @@ export interface DescribeDomainAnalyticsRequest {
    */
   EndDate: string
   /**
-   * <p>DATE:按天维度统计 HOUR:按小时维度统计</p>
+   * <p>解析量数据格式</p><p>枚举值：</p><ul><li>DATE： 按天维度统计</li><li>HOUR： 按小时维度统计</li></ul><p>新增规范参数，同时传递DNSFormat和DnsFormat参数时，后端优先使用DNSFormat参数</p>
    * @deprecated
    */
   DnsFormat?: string
@@ -5918,7 +5913,7 @@ export interface ModifyRecordRequest {
    */
   MX?: number
   /**
-   * <p>TTL，范围1-604800，不同等级域名最小值不同。</p>
+   * <p>TTL，范围1-604800（单位：秒），不同等级域名最小值不同。</p>
    */
   TTL?: number
   /**

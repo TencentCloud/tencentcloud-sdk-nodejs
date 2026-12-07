@@ -367,6 +367,20 @@ export interface CheckFunctionRequest {
 }
 
 /**
+ * CreateApiKey返回参数结构体
+ */
+export interface CreateApiKeyResponse {
+  /**
+   * <p>创建的API Key值</p>
+   */
+  ApiKey?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ModifyNetworkApplication返回参数结构体
  */
 export interface ModifyNetworkApplicationResponse {
@@ -2160,6 +2174,20 @@ export interface ModifyDlcDeliverResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DeleteApiKey请求参数结构体
+ */
+export interface DeleteApiKeyRequest {
+  /**
+   * <p>应用ID</p>
+   */
+  ApplicationId: string
+  /**
+   * <p>API Key ID</p>
+   */
+  ApiKeyId: string
 }
 
 /**
@@ -5111,45 +5139,20 @@ export interface MetaTagInfo {
 }
 
 /**
- * DescribeMachineGroups请求参数结构体
+ * DescribeExports请求参数结构体
  */
-export interface DescribeMachineGroupsRequest {
+export interface DescribeExportsRequest {
   /**
-   * 过滤条件
-machineGroupName
-- 按照【机器组名称】进行过滤。
-- 类型：String
-- 必选：否
-
-machineGroupId
-- 按照【机器组ID】进行过滤。
-- 类型：String
-- 必选：否
-
-osType
-- 按照【操作系统类型】进行过滤。0： Linux；1： Windows
-- 类型：Int
-- 必选：否
-
-tagKey
-- 按照【标签键】进行过滤。
-- 类型：String
-- 必选：否
-
-tag:tagKey
-- 按照【标签键值对】进行过滤。tagKey使用具体的标签键进行替换。
-- 类型：String
-- 必选：否
-
-每次请求的Filters的上限为10，Filter.Values的上限为5。
+   * 日志主题Id
+- 通过[获取日志主题列表](https://cloud.tencent.com/document/product/614/56454)获取日志主题Id。
    */
-  Filters?: Array<Filter>
+  TopicId: string
   /**
    * 分页的偏移量，默认值为0
    */
   Offset?: number
   /**
-   * 分页单页的限制数目，默认值为20，最大值100
+   * 分页单页限制数目，默认值为20，最大值100
    */
   Limit?: number
 }
@@ -5656,13 +5659,33 @@ export interface ModifyHostMetricConfigResponse {
 }
 
 /**
- * DescribeMetricCorrectDimension返回参数结构体
+ * DescribeConsumerOffsets请求参数结构体
  */
-export interface DescribeMetricCorrectDimensionResponse {
+export interface DescribeConsumerOffsetsRequest {
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * 日志主题对应的消费组标识
    */
-  RequestId?: string
+  ConsumerGroup: string
+  /**
+   * 时间戳(秒级时间戳)
+   */
+  From: string
+  /**
+   * 日志集id(日志主题对应的id)
+   */
+  LogsetId: string
+  /**
+   * 日志主题id
+   */
+  TopicId?: string
+  /**
+   * 分区id
+   */
+  PartitionId?: string
+  /**
+   * 获取offset方式。 0 表示 fetch_offset，1 表示 list_offset
+   */
+  OffsetType?: number
 }
 
 /**
@@ -6051,52 +6074,18 @@ export interface AdvanceFilterRuleInfo {
 }
 
 /**
- * 自建k8s-容器文件路径信息
+ * DescribeMachineGroupConfigs返回参数结构体
  */
-export interface ContainerFileInfo {
+export interface DescribeMachineGroupConfigsResponse {
   /**
-   * namespace可以多个，用分隔号分割,例如A,B
-   */
-  Namespace: string
-  /**
-   * 容器名称
-   */
-  Container: string
-  /**
-   * 日志文件夹
-   */
-  LogPath: string
-  /**
-   * 日志名称
-   */
-  FilePattern: string
-  /**
-   * 日志文件信息
-   */
-  FilePaths?: Array<FilePathInfo>
-  /**
-   * pod标签信息
+   * 采集规则配置列表
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  IncludeLabels?: Array<string>
+  Configs?: Array<ConfigInfo>
   /**
-   * 工作负载信息
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  WorkLoad?: ContainerWorkLoadInfo
-  /**
-   * 需要排除的namespace可以多个，用分隔号分割,例如A,B
-   */
-  ExcludeNamespace?: string
-  /**
-   * 需要排除的pod标签信息
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  ExcludeLabels?: Array<string>
-  /**
-   * metadata信息
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  CustomLabels?: Array<string>
+  RequestId?: string
 }
 
 /**
@@ -6549,6 +6538,56 @@ export interface EstimateRebuildIndexTaskRequest {
    * 预估任务结束时间，毫秒
    */
   EndTime: number
+}
+
+/**
+ * DescribeApiKey返回参数结构体
+ */
+export interface DescribeApiKeyResponse {
+  /**
+   * <p>API Key ID</p>
+   */
+  ApiKeyId?: string
+  /**
+   * <p>应用id</p>
+   */
+  ApplicationId?: string
+  /**
+   * <p>API Key名称</p>
+   */
+  ApiKeyName?: string
+  /**
+   * <p>状态：1启用，0禁用</p>
+   */
+  Status?: number
+  /**
+   * <p>API Key值</p>
+   */
+  ApiKey?: string
+  /**
+   * <p>创建者子账号Uin</p>
+   */
+  SubUin?: number
+  /**
+   * <p>地域</p>
+   */
+  Region?: string
+  /**
+   * <p>最近使用时间（Unix时间戳）</p>
+   */
+  LastUsedTime?: number
+  /**
+   * <p>创建时间（Unix时间戳）</p>
+   */
+  CreateTime?: number
+  /**
+   * <p>更新时间（Unix时间戳）</p>
+   */
+  UpdateTime?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -8001,6 +8040,52 @@ export interface LogConfigInfo {
 }
 
 /**
+ * Api Key信息
+ */
+export interface ApiKeyListItem {
+  /**
+   * <p>API Key ID</p>
+   */
+  ApiKeyId?: string
+  /**
+   * <p>应用ID</p>
+   */
+  ApplicationId?: string
+  /**
+   * <p>API Key名称</p>
+   */
+  ApiKeyName?: string
+  /**
+   * <p>状态：1启用，0禁用</p>
+   */
+  Status?: number
+  /**
+   * <p>API Key掩码</p>
+   */
+  ApiKey?: string
+  /**
+   * <p>创建者子账号Uin</p>
+   */
+  SubUin?: number
+  /**
+   * <p>地域</p>
+   */
+  Region?: string
+  /**
+   * <p>最近使用时间（Unix时间戳）</p>
+   */
+  LastUsedTime?: number
+  /**
+   * <p>创建时间（Unix时间戳）</p>
+   */
+  CreateTime?: number
+  /**
+   * <p>更新时间（Unix时间戳）</p>
+   */
+  UpdateTime?: number
+}
+
+/**
  * DeleteDashboard请求参数结构体
  */
 export interface DeleteDashboardRequest {
@@ -8085,47 +8170,17 @@ export interface NoticeReceiver {
 }
 
 /**
- * CKafka的描述-需要投递到的kafka信息
+ * 日志分析的列属性
  */
-export interface Ckafka {
+export interface Column {
   /**
-   * Ckafka 的 InstanceId。
-- 通过 [获取实例列表信息](https://cloud.tencent.com/document/product/597/40835) 获取实例id。
-- 通过 [创建实例](https://cloud.tencent.com/document/product/597/53207) 获取实例id。
+   * 列的名字
    */
-  InstanceId: string
+  Name?: string
   /**
-   * Ckafka 的 TopicName。
-- 通过 [创建 Topic](https://cloud.tencent.com/document/product/597/73566) 获得TopicName。
-- 通过 [获取主题列表](https://cloud.tencent.com/document/product/597/40847) 获得TopicName。
+   * 列的属性
    */
-  TopicName: string
-  /**
-   * Ckafka 的 Vip。
-- 通过 [获取实例属性 ](https://cloud.tencent.com/document/product/597/40836) 获取vip信息。
-- 如果是通过 角色ARN 方式创建投递任务，则Vip字段可为空。
-   */
-  Vip?: string
-  /**
-   * Ckafka 的 Vport。
-- 通过 [获取实例属性 ](https://cloud.tencent.com/document/product/597/40836) 获取vip port信息。
-- 如果是通过 角色ARN 方式创建投递任务，则Vport字段可为空。
-   */
-  Vport?: string
-  /**
-   * Ckafka 的 InstanceName。
-- 通过 [获取实例列表信息](https://cloud.tencent.com/document/product/597/40835) 获取InstanceName。
-- 通过 [创建实例](https://cloud.tencent.com/document/product/597/53207) 获取InstanceName。
-- 如果是通过 角色ARN 方式创建投递任务，则InstanceName字段可为空。
-   */
-  InstanceName?: string
-  /**
-   * Ckafka 的 TopicId。
-- 通过 [创建 Topic](https://cloud.tencent.com/document/product/597/73566) 获得TopicId。
-- 通过 [获取主题列表](https://cloud.tencent.com/document/product/597/40847) 获得TopicId。
-- 如果是通过 角色ARN 方式创建投递任务，则TopicId字段可为空。
-   */
-  TopicId?: string
+  Type?: string
 }
 
 /**
@@ -10946,6 +11001,24 @@ export interface CreateS3RechargeResponse {
 }
 
 /**
+ * ModifyApiKeyStatus请求参数结构体
+ */
+export interface ModifyApiKeyStatusRequest {
+  /**
+   * <p>应用ID</p>
+   */
+  ApplicationId: string
+  /**
+   * <p>API Key ID</p>
+   */
+  ApiKeyId: string
+  /**
+   * <p>目标状态：1启用，0禁用</p>
+   */
+  Status: number
+}
+
+/**
  * 日志集相关信息
  */
 export interface LogsetInfo {
@@ -12659,18 +12732,52 @@ export interface ApplyConfigToMachineGroupRequest {
 }
 
 /**
- * DescribeMachineGroupConfigs返回参数结构体
+ * 自建k8s-容器文件路径信息
  */
-export interface DescribeMachineGroupConfigsResponse {
+export interface ContainerFileInfo {
   /**
-   * 采集规则配置列表
+   * namespace可以多个，用分隔号分割,例如A,B
+   */
+  Namespace: string
+  /**
+   * 容器名称
+   */
+  Container: string
+  /**
+   * 日志文件夹
+   */
+  LogPath: string
+  /**
+   * 日志名称
+   */
+  FilePattern: string
+  /**
+   * 日志文件信息
+   */
+  FilePaths?: Array<FilePathInfo>
+  /**
+   * pod标签信息
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  Configs?: Array<ConfigInfo>
+  IncludeLabels?: Array<string>
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * 工作负载信息
    */
-  RequestId?: string
+  WorkLoad?: ContainerWorkLoadInfo
+  /**
+   * 需要排除的namespace可以多个，用分隔号分割,例如A,B
+   */
+  ExcludeNamespace?: string
+  /**
+   * 需要排除的pod标签信息
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ExcludeLabels?: Array<string>
+  /**
+   * metadata信息
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CustomLabels?: Array<string>
 }
 
 /**
@@ -13432,6 +13539,50 @@ export interface SearchCosRechargeInfoRequest {
 }
 
 /**
+ * CKafka的描述-需要投递到的kafka信息
+ */
+export interface Ckafka {
+  /**
+   * Ckafka 的 InstanceId。
+- 通过 [获取实例列表信息](https://cloud.tencent.com/document/product/597/40835) 获取实例id。
+- 通过 [创建实例](https://cloud.tencent.com/document/product/597/53207) 获取实例id。
+   */
+  InstanceId: string
+  /**
+   * Ckafka 的 TopicName。
+- 通过 [创建 Topic](https://cloud.tencent.com/document/product/597/73566) 获得TopicName。
+- 通过 [获取主题列表](https://cloud.tencent.com/document/product/597/40847) 获得TopicName。
+   */
+  TopicName: string
+  /**
+   * Ckafka 的 Vip。
+- 通过 [获取实例属性 ](https://cloud.tencent.com/document/product/597/40836) 获取vip信息。
+- 如果是通过 角色ARN 方式创建投递任务，则Vip字段可为空。
+   */
+  Vip?: string
+  /**
+   * Ckafka 的 Vport。
+- 通过 [获取实例属性 ](https://cloud.tencent.com/document/product/597/40836) 获取vip port信息。
+- 如果是通过 角色ARN 方式创建投递任务，则Vport字段可为空。
+   */
+  Vport?: string
+  /**
+   * Ckafka 的 InstanceName。
+- 通过 [获取实例列表信息](https://cloud.tencent.com/document/product/597/40835) 获取InstanceName。
+- 通过 [创建实例](https://cloud.tencent.com/document/product/597/53207) 获取InstanceName。
+- 如果是通过 角色ARN 方式创建投递任务，则InstanceName字段可为空。
+   */
+  InstanceName?: string
+  /**
+   * Ckafka 的 TopicId。
+- 通过 [创建 Topic](https://cloud.tencent.com/document/product/597/73566) 获得TopicId。
+- 通过 [获取主题列表](https://cloud.tencent.com/document/product/597/40847) 获得TopicId。
+- 如果是通过 角色ARN 方式创建投递任务，则TopicId字段可为空。
+   */
+  TopicId?: string
+}
+
+/**
  * DescribeNoticeContents请求参数结构体
  */
 export interface DescribeNoticeContentsRequest {
@@ -13927,9 +14078,17 @@ export interface DeleteMachineGroupInfoRequest {
 }
 
 /**
- * ModifyNoticeContent返回参数结构体
+ * DescribeApiKeys返回参数结构体
  */
-export interface ModifyNoticeContentResponse {
+export interface DescribeApiKeysResponse {
+  /**
+   * <p>API Key列表，其中ApiKey为掩码</p>
+   */
+  ApiKeys?: Array<ApiKeyListItem>
+  /**
+   * <p>API Key总数</p>
+   */
+  TotalCount?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -14154,6 +14313,16 @@ export interface DescribeAlarmShieldsRequest {
 }
 
 /**
+ * ModifyNoticeContent返回参数结构体
+ */
+export interface ModifyNoticeContentResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateRecordingRuleYamlTask返回参数结构体
  */
 export interface CreateRecordingRuleYamlTaskResponse {
@@ -14342,6 +14511,16 @@ export interface DlcDeliverInfo {
    * <p>日志预过滤-数据写入 Splunk 的原始数据进行预过滤处理</p>
    */
   DSLFilter?: string
+}
+
+/**
+ * DeleteApiKey返回参数结构体
+ */
+export interface DeleteApiKeyResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -14639,20 +14818,45 @@ export interface CreateDashboardSubscribeResponse {
 }
 
 /**
- * DescribeExports请求参数结构体
+ * DescribeMachineGroups请求参数结构体
  */
-export interface DescribeExportsRequest {
+export interface DescribeMachineGroupsRequest {
   /**
-   * 日志主题Id
-- 通过[获取日志主题列表](https://cloud.tencent.com/document/product/614/56454)获取日志主题Id。
+   * 过滤条件
+machineGroupName
+- 按照【机器组名称】进行过滤。
+- 类型：String
+- 必选：否
+
+machineGroupId
+- 按照【机器组ID】进行过滤。
+- 类型：String
+- 必选：否
+
+osType
+- 按照【操作系统类型】进行过滤。0： Linux；1： Windows
+- 类型：Int
+- 必选：否
+
+tagKey
+- 按照【标签键】进行过滤。
+- 类型：String
+- 必选：否
+
+tag:tagKey
+- 按照【标签键值对】进行过滤。tagKey使用具体的标签键进行替换。
+- 类型：String
+- 必选：否
+
+每次请求的Filters的上限为10，Filter.Values的上限为5。
    */
-  TopicId: string
+  Filters?: Array<Filter>
   /**
    * 分页的偏移量，默认值为0
    */
   Offset?: number
   /**
-   * 分页单页限制数目，默认值为20，最大值100
+   * 分页单页的限制数目，默认值为20，最大值100
    */
   Limit?: number
 }
@@ -15091,6 +15295,24 @@ export interface DeleteConfigRequest {
 }
 
 /**
+ * DescribeApiKeys请求参数结构体
+ */
+export interface DescribeApiKeysRequest {
+  /**
+   * <p>应用ID</p>
+   */
+  ApplicationId: string
+  /**
+   * <p>分页偏移量，默认0</p>
+   */
+  Offset?: number
+  /**
+   * <p>分页大小，默认20，最大100</p>
+   */
+  Limit?: number
+}
+
+/**
  * 多维分析的分析维度
  */
 export interface AnalysisDimensional {
@@ -15310,6 +15532,16 @@ export interface AlarmNoticeDeliverConfig {
    * 投递失败原因。
    */
   ErrMsg?: string
+}
+
+/**
+ * ModifyApiKeyStatus返回参数结构体
+ */
+export interface ModifyApiKeyStatusResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -15689,17 +15921,17 @@ export interface OpenClawServiceResponse {
 }
 
 /**
- * 日志分析的列属性
+ * DescribeApiKey请求参数结构体
  */
-export interface Column {
+export interface DescribeApiKeyRequest {
   /**
-   * 列的名字
+   * <p>应用ID</p>
    */
-  Name?: string
+  ApplicationId: string
   /**
-   * 列的属性
+   * <p>API Key ID</p>
    */
-  Type?: string
+  ApiKeyId: string
 }
 
 /**
@@ -16970,33 +17202,13 @@ export interface DescribeKafkaConsumerGroupDetailRequest {
 }
 
 /**
- * DescribeConsumerOffsets请求参数结构体
+ * DescribeMetricCorrectDimension返回参数结构体
  */
-export interface DescribeConsumerOffsetsRequest {
+export interface DescribeMetricCorrectDimensionResponse {
   /**
-   * 日志主题对应的消费组标识
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  ConsumerGroup: string
-  /**
-   * 时间戳(秒级时间戳)
-   */
-  From: string
-  /**
-   * 日志集id(日志主题对应的id)
-   */
-  LogsetId: string
-  /**
-   * 日志主题id
-   */
-  TopicId?: string
-  /**
-   * 分区id
-   */
-  PartitionId?: string
-  /**
-   * 获取offset方式。 0 表示 fetch_offset，1 表示 list_offset
-   */
-  OffsetType?: number
+  RequestId?: string
 }
 
 /**
@@ -17526,4 +17738,18 @@ export interface DescribeSplunkPreviewResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * CreateApiKey请求参数结构体
+ */
+export interface CreateApiKeyRequest {
+  /**
+   * <p>应用ID</p>
+   */
+  ApplicationId: string
+  /**
+   * <p>API Key名称，可选，最长128字符</p>
+   */
+  ApiKeyName?: string
 }

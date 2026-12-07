@@ -1247,6 +1247,24 @@ export interface CreateInferServiceByTemplateResponse {
 }
 
 /**
+ * RenewInferService返回参数结构体
+ */
+export interface RenewInferServiceResponse {
+  /**
+   * <p>服务ID</p>
+   */
+  ServiceId?: string
+  /**
+   * <p>订单号</p>
+   */
+  DealName?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateMuskPrompt返回参数结构体
  */
 export interface CreateMuskPromptResponse {
@@ -1703,6 +1721,20 @@ export interface ContainerInfo {
    * <p>探针信息</p>
    */
   Probe?: ProbeInfo
+}
+
+/**
+ * RenewInferService请求参数结构体
+ */
+export interface RenewInferServiceRequest {
+  /**
+   * <p>服务ID</p>
+   */
+  ServiceId: string
+  /**
+   * <p>包年包月续费参数</p>
+   */
+  ServiceChargePrepaid?: ServiceChargePrepaid
 }
 
 /**

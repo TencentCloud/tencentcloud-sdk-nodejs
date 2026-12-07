@@ -632,6 +632,7 @@ import {
   ContainerGroupServiceGovernanceConfig,
   TsfPageApiGroupInfo,
   ReleasePublicConfigRequest,
+  ObservabilityConfig,
   LaneGroup,
   CreateGroupResponse,
 } from "./tsf_models"
