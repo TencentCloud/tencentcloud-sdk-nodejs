@@ -22,6 +22,7 @@ import {
   SchedulerTaskInfo,
   TerminateTasksRequest,
   DescribeEMREventListResponse,
+  DescribeAirflowDagSourceResponse,
   DiskSpecInfo,
   Step,
   NodeSpecFamily,
@@ -343,6 +344,7 @@ import {
   GroupInfos,
   VirtualPrivateCloud,
   ResizeDataDisksRequest,
+  ModifyAirflowDagSourceRequest,
   ScaleOutClusterResponse,
   CFSTurboVolume,
   CreateSLInstanceRequest,
@@ -420,8 +422,10 @@ import {
   ClusterRelationMeta,
   VolumeSetting,
   TerminateSLInstanceResponse,
+  DescribeAirflowDagSourceRequest,
   OtherAccountInfo,
   DescribeAutoScaleStrategiesRequest,
+  ModifyAirflowDagSourceResponse,
   NodeSpecDiskV2,
   DeployYarnConfResponse,
   DeleteUserManagerUserListResponse,
@@ -621,15 +625,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-     * 本接口（CreateSLInstance）用于创建Serverless实例、如HBase、Starrocks、TCBase等
-- 接口调用成功，会创建Serverless实例，创建实例请求成功会返回创建实例的InstaceId和请求的 RequestID。
-- 接口为异步接口，接口返回时操作并未立即完成，实例操作结果可以通过调用DescribeInstancesList查看当前实例的StatusDesc状态。
-     */
-  async CreateSLInstance(
-    req: CreateSLInstanceRequest,
-    cb?: (error: string, rep: CreateSLInstanceResponse) => void
-  ): Promise<CreateSLInstanceResponse> {
-    return this.request("CreateSLInstance", req, cb)
+   * 获取引导脚本
+   */
+  async DescribeBootScript(
+    req: DescribeBootScriptRequest,
+    cb?: (error: string, rep: DescribeBootScriptResponse) => void
+  ): Promise<DescribeBootScriptResponse> {
+    return this.request("DescribeBootScript", req, cb)
   }
 
   /**
@@ -853,13 +855,15 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 获取引导脚本
-   */
-  async DescribeBootScript(
-    req: DescribeBootScriptRequest,
-    cb?: (error: string, rep: DescribeBootScriptResponse) => void
-  ): Promise<DescribeBootScriptResponse> {
-    return this.request("DescribeBootScript", req, cb)
+     * 本接口（CreateSLInstance）用于创建Serverless实例、如HBase、Starrocks、TCBase等
+- 接口调用成功，会创建Serverless实例，创建实例请求成功会返回创建实例的InstaceId和请求的 RequestID。
+- 接口为异步接口，接口返回时操作并未立即完成，实例操作结果可以通过调用DescribeInstancesList查看当前实例的StatusDesc状态。
+     */
+  async CreateSLInstance(
+    req: CreateSLInstanceRequest,
+    cb?: (error: string, rep: CreateSLInstanceResponse) => void
+  ): Promise<CreateSLInstanceResponse> {
+    return this.request("CreateSLInstance", req, cb)
   }
 
   /**
@@ -922,6 +926,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: InquiryPriceCreateInstanceResponse) => void
   ): Promise<InquiryPriceCreateInstanceResponse> {
     return this.request("InquiryPriceCreateInstance", req, cb)
+  }
+
+  /**
+   * 测试Airflow Dag源是否可达
+   */
+  async ModifyAirflowDagSource(
+    req: ModifyAirflowDagSourceRequest,
+    cb?: (error: string, rep: ModifyAirflowDagSourceResponse) => void
+  ): Promise<ModifyAirflowDagSourceResponse> {
+    return this.request("ModifyAirflowDagSource", req, cb)
   }
 
   /**
@@ -1122,6 +1136,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: StartStopServiceOrMonitorResponse) => void
   ): Promise<StartStopServiceOrMonitorResponse> {
     return this.request("StartStopServiceOrMonitor", req, cb)
+  }
+
+  /**
+   * 查询Airflow Dag目录源
+   */
+  async DescribeAirflowDagSource(
+    req: DescribeAirflowDagSourceRequest,
+    cb?: (error: string, rep: DescribeAirflowDagSourceResponse) => void
+  ): Promise<DescribeAirflowDagSourceResponse> {
+    return this.request("DescribeAirflowDagSource", req, cb)
   }
 
   /**

@@ -527,6 +527,16 @@ export interface StartInstanceResponse {
 }
 
 /**
+ * InquirePriceDeleteService请求参数结构体
+ */
+export interface InquirePriceDeleteServiceRequest {
+  /**
+   * <p>服务ID</p>
+   */
+  ServiceId: string
+}
+
+/**
  * DescribeInstanceNetworkStatus返回参数结构体
  */
 export interface DescribeInstanceNetworkStatusResponse {
@@ -1570,6 +1580,20 @@ export interface DescribeServicesResponse {
 }
 
 /**
+ * InquirePriceDeleteService返回参数结构体
+ */
+export interface InquirePriceDeleteServiceResponse {
+  /**
+   * <p>退款信息</p>
+   */
+  ServiceRefund?: ServiceRefundDetail
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * HiCache信息
  */
 export interface HiCacheInfo {
@@ -1577,6 +1601,24 @@ export interface HiCacheInfo {
    * HiCache缓存等级
    */
   HiCacheLevel?: string
+}
+
+/**
+ * 销毁服务退款信息
+ */
+export interface ServiceRefundDetail {
+  /**
+   * <p>服务ID</p>
+   */
+  ServiceId?: string
+  /**
+   * <p>退款金额（元）</p>
+   */
+  Refunds?: number
+  /**
+   * <p>价格计算详情（计费公式）</p>
+   */
+  PriceDetail?: string
 }
 
 /**

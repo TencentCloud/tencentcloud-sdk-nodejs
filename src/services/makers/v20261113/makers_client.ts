@@ -18,70 +18,142 @@
 import { AbstractClient } from "../../../common/abstract_client"
 import { ClientConfig } from "../../../common/interface"
 import {
-  ProjectFilter,
-  RevertDeploymentRequest,
-  Regions,
-  ProjectDeployment,
+  RevealDatabaseCredentialRequest,
   DeleteProjectCustomDomainsRequest,
   DeleteProjectRequest,
-  TenantTokenData,
-  CreateDeploymentRequest,
-  DescribeDeploymentsRequest,
-  Environment,
-  DescribeProjectsRequest,
-  CosCredentials,
-  CustomDomainItem,
-  BlockProjectRequest,
-  DescribeEnvironmentsResponse,
-  CancelDeploymentRequest,
-  DescribeProjectsResponse,
-  DeleteTokensResponse,
-  OwnershipVerification,
-  ModifyProjectEnvsRequest,
+  RotateDatabaseCredentialResponse,
+  DescribeDatabasesRequest,
+  CloudFunctionProjectRequestCountItem,
+  DescribeProjectDatabasesRequest,
+  BindDatabaseResponse,
   CustomDomainInput,
+  DescribeZoneL7AnalysisDataResponse,
+  DescribeTimingFunctionAnalysisDataResponse,
+  DescribeAgentMetricsByZoneRequest,
+  DescribeProjectDatabasesResponse,
+  DescribeTimingFunctionAnalysisDataRequest,
+  RevertDeploymentRequest,
+  AgentMetricChart,
+  UnbindDatabaseRequest,
+  DescribeCosTempTokenResponse,
+  Project,
+  DescribeTimingFunctionRequestCountDataResponse,
+  DnsVerification,
+  DeleteTokensRequest,
+  ModifyDatabaseBindingResponse,
+  CreateZoneCustomDomainRequest,
+  CreateDatabaseRequest,
+  DescribeEnvironmentsRequest,
+  AgentOverviewItem,
+  DescribeCosTempTokenRequest,
+  CreateProjectRequest,
+  TenantTokenData,
+  CreateDatabaseResponse,
+  ProjectDeployment,
+  CosCredentials,
+  CloudFunctionMetricsSeries,
+  DescribeDatabaseBindingsRequest,
+  CloudFunctionProjectRequestCountScope,
+  L7AnalysisDataItem,
+  AgentMetricPoint,
+  DescribeDatabaseQuotaRequest,
+  CloudFunctionStatusCodePoint,
   DeleteProjectEnvsRequest,
   DeleteProjectEnvsResponse,
-  ModifyProjectResponse,
-  NsVerification,
-  FileVerification,
-  Deployment,
+  DescribeDatabaseQuotaResponse,
   CreateTenantTokenRequest,
-  DeleteProjectCustomDomainsResponse,
   DescribeProjectEnvsResponse,
-  DescribeCosTempTokenRequest,
-  DescribeDeploymentLogResponse,
+  DeleteDatabaseResponse,
+  DescribeCloudFunctionProjectRequestCountRequest,
   SwitchConfig,
+  ModifyDatabaseBindingRequest,
+  DescribeDatabaseObjectsRequest,
+  MetricTypeValue,
+  BlockProjectResponse,
+  BlobTimeSeriesItem,
+  CloudFunctionMetricsScope,
+  FileVerification,
+  CreateProjectResponse,
+  TimingDetail,
+  DeleteProjectResponse,
+  DescribeCloudFunctionMetricsRequest,
+  DatabaseTable,
+  CloudFunctionMemDurationPoint,
+  RevertDeploymentResponse,
+  CreateTenantTokenResponse,
+  DescribeDatabaseDetailRequest,
+  DescribeCloudFunctionMetricsResponse,
+  ProjectDatabase,
+  CloudFunctionRequestCountPoint,
+  DescribeDeploymentsRequest,
+  Environment,
+  AgentZoneProjectMetric,
+  CustomDomainItem,
+  DescribeDatabaseObjectsResponse,
+  CloudFunctionMaxAvgPoint,
+  BlockProjectRequest,
+  DatabaseBinding,
+  CancelDeploymentRequest,
+  CloudFunctionPathTopItem,
+  ModifyProjectEnvsRequest,
+  DescribeEnvironmentsResponse,
+  NsVerification,
+  DescribeBlobStatsResponse,
+  DeleteProjectCustomDomainsResponse,
+  CreateDeploymentResponse,
+  CreateDeploymentRequest,
+  DeleteDatabaseRequest,
+  Database,
+  EnvironmentEnvVar,
+  CreateZoneCustomDomainResponse,
+  ModifyZoneCustomDomainEnvRequest,
+  DescribeTimingL7StatusCategoryDataResponse,
+  ZoneDomain,
+  ExecuteDatabaseStatementResponse,
+  CloudFunctionErrorRatePoint,
+  CancelDeploymentResponse,
+  DescribeDatabasesResponse,
+  RotateDatabaseCredentialRequest,
+  ForceRedirectConfig,
+  ModifyProjectEnvsResponse,
+  ProjectEnvVar,
+  DescribeDatabaseBindingsResponse,
+  ProjectFilter,
+  BindDatabaseRequest,
+  OwnershipVerification,
+  CloudFunctionMetricsData,
+  ExecuteDatabaseStatementRequest,
+  DescribeZoneL7AnalysisDataRequest,
+  Regions,
+  DescribeProjectsRequest,
+  GroupedTypeValueItem,
+  DescribeProjectsResponse,
+  DeleteTokensResponse,
+  ModifyProjectResponse,
+  Deployment,
+  AnalysisFilter,
+  HstsConfig,
+  DescribeDeploymentLogRequest,
+  DescribeDeploymentLogResponse,
+  BlobStoragePoint,
   DescribeZoneCustomDomainsResponse,
   ModifyProjectRequest,
   ModifyZoneCustomDomainEnvResponse,
-  EnvironmentEnvVar,
-  BlockProjectResponse,
-  DescribeCosTempTokenResponse,
-  Project,
-  CreateProjectResponse,
-  CreateZoneCustomDomainResponse,
-  ModifyZoneCustomDomainEnvRequest,
-  DnsVerification,
-  DeleteProjectResponse,
+  DatabaseFilter,
+  DescribeBlobStatsRequest,
+  CloudFunctionProjectRequestCountData,
+  RevealDatabaseCredentialResponse,
+  DescribeTimingFunctionRequestCountDataRequest,
   DescribeDeploymentsResponse,
   DescribeZoneCustomDomainsRequest,
   DescribeProjectEnvsRequest,
-  CreateDeploymentResponse,
-  DeleteTokensRequest,
-  ZoneDomain,
-  DescribeDeploymentLogRequest,
-  CancelDeploymentResponse,
-  HstsConfig,
-  ProjectEnvVar,
-  CreateZoneCustomDomainRequest,
-  RevertDeploymentResponse,
-  DescribeEnvironmentsRequest,
-  CreateTenantTokenResponse,
-  ForceRedirectConfig,
-  ModifyProjectEnvsResponse,
+  DescribeAgentMetricsByZoneResponse,
+  DescribeDatabaseDetailResponse,
+  DescribeTimingL7StatusCategoryDataRequest,
+  UnbindDatabaseResponse,
+  DescribeCloudFunctionProjectRequestCountResponse,
   EnvVar,
   DeploymentFilter,
-  CreateProjectRequest,
 } from "./makers_models"
 
 /**
@@ -91,16 +163,6 @@ import {
 export class Client extends AbstractClient {
   constructor(clientConfig: ClientConfig) {
     super("makers.tencentcloudapi.com", "2026-11-13", clientConfig)
-  }
-
-  /**
-   * 按传入的 EnvVars 写入环境变量。
-   */
-  async ModifyProjectEnvs(
-    req: ModifyProjectEnvsRequest,
-    cb?: (error: string, rep: ModifyProjectEnvsResponse) => void
-  ): Promise<ModifyProjectEnvsResponse> {
-    return this.request("ModifyProjectEnvs", req, cb)
   }
 
   /**
@@ -114,13 +176,223 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 封禁或解封当前账号指定站点下的项目及域名。Status 支持 Ban或Normal。
+   * 列出 public 下的表和视图。库必须 READY。
    */
-  async BlockProject(
-    req: BlockProjectRequest,
-    cb?: (error: string, rep: BlockProjectResponse) => void
-  ): Promise<BlockProjectResponse> {
-    return this.request("BlockProject", req, cb)
+  async DescribeDatabaseObjects(
+    req: DescribeDatabaseObjectsRequest,
+    cb?: (error: string, rep: DescribeDatabaseObjectsResponse) => void
+  ): Promise<DescribeDatabaseObjectsResponse> {
+    return this.request("DescribeDatabaseObjects", req, cb)
+  }
+
+  /**
+   * 查询站点或指定项目下 1XX、2XX、3XX、4XX、5XX 五类 L7 状态码请求数时序曲线。
+   */
+  async DescribeTimingL7StatusCategoryData(
+    req: DescribeTimingL7StatusCategoryDataRequest,
+    cb?: (error: string, rep: DescribeTimingL7StatusCategoryDataResponse) => void
+  ): Promise<DescribeTimingL7StatusCategoryDataResponse> {
+    return this.request("DescribeTimingL7StatusCategoryData", req, cb)
+  }
+
+  /**
+   * 下发 Data API 的 pk_、sk_ 和地址。库必须 READY。Scope 只接受 authenticator。不返回数据库密码。
+   */
+  async RevealDatabaseCredential(
+    req: RevealDatabaseCredentialRequest,
+    cb?: (error: string, rep: RevealDatabaseCredentialResponse) => void
+  ): Promise<RevealDatabaseCredentialResponse> {
+    return this.request("RevealDatabaseCredential", req, cb)
+  }
+
+  /**
+   * 查询项目在站点下的自定义域名和预设域名。
+   */
+  async DescribeZoneCustomDomains(
+    req: DescribeZoneCustomDomainsRequest,
+    cb?: (error: string, rep: DescribeZoneCustomDomainsResponse) => void
+  ): Promise<DescribeZoneCustomDomainsResponse> {
+    return this.request("DescribeZoneCustomDomains", req, cb)
+  }
+
+  /**
+   * 查询站点维度 Agent 调用、模型调用、错误率、平均耗时、Token 消耗 KPI 概览、时序图表及按项目分页明细。
+   */
+  async DescribeAgentMetricsByZone(
+    req: DescribeAgentMetricsByZoneRequest,
+    cb?: (error: string, rep: DescribeAgentMetricsByZoneResponse) => void
+  ): Promise<DescribeAgentMetricsByZoneResponse> {
+    return this.request("DescribeAgentMetricsByZone", req, cb)
+  }
+
+  /**
+   * 创建部署。上传制品时 ViaMeta 和 Provider 传 Upload，TempBucketPath 传已上传对象的路径。
+   */
+  async CreateDeployment(
+    req: CreateDeploymentRequest,
+    cb?: (error: string, rep: CreateDeploymentResponse) => void
+  ): Promise<CreateDeploymentResponse> {
+    return this.request("CreateDeployment", req, cb)
+  }
+
+  /**
+   * 按域名解绑项目的自定义域名。
+   */
+  async DeleteProjectCustomDomains(
+    req: DeleteProjectCustomDomainsRequest,
+    cb?: (error: string, rep: DeleteProjectCustomDomainsResponse) => void
+  ): Promise<DeleteProjectCustomDomainsResponse> {
+    return this.request("DeleteProjectCustomDomains", req, cb)
+  }
+
+  /**
+   * 更新密钥信息 PUBLISHABLE_KEY ，SECRET_KEY，更新后旧密钥立即失效。项目需要重新部署才能更新到新的密钥，过程中访问会中断。
+   */
+  async RotateDatabaseCredential(
+    req: RotateDatabaseCredentialRequest,
+    cb?: (error: string, rep: RotateDatabaseCredentialResponse) => void
+  ): Promise<RotateDatabaseCredentialResponse> {
+    return this.request("RotateDatabaseCredential", req, cb)
+  }
+
+  /**
+   * 按传入的 EnvVars 写入环境变量。
+   */
+  async ModifyProjectEnvs(
+    req: ModifyProjectEnvsRequest,
+    cb?: (error: string, rep: ModifyProjectEnvsResponse) => void
+  ): Promise<ModifyProjectEnvsResponse> {
+    return this.request("ModifyProjectEnvs", req, cb)
+  }
+
+  /**
+   * 修改已有绑定的别名。别名不变时直接成功。没有这条绑定返回 ResourceNotFound。
+   */
+  async ModifyDatabaseBinding(
+    req: ModifyDatabaseBindingRequest,
+    cb?: (error: string, rep: ModifyDatabaseBindingResponse) => void
+  ): Promise<ModifyDatabaseBindingResponse> {
+    return this.request("ModifyDatabaseBinding", req, cb)
+  }
+
+  /**
+   * 查询项目环境变量。不传 Env 时返回全部作用域。
+   */
+  async DescribeProjectEnvs(
+    req: DescribeProjectEnvsRequest,
+    cb?: (error: string, rep: DescribeProjectEnvsResponse) => void
+  ): Promise<DescribeProjectEnvsResponse> {
+    return this.request("DescribeProjectEnvs", req, cb)
+  }
+
+  /**
+   * 查询站点或指定项目下 Blob 的读写请求次数、上下行流量时序以及存储容量快照曲线。
+   */
+  async DescribeBlobStats(
+    req: DescribeBlobStatsRequest,
+    cb?: (error: string, rep: DescribeBlobStatsResponse) => void
+  ): Promise<DescribeBlobStatsResponse> {
+    return this.request("DescribeBlobStats", req, cb)
+  }
+
+  /**
+   * 取消 Pending 或 Process 状态的部署。
+   */
+  async CancelDeployment(
+    req: CancelDeploymentRequest,
+    cb?: (error: string, rep: CancelDeploymentResponse) => void
+  ): Promise<CancelDeploymentResponse> {
+    return this.request("CancelDeployment", req, cb)
+  }
+
+  /**
+   * 返回构建日志的访问地址。
+   */
+  async DescribeDeploymentLog(
+    req: DescribeDeploymentLogRequest,
+    cb?: (error: string, rep: DescribeDeploymentLogResponse) => void
+  ): Promise<DescribeDeploymentLogResponse> {
+    return this.request("DescribeDeploymentLog", req, cb)
+  }
+
+  /**
+   * 获取上传制品用的 COS 桶、地域、目标路径和临时密钥。
+   */
+  async DescribeCosTempToken(
+    req: DescribeCosTempTokenRequest,
+    cb?: (error: string, rep: DescribeCosTempTokenResponse) => void
+  ): Promise<DescribeCosTempTokenResponse> {
+    return this.request("DescribeCosTempToken", req, cb)
+  }
+
+  /**
+   * 通过客户本身的 admin 账号来执行 PostgreSQL 数据库的管理操作。
+   */
+  async ExecuteDatabaseStatement(
+    req: ExecuteDatabaseStatementRequest,
+    cb?: (error: string, rep: ExecuteDatabaseStatementResponse) => void
+  ): Promise<ExecuteDatabaseStatementResponse> {
+    return this.request("ExecuteDatabaseStatement", req, cb)
+  }
+
+  /**
+   * 修改项目名称和构建配置。未传的字段保持原值。
+   */
+  async ModifyProject(
+    req: ModifyProjectRequest,
+    cb?: (error: string, rep: ModifyProjectResponse) => void
+  ): Promise<ModifyProjectResponse> {
+    return this.request("ModifyProject", req, cb)
+  }
+
+  /**
+   * 为租户签发子 API Token（Type 为 tenant）。子 Token 只能访问 TenantId 相同的项目。同一租户只有一个子 Token，再次签发会按新的 Expired 续期并返回同一个 Token。可用 DeleteTokens 接口按 TenantId 删除。
+   */
+  async CreateTenantToken(
+    req: CreateTenantTokenRequest,
+    cb?: (error: string, rep: CreateTenantTokenResponse) => void
+  ): Promise<CreateTenantTokenResponse> {
+    return this.request("CreateTenantToken", req, cb)
+  }
+
+  /**
+   * 创建平台托管 PostgreSQL。同步完成，成功时 Status 为 READY。库地域用 DatabaseRegion，不能用公共参数 Region。可选在就绪后绑定到项目。
+   */
+  async CreateDatabase(
+    req: CreateDatabaseRequest,
+    cb?: (error: string, rep: CreateDatabaseResponse) => void
+  ): Promise<CreateDatabaseResponse> {
+    return this.request("CreateDatabase", req, cb)
+  }
+
+  /**
+   * 查询云函数或 Agent 的调用次数、执行时长、内存占用、资源使用量、状态码分布、错误率与路径 Top 时序数据。
+   */
+  async DescribeCloudFunctionMetrics(
+    req: DescribeCloudFunctionMetricsRequest,
+    cb?: (error: string, rep: DescribeCloudFunctionMetricsResponse) => void
+  ): Promise<DescribeCloudFunctionMetricsResponse> {
+    return this.request("DescribeCloudFunctionMetrics", req, cb)
+  }
+
+  /**
+   * 查询账号库数配额。Used 按 AppId 统计未删除的库。Limit 由入参 Plan 决定，缺省 plan-free。
+   */
+  async DescribeDatabaseQuota(
+    req: DescribeDatabaseQuotaRequest,
+    cb?: (error: string, rep: DescribeDatabaseQuotaResponse) => void
+  ): Promise<DescribeDatabaseQuotaResponse> {
+    return this.request("DescribeDatabaseQuota", req, cb)
+  }
+
+  /**
+   * 查询项目的部署记录。
+   */
+  async DescribeDeployments(
+    req: DescribeDeploymentsRequest,
+    cb?: (error: string, rep: DescribeDeploymentsResponse) => void
+  ): Promise<DescribeDeploymentsResponse> {
+    return this.request("DescribeDeployments", req, cb)
   }
 
   /**
@@ -131,6 +403,106 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DeleteProjectEnvsResponse) => void
   ): Promise<DeleteProjectEnvsResponse> {
     return this.request("DeleteProjectEnvs", req, cb)
+  }
+
+  /**
+   * 查询 Makers 站点级 L7 访问时序数据（流量、请求数、带宽），后台自动合并泛域名与非泛域名用量。
+   */
+  async DescribeZoneL7AnalysisData(
+    req: DescribeZoneL7AnalysisDataRequest,
+    cb?: (error: string, rep: DescribeZoneL7AnalysisDataResponse) => void
+  ): Promise<DescribeZoneL7AnalysisDataResponse> {
+    return this.request("DescribeZoneL7AnalysisData", req, cb)
+  }
+
+  /**
+   * 查询项目下的环境，含内置 Production、Preview 和自定义环境。
+   */
+  async DescribeEnvironments(
+    req: DescribeEnvironmentsRequest,
+    cb?: (error: string, rep: DescribeEnvironmentsResponse) => void
+  ): Promise<DescribeEnvironmentsResponse> {
+    return this.request("DescribeEnvironments", req, cb)
+  }
+
+  /**
+   * 把 READY 的库绑到同站点项目。下次部署按别名注入 {Alias}_URL、{Alias}_PUBLISHABLE_KEY、{Alias}_SECRET_KEY。别名缺省 MY_PG。
+   */
+  async BindDatabase(
+    req: BindDatabaseRequest,
+    cb?: (error: string, rep: BindDatabaseResponse) => void
+  ): Promise<BindDatabaseResponse> {
+    return this.request("BindDatabase", req, cb)
+  }
+
+  /**
+   * 查询单个平台托管 PostgreSQL。不存在或不属于当前账号时返回 InvalidParameter。
+   */
+  async DescribeDatabaseDetail(
+    req: DescribeDatabaseDetailRequest,
+    cb?: (error: string, rep: DescribeDatabaseDetailResponse) => void
+  ): Promise<DescribeDatabaseDetailResponse> {
+    return this.request("DescribeDatabaseDetail", req, cb)
+  }
+
+  /**
+   * 查询站点或项目下边缘函数总请求数、执行成功数与执行异常数三条时序曲线。
+   */
+  async DescribeTimingFunctionRequestCountData(
+    req: DescribeTimingFunctionRequestCountDataRequest,
+    cb?: (error: string, rep: DescribeTimingFunctionRequestCountDataResponse) => void
+  ): Promise<DescribeTimingFunctionRequestCountDataResponse> {
+    return this.request("DescribeTimingFunctionRequestCountData", req, cb)
+  }
+
+  /**
+   * 查询指定时间范围内站点下各项目的云函数或 Agent 请求总数，按请求数倒序返回最多 1000 个项目。
+   */
+  async DescribeCloudFunctionProjectRequestCount(
+    req: DescribeCloudFunctionProjectRequestCountRequest,
+    cb?: (error: string, rep: DescribeCloudFunctionProjectRequestCountResponse) => void
+  ): Promise<DescribeCloudFunctionProjectRequestCountResponse> {
+    return this.request("DescribeCloudFunctionProjectRequestCount", req, cb)
+  }
+
+  /**
+   * 删除一条数据库和项目的绑定。不删库、不删项目。没有这条绑定返回 ResourceNotFound。
+   */
+  async UnbindDatabase(
+    req: UnbindDatabaseRequest,
+    cb?: (error: string, rep: UnbindDatabaseResponse) => void
+  ): Promise<UnbindDatabaseResponse> {
+    return this.request("UnbindDatabase", req, cb)
+  }
+
+  /**
+   * 封禁或解封当前账号指定站点下的项目及域名。Status 支持 Ban或Normal。
+   */
+  async BlockProject(
+    req: BlockProjectRequest,
+    cb?: (error: string, rep: BlockProjectResponse) => void
+  ): Promise<BlockProjectResponse> {
+    return this.request("BlockProject", req, cb)
+  }
+
+  /**
+   * 删除平台托管 PostgreSQL。已经是 DELETED 时直接成功。MIGRATING 时拒绝。
+   */
+  async DeleteDatabase(
+    req: DeleteDatabaseRequest,
+    cb?: (error: string, rep: DeleteDatabaseResponse) => void
+  ): Promise<DeleteDatabaseResponse> {
+    return this.request("DeleteDatabase", req, cb)
+  }
+
+  /**
+   * 列出该 AppId 下未删除的库，按创建时间降序。不传 PageSize 时返回全部。
+   */
+  async DescribeDatabases(
+    req: DescribeDatabasesRequest,
+    cb?: (error: string, rep: DescribeDatabasesResponse) => void
+  ): Promise<DescribeDatabasesResponse> {
+    return this.request("DescribeDatabases", req, cb)
   }
 
   /**
@@ -154,36 +526,6 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查询项目下的环境，含内置 Production、Preview 和自定义环境。
-   */
-  async DescribeEnvironments(
-    req: DescribeEnvironmentsRequest,
-    cb?: (error: string, rep: DescribeEnvironmentsResponse) => void
-  ): Promise<DescribeEnvironmentsResponse> {
-    return this.request("DescribeEnvironments", req, cb)
-  }
-
-  /**
-   * 取消 Pending 或 Process 状态的部署。
-   */
-  async CancelDeployment(
-    req: CancelDeploymentRequest,
-    cb?: (error: string, rep: CancelDeploymentResponse) => void
-  ): Promise<CancelDeploymentResponse> {
-    return this.request("CancelDeployment", req, cb)
-  }
-
-  /**
-   * 查询项目的部署记录。
-   */
-  async DescribeDeployments(
-    req: DescribeDeploymentsRequest,
-    cb?: (error: string, rep: DescribeDeploymentsResponse) => void
-  ): Promise<DescribeDeploymentsResponse> {
-    return this.request("DescribeDeployments", req, cb)
-  }
-
-  /**
    * 创建项目。上传制品时 Provider 传 Upload，Channel 传 Custom。
    */
   async CreateProject(
@@ -204,13 +546,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查询项目环境变量。不传 Env 时返回全部作用域。
+   * 列出某项目已绑定的库，按绑定时间降序。已删除的库不出现。
    */
-  async DescribeProjectEnvs(
-    req: DescribeProjectEnvsRequest,
-    cb?: (error: string, rep: DescribeProjectEnvsResponse) => void
-  ): Promise<DescribeProjectEnvsResponse> {
-    return this.request("DescribeProjectEnvs", req, cb)
+  async DescribeProjectDatabases(
+    req: DescribeProjectDatabasesRequest,
+    cb?: (error: string, rep: DescribeProjectDatabasesResponse) => void
+  ): Promise<DescribeProjectDatabasesResponse> {
+    return this.request("DescribeProjectDatabases", req, cb)
   }
 
   /**
@@ -224,13 +566,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查询项目在站点下的自定义域名和预设域名。
+   * 列出某库已绑定的项目，按绑定时间降序。
    */
-  async DescribeZoneCustomDomains(
-    req: DescribeZoneCustomDomainsRequest,
-    cb?: (error: string, rep: DescribeZoneCustomDomainsResponse) => void
-  ): Promise<DescribeZoneCustomDomainsResponse> {
-    return this.request("DescribeZoneCustomDomains", req, cb)
+  async DescribeDatabaseBindings(
+    req: DescribeDatabaseBindingsRequest,
+    cb?: (error: string, rep: DescribeDatabaseBindingsResponse) => void
+  ): Promise<DescribeDatabaseBindingsResponse> {
+    return this.request("DescribeDatabaseBindings", req, cb)
   }
 
   /**
@@ -244,62 +586,12 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 修改项目名称和构建配置。未传的字段保持原值。
+   * 查询站点或项目下边缘函数的执行次数、CPU 耗时、挂钟耗时及分位时序数据。
    */
-  async ModifyProject(
-    req: ModifyProjectRequest,
-    cb?: (error: string, rep: ModifyProjectResponse) => void
-  ): Promise<ModifyProjectResponse> {
-    return this.request("ModifyProject", req, cb)
-  }
-
-  /**
-   * 创建部署。上传制品时 ViaMeta 和 Provider 传 Upload，TempBucketPath 传已上传对象的路径。
-   */
-  async CreateDeployment(
-    req: CreateDeploymentRequest,
-    cb?: (error: string, rep: CreateDeploymentResponse) => void
-  ): Promise<CreateDeploymentResponse> {
-    return this.request("CreateDeployment", req, cb)
-  }
-
-  /**
-   * 为租户签发子 API Token（Type 为 tenant）。子 Token 只能访问 TenantId 相同的项目。同一租户只有一个子 Token，再次签发会按新的 Expired 续期并返回同一个 Token。可用 DeleteTokens 接口按 TenantId 删除。
-   */
-  async CreateTenantToken(
-    req: CreateTenantTokenRequest,
-    cb?: (error: string, rep: CreateTenantTokenResponse) => void
-  ): Promise<CreateTenantTokenResponse> {
-    return this.request("CreateTenantToken", req, cb)
-  }
-
-  /**
-   * 返回构建日志的访问地址。
-   */
-  async DescribeDeploymentLog(
-    req: DescribeDeploymentLogRequest,
-    cb?: (error: string, rep: DescribeDeploymentLogResponse) => void
-  ): Promise<DescribeDeploymentLogResponse> {
-    return this.request("DescribeDeploymentLog", req, cb)
-  }
-
-  /**
-   * 按域名解绑项目的自定义域名。
-   */
-  async DeleteProjectCustomDomains(
-    req: DeleteProjectCustomDomainsRequest,
-    cb?: (error: string, rep: DeleteProjectCustomDomainsResponse) => void
-  ): Promise<DeleteProjectCustomDomainsResponse> {
-    return this.request("DeleteProjectCustomDomains", req, cb)
-  }
-
-  /**
-   * 获取上传制品用的 COS 桶、地域、目标路径和临时密钥。
-   */
-  async DescribeCosTempToken(
-    req: DescribeCosTempTokenRequest,
-    cb?: (error: string, rep: DescribeCosTempTokenResponse) => void
-  ): Promise<DescribeCosTempTokenResponse> {
-    return this.request("DescribeCosTempToken", req, cb)
+  async DescribeTimingFunctionAnalysisData(
+    req: DescribeTimingFunctionAnalysisDataRequest,
+    cb?: (error: string, rep: DescribeTimingFunctionAnalysisDataResponse) => void
+  ): Promise<DescribeTimingFunctionAnalysisDataResponse> {
+    return this.request("DescribeTimingFunctionAnalysisData", req, cb)
   }
 }

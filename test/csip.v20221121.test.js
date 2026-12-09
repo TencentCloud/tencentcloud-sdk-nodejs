@@ -1108,6 +1108,16 @@ it("csip.v20221121.DescribeRiskDetailList", async function () {
     }
 })
 
+it("csip.v20221121.ModifyShareUserDspm", async function () {
+    try {
+       const data = await client.ModifyShareUserDspm({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("csip.v20221121.ModifyProtectionSetting", async function () {
     try {
        const data = await client.ModifyProtectionSetting({})
@@ -5498,9 +5508,9 @@ it("csip.v20221121.DescribeDspmStatistics", async function () {
     }
 })
 
-it("csip.v20221121.ModifyShareUserDspm", async function () {
+it("csip.v20221121.ModifyLogAnalysisCLSDeliveryDetail", async function () {
     try {
-       const data = await client.ModifyShareUserDspm({})
+       const data = await client.ModifyLogAnalysisCLSDeliveryDetail({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

@@ -309,8 +309,7 @@ export interface MobileStatusRequest {
  */
 export interface GetActionSequenceResponse {
   /**
-   * 动作顺序，例如：2,1 or 1,2。
-- 1代表张嘴，2代表闭眼。
+   * <p>动作顺序，例如：2,1 or 1,2。- 1代表张嘴，2代表眨眼。</p>
    */
   ActionSequence?: string
   /**
@@ -2536,7 +2535,7 @@ export interface IdCardVerificationResponse {
  */
 export interface GetActionSequenceRequest {
   /**
-   * 默认不需要使用。
+   * <p>默认不需要使用。</p>
    */
   ActionType?: string
 }

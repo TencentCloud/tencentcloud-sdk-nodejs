@@ -167,6 +167,7 @@ import {
   ModifySecurityAPIServiceRequest,
   CreateInferenceAPITokenResponse,
   InferenceServiceDeploymentLogInfo,
+  LogStoreDeliveryInfo,
   StandardDebugParameters,
   ConfigGroupVersionInfo,
   VerifyOwnershipResponse,

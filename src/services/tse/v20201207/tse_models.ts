@@ -287,57 +287,17 @@ export interface Metadata {
 }
 
 /**
- * 服务治理相关的信息
+ * 对于ScopeType为ALL/MAG时的时间窗
  */
-export interface ServiceGovernanceInfo {
+export interface AIGWTimeWindowConfig {
   /**
-   * <p>引擎所在的地域</p>
+   * <p>是否启用时间窗；false 表示不限制时间。</p>
    */
-  EngineRegion: string
+  Enabled?: boolean
   /**
-   * <p>服务治理引擎绑定的kubernetes集群信息</p>
+   * <p>同一挂载点内的时间窗规则，满足任一规则即有效，最多 3 条。</p>
    */
-  BoundK8SInfos?: Array<BoundK8SInfo>
-  /**
-   * <p>服务治理引擎绑定的网络信息</p>
-   */
-  VpcInfos?: Array<VpcInfo>
-  /**
-   * <p>当前实例鉴权是否开启</p>
-   */
-  AuthOpen?: boolean
-  /**
-   * <p>该实例支持的功能，鉴权就是 Auth</p>
-   */
-  Features?: Array<string>
-  /**
-   * <p>主账户名默认为 polaris，该值为主账户的默认密码</p>
-   */
-  MainPassword?: string
-  /**
-   * <p>服务治理pushgateway引擎绑定的网络信息</p>
-   */
-  PgwVpcInfos?: Array<VpcInfo>
-  /**
-   * <p>服务治理限流server引擎绑定的网络信息</p>
-   */
-  LimiterVpcInfos?: Array<VpcInfo>
-  /**
-   * <p>引擎关联CLS日志主题信息</p>
-   */
-  CLSTopics?: Array<PolarisCLSTopicInfo>
-  /**
-   * <p>子用户密码</p>
-   */
-  SubPassword?: string
-  /**
-   * <p>是否允许变更</p>
-   */
-  DisableMutation?: boolean
-  /**
-   * <p>是否开启限流</p>
-   */
-  MaxCapacityLimitEnabled?: boolean
+  Rules?: Array<AIGWTimeWindowRule>
 }
 
 /**
@@ -732,6 +692,10 @@ export interface ModifyCloudNativeAPIGatewayLLMModelServiceRequest {
    * <p>智能负载均衡配置</p>
    */
   SmartBalance?: AIGWSmartBalanceConfig
+  /**
+   * <p>模型自定义供应商 ID</p>
+   */
+  CustomProviderId?: string
 }
 
 /**
@@ -764,6 +728,36 @@ export interface NetworkAccessControl {
    * 黑名单列表
    */
   CidrBlackList?: Array<string>
+  /**
+   * 访问策略来源：GlobalConfig / Custom。Describe 回填；Modify 入参不传默认 Custom。
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AccessControlSource?: string
+  /**
+   * 全局配置ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  GlobalConfigId?: string
+  /**
+   * 引用配置名（Describe 回填）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ConfigName?: string
+  /**
+   * 引用配置的 Type（Describe 回填）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ConfigType?: string
+  /**
+   * 同步状态：pushing / synced / failed（Describe 回填）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SyncStatus?: string
+  /**
+   * 同步失败原因（Describe 回填）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SyncMessage?: string
 }
 
 /**
@@ -1244,7 +1238,7 @@ export interface CreateCloudNativeAPIGatewayLLMModelAPIRequest {
    */
   Description?: string
   /**
-   * <p>多模型服务路由策略。ListModelServiceId 多于 1 项时必填。</p>
+   * 多模型服务路由策略。AUTO 智能压缩通过 AutoRouteConfig.CompressionEnabled 控制；修改路由为整体替换，不传此开关视为关闭智能压缩。
    */
   ModelServiceRoute?: CloudNativeAPIGatewayLLMModelServiceRoute
   /**
@@ -1272,7 +1266,7 @@ export interface CreateCloudNativeAPIGatewayLLMModelAPIRequest {
    */
   MaxDocumentsConfig?: AIGWRerankMaxDocumentsConfig
   /**
-   * <p>敏感词路由配置</p>
+   * 敏感信息路由配置。PolicyIds 可选择已启用且生效范围覆盖本模型 API 的内容安全策略，最多 10 个，不得重复。
    */
   SensitiveWordRoute?: AIGWSensitiveWordRoute
   /**
@@ -1393,21 +1387,13 @@ export interface CreateCloudNativeAPIGatewayConsumerRequest {
    */
   Name: string
   /**
-   * <p>消费者优先级，默认medium</p><p>枚举值：</p><ul><li>Low： 低优先级</li><li>Medium： 中优先级</li><li>High： 高优先级</li></ul>
+   * <p>优先级</p><p>枚举值：</p><ul><li>High： 高优</li><li>Medium： 中优</li><li>Low： 低优</li></ul>
    */
   Priority?: string
   /**
    * <p>消费者描述。最长 200 字符。</p>
    */
   Description?: string
-  /**
-   * <p>密钥关联方式，三选一枚举。不传时兼容老逻辑（等价于 None 或 Existing，取决于是否传 SecretKeyId）。</p><p>枚举值：</p><ul><li>Existing： 选择已有密钥</li><li>AutoGenerate： 自动生成并关联密钥</li><li>None： 暂不关联密钥</li></ul><p>默认值：None</p>
-   */
-  SecretBindType?: string
-  /**
-   * <p>自动生成密钥的参数体。仅当 SecretBindType=&quot;AutoGenerate&quot; 时必填，其他分支禁止携带，否则返回 InvalidParameterValue.CreateError。</p>
-   */
-  AutoSecretKey?: AutoSecretKey
   /**
    * <p>调用业务来源，可选 Legacy 或 CustomOrganization；省略或空串按 Legacy。Legacy 保持原行为，CustomOrganization 用于自定义组织架构。该字段不替代鉴权，不改变资源归属，不覆盖 RequestSource。来源保存在操作记录请求内容中。</p>
    */
@@ -1416,6 +1402,14 @@ export interface CreateCloudNativeAPIGatewayConsumerRequest {
    * <p>仅 CustomOrganization 使用 Active 或 Disabled，默认 Active。Legacy 不新增状态行为。</p>
    */
   Status?: string
+  /**
+   * <p>密钥关联方式，三选一枚举。不传时兼容老逻辑（等价于 None 或 Existing，取决于是否传 SecretKeyId）</p><p>枚举值：</p><ul><li>Existing： 选择已有密钥</li><li>AutoGenerate： 自动生成并关联密钥</li><li>None： 暂不关联密钥</li></ul><p>默认值：None</p>
+   */
+  SecretBindType?: string
+  /**
+   * <p>自动生成密钥的参数体。仅当 SecretBindType=&quot;AutoGenerate&quot; 时必填，其他分支禁止携带，否则返回 InvalidParameterValue.CreateError。</p>
+   */
+  AutoSecretKey?: AutoSecretKey
 }
 
 /**
@@ -1965,6 +1959,10 @@ export interface AIGWIntentRouteRule {
    * <p>当前意图路由规则中目标 ModelServiceId 对应的标准模型名称；为空表示未配置。仅对应 TIONE 模型服务时可配置。非空值最长 256 字节，支持中文、英文、数字、下划线和短横线，须以中文、英文或数字开头。同一网关内不同模型 API 不得使用相同的标准模型名称；同一模型 API 内同一模型服务在多处配置时须保持一致。</p>
    */
   StandardModelName?: string
+  /**
+   * <p>意图路由的二级路由配置</p>
+   */
+  Target?: AIGWIntentRouteTarget
 }
 
 /**
@@ -2674,6 +2672,24 @@ export interface DescribeGovernanceAliasesResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * AI网关意图二级路由配置
+ */
+export interface AIGWIntentRouteTarget {
+  /**
+   * <p>二级路由的策略</p>
+   */
+  SelectedTypes: Array<string>
+  /**
+   * <p>权重路由配置</p>
+   */
+  WeightedConfig?: Array<CloudNativeAPIGatewayLLMModelServiceRouteWeightedStrategy>
+  /**
+   * <p>延迟路由配置</p>
+   */
+  LatencyPriorityConfig?: AIGWLatencyPriorityConfig
 }
 
 /**
@@ -3466,7 +3482,7 @@ export interface DescribeAutoScalerResourceStrategiesRequest {
  */
 export interface AIGWModelNameRoute {
   /**
-   * <p>用于入口路由匹配的模型名称或别名列表。配置 ModelNameRoute 时须提供 1-50 项，每项为 1-128 个 Unicode 字符的合法 UTF-8 字符串，不允许空值或重复项。按原始模型名称精确匹配，区分大小写，不自动去除首尾空白。</p>
+   * <p>模型名称和别名列表；对象存在即启用</p>
    */
   ModelNames?: Array<string>
 }
@@ -4027,6 +4043,60 @@ export interface AIGWLLMModelServiceSubRoute {
 }
 
 /**
+ * 服务治理相关的信息
+ */
+export interface ServiceGovernanceInfo {
+  /**
+   * <p>引擎所在的地域</p>
+   */
+  EngineRegion: string
+  /**
+   * <p>服务治理引擎绑定的kubernetes集群信息</p>
+   */
+  BoundK8SInfos?: Array<BoundK8SInfo>
+  /**
+   * <p>服务治理引擎绑定的网络信息</p>
+   */
+  VpcInfos?: Array<VpcInfo>
+  /**
+   * <p>当前实例鉴权是否开启</p>
+   */
+  AuthOpen?: boolean
+  /**
+   * <p>该实例支持的功能，鉴权就是 Auth</p>
+   */
+  Features?: Array<string>
+  /**
+   * <p>主账户名默认为 polaris，该值为主账户的默认密码</p>
+   */
+  MainPassword?: string
+  /**
+   * <p>服务治理pushgateway引擎绑定的网络信息</p>
+   */
+  PgwVpcInfos?: Array<VpcInfo>
+  /**
+   * <p>服务治理限流server引擎绑定的网络信息</p>
+   */
+  LimiterVpcInfos?: Array<VpcInfo>
+  /**
+   * <p>引擎关联CLS日志主题信息</p>
+   */
+  CLSTopics?: Array<PolarisCLSTopicInfo>
+  /**
+   * <p>子用户密码</p>
+   */
+  SubPassword?: string
+  /**
+   * <p>是否允许变更</p>
+   */
+  DisableMutation?: boolean
+  /**
+   * <p>是否开启限流</p>
+   */
+  MaxCapacityLimitEnabled?: boolean
+}
+
+/**
  * ModifyNativeGatewayServerGroup请求参数结构体
  */
 export interface ModifyNativeGatewayServerGroupRequest {
@@ -4415,7 +4485,7 @@ export interface UpdateEngineInternetAccessRequest {
  */
 export interface DescribeCloudNativeAPIGatewayConsumerGroupListResponse {
   /**
-   * <p>分组列表</p>
+   * <p>普通查询返回合并列表及总数，保持原字段结构。存量组保留 cg-*，部门用 UUID；部门 Status 映射为 Enable/Disable（soft_deleted 原样），BindCount 为直属成员数，缺失时间返回空字符串。SourceType 保持公共资源来源语义，实例内部门为 Private，SyncedVersion 为空。授权资源查询仍为原组列表。</p>
    */
   Result?: CNAPIGwConsumerGroupList
   /**
@@ -4436,6 +4506,28 @@ export interface DeleteNativeGatewayServerGroupResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 模型路由会话亲和配置
+ */
+export interface AIGWRouteSessionAffinityConfig {
+  /**
+   * <p>是否开启会话亲和</p>
+   */
+  Enabled?: boolean
+  /**
+   * <p>亲和参数类型</p><p>枚举值：</p><ul><li>header： 请求头</li><li>consumer： 消费者</li></ul>
+   */
+  SessionKeySource?: string
+  /**
+   * <p>亲和有效时间</p><p>单位：秒（s）</p>
+   */
+  TTLSeconds?: number
+  /**
+   * <p>请求头参数名</p>
+   */
+  HeaderName?: string
 }
 
 /**
@@ -4955,7 +5047,7 @@ export interface CNAPIGwSecretKey {
    */
   Name?: string
   /**
-   * <p>OAuth2凭证配置</p>
+   * <p>OAuth凭证配置</p>
    */
   OAuthCredentialConfig?: AIGWOAuthCredentialConfig
   /**
@@ -4963,7 +5055,7 @@ export interface CNAPIGwSecretKey {
    */
   OIDCCredentialConfig?: AIGWOIDCCredentialConfig
   /**
-   * <p>Agent 密钥类型</p>
+   * <p>secret key provider方</p><p>枚举值：</p><ul><li>Dify： Dify</li></ul>
    */
   Provider?: string
   /**
@@ -4987,15 +5079,15 @@ export interface CNAPIGwSecretKey {
    */
   Status?: string
   /**
-   * <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Success： 成功</li></ul>
+   * <p>同步状态</p>
    */
   SyncStatus?: string
   /**
-   * <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源删除</li></ul>
+   * <p>来源类型</p>
    */
   SourceType?: string
   /**
-   * <p>同步版本</p>
+   * <p>已同步版本</p>
    */
   SyncedVersion?: string
   /**
@@ -5042,6 +5134,46 @@ export interface CNAPIGwSecretKey {
    * <p>可选返回字段，仅 IncludeCreationInfo=true 且 ResourceType=Consumer 时存在。批量创建填原批次 ID，非批量为空字符串。来源关联随密钥保留，不因批次结果过期而消失；此字段不表示批次结果或明文仍可读取。</p>
    */
   BatchId?: string
+  /**
+   * <p>最后一个有效整数秒，UTC RFC3339；其后一秒起到期。永久或不适用时为空字符串。</p>
+   */
+  ExpireTime?: string
+  /**
+   * <p>到期日，按 ExpireTimeZone 返回 YYYY-MM-DD；永久或不适用时为空字符串。</p>
+   */
+  ExpireDate?: string
+  /**
+   * <p>到期时间的 IANA 时区，如 Asia/Shanghai；永久或不适用时为空字符串。</p>
+   */
+  ExpireTimeZone?: string
+  /**
+   * <p>到期前提醒天数，降序排列；无提醒、永久或不适用时为空数组。</p>
+   */
+  ReminderDays?: Array<number | bigint>
+  /**
+   * <p>有效期乐观锁版本，修改时作为 ExpectedExpireVersion 传回；不适用时为 0。</p>
+   */
+  ExpireVersion?: number
+  /**
+   * <p>有效期状态：NotApplicable、Permanent、Valid、ExpiringSoon、Expired；ExpiringSoon 表示剩余有效期不超过 7 天。</p>
+   */
+  ExpirationStatus?: string
+  /**
+   * <p>有效期配置同步状态：NotApplicable、Pending、CPApplied、Failed。CPApplied 表示控制面应用完成，不代表全部数据面已确认。</p>
+   */
+  ExpirationSyncStatus?: string
+  /**
+   * <p>禁用原因：空字符串、Manual、Expired、Unknown。</p>
+   */
+  DisableReason?: string
+  /**
+   * <p>恢复启用时间，UTC RFC3339；无记录或不适用时为空字符串。</p>
+   */
+  RecoveryTime?: string
+  /**
+   * <p>是否允许通过专用查看接口读取 API Key 明文；综合密钥状态、到期状态与当前调用方权限判断。</p>
+   */
+  CanRevealSecretValue?: boolean
 }
 
 /**
@@ -5286,6 +5418,105 @@ export interface DeleteEngineRequest {
 }
 
 /**
+ * 服务的后端配置
+ */
+export interface KongUpstreamInfo {
+  /**
+   * IP或域名
+   */
+  Host?: string
+  /**
+   * 端口
+   */
+  Port?: number
+  /**
+   * 服务来源ID
+   */
+  SourceID?: string
+  /**
+   * 命名空间
+   */
+  Namespace?: string
+  /**
+   * 服务（注册中心或Kubernetes中的服务）名字
+   */
+  ServiceName?: string
+  /**
+   * 服务后端类型是IPList时提供
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Targets?: Array<KongTarget>
+  /**
+   * 服务来源类型
+   */
+  SourceType?: string
+  /**
+   * SCF函数类型
+   */
+  ScfType?: string
+  /**
+   * SCF函数命名空间
+   */
+  ScfNamespace?: string
+  /**
+   * SCF函数名
+   */
+  ScfLambdaName?: string
+  /**
+   * SCF函数版本
+   */
+  ScfLambdaQualifier?: string
+  /**
+   * 冷启动时间，单位秒
+   */
+  SlowStart?: number
+  /**
+   * 负载均衡算法，默认为 round-robin，还支持 least-connections，consisten_hashing
+   */
+  Algorithm?: string
+  /**
+   * CVM弹性伸缩组ID
+   */
+  AutoScalingGroupID?: string
+  /**
+   * CVM弹性伸缩组端口
+   */
+  AutoScalingCvmPort?: number
+  /**
+   * CVM弹性伸缩组使用的CVM TAT命令状态
+   */
+  AutoScalingTatCmdStatus?: string
+  /**
+   * CVM弹性伸缩组生命周期挂钩状态
+   */
+  AutoScalingHookStatus?: string
+  /**
+   * 服务来源的名字
+   */
+  SourceName?: string
+  /**
+   * 精确的服务来源类型，新建服务来源时候传入的类型
+   */
+  RealSourceType?: string
+  /**
+   * upstream健康状态HEALTHY（健康）, UNHEALTHY（异常）, HEALTHCHECKS_OFF（未开启）和NONE（不支持健康检查）
+   */
+  HealthStatus?: string
+  /**
+   * 云函数是否开启CAM鉴权，不填时默认为开启(true)
+   */
+  ScfCamAuthEnable?: boolean
+  /**
+   * 云函数是否开启Base64编码，默认为false
+   */
+  ScfIsBase64Encoded?: boolean
+  /**
+   * 云函数是否开启响应集成，默认为false
+   */
+  ScfIsIntegratedResponse?: boolean
+}
+
+/**
  * 云原生网关Upstream信息
  */
 export interface KongUpstreamPreview {
@@ -5410,13 +5641,13 @@ export interface ModifyCloudNativeAPIGatewaySecretKeyStatusRequest {
    */
   GatewayId: string
   /**
-   * <p>密钥状态。</p><p>枚举值：</p><ul><li>Enable：启用</li><li>Disable：禁用</li></ul>
-   */
-  Status: string
-  /**
    * <p>密钥 ID（以 secret- 开头）。</p>
    */
   SecretKeyId: string
+  /**
+   * <p>密钥状态。</p><p>枚举值：</p><ul><li>Enable：启用</li><li>Disable：禁用</li></ul>
+   */
+  Status: string
 }
 
 /**
@@ -6052,7 +6283,7 @@ export interface CreateGovernanceInstancesRequest {
  */
 export interface CustomGuardrailAuthConfigPatch {
   /**
-   * <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。审核引擎鉴权方式，必须显式选择 none（无鉴权）或 api_key（Header 密钥）；无鉴权也必须填写 none，不再自动补齐。api_key 时 HeaderName 和 ApiKey 必填；与客户端访问网关的鉴权独立。</p>
+   * <p>鉴权类型可取 none、api_key、hmac、oauth2。修改时省略已有凭据可继续使用。</p>
    */
   AuthType?: string
   /**
@@ -6235,21 +6466,21 @@ export interface DescribeCloudNativeAPIGatewayRouteRateLimitRequest {
  */
 export interface AIGWLLMHealthCheckSetting {
   /**
-   * <p>检查间隔</p>
-   */
-  HealthCheckIntervalSecond: number
-  /**
-   * <p>检查超时时间</p>
-   */
-  HealthCheckTimeout: number
-  /**
    * <p>检查失败阈值</p>
    */
   HealthCheckFailThreshold: number
   /**
+   * <p>检查间隔</p>
+   */
+  HealthCheckIntervalSecond: number
+  /**
    * <p>检查恢复阈值</p>
    */
   HealthCheckRecoverThreshold: number
+  /**
+   * <p>检查超时时间</p>
+   */
+  HealthCheckTimeout: number
   /**
    * <p>检查路径</p>
    */
@@ -6283,15 +6514,15 @@ export interface AIGWSensitiveWordRoute {
    */
   Enabled?: boolean
   /**
-   * <p>命中敏感词后的候选模型服务 ID 列表。Enabled=true 时必填，成员不得为空或重复；数量受网关模型服务绑定配额限制。</p>
+   * <p>模型API ID列表</p>
    */
   ModelServiceRefs?: Array<string>
   /**
-   * <p>与 ModelServiceRefs 一一对应的模型服务名称列表，仅由查询接口返回；不作为请求路由配置。</p>
+   * <p>查询接口会返回模型API的Name列表</p>
    */
   ModelServiceNames?: Array<string>
   /**
-   * <p>路由方法</p><p>枚举值：</p><ul><li>Weighted： 权重路由</li><li>ModelName： 按模型名称路由</li></ul>
+   * <p>路由方式</p><p>枚举值：</p><ul><li>Weighted： 权重路由</li><li>ModelName： 按模型名称路由</li></ul>
    */
   SelectedTypes?: Array<string>
   /**
@@ -6299,7 +6530,7 @@ export interface AIGWSensitiveWordRoute {
    */
   WeightedConfig?: Array<CloudNativeAPIGatewayLLMModelServiceRouteWeightedStrategy>
   /**
-   * <p>按请求模型名称匹配目标模型服务的路由配置，在 SelectedTypes=[ModelName] 时使用。</p>
+   * <p>路由名称路由配置</p>
    */
   ModelNameConfig?: Array<CloudNativeAPIGatewayLLMModelServiceRouteModelNameStrategy>
   /**
@@ -6357,6 +6588,43 @@ export interface NacosReplica {
 }
 
 /**
+ * AI 网关 AUTO 智能路由规则
+ */
+export interface AIGWAutoRouteRule {
+  /**
+   * <p>目标模型服务 ID，必须属于该模型 API 的 ListModelServiceId。</p>
+   */
+  ModelServiceId: string
+  /**
+   * <p>内置意图代码，与 IntentId 二选一。</p><p>枚举值：</p><ul><li>Coder： 代码编写</li><li>Math： 数学计算</li><li>Translation： 翻译</li><li>Flash： 快速问答</li><li>Complex： 复杂推理</li></ul>
+   */
+  IntentCode?: string
+  /**
+   * <p>自定义意图 ID，与 IntentCode 二选一。</p>
+   */
+  IntentId?: string
+  /**
+   * <p>意图展示名。仅查询返回，保存时忽略。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  IntentName?: string
+  /**
+   * <p>目标模型服务名称。仅查询返回，保存时忽略。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ModelServiceName?: string
+  /**
+   * <p>目标服务当前的指定模型名。仅查询返回，保存时忽略。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ModelName?: string
+  /**
+   * <p>规则来源。不传时保存 Manual。枚举值：Recommend 智能推荐，Manual 手动添加。</p>
+   */
+  Source?: string
+}
+
+/**
  * 云原生网关限流插件参数限流的精确Qps阈值
  */
 export interface AccurateQpsThreshold {
@@ -6379,33 +6647,21 @@ export interface CreateCloudNativeAPIGatewaySecretKeyRequest {
    */
   GatewayId: string
   /**
-   * <p>密钥协议类型。</p><p>枚举值：</p><ul><li>ApiKey</li><li>Basic</li><li>Hmac</li><li>OAuth2</li><li>JWT</li></ul>
+   * <p>密钥生成方式。</p><p>枚举值：</p><ul><li>System：系统自动生成</li><li>Custom：用户自定义（需传 SecretValue）</li><li>KMS：使用 KMS 密钥（需传 KmsKeyName 与 KmsKeyVersion）</li></ul>
    */
-  SecretType: string
+  GenerateType: string
   /**
    * <p>密钥名称，2-60 字符。</p>
    */
   Name: string
   /**
-   * <p>密钥生成方式。</p><p>枚举值：</p><ul><li>System：系统自动生成</li><li>Custom：用户自定义（需传 SecretValue）</li><li>KMS：使用 KMS 密钥（需传 KmsKeyName 与 KmsKeyVersion）</li></ul>
-   */
-  GenerateType: string
-  /**
    * <p>密钥归属资源类型。</p><p>枚举值：</p><ul><li>Consumer：消费者</li><li>ModelService：模型服务</li></ul>
    */
   ResourceType: string
   /**
-   * <p>KMS 密钥名称。GenerateType=KMS 时必填。</p>
+   * <p>密钥协议类型。</p><p>枚举值：</p><ul><li>ApiKey</li><li>Basic</li><li>Hmac</li><li>OAuth2</li><li>JWT</li></ul>
    */
-  KmsKeyName?: string
-  /**
-   * <p>KMS 密钥版本。GenerateType=KMS 时必填。</p>
-   */
-  KmsKeyVersion?: string
-  /**
-   * <p>密钥值，长度 8-256。GenerateType=Custom 时必填。</p>
-   */
-  SecretValue?: string
+  SecretType: string
   /**
    * <p>密钥描述。最长 200 字符。</p>
    */
@@ -6415,6 +6671,14 @@ export interface CreateCloudNativeAPIGatewaySecretKeyRequest {
    */
   JWTCredentialConfig?: AIGWJWTCredentialConfig
   /**
+   * <p>KMS 密钥名称。GenerateType=KMS 时必填。</p>
+   */
+  KmsKeyName?: string
+  /**
+   * <p>KMS 密钥版本。GenerateType=KMS 时必填。</p>
+   */
+  KmsKeyVersion?: string
+  /**
    * <p>OAuth2.0凭证配置</p>
    */
   OAuthCredentialConfig?: AIGWOAuthCredentialConfig
@@ -6422,6 +6686,14 @@ export interface CreateCloudNativeAPIGatewaySecretKeyRequest {
    * <p>OIDC凭证配置</p>
    */
   OIDCCredentialConfig?: AIGWOIDCCredentialConfig
+  /**
+   * <p>第三方平台类型</p><p>枚举值：</p><ul><li>Dify： Dify平台</li></ul>
+   */
+  Provider?: string
+  /**
+   * <p>密钥值，长度 8-256。GenerateType=Custom 时必填。</p>
+   */
+  SecretValue?: string
   /**
    * <p>AK/SK凭证配置</p>
    */
@@ -6447,9 +6719,9 @@ export interface CreateCloudNativeAPIGatewaySecretKeyRequest {
    */
   BasicCredentialConfig?: AIGWBasicCredentialConfig
   /**
-   * <p>第三方平台类型</p><p>枚举值：</p><ul><li>Dify： Dify平台</li></ul>
+   * <p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。 仅 ResourceType=Consumer 且 SecretType=ApiKey 可配置；KMS 有限期受服务端同步能力限制。</p>
    */
-  Provider?: string
+  Validity?: APIKeyValidity
 }
 
 /**
@@ -6940,6 +7212,20 @@ export interface ModifyCloudNativeAPIGatewayResponse {
 }
 
 /**
+ * 模型和供应商明细
+ */
+export interface AIGWAllowedModel {
+  /**
+   * <p>模型名称。</p>
+   */
+  Model?: string
+  /**
+   * <p>模型供应商标识；请求按所属接口要求填写，历史响应可能省略。</p>
+   */
+  Provider?: string
+}
+
+/**
  * CreateCloudNativeAPIGatewayPublicNetwork请求参数结构体
  */
 export interface CreateCloudNativeAPIGatewayPublicNetworkRequest {
@@ -7068,6 +7354,11 @@ export interface AIGWAuthModelScopeItem {
    * <p>MAG 已展开、保序去重后的可用模型名称列表</p>
    */
   EffectiveModelNames?: Array<string>
+  /**
+   * <p>最终生效的模型与供应商明细。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EffectiveAllowedModels?: Array<AIGWAllowedModel>
 }
 
 /**
@@ -7264,7 +7555,7 @@ Standard｜Lane
  */
 export interface CustomGuardrailAuthConfigInput {
   /**
-   * <p>审核引擎鉴权方式，必须显式选择 none（无鉴权）或 api_key（Header 密钥）；无鉴权也必须填写 none，不再自动补齐。api_key 时 HeaderName 和 ApiKey 必填；与客户端访问网关的鉴权独立。</p>
+   * <p>鉴权类型可取 none、api_key、hmac、oauth2。修改时省略已有凭据可继续使用。</p>
    */
   AuthType: string
   /**
@@ -7400,7 +7691,7 @@ export interface CloudNativeAPIGatewayLLMModelService {
    */
   ModelRewriteRules?: Array<AIGWModelRewriteRule>
   /**
-   * <p>服务来源ID</p>
+   * <p>服务来源</p>
    */
   SourceId?: string
   /**
@@ -7412,7 +7703,7 @@ export interface CloudNativeAPIGatewayLLMModelService {
    */
   ServiceName?: string
   /**
-   * <p>协议</p>
+   * <p>命名空间</p>
    */
   Protocol?: string
   /**
@@ -7420,7 +7711,7 @@ export interface CloudNativeAPIGatewayLLMModelService {
    */
   ExtParams?: Array<KeyValue>
   /**
-   * <p>自定义供应商名称</p>
+   * <p>模型自定义供应商名称</p>
    */
   CustomProviderName?: string
   /**
@@ -7428,7 +7719,7 @@ export interface CloudNativeAPIGatewayLLMModelService {
    */
   KeyRotationEnabled?: boolean
   /**
-   * <p>密钥轮转周期</p><p>单位：天数</p>
+   * <p>密钥轮转周期</p><p>单位：天</p>
    */
   KeyRotationPeriodDays?: number
   /**
@@ -7436,23 +7727,23 @@ export interface CloudNativeAPIGatewayLLMModelService {
    */
   ExternalInstanceId?: string
   /**
-   * <p>负载均衡配置</p>
+   * <p>负载均衡配置。</p>
    */
   LoadBalanceConfig?: AIGWLoadBalanceConfig
   /**
-   * <p>模型服务是否发布到广场</p><p>枚举值：</p><ul><li>Published： 已发布</li><li>Unpublished： 未发布</li></ul>
-   */
-  PublishStatus?: string
-  /**
-   * <p>模型服务是否可以发布</p>
+   * <p>是否可以发布到广场</p>
    */
   CanPublish?: boolean
   /**
-   * <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Success： 成功</li></ul>
+   * <p>发布状态</p><p>枚举值：</p><ul><li>Unpublished： 未发布</li><li>Published： 已发布</li></ul>
+   */
+  PublishStatus?: string
+  /**
+   * <p>同步状态</p><p>枚举值：</p><ul><li>Success： 成功</li><li>Fail： 失败</li></ul>
    */
   SyncStatus?: string
   /**
-   * <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDelete： 资源删除</li></ul>
+   * <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源删除</li></ul>
    */
   SourceType?: string
   /**
@@ -7460,11 +7751,11 @@ export interface CloudNativeAPIGatewayLLMModelService {
    */
   SyncedVersion?: string
   /**
-   * <p>健康状态</p><p>枚举值：</p><ul><li>Error： 异常</li></ul>
+   * <p>模型服务状态</p><p>枚举值：</p><ul><li>Online：  已上线</li><li>Offline： 已下线</li><li>Error： 健康检查异常</li></ul>
    */
   Status?: string
   /**
-   * <p>是否开启健康检查</p>
+   * <p>是否启用健康检查</p>
    */
   EnableHealthCheck?: boolean
   /**
@@ -7479,6 +7770,10 @@ export interface CloudNativeAPIGatewayLLMModelService {
    * <p>智能负载均衡配置。</p>
    */
   SmartBalance?: AIGWSmartBalanceConfig
+  /**
+   * <p>模型自定义供应商 ID</p>
+   */
+  CustomProviderId?: string
 }
 
 /**
@@ -7677,6 +7972,10 @@ export interface AddCloudNativeAPIGatewayConsumerGroupAuthRequest {
    * <p>消费者组 ID 列表（每个 ID 以 cg- 开头），长度 1-10。</p>
    */
   ConsumerGroupIds: Array<string>
+  /**
+   * <p>AI网关模型可用范围</p>
+   */
+  ModelScopes?: Array<AIGWModelScope>
 }
 
 /**
@@ -8322,11 +8621,11 @@ export interface AIGWLogConfig {
    */
   ResponseLogPayloadMaxSize?: number
   /**
-   * <p>请求 payload access log 输出模式</p><p>枚举值：</p><ul><li>raw： access log 中 body 记录客户端原始请求</li><li>processed： access log 中 body 记录 AI 网关协议适配、改写、归一化后的 OpenAI-compatible 内容</li></ul>
+   * <p>请求 payload access log 输出模式。MCP情况下不需要传入</p><p>枚举值：</p><ul><li>raw： access log 中 body 记录客户端原始请求</li><li>processed： access log 中 body 记录 AI 网关协议适配、改写、归一化后的 OpenAI-compatible 内容</li></ul>
    */
   RequestLogPayloadMode?: string
   /**
-   * <p>上游原始 payload access log 输出模式</p><p>枚举值：</p><ul><li>raw： access log 中 body 记录客户端原始上游响应</li><li>processed： access log 中 body 记录 AI 网关协议适配、改写、归一化后的 OpenAI-compatible 内容</li></ul>
+   * <p>上游原始 payload access log 输出模式。MCP情况下不需要传入</p><p>枚举值：</p><ul><li>raw： access log 中 body 记录客户端原始上游响应</li><li>processed： access log 中 body 记录 AI 网关协议适配、改写、归一化后的 OpenAI-compatible 内容</li></ul>
    */
   ResponseLogPayloadMode?: string
   /**
@@ -8784,13 +9083,17 @@ export interface CreateGovernanceLaneGroupsResponse {
  */
 export interface CNAPIGwCreateCommonResult {
   /**
-   * 对应的id 值
+   * <p>对应的id 值</p>
    */
   ID?: string
   /**
-   * 是否成功
+   * <p>是否成功</p>
    */
   Success?: boolean
+  /**
+   * <p>数据库来源创建/修改时的连通性复测结果</p>
+   */
+  Probe?: AIGWAISourceProbeInfo
 }
 
 /**
@@ -8798,7 +9101,7 @@ export interface CNAPIGwCreateCommonResult {
  */
 export interface CloudNativeAPIGatewayLLMModelServiceRoute {
   /**
-   * <p>生效的路由算法类型：权重路由，模型名称路由、参数路由等Weighted/ModelName/Query (预留多个，暂时只能填写一个)</p>
+   * <p>生效的路由策略，数组中必须恰好填写一项。顶层支持 Weighted（权重）、ModelName（模型名称）、IntentRoute（意图识别）、LatencyPriority（延迟优先）、TokenLengthRoute（Token 长度）、CacheAwareRoute（缓存感知）和 Auto（智能路由）。TokenLengthRoute 的二级目标支持 ModelService（固定模型服务）、Weighted 和 LatencyPriority。选择 Auto 时须填写 AutoRouteConfig，网关版本须为 3.9.9 或更高并支持智能路由。开启 AUTO 智能压缩时，场景须为文本生成（Chat）。</p>
    */
   SelectedTypes: Array<string>
   /**
@@ -8822,9 +9125,22 @@ export interface CloudNativeAPIGatewayLLMModelServiceRoute {
    */
   CacheAwareRouteConfig?: AIGWCacheAwareRouteConfig
   /**
-   * <p>按请求 Token 长度选择模型服务的路由配置。</p>
+   * <p>token 长度路</p>
    */
   TokenLengthRouteConfig?: AIGWTokenLengthRoute
+  /**
+   * <p>路由会话亲和配置</p>
+   */
+  RouteSessionAffinityConfig?: AIGWRouteSessionAffinityConfig
+  /**
+   * <p>AUTO 智能路由配置。SelectedTypes 为 Auto 时必填。</p>
+   */
+  AutoRouteConfig?: AIGWAutoRouteConfig
+  /**
+   * <p>模型名称匹配是否忽略大小写。开启后按 ModelName 路由时，请求模型名与 MatchModelName 规则比较不区分大小写。仅网关版本 &gt;= 3.9.9 支持，低版本返回该字段为 null。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CaseInsensitive?: boolean
 }
 
 /**
@@ -8861,17 +9177,29 @@ export interface CNAPIGwConsumerGroup {
    */
   BindCount?: number
   /**
-   * <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li></ul>
+   * <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Succes： 成功</li></ul>
    */
   SyncStatus?: string
   /**
-   * <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公有</li></ul>
+   * <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源已删除</li></ul>
    */
   SourceType?: string
   /**
    * <p>同步版本</p>
    */
   SyncedVersion?: string
+  /**
+   * <p>只读保留的组织部门外部标识，仅 SoftDeleted 对象返回；用于后续删除检查，不在基础信息页面展示。</p>
+   */
+  ExternalId?: string
+  /**
+   * <p>组的模型可用范围</p>
+   */
+  ModelScope?: AIGWModelScope
+  /**
+   * <p>生效的模型 + 供应商明细</p>
+   */
+  EffectiveAllowedModels?: Array<AIGWAllowedModel>
 }
 
 /**
@@ -9095,7 +9423,7 @@ export interface AIGWSmartBalanceConfig {
  */
 export interface CustomGuardrailAuthConfig {
   /**
-   * <p>网关访问审核引擎的鉴权方式：none 无鉴权（创建默认值）；api_key 在指定 HTTP Header 中发送凭据。与客户端访问 AI 网关时使用的鉴权相互独立。none 模式不应携带 HeaderName 或 ApiKey。</p>
+   * <p>鉴权类型可取 none、api_key、hmac、oauth2。修改时省略已有凭据可继续使用。</p>
    */
   AuthType?: string
   /**
@@ -9322,7 +9650,7 @@ export interface ModifyAIGWCustomGuardrailPolicyResult {
  */
 export interface CustomGuardrailBehaviorConfig {
   /**
-   * <p>审核方向：input 只审核业务请求，output 只审核业务响应，both 两者均审核；创建默认 input。送审包及审核日志使用 request/response 表示方向，不使用 input/output。</p>
+   * <p>检测方向支持 input、output 和 both。</p>
    */
   Direction?: string
   /**
@@ -9334,7 +9662,7 @@ export interface CustomGuardrailBehaviorConfig {
    */
   TimeoutMs?: number
   /**
-   * <p>审核失败时的策略：open 尝试失败放行（创建默认值，有内容未审核即放行风险）；closed 失败关闭。此项处理网络、超时、响应契约等异常，不改变正常 block 判定。open 不能绕过所有 Relay 安全/生命周期错误，也不保证已派发业务请求可安全重放。</p>
+   * <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
    */
   FailureMode?: string
 }
@@ -9694,6 +10022,10 @@ export interface AIGWConsumerModelScope {
    * <p>模型授权白名单列表</p>
    */
   AllowList?: Array<string>
+  /**
+   * <p>模型和供应商明细</p>
+   */
+  AllowedModels?: Array<AIGWAllowedModel>
 }
 
 /**
@@ -10494,102 +10826,17 @@ export interface AIGWLatencyPriorityConfig {
 }
 
 /**
- * 服务的后端配置
+ * 数据库探测信息
  */
-export interface KongUpstreamInfo {
+export interface AIGWAISourceProbeInfo {
   /**
-   * IP或域名
+   * <p>探测到的数据库服务端版本</p>
    */
-  Host?: string
+  Version?: string
   /**
-   * 端口
+   * <p>本次探测的连接耗时（毫秒）</p>
    */
-  Port?: number
-  /**
-   * 服务来源ID
-   */
-  SourceID?: string
-  /**
-   * 命名空间
-   */
-  Namespace?: string
-  /**
-   * 服务（注册中心或Kubernetes中的服务）名字
-   */
-  ServiceName?: string
-  /**
-   * 服务后端类型是IPList时提供
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Targets?: Array<KongTarget>
-  /**
-   * 服务来源类型
-   */
-  SourceType?: string
-  /**
-   * SCF函数类型
-   */
-  ScfType?: string
-  /**
-   * SCF函数命名空间
-   */
-  ScfNamespace?: string
-  /**
-   * SCF函数名
-   */
-  ScfLambdaName?: string
-  /**
-   * SCF函数版本
-   */
-  ScfLambdaQualifier?: string
-  /**
-   * 冷启动时间，单位秒
-   */
-  SlowStart?: number
-  /**
-   * 负载均衡算法，默认为 round-robin，还支持 least-connections，consisten_hashing
-   */
-  Algorithm?: string
-  /**
-   * CVM弹性伸缩组ID
-   */
-  AutoScalingGroupID?: string
-  /**
-   * CVM弹性伸缩组端口
-   */
-  AutoScalingCvmPort?: number
-  /**
-   * CVM弹性伸缩组使用的CVM TAT命令状态
-   */
-  AutoScalingTatCmdStatus?: string
-  /**
-   * CVM弹性伸缩组生命周期挂钩状态
-   */
-  AutoScalingHookStatus?: string
-  /**
-   * 服务来源的名字
-   */
-  SourceName?: string
-  /**
-   * 精确的服务来源类型，新建服务来源时候传入的类型
-   */
-  RealSourceType?: string
-  /**
-   * upstream健康状态HEALTHY（健康）, UNHEALTHY（异常）, HEALTHCHECKS_OFF（未开启）和NONE（不支持健康检查）
-   */
-  HealthStatus?: string
-  /**
-   * 云函数是否开启CAM鉴权，不填时默认为开启(true)
-   */
-  ScfCamAuthEnable?: boolean
-  /**
-   * 云函数是否开启Base64编码，默认为false
-   */
-  ScfIsBase64Encoded?: boolean
-  /**
-   * 云函数是否开启响应集成，默认为false
-   */
-  ScfIsIntegratedResponse?: boolean
+  LatencyMs?: number
 }
 
 /**
@@ -10985,13 +11232,17 @@ export interface ModifyGovernanceLaneGroupsResponse {
  */
 export interface CNAPIGwSecretKeyList {
   /**
-   * 总数
+   * <p>密钥列表</p>
+   */
+  SecretKeys?: Array<CNAPIGwSecretKey>
+  /**
+   * <p>总数</p>
    */
   TotalCount?: number
   /**
-   * 密钥列表
+   * <p>当前可见且启用的、7 天内到期的消费者私有 API Key 数量；按基础筛选统计，不受分页及 ExpirationStatus 筛选影响。不适用时为 0。</p>
    */
-  SecretKeys?: Array<CNAPIGwSecretKey>
+  ExpiringSoonCount?: number
 }
 
 /**
@@ -11164,7 +11415,7 @@ export interface ModifyCloudNativeAPIGatewayRouteRequest {
  */
 export interface CustomGuardrailBehaviorConfigInput {
   /**
-   * <p>必填，仅允许 input（仅输入）或 both（输入加输出），与控制台一致；不允许 output、空值或省略。送审包方向使用 request/response。</p>
+   * <p>检测方向支持 input、output 和 both。</p>
    */
   Direction: string
   /**
@@ -11176,7 +11427,7 @@ export interface CustomGuardrailBehaviorConfigInput {
    */
   TimeoutMs: number
   /**
-   * <p>必填，open 为异常时尝试放行（存在未审核内容放行风险），closed 为异常时拦截；不得省略或为空。不改变正常命中结论，open 不能绕过所有 Relay 安全或生命周期错误。</p>
+   * <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
    */
   FailureMode: string
 }
@@ -11247,7 +11498,7 @@ export interface CNAPIGwConsumer {
    */
   ModifyTime: string
   /**
-   * <p>消费者优先级</p><p>枚举值：</p><ul><li>Low： 低优先级</li><li>Medium： 中优先级</li><li>High： 高优先级</li></ul>
+   * <p>消费者优先级</p><p>枚举值：</p><ul><li>High： 高优</li><li>Medium： 中优</li><li>Low： 低优</li></ul>
    */
   Priority?: string
   /**
@@ -11261,17 +11512,53 @@ export interface CNAPIGwConsumer {
    */
   ConsumerGroups?: Array<CNAPIGwConsumerGroup>
   /**
-   * <p>同步状态</p><p>枚举值：</p><ul><li>Success： 成功</li><li>Fail： 失败</li></ul>
+   * <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li></ul>
    */
   SyncStatus?: string
   /**
-   * <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 已删除</li></ul>
+   * <p>资源类型</p><p>枚举值：</p><ul><li>ModelService： 模型服务</li><li>Consumer： 消费者</li><li>SecretKey： 密钥</li></ul>
    */
   SourceType?: string
   /**
    * <p>同步版本</p>
    */
   SyncedVersion?: string
+  /**
+   * <p>消费者展示名称；目录同步对象可与登录名不同。</p>
+   */
+  DisplayName?: string
+  /**
+   * <p>消费者登录名称。</p>
+   */
+  UserName?: string
+  /**
+   * <p>目录消费者状态：active / disabled / soft_deleted。保留存量接口原始值，不转换为 AIGW 枚举。</p>
+   */
+  Status?: string
+  /**
+   * <p>消费者来源：manual / sync；保留目录隔离和同步对象只读规则。</p>
+   */
+  Origin?: string
+  /**
+   * <p>产生该消费者的同步源 ID；手工消费者可为空。</p>
+   */
+  SyncSourceId?: string
+  /**
+   * <p>对象在外部目录中的稳定标识；手工消费者可为空。</p>
+   */
+  ExternalId?: string
+  /**
+   * <p>模型可用范围</p>
+   */
+  ModelScope?: AIGWModelScope
+  /**
+   * <p>生效的模型 + 供应商明细</p>
+   */
+  EffectiveAllowedModels?: Array<AIGWAllowedModel>
+  /**
+   * <p>从消费者组继承的模型范围</p>
+   */
+  ConsumerInheritModelScope?: AIGWConsumerModelScope
 }
 
 /**
@@ -11444,6 +11731,41 @@ export interface DescribeGovernanceAliasesRequest {
    * 返回数量，默认为20，最大值为100。
    */
   Limit?: number
+}
+
+/**
+ * 消费者私有 API Key 有效期配置。
+ */
+export interface APIKeyValidity {
+  /**
+   * <p>有效期模式：Permanent（永久）、Date（指定日期）、Duration（相对期限）。必填，区分大小写。</p>
+   */
+  Mode: string
+  /**
+   * <p>Mode=Date 时必填，格式 YYYY-MM-DD；按 TimeZone 当日最后一个有效整数秒计算。不允许其他模式携带，最终到期不得超过五个自然年。</p>
+   */
+  Date?: string
+  /**
+   * <p>Mode=Duration 时必填，正整数；Unit=Day 时最大 1827、Month 时最大 60、Year 时最大 5，且最终到期不得超过五个自然年。其他模式禁止携带。</p>
+   */
+  Amount?: number
+  /**
+   * <p>Mode=Duration 时必填，枚举 Day、Month、Year。其他模式禁止携带。</p>
+   */
+  Unit?: string
+  /**
+   * <p>Mode=Date 或 Duration 时必填，IANA 时区，例如 Asia/Shanghai；不接受空值或 Local。Permanent 模式禁止携带。</p>
+   */
+  TimeZone?: string
+  /**
+   * <p>到期前提醒天数。有限期省略时默认 [30,7,1]；最多 10 个不重复的整数，范围 1–1827，按降序保存。关闭提醒请显式设置 DisableReminder=true。后端兼容空数组关闭提醒，但云 API 转发可能省略空数组，不能仅依赖 [] 表达关闭意图。Permanent 仅允许空提醒配置。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ReminderDays?: Array<number | bigint>
+  /**
+   * <p>是否关闭临期提醒。true 时将提醒天数清空；须省略 ReminderDays 或传空数组，不允许与非空 ReminderDays 同时设置。false 或省略时沿用 ReminderDays 规则，有限期未传 ReminderDays 默认 [30,7,1]。本字段不修改密钥的有效期、启停状态或明文展示次数。</p>
+   */
+  DisableReminder?: boolean
 }
 
 /**
@@ -11633,7 +11955,7 @@ export interface CreateCloudNativeAPIGatewayLLMModelServiceRequest {
    */
   Name: string
   /**
-   * <p>服务类型。目前仅支持 LLMService。</p><p>枚举值：</p><ul><li>LLMService： 大语言模型服务</li></ul>
+   * <p>服务类型。目前仅支持 LLMService。枚举值：LLMService： 大语言模型服务</p>
    */
   ServiceType: string
   /**
@@ -11681,23 +12003,23 @@ export interface CreateCloudNativeAPIGatewayLLMModelServiceRequest {
    */
   UpstreamURL?: string
   /**
-   * <p>连接超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：10000</p>
+   * <p>连接超时时间取值范围：[1, 3600000]单位：毫秒默认值：10000</p>
    */
   ConnectTimeout?: number
   /**
-   * <p>写入超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+   * <p>写入超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
    */
   WriteTimeout?: number
   /**
-   * <p>读取超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+   * <p>读取超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
    */
   ReadTimeout?: number
   /**
-   * <p>重试次数</p><p>取值范围：[0, 5]</p><p>单位：次</p><p>默认值：0</p>
+   * <p>重试次数取值范围：[0, 5]单位：次默认值：0</p>
    */
   Retries?: number
   /**
-   * <p>路径拼接模式</p><p>枚举值：</p><ul><li>FixedPath： 固定地址</li><li>AutoConcat： 自动拼接</li></ul>
+   * <p>路径拼接模式枚举值：FixedPath： 固定地址AutoConcat： 自动拼接</p>
    */
   UpstreamUrlMode?: string
   /**
@@ -11713,57 +12035,61 @@ export interface CreateCloudNativeAPIGatewayLLMModelServiceRequest {
    */
   Tags?: Array<string>
   /**
-   * <p>模型改写规则</p>
+   * <p>参数改写规则</p>
    */
   ModelRewriteRules?: Array<AIGWModelRewriteRule>
   /**
-   * <p>服务来源ID</p>
-   */
-  SourceId?: string
-  /**
-   * <p>服务来源命名空间</p>
-   */
-  Namespace?: string
-  /**
-   * <p>服务来源服务名</p>
-   */
-  ServiceName?: string
-  /**
-   * <p>服务来源协议</p>
-   */
-  Protocol?: string
-  /**
-   * <p>扩展参数</p>
-   */
-  ExtParams?: Array<KeyValue>
-  /**
-   * <p>自定义供应商名字</p>
+   * <p>模型自定义供应商名称</p>
    */
   CustomProviderName?: string
   /**
-   * <p>是否开启密钥轮转</p>
+   * <p>模型自定义供应商 ID</p>
    */
-  KeyRotationEnabled?: boolean
-  /**
-   * <p>密钥轮转周期</p><p>单位：天数</p>
-   */
-  KeyRotationPeriodDays?: number
+  CustomProviderId?: string
   /**
    * <p>外部服务来源ID</p>
    */
   ExternalInstanceId?: string
   /**
+   * <p>其他参数</p>
+   */
+  ExtParams?: Array<KeyValue>
+  /**
+   * <p>密钥轮转开关</p>
+   */
+  KeyRotationEnabled?: boolean
+  /**
+   * <p>密钥轮转周期单位：天数</p>
+   */
+  KeyRotationPeriodDays?: number
+  /**
+   * <p>来源服务 ID。</p>
+   */
+  SourceId?: string
+  /**
+   * <p>命名空间。</p>
+   */
+  Namespace?: string
+  /**
+   * <p>服务名称。</p>
+   */
+  ServiceName?: string
+  /**
+   * <p>协议类型，如 OpenAI、Custom。</p>
+   */
+  Protocol?: string
+  /**
    * <p>负载均衡配置</p>
    */
   LoadBalanceConfig?: AIGWLoadBalanceConfig
   /**
-   * <p>内容长度限制配置</p>
-   */
-  LengthLimitConfig?: AIGWLengthLimitConfig
-  /**
    * <p>智能负载均衡配置</p>
    */
   SmartBalance?: AIGWSmartBalanceConfig
+  /**
+   * <p>内容长度限制配置</p>
+   */
+  LengthLimitConfig?: AIGWLengthLimitConfig
 }
 
 /**
@@ -12086,11 +12412,11 @@ export interface DescribeCloudNativeAPIGatewayConsumerGroupListRequest {
    */
   GatewayId: string
   /**
-   * <p>每页条数，范围 [1, 100]，默认 10。</p>
+   * <p>必填，每页条数范围 [1, 100]，作用于整个合并列表。</p>
    */
   Limit: number
   /**
-   * <p>起始位置，从 0 开始。</p>
+   * <p>整个合并列表的起始位置，从 0 开始。</p>
    */
   Offset: number
 }
@@ -12326,6 +12652,18 @@ export interface AIGWModelScope {
    * <p>模型访问组，ScopeType=MAG时设置</p>
    */
   MagRefs?: Array<string>
+  /**
+   * <p>允许访问的模型与供应商列表；设置后以该列表作为模型范围。</p>
+   */
+  AllowedModels?: Array<AIGWAllowedModel>
+  /**
+   * <p>ALL 或 MAG 范围的统一时间窗，与 ModelTimeWindows 互斥。</p>
+   */
+  TimeWindow?: AIGWTimeWindowConfig
+  /**
+   * <p>ALLOWLIST 范围内各模型与供应商组合的时间窗。</p>
+   */
+  ModelTimeWindows?: Array<AIGWModelTimeWindow>
 }
 
 /**
@@ -12428,6 +12766,10 @@ export interface AutoSecretKey {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Description?: string
+  /**
+   * <p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。</p>
+   */
+  Validity?: APIKeyValidity
 }
 
 /**
@@ -12479,33 +12821,33 @@ export interface DescribeCloudNativeAPIGatewaySecretKeyListRequest {
    */
   GatewayId: string
   /**
-   * <p>每页数量，最大20个</p>
+   * <p>每页条数，范围 [1, 100]，默认 10。</p>
    */
   Limit: number
   /**
-   * <p>起始值</p>
+   * <p>起始位置，从 0 开始。</p>
    */
   Offset: number
   /**
-   * <p>资源类型：</p><ul><li>Consumer: 消费者</li><li>LLM: 模型服务</li></ul>
-   */
-  ResourceType?: string
-  /**
-   * <p>资源id</p>
-   */
-  ResourceId?: string
-  /**
-   * <p>是否展示可以用于绑定信息,true/false</p>
-   */
-  UseToBind?: boolean
-  /**
-   * <p>Key 可选：</p><ul><li>SecretType:  密钥类型 ApiKey</li><li>GenerateType:  生成方式，例如 KMS</li><li>Status: 状态 Enable/Disable</li></ul>
+   * <p>过滤条件。支持 Status、GenerateType、SecretType、CredentialGenerateType、CreationSource，以及 ExpirationStatus。ExpirationStatus 取 Permanent、Valid、ExpiringSoon、Expired；Values 不能为空，不接受 NotApplicable，仅支持 ResourceType=Consumer 或省略。不同字段 AND，同字段多值 OR。</p>
    */
   Filters?: Array<Filter>
   /**
-   * <p>检索关键字</p>
+   * <p>模糊匹配密钥名称。</p>
    */
   Keyword?: string
+  /**
+   * <p>对应资源的 ID（消费者 ID 或模型服务 ID）。</p>
+   */
+  ResourceId?: string
+  /**
+   * <p>密钥归属资源类型。UseToBind=true 时必填。</p><p>枚举值：</p><ul><li>Consumer：消费者</li><li>ModelService：模型服务</li></ul>
+   */
+  ResourceType?: string
+  /**
+   * <p>是否用于绑定场景。true 时返回可被绑定到指定资源的密钥。</p>
+   */
+  UseToBind?: boolean
   /**
    * <p>可选 Boolean，默认 false。仅传 true 且返回记录 ResourceType=Consumer 时，额外返回 CredentialGenerateType、CreationSource、BatchId；省略或 false 时不返回这三个字段，原字段和返回结构保持不变。此参数只控制展示字段，不控制 Filters 是否生效。</p>
    */
@@ -13097,6 +13439,28 @@ export interface AIGWCrossServiceFallbackConfig {
 }
 
 /**
+ * 单个模型所配置的时间窗
+ */
+export interface AIGWModelTimeWindow {
+  /**
+   * <p>模型名称。</p>
+   */
+  Model?: string
+  /**
+   * <p>模型供应商标识；请求按所属接口要求填写，历史响应可能省略。</p>
+   */
+  Provider?: string
+  /**
+   * <p>是否启用时间窗；false 表示不限制时间。</p>
+   */
+  Enabled?: boolean
+  /**
+   * <p>同一挂载点内的时间窗规则，满足任一规则即有效，最多 3 条。</p>
+   */
+  Rules?: Array<AIGWTimeWindowRule>
+}
+
+/**
  * DescribeZookeeperServerInterfaces返回参数结构体
  */
 export interface DescribeZookeeperServerInterfacesResponse {
@@ -13267,11 +13631,11 @@ export interface CreateGovernanceServicesResponse {
  */
 export interface Filter {
   /**
-   * 过滤参数名
+   * <p>过滤参数名</p>
    */
   Name: string
   /**
-   * 过滤参数值
+   * <p>过滤参数值</p>
    */
   Values: Array<string>
 }
@@ -13509,7 +13873,7 @@ export interface DeleteGovernanceServicesRequest {
  */
 export interface CustomGuardrailBehaviorConfigPatch {
   /**
-   * <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，仅允许 input（仅输入）或 both（输入加输出），与控制台一致；不允许 output、空值或省略。送审包方向使用 request/response。</p>
+   * <p>检测方向支持 input、output 和 both。</p>
    */
   Direction?: string
   /**
@@ -13521,7 +13885,7 @@ export interface CustomGuardrailBehaviorConfigPatch {
    */
   TimeoutMs?: number
   /**
-   * <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，open 为异常时尝试放行（存在未审核内容放行风险），closed 为异常时拦截；不得省略或为空。不改变正常命中结论，open 不能绕过所有 Relay 安全或生命周期错误。</p>
+   * <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
    */
   FailureMode?: string
 }
@@ -13663,6 +14027,50 @@ export interface ModifyNativeGatewayServiceSourceResponse {
 }
 
 /**
+ * AI 网关 AUTO 智能路由配置
+ */
+export interface AIGWAutoRouteConfig {
+  /**
+   * <p>默认模型服务 ID，属于该实例。意图未命中、低于置信度阈值或识别失败时转发到这里。</p>
+   */
+  DefaultModelServiceId: string
+  /**
+   * <p>运行时意图识别使用的模型服务 ID，须属于当前网关。</p>
+   */
+  IntentModelServiceId: string
+  /**
+   * <p>至少 2 条，意图不能重复，目标至少覆盖 2 个不同的模型服务。规则条数上限按网关实例的 AutoRouteRuleCount 配额校验。</p>
+   */
+  Rules: Array<AIGWAutoRouteRule>
+  /**
+   * <p>创建和修改必填，0～1。</p>
+   */
+  ConfidenceThreshold: number
+  /**
+   * <p>默认模型服务名称。仅查询返回，保存时忽略。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DefaultModelServiceName?: string
+  /**
+   * <p>意图识别模型服务名称。仅查询返回，保存时忽略。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  IntentModelServiceName?: string
+  /**
+   * <p>是否开启智能压缩，缺省 false。开启后平台按内置配置压缩工具结果内容，按内容形态自动选择压缩器，CCR 可找回原文；要求实例具备上下文压缩资格，不满足时返回 OperationDenied.OperationDenied。修改模型 API 时按完整替换，不传等同关闭；路由策略改为非 AUTO 时自动关闭。查询返回当前开关，生效进度见 CompressionStatus。</p>
+   */
+  CompressionEnabled?: boolean
+  /**
+   * <p>智能压缩状态，只读，仅查询返回，提交时忽略。取值：Disabled 未开启；Enabling 开启中（资源准备与配置下发进行中）；Enabled 已生效；Disabling 关闭中；Failed 失败（原因见 CompressionError）。</p>
+   */
+  CompressionStatus?: string
+  /**
+   * <p>智能压缩失败原因，只读，仅查询返回，提交时忽略。CompressionStatus 为 Failed 时为脱敏后的失败原因，最长 256 字符；其他状态为空字符串。</p>
+   */
+  CompressionError?: string
+}
+
+/**
  * 删除自定义安全护栏策略结果
  */
 export interface DeleteAIGWCustomGuardrailPolicyResult {
@@ -13784,6 +14192,36 @@ export interface KongServiceDetail {
    * 创建时间
    */
   CreatedTime?: string
+}
+
+/**
+ * 单个时间窗规则
+ */
+export interface AIGWTimeWindowRule {
+  /**
+   * <p>时间窗规则名称。</p>
+   */
+  Name?: string
+  /**
+   * <p>时间窗规则优先级，未指定时按 100 处理。</p>
+   */
+  Priority?: number
+  /**
+   * <p>生效星期列表，1 表示周一，7 表示周日。</p>
+   */
+  Weekdays?: Array<number | bigint>
+  /**
+   * <p>规则开始时间，格式 HH:mm。</p>
+   */
+  StartTime?: string
+  /**
+   * <p>规则结束时间，格式 HH:mm。</p>
+   */
+  EndTime?: string
+  /**
+   * <p>只读；按网关时区计算当前是否命中规则，请求传入时忽略。</p>
+   */
+  CurrentHit?: boolean
 }
 
 /**
@@ -14369,11 +14807,11 @@ export interface ModifyCloudNativeAPIGatewayLLMModelAPIRequest {
    */
   Description?: string
   /**
-   * <p>关联的模型服务 ID 列表，长度 1-10。</p>
+   * <p>关联的模型服务 ID 列表，长度 1-10。修改模型服务路由时，须同时传入非空的 ListModelServiceId 和 ModelServiceRoute，两个字段也可同时省略。</p>
    */
   ListModelServiceId?: Array<string>
   /**
-   * <p>多模型服务路由策略。ListModelServiceId 多于 1 项时必填。</p>
+   * <p>多模型服务路由策略。AUTO 智能压缩通过 AutoRouteConfig.CompressionEnabled 控制；修改路由为整体替换，不传此开关视为关闭智能压缩。修改模型服务路由时，须同时传入 ModelServiceRoute 和非空的 ListModelServiceId，两个字段也可同时省略。</p>
    */
   ModelServiceRoute?: CloudNativeAPIGatewayLLMModelServiceRoute
   /**
@@ -14405,7 +14843,7 @@ export interface ModifyCloudNativeAPIGatewayLLMModelAPIRequest {
    */
   MaxDocumentsConfig?: AIGWRerankMaxDocumentsConfig
   /**
-   * <p>敏感词路由配置</p>
+   * 敏感信息路由配置。PolicyIds 可选择已启用且生效范围覆盖本模型 API 的内容安全策略，最多 10 个，不得重复。
    */
   SensitiveWordRoute?: AIGWSensitiveWordRoute
   /**

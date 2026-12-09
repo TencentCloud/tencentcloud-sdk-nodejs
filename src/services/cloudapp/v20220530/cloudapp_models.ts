@@ -16,6 +16,89 @@
  */
 
 /**
+ * 按量计费推量数据
+ */
+export interface DosageData {
+  /**
+   * <p>用量唯一ID，用来标识唯一一条用量</p>
+   */
+  DosageId: string
+  /**
+   * <p>用量值（长整型数值）。需要小数数值时，可按用量单位缩放(小时-&gt;秒)，或者按10^8放大。dosage&gt;=0</p>
+   */
+  Dosage: number
+  /**
+   * <p>开始时间，格式固定为：yyyy-MM-dd HH:mm:ss。以北京时间为时区。</p>
+   */
+  StartTime: string
+  /**
+   * <p>结束时间，格式固定为：yyyy-MM-dd HH:mm:ss。以北京时间为时区。</p><p>如果是时长类型用量，Dosage取值需和 EndTime、StartTime的间隔时间保持一致，即满足 Dosage = EndTime - StartTime。EndTime不能低于计量的时间窗口</p>
+   */
+  EndTime: string
+  /**
+   * <p>推量数据属性</p>
+   */
+  Attributes?: Array<DosageAttribute>
+}
+
+/**
+ * DescribeLicense返回参数结构体
+ */
+export interface DescribeLicenseResponse {
+  /**
+   * 针对上面raw的签名
+   */
+  Token?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * VerifyLicense请求参数结构体
+ */
+export type VerifyLicenseRequest = null
+
+/**
+ * 元数据展示信息
+ */
+export interface DisplayMetadata {
+  /**
+   * <p>展示的名称</p>
+   */
+  Name?: string
+  /**
+   * <p>展示的值</p>
+   */
+  Value?: string
+}
+
+/**
+ * DescribeCloudappLicense请求参数结构体
+ */
+export interface DescribeCloudappLicenseRequest {
+  /**
+   * <p>云应用实例 ID</p>
+   */
+  CloudappId: string
+}
+
+/**
+ * 按量计费推量数据属性
+ */
+export interface DosageAttribute {
+  /**
+   * <p>属性 KEY</p>
+   */
+  AttributeKey?: string
+  /**
+   * <p>属性值</p>
+   */
+  AttributeValue?: string
+}
+
+/**
  * 表示商品 SKU 的单个售卖参数
  */
 export interface SaleParam {
@@ -68,25 +151,6 @@ export interface SaleParam {
    */
   ParamUnit?: string
 }
-
-/**
- * DescribeLicense返回参数结构体
- */
-export interface DescribeLicenseResponse {
-  /**
-   * 针对上面raw的签名
-   */
-  Token?: string
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
-}
-
-/**
- * VerifyLicense请求参数结构体
- */
-export type VerifyLicenseRequest = null
 
 /**
  * 表示应用实例的软件授权，包含颁发信息、激活信息等内容。
@@ -185,20 +249,6 @@ export interface License {
 }
 
 /**
- * 元数据展示信息
- */
-export interface DisplayMetadata {
-  /**
-   * <p>展示的名称</p>
-   */
-  Name?: string
-  /**
-   * <p>展示的值</p>
-   */
-  Value?: string
-}
-
-/**
  * IssueLicense返回参数结构体
  */
 export interface IssueLicenseResponse {
@@ -206,6 +256,36 @@ export interface IssueLicenseResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 资源包license信息
+ */
+export interface ResourcePackLicense {
+  /**
+   * <p>licenseID</p>
+   */
+  LicenseId?: string
+  /**
+   * <p>激活时间</p>
+   */
+  ActivationDate?: string
+  /**
+   * <p>过期时间</p>
+   */
+  ExpirationDate?: string
+  /**
+   * <p>license状态</p><p>枚举值：</p><ul><li>Active： 已激活</li><li>Expired： 已过期</li><li>Isolated： 已隔离</li><li>Destroyed： 已销毁</li></ul>
+   */
+  Status?: string
+  /**
+   * <p>license规格</p>
+   */
+  AuthorizedSpecification?: Array<SaleParam>
+  /**
+   * <p>资源ID</p>
+   */
+  ResourceId?: string
 }
 
 /**
@@ -245,6 +325,86 @@ export interface LicenseData {
    * <p>用量类型</p>
    */
   DosageType?: string
+}
+
+/**
+ * SendMeasures返回参数结构体
+ */
+export interface SendMeasuresResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * SendMeasures请求参数结构体
+ */
+export interface SendMeasuresRequest {
+  /**
+   * <p>云应用实例 ID</p>
+   */
+  CloudappId: string
+  /**
+   * <p>用量推送时间</p>
+   */
+  ReportDate: string
+  /**
+   * <p>用量明细列表</p>
+   */
+  DosageList: Array<DosageData>
+  /**
+   * <p>用量推送参数，取值为云应用商品后付费项定义的推量参数（ID）</p>
+   */
+  DosageType?: string
+}
+
+/**
+ * 按量计费开通信息
+ */
+export interface DosageInfo {
+  /**
+   * <p>推量参数</p>
+   */
+  DosageType?: string
+  /**
+   * <p>按量计费项状态</p>
+   */
+  Status?: string
+  /**
+   * <p>按量计费项激活时间</p><p>参数格式：2025-11-28T18:10:00+08:00</p>
+   */
+  ActivationDate?: string
+  /**
+   * <p>按量计费项失活时间</p><p>参数格式：2025-11-28T18:10:00+08:00</p>
+   */
+  DeactivationDate?: string
+}
+
+/**
+ * DescribeCloudappLicense返回参数结构体
+ */
+export interface DescribeCloudappLicenseResponse {
+  /**
+   * <p>主商品 License 信息</p>
+   */
+  MainLicense?: License
+  /**
+   * <p>增购项 License 信息</p>
+   */
+  AdditionLicenseList?: Array<License>
+  /**
+   * <p>按量计费项信息</p>
+   */
+  DosageItems?: Array<DosageInfo>
+  /**
+   * <p>资源包信息</p>
+   */
+  ResourcePacks?: Array<ResourcePackLicense>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**

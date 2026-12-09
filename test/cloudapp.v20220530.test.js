@@ -48,4 +48,24 @@ it("cloudapp.v20220530.DescribeLicense", async function () {
     }
 })
 
+it("cloudapp.v20220530.SendMeasures", async function () {
+    try {
+       const data = await client.SendMeasures({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cloudapp.v20220530.DescribeCloudappLicense", async function () {
+    try {
+       const data = await client.DescribeCloudappLicense({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 })

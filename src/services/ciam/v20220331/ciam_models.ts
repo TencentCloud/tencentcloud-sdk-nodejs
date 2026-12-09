@@ -1462,7 +1462,7 @@ export interface SaltLocationRule {
  */
 export interface MemberMap {
   /**
-   * 健
+   * <p>键</p>
    */
   Name: string
   /**

@@ -4499,25 +4499,33 @@ export interface ApproverComponentLimitType {
  */
 export interface HasAuthOrganization {
   /**
-   * 授权企业openid，
+   * <p>授权企业openid，</p>
    */
   OrganizationOpenId?: string
   /**
-   * 授权企业名称
+   * <p>授权企业名称</p>
    */
   OrganizationName?: string
   /**
-   * 被授权企业openid，
+   * <p>被授权企业openid，</p>
    */
   AuthorizedOrganizationOpenId?: string
   /**
-   * 被授权企业名称
+   * <p>被授权企业名称</p>
    */
   AuthorizedOrganizationName?: string
   /**
-   * 授权时间，格式为时间戳，单位s
+   * <p>授权时间，格式为时间戳，单位s</p>
    */
   AuthorizeTime?: number
+  /**
+   * <p>授权印章id（仅当授权方式为印章授权时有值）</p>
+   */
+  SealIds?: Array<string>
+  /**
+   * <p>授权印章类型（仅当授权方式为印章类型授权时有值）</p>
+   */
+  SealTypes?: Array<string>
 }
 
 /**

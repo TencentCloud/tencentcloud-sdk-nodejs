@@ -310,7 +310,7 @@ export interface AddAntiFakeUrlRequest {
    */
   Name: string
   /**
-   * uri
+   * 需要防护的 URL 路径
    */
   Uri: string
 }
@@ -4162,35 +4162,35 @@ export interface ModifyUserSignatureRuleRequest {
  */
 export interface SearchAccessLogRequest {
   /**
-   * 客户要查询的日志主题ID，每个客户都有对应的一个主题，新版本此字段填空字符串
+   * <p>客户要查询的日志主题ID，每个客户都有对应的一个主题，新版本此字段填空字符串</p><p>可通过查询日志主题列表接口 DescribeTopics 获取或在控制台查看</p>
    */
   TopicId: string
   /**
-   * 要查询的日志的起始时间，Unix时间戳，单位ms
+   * <p>要查询的日志的起始时间，Unix时间戳，单位ms</p>
    */
   From: number
   /**
-   * 要查询的日志的结束时间，Unix时间戳，单位ms
+   * <p>要查询的日志的结束时间，Unix时间戳，单位ms</p>
    */
   To: number
   /**
-   * 查询语句，语句长度最大为4096
+   * <p>查询语句，语句长度最大为4096</p>
    */
   Query: string
   /**
-   * 单次查询返回的日志条数，最大值为100
+   * <p>单次查询返回的日志条数，最大值为100</p>
    */
   Limit?: number
   /**
-   * 新版本此字段失效，填空字符串，翻页使用Page
+   * <p>新版本此字段失效，填空字符串，翻页使用Page</p>
    */
   Context?: string
   /**
-   * 日志接口是否按时间排序返回；可选值：asc(升序)、desc(降序)，默认为 desc
+   * <p>日志接口是否按时间排序返回；可选值：asc(升序)、desc(降序)，默认为 desc</p>
    */
   Sort?: string
   /**
-   * 第几页，从0开始。新版本接口字段
+   * <p>第几页，从0开始。新版本接口字段</p>
    */
   Page?: number
 }
@@ -6099,31 +6099,28 @@ export interface ModifyLLMContentRuleStatusResponse {
  */
 export interface SearchAccessLogResponse {
   /**
-   * 新接口此字段失效，默认返回空字符串
+   * <p>新接口此字段失效，默认返回空字符串</p>
    */
   Context?: string
   /**
-   * 日志查询结果是否全部返回，其中，“true”表示结果返回，“false”表示结果为返回
+   * <p>日志查询结果是否全部返回，其中，“true”表示结果返回，“false”表示结果为返回</p>
    */
   ListOver?: boolean
   /**
-   * 返回的是否为分析结果，其中，“true”表示返回分析结果，“false”表示未返回分析结果
+   * <p>返回的是否为分析结果，其中，“true”表示返回分析结果，“false”表示未返回分析结果</p>
    */
   Analysis?: boolean
   /**
-   * 如果Analysis为True，则返回分析结果的列名，否则为空
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>如果Analysis为True，则返回分析结果的列名，否则为空<br>注意：此字段可能返回 null，表示取不到有效值。</p>
    * @deprecated
    */
   ColNames?: Array<string>
   /**
-   * 日志查询结果；当Analysis为True时，可能返回为null
-注意：此字段可能返回 null，表示取不到有效值
+   * <p>日志查询结果；当Analysis为True时，可能返回为null<br>注意：此字段可能返回 null，表示取不到有效值</p>
    */
   Results?: Array<AccessLogInfo>
   /**
-   * 日志分析结果；当Analysis为False时，可能返回为null
-注意：此字段可能返回 null，表示取不到有效值
+   * <p>日志分析结果；当Analysis为False时，可能返回为null<br>注意：此字段可能返回 null，表示取不到有效值</p>
    * @deprecated
    */
   AnalysisResults?: Array<AccessLogItems>
@@ -7574,7 +7571,7 @@ export interface BatchIpAccessControlItem {
    */
   Hosts?: Array<string>
   /**
-   * 55101145
+   * 黑白名单规则 ID
    */
   RuleId?: number
   /**
@@ -9032,7 +9029,7 @@ export interface DestroyPostCKafkaFlowRequest {
  */
 export interface DescribeHistogramResponse {
   /**
-   * 统计数据
+   * <p>统计数据</p>
    */
   Histogram?: Array<string>
   /**
@@ -12175,7 +12172,7 @@ export interface AddAreaBanAreasRequest {
    */
   Areas: Array<string>
   /**
-   * waf版本信息，spart-waf或者clb-waf，其他无效，请一定填写
+   * waf版本信息，sparta-waf或者clb-waf，其他无效，请一定填写
    */
   Edition?: string
   /**
@@ -14327,15 +14324,15 @@ export interface VipInfo {
  */
 export interface DescribeAccessHistogramResponse {
   /**
-   * 柱状图间隔时间差，单位ms
+   * <p>柱状图间隔时间差，单位ms</p>
    */
   Interval?: number
   /**
-   * 满足条件的日志条数
+   * <p>满足条件的日志条数</p>
    */
   TotalCount?: number
   /**
-   * 注意：此字段可能返回 null，表示取不到有效值
+   * <p>注意：此字段可能返回 null，表示取不到有效值</p>
    */
   HistogramInfos?: Array<AccessHistogramItem>
   /**
@@ -14495,23 +14492,23 @@ export interface UpsertIpAccessControlResponse {
  */
 export interface DescribeAccessHistogramRequest {
   /**
-   * 老版本查询的日志主题ID，新版本传空字符串即可
+   * <p>老版本查询的日志主题ID，新版本传空字符串即可</p><p>可通过查询日志主题列表接口 DescribeTopics 获取或在控制台查看</p>
    */
   TopicId: string
   /**
-   * 要查询的日志的起始时间，Unix时间戳，单位ms
+   * <p>要查询的日志的起始时间，Unix时间戳，单位ms</p>
    */
   From: number
   /**
-   * 要查询的日志的结束时间，Unix时间戳，单位ms
+   * <p>要查询的日志的结束时间，Unix时间戳，单位ms</p>
    */
   To: number
   /**
-   * 查询语句，语句长度最大为4096
+   * <p>查询语句，语句长度最大为4096</p>
    */
   Query: string
   /**
-   * 柱状图间隔时间差，单位ms
+   * <p>柱状图间隔时间差，单位ms</p>
    */
   Interval?: number
 }
@@ -14678,35 +14675,35 @@ not belong：不属于
  */
 export interface DescribeHistogramRequest {
   /**
-   * 起始时间
+   * <p>起始时间</p>
    */
   FromTime: string
   /**
-   * 结束时间
+   * <p>结束时间</p>
    */
   ToTime: string
   /**
-   * 聚类字段，ip为ip聚合，art为响应耗时聚合，url为url聚合，local为ip转化的城市聚合,qps为每秒请求数峰值的聚合，up为上行带宽峰值聚合，down为下行带峰值聚合
+   * <p>聚类字段，ip为ip聚合，art为响应耗时聚合，url为url聚合，local为ip转化的城市聚合,qps为每秒请求数峰值的聚合，up为上行带宽峰值聚合，down为下行带峰值聚合</p>
    */
   QueryField: string
   /**
-   * 条件，access为访问日志，attack为攻击日志
+   * <p>条件，access为访问日志，attack为攻击日志</p>
    */
   Source: string
   /**
-   * 兼容Host，逐步淘汰Host字段
+   * <p>兼容Host，逐步淘汰Host字段</p>
    */
   Host?: string
   /**
-   * 只有两个值有效，sparta-waf，clb-waf，不传则不过滤
+   * <p>只有两个值有效，sparta-waf，clb-waf，不传则不过滤</p>
    */
   Edition?: string
   /**
-   * WAF实例ID，不传则不过滤
+   * <p>WAF实例ID，不传则不过滤</p>
    */
   InstanceID?: string
   /**
-   * 域名过滤，不传则不过滤，用于替代Host字段，逐步淘汰Host
+   * <p>域名过滤，不传则不过滤，用于替代Host字段，逐步淘汰Host</p>
    */
   Domain?: string
 }

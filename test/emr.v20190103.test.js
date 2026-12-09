@@ -168,9 +168,9 @@ it("emr.v20190103.DescribeResourceScheduleDiffDetail", async function () {
     }
 })
 
-it("emr.v20190103.CreateSLInstance", async function () {
+it("emr.v20190103.DescribeBootScript", async function () {
     try {
-       const data = await client.CreateSLInstance({})
+       const data = await client.DescribeBootScript({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -398,9 +398,9 @@ it("emr.v20190103.SyncPodState", async function () {
     }
 })
 
-it("emr.v20190103.DescribeBootScript", async function () {
+it("emr.v20190103.CreateSLInstance", async function () {
     try {
-       const data = await client.DescribeBootScript({})
+       const data = await client.CreateSLInstance({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -461,6 +461,16 @@ it("emr.v20190103.CreateInstance", async function () {
 it("emr.v20190103.InquiryPriceCreateInstance", async function () {
     try {
        const data = await client.InquiryPriceCreateInstance({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("emr.v20190103.ModifyAirflowDagSource", async function () {
+    try {
+       const data = await client.ModifyAirflowDagSource({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -661,6 +671,16 @@ it("emr.v20190103.InquiryPriceScaleOutInstance", async function () {
 it("emr.v20190103.StartStopServiceOrMonitor", async function () {
     try {
        const data = await client.StartStopServiceOrMonitor({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("emr.v20190103.DescribeAirflowDagSource", async function () {
+    try {
+       const data = await client.DescribeAirflowDagSource({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

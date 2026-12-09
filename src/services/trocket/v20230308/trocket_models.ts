@@ -429,6 +429,21 @@ export interface ConsumeGroupItem {
    * <p>自定义的死信Topic名称</p>
    */
   DeadLetterTargetTopic?: string
+  /**
+   * <p>资源更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UpdateTime?: number
+  /**
+   * <p>Lite 订阅模式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LiteSubModel?: string
+  /**
+   * <p>Lite 是否通配订阅</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LiteSubWildcard?: boolean
 }
 
 /**
@@ -900,12 +915,29 @@ export interface DescribeConsumerGroupResponse {
   ConsumeModel?: string
   /**
    * <p>订阅的轻量主题（仅适用于轻量消费模式）</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
   LiteTopic?: string
   /**
    * <p>自定义死信Topic</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
   DeadLetterTargetTopic?: string
+  /**
+   * <p>资源更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UpdateTime?: number
+  /**
+   * <p>是否开启通配符订阅</p><p>默认值：false</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LiteSubWildcard?: boolean
+  /**
+   * <p>轻量消息的订阅模式</p><p>枚举值：</p><ul><li>Shared： 共享模式</li><li>Exclusive： 排他模式</li></ul><p>默认值：Shared</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LiteSubModel?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -1070,6 +1102,37 @@ export interface DescribeMigrationTaskListResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 同 UniqKey/MsgId 命中的其它消息项
+ */
+export interface DuplicateMessageItem {
+  /**
+   * 消息体
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Body?: string
+  /**
+   * 详情参数
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Properties?: string
+  /**
+   * 生产时间
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ProduceTime?: string
+  /**
+   * 消息ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MessageId?: string
+  /**
+   * 生产者地址
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ProducerAddr?: string
 }
 
 /**
@@ -1446,6 +1509,14 @@ export interface CreateConsumerGroupRequest {
    * <p>自定义死信 Topic</p><p>非必选，死信消息默认投递到系统死信 Topic</p>
    */
   DeadLetterTargetTopic?: string
+  /**
+   * <p>是否开启通配符订阅</p><p>默认值：false</p>
+   */
+  LiteSubWildcard?: boolean
+  /**
+   * <p>轻量消息的订阅模式</p><p>枚举值：</p><ul><li>Shared： 共享模式</li><li>Exclusive： 排他模式</li></ul><p>默认值：Shared</p>
+   */
+  LiteSubModel?: string
 }
 
 /**
@@ -1816,6 +1887,11 @@ export interface DescribeTopicResponse {
    * <p>自动过期时间</p><p>单位：分钟</p><p>仅适用于轻量主题</p>
    */
   AutoExpireTime?: number
+  /**
+   * <p>主题的更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UpdateTime?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -2657,6 +2733,16 @@ export interface DescribeMessageResponse {
    */
   DelayMessageStatus?: string
   /**
+   * <p>同 UniqKey/MsgId 命中的消息总条数，为 0 时表示没有重复消息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DuplicateMessagesCount?: number
+  /**
+   * <p>同 UniqKey/MsgId 命中的其它消息列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DuplicateMessages?: Array<DuplicateMessageItem>
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -2927,6 +3013,16 @@ export interface TopicItem {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AutoExpireTime?: number
+  /**
+   * <p>主题创建时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CreateTime?: number
+  /**
+   * <p>主题更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UpdateTime?: number
 }
 
 /**
@@ -3114,35 +3210,36 @@ export interface CreateInstanceRequest {
  */
 export interface ConsumerClient {
   /**
-   * 客户端ID
+   * <p>客户端ID</p>
    */
   ClientId?: string
   /**
-   * 客户端地址
+   * <p>客户端地址</p>
    */
   ClientAddr?: string
   /**
-   * 客户端SDK语言
+   * <p>客户端SDK语言</p>
    */
   Language?: string
   /**
-   * 客户端SDK版本
+   * <p>客户端SDK版本</p>
    */
   Version?: string
   /**
-   * 客户端消费堆积
+   * <p>客户端消费堆积</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ConsumerLag?: number
   /**
-   * 消费者客户端类型，枚举值如下：
-
-- grpc：GRPC协议
-- remoting：Remoting协议
-- http：HTTP协议
+   * <p>消费者客户端类型，枚举值如下：</p><ul><li>grpc：GRPC协议</li><li>remoting：Remoting协议</li><li>http：HTTP协议</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ChannelProtocol?: string
+  /**
+   * <p>开启灰度消费特性后，此值为消费者实例的灰度标签</p><p>参数格式：gray-label</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ConsumerLabel?: string
 }
 
 /**
@@ -3370,6 +3467,22 @@ export interface DescribeMigratingTopicListRequest {
    * 过滤查询条件列表，请在引用此参数的API说明中了解使用方法。
    */
   Filters?: Array<Filter>
+}
+
+/**
+ * Topic&Group粒度鉴权下，权限明细
+ */
+export interface ResourcePermVo {
+  /**
+   * <p>是否有消息的读权限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PermRead?: boolean
+  /**
+   * <p>是否有消息的写权限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PermWrite?: boolean
 }
 
 /**
@@ -4243,40 +4356,45 @@ export interface IpRule {
  */
 export interface MessageItem {
   /**
-   * 消息ID
+   * <p>消息ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   MsgId?: string
   /**
-   * 消息tag
+   * <p>消息tag</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Tags?: string
   /**
-   * 消息key
+   * <p>消息key</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Keys?: string
   /**
-   * 客户端地址	
+   * <p>客户端地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ProducerAddr?: string
   /**
-   * 消息发送时间	
+   * <p>消息发送时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ProduceTime?: string
   /**
-   * 死信重发次数	
+   * <p>死信重发次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   DeadLetterResendTimes?: number
   /**
-   * 死信重发成功次数
+   * <p>死信重发成功次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   DeadLetterResendSuccessTimes?: number
+  /**
+   * <p>消息进入死信队列的时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EnterDeadLetterTime?: string
 }
 
 /**
@@ -4284,46 +4402,56 @@ export interface MessageItem {
  */
 export interface RoleItem {
   /**
-   * 角色名称
+   * <p>角色名称</p>
    */
   RoleName: string
   /**
-   * 是否开启消费
+   * <p>是否开启消费</p>
    */
   PermRead: boolean
   /**
-   * 是否开启生产
+   * <p>是否开启生产</p>
    */
   PermWrite: boolean
   /**
-   * Access Key
+   * <p>Access Key</p>
    */
   AccessKey?: string
   /**
-   * Secret Key
+   * <p>Secret Key</p>
    */
   SecretKey?: string
   /**
-   * 备注信息
+   * <p>备注信息</p>
    */
   Remark?: string
   /**
-   * 角色的创建时间，**Unix时间戳（毫秒）**
+   * <p>角色的创建时间，<strong>Unix时间戳（毫秒）</strong></p>
    */
   CreatedTime?: number
   /**
-   * 角色的更新时间，**Unix时间戳（毫秒）**
+   * <p>角色的更新时间，<strong>Unix时间戳（毫秒）</strong></p>
    */
   ModifiedTime?: number
   /**
-   * 权限类型，默认按集群授权（Cluster：集群级别；TopicAndGroup：主题&消费组级别）
+   * <p>权限类型，默认按集群授权（Cluster：集群级别；TopicAndGroup：主题&amp;消费组级别）</p>
    */
   PermType?: string
   /**
-   * Topic和Group维度权限配置
+   * <p>Topic和Group维度权限配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   DetailedRolePerms?: Array<DetailedRolePerm>
+  /**
+   * <p>此角色对相关Topic的权限明细</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TopicPerm?: ResourcePermVo
+  /**
+   * <p>此角色对相关ConsumeGroup的权限明细</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  GroupPerm?: ResourcePermVo
 }
 
 /**
@@ -4390,7 +4518,7 @@ export interface PutConsumerRouteConfigRequest {
    */
   Group: string
   /**
-   * <p>路由规则</p>
+   * <p>路由规则</p><p>覆盖式写入</p>
    */
   Rules: Array<RouteRule>
 }

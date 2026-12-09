@@ -1480,25 +1480,21 @@ export interface DescribeRegistryRecordVersionListRequest {
 }
 
 /**
- * RejectRegistryRecord请求参数结构体
+ * WAA初始化脚本配置
  */
-export interface RejectRegistryRecordRequest {
+export interface InitScript {
   /**
-   * <p>父 Registry ID。</p>
+   * <p>脚本内容类型。可选值为 powershell、python。未配置时默认为 powershell。使用 python 时，镜像需预装 Python 3。</p><p>枚举值：</p><ul><li>powershell： 脚本内容为powershell，不填写即为默认powershell</li><li>python： 脚本内容为python</li></ul>
    */
-  RegistryId: string
+  Type?: string
   /**
-   * <p>Record ID。</p>
+   * <p>UTF-8 编码的脚本正文，最大 32 KiB（32,768 字节），不能包含空字符（NUL）。启动实例时显式传入空字符串 &quot;&quot; 可禁用本次脚本。</p>
    */
-  RecordId: string
+  Content?: string
   /**
-   * <p>Version ID。</p>
+   * <p>脚本执行的超时时间，单位为秒。取值为 1 至 300 的整数，未配置时默认为 300 秒。</p><p>取值范围：[1, 300]</p><p>单位：秒</p>
    */
-  VersionId: string
-  /**
-   * <p>动作留言；非空。</p>
-   */
-  Comment: string
+  TimeoutSeconds?: number
 }
 
 /**
@@ -3212,6 +3208,28 @@ export interface OSWorldConfiguration {
 }
 
 /**
+ * RejectRegistryRecord请求参数结构体
+ */
+export interface RejectRegistryRecordRequest {
+  /**
+   * <p>父 Registry ID。</p>
+   */
+  RegistryId: string
+  /**
+   * <p>Record ID。</p>
+   */
+  RecordId: string
+  /**
+   * <p>Version ID。</p>
+   */
+  VersionId: string
+  /**
+   * <p>动作留言；非空。</p>
+   */
+  Comment: string
+}
+
+/**
  * 沙箱自定义配置详细信息
  */
 export interface CustomConfigurationDetail {
@@ -3565,6 +3583,20 @@ export interface UpdatePreCacheImageCleanupPolicyResponse {
 }
 
 /**
+ * 分辨率配置
+ */
+export interface Resolution {
+  /**
+   * <p>桌面分辨率的宽度，单位为像素。取值范围为 640–4096，含边界。</p><p>单位：像素</p>
+   */
+  Width?: number
+  /**
+   * <p>桌面分辨率的高度，单位为像素。取值范围为 480–2160，含边界。</p><p>单位：像素</p>
+   */
+  Height?: number
+}
+
+/**
  * DescribeSandboxInstanceList请求参数结构体
  */
 export interface DescribeSandboxInstanceListRequest {
@@ -3835,6 +3867,14 @@ export interface WAAConfiguration {
    * <p>自定义waa镜像ID</p>
    */
   ImageId?: string
+  /**
+   * <p>WAA 沙箱的桌面分辨率配置，单位为像素。</p>
+   */
+  Resolution?: Resolution
+  /**
+   * <p>WAA 沙箱实例的一次性初始化脚本，在实例交付前执行。</p>
+   */
+  InitScript?: InitScript
 }
 
 /**
@@ -3953,6 +3993,10 @@ export interface StartSandboxInstanceRequest {
    * <p>实例启动模式。DEFAULT：使用原有同步创建流程，为默认值；WAIT_UNTIL_HEALTHY：使用持久化后台创建流程，受理后可能返回 STARTING，需查询实例状态确认最终结果，当前仅支持WAA沙箱和GPU沙箱。</p>
    */
   StartMode?: string
+  /**
+   * <p>桌面电脑环境类沙箱配置</p>
+   */
+  ComputerConfiguration?: ComputerConfiguration
 }
 
 /**

@@ -2478,11 +2478,11 @@ export interface SearchCommandResponse {
  */
 export interface DescribeChangePwdTaskResponse {
   /**
-   * 任务详情
+   * <p>任务详情</p>
    */
   Tasks?: Array<ChangePwdTaskInfo>
   /**
-   * 任务总数
+   * <p>任务总数</p>
    */
   TotalCount?: number
   /**
@@ -4847,21 +4847,25 @@ export interface CreateUserRequest {
  */
 export interface DescribeChangePwdTaskRequest {
   /**
-   * 过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名
+   * <p>过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名</p>
    */
   Filters?: Array<Filter>
   /**
-   * 所属部门ID
+   * <p>所属部门ID</p>
    */
   DepartmentId?: string
   /**
-   * 分页偏移量，默认0
+   * <p>分页偏移量，默认0</p>
    */
   Offset?: number
   /**
-   * 每页条目数量，默认20
+   * <p>每页条目数量，默认20</p>
    */
   Limit?: number
+  /**
+   * <p>加密公钥</p><p>参数格式：SM2非压缩公钥</p><p>入参限制：130位HEX字符</p><p>传递此公钥时，会使用此公钥加密响应中的敏感信息，否则会使用默认加密策略加密。</p>
+   */
+  ClientPublicKey?: string
 }
 
 /**

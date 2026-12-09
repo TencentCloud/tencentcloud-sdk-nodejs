@@ -4529,32 +4529,52 @@ export interface ModifyRemoteURLsRequest {
  */
 export interface DataPoint {
   /**
-   * 实例对象维度组合
+   * <p>实例对象维度组合</p>
    */
   Dimensions?: Array<Dimension>
   /**
-   * 时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了
+   * <p>时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了</p>
    */
   Timestamps?: Array<number>
   /**
-   * 监控值数组，该数组和Timestamps一一对应
+   * <p>监控值数组，该数组和Timestamps一一对应</p>
    */
   Values?: Array<number>
   /**
-   * 监控值数组，该数组和Timestamps一一对应
+   * <p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   MaxValues?: Array<number>
   /**
-   * 监控值数组，该数组和Timestamps一一对应
+   * <p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   MinValues?: Array<number>
   /**
-   * 监控值数组，该数组和Timestamps一一对应
+   * <p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AvgValues?: Array<number>
+  /**
+   * <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  P50Values?: Array<number>
+  /**
+   * <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  P90Values?: Array<number>
+  /**
+   * <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  P95Values?: Array<number>
+  /**
+   * <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  P99Values?: Array<number>
 }
 
 /**
@@ -9489,6 +9509,10 @@ export interface PrometheusClusterAgentBasic {
    * <p>是否开启默认预聚合规则</p>
    */
   OpenDefaultRecord?: boolean
+  /**
+   * <p>全局采集间隔</p>
+   */
+  ScrapeInterval?: string
 }
 
 /**

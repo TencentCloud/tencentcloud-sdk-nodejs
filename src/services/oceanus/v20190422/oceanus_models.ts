@@ -110,31 +110,31 @@ export interface StatementResult {
  */
 export interface CreateResourceRequest {
   /**
-   * 资源位置
+   * <p>资源位置</p>
    */
   ResourceLoc: ResourceLoc
   /**
-   * 资源类型。目前只支持 JAR，取值为 1
+   * <p>资源类型。目前只支持 JAR，取值为 1</p>
    */
   ResourceType: number
   /**
-   * 资源描述
+   * <p>资源描述</p>
    */
   Remark?: string
   /**
-   * 资源名称
+   * <p>资源名称</p>
    */
   Name?: string
   /**
-   * 资源版本描述
+   * <p>资源版本描述</p>
    */
   ResourceConfigRemark?: string
   /**
-   * 目录ID
+   * <p>目录ID</p>
    */
   FolderId?: string
   /**
-   * 工作空间 SerialId
+   * <p>工作空间 SerialId</p>
    */
   WorkSpaceId?: string
 }
@@ -234,17 +234,25 @@ export interface DeleteJobsRequest {
  */
 export interface ModifyWorkSpaceRequest {
   /**
-   * 工作空间 SerialId
+   * <p>工作空间 SerialId</p>
    */
   WorkSpaceId: string
   /**
-   * 待修改的工作空间名称
+   * <p>待修改的工作空间名称</p>
    */
   WorkSpaceName?: string
   /**
-   * 待修改的工作空间备注
+   * <p>待修改的工作空间备注</p>
    */
   Description?: string
+  /**
+   * <p>可替换标签</p>
+   */
+  ReplaceTags?: Array<Tag>
+  /**
+   * <p>需删除标签</p>
+   */
+  DeleteTags?: Array<DeletedTag>
 }
 
 /**
@@ -286,7 +294,7 @@ export interface CreateJobConfigResponse {
  */
 export interface CreateResourceConfigResponse {
   /**
-   * 资源版本ID
+   * <p>资源版本ID</p>
    */
   Version?: number
   /**
@@ -467,6 +475,14 @@ export interface CreateJobConfigRequest {
    * <p>状态桶名字</p>
    */
   StateCOSBucket?: string
+  /**
+   * <p>Session集群SerialId</p>
+   */
+  SessionClusterSerialId?: string
+  /**
+   * <p>增量作业调度间隔(秒)</p>
+   */
+  ScheduleInterval?: number
 }
 
 /**
@@ -582,15 +598,15 @@ export interface CreateConnectorResponse {
  */
 export interface TriggerJobSavepointRequest {
   /**
-   * 作业 SerialId
+   * <p>作业 SerialId</p>
    */
   JobId: string
   /**
-   * 描述
+   * <p>描述</p>
    */
   Description?: string
   /**
-   * 工作空间 SerialId
+   * <p>工作空间 SerialId</p>
    */
   WorkSpaceId?: string
 }
@@ -780,66 +796,71 @@ export interface NodeConfig {
  */
 export interface WorkSpaceSetItem {
   /**
-   * 工作空间 SerialId
+   * <p>工作空间 SerialId</p>
    */
-  SerialId: string
+  SerialId?: string
   /**
-   * 用户 APPID
+   * <p>用户 APPID</p>
    */
-  AppId: number
+  AppId?: number
   /**
-   * 主账号 UIN
+   * <p>主账号 UIN</p>
    */
-  OwnerUin: string
+  OwnerUin?: string
   /**
-   * 创建者 UIN
+   * <p>创建者 UIN</p>
    */
-  CreatorUin: string
+  CreatorUin?: string
   /**
-   * 工作空间名称
+   * <p>工作空间名称</p>
    */
-  WorkSpaceName: string
+  WorkSpaceName?: string
   /**
-   * 区域
+   * <p>区域</p>
    */
-  Region: string
+  Region?: string
   /**
-   * 创建时间
+   * <p>创建时间</p>
    */
-  CreateTime: string
+  CreateTime?: string
   /**
-   * 更新时间
+   * <p>更新时间</p>
    */
-  UpdateTime: string
+  UpdateTime?: string
   /**
-   * 1 未初始化 2 可用  -1 已删除
+   * <p>1 未初始化 2 可用  -1 已删除</p>
    */
-  Status: number
+  Status?: number
   /**
-   * 工作空间描述
+   * <p>工作空间描述</p>
    */
-  Description: string
+  Description?: string
   /**
-   * 工作空间包含集群信息
+   * <p>工作空间包含集群信息</p>
    */
-  ClusterGroupSetItem: Array<ClusterGroupSetItem>
+  ClusterGroupSetItem?: Array<ClusterGroupSetItem>
   /**
-   * 工作空间角色的信息
+   * <p>工作空间角色的信息</p>
    */
-  RoleAuth: Array<RoleAuth>
+  RoleAuth?: Array<RoleAuth>
   /**
-   * 工作空间成员数量
+   * <p>工作空间成员数量</p>
    */
-  RoleAuthCount: number
+  RoleAuthCount?: number
   /**
-   * 工作空间 SerialId
+   * <p>工作空间 SerialId</p>
    */
-  WorkSpaceId: string
+  WorkSpaceId?: string
   /**
-   * 1
+   * <p>1</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  JobsCount: number
+  JobsCount?: number
+  /**
+   * <p>空间标签</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Tags?: Array<Tag>
 }
 
 /**
@@ -1564,7 +1585,7 @@ export interface DescribeClustersRequest {
  */
 export interface CreateWorkSpaceResponse {
   /**
-   * 工作空间 SerialId
+   * <p>工作空间 SerialId</p>
    */
   WorkSpaceId?: string
   /**
@@ -1599,7 +1620,7 @@ export interface SlaveZone {
  */
 export interface CreateJobResponse {
   /**
-   * 作业Id
+   * <p>作业Id</p>
    */
   JobId?: string
   /**
@@ -1633,7 +1654,7 @@ export interface DescribeVariablesRequest {
  */
 export interface DescribeJobRuntimeInfoResponse {
   /**
-   * 作业运行时信息
+   * <p>作业运行时信息</p>
    */
   JobRuntimeInfo?: Array<JobRuntimeInfo>
   /**
@@ -1647,13 +1668,17 @@ export interface DescribeJobRuntimeInfoResponse {
  */
 export interface StopJobDescription {
   /**
-   * 作业Id
+   * <p>作业Id</p>
    */
   JobId: string
   /**
-   * 停止类型，1 停止 2 暂停
+   * <p>停止类型，1 停止 2 暂停</p>
    */
   StopType: number
+  /**
+   * <p>实例id</p>
+   */
+  JobInstanceSerialId?: string
 }
 
 /**
@@ -2039,39 +2064,66 @@ Q1JFQVRFIFRBQkxFIGRhdGFnZW5fc291cmNlX3RhYmxlICggCiAgICBpZCBJTlQsIAogICAgbmFtZSBT
 }
 
 /**
+ * RecentInstance
+ */
+export interface RecentInstance {
+  /**
+   * <p>实例id</p>
+   */
+  JobInstanceId?: number
+  /**
+   * <p>状态</p><p>枚举值：</p><ul><li>1： 创建</li><li>2： 运行中</li><li>3： 部署中</li><li>4： 完成</li><li>5： 故障</li><li>6： 停止</li><li>-1： 历史</li></ul>
+   */
+  Status?: number
+  /**
+   * <p>开始时间</p>
+   */
+  StartTime?: string
+  /**
+   * <p>结束时间</p>
+   */
+  StopTime?: string
+}
+
+/**
  * FetchSqlGatewayStatementResult返回参数结构体
  */
 export interface FetchSqlGatewayStatementResultResponse {
   /**
-   * 错误信息
+   * <p>错误信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ErrorMessage?: Array<string>
   /**
-   * 返回类型
+   * <p>返回类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ResultType?: string
   /**
-   * 是否DQL结果
+   * <p>是否DQL结果</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   IsQueryResult?: boolean
   /**
-   * 结果类型
+   * <p>结果类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ResultKind?: string
   /**
-   * 结果
+   * <p>结果</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Results?: StatementResult
   /**
-   * 下一次请求的uri
+   * <p>下一次请求的uri</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   NextResultUri?: string
+  /**
+   * <p>jobId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  JobID?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -2153,13 +2205,17 @@ export interface ModifyMetaTableRequest {
  */
 export interface CreateWorkSpaceRequest {
   /**
-   * 工作空间名称
+   * <p>工作空间名称</p>
    */
   WorkSpaceName: string
   /**
-   * 项目空间备注
+   * <p>项目空间备注</p>
    */
   Description?: string
+  /**
+   * <p>空间标签</p>
+   */
+  Tags?: Array<Tag>
 }
 
 /**
@@ -2243,17 +2299,21 @@ export interface DeleteWorkSpaceRequest {
  */
 export interface DescribeJobRuntimeInfoRequest {
   /**
-   * 作业ID
+   * <p>作业ID</p>
    */
   JobId: string
   /**
-   * 工作空间ID
+   * <p>工作空间ID</p>
    */
   WorkSpaceId: string
   /**
-   * 作业运行信息 key
+   * <p>作业运行信息 key</p>
    */
   IncludeInfo: Array<string>
+  /**
+   * <p>实例id</p>
+   */
+  JobInstanceSerialId?: string
 }
 
 /**
@@ -2273,6 +2333,16 @@ export interface DescribeWorkSpacesResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 需要删除的Tag数据结构
+ */
+export interface DeletedTag {
+  /**
+   * <p>tag key名字</p>
+   */
+  TagKey?: string
 }
 
 /**
@@ -2372,11 +2442,11 @@ export interface CreateOceanusClusterRequest {
  */
 export interface CreateResourceResponse {
   /**
-   * 资源ID
+   * <p>资源ID</p>
    */
   ResourceId?: string
   /**
-   * 资源版本
+   * <p>资源版本</p>
    */
   Version?: number
   /**
@@ -2492,43 +2562,45 @@ export interface DescribeResourcesResponse {
  */
 export interface RunJobDescription {
   /**
-   * 作业Id
+   * <p>作业Id</p>
    */
   JobId: string
   /**
-   * 运行类型，1：启动，2：恢复
+   * <p>运行类型，1：启动，2：恢复</p>
    */
   RunType: number
   /**
-   * 兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）
-保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000）
+   * <p>兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）<br>保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000）</p>
    */
   StartMode?: string
   /**
-   * 当前作业的某个版本
-（不传默认为非草稿的作业版本）
+   * <p>当前作业的某个版本<br>（不传默认为非草稿的作业版本）</p>
    */
   JobConfigVersion?: number
   /**
-   * Savepoint路径
+   * <p>Savepoint路径</p>
    */
   SavepointPath?: string
   /**
-   * Savepoint的Id
+   * <p>Savepoint的Id</p>
    */
   SavepointId?: string
   /**
-   * 使用历史版本系统依赖
+   * <p>使用历史版本系统依赖</p>
    */
   UseOldSystemConnector?: boolean
   /**
-   * 自定义时间戳
+   * <p>自定义时间戳</p>
    */
   CustomTimestamp?: number
   /**
-   * timestamp; latest-offset;  earliest-offset; 任选一种
+   * <p>timestamp; latest-offset;  earliest-offset; 任选一种</p>
    */
   KafkaScanMode?: string
+  /**
+   * <p>变量</p>
+   */
+  RuntimeVars?: Array<RuntimeVar>
 }
 
 /**
@@ -2885,11 +2957,11 @@ export interface CreateMetaTableResponse {
  */
 export interface RunJobsRequest {
   /**
-   * 批量启动作业的描述信息
+   * <p>批量启动作业的描述信息</p>
    */
   RunJobDescriptions: Array<RunJobDescription>
   /**
-   * 工作空间 SerialId
+   * <p>工作空间 SerialId</p>
    */
   WorkSpaceId?: string
 }
@@ -2953,21 +3025,21 @@ export interface HadoopYarnItem {
  */
 export interface TriggerJobSavepointResponse {
   /**
-   * 是否成功
+   * <p>是否成功</p>
    */
   SavepointTrigger?: boolean
   /**
-   * 错误消息
+   * <p>错误消息</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ErrorMsg?: string
   /**
-   * 快照路径
+   * <p>快照路径</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   FinalSavepointPath?: string
   /**
-   * 快照 ID
+   * <p>快照 ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   SavepointId?: string
@@ -3453,7 +3525,7 @@ export interface JobInstanceForSubmissionLog {
  */
 export interface DescribeJobDetailResponse {
   /**
-   * flink rest api 响应
+   * <p>flink rest api 响应</p>
    */
   Data?: string
   /**
@@ -3572,6 +3644,10 @@ export interface VPCDescription {
  * RunJobs返回参数结构体
  */
 export interface RunJobsResponse {
+  /**
+   * <p>作业启动的实例</p>
+   */
+  JobRunningOrders?: Array<JobRunningOrder>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -3719,33 +3795,37 @@ export interface DescribeJobSavepointRequest {
  */
 export interface ModifyJobRequest {
   /**
-   * 作业Id
+   * <p>作业Id</p>
    */
   JobId: string
   /**
-   * 作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名
+   * <p>作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名</p>
    */
   Name?: string
   /**
-   * 描述
+   * <p>描述</p>
    */
   Remark?: string
   /**
-   * 拖拽文件需传入此参数
+   * <p>拖拽文件需传入此参数</p>
    */
   TargetFolderId?: string
   /**
-   * 工作空间 SerialId
+   * <p>工作空间 SerialId</p>
    */
   WorkSpaceId?: string
   /**
-   * 作业描述
+   * <p>作业描述</p>
    */
   Description?: string
   /**
-   * 停止持续告警
+   * <p>停止持续告警</p>
    */
   ContinueAlarm?: number
+  /**
+   * <p>增量作业调度开关</p>
+   */
+  ScheduleEnabled?: number
 }
 
 /**
@@ -4501,6 +4581,49 @@ export interface JobV1 {
    * <p>是否告警</p>
    */
   IsAlarm?: boolean
+  /**
+   * <p>Session名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SessionName?: string
+  /**
+   * <p>Session集群SerialId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SessionClusterSerialId?: string
+  /**
+   * <p>运行模式</p><p>枚举值：</p><ul><li>0： 流</li><li>1： 批</li><li>2： 增量</li></ul>
+   */
+  RunningMode?: number
+  /**
+   * <p>最近运行状态数组</p>
+   */
+  RecentStatuses?: Array<number | bigint>
+  /**
+   * <p>作业实例数</p>
+   */
+  JobInstanceCount?: number
+  /**
+   * <p>增量作业调度间隔(秒)</p>
+   */
+  ScheduleInterval?: number
+  /**
+   * <p>增量作业下次触发时间</p>
+   */
+  NextRunTime?: string
+  /**
+   * <p>开启调度</p>
+   */
+  ScheduleEnabled?: number
+  /**
+   * <p>最近运行实例</p>
+   */
+  RecentInstances?: Array<RecentInstance>
+  /**
+   * <p>session集群状态</p><p>枚举值：</p><ul><li>3： 运行中</li><li>1： 停止</li><li>2： 开启中</li><li>4： 开启失败</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SessionClusterStatus?: number
 }
 
 /**
@@ -4830,61 +4953,69 @@ export interface ResourceLocParam {
  */
 export interface CreateJobRequest {
   /**
-   * 作业名称，允许输入长度小于50个字符的中文、英文、数字、-（横线）、_（下划线）、.（点），且符号必须半角字符。注意作业名不能和现有作业同名
+   * <p>作业名称，允许输入长度小于50个字符的中文、英文、数字、-（横线）、_（下划线）、.（点），且符号必须半角字符。注意作业名不能和现有作业同名</p>
    */
   Name: string
   /**
-   * 作业的类型，1 表示 SQL 作业，2 表示 JAR 作业
+   * <p>作业的类型，1 表示 SQL 作业，2 表示 JAR 作业</p>
    */
   JobType: number
   /**
-   * 集群的类型，1 表示共享集群，2 表示独享集群
+   * <p>集群的类型，1 表示共享集群，2 表示独享集群</p>
    */
   ClusterType: number
   /**
-   * 当 ClusterType=2 时，必选，用来指定该作业提交的独享集群 ID
+   * <p>当 ClusterType=2 时，必选，用来指定该作业提交的独享集群 ID</p>
    */
   ClusterId?: string
   /**
-   * 设置每 CU 的内存规格，单位为 GB，支持 2、4、8、16（需申请开通白名单后使用）。默认为 4，即 1 CU 对应 4 GB 的运行内存
+   * <p>设置每 CU 的内存规格，单位为 GB，支持 2、4、8、16（需申请开通白名单后使用）。默认为 4，即 1 CU 对应 4 GB 的运行内存</p>
    */
   CuMem?: number
   /**
-   * 作业的备注信息，可以随意设置
+   * <p>作业的备注信息，可以随意设置</p>
    */
   Remark?: string
   /**
-   * 作业名所属文件夹ID，根目录为"root"
+   * <p>作业名所属文件夹ID，根目录为&quot;root&quot;</p>
    */
   FolderId?: string
   /**
-   * 作业运行的Flink版本
+   * <p>作业运行的Flink版本</p>
    */
   FlinkVersion?: string
   /**
-   * 工作空间 SerialId
+   * <p>工作空间 SerialId</p>
    */
   WorkSpaceId?: string
   /**
-   * 作业标签
+   * <p>作业标签</p>
    */
   Tags?: Array<Tag>
   /**
-   * 作业描述
+   * <p>作业描述</p>
    */
   Description?: string
   /**
-   * 开启默认告警
+   * <p>开启默认告警</p>
    */
   OpenJobDefaultAlarm?: number
   /**
-   * 用户Uid
+   * <p>用户Uid</p>
    */
   Uid?: number
   /**
-   * jdk版本
+   * <p>jdk版本</p>
    */
   JdkVersion?: string
+  /**
+   * <p>运行模式</p><p>枚举值：</p><ul><li>0： 流</li><li>1： 批</li><li>2： 增量</li></ul>
+   */
+  RunningMode?: number
+  /**
+   * <p>增量作业开启调度</p>
+   */
+  ScheduleEnabled?: number
 }
 
 /**
@@ -4906,17 +5037,21 @@ export interface ScaleOceanusClusterResponse {
  */
 export interface DescribeJobDetailRequest {
   /**
-   * flink rest api 路径
+   * <p>flink rest api 路径</p>
    */
   Path?: string
   /**
-   * 作业id
+   * <p>作业id</p>
    */
   JobSerialId?: string
   /**
-   * 请求rest api 方法
+   * <p>请求rest api 方法</p>
    */
   Method?: string
+  /**
+   * <p>作业实例id</p>
+   */
+  JobInstanceSerialId?: string
 }
 
 /**
@@ -5206,23 +5341,23 @@ export interface ParseConnectorResponse {
  */
 export interface CreateResourceConfigRequest {
   /**
-   * 资源ID
+   * <p>资源ID</p>
    */
   ResourceId: string
   /**
-   * 位置信息
+   * <p>位置信息</p>
    */
   ResourceLoc: ResourceLoc
   /**
-   * 资源描述信息
+   * <p>资源描述信息</p>
    */
   Remark?: string
   /**
-   * 1： 资源版本达到上限，自动删除最早可删除的版本
+   * <p>1： 资源版本达到上限，自动删除最早可删除的版本</p>
    */
   AutoDelete?: number
   /**
-   * 工作空间 SerialId
+   * <p>工作空间 SerialId</p>
    */
   WorkSpaceId?: string
 }
@@ -5413,6 +5548,24 @@ export interface CheckSavepointResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 该节点本次实际下发的变量列表
+ */
+export interface RuntimeVar {
+  /**
+   * <p>变量key</p>
+   */
+  Key?: string
+  /**
+   * <p>变量value</p>
+   */
+  Value?: string
+  /**
+   * <p>变量type</p><p>枚举值：</p><ul><li>system： 系统变量</li><li>constant： 常亮</li><li>global： 全局变量</li></ul>
+   */
+  Type?: string
 }
 
 /**
@@ -5632,21 +5785,39 @@ export interface DescribeJobConfigsResponse {
  */
 export interface FetchSqlGatewayStatementResultRequest {
   /**
-   * 集群ID
+   * <p>集群ID</p>
    */
   ClusterId: string
   /**
-   * Sql Gateway会话ID
+   * <p>Sql Gateway会话ID</p>
    */
   SessionId?: string
   /**
-   * sql的查询id
+   * <p>sql的查询id</p>
    */
   OperationHandleId?: string
   /**
-   * 下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递
+   * <p>下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递</p>
    */
   ResultUri?: string
+  /**
+   * <p>flink version</p>
+   */
+  FlinkVersion?: string
+}
+
+/**
+ * 本次启动的每个作业及其新建实例的编号
+ */
+export interface JobRunningOrder {
+  /**
+   * <p>作业id</p>
+   */
+  JobId?: string
+  /**
+   * <p>作业启动的实例序号</p>
+   */
+  RunningOrderId?: number
 }
 
 /**

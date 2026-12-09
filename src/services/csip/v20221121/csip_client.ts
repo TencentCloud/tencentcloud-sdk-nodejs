@@ -326,6 +326,7 @@ import {
   CosAkAssetInfo,
   DspmRiskStrategyGroup,
   CloudFunctionItem,
+  ModifyLogAnalysisCLSDeliveryDetailRequest,
   DescribeRiskCenterAssetViewWeakPasswordRiskListRequest,
   CancelEdrAlertIgnoreRequest,
   DescribeCWPMachinePlanTasksResponse,
@@ -1541,6 +1542,7 @@ import {
   VulComponentSummary,
   DeleteDspmAuditFilterStrategyResponse,
   DeleteDspmPersonalIdentifyResponse,
+  LogAnalysisDeliveryRuleGroup,
   DescribeHostVulOverviewResponse,
   DescribeCWPMachineWebAppsResponse,
   DescribeVulFixedHostDetailRequest,
@@ -1810,6 +1812,7 @@ import {
   DescribeIaCFileReportRequest,
   DeleteAssetTagResponse,
   DescribeAIScheduleTaskListResponse,
+  ModifyLogAnalysisCLSDeliveryDetailResponse,
   ModifyVulWhitelistConfigRequest,
   LicenseStatusItem,
   RuleContentMemShellScan,
@@ -2038,6 +2041,7 @@ import {
   DescribeImageVirusWhitelistResponse,
   DescribeDspmWhitelistStrategyRequest,
   DescribeWebhookPolicyListRequest,
+  LogAnalysisDeliveryCategory,
   DescribeClusterNodeListResponse,
   DescribeBaselineUserWeakPasswordConfRequest,
   DescribeCosRiskEvidenceResponse,
@@ -3294,6 +3298,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeRiskDetailListResponse) => void
   ): Promise<DescribeRiskDetailListResponse> {
     return this.request("DescribeRiskDetailList", req, cb)
+  }
+
+  /**
+   * 编辑dspm监测账号
+   */
+  async ModifyShareUserDspm(
+    req: ModifyShareUserDspmRequest,
+    cb?: (error: string, rep: ModifyShareUserDspmResponse) => void
+  ): Promise<ModifyShareUserDspmResponse> {
+    return this.request("ModifyShareUserDspm", req, cb)
   }
 
   /**
@@ -7722,13 +7736,13 @@ capi 层处理流程：
   }
 
   /**
-   * 编辑dspm监测账号
+   * 保存CLS投递规则
    */
-  async ModifyShareUserDspm(
-    req: ModifyShareUserDspmRequest,
-    cb?: (error: string, rep: ModifyShareUserDspmResponse) => void
-  ): Promise<ModifyShareUserDspmResponse> {
-    return this.request("ModifyShareUserDspm", req, cb)
+  async ModifyLogAnalysisCLSDeliveryDetail(
+    req: ModifyLogAnalysisCLSDeliveryDetailRequest,
+    cb?: (error: string, rep: ModifyLogAnalysisCLSDeliveryDetailResponse) => void
+  ): Promise<ModifyLogAnalysisCLSDeliveryDetailResponse> {
+    return this.request("ModifyLogAnalysisCLSDeliveryDetail", req, cb)
   }
 
   /**

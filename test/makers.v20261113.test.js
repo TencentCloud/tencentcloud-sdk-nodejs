@@ -18,6 +18,96 @@ const client = new tencentcloud.makers.v20261113.Client({
 })
 describe("makers.v20261113.test.js", function () {
 
+it("makers.v20261113.CreateZoneCustomDomain", async function () {
+    try {
+       const data = await client.CreateZoneCustomDomain({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribeDatabaseObjects", async function () {
+    try {
+       const data = await client.DescribeDatabaseObjects({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribeTimingL7StatusCategoryData", async function () {
+    try {
+       const data = await client.DescribeTimingL7StatusCategoryData({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.RevealDatabaseCredential", async function () {
+    try {
+       const data = await client.RevealDatabaseCredential({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribeZoneCustomDomains", async function () {
+    try {
+       const data = await client.DescribeZoneCustomDomains({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribeAgentMetricsByZone", async function () {
+    try {
+       const data = await client.DescribeAgentMetricsByZone({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.CreateDeployment", async function () {
+    try {
+       const data = await client.CreateDeployment({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DeleteProjectCustomDomains", async function () {
+    try {
+       const data = await client.DeleteProjectCustomDomains({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.RotateDatabaseCredential", async function () {
+    try {
+       const data = await client.RotateDatabaseCredential({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("makers.v20261113.ModifyProjectEnvs", async function () {
     try {
        const data = await client.ModifyProjectEnvs({})
@@ -28,9 +118,209 @@ it("makers.v20261113.ModifyProjectEnvs", async function () {
     }
 })
 
-it("makers.v20261113.CreateZoneCustomDomain", async function () {
+it("makers.v20261113.ModifyDatabaseBinding", async function () {
     try {
-       const data = await client.CreateZoneCustomDomain({})
+       const data = await client.ModifyDatabaseBinding({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribeProjectEnvs", async function () {
+    try {
+       const data = await client.DescribeProjectEnvs({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribeBlobStats", async function () {
+    try {
+       const data = await client.DescribeBlobStats({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.CancelDeployment", async function () {
+    try {
+       const data = await client.CancelDeployment({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribeDeploymentLog", async function () {
+    try {
+       const data = await client.DescribeDeploymentLog({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribeCosTempToken", async function () {
+    try {
+       const data = await client.DescribeCosTempToken({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.ExecuteDatabaseStatement", async function () {
+    try {
+       const data = await client.ExecuteDatabaseStatement({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.ModifyProject", async function () {
+    try {
+       const data = await client.ModifyProject({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.CreateTenantToken", async function () {
+    try {
+       const data = await client.CreateTenantToken({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.CreateDatabase", async function () {
+    try {
+       const data = await client.CreateDatabase({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribeCloudFunctionMetrics", async function () {
+    try {
+       const data = await client.DescribeCloudFunctionMetrics({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribeDatabaseQuota", async function () {
+    try {
+       const data = await client.DescribeDatabaseQuota({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribeDeployments", async function () {
+    try {
+       const data = await client.DescribeDeployments({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DeleteProjectEnvs", async function () {
+    try {
+       const data = await client.DeleteProjectEnvs({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribeZoneL7AnalysisData", async function () {
+    try {
+       const data = await client.DescribeZoneL7AnalysisData({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribeEnvironments", async function () {
+    try {
+       const data = await client.DescribeEnvironments({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.BindDatabase", async function () {
+    try {
+       const data = await client.BindDatabase({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribeDatabaseDetail", async function () {
+    try {
+       const data = await client.DescribeDatabaseDetail({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribeTimingFunctionRequestCountData", async function () {
+    try {
+       const data = await client.DescribeTimingFunctionRequestCountData({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribeCloudFunctionProjectRequestCount", async function () {
+    try {
+       const data = await client.DescribeCloudFunctionProjectRequestCount({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.UnbindDatabase", async function () {
+    try {
+       const data = await client.UnbindDatabase({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -48,9 +338,19 @@ it("makers.v20261113.BlockProject", async function () {
     }
 })
 
-it("makers.v20261113.DeleteProjectEnvs", async function () {
+it("makers.v20261113.DeleteDatabase", async function () {
     try {
-       const data = await client.DeleteProjectEnvs({})
+       const data = await client.DeleteDatabase({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribeDatabases", async function () {
+    try {
+       const data = await client.DescribeDatabases({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -78,36 +378,6 @@ it("makers.v20261113.RevertDeployment", async function () {
     }
 })
 
-it("makers.v20261113.DescribeEnvironments", async function () {
-    try {
-       const data = await client.DescribeEnvironments({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("makers.v20261113.CancelDeployment", async function () {
-    try {
-       const data = await client.CancelDeployment({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("makers.v20261113.DescribeDeployments", async function () {
-    try {
-       const data = await client.DescribeDeployments({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
 it("makers.v20261113.CreateProject", async function () {
     try {
        const data = await client.CreateProject({})
@@ -128,9 +398,9 @@ it("makers.v20261113.ModifyZoneCustomDomainEnv", async function () {
     }
 })
 
-it("makers.v20261113.DescribeProjectEnvs", async function () {
+it("makers.v20261113.DescribeProjectDatabases", async function () {
     try {
-       const data = await client.DescribeProjectEnvs({})
+       const data = await client.DescribeProjectDatabases({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -148,9 +418,9 @@ it("makers.v20261113.DeleteProject", async function () {
     }
 })
 
-it("makers.v20261113.DescribeZoneCustomDomains", async function () {
+it("makers.v20261113.DescribeDatabaseBindings", async function () {
     try {
-       const data = await client.DescribeZoneCustomDomains({})
+       const data = await client.DescribeDatabaseBindings({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -168,59 +438,9 @@ it("makers.v20261113.DeleteTokens", async function () {
     }
 })
 
-it("makers.v20261113.ModifyProject", async function () {
+it("makers.v20261113.DescribeTimingFunctionAnalysisData", async function () {
     try {
-       const data = await client.ModifyProject({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("makers.v20261113.CreateDeployment", async function () {
-    try {
-       const data = await client.CreateDeployment({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("makers.v20261113.CreateTenantToken", async function () {
-    try {
-       const data = await client.CreateTenantToken({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("makers.v20261113.DescribeDeploymentLog", async function () {
-    try {
-       const data = await client.DescribeDeploymentLog({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("makers.v20261113.DeleteProjectCustomDomains", async function () {
-    try {
-       const data = await client.DeleteProjectCustomDomains({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("makers.v20261113.DescribeCosTempToken", async function () {
-    try {
-       const data = await client.DescribeCosTempToken({})
+       const data = await client.DescribeTimingFunctionAnalysisData({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

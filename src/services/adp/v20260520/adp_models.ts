@@ -2796,6 +2796,10 @@ export interface DescribeConflictQASummaryListRequest {
    * <p>每页数量，默认 10，最大 100</p>
    */
   PageSize?: number
+  /**
+   * <p>空间ID</p>
+   */
+  SpaceId?: string
 }
 
 /**
@@ -3670,6 +3674,10 @@ export interface DescribeQARequest {
    * <p>QA ID</p>
    */
   QaId: string
+  /**
+   * <p>空间ID</p>
+   */
+  SpaceId?: string
 }
 
 /**
@@ -5294,6 +5302,10 @@ export interface DescribeQASummaryListRequest {
    * <p>开关配置</p>
    */
   SummaryListSwitch?: SummaryListSwitch
+  /**
+   * <p>空间ID</p>
+   */
+  SpaceId?: string
 }
 
 /**
@@ -6167,6 +6179,10 @@ export interface DescribeLabelRequest {
    * <p>关键词搜索</p>
    */
   Query?: string
+  /**
+   * <p>空间ID</p>
+   */
+  SpaceId?: string
 }
 
 /**
@@ -7439,7 +7455,7 @@ export interface DescribeDocSummaryListRequest {
    */
   KbId: string
   /**
-   * <p>过滤条件（多个 Filter 之间为 AND 关系，同一 Filter 的多个 Values 为 OR 关系）：Status-文档状态,枚举值,精确匹配; CategoryId-分类ID,精确匹配; SourceType-文档来源类型,枚举值,精确匹配; EffectiveDomain-生效作用域,精确匹配; CreateTime-创建时间,Unix秒,BETWEEN 传 [起始秒,结束秒]; UpdateTime-更新时间,Unix秒,BETWEEN 传 [起始秒,结束秒]</p>
+   * <p>过滤条件（多个 Filter 之间为 AND 关系，同一 Filter 的多个 Values 为 OR 关系）：Status-文档状态,枚举值,精确匹配; CategoryId-分类ID,精确匹配; SourceType-文档来源类型,枚举值,精确匹配; EffectiveDomain-生效作用域,精确匹配; IsCreatedQa-是否创建过问答,布尔值,true或false; CreateTime-创建时间,Unix秒,BETWEEN 传 [起始秒,结束秒]; UpdateTime-更新时间,Unix秒,BETWEEN 传 [起始秒,结束秒]</p>
    */
   FilterList?: Array<Filter>
   /**
@@ -7458,6 +7474,10 @@ export interface DescribeDocSummaryListRequest {
    * <p>开关配置</p>
    */
   SummaryListSwitch?: SummaryListSwitch
+  /**
+   * <p>空间ID</p>
+   */
+  SpaceId?: string
 }
 
 /**
@@ -8737,6 +8757,10 @@ export interface DescribeDocRequest {
    * <p>字段掩码：当前支持的 Path：DocLink.CosUrl，其他未列举的字段默认都返回</p>
    */
   ReadMask?: FieldMask
+  /**
+   * <p>空间ID</p>
+   */
+  SpaceId?: string
 }
 
 /**
@@ -10752,6 +10776,10 @@ export interface DescribeLabelSummaryListRequest {
    * <p>开关配置</p>
    */
   SummaryListSwitch?: SummaryListSwitch
+  /**
+   * <p>空间ID</p>
+   */
+  SpaceId?: string
 }
 
 /**
@@ -11250,6 +11278,10 @@ export interface DescribeConflictQARequest {
    * <p>所属知识库 ID</p>
    */
   KbId: string
+  /**
+   * <p>空间ID</p>
+   */
+  SpaceId?: string
 }
 
 /**
@@ -11539,6 +11571,10 @@ export interface DescribeCategoryListRequest {
    * <p>开关配置</p>
    */
   SummaryListSwitch?: SummaryListSwitch
+  /**
+   * <p>空间ID</p>
+   */
+  SpaceId?: string
 }
 
 /**
@@ -14183,6 +14219,10 @@ export interface ReleaseRecord {
    * 发布人
    */
   Updater: string
+  /**
+   * 对比模式(创建时固化)。枚举值: 0:老版配置对比: 读 t_release_config, 调用 DescribeReleasePreviewList, 1:结构化对比: 读结构化快照, 调用 DescribeReleaseShapePreview
+   */
+  CompareMode?: number
 }
 
 /**

@@ -97,6 +97,7 @@ import {
   IntentRouterTierItem,
   BatchDeregisterTargetsRequest,
   ModelRouterModelToDisassociate,
+  RotationConfig,
   ModifyListenerResponse,
   DescribeTargetHealthResponse,
   GuardrailConfig,

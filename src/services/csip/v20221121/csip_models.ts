@@ -7148,6 +7148,20 @@ export interface CloudFunctionItem {
 }
 
 /**
+ * ModifyLogAnalysisCLSDeliveryDetail请求参数结构体
+ */
+export interface ModifyLogAnalysisCLSDeliveryDetailRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>按日志分类聚合的投递配置</p>
+   */
+  DeliveryCategories?: Array<LogAnalysisDeliveryCategory>
+}
+
+/**
  * DescribeRiskCenterAssetViewWeakPasswordRiskList请求参数结构体
  */
 export interface DescribeRiskCenterAssetViewWeakPasswordRiskListRequest {
@@ -39865,6 +39879,56 @@ export interface DeleteDspmPersonalIdentifyResponse {
 }
 
 /**
+ * 单个投递规则组：一批日志子类型投递到一个目标。规则组没有ID，数组下标即编号
+ */
+export interface LogAnalysisDeliveryRuleGroup {
+  /**
+   * <p>该组投递的日志子分类</p>
+   */
+  LogSubCategory?: Array<string>
+  /**
+   * <p>是否投递该分类下全部子分类 0否 1是</p>
+   */
+  IsAllSubCategory?: number
+  /**
+   * <p>目标地域</p>
+   */
+  Region?: string
+  /**
+   * <p>日志集ID</p>
+   */
+  LogsetId?: string
+  /**
+   * <p>日志集名称</p>
+   */
+  LogsetName?: string
+  /**
+   * <p>Kafka TopicId / CLS TopicId</p>
+   */
+  TopicId?: string
+  /**
+   * <p>Kafka TopicName</p>
+   */
+  TopicName?: string
+  /**
+   * <p>CLS投递任务ID，只读字段，写入时忽略</p>
+   */
+  InstanceId?: string
+  /**
+   * <p>本规则组的投递状态，只读字段，写入时忽略</p>
+   */
+  DeliveryStatus?: number
+  /**
+   * <p>本规则组的错误信息，只读字段，写入时忽略</p>
+   */
+  ErrorInfo?: string
+  /**
+   * <p>最近更新时间，只读字段，写入时忽略</p>
+   */
+  UpdateTime?: string
+}
+
+/**
  * DescribeHostVulOverview返回参数结构体
  */
 export interface DescribeHostVulOverviewResponse {
@@ -41319,7 +41383,7 @@ export interface AssetRiskItem {
    */
   RiskRuleId?: string
   /**
-   * <p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优</li></ul>
+   * <p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>
    */
   Classify?: string
   /**
@@ -46602,6 +46666,16 @@ export interface DescribeAIScheduleTaskListResponse {
    * <p>总条数。</p>
    */
   TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * ModifyLogAnalysisCLSDeliveryDetail返回参数结构体
+ */
+export interface ModifyLogAnalysisCLSDeliveryDetailResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -53755,6 +53829,32 @@ export interface DescribeWebhookPolicyListRequest {
    * <p>排序方式<br>枚举值：<br>asc：升序<br>desc：降序<br>默认值：desc</p>
    */
   By?: string
+}
+
+/**
+ * 一个日志分类的投递配置
+ */
+export interface LogAnalysisDeliveryCategory {
+  /**
+   * <p>产品名称</p>
+   */
+  Product?: string
+  /**
+   * <p>日志分类</p>
+   */
+  LogCategory?: string
+  /**
+   * <p>分类级投递开关 0关闭 1开启</p>
+   */
+  Switch?: number
+  /**
+   * <p>分类级聚合投递状态，只读字段，写入时忽略。0未配置 1正常 2异常 4已关闭</p>
+   */
+  DeliveryStatus?: number
+  /**
+   * <p>该分类下的全部投递规则组。请求即完整集合：库里存在而本次未提交的规则组会被删除</p>
+   */
+  RuleGroups?: Array<LogAnalysisDeliveryRuleGroup>
 }
 
 /**

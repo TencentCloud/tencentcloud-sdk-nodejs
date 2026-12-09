@@ -604,6 +604,7 @@ import {
   DescribeJudgedDatumRequest,
   ClsFilter,
   CreateNotebookResponse,
+  ResourceReservationConfig,
   DescribeBillingSpecsResponse,
   DescribeEvaluationJudgeAdjustmentAsyncResponseRequest,
   SubmitEvaluationScoreRequest,

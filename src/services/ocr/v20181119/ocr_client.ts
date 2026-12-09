@@ -51,6 +51,7 @@ import {
   OtherInvoiceList,
   DriverLicenseOCRResponse,
   WaybillOCRResponse,
+  VehicleLicenseOCRResponse,
   Words,
   TextDetectionEn,
   ElectronicFlightTicketFull,
@@ -71,7 +72,7 @@ import {
   EnterpriseLicenseOCRResponse,
   BankSlip,
   QuestionOCRResponse,
-  SealInfo,
+  ChatMultimodalOCRRequest,
   TextArithmetic,
   TextVatInvoice,
   VehicleInvoiceInfo,
@@ -124,17 +125,19 @@ import {
   RecognizeGeneralInvoiceRequest,
   GeneralBasicOCRResponse,
   ItemNames,
+  Usage,
   OtherInvoice,
   CellContent,
   RecognizeMedicalInvoiceOCRResponse,
   RecognizeValidIDCardOCRRequest,
-  MixedInvoiceOCRResponse,
+  ChatMultimodalOCRResponse,
   BankCardOCRRequest,
   MultimodalDocParseResponse,
+  Choice,
   ExtractDocAgentResponse,
   RecognizeStoreNameResponse,
   OCRResult,
-  VehicleLicenseOCRResponse,
+  MixedInvoiceOCRResponse,
   VatInvoiceOCRRequest,
   ElectronicTollSummaryList,
   ElectronicAirTransport,
@@ -201,6 +204,7 @@ import {
   VatInvoiceItemInfo,
   VatElectronicInfo,
   DetectedWords,
+  RecognizeGeneralInvoiceResponse,
   IDCardInfo,
   MedicalInvoiceItem,
   GeneralAccurateOCRRequest,
@@ -210,13 +214,14 @@ import {
   StoreInfo,
   VatInvoiceVerifyNewRequest,
   CarInvoiceInfo,
-  RecognizeGeneralInvoiceResponse,
+  ChoiceMessage,
   VehicleRegCertOCRResponse,
   TableCellInfo,
   DetailInformationOfAirTicketTupleList,
   TextVehicleFront,
   AdvertiseTextDetection,
   GenerateTextEmbeddingRequest,
+  SubmitQuestionMarkAgentJobRequest,
   PermanentResidencePermitInfo,
   EraseHandwrittenImageOCRResponse,
   ElectronicTrainTicket,
@@ -229,7 +234,7 @@ import {
   ClassifyStoreNameResponse,
   SingleInvoiceItem,
   DescribeExtractDocAgentJobRequest,
-  ElectronicTollSummaryItem,
+  AirTransport,
   ContentInfo,
   MarkEssaySuggestions,
   TableTitle,
@@ -263,6 +268,7 @@ import {
   DescribeExtractDocAgentJobResponse,
   ResidenceBookletOCRResponse,
   SaleInventory,
+  MessageContent,
   RedLetterInvoiceItem,
   VerifyScenePhotoResponse,
   CarInvoiceOCRResponse,
@@ -289,7 +295,7 @@ import {
   RecognizeTableAccurateOCRResponse,
   ResidenceBookletOCRRequest,
   GetOCRResultRequest,
-  TableCell,
+  InputTokensDetailsObject,
   SubItemGroup,
   EraseHandwrittenImageOCRRequest,
   GetOCRResultResponse,
@@ -297,7 +303,7 @@ import {
   VatInvoice,
   PermitOCRRequest,
   SubmitQuestionSplitJobResponse,
-  AirTransport,
+  ElectronicTollSummaryItem,
   QuestionInfo,
   TaxiTicket,
   EnglishOCRResponse,
@@ -314,6 +320,8 @@ import {
   EnterpriseLicenseInfo,
   QrcodeOCRRequest,
   IDCardResult,
+  TableCell,
+  MessageImageUrl,
   LicensePlateInfo,
   DetectedWordCoordPoint,
   Element,
@@ -326,6 +334,7 @@ import {
   IDCardOCRRequest,
   MixedInvoiceDetectRequest,
   VatRollItem,
+  Message,
   QrcodeResultsInfo,
   BusinessCertificateInfo,
   WaybillOCRRequest,
@@ -340,7 +349,7 @@ import {
   DescribeQuestionSplitJobRequest,
   InvoiceSealInfo,
   BankCardOCRResponse,
-  SubmitQuestionMarkAgentJobRequest,
+  SealInfo,
   BusinessCardOCRRequest,
   VatInvoiceOCRResponse,
   AuditMaterialAgentResponse,
@@ -928,6 +937,22 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: VatInvoiceVerifyNewResponse) => void
   ): Promise<VatInvoiceVerifyNewResponse> {
     return this.request("VatInvoiceVerifyNew", req, cb)
+  }
+
+  /**
+     * 多模态 OCR 接口，基于视觉语言大模型（youtu-vl-ocr）提供通用文字识别、结构化信息抽取、文档版面解析和深度图像理解四类能力。
+
+输入遵循 OpenAI Chat Completions 的多模态消息结构（Messages[].Contents[]），输出结果通过 Choices[0].Message.Content 承载一个 OCRContent 的 JSON 字符串，顶层 type 字段决定具体任务类型：general / structured / parsing / deepthink。
+
+支持同步 JSON（Stream=false）与流式 SSE（Stream=true）两种响应模式。对于端到端耗时可能超过云网关 30 秒同步超时的任务（例如文档版面解析），建议使用流式模式，服务端每 15 秒发送一次心跳帧保活连接。
+
+默认接口请求频率限制：按 AppId 维度做并发名额管控，超限返回 FailedOperation.EngineServerLimitExceeded。
+     */
+  async ChatMultimodalOCR(
+    req: ChatMultimodalOCRRequest,
+    cb?: (error: string, rep: ChatMultimodalOCRResponse) => void
+  ): Promise<ChatMultimodalOCRResponse> {
+    return this.request("ChatMultimodalOCR", req, cb)
   }
 
   /**

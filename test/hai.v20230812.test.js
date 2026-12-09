@@ -288,4 +288,14 @@ it("hai.v20230812.CreateInferServiceByTemplate", async function () {
     }
 })
 
+it("hai.v20230812.InquirePriceDeleteService", async function () {
+    try {
+       const data = await client.InquirePriceDeleteService({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 })

@@ -1089,6 +1089,55 @@ export interface WaybillOCRResponse {
 }
 
 /**
+ * VehicleLicenseOCR返回参数结构体
+ */
+export interface VehicleLicenseOCRResponse {
+  /**
+   * 行驶证主页正面的识别结果，CardSide 为 FRONT。
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FrontInfo?: TextVehicleFront
+  /**
+   * 行驶证副页正面的识别结果，CardSide 为 BACK。
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BackInfo?: TextVehicleBack
+  /**
+   * Code 告警码列表和释义：
+-9102  复印件告警
+-9103  翻拍件告警
+-9104  反光告警
+-9105  模糊告警
+-9106  边框不完整告警
+注：告警码可以同时存在多个
+   */
+  RecognizeWarnCode?: Array<number | bigint>
+  /**
+   * 告警码说明：
+WARN_DRIVER_LICENSE_COPY_CARD 复印件告警
+WARN_DRIVER_LICENSE_SCREENED_CARD 翻拍件告警
+WARN_DRIVER_LICENSE_REFLECTION 反光告警
+WARN_DRIVER_LICENSE_BLUR 模糊告警
+WARN_DRIVER_LICENSE_BORDER_INCOMPLETE 边框不完整告警
+注：告警信息可以同时存在多个
+   */
+  RecognizeWarnMsg?: Array<string>
+  /**
+   * 行驶证类型 电子行驶证：Electronic 普通行驶证：Normal
+   */
+  VehicleLicenseType?: string
+  /**
+   * 拖拉机行驶证副页正面的识别结果，CardSide 为 BACK。
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TractorBackInfo?: TextTractorVehicleBack
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 识别出来的单词信息包括单词（包括单词Character和单词置信度confidence）
  */
 export interface Words {
@@ -1807,30 +1856,29 @@ export interface QuestionOCRResponse {
 }
 
 /**
- * 印章信息
+ * ChatMultimodalOCR请求参数结构体
  */
-export interface SealInfo {
+export interface ChatMultimodalOCRRequest {
   /**
-   * 印章主体内容
+   * <p>模型名称，当前仅支持 youtu-vl-ocr。</p>
    */
-  SealBody: string
+  Model: string
   /**
-   * 印章坐标
+   * <p>对话消息数组。至少包含一条 Role=user 的消息，且 user 消息中必须包含一张图片（通过 Contents 中 Type=image_url 的元素传入）。</p>
    */
-  Location: Rect
+  Messages: Array<Message>
   /**
-   * 印章其它文本内容
+   * <p>是否以流式 SSE 返回。</p><p>- false（默认）：同步返回 JSON；</p><p>- true：返回 text/event-stream 流，服务端每 15 秒发送一次心跳帧，核心计算完成后一次性下发结果帧与终止帧。</p><p>当 OCR 整链路耗时可能超过云网关同步超时（30 秒）时建议开启。</p>
    */
-  OtherTexts: Array<string>
+  Stream?: boolean
   /**
-   * 印章类型，表示为:
-圆形印章：0
-椭圆形印章：1
-方形印章：2
-菱形印章：3
-三角形印章：4
+   * <p>采样温度，可选，默认 0。</p>
    */
-  SealShape: string
+  Temperature?: number
+  /**
+   * <p>最大输出 Token 数，可选，默认 4096。</p>
+   */
+  MaxTokens?: number
 }
 
 /**
@@ -3577,6 +3625,24 @@ export interface ItemNames {
 }
 
 /**
+ * Token 使用统计
+ */
+export interface Usage {
+  /**
+   * <p>输入 Token 数，包含文本 Token 与图像视觉 Token。</p>
+   */
+  PromptTokens?: number
+  /**
+   * <p>输出 Token 数，按 OCR 结果 JSON 字符串计算。</p>
+   */
+  CompletionTokens?: number
+  /**
+   * <p>总 Token 数 = PromptTokens + CompletionTokens，作为计费口径。</p>
+   */
+  TotalTokens?: number
+}
+
+/**
  * 其他发票
  */
 export interface OtherInvoice {
@@ -3699,15 +3765,31 @@ export interface RecognizeValidIDCardOCRRequest {
 }
 
 /**
- * MixedInvoiceOCR返回参数结构体
+ * ChatMultimodalOCR返回参数结构体
  */
-export interface MixedInvoiceOCRResponse {
+export interface ChatMultimodalOCRResponse {
   /**
-   * 混贴票据识别结果，具体内容请点击左侧链接。
+   * <p>响应生成时间，Unix 秒级时间戳。</p>
    */
-  MixedInvoiceItems?: Array<MixedInvoiceItem>
+  Created?: number
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>响应 ID，与 RequestId 一致。</p>
+   */
+  Id?: string
+  /**
+   * <p>实际使用的模型名称。</p>
+   */
+  Model?: string
+  /**
+   * <p>推理结果列表。当前固定返回 1 条。</p>
+   */
+  Choices?: Array<Choice>
+  /**
+   * <p>Token 使用统计，用于计费对账。</p>
+   */
+  Usage?: Usage
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。本接口为流式响应接口，当请求成功时，RequestId 会被放在 HTTP 响应的 Header "X-TC-RequestId" 中。
    */
   RequestId?: string
 }
@@ -3777,6 +3859,24 @@ export interface MultimodalDocParseResponse {
 }
 
 /**
+ * 单条推理结果
+ */
+export interface Choice {
+  /**
+   * <p>结果序号，从 0 开始。</p>
+   */
+  Index?: number
+  /**
+   * <p>结束原因，正常完成时为 stop。</p>
+   */
+  FinishReason?: string
+  /**
+   * <p>完整结果消息，同步模式返回。Content 字段为 OCRContent 的 JSON 字符串，客户端需要再做一次 JSON 反序列化。</p>
+   */
+  Message?: ChoiceMessage
+}
+
+/**
  * ExtractDocAgent返回参数结构体
  */
 export interface ExtractDocAgentResponse {
@@ -3836,48 +3936,13 @@ export interface OCRResult {
 }
 
 /**
- * VehicleLicenseOCR返回参数结构体
+ * MixedInvoiceOCR返回参数结构体
  */
-export interface VehicleLicenseOCRResponse {
+export interface MixedInvoiceOCRResponse {
   /**
-   * 行驶证主页正面的识别结果，CardSide 为 FRONT。
-注意：此字段可能返回 null，表示取不到有效值。
+   * 混贴票据识别结果，具体内容请点击左侧链接。
    */
-  FrontInfo?: TextVehicleFront
-  /**
-   * 行驶证副页正面的识别结果，CardSide 为 BACK。
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  BackInfo?: TextVehicleBack
-  /**
-   * Code 告警码列表和释义：
--9102  复印件告警
--9103  翻拍件告警
--9104  反光告警
--9105  模糊告警
--9106  边框不完整告警
-注：告警码可以同时存在多个
-   */
-  RecognizeWarnCode?: Array<number | bigint>
-  /**
-   * 告警码说明：
-WARN_DRIVER_LICENSE_COPY_CARD 复印件告警
-WARN_DRIVER_LICENSE_SCREENED_CARD 翻拍件告警
-WARN_DRIVER_LICENSE_REFLECTION 反光告警
-WARN_DRIVER_LICENSE_BLUR 模糊告警
-WARN_DRIVER_LICENSE_BORDER_INCOMPLETE 边框不完整告警
-注：告警信息可以同时存在多个
-   */
-  RecognizeWarnMsg?: Array<string>
-  /**
-   * 行驶证类型 电子行驶证：Electronic 普通行驶证：Normal
-   */
-  VehicleLicenseType?: string
-  /**
-   * 拖拉机行驶证副页正面的识别结果，CardSide 为 BACK。
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  TractorBackInfo?: TextTractorVehicleBack
+  MixedInvoiceItems?: Array<MixedInvoiceItem>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -5794,6 +5859,10 @@ export interface GenerateVLEmbeddingResponse {
    */
   TotalTokens?: number
   /**
+   * <p>输入 token 用量明细，按输入模态拆分，某模态无输入时对应字段为 0。</p>
+   */
+  InputTokensDetails?: InputTokensDetailsObject
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -6935,6 +7004,24 @@ export interface DetectedWords {
 }
 
 /**
+ * RecognizeGeneralInvoice返回参数结构体
+ */
+export interface RecognizeGeneralInvoiceResponse {
+  /**
+   * 混贴票据识别结果，具体内容请点击左侧链接。
+   */
+  MixedInvoiceItems?: Array<InvoiceItem>
+  /**
+   * PDF文件总页码
+   */
+  TotalPDFCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 身份证信息返回
  */
 export interface IDCardInfo {
@@ -7321,21 +7408,17 @@ export interface CarInvoiceInfo {
 }
 
 /**
- * RecognizeGeneralInvoice返回参数结构体
+ * 推理结果消息
  */
-export interface RecognizeGeneralInvoiceResponse {
+export interface ChoiceMessage {
   /**
-   * 混贴票据识别结果，具体内容请点击左侧链接。
+   * <p>固定为 assistant。</p>
    */
-  MixedInvoiceItems?: Array<InvoiceItem>
+  Role?: string
   /**
-   * PDF文件总页码
+   * <p>OCRContent 的 JSON 字符串。顶层字段 type 为 general / structured / parsing / deepthink 之一，对应填充 lines / fields / document / answer 字段。详见响应参数示例。</p>
    */
-  TotalPDFCount?: number
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
+  Content?: string
 }
 
 /**
@@ -7560,6 +7643,67 @@ export interface GenerateTextEmbeddingRequest {
    * <p>自定义任务指令词，用于指定向量化任务。最大 2000 字符。不传时按 TextType 使用系统默认指令词。</p>
    */
   Instruction?: string
+}
+
+/**
+ * SubmitQuestionMarkAgentJob请求参数结构体
+ */
+export interface SubmitQuestionMarkAgentJobRequest {
+  /**
+   * <p>图片/PDF的 Base64 值。要求Base64不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。</p>
+   */
+  ImageBase64?: string
+  /**
+   * <p>图片/PDF的 Url 地址。要求图片经Base64编码后不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。</p>
+   */
+  ImageUrl?: string
+  /**
+   * <p>不传则默认识别整个PDF，如果识别单页则输入指定页码</p>
+   */
+  PdfPageNumber?: number
+  /**
+   * <p>表示整张试卷批改需要先切题，默认为false</p>
+   * @deprecated
+   */
+  BoolSingleQuestion?: boolean
+  /**
+   * <p>默认false 表示关闭深度思考  true 表示打开深度思考，更深层次推理分析，速度更慢</p>
+   * @deprecated
+   */
+  EnableDeepThink?: boolean
+  /**
+   * <p>题目信息输出配置（默认快速模式只输出题目外层题目边框坐标、批改答案、手写答案坐标、答案分析、正确答案）</p><p>当key为QuickGradingEnabled value为false表示关闭快速模式（速度会变慢），新增输出手写作答、题干、插图坐标、知识点<br>当key为StepCorrection value为true表示启用步骤级批改（速度会变慢）；</p><p><em>备注：可通过ModelType切换模型体验不同模型的<strong>快速模式</strong>，速度都是8s左右，效果各有优劣</em></p>
+   */
+  QuestionConfigMap?: string
+  /**
+   * <p>【废弃字段】</p>
+   * @deprecated
+   */
+  ReferenceAnswer?: string
+  /**
+   * <p>批量base64图片入口，每个base64参考单独ImageBase64参数规则。</p><ol><li>当AssistMarkType为2时，用于提供题目相关的辅助批改图片信息.ImageBase64List.N/ImageUrlList.N来输入含正确解析试卷，最多1张</li><li>当AssistMarkType为0时，ImageBase64List.N/ImageUrlList.N图片会执行多图同时批改逻辑（解决单题跨页场景）</li></ol>
+   */
+  ImageBase64List?: Array<string>
+  /**
+   * <p>批量ImageUrl图片入口，每个ImageUrl参考单独ImageUrl参数规则。</p><ol><li>当AssistMarkType为2时，用于提供题目相关的辅助批改图片信息.ImageBase64List.N/ImageUrlList.N 来输入含正确解析试卷，最多1张</li><li>当AssistMarkType为1时，ImageBase64List.N/ImageUrlList.N图片会执行多图同时批改逻辑（解决单题跨页场景）</li></ol>
+   */
+  ImageUrlList?: Array<string>
+  /**
+   * <p>辅助批改类型，默认0</p><p>枚举值：</p><ul><li>0： 无辅助批改，直接模型批改</li><li>1： 单题文本辅助批改，配合AnswerAssistMap使用</li><li>2： 整页辅助批改，待批改试卷使用ImageUrl/ImageBase64，答案部分使用ImageBase64List.N/ImageUrlList.N</li></ul>
+   */
+  AssistMarkType?: number
+  /**
+   * <p>单题辅助批改文本内容列表，当AssistMarkType为1时生效，用于提供题目相关的辅助文本信息。</p><ol><li>当key为ReferenceAnswer，value可以输入单题的辅助答案文本。</li><li>当key为QuestionAuxStem，value可以输入单题的辅助题干。</li></ol>
+   */
+  AnswerAssistMap?: string
+  /**
+   * <p>是否开启切边、弯曲矫正、方向矫正，开启则批改之前先做图片前处理，图片url地址返回在查询接口的QuestionInfo-&gt; ReturnImageUrl中,默认为false不开启</p>
+   */
+  EnableImageCrop?: boolean
+  /**
+   * <p>批改模型选择，默认：yuanbao_correction_model</p><p>枚举值：</p><ul><li>yuanbao_correction_model： 快速批改模型平均耗时8s。针对单题跨栏、多栏（≥2栏）排版及子题数超过 30 道的复杂算式场景，耗时约为快速批改模式的 2 倍+。</li><li>youtu_correction_model： 深度批改模型平均耗时12-30s。全场景支持，<strong>精度更高，并且支持题目级置信度返回</strong>。</li></ul>
+   */
+  ModelType?: string
 }
 
 /**
@@ -8277,21 +8421,133 @@ export interface DescribeExtractDocAgentJobRequest {
 }
 
 /**
- * ElectronicTollSummaryItem
+ * 机票行程单
  */
-export interface ElectronicTollSummaryItem {
+export interface AirTransport {
   /**
-   * 票面key值
+   * 发票名称
    */
-  Name?: string
+  Title?: string
   /**
-   * 票面value值
+   * 电子客票号码
    */
-  Value?: string
+  Number?: string
   /**
-   * 字段所在行，下标从0开始，非行字段或未能识别行号的返回-1
+   * 校验码
    */
-  Row?: number
+  CheckCode?: string
+  /**
+   * 印刷序号
+   */
+  SerialNumber?: string
+  /**
+   * 开票日期
+   */
+  Date?: string
+  /**
+   * 销售单位代号
+   */
+  AgentCode?: string
+  /**
+   * 销售单位代号第一行
+   */
+  AgentCodeFirst?: string
+  /**
+   * 销售单位代号第二行
+   */
+  AgentCodeSecond?: string
+  /**
+   * 姓名
+   */
+  UserName?: string
+  /**
+   * 身份证号
+   */
+  UserID?: string
+  /**
+   * 填开单位
+   */
+  Issuer?: string
+  /**
+   * 票价
+   */
+  Fare?: string
+  /**
+   * 合计税额
+   */
+  Tax?: string
+  /**
+   * 燃油附加费
+   */
+  FuelSurcharge?: string
+  /**
+   * 民航发展基金
+   */
+  AirDevelopmentFund?: string
+  /**
+   * 保险费
+   */
+  Insurance?: string
+  /**
+   * 合计金额（小写）
+   */
+  Total?: string
+  /**
+   * 发票消费类型
+   */
+  Kind?: string
+  /**
+   * 国内国际标签
+   */
+  DomesticInternationalTag?: string
+  /**
+   * 客票生效日期
+   */
+  DateStart?: string
+  /**
+   * 有效截止日期
+   */
+  DateEnd?: string
+  /**
+   * 签注
+   */
+  Endorsement?: string
+  /**
+   * 是否存在二维码（1：有，0：无）
+   */
+  QRCodeMark?: number
+  /**
+   * 条目
+   */
+  FlightItems?: Array<FlightItem>
+  /**
+   * 提示信息
+   */
+  PromptInformation?: string
+  /**
+   * 统一社会信用代码/纳税人识别号
+   */
+  BuyerTaxID?: string
+  /**
+   * 购买方名称
+   */
+  Buyer?: string
+  /**
+   * 发票号码
+   */
+  ReceiptNumber?: string
+  /**
+   * 开票状态
+   */
+  InvoiceStatus?: string
+  /**
+   * 增值税税率
+   */
+  TaxRate?: string
+  /**
+   * 增值税税额
+   */
+  TaxAmount?: string
 }
 
 /**
@@ -9305,6 +9561,26 @@ export interface SaleInventory {
 }
 
 /**
+ * 多模态消息元素
+ */
+export interface MessageContent {
+  /**
+   * <p>元素类型，支持：text、image_url。</p>
+   */
+  Type?: string
+  /**
+   * <p>文本内容，当 Type=text 时必填。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Text?: string
+  /**
+   * <p>图片引用，当 Type=image_url 时必填。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ImageUrl?: MessageImageUrl
+}
+
+/**
  * 红字发票信息
  */
 export interface RedLetterInvoiceItem {
@@ -10084,50 +10360,21 @@ export interface GetOCRResultRequest {
 }
 
 /**
- * 单元格数据
+ * 用于统计token数
  */
-export interface TableCell {
+export interface InputTokensDetailsObject {
   /**
-   * 单元格左上角的列索引
+   * <p>文本输入消耗的 token 数。</p>
    */
-  ColTl?: number
+  TextTokens?: number
   /**
-   * 单元格左上角的行索引
+   * <p>图片输入消耗的 token 数。</p>
    */
-  RowTl?: number
+  ImageTokens?: number
   /**
-   * 单元格右下角的列索引
+   * <p>视频输入消耗的 token 数。</p>
    */
-  ColBr?: number
-  /**
-   * 单元格右下角的行索引
-   */
-  RowBr?: number
-  /**
-   * 单元格内识别出的字符串文本，若文本存在多行，以换行符"\n"隔开
-   */
-  Text?: string
-  /**
-   * 单元格类型
-   */
-  Type?: string
-  /**
-   * 单元格置信度
-   */
-  Confidence?: number
-  /**
-   * 单元格在图像中的四点坐标
-   */
-  Polygon?: Array<Coord>
-  /**
-   * 此字段为扩展字段
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  AdvancedInfo?: string
-  /**
-   * 单元格文本属性
-   */
-  Contents?: Array<CellContent>
+  VideoTokens?: number
 }
 
 /**
@@ -10500,133 +10747,21 @@ export interface SubmitQuestionSplitJobResponse {
 }
 
 /**
- * 机票行程单
+ * ElectronicTollSummaryItem
  */
-export interface AirTransport {
+export interface ElectronicTollSummaryItem {
   /**
-   * 发票名称
+   * 票面key值
    */
-  Title?: string
+  Name?: string
   /**
-   * 电子客票号码
+   * 票面value值
    */
-  Number?: string
+  Value?: string
   /**
-   * 校验码
+   * 字段所在行，下标从0开始，非行字段或未能识别行号的返回-1
    */
-  CheckCode?: string
-  /**
-   * 印刷序号
-   */
-  SerialNumber?: string
-  /**
-   * 开票日期
-   */
-  Date?: string
-  /**
-   * 销售单位代号
-   */
-  AgentCode?: string
-  /**
-   * 销售单位代号第一行
-   */
-  AgentCodeFirst?: string
-  /**
-   * 销售单位代号第二行
-   */
-  AgentCodeSecond?: string
-  /**
-   * 姓名
-   */
-  UserName?: string
-  /**
-   * 身份证号
-   */
-  UserID?: string
-  /**
-   * 填开单位
-   */
-  Issuer?: string
-  /**
-   * 票价
-   */
-  Fare?: string
-  /**
-   * 合计税额
-   */
-  Tax?: string
-  /**
-   * 燃油附加费
-   */
-  FuelSurcharge?: string
-  /**
-   * 民航发展基金
-   */
-  AirDevelopmentFund?: string
-  /**
-   * 保险费
-   */
-  Insurance?: string
-  /**
-   * 合计金额（小写）
-   */
-  Total?: string
-  /**
-   * 发票消费类型
-   */
-  Kind?: string
-  /**
-   * 国内国际标签
-   */
-  DomesticInternationalTag?: string
-  /**
-   * 客票生效日期
-   */
-  DateStart?: string
-  /**
-   * 有效截止日期
-   */
-  DateEnd?: string
-  /**
-   * 签注
-   */
-  Endorsement?: string
-  /**
-   * 是否存在二维码（1：有，0：无）
-   */
-  QRCodeMark?: number
-  /**
-   * 条目
-   */
-  FlightItems?: Array<FlightItem>
-  /**
-   * 提示信息
-   */
-  PromptInformation?: string
-  /**
-   * 统一社会信用代码/纳税人识别号
-   */
-  BuyerTaxID?: string
-  /**
-   * 购买方名称
-   */
-  Buyer?: string
-  /**
-   * 发票号码
-   */
-  ReceiptNumber?: string
-  /**
-   * 开票状态
-   */
-  InvoiceStatus?: string
-  /**
-   * 增值税税率
-   */
-  TaxRate?: string
-  /**
-   * 增值税税额
-   */
-  TaxAmount?: string
+  Row?: number
 }
 
 /**
@@ -11114,6 +11249,63 @@ export interface IDCardResult {
 }
 
 /**
+ * 单元格数据
+ */
+export interface TableCell {
+  /**
+   * 单元格左上角的列索引
+   */
+  ColTl?: number
+  /**
+   * 单元格左上角的行索引
+   */
+  RowTl?: number
+  /**
+   * 单元格右下角的列索引
+   */
+  ColBr?: number
+  /**
+   * 单元格右下角的行索引
+   */
+  RowBr?: number
+  /**
+   * 单元格内识别出的字符串文本，若文本存在多行，以换行符"\n"隔开
+   */
+  Text?: string
+  /**
+   * 单元格类型
+   */
+  Type?: string
+  /**
+   * 单元格置信度
+   */
+  Confidence?: number
+  /**
+   * 单元格在图像中的四点坐标
+   */
+  Polygon?: Array<Coord>
+  /**
+   * 此字段为扩展字段
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AdvancedInfo?: string
+  /**
+   * 单元格文本属性
+   */
+  Contents?: Array<CellContent>
+}
+
+/**
+ * 图片引用
+ */
+export interface MessageImageUrl {
+  /**
+   * <p>图片 URL 或 Base64 Data URI。</p><p>- HTTP(S) URL：如 https://host/path/image.jpg，不允许内网地址；</p><p>- Base64 Data URI：如 data:image/png;base64,iVBORw0KGgo...；</p><p>- 支持格式：PNG、JPG、JPEG、BMP、WEBP、TIFF；</p><p>- 文件大小：≤ 10 MB；</p><p>- 单边分辨率：20 ~ 10000 px；</p><p>- 单次请求图片数：≤ 1 张。</p>
+   */
+  Url?: string
+}
+
+/**
  * 全部车牌信息
  */
 export interface LicensePlateInfo {
@@ -11447,6 +11639,26 @@ export interface VatRollItem {
    * 金额
    */
   Total?: string
+}
+
+/**
+ * 对话消息
+ */
+export interface Message {
+  /**
+   * <p>角色，支持：system、user、assistant。</p><p>- system：系统提示词；</p><p>- user：用户提示词+图片输入；</p><p>- assistant：预留给未来多轮对话，当前请求中会被忽略。</p>
+   */
+  Role?: string
+  /**
+   * <p>纯文本内容。与 Contents 二选一；若同时传递，Contents 优先。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Content?: string
+  /**
+   * <p>多模态内容数组，支持文本+图片组合。与 Content 二选一；若同时传递，Contents 优先。推荐使用。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Contents?: Array<MessageContent>
 }
 
 /**
@@ -11951,64 +12163,30 @@ export interface BankCardOCRResponse {
 }
 
 /**
- * SubmitQuestionMarkAgentJob请求参数结构体
+ * 印章信息
  */
-export interface SubmitQuestionMarkAgentJobRequest {
+export interface SealInfo {
   /**
-   * <p>图片/PDF的 Base64 值。要求Base64不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。</p>
+   * 印章主体内容
    */
-  ImageBase64?: string
+  SealBody: string
   /**
-   * <p>图片/PDF的 Url 地址。要求图片经Base64编码后不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。</p>
+   * 印章坐标
    */
-  ImageUrl?: string
+  Location: Rect
   /**
-   * <p>不传则默认识别整个PDF，如果识别单页则输入指定页码</p>
+   * 印章其它文本内容
    */
-  PdfPageNumber?: number
+  OtherTexts: Array<string>
   /**
-   * <p>表示整张试卷批改需要先切题，默认为false</p>
-   * @deprecated
+   * 印章类型，表示为:
+圆形印章：0
+椭圆形印章：1
+方形印章：2
+菱形印章：3
+三角形印章：4
    */
-  BoolSingleQuestion?: boolean
-  /**
-   * <p>默认false 表示关闭深度思考  true 表示打开深度思考，更深层次推理分析，速度更慢</p>
-   * @deprecated
-   */
-  EnableDeepThink?: boolean
-  /**
-   * <p>题目信息输出配置（默认快速模式只输出题目外层题目边框坐标、批改答案、手写答案坐标、答案分析、正确答案）</p><p>当key为QuickGradingEnabled value为false表示关闭快速模式（速度会变慢），新增输出手写作答、题干、插图坐标、知识点<br>当key为StepCorrection value为true表示启用步骤级批改（速度会变慢）；</p><p><em>备注：可通过ModelType切换模型体验不同模型的<strong>快速模式</strong>，速度都是8s左右，效果各有优劣</em></p>
-   */
-  QuestionConfigMap?: string
-  /**
-   * <p>【废弃字段】</p>
-   * @deprecated
-   */
-  ReferenceAnswer?: string
-  /**
-   * <p>批量base64图片入口，每个base64参考单独ImageBase64参数规则。</p><ol><li>当AssistMarkType为2时，用于提供题目相关的辅助批改图片信息.ImageBase64List.N/ImageUrlList.N来输入含正确解析试卷，最多1张</li><li>当AssistMarkType为0时，ImageBase64List.N/ImageUrlList.N图片会执行多图同时批改逻辑（解决单题跨页场景）</li></ol>
-   */
-  ImageBase64List?: Array<string>
-  /**
-   * <p>批量ImageUrl图片入口，每个ImageUrl参考单独ImageUrl参数规则。</p><ol><li>当AssistMarkType为2时，用于提供题目相关的辅助批改图片信息.ImageBase64List.N/ImageUrlList.N 来输入含正确解析试卷，最多1张</li><li>当AssistMarkType为1时，ImageBase64List.N/ImageUrlList.N图片会执行多图同时批改逻辑（解决单题跨页场景）</li></ol>
-   */
-  ImageUrlList?: Array<string>
-  /**
-   * <p>辅助批改类型，默认0</p><p>枚举值：</p><ul><li>0： 无辅助批改，直接模型批改</li><li>1： 单题文本辅助批改，配合AnswerAssistMap使用</li><li>2： 整页辅助批改，待批改试卷使用ImageUrl/ImageBase64，答案部分使用ImageBase64List.N/ImageUrlList.N</li></ul>
-   */
-  AssistMarkType?: number
-  /**
-   * <p>单题辅助批改文本内容列表，当AssistMarkType为1时生效，用于提供题目相关的辅助文本信息。</p><ol><li>当key为ReferenceAnswer，value可以输入单题的辅助答案文本。</li><li>当key为QuestionAuxStem，value可以输入单题的辅助题干。</li></ol>
-   */
-  AnswerAssistMap?: string
-  /**
-   * <p>是否开启切边、弯曲矫正、方向矫正，开启则批改之前先做图片前处理，图片url地址返回在查询接口的QuestionInfo-&gt; ReturnImageUrl中,默认为false不开启</p>
-   */
-  EnableImageCrop?: boolean
-  /**
-   * <p>批改模型选择，默认：yuanbao_correction_model</p><p>枚举值：</p><ul><li>yuanbao_correction_model： 快速批改模型平均耗时8s。针对单题跨栏、多栏（≥2栏）排版及子题数超过 30 道的复杂算式场景，耗时约为快速批改模式的 2 倍+。</li><li>youtu_correction_model： 深度批改模型平均耗时12-30s。全场景支持，<strong>精度更高，并且支持题目级置信度返回</strong>。</li></ul>
-   */
-  ModelType?: string
+  SealShape: string
 }
 
 /**

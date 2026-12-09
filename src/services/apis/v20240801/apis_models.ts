@@ -290,7 +290,7 @@ export interface InvokeLimitConfigDTO {
    */
   SlidingWindowMaxNum?: number
   /**
-   * 滑动窗口长度
+   * <p>滑动窗口长度</p><p>单位：秒</p><p>滑动窗口长度，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   SlidingWindowSize?: number
@@ -300,12 +300,12 @@ export interface InvokeLimitConfigDTO {
    */
   TimeWindow?: number
   /**
-   * 时间窗口长度
+   * <p>时间窗口长度</p><p>单位：秒</p><p>时间窗口长度，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TimeWindowInterval?: number
   /**
-   * 请求的超时时间
+   * <p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Timeout?: number
@@ -728,7 +728,7 @@ export interface DescribeMcpServerResponseVO {
    */
   HttpHostType?: string
   /**
-   * <p>请求的超时时间</p>
+   * <p>请求的超时时间，单位：秒</p><p>单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Timeout?: number
@@ -2010,7 +2010,7 @@ export interface CreateMcpServerRequest {
    */
   Mode: string
   /**
-   * <p>版本号：2024-11-05 2025-03-26</p>
+   * <p>版本号：2024-11-05 2025-03-26 2025-06-18 2025-11-25 2026-07-28</p>
    */
   McpVersion: string
   /**
@@ -2084,7 +2084,7 @@ export interface CreateMcpServerRequest {
    */
   HttpHostType?: string
   /**
-   * <p>请求的超时时间</p>
+   * <p>请求的超时时间</p><p>单位：秒</p>
    */
   Timeout?: number
   /**
@@ -2373,7 +2373,7 @@ export interface ModifyModelRequest {
    */
   HttpProtocolVersion?: string
   /**
-   * <p>model ID</p>
+   * <p>模型提供方给出的模型标识</p>
    */
   ModelID?: string
   /**
@@ -2397,7 +2397,7 @@ export interface HealthCheckConfigDTO {
    */
   ValidHealthCheckStatusCode?: Array<number | bigint>
   /**
-   * 请求的超时时间
+   * <p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   HealthCheckTimeout?: number
@@ -2606,29 +2606,37 @@ export interface TmsConfigDTO {
  */
 export interface AgentAppModelServiceDTO {
   /**
-   * 模型服务ID
+   * <p>模型服务ID</p>
    */
   ID?: string
   /**
-   * 是否开启流量控制
+   * <p>是否开启流量控制</p>
    * @deprecated
    */
   InvokeLimitConfigStatus?: boolean
   /**
-   * 流量控制
+   * <p>流量控制</p>
    * @deprecated
    */
   InvokeLimitConfig?: InvokeLimitConfigDTO
   /**
-   * 是否开启token控制
+   * <p>是否开启token控制</p>
    * @deprecated
    */
   TokenLimitStatus?: boolean
   /**
-   * token控制
+   * <p>token控制</p>
    * @deprecated
    */
   TokenLimitConfig?: TokenLimitConfigDTO
+  /**
+   * <p>允许访问的模型列表</p>
+   */
+  AllowedModels?: Array<string>
+  /**
+   * <p>凭据ID</p>
+   */
+  AgentCredentialID?: string
 }
 
 /**
@@ -3073,7 +3081,7 @@ export interface ServiceVO {
    */
   CustomMatch?: CustomMatch
   /**
-   * <p>请求的超时时间</p>
+   * <p>请求的超时时间，单位：秒</p><p>单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Timeout?: number

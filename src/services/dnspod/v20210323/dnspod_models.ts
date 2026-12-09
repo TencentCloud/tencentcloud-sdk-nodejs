@@ -266,11 +266,11 @@ export interface DescribeVASStatisticRequest {
  */
 export interface DeleteDomainBatchResponse {
   /**
-   * 任务 ID
+   * <p>任务 ID</p>
    */
   JobId?: number
   /**
-   * 任务详情数组
+   * <p>任务详情数组</p>
    */
   DetailList?: Array<DeleteDomainBatchDetail>
   /**
@@ -1083,7 +1083,7 @@ export interface DescribeFileInfoByJobIdRequest {
  */
 export interface DeleteDomainBatchRequest {
   /**
-   * 域名数组
+   * <p>域名数组</p>
    */
   DomainList: Array<string>
 }

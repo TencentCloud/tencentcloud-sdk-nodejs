@@ -5101,7 +5101,7 @@ export interface ResizeInstanceDisksRequest {
  */
 export interface Attribute {
   /**
-   * 实例的自定义数据。
+   * <p>实例的自定义数据。</p>
    */
   UserData?: string
 }

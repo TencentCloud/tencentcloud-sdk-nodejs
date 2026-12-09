@@ -40,6 +40,7 @@ import {
   DeleteServiceRequest,
   DeploymentConfig,
   StartInstanceResponse,
+  InquirePriceDeleteServiceRequest,
   DescribeInstanceNetworkStatusResponse,
   DescribeApplicationsResponse,
   NetworkStatus,
@@ -91,7 +92,9 @@ import {
   TerminateInstancesRequest,
   StorageInfo,
   DescribeServicesResponse,
+  InquirePriceDeleteServiceResponse,
   HiCacheInfo,
+  ServiceRefundDetail,
   Price,
   DescribeMuskPromptsRequest,
   DescribeInstancesRequest,
@@ -391,5 +394,15 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CreateInferServiceByTemplateResponse) => void
   ): Promise<CreateInferServiceByTemplateResponse> {
     return this.request("CreateInferServiceByTemplate", req, cb)
+  }
+
+  /**
+   * 销毁包年包月推理服务-退款询价。POSTPAID服务不支持询价，返回UnsupportedOperation.NotSupportInquirePrice；PREPAID已隔离/欠费服务退款为0。
+   */
+  async InquirePriceDeleteService(
+    req: InquirePriceDeleteServiceRequest,
+    cb?: (error: string, rep: InquirePriceDeleteServiceResponse) => void
+  ): Promise<InquirePriceDeleteServiceResponse> {
+    return this.request("InquirePriceDeleteService", req, cb)
   }
 }

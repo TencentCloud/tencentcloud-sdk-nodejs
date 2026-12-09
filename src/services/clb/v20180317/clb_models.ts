@@ -600,6 +600,14 @@ export interface CreateUserGroupRequest {
    * <p>标签列表，最多50个。</p>
    */
   Tags?: Array<TagInfo>
+  /**
+   * <p>Key轮转设置</p>
+   */
+  RotationConfig?: RotationConfig
+  /**
+   * <p>用户组的业务优先级，用于QoS功能。</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。未配置时，将继承实例配置的默认业务优先级。</p>
+   */
+  QoSPriority?: number
 }
 
 /**
@@ -1516,6 +1524,44 @@ export interface ModelRouterModelToDisassociate {
 }
 
 /**
+ * 自动轮换配置
+ */
+export interface RotationConfig {
+  /**
+   * <p>是否开启轮转</p>
+   */
+  Enabled?: boolean
+  /**
+   * <p>轮转间隔单位</p><p>枚举值：</p><ul><li>Week： 周</li><li>Month： 月</li></ul>
+   */
+  PeriodUnit?: string
+  /**
+   * <p>轮转间隔，Week：1、2；Month：1、2、3</p><p>取值范围：[1, 3]</p>
+   */
+  PeriodInterval?: number
+  /**
+   * <p>每周几轮转</p><p>取值范围：[1, 7]</p>
+   */
+  DayOfWeek?: number
+  /**
+   * <p>每月几号轮转</p><p>取值范围：[1, 31]</p>
+   */
+  DayOfMonth?: number
+  /**
+   * <p>轮转时间，取值：00:00～23:59</p>
+   */
+  Time?: string
+  /**
+   * <p>旧凭证过期时间，取值0～720，并且不超过一个周期</p><p>取值范围：[0, 720]</p>
+   */
+  OldKeyRetentionPeriod?: number
+  /**
+   * <p>下次轮转时间</p>
+   */
+  NextRotationTime?: string
+}
+
+/**
  * ModifyListener返回参数结构体
  */
 export interface ModifyListenerResponse {
@@ -1677,6 +1723,10 @@ export interface ModifyModelRouterAttributesRequest {
    * <p>QoS配置</p>
    */
   QoSConfig?: QoSConfig
+  /**
+   * <p>修改推理总时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+   */
+  InferenceTimeoutSeconds?: number
 }
 
 /**
@@ -3130,6 +3180,14 @@ export interface ModifyUserGroupAttributesRequest {
    * <p>用户组名称。不传则不修改；传入时长度不超过255个字符、同实例下唯一。</p>
    */
   UserGroupName?: string
+  /**
+   * <p>Key轮转设置</p>
+   */
+  RotationConfig?: RotationConfig
+  /**
+   * <p>用户组的业务优先级，用于QoS功能。</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。未配置时，将继承实例配置的默认业务优先级。</p>
+   */
+  QoSPriority?: number
 }
 
 /**
@@ -10407,6 +10465,15 @@ export interface UserGroupInfo {
    * <p>修改时间。「未分组」虚拟分组不返回此字段。</p>
    */
   ModifiedTime?: string
+  /**
+   * <p>Key轮转配置</p>
+   */
+  RotationConfig?: RotationConfig
+  /**
+   * <p>用户组配置的业务优先级。</p><p>未设置及未分组项返回 null。上述请求到达后，将沿用实例级别的默认优先级。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  QoSPriority?: number
 }
 
 /**
@@ -11538,6 +11605,10 @@ export interface CreateModelRouterRequest {
    * <p>可选的 Realtime 路由配置，提供此参数时预置 realtime 能力的路由策略。</p><p>支持 SimpleShuffle、LeastBusy、CostBasedRouting；省略配置子字段时默认 RoutingStrategy=SimpleShuffle、NumRetries=2。配置及子字段不接受 null。</p>
    */
   RealtimeConfig?: RealtimeConfig
+  /**
+   * <p>推理总时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+   */
+  InferenceTimeoutSeconds?: number
 }
 
 /**

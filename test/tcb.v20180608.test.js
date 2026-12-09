@@ -88,6 +88,16 @@ it("tcb.v20180608.CreateAIModel", async function () {
     }
 })
 
+it("tcb.v20180608.DescribeHTTPServiceRoute", async function () {
+    try {
+       const data = await client.DescribeHTTPServiceRoute({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tcb.v20180608.VerifyHTTPServiceRoute", async function () {
     try {
        const data = await client.VerifyHTTPServiceRoute({})
@@ -108,9 +118,9 @@ it("tcb.v20180608.ModifyClient", async function () {
     }
 })
 
-it("tcb.v20180608.ModifyEnvAccessControl", async function () {
+it("tcb.v20180608.ModifyAuthConfig", async function () {
     try {
-       const data = await client.ModifyEnvAccessControl({})
+       const data = await client.ModifyAuthConfig({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -248,9 +258,9 @@ it("tcb.v20180608.DescribePlatformHTTPServiceCachePurgeTask", async function () 
     }
 })
 
-it("tcb.v20180608.DescribeCreditsUsageDetail", async function () {
+it("tcb.v20180608.DestroyEnv", async function () {
     try {
-       const data = await client.DescribeCreditsUsageDetail({})
+       const data = await client.DestroyEnv({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -318,6 +328,16 @@ it("tcb.v20180608.CreateStaticStore", async function () {
     }
 })
 
+it("tcb.v20180608.CreateAuthUser", async function () {
+    try {
+       const data = await client.CreateAuthUser({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tcb.v20180608.DescribeTables", async function () {
     try {
        const data = await client.DescribeTables({})
@@ -338,9 +358,9 @@ it("tcb.v20180608.BindStorageSource", async function () {
     }
 })
 
-it("tcb.v20180608.ModifyClsTopic", async function () {
+it("tcb.v20180608.ModifyAuthEmailTemplate", async function () {
     try {
-       const data = await client.ModifyClsTopic({})
+       const data = await client.ModifyAuthEmailTemplate({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -371,6 +391,16 @@ it("tcb.v20180608.DescribeHostingDomainTask", async function () {
 it("tcb.v20180608.CreateMySQL", async function () {
     try {
        const data = await client.CreateMySQL({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tcb.v20180608.DescribeAuthUser", async function () {
+    try {
+       const data = await client.DescribeAuthUser({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -428,9 +458,9 @@ it("tcb.v20180608.DeleteAuthDomain", async function () {
     }
 })
 
-it("tcb.v20180608.DescribeHTTPServiceRoute", async function () {
+it("tcb.v20180608.DescribeEnvAccessControl", async function () {
     try {
-       const data = await client.DescribeHTTPServiceRoute({})
+       const data = await client.DescribeEnvAccessControl({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -758,6 +788,16 @@ it("tcb.v20180608.EnablePGDocumentExt", async function () {
     }
 })
 
+it("tcb.v20180608.DeleteAuthUser", async function () {
+    try {
+       const data = await client.DeleteAuthUser({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tcb.v20180608.DeleteHTTPServiceRoute", async function () {
     try {
        const data = await client.DeleteHTTPServiceRoute({})
@@ -768,9 +808,19 @@ it("tcb.v20180608.DeleteHTTPServiceRoute", async function () {
     }
 })
 
-it("tcb.v20180608.DescribeEnvAccessControl", async function () {
+it("tcb.v20180608.DescribeCustomAuthProviders", async function () {
     try {
-       const data = await client.DescribeEnvAccessControl({})
+       const data = await client.DescribeCustomAuthProviders({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tcb.v20180608.ModifyClsTopic", async function () {
+    try {
+       const data = await client.ModifyClsTopic({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -781,6 +831,16 @@ it("tcb.v20180608.DescribeEnvAccessControl", async function () {
 it("tcb.v20180608.DescribeCloudBaseRunServerVersion", async function () {
     try {
        const data = await client.DescribeCloudBaseRunServerVersion({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tcb.v20180608.CreateCustomAuthProvider", async function () {
+    try {
+       const data = await client.CreateCustomAuthProvider({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -848,6 +908,16 @@ it("tcb.v20180608.DescribeTable", async function () {
     }
 })
 
+it("tcb.v20180608.ModifyEnv", async function () {
+    try {
+       const data = await client.ModifyEnv({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tcb.v20180608.RepairPGUserMigrationHistory", async function () {
     try {
        const data = await client.RepairPGUserMigrationHistory({})
@@ -898,9 +968,9 @@ it("tcb.v20180608.DeleteTable", async function () {
     }
 })
 
-it("tcb.v20180608.DestroyEnv", async function () {
+it("tcb.v20180608.DescribeCreditsUsageDetail", async function () {
     try {
-       const data = await client.DestroyEnv({})
+       const data = await client.DescribeCreditsUsageDetail({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -928,6 +998,16 @@ it("tcb.v20180608.DestroyMySQL", async function () {
     }
 })
 
+it("tcb.v20180608.ModifyCustomAuthProvider", async function () {
+    try {
+       const data = await client.ModifyCustomAuthProvider({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tcb.v20180608.CreateHTTPServiceRoute", async function () {
     try {
        const data = await client.CreateHTTPServiceRoute({})
@@ -938,9 +1018,29 @@ it("tcb.v20180608.CreateHTTPServiceRoute", async function () {
     }
 })
 
+it("tcb.v20180608.ModifyAuthUser", async function () {
+    try {
+       const data = await client.ModifyAuthUser({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tcb.v20180608.DescribeResourcePermission", async function () {
     try {
        const data = await client.DescribeResourcePermission({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tcb.v20180608.DeleteCustomAuthProvider", async function () {
+    try {
+       const data = await client.DeleteCustomAuthProvider({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1238,6 +1338,16 @@ it("tcb.v20180608.SearchClsLog", async function () {
     }
 })
 
+it("tcb.v20180608.ModifyEnvAccessControl", async function () {
+    try {
+       const data = await client.ModifyEnvAccessControl({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tcb.v20180608.DescribeQuotaData", async function () {
     try {
        const data = await client.DescribeQuotaData({})
@@ -1258,9 +1368,9 @@ it("tcb.v20180608.ModifyUser", async function () {
     }
 })
 
-it("tcb.v20180608.ModifyEnv", async function () {
+it("tcb.v20180608.DescribeAuthUsers", async function () {
     try {
-       const data = await client.ModifyEnv({})
+       const data = await client.DescribeAuthUsers({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1281,6 +1391,16 @@ it("tcb.v20180608.DescribeCloudAppCosInfo", async function () {
 it("tcb.v20180608.DescribeEnvPlans", async function () {
     try {
        const data = await client.DescribeEnvPlans({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tcb.v20180608.DescribeAuthConfig", async function () {
+    try {
+       const data = await client.DescribeAuthConfig({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1331,6 +1451,16 @@ it("tcb.v20180608.DescribeEnvInfo", async function () {
 it("tcb.v20180608.DescribeHTTPServiceCachePurgeTask", async function () {
     try {
        const data = await client.DescribeHTTPServiceCachePurgeTask({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tcb.v20180608.DescribeCustomAuthProvider", async function () {
+    try {
+       const data = await client.DescribeCustomAuthProvider({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

@@ -30,6 +30,7 @@ import {
   HTTPServiceCacheRule,
   DescribeHTTPServiceRouteRequest,
   ClsInfo,
+  AuthConfig,
   ModifyClsTopicRequest,
   CreateHTTPServiceRouteRequest,
   CreatePlatformEnvRequest,
@@ -38,6 +39,7 @@ import {
   ModifyDatabaseACLRequest,
   DestroyStaticStoreRequest,
   OwnershipVerificationFileInfo,
+  ModifyAuthUserRequest,
   MySQLTaskStatus,
   DescribePlatformEnvUsageResponse,
   BaasPackageInfo,
@@ -45,6 +47,7 @@ import {
   GetFunctionRequest,
   ModifyPlatformEnvResponse,
   RunCommandsResponse,
+  CustomSamlProvider,
   RunSqlResponse,
   RenewEnvResponse,
   UpdateFunctionCodeRequest,
@@ -54,15 +57,18 @@ import {
   DestroyMySQLResponse,
   ModifyProviderResponse,
   CreateAIModelResponse,
+  ModifyAuthConfigRequest,
   EmailTemplateConfig,
   DeleteUsersResponse,
   DescribeLoginConfigResponse,
   DeleteApiKeyRequest,
   ModifyProviderRequest,
+  DescribeAuthConfigRequest,
   EnvInfo,
   DescribeCloudAppVersionResponse,
   DeleteTableResponse,
   PlanInfo,
+  DescribeCustomAuthProvidersRequest,
   DestroyMySQLRequest,
   SMSCloudFunctionConfig,
   ValueDetail,
@@ -77,6 +83,7 @@ import {
   PushPGUserMigrationsRequest,
   CustomLogConfig,
   DescribeApiKeyListRequest,
+  CreateCustomAuthProviderRequest,
   MgoIndexKeys,
   DescribeStaticStoreRequest,
   AssumeRoleForAllocatedEnvResponse,
@@ -85,6 +92,7 @@ import {
   ProviderRequestParametersMap,
   PreviewPGUserMigrationsRequest,
   DatabasesInfo,
+  DeleteAuthUserResponse,
   GetFunctionResponse,
   DescribeDatabaseACLRequest,
   VerifyHTTPServiceRouteResponse,
@@ -111,6 +119,7 @@ import {
   FunctionEipConfig,
   CheckTcbServiceRequest,
   DescribeManagedAIModelListResponse,
+  ModifyAuthConfigResponse,
   VPCInfo,
   DownloadFunctionRequest,
   PushPGUserMigrationsResponse,
@@ -127,6 +136,7 @@ import {
   CheckTcbServiceResponse,
   DeleteCloudAppVersionResponse,
   DescribeCloudBaseRunServerVersionRequest,
+  DescribeAuthUsersResponse,
   ModifyAIModelStatusResponse,
   ModifyEnvPlanRequest,
   HTTPServiceRuleCondition,
@@ -142,6 +152,7 @@ import {
   DescribeCurveDataResponse,
   OwnershipVerificationDnsInfo,
   GatewayVersionItem,
+  DescribeAuthUserRequest,
   DescribePGUserMigrationResponse,
   MySQLNetDetail,
   ListPGUserMigrationsRequest,
@@ -176,6 +187,7 @@ import {
   DescribeUserListResponse,
   ModifyResourcePermissionRequest,
   UpdateTableRequest,
+  DeleteAuthUserRequest,
   AddProviderResponse,
   HTTPServiceHeadersHandler,
   EnvironmentOut,
@@ -186,6 +198,8 @@ import {
   DeleteUsersRequest,
   SearchClsLogResponse,
   BuildRunner,
+  DescribeAuthConfigResponse,
+  ModifyAuthUserResponse,
   HTTPServiceCachePurgeTask,
   PreviewPGUserMigrationsResponse,
   CreateMySQLRequest,
@@ -211,10 +225,10 @@ import {
   EnvBillingInfoItem,
   CreateHTTPServiceRouteResponse,
   IndexInfo,
+  ModifyCustomAuthProviderRequest,
   ListFunctionsResponse,
-  Filter,
   CreateEnvRequest,
-  BuildSource,
+  ModifyAuthEmailTemplateResponse,
   DescribePlatformAccountCircleResponse,
   EipOutConfig,
   DescribeEnvPlansResponse,
@@ -243,10 +257,12 @@ import {
   Indexkey,
   ManagedAIModelGroup,
   UpdateFunctionConfigurationResponse,
+  UpdateAIModelRequest,
   DescribeBaasPackageListRequest,
   CloudAppLinkService,
   DescribeEnvAccessControlResponse,
   DescribeLoginConfigRequest,
+  AuthUser,
   DeleteCloudAppResponse,
   PlatFormResourceInfo,
   DescribeGatewayVersionsResponse,
@@ -266,12 +282,14 @@ import {
   MessageLocalized,
   UpdateFunctionConfigurationRequest,
   VerifyPlatformHTTPServiceRouteResponse,
+  DescribeAuthUserResponse,
   AIModelStatus,
-  UpdateAIModelRequest,
+  ModifyStorageSourceResponse,
   AccessSourceSetting,
   DailyUsageList,
   RenewEnvRequest,
   DescribeClientResponse,
+  CreateCustomAuthProviderResponse,
   UpdateAIModelResponse,
   ModifyEnvPlanResponse,
   DescribeCreditsUsageDetailResponse,
@@ -302,6 +320,7 @@ import {
   OwnershipVerificationInfo,
   HTTPServiceQPSPerClient,
   DescribeSafeRuleResponse,
+  DeleteCustomAuthProviderResponse,
   DescribeEnvAccountCircleResponse,
   MFALoginConfig,
   PurgeHTTPServiceCacheRequest,
@@ -309,6 +328,7 @@ import {
   HTTPServiceDomain,
   BuildSecret,
   RepairPGUserMigrationHistoryResponse,
+  DescribeCustomAuthProvidersResponse,
   VerifyPlatformHTTPServiceRouteRequest,
   CreateUserRequest,
   CreateApiKeyResponse,
@@ -335,18 +355,20 @@ import {
   DescribeCloudAppVersionRequest,
   DestroyPlatformEnvResponse,
   VariableValueFrom,
+  DescribeCustomAuthProviderRequest,
   FunctionPublicNetConfig,
   PrivateConfig,
   AIModelSecret,
   ModifyEnvAccessControlResponse,
   DescribeEnvLimitResponse,
+  CreateAuthUserRequest,
   DescribeTaskResultResponse,
   ReleaseEnvResponse,
   DescribeCloudBaseRunServerVersionResponse,
   ModifyClsTopicResponse,
   CreateIndex,
   DescribeMySQLClusterDetailResponse,
-  ModifyStorageSourceResponse,
+  Filter,
   CloudAppVersionItem,
   DescribeCloudAppListResponse,
   DescribeMySQLTaskStatusRequest,
@@ -358,6 +380,7 @@ import {
   PurgePlatformHTTPServiceCacheResponse,
   HTTPServiceHeaderToAdd,
   DescribeAuthDomainsResponse,
+  CustomAuthProvider,
   UpgradePGInstanceToDedicatedRequest,
   CreateHostingDomainRequest,
   BuildArtifactInfo,
@@ -365,7 +388,7 @@ import {
   SMSTemplateParams,
   DescribeCloudAppInfoRequest,
   CreateEnvResourceRequest,
-  ManagedAIModelSpec,
+  DeleteCustomAuthProviderRequest,
   DescribePlatformsResponse,
   FunctionVpcConfig,
   CreateMySQLResult,
@@ -373,17 +396,23 @@ import {
   KVPair,
   DeleteAIModelResponse,
   DescribeEnvAccountCircleRequest,
+  DescribeAuthUsersRequest,
   DescribePlatformHTTPServiceCachePurgeTaskResponse,
   HTTPServiceExtension,
+  ModifyCustomAuthProviderResponse,
   DeleteApiKeyResponse,
   ModifyClientResponse,
+  AuthIdentity,
   PlatformInfo,
   DeleteHTTPServiceRouteResponse,
+  BuildSource,
   UpdateTableResponse,
+  DescribeCustomAuthProviderResponse,
   HpaPolicy,
   UnbindStorageSourceRequest,
   ListFunctionsRequest,
   VerifyHTTPServiceRouteRequest,
+  ManagedAIModelSpec,
   MigrationSummary,
   EnablePGDocumentExtRequest,
   DeleteFunctionResponse,
@@ -406,6 +435,7 @@ import {
   PlatformMetricUsageItem,
   ExecutePGSqlRequest,
   DescribeStaticStoreResponse,
+  CreateAuthUserResponse,
   ModifyHTTPServiceRouteResponse,
   ListTablesRequest,
   DescribeHTTPServiceCachePurgeTaskResponse,
@@ -413,6 +443,7 @@ import {
   DescribePGUserMigrationRequest,
   ApiKeyToken,
   DescribePlatformHTTPServiceRouteResponse,
+  ModifyAuthEmailTemplateRequest,
   PlatformResUsageItem,
   DescribeClientRequest,
   MigrationConflict,
@@ -550,6 +581,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 本接口DescribeHTTPServiceRoute用于查询环境下HTTP访问服务路由信息。可通过Filters过滤。如果不存在不会返回错误。HTTP访问服务提供了默认域名，通过本接口可直接获取默认域名。前置需已开通 HTTP 访问服务；调用CreateHTTPServiceRoute或者ModifyHTTPServiceRoute后可使用本接口查询创建或者修改结果
+   */
+  async DescribeHTTPServiceRoute(
+    req: DescribeHTTPServiceRouteRequest,
+    cb?: (error: string, rep: DescribeHTTPServiceRouteResponse) => void
+  ): Promise<DescribeHTTPServiceRouteResponse> {
+    return this.request("DescribeHTTPServiceRoute", req, cb)
+  }
+
+  /**
      * 覆盖的校验项包括：
 1. Ownership：域名所有权（TXT/CNAME 记录）；
 2. Cert：证书与域名匹配（CertId 为空时跳过）；
@@ -586,16 +627,13 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
   }
 
   /**
-     * 云开发域名访问限制配置
-（1）影响指定环境下域名来源访问策略，包含公网与 VPC 白名单
-（2）可以通过配置 VPC 白名单指定放通特定 VPC 来源的请求
-（3）可以通过云开发控制台调用修改访问配置，修改后可通过查询接口核对生效配置
-     */
-  async ModifyEnvAccessControl(
-    req: ModifyEnvAccessControlRequest,
-    cb?: (error: string, rep: ModifyEnvAccessControlResponse) => void
-  ): Promise<ModifyEnvAccessControlResponse> {
-    return this.request("ModifyEnvAccessControl", req, cb)
+   * [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-增量修改当前环境Auth服务配置(PATCH语义，未传字段保持不变)
+   */
+  async ModifyAuthConfig(
+    req: ModifyAuthConfigRequest,
+    cb?: (error: string, rep: ModifyAuthConfigResponse) => void
+  ): Promise<ModifyAuthConfigResponse> {
+    return this.request("ModifyAuthConfig", req, cb)
   }
 
   /**
@@ -746,13 +784,22 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
   }
 
   /**
-   * 查询资源点模式下的资源点用量及原始用量明细
-   */
-  async DescribeCreditsUsageDetail(
-    req: DescribeCreditsUsageDetailRequest,
-    cb?: (error: string, rep: DescribeCreditsUsageDetailResponse) => void
-  ): Promise<DescribeCreditsUsageDetailResponse> {
-    return this.request("DescribeCreditsUsageDetail", req, cb)
+     * 本接口用于销毁云开发环境。
+云开发环境遵循腾讯云包年包月预付费产品生命周期，因此环境销毁需要分两步：
+1. 资源退费。此时会根据当前环境剩余有效期，自动退还相关费用(代金券不退)。退款后，环境进入隔离期。
+2. 环境删除。环境在进入隔离期后15天会自动删除。也可以通过本接口，指定 IsForce=true 来强制删除隔离期环境。
+
+**注意**⚠️
+  1. 环境退费后进入隔离期，则所有资源均无法访问，控制台无法操作和管理。
+  2. 环境被彻底删除后，所有数据均无法找回。请谨慎操作。
+
+可以通过接口 [tcb:DescribeBillingInfo](https://cloud.tencent.com/document/product/876/94390) 查询环境计费状态。
+     */
+  async DestroyEnv(
+    req: DestroyEnvRequest,
+    cb?: (error: string, rep: DestroyEnvResponse) => void
+  ): Promise<DestroyEnvResponse> {
+    return this.request("DestroyEnv", req, cb)
   }
 
   /**
@@ -818,6 +865,16 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
   }
 
   /**
+   * [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-创建认证用户
+   */
+  async CreateAuthUser(
+    req: CreateAuthUserRequest,
+    cb?: (error: string, rep: CreateAuthUserResponse) => void
+  ): Promise<CreateAuthUserResponse> {
+    return this.request("CreateAuthUser", req, cb)
+  }
+
+  /**
    * 本接口(DescribeTables)用于查询文档型数据库所有表信息，包括表名、表中数据条数、表中数据量、索引个数及索引的大小等。
    */
   async DescribeTables(
@@ -840,13 +897,13 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
   }
 
   /**
-   * 修改日志主题
+   * [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-把指定Auth邮件模板正文置空以恢复内置默认模板
    */
-  async ModifyClsTopic(
-    req: ModifyClsTopicRequest,
-    cb?: (error: string, rep: ModifyClsTopicResponse) => void
-  ): Promise<ModifyClsTopicResponse> {
-    return this.request("ModifyClsTopic", req, cb)
+  async ModifyAuthEmailTemplate(
+    req: ModifyAuthEmailTemplateRequest,
+    cb?: (error: string, rep: ModifyAuthEmailTemplateResponse) => void
+  ): Promise<ModifyAuthEmailTemplateResponse> {
+    return this.request("ModifyAuthEmailTemplate", req, cb)
   }
 
   /**
@@ -879,6 +936,16 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
     cb?: (error: string, rep: CreateMySQLResponse) => void
   ): Promise<CreateMySQLResponse> {
     return this.request("CreateMySQL", req, cb)
+  }
+
+  /**
+   * [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询认证用户详情，返回包含Factors/Identities的完整用户对象
+   */
+  async DescribeAuthUser(
+    req: DescribeAuthUserRequest,
+    cb?: (error: string, rep: DescribeAuthUserResponse) => void
+  ): Promise<DescribeAuthUserResponse> {
+    return this.request("DescribeAuthUser", req, cb)
   }
 
   /**
@@ -946,13 +1013,15 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
   }
 
   /**
-   * 本接口DescribeHTTPServiceRoute用于查询环境下HTTP访问服务路由信息。可通过Filters过滤。如果不存在不会返回错误。HTTP访问服务提供了默认域名，通过本接口可直接获取默认域名。前置需已开通 HTTP 访问服务；调用CreateHTTPServiceRoute或者ModifyHTTPServiceRoute后可使用本接口查询创建或者修改结果
-   */
-  async DescribeHTTPServiceRoute(
-    req: DescribeHTTPServiceRouteRequest,
-    cb?: (error: string, rep: DescribeHTTPServiceRouteResponse) => void
-  ): Promise<DescribeHTTPServiceRouteResponse> {
-    return this.request("DescribeHTTPServiceRoute", req, cb)
+     * 查询云开发域名访问限制配置，返回指定环境下公网、VPC 两种来源的当前访问策略
+（1）可以通过控制台调用查询域名访问控制。响应  Current 返回各来源（PUBLIC/VPC）当前生效的配置
+（2）不产生写副作用
+     */
+  async DescribeEnvAccessControl(
+    req: DescribeEnvAccessControlRequest,
+    cb?: (error: string, rep: DescribeEnvAccessControlResponse) => void
+  ): Promise<DescribeEnvAccessControlResponse> {
+    return this.request("DescribeEnvAccessControl", req, cb)
   }
 
   /**
@@ -1327,6 +1396,16 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
   }
 
   /**
+   * [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-删除认证用户，支持批量Id及软删除
+   */
+  async DeleteAuthUser(
+    req: DeleteAuthUserRequest,
+    cb?: (error: string, rep: DeleteAuthUserResponse) => void
+  ): Promise<DeleteAuthUserResponse> {
+    return this.request("DeleteAuthUser", req, cb)
+  }
+
+  /**
    * 本接口DeleteHTTPServiceRoute用于删除HTTP访问服务域名或者路由。可批量删除多条path路由、删除域名及所有path路由，如果Paths字段为空则删除域名及所有path路由，如果Paths不为空则仅删除path路由。
    */
   async DeleteHTTPServiceRoute(
@@ -1337,15 +1416,24 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
   }
 
   /**
-     * 查询云开发域名访问限制配置，返回指定环境下公网、VPC 两种来源的当前访问策略
-（1）可以通过控制台调用查询域名访问控制。响应  Current 返回各来源（PUBLIC/VPC）当前生效的配置
-（2）不产生写副作用
+     * [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询当前环境已配置的自定义OAuth Provider，可按Type过滤。
+注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源使用AuthV3版本的[获取第三方身份源列表](https://cloud.tencent.com/document/api/876/129353)接口查询。
      */
-  async DescribeEnvAccessControl(
-    req: DescribeEnvAccessControlRequest,
-    cb?: (error: string, rep: DescribeEnvAccessControlResponse) => void
-  ): Promise<DescribeEnvAccessControlResponse> {
-    return this.request("DescribeEnvAccessControl", req, cb)
+  async DescribeCustomAuthProviders(
+    req: DescribeCustomAuthProvidersRequest,
+    cb?: (error: string, rep: DescribeCustomAuthProvidersResponse) => void
+  ): Promise<DescribeCustomAuthProvidersResponse> {
+    return this.request("DescribeCustomAuthProviders", req, cb)
+  }
+
+  /**
+   * 修改日志主题
+   */
+  async ModifyClsTopic(
+    req: ModifyClsTopicRequest,
+    cb?: (error: string, rep: ModifyClsTopicResponse) => void
+  ): Promise<ModifyClsTopicResponse> {
+    return this.request("ModifyClsTopic", req, cb)
   }
 
   /**
@@ -1356,6 +1444,17 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
     cb?: (error: string, rep: DescribeCloudBaseRunServerVersionResponse) => void
   ): Promise<DescribeCloudBaseRunServerVersionResponse> {
     return this.request("DescribeCloudBaseRunServerVersion", req, cb)
+  }
+
+  /**
+     * [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-创建自定义OAuth2/OIDC Provider(需先打开CustomOauthEnabled)。
+注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源使用AuthV3版本的[添加第三方身份源](https://cloud.tencent.com/document/api/876/129357)接口来创建。
+     */
+  async CreateCustomAuthProvider(
+    req: CreateCustomAuthProviderRequest,
+    cb?: (error: string, rep: CreateCustomAuthProviderResponse) => void
+  ): Promise<CreateCustomAuthProviderResponse> {
+    return this.request("CreateCustomAuthProvider", req, cb)
   }
 
   /**
@@ -1445,6 +1544,16 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
   }
 
   /**
+   * 更新环境信息
+   */
+  async ModifyEnv(
+    req: ModifyEnvRequest,
+    cb?: (error: string, rep: ModifyEnvResponse) => void
+  ): Promise<ModifyEnvResponse> {
+    return this.request("ModifyEnv", req, cb)
+  }
+
+  /**
    * 本接口（RepairPGUserMigrationHistory）用于受控修复 history，只修改 user_schema_migrations，不执行 SQL。
    */
   async RepairPGUserMigrationHistory(
@@ -1502,22 +1611,13 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
   }
 
   /**
-     * 本接口用于销毁云开发环境。
-云开发环境遵循腾讯云包年包月预付费产品生命周期，因此环境销毁需要分两步：
-1. 资源退费。此时会根据当前环境剩余有效期，自动退还相关费用(代金券不退)。退款后，环境进入隔离期。
-2. 环境删除。环境在进入隔离期后15天会自动删除。也可以通过本接口，指定 IsForce=true 来强制删除隔离期环境。
-
-**注意**⚠️
-  1. 环境退费后进入隔离期，则所有资源均无法访问，控制台无法操作和管理。
-  2. 环境被彻底删除后，所有数据均无法找回。请谨慎操作。
-
-可以通过接口 [tcb:DescribeBillingInfo](https://cloud.tencent.com/document/product/876/94390) 查询环境计费状态。
-     */
-  async DestroyEnv(
-    req: DestroyEnvRequest,
-    cb?: (error: string, rep: DestroyEnvResponse) => void
-  ): Promise<DestroyEnvResponse> {
-    return this.request("DestroyEnv", req, cb)
+   * 查询资源点模式下的资源点用量及原始用量明细
+   */
+  async DescribeCreditsUsageDetail(
+    req: DescribeCreditsUsageDetailRequest,
+    cb?: (error: string, rep: DescribeCreditsUsageDetailResponse) => void
+  ): Promise<DescribeCreditsUsageDetailResponse> {
+    return this.request("DescribeCreditsUsageDetail", req, cb)
   }
 
   /**
@@ -1545,6 +1645,17 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
   }
 
   /**
+     * [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-增量修改自定义OAuth Provider(PATCH语义)。
+注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源可使用AuthV3版本的[修改第三方身份源](https://cloud.tencent.com/document/api/876/129350)接口来修改。
+     */
+  async ModifyCustomAuthProvider(
+    req: ModifyCustomAuthProviderRequest,
+    cb?: (error: string, rep: ModifyCustomAuthProviderResponse) => void
+  ): Promise<ModifyCustomAuthProviderResponse> {
+    return this.request("ModifyCustomAuthProvider", req, cb)
+  }
+
+  /**
    * 本接口CreateHTTPServiceRoute用于创建HTTP访问服务路由。如果不传Domain.Routes，仅创建域名信息。首次创建域名后需要调用DescribeHTTPServiceRoute查询域名状态，如果状态是PROCESSING，需要轮询查询域名状态直到SUCCESS或者FAIL。如果状态是FAIL，可以删除后重新创建。创建成功后域名可能无法访问，原因是异步下发的路由，可通过http或者https探测路由是否下发，如果http访问返回404或者https访问握手失败，可等待一会再试，直到访问正常。此外HTTP访问服务提供了默认域名，通过DescribeHTTPServiceRoute接口可直接获取默认域名。
    */
   async CreateHTTPServiceRoute(
@@ -1552,6 +1663,16 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
     cb?: (error: string, rep: CreateHTTPServiceRouteResponse) => void
   ): Promise<CreateHTTPServiceRouteResponse> {
     return this.request("CreateHTTPServiceRoute", req, cb)
+  }
+
+  /**
+   * [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-更新认证用户，支持增量PATCH语义、封禁/解封
+   */
+  async ModifyAuthUser(
+    req: ModifyAuthUserRequest,
+    cb?: (error: string, rep: ModifyAuthUserResponse) => void
+  ): Promise<ModifyAuthUserResponse> {
+    return this.request("ModifyAuthUser", req, cb)
   }
 
   /**
@@ -1564,6 +1685,17 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
     cb?: (error: string, rep: DescribeResourcePermissionResponse) => void
   ): Promise<DescribeResourcePermissionResponse> {
     return this.request("DescribeResourcePermission", req, cb)
+  }
+
+  /**
+     * [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-删除指定自定义OAuth Provider。
+注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源使用AuthV3版本的[删除第三方身份源](https://cloud.tencent.com/document/api/876/129356)接口来删除。
+     */
+  async DeleteCustomAuthProvider(
+    req: DeleteCustomAuthProviderRequest,
+    cb?: (error: string, rep: DeleteCustomAuthProviderResponse) => void
+  ): Promise<DeleteCustomAuthProviderResponse> {
+    return this.request("DeleteCustomAuthProvider", req, cb)
   }
 
   /**
@@ -1899,6 +2031,19 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
   }
 
   /**
+     * 云开发域名访问限制配置
+（1）影响指定环境下域名来源访问策略，包含公网与 VPC 白名单
+（2）可以通过配置 VPC 白名单指定放通特定 VPC 来源的请求
+（3）可以通过云开发控制台调用修改访问配置，修改后可通过查询接口核对生效配置
+     */
+  async ModifyEnvAccessControl(
+    req: ModifyEnvAccessControlRequest,
+    cb?: (error: string, rep: ModifyEnvAccessControlResponse) => void
+  ): Promise<ModifyEnvAccessControlResponse> {
+    return this.request("ModifyEnvAccessControl", req, cb)
+  }
+
+  /**
    * 查询指定指标的配额使用量
    */
   async DescribeQuotaData(
@@ -1919,13 +2064,13 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
   }
 
   /**
-   * 更新环境信息
+   * [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-用于查询某环境下的认证用户，常出现在用户管理列表场景
    */
-  async ModifyEnv(
-    req: ModifyEnvRequest,
-    cb?: (error: string, rep: ModifyEnvResponse) => void
-  ): Promise<ModifyEnvResponse> {
-    return this.request("ModifyEnv", req, cb)
+  async DescribeAuthUsers(
+    req: DescribeAuthUsersRequest,
+    cb?: (error: string, rep: DescribeAuthUsersResponse) => void
+  ): Promise<DescribeAuthUsersResponse> {
+    return this.request("DescribeAuthUsers", req, cb)
   }
 
   /**
@@ -1946,6 +2091,16 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
     cb?: (error: string, rep: DescribeEnvPlansResponse) => void
   ): Promise<DescribeEnvPlansResponse> {
     return this.request("DescribeEnvPlans", req, cb)
+  }
+
+  /**
+   * [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询当前环境Auth服务配置(敏感字段掩码)
+   */
+  async DescribeAuthConfig(
+    req: DescribeAuthConfigRequest,
+    cb?: (error: string, rep: DescribeAuthConfigResponse) => void
+  ): Promise<DescribeAuthConfigResponse> {
+    return this.request("DescribeAuthConfig", req, cb)
   }
 
   /**
@@ -1998,5 +2153,15 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
     cb?: (error: string, rep: DescribeHTTPServiceCachePurgeTaskResponse) => void
   ): Promise<DescribeHTTPServiceCachePurgeTaskResponse> {
     return this.request("DescribeHTTPServiceCachePurgeTask", req, cb)
+  }
+
+  /**
+   * [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询指定自定义OAuth Provider详情
+   */
+  async DescribeCustomAuthProvider(
+    req: DescribeCustomAuthProviderRequest,
+    cb?: (error: string, rep: DescribeCustomAuthProviderResponse) => void
+  ): Promise<DescribeCustomAuthProviderResponse> {
+    return this.request("DescribeCustomAuthProvider", req, cb)
   }
 }
