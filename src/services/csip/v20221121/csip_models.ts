@@ -2194,6 +2194,20 @@ export interface BehaviorSummary {
 }
 
 /**
+ * ModifyLogAnalysisStoreRegion返回参数结构体
+ */
+export interface ModifyLogAnalysisStoreRegionResponse {
+  /**
+   * <p>是否清理历史数据</p>
+   */
+  CleanHistoryLog?: boolean
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateImageVirusWhitelist请求参数结构体
  */
 export interface CreateImageVirusWhitelistRequest {
@@ -3483,25 +3497,41 @@ export interface DeleteDspmIdentifyComplianceCategoryRelationRequest {
 }
 
 /**
- * DescribeUebaRule返回参数结构体
+ * CI/CD接入Token
  */
-export interface DescribeUebaRuleResponse {
+export interface CICDToken {
   /**
-   * 总数
+   * <p>ID</p>
    */
-  TotalCount?: number
+  Id?: number
   /**
-   * 策略列表
+   * <p>appid</p>
    */
-  Data?: Array<UebaRule>
+  AppId?: number
   /**
-   * 自定义策略对应的告警类别枚举
+   * <p>CI/CD名称</p>
    */
-  AlterType?: Array<FilterDataObject>
+  Name?: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>用于接入的Token</p>
    */
-  RequestId?: string
+  Token?: string
+  /**
+   * <p>扫描结果存储时长</p>
+   */
+  Period?: number
+  /**
+   * <p>已扫描文件</p>
+   */
+  FileCnt?: number
+  /**
+   * <p>最近扫描状态</p>
+   */
+  LastScanStatus?: string
+  /**
+   * <p>最近扫描时间</p>
+   */
+  LastScanTime?: string
 }
 
 /**
@@ -23470,21 +23500,13 @@ export interface DescribeLoginWhiteCombinedListRequest {
 }
 
 /**
- * DescribeVulRiskRelateComponent请求参数结构体
+ * DescribeLogAnalysisAccessConfig返回参数结构体
  */
-export interface DescribeVulRiskRelateComponentRequest {
+export interface DescribeLogAnalysisAccessConfigResponse {
   /**
-   * <p>漏洞 ID（vul_vuls.id）</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  VulID: number
-  /**
-   * <p>集团账号的成员id</p>
-   */
-  MemberId?: Array<string>
-  /**
-   * <p>筛选条件数组，多条件之间为 AND 关系<br>支持的 Filter.Name：<br>Keyword：关键字模糊搜索（对组件名称模糊匹配）<br>ClusterId：集群id（仅支持单集群id筛选）</p>
-   */
-  Filters?: Array<Filters>
+  RequestId?: string
 }
 
 /**
@@ -27702,41 +27724,25 @@ export interface CreateClusterListExportJobRequest {
 }
 
 /**
- * CI/CD接入Token
+ * DescribeUebaRule返回参数结构体
  */
-export interface CICDToken {
+export interface DescribeUebaRuleResponse {
   /**
-   * <p>ID</p>
+   * 总数
    */
-  Id?: number
+  TotalCount?: number
   /**
-   * <p>appid</p>
+   * 策略列表
    */
-  AppId?: number
+  Data?: Array<UebaRule>
   /**
-   * <p>CI/CD名称</p>
+   * 自定义策略对应的告警类别枚举
    */
-  Name?: string
+  AlterType?: Array<FilterDataObject>
   /**
-   * <p>用于接入的Token</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Token?: string
-  /**
-   * <p>扫描结果存储时长</p>
-   */
-  Period?: number
-  /**
-   * <p>已扫描文件</p>
-   */
-  FileCnt?: number
-  /**
-   * <p>最近扫描状态</p>
-   */
-  LastScanStatus?: string
-  /**
-   * <p>最近扫描时间</p>
-   */
-  LastScanTime?: string
+  RequestId?: string
 }
 
 /**
@@ -29526,6 +29532,45 @@ MONITOR：告警
 }
 
 /**
+ * 修改规则项
+ */
+export interface ModifyRuleItem {
+  /**
+   * 规则类型
+枚举值：
+dimension：维度级规则
+category：子项级规则
+severity：等级级规则
+   */
+  RuleType?: string
+  /**
+   * 维度ID
+   */
+  DimensionId?: string
+  /**
+   * 子项ID，category和severity级别必填
+   */
+  CategoryId?: string
+  /**
+   * 等级，severity级别必填
+枚举值：
+critical：严重
+high：高危
+medium：中危
+low：低危
+   */
+  Severity?: string
+  /**
+   * 扣分上限
+   */
+  MaxDeductScore?: number
+  /**
+   * 单次扣分
+   */
+  DeductPerItem?: number
+}
+
+/**
  * ModifyExposureAutoTagRule返回参数结构体
  */
 export interface ModifyExposureAutoTagRuleResponse {
@@ -30508,6 +30553,24 @@ export interface ModifyCosAuditBucketMonitorStatusResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeVulRiskRelateComponent请求参数结构体
+ */
+export interface DescribeVulRiskRelateComponentRequest {
+  /**
+   * <p>漏洞 ID（vul_vuls.id）</p>
+   */
+  VulID: number
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选条件数组，多条件之间为 AND 关系<br>支持的 Filter.Name：<br>Keyword：关键字模糊搜索（对组件名称模糊匹配）<br>ClusterId：集群id（仅支持单集群id筛选）</p>
+   */
+  Filters?: Array<Filters>
 }
 
 /**
@@ -38230,6 +38293,16 @@ export interface ModifyShareUserAKRequest {
 }
 
 /**
+ * DescribeLogAnalysisAccessConfig请求参数结构体
+ */
+export interface DescribeLogAnalysisAccessConfigRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+}
+
+/**
  * DescribeAbTestUser请求参数结构体
  */
 export interface DescribeAbTestUserRequest {
@@ -42850,42 +42923,21 @@ export interface ModifyBaselineUserWeakPasswordConfResponse {
 }
 
 /**
- * 修改规则项
+ * ModifyLogAnalysisStoreRegion请求参数结构体
  */
-export interface ModifyRuleItem {
+export interface ModifyLogAnalysisStoreRegionRequest {
   /**
-   * 规则类型
-枚举值：
-dimension：维度级规则
-category：子项级规则
-severity：等级级规则
+   * <p>存储地域</p>
    */
-  RuleType?: string
+  StoreRegion: string
   /**
-   * 维度ID
+   * <p>是否清理历史数据</p>
    */
-  DimensionId?: string
+  CleanHistoryLog: boolean
   /**
-   * 子项ID，category和severity级别必填
+   * <p>集团账号的成员id</p>
    */
-  CategoryId?: string
-  /**
-   * 等级，severity级别必填
-枚举值：
-critical：严重
-high：高危
-medium：中危
-low：低危
-   */
-  Severity?: string
-  /**
-   * 扣分上限
-   */
-  MaxDeductScore?: number
-  /**
-   * 单次扣分
-   */
-  DeductPerItem?: number
+  MemberId?: Array<string>
 }
 
 /**

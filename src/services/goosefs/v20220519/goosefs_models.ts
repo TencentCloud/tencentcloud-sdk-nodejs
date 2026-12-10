@@ -569,6 +569,40 @@ export interface DescribeFileSystemsRequest {
 }
 
 /**
+ * ListLoadTasks请求参数结构体
+ */
+export interface ListLoadTasksRequest {
+  /**
+   * 集群 ID
+   */
+  ClusterId: string
+  /**
+   * 偏移量
+   */
+  Offset: number
+  /**
+   * 偏移量
+   */
+  Limit: number
+  /**
+   * 任务创建起始时间戳，默认为3天前：当前时间戳-86400*3
+   */
+  StartTimestamp?: number
+  /**
+   * 任务变更时间戳
+   */
+  EndTimestamp?: number
+  /**
+   * 筛选任务状态，枚举Waiting,Running,Canceled,Completed。默认返回所有任务
+   */
+  State?: string
+  /**
+   * 筛选优先级任务，默认返回所有任务
+   */
+  Priority?: number
+}
+
+/**
  * CreateDataRepositoryTask返回参数结构体
  */
 export interface CreateDataRepositoryTaskResponse {
@@ -1218,6 +1252,24 @@ export interface DescribeFilesetGeneralConfigResponse {
 }
 
 /**
+ * ListClusters返回参数结构体
+ */
+export interface ListClustersResponse {
+  /**
+   * 总共的文件系统数量
+   */
+  TotalCount?: number
+  /**
+   * 集群基本字段列表
+   */
+  ClusterInfoList?: Array<ClusterInfo>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateFileset返回参数结构体
  */
 export interface CreateFilesetResponse {
@@ -1298,37 +1350,17 @@ export interface BatchAddClientNodesRequest {
 }
 
 /**
- * ListLoadTasks请求参数结构体
+ * ListClusters请求参数结构体
  */
-export interface ListLoadTasksRequest {
-  /**
-   * 集群 ID
-   */
-  ClusterId: string
+export interface ListClustersRequest {
   /**
    * 偏移量
    */
   Offset: number
   /**
-   * 偏移量
+   * 每页的数量
    */
   Limit: number
-  /**
-   * 任务创建起始时间戳，默认为3天前：当前时间戳-86400*3
-   */
-  StartTimestamp?: number
-  /**
-   * 任务变更时间戳
-   */
-  EndTimestamp?: number
-  /**
-   * 筛选任务状态，枚举Waiting,Running,Canceled,Completed。默认返回所有任务
-   */
-  State?: string
-  /**
-   * 筛选优先级任务，默认返回所有任务
-   */
-  Priority?: number
 }
 
 /**
@@ -2338,6 +2370,80 @@ export interface UpdateFilesetGeneralConfigRequest {
    * 配额对root用户生效
    */
   EnforceQuotaOnRoot?: string
+}
+
+/**
+ * 集群基本字段
+ */
+export interface ClusterInfo {
+  /**
+   * <p>集群ID</p>
+   */
+  ClusterId?: string
+  /**
+   * <p>集群名</p>
+   */
+  Name?: string
+  /**
+   * <p>子网所在的可用区</p>
+   */
+  Zone?: string
+  /**
+   * <p>集群类型, 可填goosefs</p>
+   */
+  Type?: string
+  /**
+   * <p>集群状态 ACTIVE(运行中), CREATING(创建中), DESTROYING(销毁中), FAIL(创建失败),Expanding(扩容中)</p>
+   */
+  Status?: string
+  /**
+   * <p>vpc ID</p>
+   */
+  VpcId?: string
+  /**
+   * <p>子网ID</p>
+   */
+  SubnetId?: string
+  /**
+   * <p>创建时间</p>
+   */
+  CreateTime?: string
+  /**
+   * <p>更新属性时间</p>
+   */
+  ModifyTime?: string
+  /**
+   * <p>Tag数组</p>
+   */
+  Tag?: Array<Tag>
+  /**
+   * <p>集群版本号</p>
+   */
+  SoftVersion?: string
+  /**
+   * <p>集群部署模式</p>
+   */
+  ClusterDeployType?: string
+  /**
+   * <p>集群容量，master 托管模式时=纳管 worker 容量</p>
+   */
+  DataCapacity?: number
+  /**
+   * <p>master 节点数量</p>
+   */
+  MasterNodeCount?: number
+  /**
+   * <p>worker 节点数量</p>
+   */
+  WorkerNodeCount?: number
+  /**
+   * <p>client 节点数</p>
+   */
+  ClientNodeCount?: number
+  /**
+   * <p>拥有者Uin</p>
+   */
+  OwnerUin?: number
 }
 
 /**

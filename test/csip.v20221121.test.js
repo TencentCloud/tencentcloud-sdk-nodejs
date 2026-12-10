@@ -5298,6 +5298,16 @@ it("csip.v20221121.CreateCFGRisksExportJob", async function () {
     }
 })
 
+it("csip.v20221121.DescribeLogAnalysisAccessConfig", async function () {
+    try {
+       const data = await client.DescribeLogAnalysisAccessConfig({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("csip.v20221121.ModifySandboxDLPRuleStatus", async function () {
     try {
        const data = await client.ModifySandboxDLPRuleStatus({})
@@ -5941,6 +5951,16 @@ it("csip.v20221121.DeleteLoginWhiteCustomEDR", async function () {
 it("csip.v20221121.DescribeCWPTaskDuration", async function () {
     try {
        const data = await client.DescribeCWPTaskDuration({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("csip.v20221121.ModifyLogAnalysisStoreRegion", async function () {
+    try {
+       const data = await client.ModifyLogAnalysisStoreRegion({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

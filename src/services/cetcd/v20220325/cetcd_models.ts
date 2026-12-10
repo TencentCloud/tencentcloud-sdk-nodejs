@@ -602,6 +602,20 @@ lifeState：
 }
 
 /**
+ * 腾讯云标签
+ */
+export interface Tag {
+  /**
+   * 标签键
+   */
+  Key: string
+  /**
+   * 标签值
+   */
+  Value: string
+}
+
+/**
  * EnableEtcdInstanceDeletionProtection返回参数结构体
  */
 export interface EnableEtcdInstanceDeletionProtectionResponse {
@@ -665,7 +679,7 @@ export interface Filter {
  */
 export interface CreateEtcdInstanceResponse {
   /**
-   * 创建etcd实例的Id
+   * <p>创建etcd实例的Id</p>
    */
   InstanceId?: string
   /**
@@ -829,53 +843,71 @@ export type DescribeEtcdQuotaRequest = null
  */
 export interface CreateEtcdInstanceRequest {
   /**
-   * etcd实例名称
+   * <p>etcd实例名称</p>
    */
   Name: string
   /**
-   * etcd所属vpc
+   * <p>etcd所属vpc</p>
    */
   VpcId: string
   /**
-   * etcd对外提供访问ip地址所在子网
+   * <p>etcd对外提供访问ip地址所在子网</p>
    */
   ServiceSubnetId: string
   /**
-   * etcd部署子网
+   * <p>etcd部署子网</p>
    */
   SubnetIds: Array<string>
   /**
-   * etcd版本
+   * <p>etcd版本</p>
    */
   EtcdVersion: string
   /**
-   * etcd节点个数，可选范围: 1, 3, 5, 7, 9
+   * <p>etcd节点个数，可选范围: 1, 3, 5</p>
    */
   Size: number
   /**
-   * etcd集群描述信息
+   * <p>etcd集群描述信息</p>
    */
   Description?: string
   /**
-   * 高级设置
+   * <p>节点cpu</p>
+   */
+  Cpu?: number
+  /**
+   * <p>节点内存</p>
+   */
+  Mem?: number
+  /**
+   * <p>节点存储类型</p>
+   */
+  StorageType?: string
+  /**
+   * <p>高级设置</p>
    */
   AdvancedSettings?: EtcdAdvancedSettings
   /**
-   * 付费类型：
-PREPAID 预付费
-POSTPAID_BY_HOUR 后付费按小时付费
+   * <p>实例绑定安全组列表</p>
+   */
+  SecurityGroupIds?: Array<string>
+  /**
+   * <p>腾讯云标签</p>
+   */
+  Tags?: Array<Tag>
+  /**
+   * <p>付费类型：<br>PREPAID 预付费<br>POSTPAID_BY_HOUR 后付费按小时付费</p>
    */
   ChargeType?: string
   /**
-   * 预付费相关配置
+   * <p>预付费相关配置</p>
    */
   ChargePrepaid?: ChargePrepaidConfig
   /**
-   * 存储大小GB
+   * <p>存储大小GB</p>
    */
   DiskSize?: number
   /**
-   * 删除保护，true 删除保护开启；false删除保护关闭
+   * <p>删除保护，true 删除保护开启；false删除保护关闭</p>
    */
   DeletionProtection?: boolean
 }

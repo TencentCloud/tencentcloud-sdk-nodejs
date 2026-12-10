@@ -48,15 +48,15 @@ export interface EnableWhiteBoxKeyRequest {
  */
 export interface AsymmetricRsaDecryptRequest {
   /**
-   * CMK的唯一标识
+   * <p>CMK的唯一标识</p>
    */
   KeyId: string
   /**
-   * 使用PublicKey加密的密文，Base64编码
+   * <p>使用PublicKey加密的密文，Base64编码</p>
    */
   Ciphertext: string
   /**
-   * 在使用公钥加密时对应的算法：当前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256
+   * <p>在使用公钥加密时对应的算法：当前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256</p>
    */
   Algorithm: string
 }
@@ -122,7 +122,7 @@ export interface CreateKeyRequest {
    */
   Tags?: Array<Tag>
   /**
-   * <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。</p>
+   * <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。可通过查询 HSM 集群列表接口获取或在控制台查看</p>
    */
   HsmClusterId?: string
 }
@@ -267,11 +267,11 @@ export interface WhiteboxKeyInfo {
  */
 export interface DescribeDataKeysRequest {
   /**
-   * 查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId
+   * <p>查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId。可通过数据密钥列表接口获取或在控制台查看。</p>
    */
   DataKeyIds: Array<string>
   /**
-   * 可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。
+   * <p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p>
    */
   MemberAccount?: MemberAccount
 }
@@ -375,11 +375,11 @@ export interface DescribeWhiteBoxServiceStatusResponse {
  */
 export interface AsymmetricRsaDecryptResponse {
   /**
-   * CMK的唯一标识
+   * <p>CMK的唯一标识</p>
    */
   KeyId?: string
   /**
-   * 解密后的明文，base64编码
+   * <p>解密后的明文，base64编码</p>
    */
   Plaintext?: string
   /**
@@ -623,11 +623,11 @@ export interface ScheduleDataKeyDeletionRequest {
  */
 export interface DescribeKeysRequest {
   /**
-   * 查询CMK的ID列表，批量查询一次最多支持100个KeyId
+   * <p>查询CMK的ID列表，批量查询一次最多支持100个KeyId。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p>
    */
   KeyIds: Array<string>
   /**
-   * 可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。
+   * <p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p>
    */
   MemberAccount?: MemberAccount
 }
@@ -637,7 +637,7 @@ export interface DescribeKeysRequest {
  */
 export interface GetPublicKeyRequest {
   /**
-   * CMK的唯一标识。
+   * <p>CMK的唯一标识。</p>
    */
   KeyId: string
 }
@@ -686,7 +686,7 @@ export interface VerifyByAsymmetricKeyResponse {
  */
 export interface DescribeDataKeysResponse {
   /**
-   * 返回数据密钥属性信息列表
+   * <p>返回数据密钥属性信息列表</p>
    */
   DataKeyMetadatas?: Array<DataKeyMetadata>
   /**
@@ -710,19 +710,19 @@ export interface DescribeWhiteBoxKeyRequest {
  */
 export interface GetParametersForImportResponse {
   /**
-   * CMK的唯一标识，用于指定目标导入密钥材料的CMK。
+   * <p>CMK的唯一标识，用于指定目标导入密钥材料的CMK。</p>
    */
   KeyId?: string
   /**
-   * 导入密钥材料需要的token，用于作为 ImportKeyMaterial 的参数。
+   * <p>导入密钥材料需要的token，用于作为 ImportKeyMaterial 的参数。</p>
    */
   ImportToken?: string
   /**
-   * 用于加密密钥材料的RSA公钥，base64编码。使用PublicKey base64解码后的公钥将导入密钥进行加密后作为 ImportKeyMaterial 的参数。
+   * <p>用于加密密钥材料的RSA公钥，base64编码。使用PublicKey base64解码后的公钥将导入密钥进行加密后作为 ImportKeyMaterial 的参数。</p>
    */
   PublicKey?: string
   /**
-   * 该导出token和公钥的有效期，超过该时间后无法导入，需要重新调用GetParametersForImport获取。
+   * <p>该导出token和公钥的有效期，超过该时间后无法导入，需要重新调用GetParametersForImport获取。</p>
    */
   ParametersValidTo?: number
   /**
@@ -874,7 +874,7 @@ export interface EnableKeysRequest {
  */
 export interface EnableWhiteBoxKeysRequest {
   /**
-   * 白盒密钥的全局唯一标识符列表。注意：要确保所有提供的KeyId是格式有效的，没有重复，个数不超过50个，并且都是有效存在的。
+   * <p>白盒密钥的全局唯一标识符列表。注意：要确保所有提供的KeyId是格式有效的，没有重复，个数不超过50个，并且都是有效存在的。</p>
    */
   KeyIds: Array<string>
 }
@@ -912,7 +912,7 @@ export interface UpdateDataKeyNameResponse {
  */
 export interface DescribeKeysResponse {
   /**
-   * 返回的属性信息列表
+   * <p>返回的属性信息列表</p>
    */
   KeyMetadatas?: Array<KeyMetadata>
   /**
@@ -936,11 +936,11 @@ export interface EnableWhiteBoxKeyResponse {
  */
 export interface ListDataKeysResponse {
   /**
-   * 数据密钥Id列表数组
+   * <p>数据密钥Id列表数组</p>
    */
   DataKeys?: Array<DataKey>
   /**
-   * 数据密钥的总数量
+   * <p>数据密钥的总数量</p>
    */
   TotalCount?: number
   /**
@@ -976,11 +976,11 @@ export interface ReEncryptRequest {
  */
 export interface ListKeysResponse {
   /**
-   * CMK列表数组
+   * <p>CMK列表数组</p>
    */
   Keys?: Array<Key>
   /**
-   * CMK的总数量
+   * <p>CMK的总数量</p>
    */
   TotalCount?: number
   /**
@@ -994,11 +994,11 @@ export interface ListKeysResponse {
  */
 export interface TagFilter {
   /**
-   * 标签键
+   * <p>标签键</p>
    */
   TagKey: string
   /**
-   * 标签值
+   * <p>标签值</p>
    */
   TagValue?: Array<string>
 }
@@ -1192,32 +1192,31 @@ export interface DisableWhiteBoxKeysRequest {
  */
 export interface ImportDataKeyRequest {
   /**
-   * 数据密钥的名称
+   * <p>数据密钥的名称</p>
    */
   DataKeyName: string
   /**
-   * 如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。
+   * <p>如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。</p>
    */
   ImportKeyMaterial: string
   /**
-   * 1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。
+   * <p>1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。</p>
    */
   ImportType: number
   /**
-   * 数据密钥 的描述，最大100字节
+   * <p>数据密钥 的描述，最大100字节</p>
    */
   Description?: string
   /**
-   * 当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。
-当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。
+   * <p>当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。<br>当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。</p>
    */
   KeyId?: string
   /**
-   * KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。
+   * <p>KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。HsmClusterId可通过查询 HSM 集群列表接口获取或在控制台查看</p>
    */
   HsmClusterId?: string
   /**
-   * 标签列表
+   * <p>标签列表</p>
    */
   Tags?: Array<Tag>
 }
@@ -1263,7 +1262,7 @@ export interface ListKeyDetailRequest {
    */
   TagFilters?: Array<TagFilter>
   /**
-   * <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。</p>
+   * <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
    */
   HsmClusterId?: string
   /**
@@ -1455,7 +1454,7 @@ export interface CreateWhiteBoxKeyRequest {
  */
 export interface GetDataKeyPlaintextResponse {
   /**
-   * 若调用时未提供 EncryptionPublicKey，该字段值为 Base64 编码的明文，需进行 Base64 解码以获取明文。 若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取明文。
+   * <p>若调用时未提供 EncryptionPublicKey，该字段值为 Base64 编码的明文，需进行 Base64 解码以获取明文。 若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取明文。</p>
    */
   Plaintext?: string
   /**
@@ -1517,15 +1516,15 @@ export interface ArchiveKeyRequest {
  */
 export interface GetParametersForImportRequest {
   /**
-   * CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。
+   * <p>CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。</p>
    */
   KeyId: string
   /**
-   * 指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256
+   * <p>指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256</p>
    */
   WrappingAlgorithm: string
   /**
-   * 指定加密密钥材料的类型，目前只支持RSA_2048
+   * <p>指定加密密钥材料的类型，目前只支持RSA_2048</p>
    */
   WrappingKeySpec: string
 }
@@ -1625,15 +1624,15 @@ export interface EncryptResponse {
  */
 export interface GetDataKeyPlaintextRequest {
   /**
-   * 数据密钥的唯一标志符
+   * <p>数据密钥的唯一标志符</p>
    */
   DataKeyId: string
   /**
-   * PEM 格式公钥字符串，支持 RSA2048 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。
+   * <p>PEM 格式公钥字符串，支持 RSA2048 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
    */
   EncryptionPublicKey?: string
   /**
-   * 非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256。若为空，则默认为 SM2。
+   * <p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256。若为空，则默认为 SM2。</p>
    */
   EncryptionAlgorithm?: string
 }
@@ -1657,7 +1656,7 @@ export interface CancelKeyDeletionRequest {
  */
 export interface DeleteImportedKeyMaterialRequest {
   /**
-   * 指定需要删除密钥材料的EXTERNAL CMK。
+   * <p>指定需要删除密钥材料的EXTERNAL CMK。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p>
    */
   KeyId: string
 }
@@ -1677,19 +1676,19 @@ export interface EnableKeyResponse {
  */
 export interface ImportDataKeyResponse {
   /**
-   * CMK的全局唯一标识
+   * <p>CMK的全局唯一标识</p>
    */
   KeyId?: string
   /**
-   * DataKey的全局唯一标识  否  官网/国内&国际站展示
+   * <p>DataKey的全局唯一标识</p>
    */
   DataKeyId?: string
   /**
-   * 标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误
+   * <p>标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误</p>
    */
   TagCode?: number
   /**
-   * 标签操作的返回信息
+   * <p>标签操作的返回信息</p>
    */
   TagMsg?: string
   /**
@@ -1817,11 +1816,11 @@ export interface GetServiceStatusResponse {
  */
 export interface DeviceFingerprint {
   /**
-   * 指纹信息，由设备指纹采集工具采集获得，格式满足正则表达式：^[0-9a-f]{8}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{16}$
+   * <p>指纹信息，由设备指纹采集工具采集获得，格式满足正则表达式：^[0-9a-f]{8}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{16}$</p>
    */
   Identity: string
   /**
-   * 描述信息，如：IP，设备名称等，最大1024字节
+   * <p>描述信息，如：IP，设备名称等，最大1024字节</p>
    */
   Description?: string
 }
@@ -1877,19 +1876,19 @@ export interface AsymmetricSm2DecryptRequest {
  */
 export interface ListDataKeysRequest {
   /**
-   * 含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0
+   * <p>含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0</p>
    */
   Offset?: number
   /**
-   * 含义跟 SQL 查询的 Limit 一致，表示本次最多获取 Limit 个元素。缺省值为10，最大值为200
+   * <p>含义跟 SQL 查询的 Limit 一致，表示本次最多获取 Limit 个元素。缺省值为10，最大值为200</p>
    */
   Limit?: number
   /**
-   * 根据创建者角色筛选，默认 0 表示用户自己创建的数据密钥， 1 表示授权其它云产品自动创建的数据密钥
+   * <p>根据创建者角色筛选，默认 0 表示用户自己创建的数据密钥， 1 表示授权其它云产品自动创建的数据密钥</p>
    */
   Role?: number
   /**
-   * KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）
+   * <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
    */
   HsmClusterId?: string
 }
@@ -1937,7 +1936,7 @@ export interface ListDataKeyDetailRequest {
    */
   Origin?: string
   /**
-   * <p>KMS 高级版对应的 HSM 集群 ID。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。</p>
+   * <p>KMS 高级版对应的 HSM 集群 ID。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
    */
   HsmClusterId?: string
   /**
@@ -1991,19 +1990,19 @@ export interface RotateKeyResponse {
  */
 export interface ListKeysRequest {
   /**
-   * 含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0
+   * <p>含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0</p>
    */
   Offset?: number
   /**
-   * 含义跟 SQL 查询的 Limit 一致，表示本次获最多获取 Limit 个元素。缺省值为10，最大值为200
+   * <p>含义跟 SQL 查询的 Limit 一致，表示本次最多获取 Limit 个元素。缺省值为10，最大值为200</p>
    */
   Limit?: number
   /**
-   * 根据创建者角色筛选，默认 0 表示用户自己创建的cmk， 1 表示授权其它云产品自动创建的cmk
+   * <p>根据创建者角色筛选，默认 0 表示用户自己创建的cmk， 1 表示授权其它云产品自动创建的cmk</p>
    */
   Role?: number
   /**
-   * KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。
+   * <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
    */
   HsmClusterId?: string
 }
@@ -2013,7 +2012,7 @@ export interface ListKeysRequest {
  */
 export interface DescribeWhiteBoxDecryptKeyRequest {
   /**
-   * 白盒密钥的全局唯一标识符
+   * <p>白盒密钥的全局唯一标识符</p>
    */
   KeyId: string
 }
@@ -2596,15 +2595,15 @@ export interface GetDataKeyCiphertextBlobResponse {
  */
 export interface GetPublicKeyResponse {
   /**
-   * CMK的唯一标识。
+   * <p>CMK的唯一标识。</p>
    */
   KeyId: string
   /**
-   * 经过base64编码的公钥内容。
+   * <p>经过base64编码的公钥内容。</p>
    */
   PublicKey: string
   /**
-   * PEM格式的公钥内容。
+   * <p>PEM格式的公钥内容。</p>
    */
   PublicKeyPem: string
   /**
@@ -2646,7 +2645,7 @@ export interface PostQuantumCryptoVerifyResponse {
  */
 export interface DescribeWhiteBoxDecryptKeyResponse {
   /**
-   * 白盒解密密钥，base64编码
+   * <p>白盒解密密钥，base64编码</p>
    */
   DecryptKey?: string
   /**

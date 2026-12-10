@@ -7628,7 +7628,7 @@ GeneralBasicOcr接口返回段落信息Parag，包含ParagNo。
  */
 export interface GenerateTextEmbeddingRequest {
   /**
-   * <p>选择生成向量的模型（不同模型计费单价不同）。取值：</p><ul><li>0：text-embedding-0.6b</li><li>1：text-embedding-4b</li></ul>
+   * <p>选择生成向量的模型（不同模型计费单价不同）。取值：</p><ul><li>0：text-embedding-flash</li><li>1：text-embedding</li></ul>
    */
   Model: string
   /**
@@ -7636,7 +7636,7 @@ export interface GenerateTextEmbeddingRequest {
    */
   Inputs: Array<string>
   /**
-   * <p>文本向量化类型。取值：</p><ul><li>query：查询文本，用于检索场景的查询侧</li><li>document：文档文本，用于检索场景的文档侧</li></ul><p>默认为 document</p>
+   * <p>文本向量化类型。取值：</p><ul><li>query：查询文本，用于检索场景的查询侧</li><li>document：文档文本，用于检索场景的文档侧</li></ul><p>默认值：document</p>
    */
   TextType?: string
   /**
@@ -8691,7 +8691,7 @@ export interface Coord {
  */
 export interface GenerateVLEmbeddingRequest {
   /**
-   * <p>选择生成向量的模型。取值：</p><ul><li>0：vl-embedding-4b</li><li>1：vl-embedding-8b</li><li>2：vl-embedding-2b</li></ul>
+   * <p>选择生成向量的模型。取值：</p><ul><li>0：vl-embedding-4b</li><li>1：vl-embedding-8b</li><li>2：vl-embedding-flash</li></ul>
    */
   Model: string
   /**

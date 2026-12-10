@@ -3097,7 +3097,7 @@ false（默认值）：发送正常请求，通过检查后返回HTTP 2xx状态�
  */
 export interface DescribeLoadBalancerDetailRequest {
   /**
-   * 负载均衡实例 ID，格式为 alb- 后接 8 位字母数字。
+   * <p>负载均衡实例 ID，格式为 alb- 后接 8 位字母数字。</p>
    */
   LoadBalancerId: string
 }
@@ -3452,22 +3452,19 @@ export interface DescribeListenersRequest {
  */
 export interface ModifyLoadBalancerModificationProtectionRequest {
   /**
-   * 负载均衡实例 ID，格式为 alb- 后接 8 位字母数字。
+   * <p>负载均衡实例 ID，格式为 alb- 后接 8 位字母数字。</p>
    */
   LoadBalancerId: string
   /**
-   * 是否开启修改保护。开启后，可防止实例被意外修改或删除。\n- true：开启修改保护\n- false：关闭修改保护
+   * <p>是否开启修改保护。开启后，可防止实例被意外修改或删除。\n- true：开启修改保护\n- false：关闭修改保护</p>
    */
   ModificationProtectionEnabled: boolean
   /**
-   * 是否只预检此次请求。取值：
-- true：仅执行预检，不实际操作资源。检查参数完整性、请求格式及业务限制，通过返回 DryRunOperation，不通过返回对应错误。
-- false（默认）：执行正常请求，检查通过后直接操作资源。
+   * <p>是否只预检此次请求。取值：</p><ul><li>true：仅执行预检，不实际操作资源。检查参数完整性、请求格式及业务限制，通过返回 DryRunOperation，不通过返回对应错误。</li><li>false（默认）：执行正常请求，检查通过后直接操作资源。</li></ul>
    */
   DryRun?: boolean
   /**
-   * 开启修改保护的原因说明。
-长度为 1~255 个字符，必须是中文和无害字符串中的字符， 可包含中文、字母、数字、短划线（-）、正斜线（/）、半角句号（.）、下划线（_）。
+   * <p>开启修改保护的原因说明。<br>长度为 1~255 个字符，必须是中文和无害字符串中的字符， 可包含中文、字母、数字、短划线（-）、正斜线（/）、半角句号（.）、下划线（_）。</p>
    */
   Reason?: string
 }
@@ -3487,7 +3484,7 @@ export interface DisassociateBandwidthPackageFromLoadBalancerResponse {
  */
 export interface DescribeLoadBalancerDetailResponse {
   /**
-   * 负载均衡详细信息
+   * <p>负载均衡详细信息</p>
    */
   LoadBalancerDetail?: LoadBalancerDetail
   /**

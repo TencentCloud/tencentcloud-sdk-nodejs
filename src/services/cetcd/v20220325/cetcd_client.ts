@@ -52,6 +52,7 @@ import {
   DescribeEtcdAvailableVersionsResponse,
   DescribeEtcdCreatingProgressRequest,
   DescribeEtcdTasksRequest,
+  Tag,
   EnableEtcdInstanceDeletionProtectionResponse,
   DescribeEtcdTasksResponse,
   ModifyEtcdSnapshotPolicyResponse,

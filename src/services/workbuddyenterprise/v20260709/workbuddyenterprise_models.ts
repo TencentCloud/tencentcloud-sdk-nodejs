@@ -159,55 +159,17 @@ export interface AgentConfig {
 }
 
 /**
- * DescribeExternalAgent返回参数结构体
+ * ModifyAgentRouting请求参数结构体
  */
-export interface DescribeExternalAgentResponse {
+export interface ModifyAgentRoutingRequest {
   /**
-   * <p>外部 A2A agent ID</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * Agent 业务 ID
    */
-  A2AAgentId?: string
+  AgentId: string
   /**
-   * <p>外部 Agent 名称</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * 路由配置，覆盖式写入（与出参 AgentInfo.RoutingSet 命名对齐）
    */
-  Name?: string
-  /**
-   * <p>描述</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Description?: string
-  /**
-   * <p>外部 A2A Server URL</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Endpoint?: string
-  /**
-   * <p>绑定记录 ID（已绑定时返回）</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  BindingId?: string
-  /**
-   * <p>是否已绑定到当前 Agent</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Bound?: boolean
-  /**
-   * <p>头像地址（取自 provider card 的 iconUrl；为空时前端回落首字母头像）</p>
-   */
-  IconUrl?: string
-  /**
-   * <p>外部 agent card 声明的版本号</p>
-   */
-  A2AVersion?: string
-  /**
-   * <p>A2A card skills 集合</p>
-   */
-  A2ASkillSet?: Array<A2ASkillItem>
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
+  RoutingSet: Array<RoutingItem>
 }
 
 /**
@@ -271,6 +233,27 @@ export interface ModifyAgentVersionRequest {
 }
 
 /**
+ * 冲突的一方
+ */
+export interface MemoryEvolutionSide {
+  /**
+   * 候选值：SIDE_1 / SIDE_2 / …
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Candidate?: string
+  /**
+   * 这一方的陈述
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Statement?: string
+  /**
+   * 支持这一方的人数
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SupportCount?: number
+}
+
+/**
  * DescribeAgentSession返回参数结构体
  */
 export interface DescribeAgentSessionResponse {
@@ -329,6 +312,66 @@ export interface DescribeAgentSessionResponse {
 }
 
 /**
+ * CreateAgentMemoryImport请求参数结构体
+ */
+export interface CreateAgentMemoryImportRequest {
+  /**
+   * <p>Agent 业务 ID</p>
+   */
+  AgentId: string
+  /**
+   * <p>Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离</p>
+   */
+  VersionId: string
+  /**
+   * <p>记忆作用域：AGENT / USER</p>
+   */
+  Scope: string
+  /**
+   * <p>纯文本或 Markdown，最多 100000 个 Unicode 字符（按码点计），切分后最多 50 段。文件导入由前端读取 txt / md 内容后放入此字段</p>
+   */
+  Content: string
+  /**
+   * <p>防重复点击令牌，最长 64 个字符。相同令牌返回首次导入的结果。可空</p>
+   */
+  ClientToken?: string
+}
+
+/**
+ * CreateAgentMemoryImport返回参数结构体
+ */
+export interface CreateAgentMemoryImportResponse {
+  /**
+   * <p>导入 ID</p>
+   */
+  ImportId?: string
+  /**
+   * <p>回显</p>
+   */
+  Scope?: string
+  /**
+   * <p>受理状态：全部段已提交为 RUNNING；只提交了一部分为 PARTIAL_FAILED；一段都没提交上为 FAILED</p>
+   */
+  Status?: string
+  /**
+   * <p>切分后的总段数</p>
+   */
+  SegmentCount?: number
+  /**
+   * <p>已提交给平台的段数</p>
+   */
+  SubmittedCount?: number
+  /**
+   * <p>创建时间（RFC3339，UTC）</p>
+   */
+  CreatedTime?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DeleteSessionArtifactList请求参数结构体
  */
 export interface DeleteSessionArtifactListRequest {
@@ -366,6 +409,32 @@ export interface TokenUsage {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Scope?: string
+}
+
+/**
+ * DescribeAgentMemoryEvolutionList请求参数结构体
+ */
+export interface DescribeAgentMemoryEvolutionListRequest {
+  /**
+   * Agent 业务 ID
+   */
+  AgentId: string
+  /**
+   * Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+   */
+  VersionId: string
+  /**
+   * 按整体状态过滤：GENERATING / PENDING_REVIEW / SUBMITTING / SUCCEEDED / REJECTED / FAILED / EXPIRED；不传不过滤
+   */
+  Status?: string
+  /**
+   * 偏移量，从 0 开始，缺省 0
+   */
+  Offset?: number
+  /**
+   * 返回数量，缺省 20，最大 100
+   */
+  Limit?: number
 }
 
 /**
@@ -632,6 +701,78 @@ export interface DescribeScheduledTaskRequest {
 }
 
 /**
+ * 一级记忆（Agent 级或个人级）的概览与最近一次修改 / 导入
+ */
+export interface MemoryScopeSummary {
+  /**
+   * 调用者是否可见该级记忆。Agent 级仅创建人与管理员可见，其他人为 false 且不含任何内容
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Visible?: boolean
+  /**
+   * 平台已保存的概览，空串表示尚未生成或还没有记忆。只读已保存的，不触发重新生成，可能落后于最新写入
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Summary?: string
+  /**
+   * 概览的生成时间（RFC3339，UTC）；没有概览时不返回
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  GeneratedTime?: string
+  /**
+   * 为 true 表示读取概览失败（平台暂时不可用），应提示稍后重试，不能当作“尚无概览”；最近一次修改 / 导入来自本地记录，不受影响
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SummaryUnavailable?: boolean
+  /**
+   * 最近一次对话修改；没修改过不返回
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LatestEdit?: MemoryEditStatus
+  /**
+   * 最近一次导入；没导入过不返回
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LatestImport?: MemoryImportStatus
+}
+
+/**
+ * 一个冲突组
+ */
+export interface MemoryEvolutionConflict {
+  /**
+   * <p>冲突组 ID，只在所属进化记录下有效</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ConflictGroupId?: string
+  /**
+   * <p>冲突点</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Point?: string
+  /**
+   * <p>冲突的各方</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SideSet?: Array<MemoryEvolutionSide>
+  /**
+   * <p>默认候选：SIDE_N 或 REJECT</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DefaultCandidate?: string
+  /**
+   * <p>已选候选：SIDE_N，或 REJECT（整组驳回，不发布任何一方）；空串表示还没选</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ChosenCandidate?: string
+  /**
+   * <p>是否已确认。批准前所有未被驳回的变更下的冲突组都必须已确认</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Confirmed?: boolean
+}
+
+/**
  * 消息事件
  */
 export interface MessageEvent {
@@ -687,64 +828,33 @@ export interface TriggerScheduledTaskRequest {
 }
 
 /**
- * 会话列表项
+ * DescribeAgentMemorySummary返回参数结构体
  */
-export interface SessionItem {
+export interface DescribeAgentMemorySummaryResponse {
   /**
-   * 会话 ID
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  SessionId?: string
-  /**
-   * 会话名称（AI 生成标题或用户改名；缺失时为空）
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  SessionName?: string
-  /**
-   * Agent 业务 ID
-注意：此字段可能返回 null，表示取不到有效值。
+   * 回显
    */
   AgentId?: string
   /**
-   * Agent 名称
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  AgentName?: string
-  /**
-   * 会话使用的版本名称（与 VersionId 区分：此为版本名，非 ID；原 AgentVersion）
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  VersionName?: string
-  /**
-   * 会话使用的 Agent 版本 ID
-注意：此字段可能返回 null，表示取不到有效值。
+   * 回显
    */
   VersionId?: string
   /**
-   * 会话状态
-注意：此字段可能返回 null，表示取不到有效值。
+   * Agent 当前的记忆开关。关闭时已有概览照常返回
    */
-  Status?: string
+  MemoryEnabled?: boolean
   /**
-   * 创建者 Uin
-注意：此字段可能返回 null，表示取不到有效值。
+   * 该版本的共享记忆（Agent 级）。仅创建人与管理员可见
    */
-  Creator?: string
+  AgentMemory?: MemoryScopeSummary
   /**
-   * 会话来源
-注意：此字段可能返回 null，表示取不到有效值。
+   * 调用者本人的个人记忆，Visible 恒为 true
    */
-  Source?: string
+  UserMemory?: MemoryScopeSummary
   /**
-   * 创建时间（RFC3339）
-注意：此字段可能返回 null，表示取不到有效值。
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  CreatedTime?: string
-  /**
-   * 更新时间（RFC3339）
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  ModifiedTime?: string
+  RequestId?: string
 }
 
 /**
@@ -839,6 +949,24 @@ export interface SkillItem {
 }
 
 /**
+ * DescribeMemoryEvolutionReviewList请求参数结构体
+ */
+export interface DescribeMemoryEvolutionReviewListRequest {
+  /**
+   * 过滤条件数组，多个 Filter 之间为 AND，同一 Filter 内多个 Values 为 OR。支持的 Name：Status（可多值，取值同整体状态，不传返回所有状态）、AgentId、EvolutionId
+   */
+  Filters?: Array<Filter>
+  /**
+   * 偏移量，从 0 开始，缺省 0
+   */
+  Offset?: number
+  /**
+   * 返回数量，缺省 20，最大 100
+   */
+  Limit?: number
+}
+
+/**
  * 连接器引用入参
  */
 export interface ConnectorRefInput {
@@ -846,6 +974,118 @@ export interface ConnectorRefInput {
    * connector 主表 ID（雪花 ID 数字串）
    */
   ConnectorId?: string
+}
+
+/**
+ * 会话列表项
+ */
+export interface SessionItem {
+  /**
+   * 会话 ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SessionId?: string
+  /**
+   * 会话名称（AI 生成标题或用户改名；缺失时为空）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SessionName?: string
+  /**
+   * Agent 业务 ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AgentId?: string
+  /**
+   * Agent 名称
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AgentName?: string
+  /**
+   * 会话使用的版本名称（与 VersionId 区分：此为版本名，非 ID；原 AgentVersion）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  VersionName?: string
+  /**
+   * 会话使用的 Agent 版本 ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  VersionId?: string
+  /**
+   * 会话状态
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Status?: string
+  /**
+   * 创建者 Uin
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Creator?: string
+  /**
+   * 会话来源
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Source?: string
+  /**
+   * 创建时间（RFC3339）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CreatedTime?: string
+  /**
+   * 更新时间（RFC3339）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ModifiedTime?: string
+}
+
+/**
+ * 一次导入的状态
+ */
+export interface MemoryImportStatus {
+  /**
+   * <p>导入 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ImportId?: string
+  /**
+   * <p>导入状态：RUNNING（处理中）/ SUCCEEDED（全部成功）/ PARTIAL_FAILED（部分段失败或未提交）/ FAILED（全部失败）/ NEEDS_REVIEW（待核对）。进入终态时概览已刷新（刷新重试用尽的情况除外）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Status?: string
+  /**
+   * <p>切分后的总段数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SegmentCount?: number
+  /**
+   * <p>已提交给平台的段数；小于 SegmentCount 说明提交中途失败</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SubmittedCount?: number
+  /**
+   * <p>平台处理成功的段数。不等于写入的条目数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SucceededCount?: number
+  /**
+   * <p>平台处理失败的段数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FailedCount?: number
+  /**
+   * <p>操作人</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Operator?: MemberRef
+  /**
+   * <p>创建时间（RFC3339，UTC）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CreatedTime?: string
+  /**
+   * <p>结束时间（RFC3339，UTC），未结束不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FinishedTime?: string
 }
 
 /**
@@ -1128,17 +1368,55 @@ export interface DescribeConnectorListResponse {
 }
 
 /**
- * ModifyAgentRouting请求参数结构体
+ * DescribeExternalAgent返回参数结构体
  */
-export interface ModifyAgentRoutingRequest {
+export interface DescribeExternalAgentResponse {
   /**
-   * Agent 业务 ID
+   * <p>外部 A2A agent ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  AgentId: string
+  A2AAgentId?: string
   /**
-   * 路由配置，覆盖式写入（与出参 AgentInfo.RoutingSet 命名对齐）
+   * <p>外部 Agent 名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  RoutingSet: Array<RoutingItem>
+  Name?: string
+  /**
+   * <p>描述</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Description?: string
+  /**
+   * <p>外部 A2A Server URL</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Endpoint?: string
+  /**
+   * <p>绑定记录 ID（已绑定时返回）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BindingId?: string
+  /**
+   * <p>是否已绑定到当前 Agent</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Bound?: boolean
+  /**
+   * <p>头像地址（取自 provider card 的 iconUrl；为空时前端回落首字母头像）</p>
+   */
+  IconUrl?: string
+  /**
+   * <p>外部 agent card 声明的版本号</p>
+   */
+  A2AVersion?: string
+  /**
+   * <p>A2A card skills 集合</p>
+   */
+  A2ASkillSet?: Array<A2ASkillItem>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -1336,6 +1614,20 @@ export interface DescribeAgentListRequest {
 }
 
 /**
+ * DescribeAgentMemorySummary请求参数结构体
+ */
+export interface DescribeAgentMemorySummaryRequest {
+  /**
+   * Agent 业务 ID
+   */
+  AgentId: string
+  /**
+   * Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+   */
+  VersionId: string
+}
+
+/**
  * 定时任务执行日志列表项
  */
 export interface ScheduledTaskLogSummary {
@@ -1399,6 +1691,85 @@ export interface ScheduledTaskLogSummary {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Result?: string
+}
+
+/**
+ * 记忆接口里的用户标识
+ */
+export interface MemberRef {
+  /**
+   * 用户 ID：云上为子账号 Uin，云下为 WB 用户 ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UserId?: string
+  /**
+   * 用户 ID 类型：TENCENTCLOUD（云上子账号 Uin）/ UID（云下 WB 用户 ID）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UserIdType?: string
+  /**
+   * 展示名。仅云下 REST 返回（创建操作时快照）；云上不返回，由前端按用户 ID 反查
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DisplayName?: string
+}
+
+/**
+ * ModifyAgentMemoryEvolutionChange请求参数结构体
+ */
+export interface ModifyAgentMemoryEvolutionChangeRequest {
+  /**
+   * Agent 业务 ID
+   */
+  AgentId: string
+  /**
+   * Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+   */
+  VersionId: string
+  /**
+   * 进化记录 ID（DescribeAgentMemoryEvolutionList / DescribeMemoryEvolutionReviewList 返回）
+   */
+  EvolutionId: string
+  /**
+   * 变更 ID（DescribeAgentMemoryEvolution 返回的 ChangeSet[].ChangeId）
+   */
+  ChangeId: string
+  /**
+   * 新标题；未传不改；去除首尾空白后不能为空，最长 200 个字符
+   */
+  Title?: string
+  /**
+   * 新正文；未传不改；不能为空，最长 10000 个字符
+   */
+  Body?: string
+  /**
+   * true 驳回本条（本轮不发布）；false 取消驳回；未传不改
+   */
+  Rejected?: boolean
+  /**
+   * 驳回原因，只在 Rejected=true 时使用，最长 512 个字符（超出截断）
+   */
+  RejectReason?: string
+  /**
+   * 给本条变更下的冲突组选边；同一冲突组不能重复
+   */
+  ConflictDecisionSet?: Array<MemoryConflictDecision>
+}
+
+/**
+ * 变更的脱敏来源。不返回来源 Space（能反查到具体用户）
+ */
+export interface MemoryEvolutionSource {
+  /**
+   * 来源的领域标识（脱敏）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Domain?: string
+  /**
+   * 来源的主题标识（脱敏）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Topic?: string
 }
 
 /**
@@ -1507,6 +1878,180 @@ export interface TriggerScheduledTaskResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * ModifyAgentMemoryEvolutionChange返回参数结构体
+ */
+export interface ModifyAgentMemoryEvolutionChangeResponse {
+  /**
+   * 修正后的该条变更
+   */
+  Change?: MemoryEvolutionChange
+  /**
+   * 修正后这一轮仍未确认的冲突组数
+   */
+  UnconfirmedConflictGroupCount?: number
+  /**
+   * 修正后这一轮被单条驳回的变更数
+   */
+  RejectedChangeCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * CreateAgentMemoryEvolutionReview请求参数结构体
+ */
+export interface CreateAgentMemoryEvolutionReviewRequest {
+  /**
+   * Agent 业务 ID
+   */
+  AgentId: string
+  /**
+   * Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+   */
+  VersionId: string
+  /**
+   * 进化记录 ID（DescribeAgentMemoryEvolutionList / DescribeMemoryEvolutionReviewList 返回）
+   */
+  EvolutionId: string
+  /**
+   * 审批决定：APPROVE（发布所有未驳回的变更）/ REJECT（整轮驳回）
+   */
+  Decision: string
+  /**
+   * 审批理由，最长 512 个字符，可空
+   */
+  Reason?: string
+  /**
+   * 防重复点击令牌，最长 64 个字符。同一轮同一令牌只产生一次审批，之后返回首次的结果（可能已是终态）。可空
+   */
+  ClientToken?: string
+}
+
+/**
+ * 一轮进化的概要
+ */
+export interface MemoryEvolution {
+  /**
+   * <p>进化记录 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EvolutionId?: string
+  /**
+   * <p>整体状态：GENERATING（生成中）/ PENDING_REVIEW（待审）/ SUBMITTING（提交中）/ SUCCEEDED（成功）/ REJECTED（已驳回）/ FAILED（失败）/ EXPIRED（已过期）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Status?: string
+  /**
+   * <p>审核状态：PENDING（待审核）/ APPROVED（已通过）/ PARTIALLY_APPROVED（部分通过）/ REJECTED（已驳回）/ INVALID（已失效）。由 Status 与审批记录派生，不适用时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ReviewStatus?: string
+  /**
+   * <p>生效状态：APPLYING（生效中）/ EFFECTIVE（已生效）/ PARTIALLY_EFFECTIVE（部分生效，暂无数据来源，现阶段不会出现）/ FAILED（生效失败）。不适用时不返回；调用方对未知取值需兜底</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EffectStatus?: string
+  /**
+   * <p>这一轮的变更总数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ChangeCount?: number
+  /**
+   * <p>被单条驳回（本轮不发布）的变更数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  RejectedChangeCount?: number
+  /**
+   * <p>还没选边的冲突组数（被单条驳回的变更不计）。大于 0 时不能批准</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UnconfirmedConflictGroupCount?: number
+  /**
+   * <p>创建时间（RFC3339，UTC）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CreatedTime?: string
+  /**
+   * <p>到期时间（RFC3339，UTC），估算值：创建时间 + 72 小时</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ExpiredTime?: string
+}
+
+/**
+ * 跨 Agent 待办里的一轮进化：MemoryEvolution 的字段加上所属 Agent 与版本
+ */
+export interface MemoryEvolutionTodo {
+  /**
+   * <p>进化记录 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EvolutionId?: string
+  /**
+   * <p>整体状态：GENERATING（生成中）/ PENDING_REVIEW（待审）/ SUBMITTING（提交中）/ SUCCEEDED（成功）/ REJECTED（已驳回）/ FAILED（失败）/ EXPIRED（已过期）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Status?: string
+  /**
+   * <p>审核状态：PENDING（待审核）/ APPROVED（已通过）/ PARTIALLY_APPROVED（部分通过）/ REJECTED（已驳回）/ INVALID（已失效）。由 Status 与审批记录派生，不适用时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ReviewStatus?: string
+  /**
+   * <p>生效状态：APPLYING（生效中）/ EFFECTIVE（已生效）/ PARTIALLY_EFFECTIVE（部分生效，暂无数据来源，现阶段不会出现）/ FAILED（生效失败）。不适用时不返回；调用方对未知取值需兜底</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EffectStatus?: string
+  /**
+   * <p>这一轮的变更总数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ChangeCount?: number
+  /**
+   * <p>被单条驳回（本轮不发布）的变更数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  RejectedChangeCount?: number
+  /**
+   * <p>还没选边的冲突组数（被单条驳回的变更不计）。大于 0 时不能批准</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UnconfirmedConflictGroupCount?: number
+  /**
+   * <p>创建时间（RFC3339，UTC）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CreatedTime?: string
+  /**
+   * <p>到期时间（RFC3339，UTC），估算值：创建时间 + 72 小时</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ExpiredTime?: string
+  /**
+   * <p>Agent 业务 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AgentId?: string
+  /**
+   * <p>Agent 名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AgentName?: string
+  /**
+   * <p>Agent 版本 ID（十进制字符串）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  VersionId?: string
+  /**
+   * <p>版本名称，如 prod-3</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  VersionName?: string
 }
 
 /**
@@ -1718,6 +2263,28 @@ export interface DescribeBuiltinModelListResponse {
 }
 
 /**
+ * DescribeMemoryEvolutionReviewList返回参数结构体
+ */
+export interface DescribeMemoryEvolutionReviewListResponse {
+  /**
+   * 满足过滤条件的总数
+   */
+  TotalCount?: number
+  /**
+   * 待审中 48 小时内到期的数量
+   */
+  ExpiringSoonCount?: number
+  /**
+   * 待办列表（分页后），最近创建的在前；空为 []
+   */
+  ReviewSet?: Array<MemoryEvolutionTodo>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * BindExternalAgent返回参数结构体
  */
 export interface BindExternalAgentResponse {
@@ -1861,6 +2428,32 @@ export interface ModifyAgentRequest {
 }
 
 /**
+ * CreateAgentMemoryEdit返回参数结构体
+ */
+export interface CreateAgentMemoryEditResponse {
+  /**
+   * <p>回显</p>
+   */
+  Scope?: string
+  /**
+   * <p>受理状态：通常 QUEUED；Scope=USER 且本人尚无记忆时为 NO_CHANGE；提交平台失败为 FAILED</p>
+   */
+  Status?: string
+  /**
+   * <p>Status=FAILED 时的失败原因</p>
+   */
+  FailureReason?: string
+  /**
+   * <p>创建时间（RFC3339，UTC）</p>
+   */
+  CreatedTime?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * A2A skill 录入项（注册外部 Agent 时传入）
  */
 export interface A2ASkillInput {
@@ -1907,6 +2500,22 @@ export interface BindExternalAgentRequest {
    * 版本 ID
    */
   VersionId?: string
+}
+
+/**
+ * 直传 PUT 需要原样携带的请求头
+ */
+export interface UploadHeader {
+  /**
+   * <p>请求头名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Name?: string
+  /**
+   * <p>请求头取值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Value?: string
 }
 
 /**
@@ -2235,6 +2844,32 @@ export interface ExpertItem {
 }
 
 /**
+ * DescribeAgentMemoryEvolution请求参数结构体
+ */
+export interface DescribeAgentMemoryEvolutionRequest {
+  /**
+   * <p>Agent 业务 ID</p>
+   */
+  AgentId: string
+  /**
+   * <p>Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离</p>
+   */
+  VersionId: string
+  /**
+   * <p>进化记录 ID（DescribeAgentMemoryEvolutionList / DescribeMemoryEvolutionReviewList 返回）</p>
+   */
+  EvolutionId: string
+  /**
+   * <p>偏移量，从 0 开始，缺省 0</p>
+   */
+  Offset?: number
+  /**
+   * <p>返回数量，缺省 20，最大 100</p>
+   */
+  Limit?: number
+}
+
+/**
  * DescribeExpertList返回参数结构体
  */
 export interface DescribeExpertListResponse {
@@ -2376,6 +3011,35 @@ export interface DescribeAgentResponse {
 }
 
 /**
+ * UploadSessionAttachment返回参数结构体
+ */
+export interface UploadSessionAttachmentResponse {
+  /**
+   * <p>会话产物 ID，随 ACP session/prompt 的 _meta[&quot;codebuddy.ai&quot;].artifactIds 下发；三种模式都会返回。</p>
+   */
+  ArtifactId?: string
+  /**
+   * <p>仅登记模式返回：COS 预签名上传地址。含签名凭据，禁止写日志或持久化。前端对该地址发 PUT，body 为文件本身。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UploadUrl?: string
+  /**
+   * <p>仅登记模式返回：PUT 必须原样携带的请求头。当前只含 Content-Type；Content-Length 由浏览器自动生成，其值必须等于登记时的 FileSize。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UploadHeaders?: Array<UploadHeader>
+  /**
+   * <p>仅登记模式返回：UploadUrl 的失效时间，RFC3339 UTC，默认登记后 30 分钟。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UploadExpiredTime?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeMessageEventList返回参数结构体
  */
 export interface DescribeMessageEventListResponse {
@@ -2391,6 +3055,47 @@ export interface DescribeMessageEventListResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 一次对话修改的状态
+ */
+export interface MemoryEditStatus {
+  /**
+   * <p>对话修改状态：QUEUED（排队）/ RUNNING（处理中）/ SUCCEEDED（完成）/ NO_CHANGE（无需修改，合法结果而非失败）/ FAILED（失败）/ NEEDS_REVIEW（待核对）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Status?: string
+  /**
+   * <p>失败原因，仅 FAILED / NEEDS_REVIEW 返回：DREAM_UNAVAILABLE / RATE_LIMITED / TASK_FAILED / RECEIPT_EXPIRED / SUBMIT_INTERRUPTED</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FailureReason?: string
+  /**
+   * <p>写入的条目数，仅 SUCCEEDED / NO_CHANGE 返回；0 是合法值（字段缺失与 0 含义不同）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EntriesWritten?: number
+  /**
+   * <p>指令的前 100 个字符</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  InstructionDigest?: string
+  /**
+   * <p>操作人</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Operator?: MemberRef
+  /**
+   * <p>创建时间（RFC3339，UTC）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CreatedTime?: string
+  /**
+   * <p>结束时间（RFC3339，UTC），未结束不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FinishedTime?: string
 }
 
 /**
@@ -2484,6 +3189,24 @@ export interface TargetOptions {
 }
 
 /**
+ * DescribeAgentMemoryEvolutionList返回参数结构体
+ */
+export interface DescribeAgentMemoryEvolutionListResponse {
+  /**
+   * 满足过滤条件的进化记录总数
+   */
+  TotalCount?: number
+  /**
+   * 进化记录列表（分页后），最近创建的在前；空为 []
+   */
+  EvolutionSet?: Array<MemoryEvolution>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeSessionArtifactList请求参数结构体
  */
 export interface DescribeSessionArtifactListRequest {
@@ -2566,6 +3289,44 @@ export interface DescribeAgentSessionRequest {
 }
 
 /**
+ * CreateAgentMemoryEvolutionReview返回参数结构体
+ */
+export interface CreateAgentMemoryEvolutionReviewResponse {
+  /**
+   * 进化记录 ID
+   */
+  EvolutionId?: string
+  /**
+   * 审批 ID
+   */
+  ReviewId?: string
+  /**
+   * 审批状态：受理时恒为 SUBMITTING（整轮驳回也一样，后台首次跟踪后变为 REJECTED）；命中 ClientToken 时是首次审批当前的状态，可能已是终态
+   */
+  Status?: string
+  /**
+   * 发布的变更数，取自 kinfra 审批响应；响应没拿到时用最近一次拉全后的计数
+   */
+  AcceptedChangeCount?: number
+  /**
+   * 未发布（被单条驳回）的变更数
+   */
+  RejectedChangeCount?: number
+  /**
+   * 审批人
+   */
+  Reviewer?: MemberRef
+  /**
+   * 审批时间（RFC3339，UTC）
+   */
+  CreatedTime?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 路由项
  */
 export interface RoutingItem {
@@ -2613,6 +3374,10 @@ export interface MessageEventMessage {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TokenUsage?: TokenUsage
+  /**
+   * <p>用户消息的有序内容块列表，包含文本和附件。</p><p>按顺序渲染各内容块；Type 为 TEXT 时显示 Text，为 ATTACHMENT 时可根据 FileName 和 ArtifactId 显示附件控件。有内容块时避免重复渲染 Content；内容块缺省时回退显示 Content。旧消息只有文件名时不能从文本推断附件 ID。</p>
+   */
+  ContentBlockSet?: Array<MessageEventContentBlock>
 }
 
 /**
@@ -2653,6 +3418,68 @@ export interface ModifyAgentA2AConfigRequest {
    * <p>A2A 技能集合（原 A2ASkills）</p>
    */
   A2ASkillSet?: Array<A2ASkillInput>
+}
+
+/**
+ * DescribeAgentMemoryEvolution返回参数结构体
+ */
+export interface DescribeAgentMemoryEvolutionResponse {
+  /**
+   * <p>进化记录 ID</p>
+   */
+  EvolutionId?: string
+  /**
+   * <p>版本名称</p>
+   */
+  VersionName?: string
+  /**
+   * <p>整体状态，取值同 MemoryEvolution.Status</p>
+   */
+  Status?: string
+  /**
+   * <p>审核状态，取值同 MemoryEvolution.ReviewStatus；不适用时不返回</p>
+   */
+  ReviewStatus?: string
+  /**
+   * <p>生效状态，取值同 MemoryEvolution.EffectStatus；不适用时不返回</p>
+   */
+  EffectStatus?: string
+  /**
+   * <p>创建时间（RFC3339，UTC）</p>
+   */
+  CreatedTime?: string
+  /**
+   * <p>到期时间（RFC3339，UTC），估算值：创建时间 + 72 小时</p>
+   */
+  ExpiredTime?: string
+  /**
+   * <p>还没选边的冲突组数（被单条驳回的变更不计）</p>
+   */
+  UnconfirmedConflictGroupCount?: number
+  /**
+   * <p>被单条驳回的变更数</p>
+   */
+  RejectedChangeCount?: number
+  /**
+   * <p>变更总数</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>变更列表（分页后）；有冲突组的变更排在最前</p>
+   */
+  ChangeSet?: Array<MemoryEvolutionChange>
+  /**
+   * <p>为 true 表示变更暂时读取失败（只会出现在已结束的记录上），不能当作“这一轮没有变更”</p>
+   */
+  ChangesUnavailable?: boolean
+  /**
+   * <p>审批历史，最近的在前；空为 []</p>
+   */
+  ReviewHistorySet?: Array<MemoryEvolutionReview>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -2770,6 +3597,33 @@ export interface AgentVersionItem {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ModifiedTime?: string
+  /**
+   * <p>版本发布说明；未填写时不下发该字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Description?: string
+}
+
+/**
+ * 消息中的文本片段或附件引用，按顺序组成用户可见内容。
+ */
+export interface MessageEventContentBlock {
+  /**
+   * <p>内容块类型，用于区分文本和附件。</p><p>枚举值：</p><ul><li>TEXT： 文本内容块，使用 Text 字段。</li><li>ATTACHMENT： 附件内容块，使用 ArtifactId 和 FileName 字段。</li></ul>
+   */
+  Type?: string
+  /**
+   * <p>文本内容块的文本；Type 为 TEXT 时用于按顺序展示用户输入。</p>
+   */
+  Text?: string
+  /**
+   * <p>附件对应的会话物料 ID，Type 为 ATTACHMENT 时用于识别附件并获取下载链接。</p>
+   */
+  ArtifactId?: string
+  /**
+   * <p>附件展示文件名，Type 为 ATTACHMENT 时可用于展示文件控件。</p>
+   */
+  FileName?: string
 }
 
 /**
@@ -2884,6 +3738,102 @@ export interface UnbindExternalAgentResponse {
 }
 
 /**
+ * 一条待审变更
+ */
+export interface MemoryEvolutionChange {
+  /**
+   * <p>变更 ID，使用 kinfra 返回的 ID，只在所属进化记录下有效</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ChangeId?: string
+  /**
+   * <p>变更操作：ADD / UPDATE / DELETE。UPDATE / DELETE 暂无目标条目 ID 与修改前正文</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Operation?: string
+  /**
+   * <p>领域标识（平台 kebab-case 标识，中文展示名的映射待定）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Domain?: string
+  /**
+   * <p>主题标识（平台 kebab-case 标识）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Topic?: string
+  /**
+   * <p>标题</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Title?: string
+  /**
+   * <p>正文</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Body?: string
+  /**
+   * <p>变更理由</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Rationale?: string
+  /**
+   * <p>支持这条变更的人数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SupportCount?: number
+  /**
+   * <p>true 表示本条在本轮不发布</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Rejected?: boolean
+  /**
+   * <p>驳回原因，Rejected 为 true 时有值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  RejectReason?: string
+  /**
+   * <p>脱敏来源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SourceSet?: Array<MemoryEvolutionSource>
+  /**
+   * <p>冲突组；一条变更可以有多个</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ConflictGroupSet?: Array<MemoryEvolutionConflict>
+}
+
+/**
+ * UploadSessionAttachment请求参数结构体
+ */
+export interface UploadSessionAttachmentRequest {
+  /**
+   * <p>目标会话 ID。内容、登记、确认三种模式都必须传。</p>
+   */
+  SessionId: string
+  /**
+   * <p>文件名，含扩展名；服务端只取 basename，会剥掉路径。内容模式与登记模式必填，确认模式可省略。</p>
+   */
+  FileName?: string
+  /**
+   * <p>文件原始字节的标准 Base64（去掉 data:...;base64, 前缀），空字符串表示空文件。仅内容模式使用：与 FileSize、ArtifactId 三者互斥。受云 API 请求包 10 MB 限制，原文件约 7.5 MB 以内；更大的文件改用 FileSize 登记直传。</p>
+   */
+  FileContent?: string
+  /**
+   * <p>登记模式必填：声明的文件字节数，必须与实际上传的字节数一致，也是直传 PUT 的长度约束。与 FileContent、ArtifactId 互斥。超过服务端上限返回 InvalidParameterValue.AttachmentTooLarge。</p>
+   */
+  FileSize?: number
+  /**
+   * <p>确认模式必填：登记步骤返回的产物 ID。确认成功后该 ID 才能随 ACP session/prompt 引用。与 FileContent、FileSize 互斥；同一 ID 可重复确认（幂等）。</p>
+   */
+  ArtifactId?: string
+  /**
+   * <p>文件 MIME 类型，未知时可省略，省略时按扩展名推断。登记模式下该值写入直传签名，PUT 时必须原样带上同一个值，否则存储拒绝。</p>
+   */
+  ContentType?: string
+}
+
+/**
  * CreateScheduledTask返回参数结构体
  */
 export interface CreateScheduledTaskResponse {
@@ -2926,6 +3876,56 @@ export interface DescribeSkillListResponse {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Counts?: SkillCounts
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * ModifyAgent返回参数结构体
+ */
+export interface ModifyAgentResponse {
+  /**
+   * <p>Agent 业务 ID</p>
+   */
+  AgentId?: string
+  /**
+   * <p>Agent 名称</p>
+   */
+  AgentName?: string
+  /**
+   * <p>Agent 描述</p>
+   */
+  Description?: string
+  /**
+   * <p>头像 URL</p>
+   */
+  AvatarUrl?: string
+  /**
+   * <p>是否调试 Agent</p>
+   */
+  IsDebug?: boolean
+  /**
+   * <p>创建时间（RFC3339）</p>
+   */
+  CreatedTime?: string
+  /**
+   * <p>更新时间（RFC3339）</p>
+   */
+  ModifiedTime?: string
+  /**
+   * <p>流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）</p>
+   */
+  RoutingSet?: Array<RoutingItem>
+  /**
+   * <p>A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）</p>
+   */
+  A2AConfig?: A2AConfig
+  /**
+   * <p>绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值</p>
+   */
+  AccountId?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -3019,6 +4019,42 @@ export interface ScheduledTaskSummary {
 }
 
 /**
+ * 一次审批的历史记录
+ */
+export interface MemoryEvolutionReview {
+  /**
+   * 审批 ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ReviewId?: string
+  /**
+   * 审批决定：APPROVE / REJECT
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Decision?: string
+  /**
+   * 审批理由
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Reason?: string
+  /**
+   * 审批人
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Reviewer?: MemberRef
+  /**
+   * 这次审批的最终结果：SUCCEEDED / REJECTED / FAILED / NEEDS_REVIEW；跟踪中为空串
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Result?: string
+  /**
+   * 审批时间（RFC3339，UTC）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CreatedTime?: string
+}
+
+/**
  * 全局专家计数
  */
 export interface ExpertCounts {
@@ -3037,6 +4073,32 @@ export interface ExpertCounts {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Total?: number
+}
+
+/**
+ * CreateAgentMemoryEdit请求参数结构体
+ */
+export interface CreateAgentMemoryEditRequest {
+  /**
+   * <p>Agent 业务 ID</p>
+   */
+  AgentId: string
+  /**
+   * <p>Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离</p>
+   */
+  VersionId: string
+  /**
+   * <p>记忆作用域：AGENT（该版本的共享记忆，仅创建人与管理员）/ USER（调用者本人的个人记忆）</p>
+   */
+  Scope: string
+  /**
+   * <p>自然语言指令。去除首尾空白后不能为空，且不超过 2000 个 Unicode 字符（按码点计）</p>
+   */
+  Instruction: string
+  /**
+   * <p>防重复点击令牌，最长 64 个字符。同一 Space 同一令牌只生成一条修改，之后返回首次的结果。可空</p>
+   */
+  ClientToken?: string
 }
 
 /**
@@ -3090,51 +4152,17 @@ export interface ModifyAgentRoutingResponse {
 }
 
 /**
- * ModifyAgent返回参数结构体
+ * 对一个冲突组的选择
  */
-export interface ModifyAgentResponse {
+export interface MemoryConflictDecision {
   /**
-   * <p>Agent 业务 ID</p>
+   * 冲突组 ID
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  AgentId?: string
+  ConflictGroupId?: string
   /**
-   * <p>Agent 名称</p>
+   * 选择：SIDE_N（N 为正整数），或 REJECT（整组驳回，不发布任何一方）
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  AgentName?: string
-  /**
-   * <p>Agent 描述</p>
-   */
-  Description?: string
-  /**
-   * <p>头像 URL</p>
-   */
-  AvatarUrl?: string
-  /**
-   * <p>是否调试 Agent</p>
-   */
-  IsDebug?: boolean
-  /**
-   * <p>创建时间（RFC3339）</p>
-   */
-  CreatedTime?: string
-  /**
-   * <p>更新时间（RFC3339）</p>
-   */
-  ModifiedTime?: string
-  /**
-   * <p>流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）</p>
-   */
-  RoutingSet?: Array<RoutingItem>
-  /**
-   * <p>A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）</p>
-   */
-  A2AConfig?: A2AConfig
-  /**
-   * <p>绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值</p>
-   */
-  AccountId?: string
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
+  Candidate?: string
 }

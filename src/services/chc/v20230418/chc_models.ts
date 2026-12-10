@@ -1662,6 +1662,14 @@ export interface ContactCollectInfo {
    * 联系人电话
    */
   ContactPhone?: string
+  /**
+   *
+   */
+  Id?: number
+  /**
+   *
+   */
+  CreateTime?: string
 }
 
 /**
@@ -2228,6 +2236,14 @@ export interface PersonnelVisitCar {
    * 驾驶人身份证号
    */
   DriverNumber: string
+  /**
+   *
+   */
+  Id?: number
+  /**
+   *
+   */
+  CreateTime?: string
 }
 
 /**
@@ -2380,6 +2396,14 @@ OTHER: 其他
    * 邮箱
    */
   Email?: string
+  /**
+   *
+   */
+  Id?: number
+  /**
+   *
+   */
+  CreateTime?: string
 }
 
 /**

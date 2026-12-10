@@ -187,7 +187,7 @@ export interface ListTagsRequest {
    */
   WorkspaceId: string
   /**
-   * <p>标签ID列表（可选，精确过滤，多个ID用数组传入）</p><p>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
+   * <p>标签ID列表（可选，精确过滤，多个ID用数组传入）<br>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
    */
   TagIds?: Array<string>
   /**
@@ -203,7 +203,7 @@ export interface ListTagsRequest {
    */
   Types?: Array<number | bigint>
   /**
-   * <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+   * <p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
    */
   KeyWord?: string
   /**
@@ -234,6 +234,10 @@ export interface ListTagsRequest {
    * <p>每页返回数量（可选），默认10，最小10，最大200</p>
    */
   PageSize?: number
+  /**
+   * <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+   */
+  Keyword?: string
 }
 
 /**
@@ -6305,7 +6309,7 @@ export interface AnalysisSpaceListItem {
    */
   ModifyTime?: string
   /**
-   * 健康度汇总（2026-11），用于列表页健康状态标签。
+   * <p>健康度汇总（2026-11），用于列表页健康状态标签。</p>
    */
   Health?: AnalysisAgentHealth
   /**
@@ -6316,6 +6320,11 @@ export interface AnalysisSpaceListItem {
    * <p>最近一次准备失败的原因，仅 FAILED 时有值</p>
    */
   PrepareError?: string
+  /**
+   * <p>分析智能体绑定知识库id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  KbId?: string
 }
 
 /**
@@ -6875,10 +6884,6 @@ export interface StopComputeRequest {
    * 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
    */
   ComputeResourceId?: string
-  /**
-   * [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-   */
-  ResourceId?: string
 }
 
 /**
@@ -9739,37 +9744,43 @@ export interface PlatformStatusRsp {
  */
 export interface GetQueryRunRsp {
   /**
-   * 执行内容
+   * <p>执行内容</p>
    */
   Content?: string
   /**
-   * 执行耗时(毫秒)
+   * <p>执行耗时(毫秒)</p>
    */
   CostTime?: string
   /**
-   * 执行开始时间
+   * <p>执行开始时间</p>
    */
   CreateTime?: string
   /**
-   * Dashboard 配置
+   * <p>Dashboard 配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
   DashBoardConf?: string
   /**
-   * 结果数据
+   * <p>结果数据</p>
    */
   Data?: string
   /**
-   * 结果文件路径
+   * <p>结果文件路径</p>
    */
   ResultFilePath?: string
   /**
-   * 结果字段列表
+   * <p>结果字段列表</p>
    */
   ResultSchema?: Array<QueryResultColumn>
   /**
-   * 结果总行数
+   * <p>结果总行数</p>
    */
   TotalCount?: string
+  /**
+   * <p>Dashboard 配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DashboardConf?: string
 }
 
 /**
@@ -11066,10 +11077,6 @@ export interface StartComputeRequest {
    * 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
    */
   ComputeResourceId?: string
-  /**
-   * [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-   */
-  ResourceId?: string
 }
 
 /**
@@ -11084,10 +11091,6 @@ export interface DeleteComputeRequest {
    * 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
    */
   ComputeResourceId?: string
-  /**
-   * [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-   */
-  ResourceId?: string
   /**
    * 是否强制删除
    */

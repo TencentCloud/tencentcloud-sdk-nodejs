@@ -46,6 +46,7 @@ import {
   LinuxNodeAttribute,
   DeletePolicyRuleRequest,
   DescribeFileSystemsRequest,
+  ListLoadTasksRequest,
   CreateDataRepositoryTaskResponse,
   ManifestAttr,
   Tag,
@@ -72,13 +73,14 @@ import {
   DescribeUserQuotaResponse,
   DescribeCustomerClusterRequest,
   DescribeFilesetGeneralConfigResponse,
+  ListClustersResponse,
   CreateFilesetResponse,
   QueryCrossVpcSubnetSupportForClientNodeResponse,
   DeleteUserQuotaResponse,
   AddCrossVpcSubnetSupportForClientNodeResponse,
   DeleteCrossVpcSubnetSupportForClientNodeResponse,
   BatchAddClientNodesRequest,
-  ListLoadTasksRequest,
+  ListClustersRequest,
   CreateLoadTaskRequest,
   LoadTaskCreationAttrs,
   CancelPolicyRuleExecuteRecordRequest,
@@ -136,6 +138,7 @@ import {
   DescribePolicyRuleExecuteRecordRequest,
   ClientClusterManagerNodeInfo,
   UpdateFilesetGeneralConfigRequest,
+  ClusterInfo,
   BuildCustomerClusterResponse,
   DeleteCustomerClusterResponse,
   DescribeDataRepositoryTaskStatusResponse,
@@ -264,6 +267,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CreateUserQuotaResponse) => void
   ): Promise<CreateUserQuotaResponse> {
     return this.request("CreateUserQuota", req, cb)
+  }
+
+  /**
+   * 列出所有 GooseFS 集群
+   */
+  async ListClusters(
+    req: ListClustersRequest,
+    cb?: (error: string, rep: ListClustersResponse) => void
+  ): Promise<ListClustersResponse> {
+    return this.request("ListClusters", req, cb)
   }
 
   /**

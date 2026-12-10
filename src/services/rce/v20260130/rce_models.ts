@@ -169,7 +169,7 @@ export interface BookingEvent {
    */
   BookingScene?: string
   /**
-   * <p>预约时间。要求符合ISO-8601标准的带时区的毫秒级时间，格式&quot;YYYY-MM-DDTHH:mm:ss.sssZ&quot; ，例如&quot;2025-10-19T09:11:10.145+08:00&quot;。</p>
+   * <p>预约时间。要求符合ISO-8601标准的带相对UTC时区偏移的毫秒级时间，格式&quot;YYYY-MM-DDTHH:mm:ss.sssZ&quot; ，例如&quot;2025-10-19T09:11:10.145+08:00&quot;。</p>
    */
   BookingTime?: string
   /**
@@ -613,7 +613,7 @@ export interface Merchant {
    */
   Name?: string
   /**
-   * <p>商家的注册时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+   * <p>商家的注册时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
    */
   RegisterTime?: string
   /**
@@ -800,7 +800,7 @@ export interface LuckyDrawEvent {
    */
   Description?: string
   /**
-   * <p>邀请人ID</p>
+   * <p>邀请人ID。客户系统中的用户ID。</p>
    */
   InviterUserId?: string
   /**
@@ -1456,7 +1456,7 @@ export interface Promotion {
    */
   Description?: string
   /**
-   * <p>邀请人ID</p>
+   * <p>邀请人ID。客户系统中的用户ID。</p>
    */
   InviterUserId?: string
   /**
@@ -2185,7 +2185,7 @@ export interface RedeemEvent {
    */
   Description?: string
   /**
-   * <p>邀请人ID</p>
+   * <p>邀请人ID。客户系统中的用户ID。</p>
    */
   InviterUserId?: string
   /**
@@ -2314,7 +2314,7 @@ export interface ScanCodeEvent {
    */
   Description?: string
   /**
-   * <p>邀请人ID</p>
+   * <p>邀请人ID。客户系统中的用户ID。</p>
    */
   InviterUserId?: string
   /**

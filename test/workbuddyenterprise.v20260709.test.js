@@ -18,9 +18,9 @@ const client = new tencentcloud.workbuddyenterprise.v20260709.Client({
 })
 describe("workbuddyenterprise.v20260709.test.js", function () {
 
-it("workbuddyenterprise.v20260709.DescribeExpertList", async function () {
+it("workbuddyenterprise.v20260709.DescribeConnectorList", async function () {
     try {
-       const data = await client.DescribeExpertList({})
+       const data = await client.DescribeConnectorList({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -38,9 +38,19 @@ it("workbuddyenterprise.v20260709.UnbindExternalAgent", async function () {
     }
 })
 
-it("workbuddyenterprise.v20260709.DescribeAgentVersionList", async function () {
+it("workbuddyenterprise.v20260709.DescribeAgentSession", async function () {
     try {
-       const data = await client.DescribeAgentVersionList({})
+       const data = await client.DescribeAgentSession({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("workbuddyenterprise.v20260709.DescribeExpertList", async function () {
+    try {
+       const data = await client.DescribeExpertList({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -58,9 +68,19 @@ it("workbuddyenterprise.v20260709.DescribeScheduledTaskLog", async function () {
     }
 })
 
-it("workbuddyenterprise.v20260709.DescribeScheduledTask", async function () {
+it("workbuddyenterprise.v20260709.UploadSessionAttachment", async function () {
     try {
-       const data = await client.DescribeScheduledTask({})
+       const data = await client.UploadSessionAttachment({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("workbuddyenterprise.v20260709.DescribeAgentVersion", async function () {
+    try {
+       const data = await client.DescribeAgentVersion({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -78,9 +98,29 @@ it("workbuddyenterprise.v20260709.DescribeExternalAgentList", async function () 
     }
 })
 
-it("workbuddyenterprise.v20260709.DescribeAgentSession", async function () {
+it("workbuddyenterprise.v20260709.DescribeMemoryEvolutionReviewList", async function () {
     try {
-       const data = await client.DescribeAgentSession({})
+       const data = await client.DescribeMemoryEvolutionReviewList({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("workbuddyenterprise.v20260709.DescribeAgentVersionList", async function () {
+    try {
+       const data = await client.DescribeAgentVersionList({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("workbuddyenterprise.v20260709.CreateAgentMemoryEdit", async function () {
+    try {
+       const data = await client.CreateAgentMemoryEdit({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -118,9 +158,9 @@ it("workbuddyenterprise.v20260709.ModifyAgentRouting", async function () {
     }
 })
 
-it("workbuddyenterprise.v20260709.DescribeConnectorList", async function () {
+it("workbuddyenterprise.v20260709.CreateScheduledTask", async function () {
     try {
-       const data = await client.DescribeConnectorList({})
+       const data = await client.CreateScheduledTask({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -158,6 +198,16 @@ it("workbuddyenterprise.v20260709.DescribeBuiltinModelList", async function () {
     }
 })
 
+it("workbuddyenterprise.v20260709.CreateAgentMemoryEvolutionReview", async function () {
+    try {
+       const data = await client.CreateAgentMemoryEvolutionReview({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("workbuddyenterprise.v20260709.ModifyAgent", async function () {
     try {
        const data = await client.ModifyAgent({})
@@ -171,6 +221,16 @@ it("workbuddyenterprise.v20260709.ModifyAgent", async function () {
 it("workbuddyenterprise.v20260709.CreateAgent", async function () {
     try {
        const data = await client.CreateAgent({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("workbuddyenterprise.v20260709.ModifyAgentMemoryEvolutionChange", async function () {
+    try {
+       const data = await client.ModifyAgentMemoryEvolutionChange({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -198,9 +258,9 @@ it("workbuddyenterprise.v20260709.CreateAgentVersionFromSource", async function 
     }
 })
 
-it("workbuddyenterprise.v20260709.ModifyAgentA2AConfig", async function () {
+it("workbuddyenterprise.v20260709.DescribeAgentMemorySummary", async function () {
     try {
-       const data = await client.ModifyAgentA2AConfig({})
+       const data = await client.DescribeAgentMemorySummary({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -228,9 +288,9 @@ it("workbuddyenterprise.v20260709.BindExternalAgent", async function () {
     }
 })
 
-it("workbuddyenterprise.v20260709.CreateAgentVersion", async function () {
+it("workbuddyenterprise.v20260709.DescribeAgentMemoryEvolution", async function () {
     try {
-       const data = await client.CreateAgentVersion({})
+       const data = await client.DescribeAgentMemoryEvolution({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -258,9 +318,9 @@ it("workbuddyenterprise.v20260709.DescribeExternalAgent", async function () {
     }
 })
 
-it("workbuddyenterprise.v20260709.DescribeAgentVersion", async function () {
+it("workbuddyenterprise.v20260709.DescribeScheduledTask", async function () {
     try {
-       const data = await client.DescribeAgentVersion({})
+       const data = await client.DescribeScheduledTask({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -291,6 +351,26 @@ it("workbuddyenterprise.v20260709.CreateAgentSession", async function () {
 it("workbuddyenterprise.v20260709.DescribeSessionArtifactDownloadUrl", async function () {
     try {
        const data = await client.DescribeSessionArtifactDownloadUrl({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("workbuddyenterprise.v20260709.ModifyAgentA2AConfig", async function () {
+    try {
+       const data = await client.ModifyAgentA2AConfig({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("workbuddyenterprise.v20260709.DescribeAgentMemoryEvolutionList", async function () {
+    try {
+       const data = await client.DescribeAgentMemoryEvolutionList({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -368,9 +448,9 @@ it("workbuddyenterprise.v20260709.DeleteScheduledTask", async function () {
     }
 })
 
-it("workbuddyenterprise.v20260709.CreateScheduledTask", async function () {
+it("workbuddyenterprise.v20260709.CreateAgentVersion", async function () {
     try {
-       const data = await client.CreateScheduledTask({})
+       const data = await client.CreateAgentVersion({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -381,6 +461,16 @@ it("workbuddyenterprise.v20260709.CreateScheduledTask", async function () {
 it("workbuddyenterprise.v20260709.DescribeAgentList", async function () {
     try {
        const data = await client.DescribeAgentList({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("workbuddyenterprise.v20260709.CreateAgentMemoryImport", async function () {
+    try {
+       const data = await client.CreateAgentMemoryImport({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

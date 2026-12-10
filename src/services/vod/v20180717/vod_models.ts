@@ -19060,11 +19060,11 @@ export interface SceneAigcImageOutputConfig {
    */
   EncodeConfig?: ImageSceneAigcEncodeConfig
   /**
-   * <p>输出图像宽度，<strong>仅AI扩图场景有效</strong>。</p>
+   * <p>输出图像宽度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p>
    */
   ImageWidth?: number
   /**
-   * <p>输出图像高度，<strong>仅AI扩图场景有效</strong>。</p>
+   * <p>输出图像高度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p>
    */
   ImageHeight?: number
   /**

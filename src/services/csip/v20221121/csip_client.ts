@@ -118,6 +118,7 @@ import {
   CreateImageRegistryListExportJobRequest,
   ModifyCSIPLicenseBindsResponse,
   BehaviorSummary,
+  ModifyLogAnalysisStoreRegionResponse,
   CreateImageVirusWhitelistRequest,
   DescribeDspmRiskStrategyGroupRequest,
   IaCFileRisk,
@@ -173,7 +174,7 @@ import {
   ModifyDspmAssetAccountPrivilegesResponse,
   AssetBaselineRisk,
   DeleteDspmIdentifyComplianceCategoryRelationRequest,
-  DescribeUebaRuleResponse,
+  CICDToken,
   DescribeAssetTreeResponse,
   ModifyBaselineSyncConfRequest,
   CreateSandboxLLMAuditRuleRequest,
@@ -928,7 +929,7 @@ import {
   UpdateAlertStatusListRequest,
   DeleteBaselineIgnorePolicyResponse,
   DescribeLoginWhiteCombinedListRequest,
-  DescribeVulRiskRelateComponentRequest,
+  DescribeLogAnalysisAccessConfigResponse,
   CreateCSIPManualMalwareScanRequest,
   DescribeDspmSyncUsersStatusRequest,
   DescribeLighthouseFirewallRulesResponse,
@@ -1087,7 +1088,7 @@ import {
   DescribeAKAnalysisDetailRequest,
   DescribeDspmStatisticsResponse,
   CreateClusterListExportJobRequest,
-  CICDToken,
+  DescribeUebaRuleResponse,
   DescribeImageRegistryTimedScanTaskPreviewResponse,
   NetworkCardInfo,
   CloudFromCnt,
@@ -1159,6 +1160,7 @@ import {
   MachineCoreModule,
   CreateAssetTagResponse,
   TrafficSandboxLLMAuditRuleInfo,
+  ModifyRuleItem,
   ModifyExposureAutoTagRuleResponse,
   DescribeSCFAliasListResponse,
   DescribeCloudFunctionListRequest,
@@ -1198,6 +1200,7 @@ import {
   DescribeDspmIdentifyInfoListRequest,
   ClbListenerRuleItem,
   ModifyCosAuditBucketMonitorStatusResponse,
+  DescribeVulRiskRelateComponentRequest,
   DspmDictionary,
   CosDictionary,
   DescribeWebhookPolicyListResponse,
@@ -1473,6 +1476,7 @@ import {
   Tags,
   DescribeAssetComponentListRequest,
   ModifyShareUserAKRequest,
+  DescribeLogAnalysisAccessConfigRequest,
   DescribeAbTestUserRequest,
   ProtectionConfigItem,
   DescribeCosRiskActionListResponse,
@@ -1662,7 +1666,7 @@ import {
   CreateCosAssetSyncTaskResponse,
   BaselineClusterAsset,
   ModifyBaselineUserWeakPasswordConfResponse,
-  ModifyRuleItem,
+  ModifyLogAnalysisStoreRegionRequest,
   AssetStatisticsInfo,
   CreateImageComponentListExportJobResponse,
   ModifyWebhookPolicyStatusResponse,
@@ -7517,6 +7521,16 @@ capi 层处理流程：
   }
 
   /**
+   * 查询日志接入概览信息列表。返回当前版本配置、检索页的 V1 栏，以及存储页和投递页使用的可配置产品列表。
+   */
+  async DescribeLogAnalysisAccessConfig(
+    req: DescribeLogAnalysisAccessConfigRequest,
+    cb?: (error: string, rep: DescribeLogAnalysisAccessConfigResponse) => void
+  ): Promise<DescribeLogAnalysisAccessConfigResponse> {
+    return this.request("DescribeLogAnalysisAccessConfig", req, cb)
+  }
+
+  /**
    * 批量切换 DLP 用户规则的启禁用状态。任一规则不存在、属于其他租户或已删除时整体返回错误
    */
   async ModifySandboxDLPRuleStatus(
@@ -8173,6 +8187,16 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeCWPTaskDurationResponse) => void
   ): Promise<DescribeCWPTaskDurationResponse> {
     return this.request("DescribeCWPTaskDuration", req, cb)
+  }
+
+  /**
+   * 保存用户存储地域
+   */
+  async ModifyLogAnalysisStoreRegion(
+    req: ModifyLogAnalysisStoreRegionRequest,
+    cb?: (error: string, rep: ModifyLogAnalysisStoreRegionResponse) => void
+  ): Promise<ModifyLogAnalysisStoreRegionResponse> {
+    return this.request("ModifyLogAnalysisStoreRegion", req, cb)
   }
 
   /**

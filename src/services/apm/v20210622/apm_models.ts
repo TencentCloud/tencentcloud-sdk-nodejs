@@ -485,6 +485,10 @@ export interface ModifyApmAssociationRequest {
    */
   PeerId?: string
   /**
+   * <p>关联产品所在地域，如 TDEM 业务系统所在地域（例如 ap-shanghai）。该值写入关联记录，并决定 APM 回查该关联产品时请求的地域；为空时取公共参数 Region。ProductName 为 TDEM 时必填</p>
+   */
+  PeerRegion?: string
+  /**
    * <p>CKafka消息主题</p>
    */
   Topic?: string

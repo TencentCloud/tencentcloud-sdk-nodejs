@@ -128,6 +128,16 @@ it("goosefs.v20220519.CreateUserQuota", async function () {
     }
 })
 
+it("goosefs.v20220519.ListClusters", async function () {
+    try {
+       const data = await client.ListClusters({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("goosefs.v20220519.ModifyDataRepositoryBandwidth", async function () {
     try {
        const data = await client.ModifyDataRepositoryBandwidth({})

@@ -2092,6 +2092,10 @@ export interface CreateInferenceServiceRequest {
    * <p>可选：创建时一并挂载的 LoRA 模型版本（首次启动即生效）</p>
    */
   LoraBindings?: Array<LoraAdapterBinding>
+  /**
+   * <p>未指定 ApiKeyIds 时，是否自动创建默认 API Key，默认 true。传 false 时，服务创建后不绑定任何 Key，需要再调用 CreateApiKey / BindApiKey 绑定后才能鉴权调用。指定了非空 ApiKeyIds 时，这个参数不生效。</p>
+   */
+  AutoCreateApiKey?: boolean
 }
 
 /**
@@ -3218,7 +3222,7 @@ export interface CreatePartitionQueueRequest {
    */
   QueueType: number
   /**
-   * <p>队列名称</p>
+   * <p>队列编码（不可变 code）：透传时按 RFC1123 校验并作为队列的固定标识；未透传时系统自动生成（格式 dlc-rg-xxxxxxxx）。落库后不可修改</p>
    */
   QueueName?: string
   /**
@@ -27605,6 +27609,10 @@ export interface ListApiKeysRequest {
    * <p>排序字段列表</p>
    */
   SortFields?: Array<SortField>
+  /**
+   * <p>按推理服务 ID 过滤（在服务端过滤）。效果和 Filters 里传 Name=ServiceId 一样，两种都传时以这个参数为准。服务不存在时返回空列表。</p>
+   */
+  ServiceId?: string
 }
 
 /**

@@ -1083,6 +1083,10 @@ export interface AudioResult {
    * <p>AIGC音频片段审核结果</p>
    */
   AIGCRecognitionResults?: Array<AIGCRecognitionResult>
+  /**
+   * <p>命中信息</p>
+   */
+  HitSnippetInfos?: Array<HitSnippetInfos>
 }
 
 /**
