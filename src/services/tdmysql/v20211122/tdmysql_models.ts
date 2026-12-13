@@ -1491,6 +1491,14 @@ export interface CreateCloneInstanceRequest {
    */
   InstanceId: string
   /**
+   * <p>存储节点CPU核数</p>
+   */
+  StorageNodeCpu?: number
+  /**
+   * <p>存储节点内存大小</p>
+   */
+  StorageNodeMem?: number
+  /**
    * <p>实例名称，要求长度1-60，允许包含中文、英文大小写、数字、-、_</p>
    */
   InstanceName?: string
@@ -1502,14 +1510,6 @@ export interface CreateCloneInstanceRequest {
    * <p>备份回档名称</p>
    */
   BackupName?: string
-  /**
-   * <p>存储节点CPU核数</p>
-   */
-  StorageNodeCpu?: number
-  /**
-   * <p>存储节点内存大小</p>
-   */
-  StorageNodeMem?: number
   /**
    * <p>创建版本</p>
    */

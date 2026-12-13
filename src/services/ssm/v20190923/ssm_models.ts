@@ -86,7 +86,7 @@ export interface DescribeSecretResponse {
    */
   Status?: string
   /**
-   * <p>删除日期，uinx 时间戳，非计划删除状态的凭据为0。</p>
+   * <p>删除日期，unix 时间戳，非计划删除状态的凭据为0。</p>
    */
   DeleteTime?: number
   /**
@@ -177,15 +177,15 @@ export type DescribeSupportedProductsRequest = null
  */
 export interface SecretAccount {
   /**
-   *
+   * <p>凭据拥有者账号的主账号 UIN。</p>
    */
   AccountUin?: string
   /**
-   *
+   * <p>凭据拥有者账号的名称。</p><p>拥有者为请求者本人（单账号场景）时，没有名称数据来源，返回空字符串。</p>
    */
   AccountName?: string
   /**
-   *
+   * <p>凭据拥有者账号的 AppID。</p>
    */
   AccountAppID?: string
 }
@@ -229,7 +229,7 @@ export interface DeleteSecretRequest {
    */
   RecoveryWindowInDays?: number
   /**
-   * <p>当凭据类型为SSH密钥对凭据时，此字段有效，取值：<br>True -- 表示不仅仅清理此凭据中存储的SSH密钥信息，还会将SSH密钥对从CVM侧进行清理。注意，如果SSH密钥此时绑定了CVM实例，那么会清理失败。<br>False --  表示仅仅清理此凭据中存储的SSH密钥信息，不在CVM进侧进行清理。</p>
+   * <p>当凭据类型为SSH密钥对凭据时，此字段有效，取值：<br>True -- 表示不仅仅清理此凭据中存储的SSH密钥信息，还会将SSH密钥对从CVM侧进行清理。注意，如果SSH密钥此时绑定了CVM实例，那么会清理失败。<br>False --  表示仅仅清理此凭据中存储的SSH密钥信息，不在CVM侧进行清理。</p>
    */
   CleanSSHKey?: boolean
   /**
@@ -283,7 +283,7 @@ export interface CreateSecretRequest {
    */
   Tags?: Array<Tag>
   /**
-   * <p>KMS的独享集群的ID。当KmsKeyId为空,并且用户的KMS存在有效的HsmClusterId时有效。</p>
+   * <p>KMS的独享集群的ID。当KmsKeyId为空,并且用户的KMS存在有效的HsmClusterId时有效。</p><p>取值参考：DescribeClusters</p><p>可通过云加密机服务的 DescribeClusters 接口查询集群列表获取。</p>
    */
   KmsHsmClusterId?: string
   /**
@@ -319,7 +319,7 @@ export interface CreateProductSecretRequest {
    */
   SecretName: string
   /**
-   * <p>创建的云产品账号名称。</p><p>入参限制：账号名称的格式和长度限制以对应云产品为准，并需预留轮转账号名称所需的长度。</p>
+   * <p>创建的云产品账号名称。</p><p>入参限制：以字母开头，只能包含字母、数字和下划线；长度不能超过对应云产品账号名的最大长度，并需为轮转账号名预留 _r 后缀所占的 2 个字符。</p>
    */
   UserNamePrefix: string
   /**
@@ -327,7 +327,7 @@ export interface CreateProductSecretRequest {
    */
   ProductName: string
   /**
-   * <p>云产品实例ID。</p>
+   * <p>云产品实例ID。</p><p>取值参考：</p><ul><li>DescribeInstanceInfo</li><li><a href="https://cloud.tencent.com/document/api/240/35769">DescribeDBInstances</a></li><li><a href="https://cloud.tencent.com/document/api/239/20018">DescribeInstances</a></li><li>DescribeInstances</li></ul><p>实例ID为凭据所绑定云产品的实例ID，请通过对应云产品的实例查询接口获取；PostgreSQL、TDSQL-C 等产品可在对应产品的控制台实例列表中查看。</p>
    */
   InstanceID: string
   /**
@@ -363,7 +363,7 @@ export interface CreateProductSecretRequest {
    */
   RotationFrequency?: number
   /**
-   * <p>KMS的独享集群的ID。当KmsKeyId为空,并且用户的KMS存在有效的HsmClusterId时有效。</p>
+   * <p>KMS的独享集群的ID。当KmsKeyId为空,并且用户的KMS存在有效的HsmClusterId时有效。</p><p>取值参考：DescribeClusters</p><p>可通过云加密机服务的 DescribeClusters 接口查询集群列表获取。</p>
    */
   KmsHsmClusterId?: string
   /**
@@ -486,7 +486,7 @@ export interface SecretMetadata {
    */
   CreateUin?: number
   /**
-   * <p>凭据状态：Enabled、Disabled、PendingDelete、Creating、Failed</p>
+   * <p>凭据状态，取值如下：</p><p>枚举值：</p><ul><li>Enabled： 凭据已启用</li><li>Disabled： 凭据已禁用</li><li>PendingDelete： 计划删除中</li><li>PendingCreate： 云产品凭据创建中</li><li>CreateFailed： 云产品凭据创建失败</li><li>Deleting： 云产品凭据异步删除中</li><li>DeleteFailed： 云产品凭据异步删除失败</li></ul>
    */
   Status?: string
   /**
@@ -506,7 +506,7 @@ export interface SecretMetadata {
    */
   RotationStatus?: number
   /**
-   * <p>下一次轮转开始时间，uinx 时间戳</p>
+   * <p>下一次轮转开始时间，unix 时间戳</p>
    */
   NextRotationTime?: number
   /**
@@ -562,7 +562,7 @@ export interface SecretMetadata {
    */
   TargetUinString?: string
   /**
-   *
+   * <p>凭据归属账号信息</p>
    */
   Owner?: SecretAccount
 }
@@ -823,7 +823,7 @@ export interface CreateSSHKeyPairSecretRequest {
    */
   SSHKeyName?: string
   /**
-   * <p>KMS的独享集群的ID。当KmsKeyId为空,并且用户的KMS存在有效的HsmClusterId时有效。</p>
+   * <p>KMS的独享集群的ID。当KmsKeyId为空,并且用户的KMS存在有效的HsmClusterId时有效。</p><p>取值参考：DescribeClusters</p><p>可通过云加密机服务的 DescribeClusters 接口查询集群列表获取。</p>
    */
   KmsHsmClusterId?: string
   /**
@@ -845,7 +845,7 @@ export interface UpdateRotationStatusRequest {
    */
   SecretName: string
   /**
-   * <p>是否开启轮转。<br>true -- 开启轮转；<br>false -- 禁止轮转。</p>
+   * <p>是否开启轮转。</p><p>枚举值：</p><ul><li>true： 开启轮转</li><li>false： 禁止轮转</li></ul>
    */
   EnableRotation: boolean
   /**
@@ -943,7 +943,7 @@ export interface RotateProductSecretResponse {
  */
 export interface CreateServiceResponse {
   /**
-   * <p>义SSM 服务资源 ID，供调用方保存并标识该服务资源。</p><p>参数格式：一期后付费为 ssm_ 加 AppId，如 ssm_1250000000。</p><p>默认值：留空。</p><p>返回时资源可能仍在发货，不代表服务已可用。</p>
+   * <p>SSM 服务资源 ID，供调用方保存并标识该服务资源。</p><p>参数格式：一期后付费为 ssm_ 加 AppId，如 ssm_1250000000。</p><p>默认值：留空。</p><p>返回时资源可能仍在发货，不代表服务已可用。</p>
    */
   ResourceId?: string
   /**
@@ -997,7 +997,7 @@ export interface TagFilter {
    */
   TagKey: string
   /**
-   * 标签值
+   * <p>标签值。</p><p>标签值</p>
    */
   TagValue?: Array<string>
 }
@@ -1163,7 +1163,7 @@ export interface GetServiceStatusResponse {
  */
 export interface DescribeRotationDetailResponse {
   /**
-   * <p>否允许轮转，true表示开启轮转，false表示禁止轮转。</p>
+   * <p>是否允许轮转，true表示开启轮转，false表示禁止轮转。</p>
    */
   EnableRotation?: boolean
   /**
@@ -1203,17 +1203,7 @@ export interface EnableSecretRequest {
  */
 export interface ProductPrivilegeUnit {
   /**
-   * 权限名称，当前可选：
-GlobalPrivileges
-DatabasePrivileges
-TablePrivileges
-ColumnPrivileges
-
-当权限为DatabasePrivileges时，必须通过参数Database指定数据库名；
-
-当权限为TablePrivileges时，必须通过参数Database和TableName指定数据库名以及数据库中的表名；
-
-当权限为ColumnPrivileges时，必须通过参数Database、TableName和CoulmnName指定数据库、数据库中的表名以及表中的列名。
+   * <p>权限名称。</p><p>权限名称，当前可选：<br>GlobalPrivileges<br>DatabasePrivileges<br>TablePrivileges<br>ColumnPrivileges</p><p>当权限为DatabasePrivileges时，必须通过参数Database指定数据库名；</p><p>当权限为TablePrivileges时，必须通过参数Database和TableName指定数据库名以及数据库中的表名；</p><p>当权限为ColumnPrivileges时，必须通过参数Database、TableName和ColumnName指定数据库、数据库中的表名以及表中的列名。</p>
    */
   PrivilegeName: string
   /**

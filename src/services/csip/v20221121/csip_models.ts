@@ -19284,6 +19284,16 @@ export interface DescribeDspmPayInfoResponse {
 }
 
 /**
+ * 日志接入源信息
+ */
+export interface LogAccessSourceEntry {
+  /**
+   * <p>日志过期时间。为空表示未过期</p><p>参数格式：YYYY-DD-MM hh:mm:ss</p>
+   */
+  LogExpireTime?: string
+}
+
+/**
  * ModifyDspmIpInfo请求参数结构体
  */
 export interface ModifyDspmIpInfoRequest {
@@ -54251,6 +54261,20 @@ export interface ClbListenerItem {
 export type DescribeSandboxLLMAuditSystemRuleListRequest = null
 
 /**
+ * ModifyLogAnalysisAccessConfig请求参数结构体
+ */
+export interface ModifyLogAnalysisAccessConfigRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>日志接入配置信息列表</p>
+   */
+  LogAccessChangeList?: Array<LogAccessSourceEntry>
+}
+
+/**
  * 漏洞修复任务明细项
  */
 export interface VulFixTaskDetailItem {
@@ -54466,6 +54490,20 @@ export interface DeleteDspmIdentifyRuleRequest {
    * <p>操作来源：空/dspm=数据库风险监测入口，cos=对象存储风险监测入口</p>
    */
   OperationSource?: string
+}
+
+/**
+ * ModifyLogAnalysisAccessConfig返回参数结构体
+ */
+export interface ModifyLogAnalysisAccessConfigResponse {
+  /**
+   * <p>修改结果信息</p>
+   */
+  ReturnMessage?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**

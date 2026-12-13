@@ -221,6 +221,7 @@ import {
   ModifySafeRuleResponse,
   CloudAppWebHook,
   DeleteCloudAppVersionRequest,
+  QpsConfig,
   DescribeCloudAppInfoResponse,
   EnvBillingInfoItem,
   CreateHTTPServiceRouteResponse,
@@ -2139,7 +2140,7 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
    * 查询环境详细信息
    */
   async DescribeEnvInfo(
-    req?: DescribeEnvInfoRequest,
+    req: DescribeEnvInfoRequest,
     cb?: (error: string, rep: DescribeEnvInfoResponse) => void
   ): Promise<DescribeEnvInfoResponse> {
     return this.request("DescribeEnvInfo", req, cb)

@@ -6319,7 +6319,7 @@ export interface SubmitMarkEssayAgentJobRequest {
    */
   ImageBase64List?: Array<string>
   /**
-   * <p>图片/PDF的 Url 地址。要求图片经Base64编码后不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。  示例值：https://ocr-demo-1254418846.cos.ap-guangzhou.myqcloud.com/general/GeneralAccurateOCR/GeneralAccurateOCR1.jpg</p>
+   * <p>图片/PDF的 Url 地址。要求图片url不超过100M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。  示例值：https://ocr-demo-1254418846.cos.ap-guangzhou.myqcloud.com/general/GeneralAccurateOCR/GeneralAccurateOCR1.jpg</p>
    */
   ImageUrlList?: Array<string>
   /**
@@ -6332,7 +6332,7 @@ export interface SubmitMarkEssayAgentJobRequest {
    */
   QuestionConfigMap?: string
   /**
-   * <p>agent支持的类型枚举,不同类型输出结果不一样，默认为0</p><p>0:表示中英文作文批改Agent</p><p>1:表示教辅试卷题库拆录Agent(支持拆录含解析与答案的教辅（解析、答案可与正文分置首尾，或与试题混排）、多页成套标准答案试卷及带有手写批注痕迹的试题)</p><p>2:表示教辅试卷题库拆录Agent(带坐标版)，在AgentType=1基础上支持返回每页图片、题目坐标、插图坐标、选择题选项拆分</p>
+   * <p>agent支持的类型枚举,不同类型输出结果不一样，默认为0</p><p>0:表示中英文作文批改Agent</p><p>1:表示教辅试卷题库拆录Agent(支持拆录含解析与答案的教辅（解析、答案可与正文分置首尾，或与试题混排）、多页成套标准答案试卷及带有手写批注痕迹的试题)</p><p>2:表示教辅试卷题库拆录Agent(带坐标版)，在AgentType=1基础上支持返回每页图片、题目坐标、插图坐标、选择题选项拆分</p><p>3:表示答题卡批改Agent，urlList第1张默认为标准答案答题卡，第2到第n张为学生待批改答题卡，n最大50。批改返回每道题答案判断结果</p>
    */
   AgentType?: number
   /**

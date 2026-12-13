@@ -565,6 +565,37 @@ export interface RocketMQGroup {
 }
 
 /**
+ * 路由任务源/目标的网络连接配置
+ */
+export interface RouterNetworkConnectConfig {
+  /**
+   * <p>网络连接方式。<br>VPC：私有网络<br>PUBLIC：公网<br>VGW：专线</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NetworkConnectType?: string
+  /**
+   * <p>VPC ID，网络连接方式为 VPC 时必填</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  VpcId?: string
+  /**
+   * <p>子网 ID，网络连接方式为 VPC 时必填</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SubnetId?: string
+  /**
+   * <p>专线类型，网络连接方式为专线时必填。<br>CCN：云联网<br>DCG：专线网关</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  VgwType?: string
+  /**
+   * <p>云联网 ID 或专线网关 ID，网络连接方式为专线时必填</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ExtraNetworkId?: string
+}
+
+/**
  * ModifyRabbitMQUser请求参数结构体
  */
 export interface ModifyRabbitMQUserRequest {
@@ -1229,11 +1260,11 @@ export interface DescribeRocketMQVipInstanceDetailResponse {
  */
 export interface DescribeRabbitMQVirtualHostResponse {
   /**
-   * 返回vhost数量
+   * <p>返回vhost数量</p>
    */
   TotalCount?: number
   /**
-   * vhost详情列表
+   * <p>vhost详情列表</p>
    */
   VirtualHostList?: Array<RabbitMQVirtualHostInfo>
   /**
@@ -1580,34 +1611,42 @@ export interface DescribeCmqTopicsResponse {
  */
 export interface DescribeRocketMQMsgTraceRequest {
   /**
-   * 集群id
+   * <p>集群id</p>
    */
   ClusterId: string
   /**
-   * 命名空间，4.x 通用集群命名空间固定为: tdmq_default
+   * <p>命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
    */
   EnvironmentId: string
   /**
-   * 主题，rocketmq查询死信时值为groupId
+   * <p>主题，rocketmq查询死信时值为groupId</p>
    */
   TopicName: string
   /**
-   * 消息id
+   * <p>消息id</p>
    */
   MsgId: string
   /**
-   * 消费组、订阅
+   * <p>消费组、订阅</p>
    */
   GroupName?: string
   /**
-   * 查询死信时该值为true
+   * <p>查询死信时该值为true</p>
    * @deprecated
    */
   QueryDLQMsg?: boolean
   /**
-   * 查询死信时该值为true
+   * <p>查询死信时该值为true</p>
    */
   QueryDeadLetterMessage?: string
+  /**
+   * <p>是否在查询延迟消息的轨迹</p><p>枚举值：</p><ul><li>true： 查询延迟消息轨迹</li><li>false： 查询非延迟消息轨迹</li></ul>
+   */
+  QueryDelayMessage?: boolean
+  /**
+   * <p>是否为重试消息</p>
+   */
+  QueryRetryMessage?: boolean
 }
 
 /**
@@ -1924,15 +1963,15 @@ export interface DeleteRocketMQNamespaceRequest {
  */
 export interface DeleteRabbitMQPermissionRequest {
   /**
-   * 实例 ID，形如 amqp-xxxxxxxx。有效的 InstanceId 可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询。
+   * <p>实例 ID，形如 amqp-xxxxxxxx。有效的 InstanceId 可通过登录 <a href="https://console.cloud.tencent.com/trabbitmq/cluster?rid=1">TDMQ RabbitMQ 控制台</a>查询。</p>
    */
   InstanceId: string
   /**
-   * 用户名，形如 admin。有效的 User 名称可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询，点击集群列表中的集群，进入集群详情，并在用户与权限页签中找到用户列表，从而找到用户名称。
+   * <p>用户名，形如 admin。有效的 User 名称可通过登录 <a href="https://console.cloud.tencent.com/trabbitmq/cluster?rid=1">TDMQ RabbitMQ 控制台</a>查询，点击集群列表中的集群，进入集群详情，并在用户与权限页签中找到用户列表，从而找到用户名称。</p>
    */
   User: string
   /**
-   * VirtualHost 名称，形如 testvhost。有效的 VirtualHost 名称可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询，在左侧导航栏点击 Vhost，并在 Vhost 列表中找到 Vhost 名称。
+   * <p>VirtualHost 名称，形如 testvhost。有效的 VirtualHost 名称可通过登录 <a href="https://console.cloud.tencent.com/trabbitmq/cluster?rid=1">TDMQ RabbitMQ 控制台</a>查询，在左侧导航栏点击 Vhost，并在 Vhost 列表中找到 Vhost 名称。</p>
    */
   VirtualHost: string
 }
@@ -2014,57 +2053,74 @@ export interface ReceiveMessageResponse {
  */
 export interface CreateRocketMQVipInstanceRequest {
   /**
-   * 实例名称
+   * <p>实例名称</p>
    */
   Name: string
   /**
-   * 集群规格，支持规格有 1.通用型:rocket-vip-basic-0; 2.基础型:rocket-vip-basic-1; 3.标准型:rocket-vip-basic-2; 4.高阶Ⅰ型:rocket-vip-basic-3; 5.高阶Ⅱ型:rocket-vip-basic-4
+   * <p>VPC信息</p>
+   */
+  VpcInfo: RocketMQVpcInfo
+  /**
+   * <p>集群规格，支持规格有 1.通用型:rocket-vip-basic-0; 2.基础型:rocket-vip-basic-1; 3.标准型:rocket-vip-basic-2; 4.高阶Ⅰ型:rocket-vip-basic-3; 5.高阶Ⅱ型:rocket-vip-basic-4</p>
    */
   Spec: string
   /**
-   * 单节点存储空间，GB为单位，最低200GB
+   * <p>单节点存储空间，GB为单位，最低100GB</p>
    */
   StorageSize: number
   /**
-   * 节点部署的区域ID列表，如广州一区，则是100001，具体可查询腾讯云官网
+   * <p>节点部署的可用区域ID列表，如广州一区，则是100001，具体可查询腾讯云官网</p>
    */
-  ZoneIds: Array<string>
+  ZoneIds?: Array<string>
   /**
-   * VPC信息
-   */
-  VpcInfo: VpcInfo
-  /**
-   * 购买时长，月为单位
-   */
-  TimeSpan: number
-  /**
-   * 节点数量，创建专享集群时必填
-   */
-  NodeCount?: number
-  /**
-   * 通用集群规格标识，新购通用集群时必填，从 [DescribeRocketMQGeneralSKUs](https://cloud.tencent.com/document/api/1179/127066) 接口返回的 [GeneralSKU](https://cloud.tencent.com/document/api/1179/46089#GeneralSKU) 字段获取。
+   * <p>通用集群规格标识，新购通用集群时必填，从 <a href="https://cloud.tencent.com/document/api/1179/127066">DescribeRocketMQGeneralSKUs</a> 接口返回的 <a href="https://cloud.tencent.com/document/api/1179/46089#GeneralSKU">GeneralSKU</a> 字段获取。</p>
    */
   GeneralSkuCode?: string
   /**
-   * 是否用于迁移上云，默认为false
+   * <p>节点数量，创建专享集群时必填</p>
    */
-  SupportsMigrateToCloud?: boolean
+  NodeCount?: number
   /**
-   * 是否开启公网
+   * <p>是否开启公网</p>
    */
   EnablePublic?: boolean
   /**
-   * 公网带宽，在开启公网情况下为必传字段
+   * <p>公网带宽，在开启公网情况下为必传字段</p>
    */
   Bandwidth?: number
   /**
-   * 公网白名单
+   * <p>公网白名单</p>
    */
   IpRules?: Array<PublicAccessRule>
   /**
-   * 标签
+   * <p>公网是否按流量计费</p>
+   */
+  BillingFlow?: boolean
+  /**
+   * <p>最大topic数量</p>
+   */
+  MaxTopicNum?: number
+  /**
+   * <p>计费模式</p><p>枚举值：</p><ul><li>POSTPAID： 后付费</li><li>PREPAID： 预付费</li></ul>
+   */
+  PayMode?: string
+  /**
+   * <p>购买时长，月为单位</p>
+   */
+  TimeSpan?: number
+  /**
+   * <p>是否自动续费</p>
+   */
+  RenewFlag?: number
+  /**
+   * <p>标签</p>
    */
   Tags?: Array<Tag>
+  /**
+   * <p>是否用于迁移上云，默认为false</p>
+   * @deprecated
+   */
+  SupportsMigrateToCloud?: boolean
 }
 
 /**
@@ -2514,31 +2570,33 @@ export interface DescribePulsarProInstancesRequest {
  */
 export interface RocketMQGroupConfig {
   /**
-   * 命名空间
+   * <p>命名空间</p>
    */
   Namespace: string
   /**
-   * 消费组名称
+   * <p>消费组名称</p>
    */
   GroupName: string
   /**
-   * 是否开启广播消费
+   * <p>是否开启广播消费</p>
    */
   ConsumeBroadcastEnable: boolean
   /**
-   * 是否开启消费
+   * <p>是否开启消费</p>
    */
   ConsumeEnable: boolean
   /**
-   * 备注信息
+   * <p>备注信息</p>
    */
   Remark?: string
   /**
-   * 协议类型，支持以下枚举值
-TCP;
-HTTP;
+   * <p>协议类型，支持以下枚举值<br>TCP;<br>HTTP;</p>
    */
   ConsumerGroupType?: string
+  /**
+   * <p>绑定的标签列表</p>
+   */
+  TagList?: Array<Tag>
 }
 
 /**
@@ -2590,6 +2648,16 @@ export interface ClearCmqQueueResponse {
 }
 
 /**
+ * UnbindCmqDeadLetter请求参数结构体
+ */
+export interface UnbindCmqDeadLetterRequest {
+  /**
+   * 死信策略源队列名称，调用本接口会清空该队列的死信队列策略。
+   */
+  SourceQueueName: string
+}
+
+/**
  * DescribeTopicMsgs请求参数结构体
  */
 export interface DescribeTopicMsgsRequest {
@@ -2626,6 +2694,11 @@ export interface DescribeTopicMsgsRequest {
    */
   ClusterId?: string
 }
+
+/**
+ * CreateRabbitMQPrometheusEndpoint请求参数结构体
+ */
+export type CreateRabbitMQPrometheusEndpointRequest = null
 
 /**
  * DeleteCmqQueue请求参数结构体
@@ -2958,29 +3031,29 @@ export interface DescribeRabbitMQNodeListResponse {
  */
 export interface RocketMQTopicConfig {
   /**
-   * 命名空间
+   * <p>命名空间</p>
    */
   Namespace: string
   /**
-   * 主题名称
+   * <p>主题名称</p>
    */
   TopicName: string
   /**
-   * 主题类型：
-Normal，普通
-PartitionedOrder, 分区顺序
-Transaction，事务消息
-DelayScheduled，延迟/定时消息
+   * <p>主题类型：<br>Normal，普通<br>PartitionedOrder, 分区顺序<br>Transaction，事务消息<br>DelayScheduled，延迟/定时消息</p>
    */
   Type: string
   /**
-   * 分区个数
+   * <p>分区个数</p>
    */
   Partitions: number
   /**
-   * 备注信息
+   * <p>备注信息</p>
    */
   Remark?: string
+  /**
+   * <p>绑定的标签列表</p>
+   */
+  TagList?: Array<Tag>
 }
 
 /**
@@ -3181,6 +3254,10 @@ export interface PulsarProClusterInfo {
    * <p>是否开启磁盘自动扩容。枚举值：0-关闭，1-开启</p>
    */
   AutoExpansionEnabled?: number
+  /**
+   * <p>付费类型，0：按量 ，1：包年包月</p><p>枚举值：</p><ul><li>1： 包年包月</li></ul>
+   */
+  PayMode?: number
 }
 
 /**
@@ -3394,57 +3471,56 @@ export interface DescribeBindClustersResponse {
  */
 export interface ExportRocketMQMessageDetailResponse {
   /**
-   * 消息id
+   * <p>消息id</p>
    */
   MsgId?: string
   /**
-   * 消息生成时间戳
+   * <p>消息生成时间戳</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   BornTimestamp?: number
   /**
-   * 消息存储时间戳
+   * <p>消息存储时间戳</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   StoreTimestamp?: number
   /**
-   * 消息生产客户端地址
+   * <p>消息生产客户端地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   BornHost?: string
   /**
-   * 消息Tag
+   * <p>消息Tag</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   MsgTag?: string
   /**
-   * 消息Key
+   * <p>消息Key</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   MsgKey?: string
   /**
-   * 消息属性
+   * <p>消息属性</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Properties?: string
   /**
-   * 消息重试次数
+   * <p>消息重试次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ReConsumeTimes?: number
   /**
-   * Base64编码格式字符串
+   * <p>Base64编码格式字符串</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   MsgBody?: string
   /**
-   * 消息内容的CRC32 Code
+   * <p>消息内容的CRC32 Code</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   MsgBodyCRC?: number
   /**
-   * 消息体大小（单位K）
-当大于2048时不返回消息
+   * <p>消息体大小（单位K）<br>当大于2048时不返回消息</p>
    */
   MsgBodySize?: number
   /**
@@ -3476,37 +3552,21 @@ export interface ModifyRabbitMQVirtualHostRequest {
 }
 
 /**
- * ReceiveMessage请求参数结构体
+ * DescribeRocketMQNamespaces返回参数结构体
  */
-export interface ReceiveMessageRequest {
+export interface DescribeRocketMQNamespacesResponse {
   /**
-   * 接收消息的topic的名字, 这里尽量需要使用topic的全路径，如果不指定，即：tenant/namespace/topic。默认使用的是：public/default
+   * 命名空间列表
    */
-  Topic: string
+  Namespaces?: Array<RocketMQNamespace>
   /**
-   * 订阅者的名字
+   * 总条数
    */
-  SubscriptionName: string
+  TotalCount?: number
   /**
-   * 默认值为1000，consumer接收的消息会首先存储到receiverQueueSize这个队列中，用作调优接收消息的速率
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  ReceiverQueueSize?: number
-  /**
-   * 默认值为：Earliest。用作判定consumer初始接收消息的位置，可选参数为：Earliest, Latest
-   */
-  SubInitialPosition?: string
-  /**
-   * 用于设置BatchReceivePolicy，指在一次batch中最多接收多少条消息，默认是 0。即不开启BatchReceivePolicy
-   */
-  MaxNumMessages?: number
-  /**
-   * 用于设置BatchReceivePolicy，指在一次batch中最多接收的消息体有多大，单位是 bytes。默认是 0，即不开启BatchReceivePolicy
-   */
-  MaxNumBytes?: number
-  /**
-   * 用于设置BatchReceivePolicy，指在一次batch消息的接收z中最多等待的超时时间，单位是毫秒。默认是 0，即不开启BatchReceivePolicy
-   */
-  Timeout?: number
+  RequestId?: string
 }
 
 /**
@@ -4049,6 +4109,37 @@ export interface RouterTencentMQTTTarget {
 }
 
 /**
+ * 同 UniqKey/MsgId 命中的其它消息项
+ */
+export interface DuplicateMsgItem {
+  /**
+   * 消息体
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Body?: string
+  /**
+   * 详情参数
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Properties?: string
+  /**
+   * 生产时间
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ProduceTime?: string
+  /**
+   * 消息ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MsgId?: string
+  /**
+   * 生产者地址
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ProducerAddr?: string
+}
+
+/**
  * DescribeRocketMQCluster返回参数结构体
  */
 export interface DescribeRocketMQClusterResponse {
@@ -4159,7 +4250,7 @@ export interface ModifyClusterRequest {
  */
 export interface CreateRocketMQVipInstanceResponse {
   /**
-   * 集群ID
+   * <p>集群ID</p>
    */
   ClusterId?: string
   /**
@@ -5117,6 +5208,11 @@ export interface RouterTencentMQTTSource {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Endpoint?: string
+  /**
+   * <p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PayloadSql?: string
 }
 
 /**
@@ -5404,41 +5500,46 @@ export interface Cluster {
  */
 export interface RocketMQMsgLog {
   /**
-   * 消息id
+   * <p>消息id</p>
    */
   MsgId?: string
   /**
-   * 消息tag
+   * <p>消息tag</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   MsgTag?: string
   /**
-   * 消息key
+   * <p>消息key</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   MsgKey?: string
   /**
-   * 客户端地址
+   * <p>客户端地址</p>
    */
   ProducerAddr?: string
   /**
-   * 消息发送时间
+   * <p>消息发送时间</p>
    */
   ProduceTime?: string
   /**
-   * pulsar消息id
+   * <p>pulsar消息id</p>
    */
   PulsarMsgId?: string
   /**
-   * 死信重发次数
+   * <p>死信重发次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   DeadLetterResendTimes?: number
   /**
-   * 死信重发成功次数
+   * <p>死信重发成功次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ResendSuccessCount?: number
+  /**
+   * <p>消息进入死信队列的时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EnterDeadLetterTime?: string
 }
 
 /**
@@ -6110,6 +6211,24 @@ export interface Filter {
 }
 
 /**
+ * VPC 信息
+ */
+export interface RocketMQVpcInfo {
+  /**
+   * <p>vpc信息</p>
+   */
+  VpcId: string
+  /**
+   * <p>子网信息</p>
+   */
+  SubnetId: string
+  /**
+   * <p>VPC 名称</p>
+   */
+  VpcName?: string
+}
+
+/**
  * DescribeRocketMQPublicAccessMonitorData请求参数结构体
  */
 export interface DescribeRocketMQPublicAccessMonitorDataRequest {
@@ -6384,6 +6503,16 @@ export interface SendCmqMsgRequest {
 }
 
 /**
+ * DescribeRabbitMQPrometheusEndpoint返回参数结构体
+ */
+export interface DescribeRabbitMQPrometheusEndpointResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * RabbitMQ 实例用户配额信息
  */
 export interface RabbitMQUserQuota {
@@ -6396,6 +6525,11 @@ export interface RabbitMQUserQuota {
    */
   UsedUser?: number
 }
+
+/**
+ * DeleteRabbitMQPrometheusEndpoint请求参数结构体
+ */
+export type DeleteRabbitMQPrometheusEndpointRequest = null
 
 /**
  * CreateRabbitMQVirtualHost返回参数结构体
@@ -6703,6 +6837,16 @@ export interface DescribeRocketMQMsgResponse {
    */
   MessageTracksCount?: number
   /**
+   * <p>同 UniqKey/MsgId 命中的其它消息列表（不含主消息本身）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DuplicateMessages?: Array<DuplicateMsgItem>
+  /**
+   * <p>同 UniqKey/MsgId 命中的其它消息总条数，为 0 时表示没有重复消息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DuplicateMessagesCount?: number
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -6938,6 +7082,16 @@ export interface RouterRocketMQSource {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   SourceConsumeConcurrentThreadCount?: number
+  /**
+   * <p>是否使用阿里云 5.x Serverless 接入</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AliYunServerlessPublicEndpoint?: boolean
+  /**
+   * <p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PayloadSql?: string
 }
 
 /**
@@ -7017,6 +7171,18 @@ export interface PulsarProClusterSpecInfo {
    * <p>当前集群可使用的全量TPS，包括弹性TPS</p>
    */
   TotalTps?: number
+  /**
+   * <p>集群当前已使用的总分区数</p>
+   */
+  TopicsPartitionsUsed?: number
+  /**
+   * <p>主题已使用数</p>
+   */
+  TopicsUsed?: number
+  /**
+   * <p>主题可调整上限</p>
+   */
+  MaxTopicsUpperBound?: number
 }
 
 /**
@@ -7176,21 +7342,37 @@ UNKNOWN: 查询不到消费状态
 }
 
 /**
- * DescribeRocketMQNamespaces返回参数结构体
+ * ReceiveMessage请求参数结构体
  */
-export interface DescribeRocketMQNamespacesResponse {
+export interface ReceiveMessageRequest {
   /**
-   * 命名空间列表
+   * 接收消息的topic的名字, 这里尽量需要使用topic的全路径，如果不指定，即：tenant/namespace/topic。默认使用的是：public/default
    */
-  Namespaces?: Array<RocketMQNamespace>
+  Topic: string
   /**
-   * 总条数
+   * 订阅者的名字
    */
-  TotalCount?: number
+  SubscriptionName: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * 默认值为1000，consumer接收的消息会首先存储到receiverQueueSize这个队列中，用作调优接收消息的速率
    */
-  RequestId?: string
+  ReceiverQueueSize?: number
+  /**
+   * 默认值为：Earliest。用作判定consumer初始接收消息的位置，可选参数为：Earliest, Latest
+   */
+  SubInitialPosition?: string
+  /**
+   * 用于设置BatchReceivePolicy，指在一次batch中最多接收多少条消息，默认是 0。即不开启BatchReceivePolicy
+   */
+  MaxNumMessages?: number
+  /**
+   * 用于设置BatchReceivePolicy，指在一次batch中最多接收的消息体有多大，单位是 bytes。默认是 0，即不开启BatchReceivePolicy
+   */
+  MaxNumBytes?: number
+  /**
+   * 用于设置BatchReceivePolicy，指在一次batch消息的接收z中最多等待的超时时间，单位是毫秒。默认是 0，即不开启BatchReceivePolicy
+   */
+  Timeout?: number
 }
 
 /**
@@ -7332,39 +7514,39 @@ export interface DescribeRocketMQPublicAccessPointResponse {
  */
 export interface CreateRocketMQGroupV2Request {
   /**
-   * 消费组名称
+   * <p>消费组名称</p>
    */
   GroupId: string
   /**
-   * 消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default
+   * <p>消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
    */
   Namespace: string
   /**
-   * 是否开启消费
+   * <p>是否开启消费</p>
    */
   ReadEnable: boolean
   /**
-   * 是否开启广播消费
+   * <p>是否开启广播消费</p>
    */
   BroadcastEnable: boolean
   /**
-   * 集群ID
+   * <p>集群ID</p>
    */
   ClusterId: string
   /**
-   * 备注
+   * <p>备注</p>
    */
   Remark?: string
   /**
-   * Group类型（TCP/HTTP）
+   * <p>Group类型（TCP/HTTP）</p>
    */
   GroupType?: string
   /**
-   * Group最大重试次数
+   * <p>Group最大重试次数</p>
    */
   RetryMaxTimes?: number
   /**
-   * 标签列表
+   * <p>标签列表</p>
    */
   TagList?: Array<Tag>
 }
@@ -7428,6 +7610,11 @@ export interface RouterTencentRocketMQSource {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   SecretKey?: string
+  /**
+   * <p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PayloadSql?: string
 }
 
 /**
@@ -7817,6 +8004,11 @@ export interface RouterRocketMQTarget {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TargetProduceConcurrentThreadCount?: number
+  /**
+   * <p>是否使用阿里云 5.x Serverless 接入</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AliYunServerlessPublicEndpoint?: boolean
 }
 
 /**
@@ -7887,7 +8079,7 @@ export interface RocketMQClusterInfo {
    * <p>VPC信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  Vpcs?: Array<VpcConfig>
+  Vpcs?: Array<RocketMQVpcInfo>
   /**
    * <p>是否为专享实例</p>
 注意：此字段可能返回 null，表示取不到有效值。
@@ -7999,6 +8191,10 @@ export interface RocketMQClusterInfo {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AutoCreateConsumeGroupEnabled?: boolean
+  /**
+   * <p>付费模式</p><p>枚举值：</p><ul><li>后付费： 0</li><li>预付费： 1</li></ul>
+   */
+  PayMode?: number
 }
 
 /**
@@ -8498,6 +8694,16 @@ export interface ResetMsgSubOffsetByTimestampRequest {
    * Pulsar 集群的ID
    */
   ClusterId: string
+}
+
+/**
+ * DeleteRabbitMQPrometheusEndpoint返回参数结构体
+ */
+export interface DeleteRabbitMQPrometheusEndpointResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -9104,20 +9310,6 @@ export interface DeleteRocketMQEnvironmentRolesRequest {
 }
 
 /**
- * VPC配置信息
- */
-export interface VpcConfig {
-  /**
-   * vpc的id
-   */
-  VpcId: string
-  /**
-   * 子网id
-   */
-  SubnetId: string
-}
-
-/**
  * DescribeRabbitMQVipInstances请求参数结构体
  */
 export interface DescribeRabbitMQVipInstancesRequest {
@@ -9154,35 +9346,31 @@ export interface DescribeClusterDetailResponse {
  */
 export interface DescribeRabbitMQVirtualHostRequest {
   /**
-   * 集群实例Id
+   * <p>集群实例Id</p>
    */
   InstanceId: string
   /**
-   * vhost名,不传则查询全部
+   * <p>vhost名,不传则查询全部</p>
    */
   VirtualHost?: string
   /**
-   * 分页Offset
+   * <p>分页Offset</p>
    */
   Offset?: number
   /**
-   * 分页Limit
+   * <p>分页Limit</p>
    */
   Limit?: number
   /**
-   * search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配
+   * <p>search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配</p>
    */
   Filters?: Filter
   /**
-   * 排序依据的字段：
-MessageHeapCount - 消息堆积数；
-MessageRateInOut - 生产消费速率之和；
-MessageRateIn - 生产速率；
-MessageRateOut - 消费速率；
+   * <p>排序依据的字段：<br>MessageHeapCount - 消息堆积数；<br>MessageRateInOut - 生产消费速率之和；<br>MessageRateIn - 生产速率；<br>MessageRateOut - 消费速率；</p>
    */
   SortElement?: string
   /**
-   * 排序顺序，ascend 或 descend
+   * <p>排序顺序，ascend 或 descend</p>
    */
   SortOrder?: string
 }
@@ -9242,30 +9430,37 @@ export interface QueueQuota {
  */
 export interface ExportRocketMQMessageDetailRequest {
   /**
-   * 集群id
+   * <p>集群id</p>
    */
   ClusterId: string
   /**
-   * 应用命名空间
+   * <p>应用命名空间</p>
    */
   EnvironmentId: string
   /**
-   * Topic名称
-如果是死信消息 isDlqMsg=true
+   * <p>Topic名称<br>如果是死信消息 isDlqMsg=true</p>
    */
   TopicName: string
   /**
-   * 消息id
+   * <p>消息id</p>
    */
   MsgId: string
   /**
-   * 是否包含消息体
+   * <p>是否包含消息体</p>
    */
   IncludeMsgBody: boolean
   /**
-   * 是否死信消息
+   * <p>是否死信消息</p>
    */
   DeadLetterMsg?: boolean
+  /**
+   * <p>是否为重试消息</p>
+   */
+  QueryRetryMessage?: boolean
+  /**
+   * <p>导出重试消息时，对应的消费组名称</p>
+   */
+  GroupId?: string
 }
 
 /**
@@ -9563,6 +9758,16 @@ export interface RetryRocketMQDlqMessageRequest {
 }
 
 /**
+ * CreateRabbitMQPrometheusEndpoint返回参数结构体
+ */
+export interface CreateRabbitMQPrometheusEndpointResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeRocketMQTopicsByGroup请求参数结构体
  */
 export interface DescribeRocketMQTopicsByGroupRequest {
@@ -9693,31 +9898,31 @@ export interface DescribeRocketMQPublicAccessMonitorDataResponse {
  */
 export interface CreateRocketMQTopicV2Request {
   /**
-   * 主题名称
+   * <p>主题名称</p>
    */
   Topic: string
   /**
-   * 主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。
+   * <p>主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。</p>
    */
   Type: string
   /**
-   * 集群ID
+   * <p>集群ID</p>
    */
   ClusterId: string
   /**
-   * 主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default
+   * <p>主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
    */
   Namespace: string
   /**
-   * 备注
+   * <p>备注</p>
    */
   Remark?: string
   /**
-   * 分区数，全局顺序无效
+   * <p>分区数，全局顺序无效</p>
    */
   PartitionNum?: number
   /**
-   * 标签列表
+   * <p>标签列表</p>
    */
   TagList?: Array<Tag>
 }
@@ -11423,11 +11628,11 @@ export interface DescribeRocketMQGroupsRequest {
  */
 export interface DescribeRocketMQMsgTraceResponse {
   /**
-   * 轨迹详情列表
+   * <p>轨迹详情列表</p>
    */
   Result?: Array<TraceResult>
   /**
-   * 消息轨迹页展示的topic名称
+   * <p>消息轨迹页展示的topic名称</p>
    */
   ShowTopicName?: string
   /**
@@ -11539,14 +11744,9 @@ export interface DescribePulsarProInstanceDetailResponse {
 }
 
 /**
- * UnbindCmqDeadLetter请求参数结构体
+ * DescribeRabbitMQPrometheusEndpoint请求参数结构体
  */
-export interface UnbindCmqDeadLetterRequest {
-  /**
-   * 死信策略源队列名称，调用本接口会清空该队列的死信队列策略。
-   */
-  SourceQueueName: string
-}
+export type DescribeRabbitMQPrometheusEndpointRequest = null
 
 /**
  * rocketmq router规则基本信息
@@ -11600,6 +11800,14 @@ export interface RocketMQRouterRuleInfo {
    * <p>腾讯云 MQTT 目标集群信息</p>
    */
   TenMQTTTarget?: RouterTencentMQTTTarget
+  /**
+   * <p>源的网络连接配置</p>
+   */
+  SourceNetworkConnectConfig?: RouterNetworkConnectConfig
+  /**
+   * <p>目标的网络连接配置</p>
+   */
+  TargetNetworkConnectConfig?: RouterNetworkConnectConfig
 }
 
 /**

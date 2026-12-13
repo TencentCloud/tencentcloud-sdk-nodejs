@@ -6508,6 +6508,16 @@ it("csip.v20221121.DescribeAbnormalCallRecord", async function () {
     }
 })
 
+it("csip.v20221121.ModifyLogAnalysisAccessConfig", async function () {
+    try {
+       const data = await client.ModifyLogAnalysisAccessConfig({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("csip.v20221121.CreateAISchedule", async function () {
     try {
        const data = await client.CreateAISchedule({})

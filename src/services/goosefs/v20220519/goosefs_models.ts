@@ -1256,11 +1256,11 @@ export interface DescribeFilesetGeneralConfigResponse {
  */
 export interface ListClustersResponse {
   /**
-   * 总共的文件系统数量
+   * <p>总共的文件系统数量</p>
    */
   TotalCount?: number
   /**
-   * 集群基本字段列表
+   * <p>集群基本字段列表</p>
    */
   ClusterInfoList?: Array<ClusterInfo>
   /**
@@ -1354,11 +1354,11 @@ export interface BatchAddClientNodesRequest {
  */
 export interface ListClustersRequest {
   /**
-   * 偏移量
+   * <p>偏移量</p>
    */
   Offset: number
   /**
-   * 每页的数量
+   * <p>每页的数量</p>
    */
   Limit: number
 }

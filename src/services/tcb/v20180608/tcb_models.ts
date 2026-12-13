@@ -1270,14 +1270,17 @@ export interface EnvInfo {
   Status?: string
   /**
    * <p>数据库列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
   Databases?: Array<DatabasesInfo>
   /**
    * <p>存储列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
   Storages?: Array<StorageInfo>
   /**
    * <p>函数列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
   Functions?: Array<FunctionInfo>
   /**
@@ -1290,10 +1293,12 @@ export interface EnvInfo {
   PackageName?: string
   /**
    * <p>云日志服务列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
   LogServices?: Array<LogServiceInfo>
   /**
    * <p>静态资源信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
   StaticStorages?: Array<StaticStorageInfo>
   /**
@@ -1318,10 +1323,12 @@ export interface EnvInfo {
   Region?: string
   /**
    * <p>环境标签列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
   Tags?: Array<Tag>
   /**
    * <p>自定义日志服务</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
   CustomLogServices?: Array<ClsInfo>
   /**
@@ -1352,6 +1359,10 @@ export interface EnvInfo {
    * <p>pg信息</p>
    */
   PostgreSQL?: Array<PostgreSQLInfo>
+  /**
+   * <p>平台版套餐id</p>
+   */
+  PlatformId?: string
 }
 
 /**
@@ -3461,27 +3472,27 @@ export interface ModifyEnvResponse {
  */
 export interface LogServiceInfo {
   /**
-   * log名
+   * <p>log名</p>
    */
   LogsetName?: string
   /**
-   * log-id
+   * <p>log-id</p>
    */
   LogsetId?: string
   /**
-   * topic名
+   * <p>topic名</p>
    */
   TopicName?: string
   /**
-   * topic-id
+   * <p>topic-id</p>
    */
   TopicId?: string
   /**
-   * cls日志所属地域
+   * <p>cls日志所属地域</p>
    */
   Region?: string
   /**
-   * topic保存时长 默认7天
+   * <p>topic保存时长 默认7天</p>
    */
   Period?: number
 }
@@ -3916,14 +3927,17 @@ export interface ProviderConfig {
  */
 export interface FunctionInfo {
   /**
-   * 命名空间
+   * <p>命名空间</p>
    */
   Namespace?: string
   /**
-   * 所属地域。
-当前支持ap-shanghai
+   * <p>所属地域。<br>当前支持ap-shanghai</p>
    */
   Region?: string
+  /**
+   * <p>backend</p>
+   */
+  Backend?: string
 }
 
 /**
@@ -5082,6 +5096,20 @@ export interface DeleteCloudAppVersionRequest {
 }
 
 /**
+ * 环境qps配置
+ */
+export interface QpsConfig {
+  /**
+   *
+   */
+  QpsQuota?: number
+  /**
+   *
+   */
+  QpsCustomLimit?: number
+}
+
+/**
  * DescribeCloudAppInfo返回参数结构体
  */
 export interface DescribeCloudAppInfoResponse {
@@ -5211,6 +5239,10 @@ export interface EnvBillingInfoItem {
    * <p>是否已激活，可取值：yes/no。</p>
    */
   EnvActivated?: string
+  /**
+   * <p>环境QPS配置信息</p>
+   */
+  EnvQps?: QpsConfig
 }
 
 /**
@@ -5820,7 +5852,12 @@ export interface AddProviderRequest {
 /**
  * DescribeEnvInfo请求参数结构体
  */
-export type DescribeEnvInfoRequest = null
+export interface DescribeEnvInfoRequest {
+  /**
+   * <p>环境Id</p>
+   */
+  EnvId: string
+}
 
 /**
  * 自定义短信服务商模板配置

@@ -62,19 +62,19 @@ export interface Subnet {
  */
 export interface DescribeSubnetRequest {
   /**
-   * 返回数量。Limit需要在[1, 100]之间。
+   * <p>返回数量。Limit需要在[1, 100]之间。</p>
    */
   Limit: number
   /**
-   * 偏移量。偏移量最小为0。
+   * <p>偏移量。偏移量最小为0。</p>
    */
   Offset: number
   /**
-   * 查询指定VpcId下的子网信息。
+   * <p>VpcId，可通过查询私有网络列表接口 DescribeVpc 获取或在vpc控制台查看。</p>
    */
   VpcId: string
   /**
-   * 过滤条件
+   * <p>过滤条件</p>
    */
   SearchWord?: string
 }
@@ -102,7 +102,7 @@ export interface DescribeVsmsResponse {
  */
 export interface DescribeSupportedHsmResponse {
   /**
-   * 当前地域所支持的设备列表
+   * <p>当前地域所支持的设备列表</p>
    */
   DeviceTypes?: Array<DeviceInfo>
   /**
@@ -116,31 +116,31 @@ export interface DescribeSupportedHsmResponse {
  */
 export interface InquiryPriceBuyVsmRequest {
   /**
-   * 需购买实例的数量
+   * <p>需购买实例的数量</p>
    */
   GoodsNum: number
   /**
-   * 付费模式：0表示按需计费/后付费，1表示预付费
+   * <p>付费模式：0表示按需计费/后付费，1表示预付费</p>
    */
   PayMode: number
   /**
-   * 商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格
+   * <p>商品的时间大小，整型参数，举例：当TimeSpan为1，TimeUnit为m时，表示询价购买时长为1个月时的价格</p>
    */
   TimeSpan: string
   /**
-   * 商品的时间单位，m表示月，y表示年
+   * <p>商品的时间单位，m表示月，y表示年</p>
    */
   TimeUnit: string
   /**
-   * 默认为CREATE，可选RENEW
+   * <p>默认为CREATE，可选RENEW</p>
    */
   Type: string
   /**
-   * Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM
+   * <p>Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM</p>
    */
   HsmType: string
   /**
-   * 货币类型，默认为CNY
+   * <p>货币类型，默认为CNY</p>
    */
   Currency?: string
 }
@@ -168,34 +168,31 @@ export interface DescribeVpcResponse {
  */
 export interface ModifyVsmAttributesRequest {
   /**
-   * 资源Id
+   * <p>资源Id</p>
    */
   ResourceId: string
   /**
-   * UpdateResourceName-修改资源名称,
-UpdateSgIds-修改安全组名称,
-UpdateNetWork-修改网络,
-Default-默认不修改
+   * <p>UpdateResourceName-修改资源名称,<br>UpdateSgIds-修改安全组名称,<br>UpdateNetWork-修改网络,<br>Default-默认不修改</p>
    */
   Type: Array<string>
   /**
-   * 资源名称
+   * <p>资源名称</p>
    */
   ResourceName?: string
   /**
-   * 安全组Id
+   * <p>安全组Id，可通过查询安全组列表接口或安全组控制台获取。</p>
    */
   SgIds?: Array<string>
   /**
-   * 虚拟专网Id
+   * <p>VpcId，可通过查询私有网络列表接口获取或在VPC控制台查看。</p>
    */
   VpcId?: string
   /**
-   * 子网Id
+   * <p>子网Id，通过查询子网列表接口获取或在子网控制台查看。</p>
    */
   SubnetId?: string
   /**
-   * 告警开关，0表示关闭告警，1表示启用告警
+   * <p>告警开关，0表示关闭告警，1表示启用告警</p>
    */
   AlarmStatus?: number
 }
@@ -219,23 +216,23 @@ export interface GetAlarmEventResponse {
  */
 export interface ModifyAlarmEventRequest {
   /**
-   * 告警事件，支持CPU、MEM、TCP
+   * <p>告警事件，支持CPU、MEM、TCP，ClusterSync</p>
    */
   Event: string
   /**
-   * 告警阈值
+   * <p>告警阈值</p>
    */
   Limit: number
   /**
-   * 告警状态，0表示停用，1表示启动
+   * <p>告警状态，0表示停用，1表示启动</p>
    */
   Status: number
   /**
-   * 告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警
+   * <p>告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警</p>
    */
   BeginTime?: string
   /**
-   * 告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警
+   * <p>告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警</p>
    */
   EndTime?: string
 }
@@ -245,11 +242,11 @@ export interface ModifyAlarmEventRequest {
  */
 export interface DescribeSubnetResponse {
   /**
-   * 返回的子网数量。
+   * <p>返回的子网数量。</p>
    */
   TotalCount?: number
   /**
-   * 返回的子网实例列表。
+   * <p>返回的子网实例列表。</p>
    */
   SubnetList?: Array<Subnet>
   /**
@@ -299,7 +296,7 @@ export interface VsmInfo {
  */
 export interface DescribeSupportedHsmRequest {
   /**
-   * Hsm类型，可选值all、virtulization、GHSM、EHSM、SHSM
+   * <p>Hsm类型，可选值all、virtualization、GHSM、EHSM、SHSM</p>
    */
   HsmType?: string
 }
@@ -728,11 +725,11 @@ export interface DescribeVsmAttributesResponse {
  */
 export interface TagFilter {
   /**
-   * 标签键
+   * <p>标签键</p>
    */
   TagKey: string
   /**
-   * 标签值
+   * <p>标签值</p>
    */
   TagValue?: Array<string>
 }
@@ -796,23 +793,23 @@ export interface UsgRuleDetail {
  */
 export interface InquiryPriceBuyVsmResponse {
   /**
-   * 原始总金额，浮点型参数，精确到小数点后两位，如：2000.99
+   * <p>原始总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p>
    */
   TotalCost?: number
   /**
-   * 购买的实例数量
+   * <p>购买的实例数量</p>
    */
   GoodsNum?: number
   /**
-   * 商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格
+   * <p>商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格</p>
    */
   TimeSpan?: string
   /**
-   * 商品的时间单位，m表示月，y表示年
+   * <p>商品的时间单位，m表示月，y表示年</p>
    */
   TimeUnit?: string
   /**
-   * 应付总金额，浮点型参数，精确到小数点后两位，如：2000.99
+   * <p>应付总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p>
    */
   OriginalCost?: number
   /**
@@ -848,11 +845,11 @@ export interface SgUnit {
  */
 export interface DescribeHSMBySubnetIdResponse {
   /**
-   * HSM数量
+   * <p>HSM数量</p>
    */
   TotalCount?: number
   /**
-   * 作为查询条件的SubnetId
+   * <p>SubnetId，可通过子网控制台查看。</p>
    */
   SubnetId?: string
   /**
@@ -898,7 +895,7 @@ export interface DescribeUsgResponse {
  */
 export interface DescribeHSMBySubnetIdRequest {
   /**
-   * Subnet标识符
+   * <p>SubnetId，查询子网列表接口获取或在子网控制台查看。</p>
    */
   SubnetId: string
 }

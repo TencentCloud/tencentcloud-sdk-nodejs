@@ -2241,22 +2241,22 @@ export interface DeleteResourceConfigsRequest {
  */
 export interface DescribeJobSavepointResponse {
   /**
-   * 快照列表总数
+   * <p>快照列表总数</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TotalNumber?: number
   /**
-   * 快照列表
+   * <p>快照列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Savepoint?: Array<Savepoint>
   /**
-   * 进行中的快照列表
+   * <p>进行中的快照列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   RunningSavepoint?: Array<Savepoint>
   /**
-   * 进行中的快照列表总数
+   * <p>进行中的快照列表总数</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   RunningTotalNumber?: number
@@ -3767,27 +3767,29 @@ export interface ClusterGroupSetItem {
  */
 export interface DescribeJobSavepointRequest {
   /**
-   * 作业 SerialId
+   * <p>作业 SerialId</p>
    */
   JobId: string
   /**
-   * 分页参数，单页总数
+   * <p>分页参数，单页总数</p>
    */
   Limit: number
   /**
-   * 分页参数，偏移量
+   * <p>分页参数，偏移量</p>
    */
   Offset: number
   /**
-   * 工作空间 SerialId
+   * <p>工作空间 SerialId</p>
    */
   WorkSpaceId?: string
   /**
-   * 2 是checkpoint
-1 是触发savepoint
-3 停止触发的savepoint
+   * <p>2 是checkpoint<br>1 是触发savepoint<br>3 停止触发的savepoint</p>
    */
   RecordTypes?: Array<number | bigint>
+  /**
+   * <p>实例id</p>
+   */
+  JobInstanceSerialId?: string
 }
 
 /**

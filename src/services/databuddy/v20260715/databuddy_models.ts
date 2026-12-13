@@ -2108,7 +2108,7 @@ export interface AttachAssetTagResult {
 }
 
 /**
- * 单个操作项的执行结果。 由 RunWorkflow / RerunWorkflowRun / KillWorkflowRun 共用： RunWorkflow—— WorkflowId / WorkflowName 有值，WorkflowRunId 为空 RerunWorkflowRun —— WorkflowId / WorkflowName / WorkflowRunId 均有值 KillWorkflowRun  —— WorkflowId / WorkflowName / WorkflowRunId 均有值
+ * 单个操作项的执行结果。 由 RunWorkflow / RerunWorkflowRun / KillWorkflowRun 共用： RunWorkflow—— WorkflowId / WorkflowName 有值，WorkflowRunId 为本次新创建的运行ID RerunWorkflowRun —— WorkflowId / WorkflowName / WorkflowRunId 均有值 KillWorkflowRun  —— WorkflowId / WorkflowName / WorkflowRunId 均有值
  */
 export interface RunActionBrief {
   /**
@@ -2137,7 +2137,7 @@ export interface RunActionBrief {
    */
   OpStatus?: boolean
   /**
-   * 工作流运行ID。重跑 / 终止场景返回被操作的运行ID；运行工作流场景为空
+   * 工作流运行ID。运行工作流场景为本次新创建的运行ID；重跑 / 终止场景为被操作的运行ID
 注意：此字段可能返回 null，表示取不到有效值。
    */
   WorkflowRunId?: string
@@ -9755,11 +9755,6 @@ export interface GetQueryRunRsp {
    * <p>执行开始时间</p>
    */
   CreateTime?: string
-  /**
-   * <p>Dashboard 配置</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  DashBoardConf?: string
   /**
    * <p>结果数据</p>
    */

@@ -38,9 +38,9 @@ it("tdmq.v20200217.DescribeRocketMQConsumeStats", async function () {
     }
 })
 
-it("tdmq.v20200217.DescribeRabbitMQVirtualHost", async function () {
+it("tdmq.v20200217.DeleteRoles", async function () {
     try {
-       const data = await client.DescribeRabbitMQVirtualHost({})
+       const data = await client.DeleteRoles({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -758,9 +758,9 @@ it("tdmq.v20200217.ResetMsgSubOffsetByTimestamp", async function () {
     }
 })
 
-it("tdmq.v20200217.CreateRabbitMQBinding", async function () {
+it("tdmq.v20200217.DescribeRabbitMQPrometheusEndpoint", async function () {
     try {
-       const data = await client.CreateRabbitMQBinding({})
+       const data = await client.DescribeRabbitMQPrometheusEndpoint({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1008,9 +1008,9 @@ it("tdmq.v20200217.CreateProCluster", async function () {
     }
 })
 
-it("tdmq.v20200217.DeleteRoles", async function () {
+it("tdmq.v20200217.DescribeRabbitMQVirtualHost", async function () {
     try {
-       const data = await client.DeleteRoles({})
+       const data = await client.DescribeRabbitMQVirtualHost({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1021,6 +1021,16 @@ it("tdmq.v20200217.DeleteRoles", async function () {
 it("tdmq.v20200217.ReceiveMessage", async function () {
     try {
        const data = await client.ReceiveMessage({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tdmq.v20200217.DeleteRabbitMQPrometheusEndpoint", async function () {
+    try {
+       const data = await client.DeleteRabbitMQPrometheusEndpoint({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1288,6 +1298,16 @@ it("tdmq.v20200217.DescribePulsarProInstances", async function () {
     }
 })
 
+it("tdmq.v20200217.CreateRabbitMQPrometheusEndpoint", async function () {
+    try {
+       const data = await client.CreateRabbitMQPrometheusEndpoint({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tdmq.v20200217.CreateRocketMQMigrationTask", async function () {
     try {
        const data = await client.CreateRocketMQMigrationTask({})
@@ -1471,6 +1491,16 @@ it("tdmq.v20200217.DeleteRabbitMQBinding", async function () {
 it("tdmq.v20200217.ModifyRole", async function () {
     try {
        const data = await client.ModifyRole({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tdmq.v20200217.CreateRabbitMQBinding", async function () {
+    try {
+       const data = await client.CreateRabbitMQBinding({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

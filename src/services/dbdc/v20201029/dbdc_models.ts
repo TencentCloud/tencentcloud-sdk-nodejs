@@ -1497,6 +1497,10 @@ export interface CreateDBCustomNodesRequest {
    * <p>置放群组ID</p><p>入参限制：仅支持指定一个</p>
    */
   DisasterRecoverGroupIds?: Array<string>
+  /**
+   * <p>提供给节点使用的用户数据，使用该参数需要开白名单</p><p>入参限制：需要以 base64 方式编码，支持的最大数据大小为 16KB</p>
+   */
+  UserData?: string
 }
 
 /**

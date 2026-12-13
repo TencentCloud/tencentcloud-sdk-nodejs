@@ -72,7 +72,7 @@ export interface ProcessMediaRequest {
    */
   Url?: string
   /**
-   * <p>媒体处理转码结果输出为独立媒资, 开启该选项会使产物输出为独立媒资，生成全新FileID，目前仅支持TranscodeTask转码任务输出为独立媒资。</p><p>枚举值：</p><ul><li>ON： 开启</li><li>OFF： 关闭</li></ul><p>默认值：OFF</p><p>注意：新媒资会产生存储费用，转码任务中片头片尾、溯源水印等暂不支持开启该选项。</p>
+   * <p>媒体处理转码结果输出为独立媒资, 开启该选项会使产物输出为独立媒资，生成全新FileID，目前仅TranscodeTask转码任务和AdaptiveDynamicStreamingTask自适应码流任务支持输出为独立媒资。</p><p>枚举值：</p><ul><li>ON： 开启</li><li>OFF： 关闭</li></ul><p>默认值：OFF</p><p>注意：新媒资会产生存储费用，转码任务中片头片尾、溯源水印等暂不支持开启该选项。</p>
    */
   OutputAsIndependentMedia?: string
 }
@@ -428,6 +428,14 @@ export interface AigcImageTaskOutput {
    * <p>AIGC 生图任务的输出文件信息。</p>
    */
   FileInfos?: Array<AigcImageTaskOutputFileInfo>
+  /**
+   * <p>AIGC 生图任务的用量。</p>
+   */
+  Usage?: AigcImageTaskUsage
+  /**
+   * <p>AIGC 生图任务的AVG用量。</p>
+   */
+  SvgUsage?: AigcImageTaskSvgUsage
 }
 
 /**
@@ -648,7 +656,7 @@ export interface MPSSubtitleEmbedConfig {
    */
   FontPath?: string
   /**
-   * <p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：(0,4096]。</li><li>百分百：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。</li></ul><p>不填且字幕文件无设置时，默认源视频高度的5%。</p>
+   * <p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：(0,4096]。</li><li>百分比：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。</li></ul><p>不填且字幕文件无设置时，默认源视频高度的5%。</p>
    */
   FontSize?: number
   /**
@@ -664,7 +672,7 @@ export interface MPSSubtitleEmbedConfig {
    */
   FontAlpha?: number
   /**
-   * <p>字幕x轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[-4096,4096]。</li><li>百分百：N%，N范围：[-100,100]；例如10%表示字幕x坐标=10%*源视频宽度。</li></ul><p>默认值：0px。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+   * <p>字幕x轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[-4096,4096]。</li><li>百分比：N%，N范围：[-100,100]；例如10%表示字幕x坐标=10%*源视频宽度。</li></ul><p>默认值：0px。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
    */
   PosX?: number
   /**
@@ -672,7 +680,7 @@ export interface MPSSubtitleEmbedConfig {
    */
   PosXUnit?: number
   /**
-   * <p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[0,4096]。</li><li>百分百：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%*源视频高度。</li></ul><p>默认值：源视频高度*4%。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+   * <p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[0,4096]。</li><li>百分比：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%*源视频高度。</li></ul><p>默认值：源视频高度*4%。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
    */
   PosY?: number
   /**
@@ -1242,38 +1250,21 @@ export interface DeleteLLMComprehendTemplateRequest {
 }
 
 /**
- * DNA查重估计任务信息。
+ * AIGC 生图任务的用量。
  */
-export interface DNATask {
+export interface AigcImageTaskUsage {
   /**
-   * <p>任务 ID。</p>
+   * <p>输入文本的 Token 数目。</p>
    */
-  TaskId?: string
+  InputTextTokens?: number
   /**
-   * <p>任务状态。</p><p>枚举值：</p><ul><li>WAITING： 等待中</li><li>PROCESSING： 处理中</li><li>FINISH： 已完成</li></ul>
+   * <p>输入图片的 Token 数目</p>
    */
-  Status?: string
+  InputImageTokens?: number
   /**
-   * <p>错误码，0 表示成功，其他值表示失败：</p><p>40000：输入参数不合法，请检查输入参数；<br>60000：源文件错误（如视频数据损坏），请确认源文件是否正常；<br>70000：内部服务错误，建议重试。</p>
+   * <p>输出图片的 Token 数目</p>
    */
-  ErrCode?: number
-  /**
-   * <p>错误码，空字符串表示成功，其他值表示失败，取值请参考 <a href="https://cloud.tencent.com/document/product/266/50368#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81">视频处理类错误码</a> 列表。</p>
-   */
-  ErrCodeExt?: string
-  /**
-   * <p>错误信息。</p>
-   */
-  Message?: string
-  /**
-   * <p>被检测的媒资 FileId。</p>
-   */
-  FileId?: string
-  /**
-   * <p>查重命中列表。</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Output?: Array<DNATaskOutput>
+  OutputImageTokens?: number
 }
 
 /**
@@ -1381,7 +1372,7 @@ export interface CreateAigcAdvancedCustomElementRequest {
    */
   ReferenceType?: string
   /**
-   * <p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。</li></ul>
+   * <p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。<br>音色 ID 可在云点播控制台的音色库页面查看，或通过查询音色列表（DescribeVoices）接口获取。</li></ul>
    */
   ElementVoiceId?: string
   /**
@@ -4505,7 +4496,7 @@ export interface DescribeProcedureTemplatesRequest {
    */
   Limit?: number
   /**
-   * <p>指定字段对返回结果进行生序或者降序Sort.Field 目前只支持 CreateTime 。Sort.Order 为 desc（降序）或者 asc（升序）</p><p>入参限制：当前仅支持排序字段为CreateTime</p>
+   * <p>指定字段对返回结果进行升序或者降序。Sort.Field 目前只支持 CreateTime 。Sort.Order 为 desc（降序）或者 asc（升序）</p><p>入参限制：当前仅支持排序字段为CreateTime</p>
    */
   SortBy?: Array<SortBy>
 }
@@ -4730,13 +4721,7 @@ export interface AigcUsageDataItem {
  */
 export interface MPSOutputFile {
   /**
-   * 文件类型。用于标识 MPS 视频处理任务执行结果中的特定返回文件。
-取值：<li>AiAnalysis.DeLogo.Video: 智能擦除任务中产生的擦除后视频文件，默认以原文件类型存储；</li><li>AiAnalysis.DeLogo.OriginSubtitle: 智能擦除任务中基于画面提取的字幕文件；</li><li>AiAnalysis.DeLogo.TranslateSubtitle: 智能擦除任务中基于画面提取的字幕翻译文件。</li><li>MediaProcess.Transcode.Video: 音视频增强任务中增强后的音视频文件，默认以转码文件类型存储。</li>
-<li>AiAnalysis.HorizontalToVerticalTask.Video: 横转竖任务中生成的视频文件，默认以智能媒体文件类型存储。</li>
-<li>AiAnalysis.VideoRemakeTaskk.Video: 智能去重任务中生成的视频文件，默认以智能媒体文件类型存储。</li>
-<li>AiAnalysis.SegmentTask.Video: 智能拆条任务中生成的视频文件，默认以智能媒体文件类型存储。</li>
-<li>SmartErase.Video: 智能擦除任务中生成的视频文件，默认以智能媒体文件类型存储。</li>
-
+   * <p>文件类型。用于标识 MPS 视频处理任务执行结果中的特定返回文件。<br>取值：<li>AiAnalysis.DeLogo.Video: 智能擦除任务中产生的擦除后视频文件，默认以原文件类型存储；</li><li>AiAnalysis.DeLogo.OriginSubtitle: 智能擦除任务中基于画面提取的字幕文件；</li><li>AiAnalysis.DeLogo.TranslateSubtitle: 智能擦除任务中基于画面提取的字幕翻译文件。</li><li>MediaProcess.Transcode.Video: 音视频增强任务中增强后的音视频文件，默认以转码文件类型存储。</li></p><li>AiAnalysis.HorizontalToVerticalTask.Video: 横转竖任务中生成的视频文件，默认以智能媒体文件类型存储。</li><li>AiAnalysis.VideoRemakeTask.Video: 智能去重任务中生成的视频文件，默认以智能媒体文件类型存储。</li><li>AiAnalysis.SegmentTask.Video: 智能拆条任务中生成的视频文件，默认以智能媒体文件类型存储。</li><li>SmartErase.Video: 智能擦除任务中生成的视频文件，默认以智能媒体文件类型存储。</li>
    */
   FileType?: string
   /**
@@ -5773,7 +5758,7 @@ export interface PlayerConfig {
    */
   ImageSpriteDefinition?: number
   /**
-   * <p>播放器对不于不同分辨率的子流展示名字。</p>
+   * <p>播放器对于不同分辨率的子流展示名字。</p>
    */
   ResolutionNameSet?: Array<ResolutionNameInfo>
   /**
@@ -6292,7 +6277,7 @@ export interface AigcModelQuotaWithUsage {
    */
   QuotaLimit?: number
   /**
-   * <p>已经使用的用量数</p><p>单位：</p><ul><li>当QuotaLimit=Image时，单位为张</li><li>当QuotaLimit=Video时，单位为秒</li></ul>
+   * <p>已经使用的用量数。</p><p>单位按 QuotaType 区分：</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul>
    */
   Usage?: number
 }
@@ -6586,8 +6571,7 @@ export interface TEHDConfig {
    */
   Type: string
   /**
-   * 视频码率上限，当 Type 指定了极速高清类型时有效。
-不填或填0表示由云点播自动设置码率上限。
+   * <p>视频码率上限，单位：kbps。当 Type 指定了极速高清类型时有效。<br>不填或填 0 表示由云点播自动设置码率上限。</p>
    */
   MaxVideoBitrate?: number
 }
@@ -7434,6 +7418,41 @@ FileId和MediaStoragePath必须提供其中一个。
    * 任务的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。
    */
   TasksPriority?: number
+}
+
+/**
+ * DNA查重估计任务信息。
+ */
+export interface DNATask {
+  /**
+   * <p>任务 ID。</p>
+   */
+  TaskId?: string
+  /**
+   * <p>任务状态。</p><p>枚举值：</p><ul><li>WAITING： 等待中</li><li>PROCESSING： 处理中</li><li>FINISH： 已完成</li></ul>
+   */
+  Status?: string
+  /**
+   * <p>错误码，0 表示成功，其他值表示失败：</p><p>40000：输入参数不合法，请检查输入参数；<br>60000：源文件错误（如视频数据损坏），请确认源文件是否正常；<br>70000：内部服务错误，建议重试。</p>
+   */
+  ErrCode?: number
+  /**
+   * <p>错误码，空字符串表示成功，其他值表示失败，取值请参考 <a href="https://cloud.tencent.com/document/product/266/50368#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81">视频处理类错误码</a> 列表。</p>
+   */
+  ErrCodeExt?: string
+  /**
+   * <p>错误信息。</p>
+   */
+  Message?: string
+  /**
+   * <p>被检测的媒资 FileId。</p>
+   */
+  FileId?: string
+  /**
+   * <p>查重命中列表。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Output?: Array<DNATaskOutput>
 }
 
 /**
@@ -8546,7 +8565,7 @@ export interface LiveRealTimeClipRequest {
    */
   StreamInfo?: LiveRealTimeClipStreamInfo
   /**
-   * <p>系统保留字段，请勿填写。</p>
+   * <p>系统保留字段。</p>
    */
   ExtInfo?: string
 }
@@ -10483,12 +10502,7 @@ export interface StickerTrackItem {
    */
   Width?: string
   /**
-   * 贴图的高度。支持 %、px 两种格式：
-<li>当字符串以 % 结尾，表示贴图 Height 为画布高度的百分比大小，如 10% 表示 Height 为画布高度的 10%。</li>
-<li>当字符串以 px 结尾，表示贴图 Height 单位为像素，如 100px 表示 Hieght 为 100 像素。</li>
-<li>当 Width、Height 均为空，则 Width 和 Height 取贴图素材本身的 Width、Height。</li>
-<li>当 Width 为空，Height 非空，则 Width 按比例缩放</li>
-<li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li>
+   * <p>贴图的高度。支持 %、px 两种格式：</p><li>当字符串以 % 结尾，表示贴图 Height 为画布高度的百分比大小，如 10% 表示 Height 为画布高度的 10%。</li><li>当字符串以 px 结尾，表示贴图 Height 单位为像素，如 100px 表示 Height 为 100 像素。</li><li>当 Width、Height 均为空，则 Width 和 Height 取贴图素材本身的 Width、Height。</li><li>当 Width 为空，Height 非空，则 Width 按比例缩放</li><li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li>
    */
   Height?: string
   /**
@@ -11163,7 +11177,7 @@ export interface DescribeAigcQuotasRequest {
    */
   ApiToken?: string
   /**
-   * <p>分页返回的记录条数，将返回第 Offset 到第 Offset+Limit-1 条。</p><p>取值范围：[1, 100]</p><p>默认值：10</p>
+   * <p>分页返回的记录条数，将返回第 Offset 到第 Offset+Limit-1 条。<br>填 0 或不填时默认返回 10 条。</p><p>取值范围：[0, 100]</p><p>默认值：10</p>
    */
   Limit?: number
   /**
@@ -12809,7 +12823,7 @@ export interface CreateAigcVideoTaskRequest {
    */
   ModelVersion: string
   /**
-   * <p>用于描述模型在生成视频时要使用的资源文件，分为<strong>首尾帧模式、参考图片/视频/声音生成、视频编辑等模式</strong>。</p><p><strong>首尾帧视频生成</strong>：<strong>首帧图片的Usage字段为FirstFrame，尾帧图片的Usage字段为LastFrame</strong>，支持各一张，可以单独传首帧，不能单独传尾帧。<strong>首尾帧生成会参考图片比例</strong>。<br><strong>参考图片/视频/声音生成</strong>：可传入单个或者多个图片/视频/声音作为参考，<strong>Usage字段为Reference</strong>；<strong>参考模式，可以调整生成视频的宽高比例</strong>。<br><strong>视频编辑</strong>：Vidu、Kling可输入视频进行编辑。传入视频的同时也可以传入图片，<strong>图片的Usage字段为Reference</strong>。</p><p>注意：</p><ol><li>图片大小不超过10M。</li><li>支持的图片格式：jpeg、jpg、png。x0b</li><li>关于模型某个版本是否支持参考图片/视频/声音、首尾帧、视频编辑等功能，可向我们索取文档或者参考原厂文档信息。</li></ol>
+   * <p>用于描述模型在生成视频时要使用的资源文件，分为<strong>首尾帧模式、参考图片/视频/声音生成、视频编辑等模式</strong>。</p><p><strong>首尾帧视频生成</strong>：<strong>首帧图片的Usage字段为FirstFrame，尾帧图片的Usage字段为LastFrame</strong>，支持各一张，可以单独传首帧，不能单独传尾帧。<strong>首尾帧生成会参考图片比例</strong>。<br><strong>参考图片/视频/声音生成</strong>：可传入单个或者多个图片/视频/声音作为参考，<strong>Usage字段为Reference</strong>；<strong>参考模式，可以调整生成视频的宽高比例</strong>。<br><strong>视频编辑</strong>：Vidu、Kling可输入视频进行编辑。传入视频的同时也可以传入图片，<strong>图片的Usage字段为Reference</strong>。</p><p>注意：</p><ol><li>图片大小不超过10M。</li><li>支持的图片格式：jpeg、jpg、png。</li><li>关于模型某个版本是否支持参考图片/视频/声音、首尾帧、视频编辑等功能，可向我们索取文档或者参考原厂文档信息。</li></ol>
    */
   FileInfos?: Array<AigcVideoTaskInputFileInfo>
   /**
@@ -13698,11 +13712,11 @@ export interface AreaCLSTargetInfo {
    */
   CLSRegion: string
   /**
-   * 投递的目标主题 ID。
+   * <p>投递的目标日志主题 ID，可在 CLS 控制台的主题列表查看，或通过 CLS 查询日志主题接口（DescribeTopics）获取。</p>
    */
   TopicId: string
   /**
-   * 投递的目标集 ID。
+   * <p>投递的目标日志集 ID，可在 CLS 控制台的日志集列表查看，或通过 CLS 查询日志集接口（DescribeLogsets）获取。</p>
    */
   LogsetId: string
   /**
@@ -14061,11 +14075,7 @@ export interface VerifyDomainRecordRequest {
    */
   SubAppId?: number
   /**
-   * 验证方式：
-<li>dns：DNS 解析验证；</li>
-<li>fIle：文件验证。</li>
-
-默认值：dns。
+   * <p>验证方式：</p><li>dns：DNS 解析验证；</li><li>file：文件验证。</li><p>默认值：dns。</p>
    */
   VerifyType?: string
 }
@@ -15853,11 +15863,11 @@ export interface CreateEnhanceMediaTemplateRequest {
    */
   Comment?: string
   /**
-   * 音画质重生视频控制控制信息。
+   * <p>音画质重生视频控制信息。</p>
    */
   RebuildVideoInfo?: RebuildVideoInfo
   /**
-   * 音画质重生音频控制控制信息。
+   * <p>音画质重生音频控制信息。</p>
    */
   RebuildAudioInfo?: RebuildAudioInfo
   /**
@@ -16753,7 +16763,7 @@ export interface ListFilesRequest {
    */
   Delimiter?: string
   /**
-   * ys 	 单次返回最大的条目数量，默认值为100，最小为1，最大为100。
+   * <p>单次返回最大的条目数量，默认值为100，最小为1，最大为100。</p>
    */
   MaxKeys?: number
   /**
@@ -17351,7 +17361,7 @@ export interface MPSAiAnalysisTaskInput {
    */
   Definition: number
   /**
-   * <p>扩展参数，其值为序列化的 json字符串。注意：此参数为定制需求参数，参考如下：<a href="https://cloud.tencent.com/document/product/862/101530">智能檫除</a><a href="https://cloud.tencent.com/document/product/862/112098">智能拆条</a><a href="https://cloud.tencent.com/document/product/862/107280">高光集锦</a><a href="https://cloud.tencent.com/document/product/862/112112">智能横转竖</a></p>
+   * <p>扩展参数，其值为序列化的 json字符串。注意：此参数为定制需求参数，参考如下：<a href="https://cloud.tencent.com/document/product/862/101530">智能擦除</a><a href="https://cloud.tencent.com/document/product/862/112098">智能拆条</a><a href="https://cloud.tencent.com/document/product/862/107280">高光集锦</a><a href="https://cloud.tencent.com/document/product/862/112112">智能横转竖</a></p>
    */
   ExtendedParameter?: string
 }
@@ -17475,7 +17485,7 @@ export interface AigcVideoTaskOutput {
    */
   ProcedureTaskIds?: Array<string>
   /**
-   * <p>输入视频时长。</p>
+   * <p>输入视频时长，单位：秒。</p>
    */
   TotalInputVideoDuration?: number
   /**
@@ -17525,7 +17535,7 @@ export interface CreateAigcSubjectRequest {
    */
   SubjectVideos?: Array<string>
   /**
-   * <p>主体音色Id，该信息仅在创建音视频直出任务时使用</p><ul><li>注1：不传音色id 生成音视频直出任务时，系统会自动推荐音色</li><li>注2：q2-pro不支持使用音色id</li></ul>
+   * <p>主体音色Id，该信息仅在创建音视频直出任务时使用</p><ul><li>注1：不传音色id 生成音视频直出任务时，系统会自动推荐音色</li><li>注2：q2-pro不支持使用音色id<br>音色 ID 可在云点播控制台的音色库页面查看，或通过查询音色列表（DescribeVoices）接口获取。</li></ul>
    */
   VoiceId?: string
   /**
@@ -17852,7 +17862,7 @@ export interface AigcModelQuota {
    */
   ModelName: string
   /**
-   * <p>任务的配额数。</p><p>单位：张/秒。</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul>
+   * <p>任务的配额数。</p><p>单位按 QuotaType 区分：</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul>
    */
   QuotaLimit: number
   /**
@@ -18633,7 +18643,7 @@ export interface MPSSubtitleBoardConfig {
    */
   SubtitleBoardConfigSwitch?: number
   /**
-   * <p>字幕背景底板的x轴坐标位置；支持像素和百分比格式： - 像素：Npx，N范围：[-4096,4096]。 - 百分百：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。 默认值：0px。 注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图： <img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+   * <p>字幕背景底板的x轴坐标位置，取值为整数，单位由 BoardXUnit 指定： - 当 BoardXUnit 为 0（默认，像素）时，取值即像素值，范围为 [-4096,4096]。 - 当 BoardXUnit 为 1（百分比）时，取值表示源视频宽度的百分比，范围为 [-100,100]，例如 10 表示字幕背景底板 x 坐标为源视频宽度的 10%。 默认值：0。 注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图： <img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
    */
   BoardX?: number
   /**
@@ -18641,7 +18651,7 @@ export interface MPSSubtitleBoardConfig {
    */
   BoardXUnit?: number
   /**
-   * <p>字幕背景底板的y轴坐标位置；支持像素和百分比格式： - 像素：Npx，N范围：[0,4096]。 - 百分百：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。 不传表示不开启字幕背景底板。 注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图： <img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+   * <p>字幕背景底板的y轴坐标位置，取值为整数，单位由 BoardYUnit 指定： - 当 BoardYUnit 为 0（默认，像素）时，取值即像素值，范围为 [0,4096]。 - 当 BoardYUnit 为 1（百分比）时，取值表示源视频高度的百分比，范围为 [0,100]，例如 10 表示字幕背景底板 y 坐标为源视频高度的 10%。 不传表示不开启字幕背景底板。 注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图： <img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
    */
   BoardY?: number
   /**
@@ -18948,7 +18958,7 @@ export interface TranscodeTemplate {
    */
   EnhanceConfig?: EnhanceConfig
   /**
-   * <p>封装格式过滤条件，可选值：</p><li>Video：视频格式，可以同时包含视频流和音频流的封装格式；</li><li>PureAudio：纯音频格式，只能包含音频流的封装格式板。</li>
+   * <p>封装格式过滤条件，可选值：</p><li>Video：视频格式，可以同时包含视频流和音频流的封装格式；</li><li>PureAudio：纯音频格式，只能包含音频流的封装格式。</li>
    */
   ContainerType?: string
   /**
@@ -20019,6 +20029,10 @@ export interface TranscodeTaskInput {
    * <p>字幕压制信息列表。最大可支持 2 个。</p>
    */
   SubtitleInfoSet?: Array<SubtitleInfoInput>
+  /**
+   * <p>输出文件的保存路径。</p><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的应用配合使用</p>
+   */
+  OutputObjectPath?: string
 }
 
 /**
@@ -21331,7 +21345,7 @@ export interface TEHDConfigForUpdate {
    */
   Type?: string
   /**
-   * 视频码率上限，不填代表不修改。
+   * <p>视频码率上限，单位：kbps。不填代表不修改。</p>
    */
   MaxVideoBitrate?: number
 }
@@ -22951,6 +22965,10 @@ export interface AdaptiveDynamicStreamingTaskInput {
    * <p>第三方DRM加密信息。暂不支持任务流的方式使用第三方DRM信息发起任务。</p>
    */
   DrmInfo?: ThirdPartyDrmInfo
+  /**
+   * <p>输出文件的保存路径。</p><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的应用配合使用</p>
+   */
+  OutputObjectPath?: string
 }
 
 /**
@@ -25117,22 +25135,19 @@ export interface MediaAudioStreamItem {
  */
 export interface RoundPlayListItemInfo {
   /**
-   * 媒体文件标识。
+   * <p>媒体文件标识。</p>
    */
   FileId: string
   /**
-   * 播放的音视频类型，可选值：
-<li>Transcode：转码输出；转码输出会有多个模版，必须指定 Definition 字段</li>
-<li>Original：原始音视频。</li>
-Type 对应的格式必须为 HLS 格式。
+   * <p>播放的音视频类型，Type 对应的格式必须为 HLS 格式。</p><p>枚举值：</p><ul><li>Transcode： 转码输出；转码输出会有多个模版，必须指定 Definition。 字段</li><li>Original： 原始音视频。</li><li>JustInTimeTranscode： 即时转码。</li></ul>
    */
   AudioVideoType: string
   /**
-   * 播放节目的 ID，由系统分配。
+   * <p>播放节目的 ID，由系统分配。</p>
    */
   ItemId?: string
   /**
-   * 指定播放的转码模板，当 AudioVideoType 为 Transcode 时必须指定。
+   * <p>指定播放的转码模板，当 AudioVideoType 为 Transcode 时必须指定。</p>
    */
   Definition?: number
 }
@@ -25198,46 +25213,39 @@ export interface DeleteHeadTailTemplateResponse {
  */
 export interface SubAppIdInfo {
   /**
-   * 子应用 ID。
+   * <p>子应用 ID。</p>
    */
   SubAppId?: number
   /**
-   * 子应用名称。
+   * <p>子应用名称。</p>
    */
   SubAppIdName?: string
   /**
-   * 子应用简介。
+   * <p>子应用简介。</p>
    */
   Description?: string
   /**
-   * 子应用创建时间，采用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+   * <p>子应用创建时间，采用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
    */
   CreateTime?: string
   /**
-   * 子应用状态，有效值：
-<li>On：启用；</li>
-<li>Off：停用。</li>
-<li>Destroying：销毁中。</li>
-<li>Destroyed：销毁完成。</li>
+   * <p>子应用状态，有效值：</p><li>On：启用；</li><li>Off：停用。</li><li>Destroying：销毁中。</li><li>Destroyed：销毁完成。</li>
    */
   Status?: string
   /**
-   * 子应用名称（该字段已不推荐使用，建议使用新的子应用名称字段 SubAppIdName）。
+   * <p>子应用名称（该字段已不推荐使用，建议使用新的子应用名称字段 SubAppIdName）。</p>
    */
   Name?: string
   /**
-   * 此应用的模式，可选值为：
-- fileid：仅FileID模式
-- - fileid+path：FileID & Path模式
-留空时默认选择仅FileID模式
+   * <p>此应用的模式，可选值为：</p><ul><li>fileid：仅FileID模式</li><li><ul><li>fileid+path：FileID &amp; Path模式<br>留空时默认选择仅FileID模式</li></ul></li></ul>
    */
   Mode?: string
   /**
-   * 子应用已启用的存储地域。
+   * <p>子应用已启用的存储地域。</p>
    */
   StorageRegions?: Array<string>
   /**
-   * 子应用绑定的tag。
+   * <p>子应用绑定的tag。</p>
    */
   Tags?: Array<ResourceTag>
 }
@@ -26396,11 +26404,11 @@ export interface CreateRebuildMediaTemplateRequest {
    */
   Comment?: string
   /**
-   * 音画质重生视频控制控制信息。
+   * <p>音画质重生视频控制信息。</p>
    */
   RebuildVideoInfo?: RebuildVideoInfo
   /**
-   * 音画质重生音频控制控制信息。
+   * <p>音画质重生音频控制信息。</p>
    */
   RebuildAudioInfo?: RebuildAudioInfo
   /**
@@ -27061,7 +27069,7 @@ export interface AigcTextDetail {
 }
 
 /**
- * 音画质重生视频控制控制信息。
+ * 音画质重生视频控制信息。
  */
 export interface RebuildVideoInfo {
   /**
@@ -27320,8 +27328,7 @@ export interface ImageMaskInfo {
  */
 export interface DescribeVodDomainsRequest {
   /**
-   * 域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：
-<li>域名个数度最大为 20。</li>
+   * <p>域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：</p><li>域名个数最大为 20。</li>
    */
   Domains?: Array<string>
   /**
@@ -27914,11 +27921,11 @@ export interface ModifyEnhanceMediaTemplateRequest {
    */
   Comment?: string
   /**
-   * 音画质重生视频控制控制信息。
+   * <p>音画质重生视频控制信息。</p>
    */
   RebuildVideoInfo?: RebuildVideoInfo
   /**
-   * 音画质重生音频控制控制信息。
+   * <p>音画质重生音频控制信息。</p>
    */
   RebuildAudioInfo?: RebuildAudioInfo
   /**
@@ -28748,50 +28755,29 @@ export interface DescribeAnimatedGraphicsTemplatesResponse {
 }
 
 /**
- * 提取版权水印任务。
+ * AIGC 生图任务的SVG用量。
  */
-export interface ExtractCopyRightWatermarkTask {
+export interface AigcImageTaskSvgUsage {
   /**
-   * 任务 ID。
+   * <p>本次任务输入 Token 数</p>
    */
-  TaskId?: string
+  InputTokens?: number
   /**
-   * 任务状态，取值：
-<li>PROCESSING：处理中；</li>
-<li>FINISH：已完成。</li>
+   * <p>本次任务使用的模型名称</p>
    */
-  Status?: string
+  Model?: string
   /**
-   * 错误码，0 表示成功，其他值表示失败：
-<li>40000：输入参数不合法，请检查输入参数；</li>
-<li>60000：源文件错误（如视频数据损坏），请确认源文件是否正常；</li>
-<li>70000：内部服务错误，建议重试。</li>
+   * <p>本次任务输出 Token 数</p>
    */
-  ErrCode?: number
+  OutputTokens?: number
   /**
-   * 错误信息。
+   * <p>本次任务思考 Token 数</p>
    */
-  Message?: string
+  ReasoningTokens?: number
   /**
-   * 错误码，空字符串表示成功，其他值表示失败，取值请参考 [视频处理类错误码](https://cloud.tencent.com/document/product/266/50368#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81) 列表。
+   * <p>本次任务总 Token 数</p>
    */
-  ErrCodeExt?: string
-  /**
-   * 提取版权水印任务输入信息。
-   */
-  Input?: ExtractCopyRightWatermarkTaskInput
-  /**
-   * 提取版权水印任务输出信息。
-   */
-  Output?: ExtractCopyRightWatermarkTaskOutput
-  /**
-   * 用于去重的识别码，如果七天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。
-   */
-  SessionId?: string
-  /**
-   * 来源上下文，用于透传用户请求信息，任务流状态变更回调将返回该字段值，最长 1000 个字符。
-   */
-  SessionContext?: string
+  TotalTokens?: number
 }
 
 /**
@@ -29219,7 +29205,7 @@ export interface CreateAigcCustomVoiceRequest {
    */
   VoiceUrl?: string
   /**
-   * <p>历史作品 ID，可通过引用历史作品提供音频素材。</p>
+   * <p>历史作品 ID，可通过引用历史作品提供音频素材。<br>历史作品的 VideoId 即该作品的媒体文件 ID，可在云点播控制台的媒资列表中查看。</p>
    */
   VideoId?: string
   /**
@@ -29329,7 +29315,7 @@ export interface AigcVideoTaskUsage {
    */
   OutputSeconds?: number
   /**
-   * <p>输入输出总时长。</p><p>默认值：秒。</p><p> 仅使用 Hailuo(H3/H3-Max)、wand-vega-video(1.0-lite/1.0-pro/1.5-pro)、Wan(3.0/3.0-prime) 时取值有效。</p>
+   * <p>输入输出总时长，单位：秒。</p><p>默认值：秒。</p><p> 仅使用 Hailuo(H3/H3-Max)、wand-vega-video(1.0-lite/1.0-pro/1.5-pro)、Wan(3.0/3.0-prime) 时取值有效。</p>
    */
   TotalSeconds?: number
 }
@@ -29610,10 +29596,7 @@ export interface EnhanceMediaQualityResponse {
  */
 export interface SubtitleFormatsOperation {
   /**
-   * 操作类型，取值范围：
-<li>add：添加 Formats 指定的格式列表；</li>
-<li>delete：删除 Formats 指定的格式列表；<l/i>
-<li>reset：将已配置的格式列表重置为  Formats 指定的格式列表。</li>
+   * <p>操作类型，取值范围：</p><li>add：添加 Formats 指定的格式列表；</li><li>delete：删除 Formats 指定的格式列表；</li><li>reset：将已配置的格式列表重置为  Formats 指定的格式列表。</li>
    */
   Type: string
   /**
@@ -30056,6 +30039,53 @@ export interface CreateReviewTemplateResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 提取版权水印任务。
+ */
+export interface ExtractCopyRightWatermarkTask {
+  /**
+   * 任务 ID。
+   */
+  TaskId?: string
+  /**
+   * 任务状态，取值：
+<li>PROCESSING：处理中；</li>
+<li>FINISH：已完成。</li>
+   */
+  Status?: string
+  /**
+   * 错误码，0 表示成功，其他值表示失败：
+<li>40000：输入参数不合法，请检查输入参数；</li>
+<li>60000：源文件错误（如视频数据损坏），请确认源文件是否正常；</li>
+<li>70000：内部服务错误，建议重试。</li>
+   */
+  ErrCode?: number
+  /**
+   * 错误信息。
+   */
+  Message?: string
+  /**
+   * 错误码，空字符串表示成功，其他值表示失败，取值请参考 [视频处理类错误码](https://cloud.tencent.com/document/product/266/50368#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81) 列表。
+   */
+  ErrCodeExt?: string
+  /**
+   * 提取版权水印任务输入信息。
+   */
+  Input?: ExtractCopyRightWatermarkTaskInput
+  /**
+   * 提取版权水印任务输出信息。
+   */
+  Output?: ExtractCopyRightWatermarkTaskOutput
+  /**
+   * 用于去重的识别码，如果七天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。
+   */
+  SessionId?: string
+  /**
+   * 来源上下文，用于透传用户请求信息，任务流状态变更回调将返回该字段值，最长 1000 个字符。
+   */
+  SessionContext?: string
 }
 
 /**

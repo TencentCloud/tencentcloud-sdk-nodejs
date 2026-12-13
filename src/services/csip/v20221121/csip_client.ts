@@ -775,6 +775,7 @@ import {
   DescribeDspmIdentifyInfoResponse,
   DescribeCosOverviewRequest,
   DescribeDspmPayInfoResponse,
+  LogAccessSourceEntry,
   ModifyDspmIpInfoRequest,
   DescribeLicenseStatusRequest,
   VulFixTaskItem,
@@ -2061,6 +2062,7 @@ import {
   CreateCFGRisksExportJobRequest,
   ClbListenerItem,
   DescribeSandboxLLMAuditSystemRuleListRequest,
+  ModifyLogAnalysisAccessConfigRequest,
   VulFixTaskDetailItem,
   ModifyVulWhitelistConfigResponse,
   WebhookAssetScope,
@@ -2068,6 +2070,7 @@ import {
   LogCLSFilter,
   DescribeImageVulSummaryListRequest,
   DeleteDspmIdentifyRuleRequest,
+  ModifyLogAnalysisAccessConfigResponse,
   DescribeCloudAssetsResponse,
   DescribeImageAssociatedAssetCountRequest,
   StopRiskCenterTaskRequest,
@@ -8737,6 +8740,16 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeAbnormalCallRecordResponse) => void
   ): Promise<DescribeAbnormalCallRecordResponse> {
     return this.request("DescribeAbnormalCallRecord", req, cb)
+  }
+
+  /**
+   * 修改日志接入概览信息
+   */
+  async ModifyLogAnalysisAccessConfig(
+    req: ModifyLogAnalysisAccessConfigRequest,
+    cb?: (error: string, rep: ModifyLogAnalysisAccessConfigResponse) => void
+  ): Promise<ModifyLogAnalysisAccessConfigResponse> {
+    return this.request("ModifyLogAnalysisAccessConfig", req, cb)
   }
 
   /**

@@ -34,6 +34,7 @@ import {
   DescribeRocketMQEnvironmentRolesRequest,
   DeleteRocketMQGroupRequest,
   RocketMQGroup,
+  RouterNetworkConnectConfig,
   ModifyRabbitMQUserRequest,
   CreateSubscriptionRequest,
   RabbitMQVipInstance,
@@ -101,7 +102,9 @@ import {
   RocketMQGroupConfig,
   VpcEndpointInfo,
   ClearCmqQueueResponse,
+  UnbindCmqDeadLetterRequest,
   DescribeTopicMsgsRequest,
+  CreateRabbitMQPrometheusEndpointRequest,
   DeleteCmqQueueRequest,
   DeleteRabbitMQUserResponse,
   CreateRocketMQMigrationTaskRequest,
@@ -129,7 +132,7 @@ import {
   DescribeBindClustersResponse,
   ExportRocketMQMessageDetailResponse,
   ModifyRabbitMQVirtualHostRequest,
-  ReceiveMessageRequest,
+  DescribeRocketMQNamespacesResponse,
   RocketMQConsumerConnection,
   CreateRabbitMQVipInstanceRequest,
   DescribeRabbitMQPermissionResponse,
@@ -149,6 +152,7 @@ import {
   DescribeRocketMQConsumerConnectionsResponse,
   DescribeCmqSubscriptionDetailRequest,
   RouterTencentMQTTTarget,
+  DuplicateMsgItem,
   DescribeRocketMQClusterResponse,
   ModifyRocketMQRoleRequest,
   ServerLog,
@@ -224,6 +228,7 @@ import {
   CreateCmqQueueResponse,
   DeleteRabbitMQVipInstanceRequest,
   Filter,
+  RocketMQVpcInfo,
   DescribeRocketMQPublicAccessMonitorDataRequest,
   DescribeRolesResponse,
   DescribeRabbitMQPermissionRequest,
@@ -235,7 +240,9 @@ import {
   DescribeTopicMsgsResponse,
   ModifyCmqSubscriptionAttributeResponse,
   SendCmqMsgRequest,
+  DescribeRabbitMQPrometheusEndpointResponse,
   RabbitMQUserQuota,
+  DeleteRabbitMQPrometheusEndpointRequest,
   CreateRabbitMQVirtualHostResponse,
   DescribeNamespaceBundlesOptResponse,
   GetTopicListRequest,
@@ -264,7 +271,7 @@ import {
   Subscription,
   DimensionOpt,
   RocketMQMessageTrack,
-  DescribeRocketMQNamespacesResponse,
+  ReceiveMessageRequest,
   DescribeTopicsRequest,
   DescribeRocketMQMigratingTopicListResponse,
   DescribeEnvironmentRolesResponse,
@@ -305,6 +312,7 @@ import {
   CreateRocketMQMigrationTaskResponse,
   DescribeRocketMQSubscriptionsRequest,
   ResetMsgSubOffsetByTimestampRequest,
+  DeleteRabbitMQPrometheusEndpointResponse,
   DescribeBindVpcsResponse,
   DescribeAMQPClustersResponse,
   ModifyRabbitMQPermissionRequest,
@@ -331,7 +339,6 @@ import {
   RabbitMQClusterSpecInfo,
   DeleteCmqSubscribeResponse,
   DeleteRocketMQEnvironmentRolesRequest,
-  VpcConfig,
   DescribeRabbitMQVipInstancesRequest,
   DescribeClusterDetailResponse,
   DescribeRabbitMQVirtualHostRequest,
@@ -351,6 +358,7 @@ import {
   RabbitMQPrivateNode,
   RocketMQRoleConfig,
   RetryRocketMQDlqMessageRequest,
+  CreateRabbitMQPrometheusEndpointResponse,
   DescribeRocketMQTopicsByGroupRequest,
   DescribeRocketMQConsumeStatsResponse,
   RouterTencentRocketMQTarget,
@@ -421,7 +429,7 @@ import {
   CreateRocketMQTopicV2Response,
   DescribeRocketMQGeneralSKUsResponse,
   DescribePulsarProInstanceDetailResponse,
-  UnbindCmqDeadLetterRequest,
+  DescribeRabbitMQPrometheusEndpointRequest,
   RocketMQRouterRuleInfo,
   DescribeRolesRequest,
   DeleteSubscriptionsRequest,
@@ -463,13 +471,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查询RabbitMQ vhost列表
+   * 删除角色，支持批量。
    */
-  async DescribeRabbitMQVirtualHost(
-    req: DescribeRabbitMQVirtualHostRequest,
-    cb?: (error: string, rep: DescribeRabbitMQVirtualHostResponse) => void
-  ): Promise<DescribeRabbitMQVirtualHostResponse> {
-    return this.request("DescribeRabbitMQVirtualHost", req, cb)
+  async DeleteRoles(
+    req: DeleteRolesRequest,
+    cb?: (error: string, rep: DeleteRolesResponse) => void
+  ): Promise<DeleteRolesResponse> {
+    return this.request("DeleteRoles", req, cb)
   }
 
   /**
@@ -1216,13 +1224,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 创建RabbitMQ路由关系
+   * 查询 RabbitMQ Prometheus 接入点状态与详情。
    */
-  async CreateRabbitMQBinding(
-    req: CreateRabbitMQBindingRequest,
-    cb?: (error: string, rep: CreateRabbitMQBindingResponse) => void
-  ): Promise<CreateRabbitMQBindingResponse> {
-    return this.request("CreateRabbitMQBinding", req, cb)
+  async DescribeRabbitMQPrometheusEndpoint(
+    req?: DescribeRabbitMQPrometheusEndpointRequest,
+    cb?: (error: string, rep: DescribeRabbitMQPrometheusEndpointResponse) => void
+  ): Promise<DescribeRabbitMQPrometheusEndpointResponse> {
+    return this.request("DescribeRabbitMQPrometheusEndpoint", req, cb)
   }
 
   /**
@@ -1480,13 +1488,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 删除角色，支持批量。
+   * 查询RabbitMQ vhost列表
    */
-  async DeleteRoles(
-    req: DeleteRolesRequest,
-    cb?: (error: string, rep: DeleteRolesResponse) => void
-  ): Promise<DeleteRolesResponse> {
-    return this.request("DeleteRoles", req, cb)
+  async DescribeRabbitMQVirtualHost(
+    req: DescribeRabbitMQVirtualHostRequest,
+    cb?: (error: string, rep: DescribeRabbitMQVirtualHostResponse) => void
+  ): Promise<DescribeRabbitMQVirtualHostResponse> {
+    return this.request("DescribeRabbitMQVirtualHost", req, cb)
   }
 
   /**
@@ -1516,6 +1524,16 @@ BatchReceivePolicy 的接口会一次性返回多条消息：
     cb?: (error: string, rep: ReceiveMessageResponse) => void
   ): Promise<ReceiveMessageResponse> {
     return this.request("ReceiveMessage", req, cb)
+  }
+
+  /**
+   * 删除 RabbitMQ Prometheus 接入点。
+   */
+  async DeleteRabbitMQPrometheusEndpoint(
+    req?: DeleteRabbitMQPrometheusEndpointRequest,
+    cb?: (error: string, rep: DeleteRabbitMQPrometheusEndpointResponse) => void
+  ): Promise<DeleteRabbitMQPrometheusEndpointResponse> {
+    return this.request("DeleteRabbitMQPrometheusEndpoint", req, cb)
   }
 
   /**
@@ -1788,6 +1806,16 @@ BatchReceivePolicy 的接口会一次性返回多条消息：
   }
 
   /**
+   * 创建 RabbitMQ Prometheus 接入点，用于为实例开启 VPC 内的 Prometheus 监控数据采集端点。仅支持 VPC 网络类型。
+   */
+  async CreateRabbitMQPrometheusEndpoint(
+    req?: CreateRabbitMQPrometheusEndpointRequest,
+    cb?: (error: string, rep: CreateRabbitMQPrometheusEndpointResponse) => void
+  ): Promise<CreateRabbitMQPrometheusEndpointResponse> {
+    return this.request("CreateRabbitMQPrometheusEndpoint", req, cb)
+  }
+
+  /**
    * 创建RocketMQ元数据迁移任务，用于批量创建主题和消费组数据
    */
   async CreateRocketMQMigrationTask(
@@ -1979,6 +2007,16 @@ BatchReceivePolicy 的接口会一次性返回多条消息：
     cb?: (error: string, rep: ModifyRoleResponse) => void
   ): Promise<ModifyRoleResponse> {
     return this.request("ModifyRole", req, cb)
+  }
+
+  /**
+   * 创建RabbitMQ路由关系
+   */
+  async CreateRabbitMQBinding(
+    req: CreateRabbitMQBindingRequest,
+    cb?: (error: string, rep: CreateRabbitMQBindingResponse) => void
+  ): Promise<CreateRabbitMQBindingResponse> {
+    return this.request("CreateRabbitMQBinding", req, cb)
   }
 
   /**

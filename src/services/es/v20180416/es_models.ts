@@ -349,6 +349,24 @@ export interface LogstashInstanceInfo {
 }
 
 /**
+ * 灰度升级流程详情
+ */
+export interface GrayUpgradeOperation {
+  /**
+   * <p>灰度升级流程状态</p><p>枚举值：</p><ul><li>rolling： 滚动中</li><li>waiting_decision： 待决策</li><li>rolling_back： 回滚中</li><li>succeeded： 已成功</li><li>rolled_back： 已回滚</li><li>failed： 失败</li></ul>
+   */
+  Status?: string
+  /**
+   * <p>灰度流程当前节点可执行动作</p><p>枚举值：</p><ul><li>continue： 继续</li><li>replace： 下线并补扩恢复</li><li>pause： 暂停</li></ul>
+   */
+  AvailableActions?: Array<string>
+  /**
+   * <p>灰度批次详情</p>
+   */
+  Batches?: Array<GrayBatch>
+}
+
+/**
  * 操作详情
  */
 export interface OperationDetail {
@@ -1202,57 +1220,65 @@ export interface ZoneResource {
  */
 export interface UpgradeInstanceRequest {
   /**
-   * 实例ID
+   * <p>实例ID</p>
    */
   InstanceId: string
   /**
-   * 目标ES版本，支持：”6.4.3“, "6.8.2"，"7.5.1", "7.10.1", "7.14.2"
+   * <p>目标ES版本，支持：”6.4.3“, &quot;6.8.2&quot;，&quot;7.5.1&quot;, &quot;7.10.1&quot;, &quot;7.14.2&quot;</p>
    */
   EsVersion: string
   /**
-   * 是否只做升级检查，默认值为false
+   * <p>是否只做升级检查，默认值为false</p>
    */
   CheckOnly?: boolean
   /**
-   * 目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic
+   * <p>目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic</p>
    */
   LicenseType?: string
   /**
-   * 6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li>
+   * <p>6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li></p>
    */
   BasicSecurityType?: number
   /**
-   * 升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale
+   * <p>升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale</p>
    */
   UpgradeMode?: string
   /**
-   * 升级版本前是否对集群进行备份，默认不备份
+   * <p>升级版本前是否对集群进行备份，默认不备份</p>
    */
   CosBackup?: boolean
   /**
-   * 滚动模式时，是否跳过检查，进行强制重启。默认值为false
+   * <p>滚动模式时，是否跳过检查，进行强制重启。默认值为false</p>
    */
   SkipCheckForceRestart?: boolean
   /**
-   * cvm延迟上架参数
+   * <p>cvm延迟上架参数</p>
    */
   CvmDelayOnlineTime?: number
   /**
-   * 分片迁移并发数
+   * <p>分片迁移并发数</p>
    */
   ShardAllocationConcurrents?: number
   /**
-   * 分片迁移并发速度
+   * <p>分片迁移并发速度</p>
    */
   ShardAllocationBytes?: number
   /**
-   * 是否开启置放群组异步任务
+   * <p>是否开启置放群组异步任务</p>
    */
   EnableScheduleRecoverGroup?: boolean
   /**
-   * 置放群组异步任务时间段
+   * <p>置放群组异步任务时间段</p>
    */
   EnableScheduleOperationDuration?: EnableScheduleOperationDuration
+  /**
+   * <p>是否启用灰度升级功能</p>
+   */
+  EnableGrayUpgrade?: boolean
+  /**
+   * <p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>
+   */
+  AcceptUnhealthyRisk?: boolean
 }
 
 /**
@@ -1863,6 +1889,10 @@ export interface Operation {
    * <p>流程异常原因</p>
    */
   SuspendedReason?: string
+  /**
+   * <p>灰度升级详情</p>
+   */
+  GrayUpgrade?: GrayUpgradeOperation
 }
 
 /**
@@ -5626,6 +5656,20 @@ export interface DescribeLogstashPipelinesRequest {
 }
 
 /**
+ * 单个节点在灰度流程中的灰度状态。
+ */
+export interface GrayNodeState {
+  /**
+   * <p>节点ID</p>
+   */
+  NodeId?: string
+  /**
+   * <p>节点灰度状态</p><p>枚举值：</p><ul><li>todo： 待开始</li><li>running： 进行中</li><li>done： 已完成</li><li>failed： 失败</li></ul>
+   */
+  Status?: string
+}
+
+/**
  * DescribeForceMergeTask返回参数结构体
  */
 export interface DescribeForceMergeTaskResponse {
@@ -8078,6 +8122,14 @@ export interface RestartInstanceRequest {
    * <p>重启时选择是否升级内核patch版本</p>
    */
   UpgradeKernel?: boolean
+  /**
+   * <p>是否启用灰度升级功能</p>
+   */
+  EnableGrayUpgrade?: boolean
+  /**
+   * <p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>
+   */
+  AcceptUnhealthyRisk?: boolean
 }
 
 /**
@@ -8239,6 +8291,20 @@ export interface SearchServerlessSpaceDataResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 灰度计划中的一个执行批次。
+ */
+export interface GrayBatch {
+  /**
+   * <p>灰度批次</p>
+   */
+  BatchIndex?: number
+  /**
+   * <p>节点灰度状态</p>
+   */
+  Nodes?: Array<GrayNodeState>
 }
 
 /**

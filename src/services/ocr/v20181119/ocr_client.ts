@@ -514,7 +514,7 @@ export class Client extends AbstractClient {
   /**
      * 用于智能教育SuperAgent提交任务。基于业界领先的千亿参数多模态大模型，本智能教育SuperAgent提供全场景端到端的精准服务。系统内置涵盖**中文/英文作文批改**、**教辅试卷题库拆录**等核心Agent，并支持快速定制专属教育场景Agent，全面赋能教学与测评环节。
 
-默认接口请求并发限制：2次/分钟。
+默认接口请求并发限制：20次/分钟。
      */
   async SubmitMarkEssayAgentJob(
     req: SubmitMarkEssayAgentJobRequest,
@@ -653,7 +653,7 @@ export class Client extends AbstractClient {
   /**
      * 用于试题批改Agent提交任务。主要面向K12的试题批改产品，支持整卷/单题端到端（试卷切题+题目批改+手写坐标回显）处理，主要聚焦的场景包括试题批改（含手写答案）、试题解析（不含手写答案），其中低年级算式批改效果比线上[数学作业批改](https://cloud.tencent.com/document/product/1004)效果更好。精准输出题目、正误判定、答案对比、错误及知识点等结构化评估结果。
 
-默认接口请求并发限制：10张/分钟。
+默认接口请求并发限制：30张/分钟。
      */
   async SubmitQuestionMarkAgentJob(
     req: SubmitQuestionMarkAgentJobRequest,
@@ -1349,10 +1349,8 @@ export class Client extends AbstractClient {
   }
 
   /**
-     * 用于试题批改Agent查询任务。主要面向K12的试题批改产品，支持整卷/单题端到端（试卷切题+题目批改+手写坐标回显）处理，主要聚焦的场景包括试题批改（含手写答案）、试题解析（不含手写答案），其中低年级算式批改效果比线上[数学作业批改](https://cloud.tencent.com/document/product/1004)效果更好。精准输出题目、正误判定、答案对比、错误及知识点等结构化评估结果。
-
-默认接口请求并发限制：10张/分钟。
-     */
+   * 用于试题批改Agent查询任务。主要面向K12的试题批改产品，支持整卷/单题端到端（试卷切题+题目批改+手写坐标回显）处理，主要聚焦的场景包括试题批改（含手写答案）、试题解析（不含手写答案），其中低年级算式批改效果比线上[数学作业批改](https://cloud.tencent.com/document/product/1004)效果更好。精准输出题目、正误判定、答案对比、错误及知识点等结构化评估结果。
+   */
   async DescribeQuestionMarkAgentJob(
     req: DescribeQuestionMarkAgentJobRequest,
     cb?: (error: string, rep: DescribeQuestionMarkAgentJobResponse) => void
@@ -1457,10 +1455,8 @@ export class Client extends AbstractClient {
   }
 
   /**
-     * 用于智能教育SuperAgent查询任务。基于业界领先的千亿参数多模态大模型，本智能教育SuperAgent提供全场景端到端的精准服务。系统内置涵盖**中文/英文作文批改**、**教辅试卷题库拆录**等核心Agent，并支持快速定制专属教育场景Agent，全面赋能教学与测评环节。
-
-默认接口请求并发限制：2次/分钟。
-     */
+   * 用于智能教育SuperAgent查询任务。基于业界领先的千亿参数多模态大模型，本智能教育SuperAgent提供全场景端到端的精准服务。系统内置涵盖**中文/英文作文批改**、**教辅试卷题库拆录**等核心Agent，并支持快速定制专属教育场景Agent，全面赋能教学与测评环节。
+   */
   async DescribeMarkEssayAgentJob(
     req: DescribeMarkEssayAgentJobRequest,
     cb?: (error: string, rep: DescribeMarkEssayAgentJobResponse) => void
