@@ -1227,7 +1227,7 @@ export class Client extends AbstractClient {
    * 查询 RabbitMQ Prometheus 接入点状态与详情。
    */
   async DescribeRabbitMQPrometheusEndpoint(
-    req?: DescribeRabbitMQPrometheusEndpointRequest,
+    req: DescribeRabbitMQPrometheusEndpointRequest,
     cb?: (error: string, rep: DescribeRabbitMQPrometheusEndpointResponse) => void
   ): Promise<DescribeRabbitMQPrometheusEndpointResponse> {
     return this.request("DescribeRabbitMQPrometheusEndpoint", req, cb)
@@ -1530,7 +1530,7 @@ BatchReceivePolicy 的接口会一次性返回多条消息：
    * 删除 RabbitMQ Prometheus 接入点。
    */
   async DeleteRabbitMQPrometheusEndpoint(
-    req?: DeleteRabbitMQPrometheusEndpointRequest,
+    req: DeleteRabbitMQPrometheusEndpointRequest,
     cb?: (error: string, rep: DeleteRabbitMQPrometheusEndpointResponse) => void
   ): Promise<DeleteRabbitMQPrometheusEndpointResponse> {
     return this.request("DeleteRabbitMQPrometheusEndpoint", req, cb)
@@ -1809,7 +1809,7 @@ BatchReceivePolicy 的接口会一次性返回多条消息：
    * 创建 RabbitMQ Prometheus 接入点，用于为实例开启 VPC 内的 Prometheus 监控数据采集端点。仅支持 VPC 网络类型。
    */
   async CreateRabbitMQPrometheusEndpoint(
-    req?: CreateRabbitMQPrometheusEndpointRequest,
+    req: CreateRabbitMQPrometheusEndpointRequest,
     cb?: (error: string, rep: CreateRabbitMQPrometheusEndpointResponse) => void
   ): Promise<CreateRabbitMQPrometheusEndpointResponse> {
     return this.request("CreateRabbitMQPrometheusEndpoint", req, cb)

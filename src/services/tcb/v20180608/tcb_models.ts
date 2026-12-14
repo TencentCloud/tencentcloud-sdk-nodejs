@@ -10166,6 +10166,10 @@ export interface CloudAppFilter {
    * <p>云应用过滤列表</p>
    */
   ServiceNameList?: Array<string>
+  /**
+   * <p>同时过滤多种类型资源</p>
+   */
+  DeployTypes?: Array<string>
 }
 
 /**

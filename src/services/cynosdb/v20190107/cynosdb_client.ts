@@ -309,7 +309,7 @@ import {
   CrossRegionBackupItem,
   ExportInstanceSlowQueriesRequest,
   RestartLibraDBInstanceResponse,
-  ParamItem,
+  ModifySSLRequest,
   ResumeServerlessResponse,
   DeleteBackupVaultResponse,
   DescribeBackupDownloadUserRestrictionResponse,
@@ -412,6 +412,7 @@ import {
   DescribeLibraDBForwardConfigRequest,
   CynosdbErrorLogItem,
   ModifyVipVportRequest,
+  ParamItem,
   InstanceAbility,
   ModifyDBInstanceSecurityGroupsResponse,
   DescribeClusterParamLogsResponse,
@@ -547,6 +548,7 @@ import {
   DescribeClusterPeriodScalePolicyRequest,
   ModifyLibraDBClusterAccountPrivilegeRequest,
   DescribeProxyZoneStocksRequest,
+  ModifySSLResponse,
   DescribeDBSecurityGroupsResponse,
   DeleteParamTemplateResponse,
   CreateClusterPeriodScalePolicyRequest,
@@ -1709,6 +1711,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeInstanceParamsResponse) => void
   ): Promise<DescribeInstanceParamsResponse> {
     return this.request("DescribeInstanceParams", req, cb)
+  }
+
+  /**
+   * 更换SSL证书
+   */
+  async ModifySSL(
+    req: ModifySSLRequest,
+    cb?: (error: string, rep: ModifySSLResponse) => void
+  ): Promise<ModifySSLResponse> {
+    return this.request("ModifySSL", req, cb)
   }
 
   /**

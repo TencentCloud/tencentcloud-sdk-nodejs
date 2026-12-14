@@ -7612,21 +7612,25 @@ export interface RestartLibraDBInstanceResponse {
 }
 
 /**
- * 修改参数时，传入参数描述
+ * ModifySSL请求参数结构体
  */
-export interface ParamItem {
+export interface ModifySSLRequest {
   /**
-   * 参数名称
+   * <p>集群ID</p>
    */
-  ParamName: string
+  ClusterId: string
   /**
-   * 当前值
+   * <p>实例ID</p>
    */
-  CurrentValue: string
+  InstanceId: string
   /**
-   * 原有值
+   * <p>证书类型</p><p>枚举值：</p><ul><li>platform： 云端证书</li><li>custom： 自定义证书</li></ul>
    */
-  OldValue: string
+  CertType: string
+  /**
+   * <p>证书ID，CertType=custom 时必传</p>
+   */
+  CertId?: string
 }
 
 /**
@@ -10334,6 +10338,24 @@ export interface ModifyVipVportRequest {
    * 旧ip回收前的保留时间，单位小时，0表示立即回收
    */
   OldIpReserveHours?: number
+}
+
+/**
+ * 修改参数时，传入参数描述
+ */
+export interface ParamItem {
+  /**
+   * 参数名称
+   */
+  ParamName: string
+  /**
+   * 当前值
+   */
+  CurrentValue: string
+  /**
+   * 原有值
+   */
+  OldValue: string
 }
 
 /**
@@ -13947,6 +13969,20 @@ export interface DescribeProxyZoneStocksRequest {
    * <p>可用区</p>
    */
   Zone: string
+}
+
+/**
+ * ModifySSL返回参数结构体
+ */
+export interface ModifySSLResponse {
+  /**
+   * <p>任务id</p>
+   */
+  TaskId?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**

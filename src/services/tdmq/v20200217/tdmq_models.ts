@@ -2698,7 +2698,20 @@ export interface DescribeTopicMsgsRequest {
 /**
  * CreateRabbitMQPrometheusEndpoint请求参数结构体
  */
-export type CreateRabbitMQPrometheusEndpointRequest = null
+export interface CreateRabbitMQPrometheusEndpointRequest {
+  /**
+   * <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+   */
+  InstanceId: string
+  /**
+   * <p>私有网络 VPC ID</p>
+   */
+  VpcId: string
+  /**
+   * <p>子网 ID</p>
+   */
+  SubnetId: string
+}
 
 /**
  * DeleteCmqQueue请求参数结构体
@@ -6507,6 +6520,20 @@ export interface SendCmqMsgRequest {
  */
 export interface DescribeRabbitMQPrometheusEndpointResponse {
   /**
+   * <p>接入点状态。取值：CREATING（创建中）、ON（已开启）、OFF（已关闭）、CREATE_FAILURE（创建失败）</p>
+   */
+  Status?: string
+  /**
+   * <p>失败原因（仅 Status 为 CREATE_FAILURE 时存在）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ErrorMessage?: string
+  /**
+   * <p>接入点详情（仅 Status 为 ON 时存在）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PrometheusEndpointInfo?: PrometheusEndpointInfo
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -6529,7 +6556,24 @@ export interface RabbitMQUserQuota {
 /**
  * DeleteRabbitMQPrometheusEndpoint请求参数结构体
  */
-export type DeleteRabbitMQPrometheusEndpointRequest = null
+export interface DeleteRabbitMQPrometheusEndpointRequest {
+  /**
+   * <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+   */
+  InstanceId: string
+  /**
+   * <p>私有网络 VPC ID</p>
+   */
+  VpcId: string
+  /**
+   * <p>子网 ID</p>
+   */
+  SubnetId: string
+  /**
+   * <p>接入点端点地址，格式为 &lt;IP&gt;:&lt;Port&gt;，例如 10.0.0.1:15692</p>
+   */
+  VpcEndpoint: string
+}
 
 /**
  * CreateRabbitMQVirtualHost返回参数结构体
@@ -8701,6 +8745,10 @@ export interface ResetMsgSubOffsetByTimestampRequest {
  */
 export interface DeleteRabbitMQPrometheusEndpointResponse {
   /**
+   * <p>处理说明信息</p>
+   */
+  Message?: string
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -9761,6 +9809,20 @@ export interface RetryRocketMQDlqMessageRequest {
  * CreateRabbitMQPrometheusEndpoint返回参数结构体
  */
 export interface CreateRabbitMQPrometheusEndpointResponse {
+  /**
+   * <p>接入点状态。取值：CREATING（创建中）、ON（已开启）、CREATE_FAILURE（创建失败）</p>
+   */
+  Status?: string
+  /**
+   * <p>失败原因（仅 Status 为 CREATE_FAILURE 时存在）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ErrorMessage?: string
+  /**
+   * <p>接入点详情（仅 Status 为 ON 时存在，幂等复用场景）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PrometheusEndpointInfo?: PrometheusEndpointInfo
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -11746,7 +11808,12 @@ export interface DescribePulsarProInstanceDetailResponse {
 /**
  * DescribeRabbitMQPrometheusEndpoint请求参数结构体
  */
-export type DescribeRabbitMQPrometheusEndpointRequest = null
+export interface DescribeRabbitMQPrometheusEndpointRequest {
+  /**
+   * <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+   */
+  InstanceId: string
+}
 
 /**
  * rocketmq router规则基本信息

@@ -338,7 +338,7 @@ export interface CreateVRSTaskRequest {
    */
   VoiceGender: number
   /**
-   * <p>语言类型：</p><p>1-中文</p>
+   * <p>语言类型：</p><p>1-中文<br>2-英文<br>3-粤语</p><p>说明：3-粤语仅当 EngineType 为 YTLX_V2 时支持。</p>
    */
   VoiceLanguage: number
   /**

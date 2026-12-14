@@ -58,9 +58,19 @@ it("makers.v20261113.RevealDatabaseCredential", async function () {
     }
 })
 
-it("makers.v20261113.DescribeZoneCustomDomains", async function () {
+it("makers.v20261113.DescribeDeployments", async function () {
     try {
-       const data = await client.DescribeZoneCustomDomains({})
+       const data = await client.DescribeDeployments({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribeEventSubscriptions", async function () {
+    try {
+       const data = await client.DescribeEventSubscriptions({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -148,6 +158,16 @@ it("makers.v20261113.DescribeBlobStats", async function () {
     }
 })
 
+it("makers.v20261113.ModifyEnvironment", async function () {
+    try {
+       const data = await client.ModifyEnvironment({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("makers.v20261113.CancelDeployment", async function () {
     try {
        const data = await client.CancelDeployment({})
@@ -158,9 +178,9 @@ it("makers.v20261113.CancelDeployment", async function () {
     }
 })
 
-it("makers.v20261113.DescribeDeploymentLog", async function () {
+it("makers.v20261113.DescribeCloudFunctionProjectRequestCount", async function () {
     try {
-       const data = await client.DescribeDeploymentLog({})
+       const data = await client.DescribeCloudFunctionProjectRequestCount({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -218,6 +238,16 @@ it("makers.v20261113.CreateDatabase", async function () {
     }
 })
 
+it("makers.v20261113.CreateEventSubscriptions", async function () {
+    try {
+       const data = await client.CreateEventSubscriptions({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("makers.v20261113.DescribeCloudFunctionMetrics", async function () {
     try {
        const data = await client.DescribeCloudFunctionMetrics({})
@@ -238,9 +268,9 @@ it("makers.v20261113.DescribeDatabaseQuota", async function () {
     }
 })
 
-it("makers.v20261113.DescribeDeployments", async function () {
+it("makers.v20261113.DescribeDeploymentLog", async function () {
     try {
-       const data = await client.DescribeDeployments({})
+       const data = await client.DescribeDeploymentLog({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -298,6 +328,26 @@ it("makers.v20261113.DescribeDatabaseDetail", async function () {
     }
 })
 
+it("makers.v20261113.DescribeZoneCustomDomains", async function () {
+    try {
+       const data = await client.DescribeZoneCustomDomains({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.CreateEnvironment", async function () {
+    try {
+       const data = await client.CreateEnvironment({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("makers.v20261113.DescribeTimingFunctionRequestCountData", async function () {
     try {
        const data = await client.DescribeTimingFunctionRequestCountData({})
@@ -308,9 +358,19 @@ it("makers.v20261113.DescribeTimingFunctionRequestCountData", async function () 
     }
 })
 
-it("makers.v20261113.DescribeCloudFunctionProjectRequestCount", async function () {
+it("makers.v20261113.ModifyEventSubscriptions", async function () {
     try {
-       const data = await client.DescribeCloudFunctionProjectRequestCount({})
+       const data = await client.ModifyEventSubscriptions({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DeleteEnvironment", async function () {
+    try {
+       const data = await client.DeleteEnvironment({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -331,6 +391,16 @@ it("makers.v20261113.UnbindDatabase", async function () {
 it("makers.v20261113.BlockProject", async function () {
     try {
        const data = await client.BlockProject({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DeleteEventSubscriptions", async function () {
+    try {
+       const data = await client.DeleteEventSubscriptions({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

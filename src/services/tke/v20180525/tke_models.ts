@@ -1073,37 +1073,41 @@ export interface EnvironmentVariable {
  */
 export interface UpdateImageCacheRequest {
   /**
-   * 镜像缓存ID
+   * <p>镜像缓存ID</p>
    */
   ImageCacheId: string
   /**
-   * 镜像缓存名称
+   * <p>镜像缓存名称</p>
    */
   ImageCacheName?: string
   /**
-   * 镜像仓库凭证数组
+   * <p>镜像仓库凭证数组</p>
    */
   ImageRegistryCredentials?: Array<ImageRegistryCredential>
   /**
-   * 用于制作镜像缓存的容器镜像列表
+   * <p>用于制作镜像缓存的容器镜像列表</p>
    */
   Images?: Array<string>
   /**
-   * 镜像缓存的大小。默认为20 GiB。取值范围参考[云硬盘类型](https://cloud.tencent.com/document/product/362/2353)中的高性能云盘类型的大小限制。
+   * <p>镜像缓存的大小。默认为20 GiB。取值范围参考<a href="https://cloud.tencent.com/document/product/362/2353">云硬盘类型</a>中的高性能云盘类型的大小限制。</p>
    */
   ImageCacheSize?: number
   /**
-   * 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+   * <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
    */
   RetentionDays?: number
   /**
-   * 安全组Id
+   * <p>安全组Id</p>
    */
   SecurityGroupIds?: Array<string>
   /**
-   * 腾讯云标签
+   * <p>腾讯云标签</p>
    */
   Tags?: Array<Tag>
+  /**
+   * <p>镜像缓存盘的动态容量区间</p>
+   */
+  ImageCacheSizeRange?: ImageCacheSizeRange
 }
 
 /**
@@ -1197,6 +1201,24 @@ export interface ModifyClusterAttributeRequest {
    * <p>集群安全模式配置</p>
    */
   SecurityModeConfig?: SecurityModeConfig
+}
+
+/**
+ * 手动镜像缓存盘的动态容量区间，单位为 GiB。满足 `10 ≤ Min ≤ Max ≤ 32000`。`Step` 为每次扩容的增量，取值 `1–32000`，省略时默认 `20`。
+ */
+export interface ImageCacheSizeRange {
+  /**
+   * <p>动态扩容镜像缓存盘下限</p>
+   */
+  Min: number
+  /**
+   * <p>动态扩容镜像缓存盘最大值</p>
+   */
+  Max: number
+  /**
+   * <p>动态扩容镜像缓存盘每次扩容大小</p>
+   */
+  Step?: number
 }
 
 /**
@@ -2635,71 +2657,77 @@ export interface RunSecurityServiceEnabled {
  */
 export interface ImageCache {
   /**
-   * 镜像缓存Id
+   * <p>镜像缓存Id</p>
    */
   ImageCacheId?: string
   /**
-   * 镜像缓存名称
+   * <p>镜像缓存名称</p>
    */
   ImageCacheName?: string
   /**
-   * 镜像缓存大小。单位：GiB
+   * <p>镜像缓存大小。单位：GiB</p>
    */
   ImageCacheSize?: number
   /**
-   * 镜像缓存包含的镜像列表
+   * <p>镜像缓存包含的镜像列表</p>
    */
   Images?: Array<string>
   /**
-   * 创建时间
+   * <p>创建时间</p>
    */
   CreationTime?: string
   /**
-   * 到期时间
+   * <p>到期时间</p>
    */
   ExpireDateTime?: string
   /**
-   * 镜像缓存事件信息
+   * <p>镜像缓存事件信息</p>
    */
   Events?: Array<ImageCacheEvent>
   /**
-   * 最新一次匹配到镜像缓存的时间
+   * <p>最新一次匹配到镜像缓存的时间</p>
    */
   LastMatchedTime?: string
   /**
-   * 镜像缓存对应的快照Id
+   * <p>镜像缓存对应的快照Id</p>
    */
   SnapshotId?: string
   /**
-   * 镜像缓存状态，可能取值：
-Pending：创建中
-Ready：创建完成
-Failed：创建失败
-Updating：更新中
-UpdateFailed：更新失败
-只有状态为Ready时，才能正常使用镜像缓存
+   * <p>镜像缓存状态，可能取值：<br>Pending：创建中<br>Ready：创建完成<br>Failed：创建失败<br>Updating：更新中<br>UpdateFailed：更新失败<br>只有状态为Ready时，才能正常使用镜像缓存</p>
    */
   Status?: string
   /**
-   * 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+   * <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
    */
   RetentionDays?: number
   /**
-   * 镜像拉取凭证
+   * <p>镜像拉取凭证</p>
    */
   ImageRegistryCredentials?: Array<ImageRegistryCredential>
   /**
-   * 腾讯云标签
+   * <p>腾讯云标签</p>
    */
   Tags?: Array<Tag>
   /**
-   * 镜像缓存类型
+   * <p>镜像缓存类型</p>
    */
   ImageCacheType?: string
   /**
-   * 镜像缓存所属snapshotter类型
+   * <p>镜像缓存所属snapshotter类型</p>
    */
   Snapshotter?: string
+  /**
+   * <p>镜像缓存盘的动态容量区间</p>
+   */
+  ImageCacheSizeRange?: ImageCacheSizeRange
+  /**
+   * <p>SnapshotId 对应的源盘容量</p><p>单位：GiB</p>
+   */
+  SnapshotDiskSize?: number
+  /**
+   * <p>SnapshotId 对应的快照实际占用量</p><p>单位：MiB</p>
+   */
+  SnapshotUsedSizeMiB?: number
 }
 
 /**
@@ -3842,67 +3870,69 @@ export interface CheckEdgeClusterCIDRRequest {
  */
 export interface CreateImageCacheRequest {
   /**
-   * 用于制作镜像缓存的容器镜像列表
+   * <p>用于制作镜像缓存的容器镜像列表</p>
    */
   Images: Array<string>
   /**
-   * 实例所属子网 ID
+   * <p>实例所属子网 ID</p>
    */
   SubnetId: string
   /**
-   * 实例所属 VPC ID
+   * <p>实例所属 VPC ID</p>
    */
   VpcId: string
   /**
-   * 镜像缓存名称
+   * <p>镜像缓存名称</p>
    */
   ImageCacheName?: string
   /**
-   * 安全组 ID
+   * <p>安全组 ID</p>
    */
   SecurityGroupIds?: Array<string>
   /**
-   * 镜像仓库凭证数组
+   * <p>镜像仓库凭证数组</p>
    */
   ImageRegistryCredentials?: Array<ImageRegistryCredential>
   /**
-   * 用来绑定容器实例的已有EIP
+   * <p>用来绑定容器实例的已有EIP</p>
    */
   ExistedEipId?: string
   /**
-   * 是否为容器实例自动创建EIP，默认为false。若传true，则此参数和ExistedEipIds互斥
+   * <p>是否为容器实例自动创建EIP，默认为false。若传true，则此参数和ExistedEipIds互斥</p>
    */
   AutoCreateEip?: boolean
   /**
-   * 自动创建EIP的可选参数。若传此参数，则会自动创建EIP。
-另外此参数和ExistedEipIds互斥
+   * <p>自动创建EIP的可选参数。若传此参数，则会自动创建EIP。<br>另外此参数和ExistedEipIds互斥</p>
    */
   AutoCreateEipAttribute?: EipAttribute
   /**
-   * 镜像缓存的大小。默认为20 GiB。取值范围参考[云硬盘类型](https://cloud.tencent.com/document/product/362/2353)中的高性能云盘类型的大小限制。
+   * <p>镜像缓存的大小。默认为20 GiB。取值范围参考<a href="https://cloud.tencent.com/document/product/362/2353">云硬盘类型</a>中的高性能云盘类型的大小限制。</p>
    */
   ImageCacheSize?: number
   /**
-   * 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+   * <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
    */
   RetentionDays?: number
   /**
-   * 指定拉取镜像仓库的镜像时不校验证书。如["harbor.example.com"]。
+   * <p>指定拉取镜像仓库的镜像时不校验证书。如[&quot;harbor.example.com&quot;]。</p>
    */
   RegistrySkipVerifyList?: Array<string>
   /**
-   * 指定拉取镜像仓库的镜像时使用 HTTP 协议。如["harbor.example.com"]。
+   * <p>指定拉取镜像仓库的镜像时使用 HTTP 协议。如[&quot;harbor.example.com&quot;]。</p>
    */
   RegistryHttpEndPointList?: Array<string>
   /**
-   * 自定义制作镜像缓存过程中容器实例的宿主机上的 DNS。如：
-"nameserver 4.4.4.4\nnameserver 8.8.8.8"
+   * <p>自定义制作镜像缓存过程中容器实例的宿主机上的 DNS。如：<br>&quot;nameserver 4.4.4.4\nnameserver 8.8.8.8&quot;</p>
    */
   ResolveConfig?: string
   /**
-   * 腾讯云标签
+   * <p>腾讯云标签</p>
    */
   Tags?: Array<Tag>
+  /**
+   * <p>镜像缓存盘的动态容量区间</p>
+   */
+  ImageCacheSizeRange?: ImageCacheSizeRange
 }
 
 /**
@@ -12079,7 +12109,7 @@ export interface CreateEKSClusterResponse {
  */
 export interface CreateImageCacheResponse {
   /**
-   * 镜像缓存Id
+   * <p>镜像缓存Id</p>
    */
   ImageCacheId?: string
   /**

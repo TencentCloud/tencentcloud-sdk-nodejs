@@ -106,6 +106,40 @@ export interface DescribeDatabasesRequest {
 }
 
 /**
+ * ModifyEventSubscriptions请求参数结构体
+ */
+export interface ModifyEventSubscriptionsRequest {
+  /**
+   * <p>Makers 站点 ID</p>
+   */
+  ZoneId: string
+  /**
+   * <p>要修改的订阅 ID，即 CreateEventSubscriptions / DescribeEventSubscriptions 返回的 SubscriptionId</p>
+   */
+  SubscriptionId: string
+  /**
+   * <p>订阅的项目 ID 列表，单个 ID 长度 6~64。传入即整体替换，不传则保持不变</p>
+   */
+  ProjectIds?: Array<string>
+  /**
+   * <p>订阅的事件类型列表，传入时至少 1 个，整体替换；不传则保持不变。取值：deployment.created（部署创建）、deployment.building（部署构建中）、deployment.succeeded（部署成功）、deployment.failed（部署失败）、deployment.promoted（部署发布）、project.created（项目创建）、project.deleted（项目删除）、project.updated（项目更新）、domain.added（域名添加）、domain.verified（域名验证通过）、domain.ssl.issued（域名证书签发）</p>
+   */
+  EventTypes?: Array<string>
+  /**
+   * <p>Webhook 推送地址，最长 500 个字符；不传则保持不变</p>
+   */
+  TargetUrl?: string
+  /**
+   * <p>Webhook 鉴权 Token，长度 8~128；不传则保持不变</p>
+   */
+  WebhookToken?: string
+  /**
+   * <p>是否启用订阅；不传则保持不变</p>
+   */
+  IsActive?: boolean
+}
+
+/**
  * 单个项目的云函数与 Agent 请求数汇总
  */
 export interface CloudFunctionProjectRequestCountItem {
@@ -430,6 +464,26 @@ export interface DescribeCosTempTokenResponse {
 }
 
 /**
+ * CreateEventSubscriptions返回参数结构体
+ */
+export interface CreateEventSubscriptionsResponse {
+  /**
+   * <p>订阅 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SubscriptionId?: string
+  /**
+   * <p>Webhook 鉴权 Token。请妥善保存，查询接口不会再返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  WebhookToken?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 项目。字段与 DescribeProjects 的实际返回一致
  */
 export interface Project {
@@ -585,6 +639,40 @@ export interface Project {
 }
 
 /**
+ * DescribeEventSubscriptions请求参数结构体
+ */
+export interface DescribeEventSubscriptionsRequest {
+  /**
+   * <p>Makers 站点 ID</p>
+   */
+  ZoneId: string
+  /**
+   * <p>页码，从 1 开始</p>
+   */
+  PageNumber: number
+  /**
+   * <p>每页条数，取值 1~100</p>
+   */
+  PageSize: number
+  /**
+   * <p>按项目 ID 筛选，返回订阅了该项目或订阅了全部项目的记录</p>
+   */
+  ProjectId?: string
+  /**
+   * <p>按事件类型筛选，返回包含该事件类型的订阅。取值同 CreateEventSubscriptions 的 EventTypes</p>
+   */
+  EventType?: string
+  /**
+   * <p>按通知方式筛选。取值：webhook（Webhook 推送）、internal（站内信）</p>
+   */
+  NotificationType?: string
+  /**
+   * <p>按启用状态筛选</p>
+   */
+  IsActive?: boolean
+}
+
+/**
  * DescribeTimingFunctionRequestCountData返回参数结构体
  */
 export interface DescribeTimingFunctionRequestCountDataResponse {
@@ -621,6 +709,57 @@ export interface DnsVerification {
 }
 
 /**
+ * 事件订阅详情
+ */
+export interface EventSubscription {
+  /**
+   * <p>订阅 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SubscriptionId?: string
+  /**
+   * <p>站点 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ZoneId?: string
+  /**
+   * <p>订阅的项目 ID 列表；为 null 表示订阅站点下全部项目</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ProjectIds?: Array<string>
+  /**
+   * <p>订阅的事件类型列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EventTypes?: Array<string>
+  /**
+   * <p>通知方式：webhook（Webhook 推送）、internal（站内信）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NotificationType?: string
+  /**
+   * <p>Webhook 推送地址；非 webhook 方式为 null</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TargetUrl?: string
+  /**
+   * <p>是否启用</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  IsActive?: boolean
+  /**
+   * <p>创建时间，ISO 8601 格式（UTC）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CreatedAt?: string
+  /**
+   * <p>更新时间，ISO 8601 格式（UTC）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UpdatedAt?: string
+}
+
+/**
  * DeleteTokens请求参数结构体
  */
 export interface DeleteTokensRequest {
@@ -639,29 +778,14 @@ export interface DeleteTokensRequest {
 }
 
 /**
- * ModifyDatabaseBinding返回参数结构体
+ * CreateEnvironment返回参数结构体
  */
-export interface ModifyDatabaseBindingResponse {
+export interface CreateEnvironmentResponse {
   /**
-   * <p>绑定记录 ID，以 pgbind- 开头。</p><p>绑定记录 ID</p>
+   * <p>创建成功的环境标识</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  BindingId?: string
-  /**
-   * <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  DatabaseId?: string
-  /**
-   * <p>项目 ID。</p><p>项目 ID</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  ProjectId?: string
-  /**
-   * <p>绑定的环境变量前缀。</p><p>别名</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Alias?: string
+  Slug?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -1138,6 +1262,17 @@ export interface CloudFunctionMetricsSeries {
 }
 
 /**
+ * 自定义域名
+ */
+export interface CustomDomainItem {
+  /**
+   * <p>域名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Domain?: string
+}
+
+/**
  * DescribeDatabaseBindings请求参数结构体
  */
 export interface DescribeDatabaseBindingsRequest {
@@ -1202,6 +1337,16 @@ export interface AgentMetricPoint {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Type?: string
+}
+
+/**
+ * DeleteEventSubscriptions返回参数结构体
+ */
+export interface DeleteEventSubscriptionsResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -1654,6 +1799,21 @@ export interface CloudFunctionMemDurationPoint {
 }
 
 /**
+ * ModifyEventSubscriptions返回参数结构体
+ */
+export interface ModifyEventSubscriptionsResponse {
+  /**
+   * <p>被修改的订阅 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SubscriptionId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * RevertDeployment返回参数结构体
  */
 export interface RevertDeploymentResponse {
@@ -1666,6 +1826,40 @@ export interface RevertDeploymentResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * CreateEnvironment请求参数结构体
+ */
+export interface CreateEnvironmentRequest {
+  /**
+   * <p>Makers 站点 ID</p>
+   */
+  ZoneId: string
+  /**
+   * <p>项目 ID</p>
+   */
+  ProjectId: string
+  /**
+   * <p>环境名称，2~32 个字符</p>
+   */
+  Name: string
+  /**
+   * <p>环境标识，2~32 个字符，仅支持字母、数字和中划线，且必须以字母或数字开头和结尾；项目内唯一（不区分大小写）。不传时由 Name 自动生成</p>
+   */
+  Slug?: string
+  /**
+   * <p>关联的 Git 分支规则列表，支持 glob 通配符，单条最长 255 个字符；不能与项目内其他环境的分支规则重叠。不传默认为空</p>
+   */
+  Branches?: Array<string>
+  /**
+   * <p>推送关联分支时是否自动部署，默认 false</p>
+   */
+  AutoDeploy?: boolean
+  /**
+   * <p>环境专属环境变量，创建后作用域固定为当前环境</p>
+   */
+  EnvVars?: Array<EnvironmentVariableInput>
 }
 
 /**
@@ -1913,14 +2107,47 @@ export interface AgentZoneProjectMetric {
 }
 
 /**
- * 自定义域名
+ * ModifyEnvironment请求参数结构体
  */
-export interface CustomDomainItem {
+export interface ModifyEnvironmentRequest {
   /**
-   * <p>域名</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>Makers 站点 ID</p>
    */
-  Domain?: string
+  ZoneId: string
+  /**
+   * <p>项目 ID</p>
+   */
+  ProjectId: string
+  /**
+   * <p>要修改的环境标识（不区分大小写），内置环境为 Production、Preview</p>
+   */
+  Slug: string
+  /**
+   * <p>环境名称，2~32 个字符；内置环境不允许修改</p>
+   */
+  Name?: string
+  /**
+   * <p>关联的 Git 分支规则列表，支持 glob 通配符，单条最长 255 个字符；传入即整体替换，不能与项目内其他环境重叠</p>
+   */
+  Branches?: Array<string>
+  /**
+   * <p>推送关联分支时是否自动部署；对 Production 环境不生效</p>
+   */
+  AutoDeploy?: boolean
+  /**
+   * <p>环境专属环境变量。不传则保持不变；传入（包括空数组）则全量替换：未出现在列表中的变量会被删除，新 Key 会新增</p>
+   */
+  EnvVars?: Array<EnvironmentVariableInput>
+}
+
+/**
+ * DeleteEnvironment返回参数结构体
+ */
+export interface DeleteEnvironmentResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -2112,6 +2339,36 @@ export interface DescribeBlobStatsResponse {
 }
 
 /**
+ * ModifyDatabaseBinding返回参数结构体
+ */
+export interface ModifyDatabaseBindingResponse {
+  /**
+   * <p>绑定记录 ID，以 pgbind- 开头。</p><p>绑定记录 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BindingId?: string
+  /**
+   * <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DatabaseId?: string
+  /**
+   * <p>项目 ID。</p><p>项目 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ProjectId?: string
+  /**
+   * <p>绑定的环境变量前缀。</p><p>别名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Alias?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DeleteProjectCustomDomains返回参数结构体
  */
 export interface DeleteProjectCustomDomainsResponse {
@@ -2209,79 +2466,21 @@ export interface DeleteDatabaseRequest {
 }
 
 /**
- * 平台托管 PostgreSQL 数据库
+ * DeleteEnvironment请求参数结构体
  */
-export interface Database {
+export interface DeleteEnvironmentRequest {
   /**
-   * <p>平台托管 PostgreSQL 的库 ID，makers- 加 8 位小写字母或数字</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>Makers 站点 ID</p>
    */
-  DatabaseId?: string
+  ZoneId: string
   /**
-   * <p>数据库名称</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>项目 ID</p>
    */
-  Name?: string
+  ProjectId: string
   /**
-   * <p>展示名</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>要删除的环境标识（不区分大小写）</p>
    */
-  DisplayName?: string
-  /**
-   * <p>按站点推导的套餐。plan-free、plan-makers-pro、plan-makers-business。库数上限按这个套餐算</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Plan?: string
-  /**
-   * <p>库所在地域。ap-guangzhou、ap-singapore。这是库地域，不是公共参数 Region</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Region?: string
-  /**
-   * <p>库归属站点</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  ZoneId?: string
-  /**
-   * <p>库状态。CREATING、READY、MIGRATING、DELETING、DELETED、FAILED</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Status?: string
-  /**
-   * <p>失败码。成功时为空</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  FailureCode?: string
-  /**
-   * <p>存储达到配额、库已被设为只读时为 true。查询失败按 false</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  StorageOverLimit?: boolean
-  /**
-   * <p>Data API 主机名。未知地域时不返回</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  DataApiHost?: string
-  /**
-   * <p>Data API 地址，https://{DataApiHost}/rest/v1。未知地域时不返回</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  DataApiUrl?: string
-  /**
-   * <p>Data API 可公开密钥，pk_ 开头。台账里没有时不返回。sk_ 只在 RevealDatabaseCredential 下发</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  PublishableKey?: string
-  /**
-   * <p>创建时间，ISO 8601</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  CreatedOn?: string
-  /**
-   * <p>最后修改时间，ISO 8601</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  ModifiedOn?: string
+  Slug: string
 }
 
 /**
@@ -2525,6 +2724,20 @@ export interface CancelDeploymentResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DeleteEventSubscriptions请求参数结构体
+ */
+export interface DeleteEventSubscriptionsRequest {
+  /**
+   * <p>Makers 站点 ID</p>
+   */
+  ZoneId: string
+  /**
+   * <p>要删除的订阅 ID 列表，每项为数字字符串，最多 100 个</p>
+   */
+  SubscriptionIds: Array<string>
 }
 
 /**
@@ -2877,18 +3090,113 @@ export interface DescribeProjectsResponse {
 }
 
 /**
- * DeleteTokens返回参数结构体
+ * CreateEventSubscriptions请求参数结构体
  */
-export interface DeleteTokensResponse {
+export interface CreateEventSubscriptionsRequest {
   /**
-   * <p>删除的 Token 数</p>
+   * <p>Makers 站点 ID</p>
+   */
+  ZoneId: string
+  /**
+   * <p>订阅的事件类型列表，至少 1 个。取值：deployment.created（部署创建）、deployment.building（部署构建中）、deployment.succeeded（部署成功）、deployment.failed（部署失败）、deployment.promoted（部署发布）、project.created（项目创建）、project.deleted（项目删除）、project.updated（项目更新）、domain.added（域名添加）、domain.verified（域名验证通过）、domain.ssl.issued（域名证书签发）</p>
+   */
+  EventTypes: Array<string>
+  /**
+   * <p>通知方式。取值：webhook（Webhook 推送）、internal（站内信）</p>
+   */
+  NotificationType: string
+  /**
+   * <p>订阅的项目 ID 列表，单个 ID 长度 6~64。不传表示订阅站点下全部项目（含后续新建项目）</p>
+   */
+  ProjectIds?: Array<string>
+  /**
+   * <p>Webhook 推送地址，必须以 http:// 或 https:// 开头，最长 500 个字符。NotificationType 为 webhook 时必填</p>
+   */
+  TargetUrl?: string
+  /**
+   * <p>Webhook 鉴权 Token，长度 8~128，推送时携带供接收方校验来源。不传时自动生成并在出参中返回</p>
+   */
+  WebhookToken?: string
+  /**
+   * <p>是否启用订阅，默认 true</p>
+   */
+  IsActive?: boolean
+}
+
+/**
+ * 平台托管 PostgreSQL 数据库
+ */
+export interface Database {
+  /**
+   * <p>平台托管 PostgreSQL 的库 ID，makers- 加 8 位小写字母或数字</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  DeleteCount?: number
+  DatabaseId?: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>数据库名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  RequestId?: string
+  Name?: string
+  /**
+   * <p>展示名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DisplayName?: string
+  /**
+   * <p>按站点推导的套餐。plan-free、plan-makers-pro、plan-makers-business。库数上限按这个套餐算</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Plan?: string
+  /**
+   * <p>库所在地域。ap-guangzhou、ap-singapore。这是库地域，不是公共参数 Region</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Region?: string
+  /**
+   * <p>库归属站点</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ZoneId?: string
+  /**
+   * <p>库状态。CREATING、READY、MIGRATING、DELETING、DELETED、FAILED</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Status?: string
+  /**
+   * <p>失败码。成功时为空</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FailureCode?: string
+  /**
+   * <p>存储达到配额、库已被设为只读时为 true。查询失败按 false</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  StorageOverLimit?: boolean
+  /**
+   * <p>Data API 主机名。未知地域时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DataApiHost?: string
+  /**
+   * <p>Data API 地址，https://{DataApiHost}/rest/v1。未知地域时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DataApiUrl?: string
+  /**
+   * <p>Data API 可公开密钥，pk_ 开头。台账里没有时不返回。sk_ 只在 RevealDatabaseCredential 下发</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PublishableKey?: string
+  /**
+   * <p>创建时间，ISO 8601</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CreatedOn?: string
+  /**
+   * <p>最后修改时间，ISO 8601</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ModifiedOn?: string
 }
 
 /**
@@ -3372,6 +3680,28 @@ export interface DescribeDeploymentsResponse {
 }
 
 /**
+ * 环境专属环境变量
+ */
+export interface EnvironmentVariableInput {
+  /**
+   * <p>环境变量 ID。仅 ModifyEnvironment 使用：传入已有变量的 ID 表示按 ID 修改该变量（可改 Key）；CreateEnvironment 忽略此字段</p>
+   */
+  Id?: number
+  /**
+   * <p>变量名，最长 255 个字符，同一请求内不可重复</p>
+   */
+  Key?: string
+  /**
+   * <p>变量值，最长 1000 个字符</p>
+   */
+  Value?: string
+  /**
+   * <p>备注，最长 255 个字符</p>
+   */
+  Comment?: string
+}
+
+/**
  * DescribeZoneCustomDomains请求参数结构体
  */
 export interface DescribeZoneCustomDomainsRequest {
@@ -3527,6 +3857,26 @@ export interface DescribeDatabaseDetailResponse {
 }
 
 /**
+ * DescribeEventSubscriptions返回参数结构体
+ */
+export interface DescribeEventSubscriptionsResponse {
+  /**
+   * <p>符合条件的订阅总数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TotalCount?: number
+  /**
+   * <p>订阅列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SubscriptionList?: Array<EventSubscription>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeTimingL7StatusCategoryData请求参数结构体
  */
 export interface DescribeTimingL7StatusCategoryDataRequest {
@@ -3566,6 +3916,16 @@ export interface DescribeTimingL7StatusCategoryDataRequest {
    * <p>指定域名列表（优先于 ProjectId 自动查域名）</p>
    */
   Hosts?: Array<string>
+}
+
+/**
+ * ModifyEnvironment返回参数结构体
+ */
+export interface ModifyEnvironmentResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -3651,4 +4011,19 @@ export interface DeploymentFilter {
    * <p>过滤值</p>
    */
   Values: Array<string>
+}
+
+/**
+ * DeleteTokens返回参数结构体
+ */
+export interface DeleteTokensResponse {
+  /**
+   * <p>删除的 Token 数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DeleteCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }

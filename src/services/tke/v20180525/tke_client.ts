@@ -70,6 +70,7 @@ import {
   Tag,
   DescribePrometheusAgentInstancesRequest,
   ModifyClusterAttributeRequest,
+  ImageCacheSizeRange,
   KubeJarvisStateInspectionResult,
   DescribeClusterRoutesResponse,
   DescribeClustersRequest,

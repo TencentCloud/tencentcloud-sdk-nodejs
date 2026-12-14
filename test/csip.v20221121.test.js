@@ -2388,9 +2388,9 @@ it("csip.v20221121.ModifyClusterDefendStatus", async function () {
     }
 })
 
-it("csip.v20221121.DescribeDspmAssetIdentifyInfoList", async function () {
+it("csip.v20221121.DescribeAIAgentHostList", async function () {
     try {
-       const data = await client.DescribeDspmAssetIdentifyInfoList({})
+       const data = await client.DescribeAIAgentHostList({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -3661,6 +3661,16 @@ it("csip.v20221121.CreateImageLayerVulListExportJob", async function () {
 it("csip.v20221121.ModifyMachineAutoClearConfig", async function () {
     try {
        const data = await client.ModifyMachineAutoClearConfig({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("csip.v20221121.DescribeAIAgentOverview", async function () {
+    try {
+       const data = await client.DescribeAIAgentOverview({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -6961,6 +6971,16 @@ it("csip.v20221121.DescribeLicenseStatus", async function () {
 it("csip.v20221121.DescribeAssetComponentRelatedImageList", async function () {
     try {
        const data = await client.DescribeAssetComponentRelatedImageList({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("csip.v20221121.DescribeDspmAssetIdentifyInfoList", async function () {
+    try {
+       const data = await client.DescribeDspmAssetIdentifyInfoList({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

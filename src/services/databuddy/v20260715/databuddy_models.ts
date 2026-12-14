@@ -203,10 +203,6 @@ export interface ListTagsRequest {
    */
   Types?: Array<number | bigint>
   /**
-   * <p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
-   */
-  KeyWord?: string
-  /**
    * <p>排序方式列表（可选），不传默认按 ID 降序；每项格式为 "字段名 方向"</p><p>支持字段：</p><ul><li>CreateTime：创建时间</li><li>Id：标签ID</li></ul><p>支持方向：asc（升序）、desc（降序），不区分大小写</p><p>⚠️ 字段名或方向非法时返回参数错误</p>
    */
   OrderBy?: Array<string>
@@ -8981,7 +8977,7 @@ export interface ListModelsRsp {
  */
 export interface AddConsoleUsersRsp {
   /**
-   * 操作是否成功
+   * <p>操作是否成功</p>
    */
   Status?: boolean
 }
@@ -9544,13 +9540,21 @@ export interface DeleteWorkspaceRoleRequest {
  */
 export interface AddConsoleUsersRequest {
   /**
-   * <p>用户 UIN 列表，单次最多100个</p>
-   */
-  UserUins: Array<string>
-  /**
-   * <p>角色 ID 列表</p><p>枚举值：</p><ul><li>2001： 控制台管理员</li><li>2002： 控制台成员</li></ul><p>可通过 ListConsoleRoles 接口获取</p>
+   * <p>角色 ID 列表，可通过 ListConsoleRoles 接口获取</p><p>枚举值：</p><ul><li>2001： 控制台管理员</li><li>2002： 控制台成员</li></ul>
    */
   RoleIds: Array<string>
+  /**
+   * <p>用户 UIN 列表，单次最多100个，与 UserNames 二选一必传，同时传入或均不传入将返回错误。仅支持添加 CAM 中已存在的账号。</p>
+   */
+  UserUins?: Array<string>
+  /**
+   * <p>要创建的角色SSO账号名列表，与 UserUins 二选一必传，同时传入或均不传入将返回错误</p><p>入参限制：字母、数字以及 +=,.@-_ 字符，最长 64 个字符</p>
+   */
+  UserNames?: Array<string>
+  /**
+   * <p>Cam角色ID</p><p>身份提供商类型为SAML，且支持控制台登录的角色ID，您可以调用GetRole接口获取Role id：https://cloud.tencent.com/document/product/598/36221</p>
+   */
+  CamRoleId?: string
 }
 
 /**

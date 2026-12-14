@@ -1006,6 +1006,20 @@ export interface MuskPromptInfo {
 }
 
 /**
+ * UpdateInferServiceRenewFlag请求参数结构体
+ */
+export interface UpdateInferServiceRenewFlagRequest {
+  /**
+   * <p>服务ID</p>
+   */
+  ServiceId: string
+  /**
+   * <p>自动续费标识：NOTIFY_AND_AUTO_RENEW/NOTIFY_AND_MANUAL_RENEW/DISABLE_NOTIFY_AND_MANUAL_RENEW</p>
+   */
+  RenewFlag: string
+}
+
+/**
  * InquirePriceRunInstances请求参数结构体
  */
 export interface InquirePriceRunInstancesRequest {
@@ -1402,6 +1416,16 @@ export interface ProbeInfo {
    * <p>启动探针</p>
    */
   StartupProbe?: ProbeConfig
+}
+
+/**
+ * UpdateInferServiceRenewFlag返回参数结构体
+ */
+export interface UpdateInferServiceRenewFlagResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**

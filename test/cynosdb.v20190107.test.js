@@ -1018,6 +1018,16 @@ it("cynosdb.v20190107.DescribeInstanceParams", async function () {
     }
 })
 
+it("cynosdb.v20190107.ModifySSL", async function () {
+    try {
+       const data = await client.ModifySSL({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cynosdb.v20190107.ModifyLibraDBClusterAccountDescription", async function () {
     try {
        const data = await client.ModifyLibraDBClusterAccountDescription({})

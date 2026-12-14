@@ -714,6 +714,28 @@ export interface MPSSubtitleEmbedConfig {
 }
 
 /**
+ * 视频形象重制任务输出配置
+ */
+export interface VideoFaceSwapOutputConfig {
+  /**
+   * <p>存储模式</p><p>枚举值：</p><ul><li>Temporary： 临时存储，生成的视频文件不会存储到云点播，可在事件通知中获取到临时访问的 URL，有效期 7 天</li><li>Permanent： 永久存储，生成的视频文件将存储到云点播，可在事件通知中获取到 FileId</li></ul><p>默认值：Temporary</p>
+   */
+  StorageMode?: string
+  /**
+   * <p>输出文件名，最长 64 个字符。缺省由系统指定生成文件名。</p>
+   */
+  MediaName?: string
+  /**
+   * <p>分类ID，用于对媒体进行分类管理，可通过 <a href="/document/product/266/7812">创建分类</a> 接口，创建分类，获得分类 ID。<li>默认值：0，表示其他分类。</li></p>
+   */
+  ClassId?: number
+  /**
+   * <p>输出文件的过期时间，超过该时间文件将被删除，默认为永久不过期，格式按照 ISO 8601标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p>
+   */
+  ExpireTime?: string
+}
+
+/**
  * 音频轨道上的音频片段信息。
  */
 export interface AudioTrackItem {
@@ -2715,6 +2737,44 @@ export interface ModifySuperPlayerConfigRequest {
    * 模板描述信息，长度限制：256 个字符。
    */
   Comment?: string
+}
+
+/**
+ * 视频人物重建任务输出文件信息
+ */
+export interface VideoCharacterSwapOutputFileInfo {
+  /**
+   * <p>存储模式。</p><p>枚举值：</p><ul><li>Permanent： 永久存储。</li><li>Temporary： 临时存储。</li></ul><p>默认值：Temporary</p>
+   */
+  StorageMode?: string
+  /**
+   * <p>输出文件名，最长 64 个字符。缺省由系统指定生成文件名。当 StorageMode 为 Permanent 时有效。</p>
+   */
+  MediaName?: string
+  /**
+   * <p>分类ID，用于对媒体进行分类管理，可通过 <a href="/document/product/266/7812">创建分类</a> 接口，创建分类，获得分类 ID。当 StorageMode 为 Permanent 时有效。</p>
+   */
+  ClassId?: number
+  /**
+   * <p>输出文件的过期时间，超过该时间文件将被删除，默认为永久不过期，格式按照 ISO 8601标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p>
+   */
+  ExpireTime?: string
+  /**
+   * <p>文件类型，例如 mp4 等。</p>
+   */
+  FileType?: string
+  /**
+   * <p>媒体文件播放地址。</p>
+   */
+  FileUrl?: string
+  /**
+   * <p>媒体文件 ID。当 StorageMode 为 Permanent 时有效。</p>
+   */
+  FileId?: string
+  /**
+   * <p>输出视频的元信息。</p>
+   */
+  MetaData?: MediaMetaData
 }
 
 /**
@@ -5533,6 +5593,16 @@ export interface AiAnalysisTaskClassificationOutput {
 }
 
 /**
+ * 视频人物重建任务输出
+ */
+export interface VideoCharacterSwapOutput {
+  /**
+   * <p>视频任务重建任务输出文件信息。</p>
+   */
+  FileInfos?: Array<VideoCharacterSwapOutputFileInfo>
+}
+
+/**
  * CreateKnowledgeBase请求参数结构体
  */
 export interface CreateKnowledgeBaseRequest {
@@ -6601,81 +6671,17 @@ export interface PlayStatFileInfo {
 }
 
 /**
- * ModifyMediaInfo请求参数结构体
+ * 视频形象信息
  */
-export interface ModifyMediaInfoRequest {
+export interface FaceSwapPerson {
   /**
-   * <p>媒体文件唯一标识。</p>
+   * <p>源人脸数组。需输入该人物的全部参考图（同一个人的不同角度/表情）。</p>
    */
-  FileId: string
+  SrcImages: Array<string>
   /**
-   * <p><b>点播<a href="/document/product/266/14574">应用</a> ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b></p>
+   * <p>目标人脸图。</p>
    */
-  SubAppId?: number
-  /**
-   * <p>媒体文件名称，最长 64 个字符。</p>
-   */
-  Name?: string
-  /**
-   * <p>媒体文件描述，最长 128 个字符。</p>
-   */
-  Description?: string
-  /**
-   * <p>媒体文件分类 ID。</p>
-   */
-  ClassId?: number
-  /**
-   * <p>媒体文件过期时间，采用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。填“9999-12-31T23:59:59Z”表示永不过期。过期后该媒体文件及其相关资源（转码结果、雪碧图等）将被永久删除。</p>
-   */
-  ExpireTime?: string
-  /**
-   * <p>视频封面图片文件（如 jpeg, png 等）进行 <a href="https://tools.ietf.org/html/rfc4648">Base64</a> 编码后的字符串，仅支持 gif、jpeg、png 三种图片格式。</p>
-   */
-  CoverData?: string
-  /**
-   * <p>新增的一组视频打点信息，如果某个偏移时间已存在打点，则会进行覆盖操作，单个媒体文件最多 100 个打点信息。同一个请求里，AddKeyFrameDescs 的时间偏移参数必须与 DeleteKeyFrameDescs 都不同。</p>
-   */
-  AddKeyFrameDescs?: Array<MediaKeyFrameDescItem>
-  /**
-   * <p>要删除的一组视频打点信息的时间偏移，单位：秒。同一个请求里，AddKeyFrameDescs 的时间偏移参数必须与 DeleteKeyFrameDescs 都不同。</p>
-   */
-  DeleteKeyFrameDescs?: Array<number>
-  /**
-   * <p>取值 1 表示清空视频打点信息，其他值无意义。<br>同一个请求里，ClearKeyFrameDescs 与 AddKeyFrameDescs 不能同时出现。</p>
-   */
-  ClearKeyFrameDescs?: number
-  /**
-   * <p>新增的一组标签，单个媒体文件最多 16 个标签，单个标签最多 32 个字符。同一个请求里，AddTags 参数必须与 DeleteTags 都不同。</p>
-   */
-  AddTags?: Array<string>
-  /**
-   * <p>要删除的一组标签。同一个请求里，AddTags 参数必须与 DeleteTags 都不同。</p>
-   */
-  DeleteTags?: Array<string>
-  /**
-   * <p>取值 1 表示清空媒体文件所有标签，其他值无意义。<br>同一个请求里，ClearTags 与 AddTags 不能同时出现。</p>
-   */
-  ClearTags?: number
-  /**
-   * <p>新增一组字幕。单个媒体文件最多 16 个字幕。同一个请求中，AddSubtitles 中指定的字幕 Id 必须与 DeleteSubtitleIds 都不相同。</p>
-   */
-  AddSubtitles?: Array<MediaSubtitleInput>
-  /**
-   * <p>待删除字幕的唯一标识。同一个请求中，AddSubtitles 中指定的字幕 Id 必须与 DeleteSubtitleIds 都不相同。</p>
-   */
-  DeleteSubtitleIds?: Array<string>
-  /**
-   * <p>取值 1 表示清空媒体文件所有的字幕信息，其他值无意义。<br>同一个请求里，ClearSubtitles 与 AddSubtitles不能同时出现。</p>
-   */
-  ClearSubtitles?: number
-  /**
-   * <p>待出库的知识库ID。</p>
-   */
-  DeleteKnowledgeBases?: Array<string>
-  /**
-   * <p>取值 1 表示从所有知识库中移除此媒体文件，其他值无意义。</p><p><br>同一个请求里，ClearKnowledgeBases 与 DeleteKnowledgeBases 不能同时出现。<p></p></p>
-   */
-  ClearKnowledgeBases?: number
+  DstImage: string
 }
 
 /**
@@ -7343,6 +7349,84 @@ export interface DeleteRoundPlayRequest {
    * <b>点播[应用](/document/product/266/14574) ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b>
    */
   SubAppId?: number
+}
+
+/**
+ * ModifyMediaInfo请求参数结构体
+ */
+export interface ModifyMediaInfoRequest {
+  /**
+   * <p>媒体文件唯一标识。</p>
+   */
+  FileId: string
+  /**
+   * <p><b>点播<a href="/document/product/266/14574">应用</a> ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b></p>
+   */
+  SubAppId?: number
+  /**
+   * <p>媒体文件名称，最长 64 个字符。</p>
+   */
+  Name?: string
+  /**
+   * <p>媒体文件描述，最长 128 个字符。</p>
+   */
+  Description?: string
+  /**
+   * <p>媒体文件分类 ID。</p>
+   */
+  ClassId?: number
+  /**
+   * <p>媒体文件过期时间，采用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。填“9999-12-31T23:59:59Z”表示永不过期。过期后该媒体文件及其相关资源（转码结果、雪碧图等）将被永久删除。</p>
+   */
+  ExpireTime?: string
+  /**
+   * <p>视频封面图片文件（如 jpeg, png 等）进行 <a href="https://tools.ietf.org/html/rfc4648">Base64</a> 编码后的字符串，仅支持 gif、jpeg、png 三种图片格式。</p>
+   */
+  CoverData?: string
+  /**
+   * <p>新增的一组视频打点信息，如果某个偏移时间已存在打点，则会进行覆盖操作，单个媒体文件最多 100 个打点信息。同一个请求里，AddKeyFrameDescs 的时间偏移参数必须与 DeleteKeyFrameDescs 都不同。</p>
+   */
+  AddKeyFrameDescs?: Array<MediaKeyFrameDescItem>
+  /**
+   * <p>要删除的一组视频打点信息的时间偏移，单位：秒。同一个请求里，AddKeyFrameDescs 的时间偏移参数必须与 DeleteKeyFrameDescs 都不同。</p>
+   */
+  DeleteKeyFrameDescs?: Array<number>
+  /**
+   * <p>取值 1 表示清空视频打点信息，其他值无意义。<br>同一个请求里，ClearKeyFrameDescs 与 AddKeyFrameDescs 不能同时出现。</p>
+   */
+  ClearKeyFrameDescs?: number
+  /**
+   * <p>新增的一组标签，单个媒体文件最多 16 个标签，单个标签最多 32 个字符。同一个请求里，AddTags 参数必须与 DeleteTags 都不同。</p>
+   */
+  AddTags?: Array<string>
+  /**
+   * <p>要删除的一组标签。同一个请求里，AddTags 参数必须与 DeleteTags 都不同。</p>
+   */
+  DeleteTags?: Array<string>
+  /**
+   * <p>取值 1 表示清空媒体文件所有标签，其他值无意义。<br>同一个请求里，ClearTags 与 AddTags 不能同时出现。</p>
+   */
+  ClearTags?: number
+  /**
+   * <p>新增一组字幕。单个媒体文件最多 16 个字幕。同一个请求中，AddSubtitles 中指定的字幕 Id 必须与 DeleteSubtitleIds 都不相同。</p>
+   */
+  AddSubtitles?: Array<MediaSubtitleInput>
+  /**
+   * <p>待删除字幕的唯一标识。同一个请求中，AddSubtitles 中指定的字幕 Id 必须与 DeleteSubtitleIds 都不相同。</p>
+   */
+  DeleteSubtitleIds?: Array<string>
+  /**
+   * <p>取值 1 表示清空媒体文件所有的字幕信息，其他值无意义。<br>同一个请求里，ClearSubtitles 与 AddSubtitles不能同时出现。</p>
+   */
+  ClearSubtitles?: number
+  /**
+   * <p>待出库的知识库ID。</p>
+   */
+  DeleteKnowledgeBases?: Array<string>
+  /**
+   * <p>取值 1 表示从所有知识库中移除此媒体文件，其他值无意义。</p><p><br>同一个请求里，ClearKnowledgeBases 与 DeleteKnowledgeBases 不能同时出现。<p></p></p>
+   */
+  ClearKnowledgeBases?: number
 }
 
 /**
@@ -14764,6 +14848,52 @@ export interface CreateWatermarkTemplateRequest {
 }
 
 /**
+ * 视频形象重建任务信息。
+ */
+export interface VideoFaceSwap {
+  /**
+   * <p>任务 ID。</p>
+   */
+  TaskId?: string
+  /**
+   * <p>任务状态。</p><p>枚举值：</p><ul><li>PROCESSING： 处理中。</li><li>FINISH： 已完成。</li></ul>
+   */
+  Status?: string
+  /**
+   * <p>错误码。源异常时返回非0错误码，返回0时请使用各个具体任务的 ErrCode。</p>
+   */
+  ErrCode?: number
+  /**
+   * <p>扩展错误码。空字符串表示成功，其它值表示失败。</p>
+   */
+  ErrCodeExt?: string
+  /**
+   * <p>错误信息。</p>
+   */
+  Message?: string
+  /**
+   * <p>任务进度，取值范围 [0-100] 。</p>
+   */
+  Progress?: number
+  /**
+   * <p>视频形象重建任务输入。</p>
+   */
+  Input?: VideoFaceSwapInput
+  /**
+   * <p>视频形象重建任务输出。</p>
+   */
+  Output?: VideoFaceSwapOutput
+  /**
+   * <p>用于去重的识别码，如果七天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>
+   */
+  SessionId?: string
+  /**
+   * <p>来源上下文，用于透传用户请求信息，任务流状态变更回调将返回该字段值，最长 1000 个字符。</p>
+   */
+  SessionContext?: string
+}
+
+/**
  * 视频画面黑边、白边、黑屏、白屏检测的控制参数。
  */
 export interface BlackWhiteEdgeConfigureInfo {
@@ -15099,6 +15229,52 @@ export interface CreateImageProcessingTemplateResponse {
 }
 
 /**
+ * 视频人物重建任务信息。
+ */
+export interface VideoCharacterSwap {
+  /**
+   * <p>任务 ID。</p>
+   */
+  TaskId?: string
+  /**
+   * <p>任务状态。</p><p>枚举值：</p><ul><li>PROCESSING： 处理中。</li><li>FINISH： 已完成。</li></ul>
+   */
+  Status?: string
+  /**
+   * <p>错误码。源异常时返回非0错误码，返回0时请使用各个具体任务的 ErrCode。</p>
+   */
+  ErrCode?: number
+  /**
+   * <p>扩展错误码。空字符串表示成功，其它值表示失败。</p>
+   */
+  ErrCodeExt?: string
+  /**
+   * <p>错误信息。</p>
+   */
+  Message?: string
+  /**
+   * <p>任务进度，取值范围 [0-100] 。</p>
+   */
+  Progress?: number
+  /**
+   * <p>视频人物重建任务输入。</p>
+   */
+  Input?: VideoCharacterSwapInput
+  /**
+   * <p>视频人物重建任务输出。</p>
+   */
+  Output?: VideoCharacterSwapOutput
+  /**
+   * <p>用于去重的识别码，如果七天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>
+   */
+  SessionId?: string
+  /**
+   * <p>来源上下文，用于透传用户请求信息，任务流状态变更回调将返回该字段值，最长 1000 个字符。</p>
+   */
+  SessionContext?: string
+}
+
+/**
  * 制作媒体文件任务信息
  */
 export interface ComposeMediaTask {
@@ -15412,6 +15588,24 @@ export interface ComposeMediaTaskInput {
 }
 
 /**
+ * 视频人物重建任务输入。
+ */
+export interface VideoCharacterSwapInput {
+  /**
+   * <p>需编辑的输入视频 URL。</p>
+   */
+  Url?: string
+  /**
+   * <p>新角色图片 URL。</p>
+   */
+  CharacterUrl?: string
+  /**
+   * <p>视频任务重建任务输出配置。</p>
+   */
+  OutputConfig?: VideoCharacterSwapOutputConfig
+}
+
+/**
  * ModifyQualityInspectTemplate请求参数结构体
  */
 export interface ModifyQualityInspectTemplateRequest {
@@ -15577,6 +15771,16 @@ export interface AnimatedGraphicTaskInput {
 <li>当数值小于0时（假设为 -n），表示持续到视频结束 n 秒前终止。</li>
    */
   EndTimeOffset: number
+}
+
+/**
+ * 视频形象重建任务输出
+ */
+export interface VideoFaceSwapOutput {
+  /**
+   * <p>视频形象重建任务输出文件信息。</p>
+   */
+  FileInfos?: Array<VideoFaceSwapOutputFileInfo>
 }
 
 /**
@@ -18779,6 +18983,44 @@ export interface VoiceConfigureInfo {
 }
 
 /**
+ * 视频形象重建任务输出文件信息
+ */
+export interface VideoFaceSwapOutputFileInfo {
+  /**
+   * <p>存储模式。</p><p>枚举值：</p><ul><li>Permanent： 永久存储。</li><li>Temporary： 临时存储。</li></ul><p>默认值：Temporary</p>
+   */
+  StorageMode?: string
+  /**
+   * <p>输出文件名，最长 64 个字符。缺省由系统指定生成文件名。当 StorageMode 为 Permanent 时有效。</p>
+   */
+  MediaName?: string
+  /**
+   * <p>分类ID，用于对媒体进行分类管理，可通过 <a href="/document/product/266/7812">创建分类</a> 接口，创建分类，获得分类 ID。当 StorageMode 为 Permanent 时有效。</p>
+   */
+  ClassId?: number
+  /**
+   * <p>输出文件的过期时间，超过该时间文件将被删除，默认为永久不过期，格式按照 ISO 8601标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p>
+   */
+  ExpireTime?: string
+  /**
+   * <p>文件类型，例如 mp4 等。</p>
+   */
+  FileType?: string
+  /**
+   * <p>媒体文件播放地址。</p>
+   */
+  FileUrl?: string
+  /**
+   * <p>媒体文件 ID。当 StorageMode 为 Permanent 时有效。</p>
+   */
+  FileId?: string
+  /**
+   * <p>输出视频的元信息。</p>
+   */
+  MetaData?: MediaMetaData
+}
+
+/**
  * SetCLSPushTarget返回参数结构体
  */
 export interface SetCLSPushTargetResponse {
@@ -19778,6 +20020,28 @@ export interface AiAnalysisTaskClassificationResult {
    * 智能分类任务执行完毕的时间，采用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
    */
   FinishTime?: string
+}
+
+/**
+ * 视频人物重建任务输出配置信息。
+ */
+export interface VideoCharacterSwapOutputConfig {
+  /**
+   * <p>存储模式。</p><p>枚举值：</p><ul><li>Temporary： 临时存储，生成的视频文件不会存储到云点播，可在事件通知中获取到临时访问的 URL，有效期 7 天。</li><li>Permanent： 永久存储，生成的视频文件将存储到云点播，可在事件通知中获取到 FileId。</li></ul><p>默认值：Temporary</p>
+   */
+  StorageMode?: string
+  /**
+   * <p>输出媒体文件名，最长 64 个字符。缺省由系统指定生成文件名。</p>
+   */
+  MediaName?: string
+  /**
+   * <p>分类ID，用于对媒体进行分类管理，可通过 <a href="/document/product/266/7812">创建分类</a> 接口，创建分类，获得分类 ID。<li>默认值：0，表示其他分类。</li></p>
+   */
+  ClassId?: number
+  /**
+   * <p>输出文件的过期时间，超过该时间文件将被删除，默认为永久不过期，格式按照 ISO 8601标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p>
+   */
+  ExpireTime?: string
 }
 
 /**
@@ -22058,6 +22322,24 @@ export interface PoliticalImgReviewTemplateInfo {
 }
 
 /**
+ * 视频形象重建任务输入
+ */
+export interface VideoFaceSwapInput {
+  /**
+   * <p>需编辑的输入视频 URL。</p>
+   */
+  Url?: string
+  /**
+   * <p>需编辑的人物。</p>
+   */
+  Persons?: Array<FaceSwapPerson>
+  /**
+   * <p>视频形象重建任务输出配置。</p>
+   */
+  OutputConfig?: VideoFaceSwapOutputConfig
+}
+
+/**
  * 字幕OCR提取框选区域配置
  */
 export interface MPSSelectingSubtitleAreasConfig {
@@ -23397,7 +23679,7 @@ export interface DescribeStorageDataRequest {
  */
 export interface DescribeTaskDetailResponse {
   /**
-   * <p>任务类型，取值：<li>Procedure：视频处理任务；</li><li>EditMedia：视频编辑任务；</li><li>SplitMedia：视频拆条任务；</li><li>ComposeMedia：制作媒体文件任务；</li><li>WechatPublish：微信发布任务；</li><li>WechatMiniProgramPublish：微信小程序视频发布任务；</li><li>PullUpload：拉取上传媒体文件任务；</li><li>FastClipMedia：快速剪辑任务；</li><li>RemoveWatermarkTask：智能去除水印任务；</li><li>DescribeFileAttributesTask：获取文件属性任务；</li><li>RebuildMedia：音画质重生任务（不推荐使用）；</li><li>ReviewAudioVideo：音视频审核任务；</li><li>ExtractTraceWatermark：提取溯源水印任务；</li><li>ExtractCopyRightWatermark：提取版权水印任务；</li><li>QualityInspect：音画质检测任务；</li><li>QualityEnhance：音画质重生任务；</li><li>ComplexAdaptiveDynamicStreaming：复杂自适应码流任务；</li><li>ProcessMediaByMPS：MPS 视频处理任务；</li><li>AigcImageTask：AIGC 生图任务；</li><li>SceneAigcImageTask：场景化 AIGC 生图任务；</li><li>AigcVideoTask：AIGC 生视频任务；</li><li>AigcAudioTask：AIGC 生音频任务；</li><li>ImportMediaKnowledge：导入媒体知识任务。</li><li>SceneAigcVideoTask：场景化 AIGC 生视频任务；</li><li> ExtractBlindWatermark：提取数字水印任务。</li><li> ExtractBlindWatermark：提取数字水印任务。</li><li> CreateAigcAdvancedCustomElement：创建自定义主体任务</li><li>CreateAigcCustomVoice：创建自定义音色任务</li><li>CreateAigcSubject：创建主体任务</li><li>AigcVideoRedrawTask：AIGC 视频转绘任务</li><li>CreateAigcAudioClone：AIGC 声音复刻任务</li><li>DescribeAigcFaceInfoAsync：异步获取 AIGC 人脸信息任务</li><li>WandAsrTask：WAND 语音识别</li><li>AigcHunyuan3DTask：AIGC 混元 3D 任务</li><li>DesignVoiceAsync：音色设计</li><li>CloneVoiceAsync：音色克隆</li><li>TextToSpeechAsync：语音生成</li><li>VideoDubbingAsync：视频翻译配音</li><li>VideoDepthEstimation: 视频深度估计任务</li></p>
+   * <p>任务类型，取值：<li>Procedure：视频处理任务；</li><li>EditMedia：视频编辑任务；</li><li>SplitMedia：视频拆条任务；</li><li>ComposeMedia：制作媒体文件任务；</li><li>WechatPublish：微信发布任务；</li><li>WechatMiniProgramPublish：微信小程序视频发布任务；</li><li>PullUpload：拉取上传媒体文件任务；</li><li>FastClipMedia：快速剪辑任务；</li><li>RemoveWatermarkTask：智能去除水印任务；</li><li>DescribeFileAttributesTask：获取文件属性任务；</li><li>RebuildMedia：音画质重生任务（不推荐使用）；</li><li>ReviewAudioVideo：音视频审核任务；</li><li>ExtractTraceWatermark：提取溯源水印任务；</li><li>ExtractCopyRightWatermark：提取版权水印任务；</li><li>QualityInspect：音画质检测任务；</li><li>QualityEnhance：音画质重生任务；</li><li>ComplexAdaptiveDynamicStreaming：复杂自适应码流任务；</li><li>ProcessMediaByMPS：MPS 视频处理任务；</li><li>AigcImageTask：AIGC 生图任务；</li><li>SceneAigcImageTask：场景化 AIGC 生图任务；</li><li>AigcVideoTask：AIGC 生视频任务；</li><li>AigcAudioTask：AIGC 生音频任务；</li><li>ImportMediaKnowledge：导入媒体知识任务。</li><li>SceneAigcVideoTask：场景化 AIGC 生视频任务；</li><li> ExtractBlindWatermark：提取数字水印任务。</li><li> ExtractBlindWatermark：提取数字水印任务。</li><li> CreateAigcAdvancedCustomElement：创建自定义主体任务</li><li>CreateAigcCustomVoice：创建自定义音色任务</li><li>CreateAigcSubject：创建主体任务</li><li>AigcVideoRedrawTask：AIGC 视频转绘任务</li><li>CreateAigcAudioClone：AIGC 声音复刻任务</li><li>DescribeAigcFaceInfoAsync：异步获取 AIGC 人脸信息任务</li><li>WandAsrTask：WAND 语音识别</li><li>AigcHunyuan3DTask：AIGC 混元 3D 任务</li><li>DesignVoiceAsync：音色设计</li><li>CloneVoiceAsync：音色克隆</li><li>TextToSpeechAsync：语音生成</li><li>VideoDubbingAsync：视频翻译配音</li><li>VideoDepthEstimation: 视频深度估计任务</li><li>VideoCharacterSwap: 视频人物重建任务</li><li>VideoFaceSwap: 视频形象重建任务</li></p>
    */
   TaskType?: string
   /**
@@ -23622,6 +23904,14 @@ export interface DescribeTaskDetailResponse {
    * <p>爆款复刻信息，仅当 TaskType 为 CloneViral 时，该字段有值。</p>
    */
   CloneViralTask?: CloneViralTask
+  /**
+   * <p>视频形象重建任务信息，仅当 TaskType 为 VideoFaceSwap 时，该字段有值。</p>
+   */
+  VideoFaceSwapTask?: VideoFaceSwap
+  /**
+   * <p>视频人物重建任务信息，仅当 TaskType 为 VideoCharacterSwap 时，该字段有值。</p>
+   */
+  VideoCharacterSwapTask?: VideoCharacterSwap
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */

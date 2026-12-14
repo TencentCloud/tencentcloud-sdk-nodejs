@@ -48,6 +48,16 @@ it("hai.v20230812.DescribeDeployTemplates", async function () {
     }
 })
 
+it("hai.v20230812.UpdateInferServiceRenewFlag", async function () {
+    try {
+       const data = await client.UpdateInferServiceRenewFlag({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("hai.v20230812.TerminateInstances", async function () {
     try {
        const data = await client.TerminateInstances({})

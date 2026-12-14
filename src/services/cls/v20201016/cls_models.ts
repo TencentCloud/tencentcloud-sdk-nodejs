@@ -1125,17 +1125,25 @@ export interface ModifyResourceGraphEntityTopicsRelationResponse {
 }
 
 /**
- * agent 应用主题信息
+ * DescribeLogHistogram返回参数结构体
  */
-export interface AgentTopicInfo {
+export interface DescribeLogHistogramResponse {
   /**
-   * <p>日志主题id</p>
+   * 统计周期： 单位ms
    */
-  TopicId?: string
+  Interval?: number
   /**
-   * <p>主题对应的标识</p><p>Langfuse类型对应一个trace标识的日志主题</p>
+   * 命中关键字的日志总条数
    */
-  Flag?: string
+  TotalCount?: number
+  /**
+   * 周期内统计结果详情
+   */
+  HistogramInfos?: Array<HistogramInfo>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -3292,6 +3300,20 @@ export interface DescribeAgentApplicationsRequest {
 }
 
 /**
+ * 自定义字段键值对
+ */
+export interface CustomField {
+  /**
+   * <p>自定义字段键</p><p>入参限制：不能以“source_”开头；不能为空字符串；长度最多为64</p>
+   */
+  Key?: string
+  /**
+   * <p>自定义字段值</p><p>入参限制：长度最多为128；不能为空字符串</p>
+   */
+  Value?: string
+}
+
+/**
  * CreateDeliverCloudFunction返回参数结构体
  */
 export interface CreateDeliverCloudFunctionResponse {
@@ -4216,6 +4238,20 @@ export interface DescribeKafkaConsumerGroupListResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 日志附加信息
+ */
+export interface AppendFieldConfigInfo {
+  /**
+   * <p>系统来源字段，系统自动获取对应值。可选值：uin、region、topic_id、logset_id</p>
+   */
+  SourceFields?: Array<string>
+  /**
+   * <p>自定义字段键值对。</p><p>入参限制：最多可以创建5个自定义字段键值对；自定义字段名非空、同一任务内不重复、不得与已选来源字段 Key 重复。</p>
+   */
+  CustomFields?: Array<CustomField>
 }
 
 /**
@@ -6133,25 +6169,17 @@ export interface DeleteDashboardSubscribeResponse {
 }
 
 /**
- * DescribeLogHistogram返回参数结构体
+ * agent 应用主题信息
  */
-export interface DescribeLogHistogramResponse {
+export interface AgentTopicInfo {
   /**
-   * 统计周期： 单位ms
+   * <p>日志主题id</p>
    */
-  Interval?: number
+  TopicId?: string
   /**
-   * 命中关键字的日志总条数
+   * <p>主题对应的标识</p><p>Langfuse类型对应一个trace标识的日志主题</p>
    */
-  TotalCount?: number
-  /**
-   * 周期内统计结果详情
-   */
-  HistogramInfos?: Array<HistogramInfo>
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
+  Flag?: string
 }
 
 /**
@@ -7936,6 +7964,10 @@ export interface CLSDeliverTaskInfo {
    * <p>更新时间</p><p>单位：秒级时间戳</p>
    */
   UpdateTime?: number
+  /**
+   * <p>日志附加信息配置</p>
+   */
+  AppendFieldConfig?: AppendFieldConfigInfo
 }
 
 /**
@@ -10583,9 +10615,17 @@ export interface LogItem {
  */
 export interface DeliverRule {
   /**
-   * <p>数据投递范围。</p><p>枚举值：</p><ul><li>1： 历史+新增数据</li><li>2： 自定义时间范围</li><li>3： 仅新增</li></ul><p>本次仅支持3新增数据。后续支持： 2自定义时间范围和1历史+新增数据</p>
+   * <p>数据投递范围。</p><p>枚举值：</p><ul><li>1： 历史+新增数据</li><li>2： 自定义时间范围</li><li>3： 仅新增</li></ul>
    */
   DataScope: number
+  /**
+   * <p>开始时间</p><p>单位：秒级时间戳</p><p>DataScope为1、2时必填；DataScope为3时不填写</p>
+   */
+  StartTime?: number
+  /**
+   * <p>结束时间，不填则持续投递</p><p>单位：秒级时间戳</p><p>DataScope为2时必填；DataScope为1、3时不填写</p>
+   */
+  EndTime?: number
 }
 
 /**
@@ -12342,6 +12382,10 @@ export interface CreateCLSDeliverTaskRequest {
    * <p>是否开启投递服务日志。</p><p>枚举值：</p><ul><li>1： 关闭</li><li>2： 开启</li></ul><p>默认值：2</p>
    */
   HasServicesLog?: number
+  /**
+   * <p>日志附加信息配置</p>
+   */
+  AppendFieldConfig?: AppendFieldConfigInfo
 }
 
 /**
@@ -17720,6 +17764,10 @@ export interface ModifyCLSDeliverTaskRequest {
    * <p>是否开启投递服务日志。</p><p>枚举值：</p><ul><li>1： 关闭</li><li>2： 开启</li></ul>
    */
   HasServicesLog?: number
+  /**
+   * <p>日志附加信息配置</p>
+   */
+  AppendFieldConfig?: AppendFieldConfigInfo
 }
 
 /**

@@ -65,6 +65,7 @@ import {
   DescribeServicesRequest,
   DescribeInstanceNetworkStatusRequest,
   MuskPromptInfo,
+  UpdateInferServiceRenewFlagRequest,
   InquirePriceRunInstancesRequest,
   RoleStatusInfo,
   EnvParam,
@@ -83,6 +84,7 @@ import {
   ResizeInstanceDiskResponse,
   InquirePriceUpdateServiceConfigsResponse,
   ProbeInfo,
+  UpdateInferServiceRenewFlagResponse,
   DescribeModelsRequest,
   CreateMuskPromptRequest,
   ItemPrice,
@@ -152,6 +154,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeDeployTemplatesResponse) => void
   ): Promise<DescribeDeployTemplatesResponse> {
     return this.request("DescribeDeployTemplates", req, cb)
+  }
+
+  /**
+   * 修改包年包月推理服务自动续费开关。POSTPAID 服务返回 ServiceNotPrepaid。
+   */
+  async UpdateInferServiceRenewFlag(
+    req: UpdateInferServiceRenewFlagRequest,
+    cb?: (error: string, rep: UpdateInferServiceRenewFlagResponse) => void
+  ): Promise<UpdateInferServiceRenewFlagResponse> {
+    return this.request("UpdateInferServiceRenewFlag", req, cb)
   }
 
   /**

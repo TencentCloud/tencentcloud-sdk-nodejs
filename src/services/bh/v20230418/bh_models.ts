@@ -44,39 +44,39 @@ export interface CreateUserDirectoryResponse {
  */
 export interface Domain {
   /**
-   * 自增id
+   * <p>自增id</p>
    */
   Id?: number
   /**
-   * 网络域id
+   * <p>网络域id</p>
    */
   DomainId?: string
   /**
-   * 网络域名称
+   * <p>网络域名称</p>
    */
   DomainName?: string
   /**
-   * 堡垒机id
+   * <p>堡垒机id</p>
    */
   ResourceId?: string
   /**
-   * ip，网段
+   * <p>ip或网段</p><p>参数格式：ip：192.168.0.1；网段 192.168.0.0/24</p>
    */
   WhiteIpSet?: Array<string>
   /**
-   * 是否启用  默认 1启用 0禁用
+   * <p>是否启用  默认 1启用 0禁用</p>
    */
   Enabled?: number
   /**
-   * 状态 0-已断开  1-已连接
+   * <p>状态 0-已断开  1-已连接</p>
    */
   Status?: number
   /**
-   * 网络域创建时间
+   * <p>网络域创建时间</p>
    */
   CreateTime?: string
   /**
-   * 是否资源默认网络域 1-资源默认网络域 0-用户添加网络域
+   * <p>是否资源默认网络域 1-资源默认网络域 0-用户添加网络域</p>
    */
   Default?: number
 }
@@ -516,23 +516,23 @@ export interface BindDeviceAccountPasswordResponse {
  */
 export interface DescribeChangePwdTaskDetailRequest {
   /**
-   * 改密任务Id
+   * <p>改密任务Id</p>
    */
   OperationId: string
   /**
-   * 所属部门ID，如：“1.2.3”
+   * <p>所属部门ID</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p>
    */
   DepartmentId?: string
   /**
-   * 过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。
+   * <p>过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。</p>
    */
   Filters?: Array<Filter>
   /**
-   * 分页偏移位置，默认0
+   * <p>分页偏移位置，默认0</p>
    */
   Offset?: number
   /**
-   * 每页条目。默认20
+   * <p>每页条目。默认20</p>
    */
   Limit?: number
 }
@@ -618,7 +618,7 @@ export interface CreateResourceRequest {
    */
   SubnetId: string
   /**
-   * <p>资源类型。取值:standard/pro</p>
+   * <p>资源类型</p><p>枚举值：</p><ul><li>free： 免费版</li><li>standard： 标准版</li><li>pro： 专业版</li><li>gm： 国密版</li></ul>
    */
   ResourceEdition: string
   /**
@@ -844,11 +844,11 @@ export interface DescribeSourceTypesResponse {
  */
 export interface DescribeChangePwdTaskDetailResponse {
   /**
-   * 总数
+   * <p>总数</p>
    */
   TotalCount?: number
   /**
-   * 任务详情
+   * <p>任务详情</p>
    */
   Details?: Array<ChangePwdTaskDetail>
   /**
@@ -1062,7 +1062,7 @@ export interface SearchFileBySidResult {
    */
   FileNew?: string
   /**
-   * <p>method为上传文件、下载文件、删除文件时显示文件大小。其他情况为null</p>
+   * <p>文件大小</p><p>单位：Byte</p><p>仅method为上传文件、下载文件、删除文件时显示文件大小。其他情况为0</p>
    */
   Size?: number
   /**
@@ -1176,7 +1176,7 @@ export interface DescribeResourcesRequest {
    */
   ApCode?: string
   /**
-   * <p>按照堡垒机开通的 VPC 实例ID查询</p>
+   * <p>堡垒机开通时指定的VPC ID</p>
    */
   VpcId?: string
   /**
@@ -1383,7 +1383,7 @@ export interface SearchCommandResult {
    */
   DeviceDepartmentName?: string
   /**
-   * <p>会话大小</p>
+   * <p>会话大小</p><p>单位：Byte</p>
    */
   Size?: number
   /**
@@ -1465,11 +1465,11 @@ export interface CreateSyncUserTaskResponse {
  */
 export interface RunChangePwdTaskDetail {
   /**
-   * 资产id
+   * <p>资产id</p>
    */
   DeviceId: number
   /**
-   * 资产账号
+   * <p>资产账号</p>
    */
   Account: string
 }
@@ -1513,11 +1513,11 @@ export interface DescribeTicketsRequest {
  */
 export interface CreateUserGroupRequest {
   /**
-   * 用户组名，最大长度32字符
+   * <p>用户组名，最大长度32字符</p>
    */
   Name: string
   /**
-   * 用户组所属部门的ID，如：1.2.3
+   * <p>用户组所属部门的ID，如：1.2.3</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p>
    */
   DepartmentId?: string
 }
@@ -1651,15 +1651,15 @@ export interface SyncUserToIOAResponse {
  */
 export interface BindDeviceAccountKubeconfigRequest {
   /**
-   * 容器账号Id
+   * <p>容器账号Id</p>
    */
   Id: number
   /**
-   * 容器账号凭据
+   * <p>容器账号凭据</p>
    */
   Kubeconfig: string
   /**
-   * 托管维度。1-集群
+   * <p>托管维度（未使用）</p>
    */
   ManageDimension?: number
 }
@@ -1895,7 +1895,7 @@ export interface DescribeUserSyncStatusRequest {
  */
 export interface ModifyAccessWhiteListAutoStatusRequest {
   /**
-   * true：放开自动添加IP；false：不放开自动添加IP
+   * <p>是否放开自动添加IP</p><p>枚举值：</p><ul><li>true： 放开</li><li>false： 不放开</li></ul>
    */
   AllowAuto: boolean
 }
@@ -1937,7 +1937,7 @@ export interface ModifyUserGroupResponse {
  */
 export interface CreateUserResponse {
   /**
-   * 新建用户的ID
+   * <p>新建用户的ID</p>
    */
   Id?: number
   /**
@@ -2166,125 +2166,123 @@ export interface DescribeUserDirectoryResponse {
  */
 export interface CreateAclRequest {
   /**
-   * 权限名称，最大32字符，不能包含空白字符
+   * <p>权限名称，最大32字符，不能包含空白字符</p>
    */
   Name: string
   /**
-   * 是否开启磁盘映射
+   * <p>是否开启磁盘映射</p>
    */
   AllowDiskRedirect: boolean
   /**
-   * 是否允许任意账号登录
+   * <p>是否允许任意账号登录</p>
    */
   AllowAnyAccount: boolean
   /**
-   * 是否开启剪贴板文件上行
+   * <p>是否开启剪贴板文件上行</p>
    */
   AllowClipFileUp?: boolean
   /**
-   * 是否开启剪贴板文件下行
+   * <p>是否开启剪贴板文件下行</p>
    */
   AllowClipFileDown?: boolean
   /**
-   * 是否开启剪贴板文本（含图片）上行
+   * <p>是否开启剪贴板文本（含图片）上行</p>
    */
   AllowClipTextUp?: boolean
   /**
-   * 是否开启剪贴板文本（含图片）下行
+   * <p>是否开启剪贴板文本（含图片）下行</p>
    */
   AllowClipTextDown?: boolean
   /**
-   * 是否开启 SFTP 文件上传
+   * <p>是否开启 SFTP 文件上传</p>
    */
   AllowFileUp?: boolean
   /**
-   * 文件传输上传大小限制（预留参数，目前暂未使用）
+   * <p>文件传输上传大小限制（预留参数，目前暂未使用）</p><p>单位：Byte</p>
    */
   MaxFileUpSize?: number
   /**
-   * 是否开启 SFTP 文件下载
+   * <p>是否开启 SFTP 文件下载</p>
    */
   AllowFileDown?: boolean
   /**
-   * 文件传输下载大小限制（预留参数，目前暂未使用）
+   * <p>文件传输下载大小限制（预留参数，目前暂未使用）</p><p>单位：Byte</p>
    */
   MaxFileDownSize?: number
   /**
-   * 关联的用户ID集合
+   * <p>关联的用户ID集合</p>
    */
   UserIdSet?: Array<number | bigint>
   /**
-   * 关联的用户组ID
+   * <p>关联的用户组ID</p>
    */
   UserGroupIdSet?: Array<number | bigint>
   /**
-   * 关联的资产ID集合
+   * <p>关联的资产ID集合</p>
    */
   DeviceIdSet?: Array<number | bigint>
   /**
-   * 关联的应用资产ID集合
+   * <p>关联的应用资产ID集合</p>
    */
   AppAssetIdSet?: Array<number | bigint>
   /**
-   * 关联的资产组ID
+   * <p>关联的资产组ID</p>
    */
   DeviceGroupIdSet?: Array<number | bigint>
   /**
-   * 关联的账号
+   * <p>关联的账号</p>
    */
   AccountSet?: Array<string>
   /**
-   * 关联的高危命令模板ID
+   * <p>关联的高危命令模板ID</p>
    */
   CmdTemplateIdSet?: Array<number | bigint>
   /**
-   * 关联高危DB模板ID
+   * <p>关联高危DB模板ID</p>
    */
   ACTemplateIdSet?: Array<string>
   /**
-   * 是否开启rdp磁盘映射文件上传
+   * <p>是否开启rdp磁盘映射文件上传</p>
    */
   AllowDiskFileUp?: boolean
   /**
-   * 是否开启rdp磁盘映射文件下载
+   * <p>是否开启rdp磁盘映射文件下载</p>
    */
   AllowDiskFileDown?: boolean
   /**
-   * 是否开启rz sz文件上传
+   * <p>是否开启rz sz文件上传</p>
    */
   AllowShellFileUp?: boolean
   /**
-   * 是否开启rz sz文件下载
+   * <p>是否开启rz sz文件下载</p>
    */
   AllowShellFileDown?: boolean
   /**
-   * 是否开启 SFTP 文件删除
+   * <p>是否开启 SFTP 文件删除</p>
    */
   AllowFileDel?: boolean
   /**
-   * 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+   * <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
    */
   ValidateFrom?: string
   /**
-   * 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+   * <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
    */
   ValidateTo?: string
   /**
-   * 访问权限所属部门的ID
+   * <p>访问权限所属部门的ID</p>
    */
   DepartmentId?: string
   /**
-   * 是否允许使用访问串，默认允许
+   * <p>是否允许使用访问串，默认允许</p>
    */
   AllowAccessCredential?: boolean
   /**
-   * 是否允许键盘记录
+   * <p>是否允许键盘记录</p>
    */
   AllowKeyboardLogger?: boolean
   /**
-   * 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍
+   * <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍</p>
    */
   MaxAccessCredentialDuration?: number
 }
@@ -2418,39 +2416,39 @@ export interface DeleteDeviceGroupMembersRequest {
  */
 export interface OperationTask {
   /**
-   * 运维任务主键ID
+   * <p>运维任务主键ID</p>
    */
   Id?: number
   /**
-   * 运维任务ID
+   * <p>运维任务ID</p>
    */
   OperationId?: string
   /**
-   * 运维任务名称
+   * <p>运维任务名称</p>
    */
   Name?: string
   /**
-   * 创建用户
+   * <p>创建用户</p>
    */
   UserName?: string
   /**
-   * 运维人员姓名
+   * <p>运维人员姓名</p>
    */
   RealName?: string
   /**
-   * 任务类型，1 - 手工执行任务， 2 - 周期性任务
+   * <p>任务类型，1 - 手工执行任务， 2 - 周期性任务</p>
    */
   Type?: number
   /**
-   * 周期性任务执行间隔，单位天
+   * <p>周期性任务执行间隔时间</p><p>单位：天</p>
    */
   Period?: number
   /**
-   * 执行账户
+   * <p>下次执行时间</p>
    */
   NextTime?: string
   /**
-   * 下一次执行时间
+   * <p>首次执行时间</p>
    */
   FirstTime?: string
 }
@@ -2548,7 +2546,7 @@ export interface CreateOperationTaskResponse {
  */
 export interface CreateAclResponse {
   /**
-   * 新建成功的访问权限ID
+   * <p>新建成功的访问权限ID</p>
    */
   Id?: number
   /**
@@ -2562,11 +2560,11 @@ export interface CreateAclResponse {
  */
 export interface DescribeAclsResponse {
   /**
-   * 访问权限总数
+   * <p>访问权限总数</p>
    */
   TotalCount?: number
   /**
-   * 访问权限列表
+   * <p>访问权限列表</p>
    */
   AclSet?: Array<Acl>
   /**
@@ -2760,129 +2758,127 @@ export interface Command {
  */
 export interface ModifyAclRequest {
   /**
-   * 访问权限名称，最大32字符，不能包含空白字符
+   * <p>访问权限名称，最大32字符，不能包含空白字符</p>
    */
   Name: string
   /**
-   * 是否开启磁盘映射
+   * <p>是否开启磁盘映射</p>
    */
   AllowDiskRedirect: boolean
   /**
-   * 是否允许任意账号登录
+   * <p>是否允许任意账号登录</p>
    */
   AllowAnyAccount: boolean
   /**
-   * 访问权限ID
+   * <p>访问权限ID</p>
    */
   Id: number
   /**
-   * 是否开启剪贴板文件上行，不传时默认为false
+   * <p>是否开启剪贴板文件上行，不传时默认为false</p>
    */
   AllowClipFileUp?: boolean
   /**
-   * 是否开启剪贴板文件下行，不传时默认为false
+   * <p>是否开启剪贴板文件下行，不传时默认为false</p>
    */
   AllowClipFileDown?: boolean
   /**
-   * 是否开启剪贴板文本（含图片）上行，不传时默认为false
+   * <p>是否开启剪贴板文本（含图片）上行，不传时默认为false</p>
    */
   AllowClipTextUp?: boolean
   /**
-   * 是否开启剪贴板文本（含图片）下行，不传时默认为false
+   * <p>是否开启剪贴板文本（含图片）下行，不传时默认为false</p>
    */
   AllowClipTextDown?: boolean
   /**
-   * 是否开启文件传输上传，不传时默认为false
+   * <p>是否开启文件传输上传，不传时默认为false</p>
    */
   AllowFileUp?: boolean
   /**
-   * 文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0
+   * <p>文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p>
    */
   MaxFileUpSize?: number
   /**
-   * 是否开启文件传输下载，不传时默认为false
+   * <p>是否开启文件传输下载，不传时默认为false</p>
    */
   AllowFileDown?: boolean
   /**
-   * 文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0
+   * <p>文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p>
    */
   MaxFileDownSize?: number
   /**
-   * 关联的用户ID
+   * <p>关联的用户ID</p>
    */
   UserIdSet?: Array<number | bigint>
   /**
-   * 关联的用户组ID
+   * <p>关联的用户组ID</p>
    */
   UserGroupIdSet?: Array<number | bigint>
   /**
-   * 关联的资产ID
+   * <p>关联的资产ID</p>
    */
   DeviceIdSet?: Array<number | bigint>
   /**
-   * 关联的应用资产ID集合，不传时表示不选择任何应用资产
+   * <p>关联的应用资产ID集合，不传时表示不选择任何应用资产</p>
    */
   AppAssetIdSet?: Array<number | bigint>
   /**
-   * 关联的资产组ID，不传时表示不选择任何资产组
+   * <p>关联的资产组ID，不传时表示不选择任何资产组</p>
    */
   DeviceGroupIdSet?: Array<number | bigint>
   /**
-   * 关联的资产账号，不传时表示不选择任何资产账号
+   * <p>关联的资产账号，不传时表示不选择任何资产账号</p>
    */
   AccountSet?: Array<string>
   /**
-   * 关联的高危命令模板ID，不传时表示不选择任何模板
+   * <p>关联的高危命令模板ID，不传时表示不选择任何模板</p>
    */
   CmdTemplateIdSet?: Array<number | bigint>
   /**
-   * 关联高危DB模板ID，不传时表示不选择任何模板
+   * <p>关联高危DB模板ID，不传时表示不选择任何模板</p>
    */
   ACTemplateIdSet?: Array<string>
   /**
-   * 是否开启 RDP 磁盘映射文件上传，不传时默认为false
+   * <p>是否开启 RDP 磁盘映射文件上传，不传时默认为false</p>
    */
   AllowDiskFileUp?: boolean
   /**
-   * 是否开启 RDP 磁盘映射文件下载，不传时默认为false
+   * <p>是否开启 RDP 磁盘映射文件下载，不传时默认为false</p>
    */
   AllowDiskFileDown?: boolean
   /**
-   * 是否开启rz sz文件上传，不传时默认为false
+   * <p>是否开启rz sz文件上传，不传时默认为false</p>
    */
   AllowShellFileUp?: boolean
   /**
-   * 是否开启rz sz文件下载，不传时默认为false
+   * <p>是否开启rz sz文件下载，不传时默认为false</p>
    */
   AllowShellFileDown?: boolean
   /**
-   * 是否开启 SFTP 文件删除，不传时默认为false
+   * <p>是否开启 SFTP 文件删除，不传时默认为false</p>
    */
   AllowFileDel?: boolean
   /**
-   * 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+   * <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
    */
   ValidateFrom?: string
   /**
-   * 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+   * <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
    */
   ValidateTo?: string
   /**
-   * 权限所属部门的ID，如：1.2.3
+   * <p>权限所属部门的ID，如：1.2.3</p>
    */
   DepartmentId?: string
   /**
-   * 是否允许使用访问串，不传时默认为true
+   * <p>是否允许使用访问串，不传时默认为true</p>
    */
   AllowAccessCredential?: boolean
   /**
-   * 是否允许键盘记录，不传时默认为false
+   * <p>是否允许键盘记录，不传时默认为false</p>
    */
   AllowKeyboardLogger?: boolean
   /**
-   * 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数
+   * <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数</p>
    */
   MaxAccessCredentialDuration?: number
 }
@@ -3442,7 +3438,7 @@ export interface ModifyLDAPSettingRequest {
    */
   Overwrite?: boolean
   /**
-   * <p>同步周期，30～60000之间的整数</p>
+   * <p>同步周期</p><p>取值范围：[30, 60000]</p><p>单位：分</p>
    */
   SyncPeriod?: number
   /**
@@ -4486,11 +4482,11 @@ export interface CreateSyncUserTaskRequest {
  */
 export interface SearchSessionResponse {
   /**
-   * 记录数
+   * <p>记录数</p>
    */
   TotalCount?: number
   /**
-   * 会话信息列表
+   * <p>会话信息列表</p>
    */
   SessionSet?: Array<SessionResult>
   /**
@@ -4612,79 +4608,79 @@ export interface ExternalDevice {
  */
 export interface SearchSessionRequest {
   /**
-   * 内部Ip
+   * <p>内部Ip</p>
    */
   PrivateIp?: string
   /**
-   * 外部Ip
+   * <p>外部Ip</p>
    */
   PublicIp?: string
   /**
-   * 用户名，长度不超过20
+   * <p>用户名，长度不超过20</p>
    */
   UserName?: string
   /**
-   * 账号，长度不超过64
+   * <p>账号，长度不超过64</p>
    */
   Account?: string
   /**
-   * 来源Ip
+   * <p>来源Ip</p>
    */
   FromIp?: string
   /**
-   * 搜索区间的开始时间。若入参是Id，则非必传，否则为必传。
+   * <p>搜索区间的开始时间。若入参是Id，则非必传，否则为必传。</p>
    */
   StartTime?: string
   /**
-   * 搜索区间的结束时间
+   * <p>搜索区间的结束时间</p>
    */
   EndTime?: string
   /**
-   * 会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。
+   * <p>会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。</p>
    */
   Kind?: number
   /**
-   * 偏移量
+   * <p>偏移量</p>
    */
   Offset?: number
   /**
-   * 分页的页内记录数，默认为20，最大200
+   * <p>分页的页内记录数，默认为20，最大200</p>
    */
   Limit?: number
   /**
-   * 姓名，长度不超过20
+   * <p>姓名，长度不超过20</p>
    */
   RealName?: string
   /**
-   * 主机名，长度不超过64
+   * <p>主机名，长度不超过64</p>
    */
   DeviceName?: string
   /**
-   * 状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话
+   * <p>状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话</p>
    */
   Status?: number
   /**
-   * 状态，1为活跃，2为结束，3为强制离线
+   * <p>状态，1为活跃，2为结束，3为强制离线</p>
    */
   StatusSet?: Array<number | bigint>
   /**
-   * 若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话
+   * <p>会话Id</p><p>若该字段有设置值，则其他入参字段不作为搜索依据，仅按照入参Id作为过滤条件搜索会话</p>
    */
   Id?: string
   /**
-   * 应用资产类型, 1-web
+   * <p>应用资产类型, 1-web</p>
    */
   AppAssetKindSet?: Array<number | bigint>
   /**
-   * 应用资产Url
+   * <p>应用资产Url</p>
    */
   AppAssetUrl?: string
   /**
-   * 资产类型
+   * <p>资产类型</p>
    */
   DeviceKind?: string
   /**
-   * 资产类型 Linux, EKS,TKE
+   * <p>资产类型 Linux, EKS,TKE</p>
    */
   DeviceKindSet?: Array<string>
 }
@@ -4799,45 +4795,43 @@ export type DescribeAssetSyncFlagRequest = null
  */
 export interface CreateUserRequest {
   /**
-   * 用户名, 3-20个字符, 必须以英文字母开头，且不能包含字母、数字、.、_、-以外的字符
+   * <p>用户名, 3-20个字符, 必须以英文字母开头，且不能包含字母、数字、.、_、-以外的字符</p>
    */
   UserName: string
   /**
-   * 用户姓名，最大长度20个字符，不能包含空白字符
+   * <p>用户姓名，最大长度20个字符，不能包含空白字符</p>
    */
   RealName: string
   /**
-   * 按照"国家地区代码|手机号"的格式输入，如: "+86|xxxxxxxx"。手机号和邮箱参数至少传一项
+   * <p>按照&quot;国家地区代码|手机号&quot;的格式输入，如: &quot;+86|xxxxxxxx&quot;。手机号和邮箱参数至少传一项</p>
    */
   Phone?: string
   /**
-   * 电子邮件。手机号和邮箱参数至少传一项
+   * <p>电子邮件。手机号和邮箱参数至少传一项</p>
    */
   Email?: string
   /**
-   * 用户生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则用户长期有效
+   * <p>用户生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则用户长期有效</p>
    */
   ValidateFrom?: string
   /**
-   * 用户失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则用户长期有效
+   * <p>用户失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则用户长期有效</p>
    */
   ValidateTo?: string
   /**
-   * 所属用户组ID集合
+   * <p>所属用户组ID集合</p>
    */
   GroupIdSet?: Array<number | bigint>
   /**
-   * 认证方式，0 - 本地， 1 - LDAP， 2 - OAuth 不传则默认为0
+   * <p>认证方式，0 - 本地， 1 - LDAP， 2 - OAuth 不传则默认为0</p>
    */
   AuthType?: number
   /**
-   * 访问时间段限制， 由0、1组成的字符串，长度168(7 × 24)，代表该用户在一周中允许访问的时间段。字符串中第N个字符代表在一周中的第N个小时， 0 - 代表不允许访问，1 - 代表允许访问
+   * <p>访问时间段限制， 由0、1组成的字符串，长度168(7 × 24)，代表该用户在一周中允许访问的时间段。字符串中第N个字符代表在一周中的第N个小时， 0 - 代表不允许访问，1 - 代表允许访问</p>
    */
   ValidateTime?: string
   /**
-   * 所属部门ID，如：“1.2.3”
+   * <p>所属部门ID，如：“1.2.3”</p>
    */
   DepartmentId?: string
 }
@@ -4991,84 +4985,84 @@ export type SetLDAPSyncFlagRequest = null
  */
 export interface LDAPSetting {
   /**
-   * 是否开启LDAP认证，false-不开启，true-开启
+   * <p>是否开启LDAP认证，false-不开启，true-开启</p>
    */
   Enable?: boolean
   /**
-   * 服务器地址
+   * <p>服务器地址</p>
    */
   Ip?: string
   /**
-   * 备用服务器地址
+   * <p>备用服务器地址</p>
    */
   IpBackup?: string
   /**
-   * 服务端口
+   * <p>服务端口</p>
    */
   Port?: number
   /**
-   * 是否开启SSL，false-不开启，true-开启
+   * <p>是否开启SSL，false-不开启，true-开启</p>
    */
   EnableSSL?: boolean
   /**
-   * Base DN
+   * <p>Base DN</p>
    */
   BaseDN?: string
   /**
-   * 管理员账号
+   * <p>管理员账号</p>
    */
   AdminAccount?: string
   /**
-   * 用户属性
+   * <p>用户属性</p>
    */
   AttributeUser?: string
   /**
-   * 用户名属性
+   * <p>用户名属性</p>
    */
   AttributeUserName?: string
   /**
-   * 自动同步，false-不开启，true-开启
+   * <p>自动同步，false-不开启，true-开启</p>
    */
   AutoSync?: boolean
   /**
-   * 覆盖用户信息，false-不开启，true-开启
+   * <p>覆盖用户信息，false-不开启，true-开启</p>
    */
   Overwrite?: boolean
   /**
-   * 同步周期，30～60000之间的整数
+   * <p>同步周期，30～60000之间的整数</p>
    */
   SyncPeriod?: number
   /**
-   * 是否同步全部，false-不开启，true-开启
+   * <p>是否同步全部，false-不开启，true-开启</p>
    */
   SyncAll?: boolean
   /**
-   * 同步OU列表
+   * <p>同步OU列表</p>
    */
   SyncUnitSet?: Array<string>
   /**
-   * 组织单元属性
+   * <p>组织单元属性</p>
    */
   AttributeUnit?: string
   /**
-   * 用户姓名属性
+   * <p>用户姓名属性</p>
    */
   AttributeRealName?: string
   /**
-   * 手机号属性
+   * <p>手机号属性</p>
    */
   AttributePhone?: string
   /**
-   * 邮箱属性
+   * <p>邮箱属性</p>
    */
   AttributeEmail?: string
   /**
-   * 请求LDAP服务的堡垒机实例
+   * <p>请求LDAP服务的堡垒机实例</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ResourceId?: string
   /**
-   * 网络域Id
+   * <p>网络域Id</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   DomainId?: string
@@ -5308,7 +5302,7 @@ export interface SearchFileResult {
    */
   Protocol?: string
   /**
-   * <p>文件大小</p>
+   * <p>文件大小</p><p>单位：Byte</p>
    */
   Size?: number
   /**
@@ -5564,23 +5558,23 @@ export interface AddUserGroupMembersResponse {
  */
 export interface DescribeDeviceAccountsRequest {
   /**
-   * 主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数
+   * <p>主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数</p>
    */
   IdSet?: Array<number | bigint>
   /**
-   * 主机账号名，模糊查询，不能单独出现，必须于DeviceId一起提交
+   * <p>主机账号名</p><p>模糊查询，不能单独出现，必须与入参 DeviceId 一起提交</p>
    */
   Account?: string
   /**
-   * 主机ID，未使用IdSet时必须携带
+   * <p>主机ID，未使用IdSet时必须携带</p>
    */
   DeviceId?: number
   /**
-   * 分页偏移位置，默认值为0
+   * <p>分页偏移位置，默认值为0</p>
    */
   Offset?: number
   /**
-   * 每页条目数量，默认20
+   * <p>每页条目数量，默认20</p>
    */
   Limit?: number
 }
@@ -5814,27 +5808,27 @@ export interface SyncDevicesToIOARequest {
  */
 export interface LoginEvent {
   /**
-   * 用户名
+   * <p>用户名</p>
    */
   UserName?: string
   /**
-   * 姓名
+   * <p>姓名</p>
    */
   RealName?: string
   /**
-   * 操作时间
+   * <p>操作时间</p>
    */
   Time?: string
   /**
-   * 来源IP
+   * <p>来源IP</p>
    */
   SourceIp?: string
   /**
-   * 登录入口：1-字符界面,2-图形界面，3-web页面, 4-API
+   * <p>登录入口：1-字符界面,2-图形界面，3-web页面, 4-API</p>
    */
   Entry?: number
   /**
-   * 操作结果，1-成功，2-失败
+   * <p>操作结果</p><p>枚举值：</p><ul><li>1： 成功</li><li>2： 失败</li><li>3： 失败（账号已锁定）</li></ul>
    */
   Result?: number
 }
@@ -5902,7 +5896,7 @@ export interface DeleteChangePwdTaskResponse {
  */
 export interface CreateUserGroupResponse {
   /**
-   * 新建成功的用户组ID
+   * <p>新建成功的用户组ID</p>
    */
   Id?: number
   /**
@@ -5926,11 +5920,11 @@ export interface DeleteDevicesRequest {
  */
 export interface DescribeDeviceAccountsResponse {
   /**
-   * 记录总数
+   * <p>记录总数</p>
    */
   TotalCount?: number
   /**
-   * 账号信息列表
+   * <p>账号信息列表</p>
    */
   DeviceAccountSet?: Array<DeviceAccount>
   /**
@@ -5958,15 +5952,15 @@ export interface DeviceCount {
  */
 export interface DescribeDomainsRequest {
   /**
-   * 每页条目数量，默认20，最大500
+   * <p>每页条目数量，默认20，最大500</p>
    */
   Limit?: number
   /**
-   * 过滤数组
+   * <p>条件过滤</p>
    */
   Filters?: Array<Filter>
   /**
-   * 分页偏移位置，默认值为0
+   * <p>分页偏移位置，默认值为0</p>
    */
   Offset?: number
 }
@@ -6028,7 +6022,7 @@ export interface EnableIntranetAccessRequest {
    */
   ResourceId?: string
   /**
-   * <p>开通内网访问的vpc id</p>
+   * <p>开通内网访问的vpc id</p><p>vpc id 通过 vpc 接口 DescribeVpcs 查询获取</p>
    */
   VpcId?: string
   /**
@@ -6063,55 +6057,55 @@ export interface EnableIntranetAccessRequest {
  */
 export interface DescribeAclsRequest {
   /**
-   * 访问权限ID集合
+   * <p>访问权限ID集合</p>
    */
   IdSet?: Array<number | bigint>
   /**
-   * 访问权限名称，模糊查询，最长64字符
+   * <p>访问权限名称，模糊查询，最长64字符</p>
    */
   Name?: string
   /**
-   * 分页偏移位置，默认值为0
+   * <p>分页偏移位置，默认值为0</p>
    */
   Offset?: number
   /**
-   * 每页条目数量，默认20，最大500
+   * <p>每页条目数量，默认20，最大500</p>
    */
   Limit?: number
   /**
-   * 是否根据Name进行精确查询，默认值false
+   * <p>是否根据Name进行精确查询，默认值false</p>
    */
   Exact?: boolean
   /**
-   * 有访问权限的用户ID集合
+   * <p>有访问权限的用户ID集合</p>
    */
   AuthorizedUserIdSet?: Array<number | bigint>
   /**
-   * 有访问权限的资产ID集合
+   * <p>有访问权限的资产ID集合</p>
    */
   AuthorizedDeviceIdSet?: Array<number | bigint>
   /**
-   * 有访问权限的应用资产ID集合
+   * <p>有访问权限的应用资产ID集合</p>
    */
   AuthorizedAppAssetIdSet?: Array<number | bigint>
   /**
-   * 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+   * <p>访问权限状态</p><p>枚举值：</p><ul><li>0： 所有状态</li><li>1： 已生效</li><li>2： 未生效</li><li>3： 已过期</li></ul><p>默认值：0</p>
    */
   Status?: number
   /**
-   * 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+   * <p>访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期</p>
    */
   StatusSet?: Array<number | bigint>
   /**
-   * 部门ID，用于过滤属于某个部门的访问权限
+   * <p>部门ID，用于过滤属于某个部门的访问权限</p>
    */
   DepartmentId?: string
   /**
-   * 是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素
+   * <p>是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素</p>
    */
   ExactAccount?: boolean
   /**
-   * 过滤数组
+   * <p>过滤数组</p>
    */
   Filters?: Array<Filter>
 }
@@ -6188,119 +6182,119 @@ export type DescribeDepartmentsRequest = null
  */
 export interface SessionResult {
   /**
-   * 用户名
+   * <p>用户名</p>
    */
   UserName?: string
   /**
-   * 姓名
+   * <p>姓名</p>
    */
   RealName?: string
   /**
-   * 主机账号
+   * <p>主机账号</p>
    */
   Account?: string
   /**
-   * 开始时间
+   * <p>开始时间</p>
    */
   StartTime?: string
   /**
-   * 结束时间
+   * <p>结束时间</p>
    */
   EndTime?: string
   /**
-   * 会话大小
+   * <p>会话大小</p><p>单位：Byte</p>
    */
   Size?: number
   /**
-   * 设备ID
+   * <p>设备ID</p>
    */
   InstanceId?: string
   /**
-   * 设备名
+   * <p>设备名</p>
    */
   DeviceName?: string
   /**
-   * 内部Ip
+   * <p>内部Ip</p>
    */
   PrivateIp?: string
   /**
-   * 外部Ip
+   * <p>外部Ip</p>
    */
   PublicIp?: string
   /**
-   * 来源Ip
+   * <p>来源Ip</p>
    */
   FromIp?: string
   /**
-   * 会话持续时长
+   * <p>会话持续时长</p><p>单位：秒</p>
    */
   Duration?: number
   /**
-   * 该会话内命令数量 ，搜索图形会话时该字段无意义
+   * <p>该会话内命令数量 ，搜索图形会话时该字段无意义</p>
    */
   Count?: number
   /**
-   * 该会话内高危命令数，搜索图形时该字段无意义
+   * <p>该会话内高危命令数，搜索图形时该字段无意义</p>
    */
   DangerCount?: number
   /**
-   * 会话状态，如1会话活跃  2会话结束  3强制离线  4其他错误
+   * <p>会话状态，如1会话活跃  2会话结束  3强制离线  4其他错误</p>
    */
   Status?: number
   /**
-   * 会话Id
+   * <p>会话Id</p>
    */
   Id?: string
   /**
-   * 设备所属的地域
+   * <p>设备所属的地域</p>
    */
   ApCode?: string
   /**
-   * 会话协议
+   * <p>会话协议</p>
    */
   Protocol?: string
   /**
-   * 应用资产类型：1-web
+   * <p>应用资产类型：1-web</p>
    */
   AppAssetKind?: number
   /**
-   * 应用资产url
+   * <p>应用资产url</p>
    */
   AppAssetUrl?: string
   /**
-   * 回放类型 默认0, 1-rfb 2-mp4 3-ssh
+   * <p>回放类型 默认0, 1-rfb 2-mp4 3-ssh</p>
    */
   ReplayType?: number
   /**
-   * 会话资产类型
+   * <p>会话资产类型</p>
    */
   DeviceKind?: string
   /**
-   * K8S集群命名空间
+   * <p>K8S集群命名空间</p>
    */
   Namespace?: string
   /**
-   * K8S集群工作负载
+   * <p>K8S集群工作负载</p>
    */
   Workload?: string
   /**
-   * K8S集群容器名称
+   * <p>K8S集群容器名称</p>
    */
   PodName?: string
   /**
-   * 访问方式 1-直链 2-客户端 3-web 大部分情况下是2
+   * <p>访问方式 1-直链 2-客户端 3-web 大部分情况下是2</p>
    */
   Mode?: number
   /**
-   * 是否禁用会话监控。0-不禁用；1-禁用会话，仅展示中断；2-禁用会话，不展示中断
+   * <p>是否禁用会话监控。0-不禁用；1-禁用会话，仅展示中断；2-禁用会话，不展示中断</p>
    */
   DisableMonitor?: number
   /**
-   * 实时入带宽，单位Mbps
+   * <p>实时入带宽，单位Mbps</p>
    */
   RealTimeBandwidthIn?: number
   /**
-   * 实时出带宽，单位Mbps
+   * <p>实时出带宽，单位Mbps</p>
    */
   RealTimeBandwidthOut?: number
 }
@@ -6681,149 +6675,147 @@ export interface SearchFileBySidResponse {
  */
 export interface Acl {
   /**
-   * 访问权限ID
+   * <p>访问权限ID</p>
    */
   Id?: number
   /**
-   * 访问权限名称
+   * <p>访问权限名称</p>
    */
   Name?: string
   /**
-   * 是否开启磁盘映射
+   * <p>是否开启磁盘映射</p>
    */
   AllowDiskRedirect?: boolean
   /**
-   * 是否开启剪贴板文件上行
+   * <p>是否开启剪贴板文件上行</p>
    */
   AllowClipFileUp?: boolean
   /**
-   * 是否开启剪贴板文件下行
+   * <p>是否开启剪贴板文件下行</p>
    */
   AllowClipFileDown?: boolean
   /**
-   * 是否开启剪贴板文本（目前含图片）上行
+   * <p>是否开启剪贴板文本（目前含图片）上行</p>
    */
   AllowClipTextUp?: boolean
   /**
-   * 是否开启剪贴板文本（目前含图片）下行
+   * <p>是否开启剪贴板文本（目前含图片）下行</p>
    */
   AllowClipTextDown?: boolean
   /**
-   * 是否开启文件传输上传
+   * <p>是否开启文件传输上传</p>
    */
   AllowFileUp?: boolean
   /**
-   * 文件传输上传大小限制（预留参数，暂未启用）
+   * <p>文件传输上传大小限制（预留参数，暂未启用）</p><p>单位：Byte</p>
    */
   MaxFileUpSize?: number
   /**
-   * 是否开启文件传输下载
+   * <p>是否开启文件传输下载</p>
    */
   AllowFileDown?: boolean
   /**
-   * 文件传输下载大小限制（预留参数，暂未启用）
+   * <p>文件传输下载大小限制（预留参数，暂未启用）</p><p>单位：Byte</p>
    */
   MaxFileDownSize?: number
   /**
-   * 是否允许任意账号登录
+   * <p>是否允许任意账号登录</p>
    */
   AllowAnyAccount?: boolean
   /**
-   * 关联的用户列表
+   * <p>关联的用户列表</p>
    */
   UserSet?: Array<User>
   /**
-   * 关联的用户组列表
+   * <p>关联的用户组列表</p>
    */
   UserGroupSet?: Array<Group>
   /**
-   * 关联的资产列表
+   * <p>关联的资产列表</p>
    */
   DeviceSet?: Array<Device>
   /**
-   * 关联的资产组列表
+   * <p>关联的资产组列表</p>
    */
   DeviceGroupSet?: Array<Group>
   /**
-   * 关联的账号列表
+   * <p>关联的账号列表</p>
    */
   AccountSet?: Array<string>
   /**
-   * 关联的高危命令模板列表
+   * <p>关联的高危命令模板列表</p>
    */
   CmdTemplateSet?: Array<CmdTemplate>
   /**
-   * 是否开启 RDP 磁盘映射文件上传
+   * <p>是否开启 RDP 磁盘映射文件上传</p>
    */
   AllowDiskFileUp?: boolean
   /**
-   * 是否开启 RDP 磁盘映射文件下载
+   * <p>是否开启 RDP 磁盘映射文件下载</p>
    */
   AllowDiskFileDown?: boolean
   /**
-   * 是否开启 rz sz 文件上传
+   * <p>是否开启 rz sz 文件上传</p>
    */
   AllowShellFileUp?: boolean
   /**
-   * 是否开启 rz sz 文件下载
+   * <p>是否开启 rz sz 文件下载</p>
    */
   AllowShellFileDown?: boolean
   /**
-   * 是否开启 SFTP 文件删除
+   * <p>是否开启 SFTP 文件删除</p>
    */
   AllowFileDel?: boolean
   /**
-   * 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+   * <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
    */
   ValidateFrom?: string
   /**
-   * 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+   * <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
    */
   ValidateTo?: string
   /**
-   * 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+   * <p>访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期</p>
    */
   Status?: number
   /**
-   * 所属部门的信息
+   * <p>所属部门的信息</p>
    */
   Department?: Department
   /**
-   * 是否允许使用访问串，默认允许
+   * <p>是否允许使用访问串，默认允许</p>
    */
   AllowAccessCredential?: boolean
   /**
-   * 关联的数据库高危命令列表
+   * <p>关联的数据库高危命令列表</p>
    */
   ACTemplateSet?: Array<ACTemplate>
   /**
-   * 关联的白命令命令
+   * <p>关联的白命令命令</p>
    */
   WhiteCmds?: Array<string>
   /**
-   * 是否允许记录键盘
+   * <p>是否允许记录键盘</p>
    */
   AllowKeyboardLogger?: boolean
   /**
-   * 关联的应用资产列表
+   * <p>关联的应用资产列表</p>
    */
   AppAssetSet?: Array<AppAsset>
   /**
-   * 权限类型 0-默认普通权限 1-工单权限,2-权限工单权限
+   * <p>权限类型 0-默认普通权限 1-工单权限,2-权限工单权限</p>
    */
   AclType?: number
   /**
-   * 权限所属工单id
+   * <p>权限所属工单id</p>
    */
   TicketId?: string
   /**
-   * 权限所属工单名称
+   * <p>权限所属工单名称</p>
    */
   TicketName?: string
   /**
-   * 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍
+   * <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍</p>
    */
   MaxAccessCredentialDuration?: number
 }
@@ -6887,7 +6879,7 @@ export interface DescribeDevicesRequest {
    */
   KindSet?: Array<number | bigint>
   /**
-   * <p>资产是否包含托管账号。1，包含；0，不包含</p>
+   * <p>资产是否包含托管账号。1，包含；0，不包含</p><p>已废弃</p>
    */
   ManagedAccount?: string
   /**
@@ -6998,7 +6990,7 @@ export interface SearchSessionCommandRequest {
  */
 export interface SearchFileBySidRequest {
   /**
-   * <p>若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话</p>
+   * <p>会话Id</p><p>若该字段设置值，则其他入参字段不作为搜索依据，仅按照Id值作为唯一过滤条件搜索会话信息</p>
    */
   Sid: string
   /**
@@ -7054,11 +7046,11 @@ export interface DescribeOperationEventResponse {
  */
 export interface DescribeDomainsResponse {
   /**
-   * 网络域总数
+   * <p>网络域总数</p>
    */
   TotalCount?: number
   /**
-   * 网络域列表
+   * <p>网络域列表</p>
    */
   DomainSet?: Array<Domain>
   /**

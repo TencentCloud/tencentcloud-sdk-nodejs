@@ -954,6 +954,32 @@ export interface CFSVolume {
 }
 
 /**
+ * 组件在kdc相关配置信息
+ */
+export interface ServiceCredential {
+  /**
+   * <p>服务</p>
+   */
+  Service?: string
+  /**
+   * <p>principal名称</p>
+   */
+  Principal?: string
+  /**
+   * <p>keytab的下载地址</p>
+   */
+  KeyTabUrl?: string
+  /**
+   * <p>下载文件的md5</p>
+   */
+  KeyTabMd5?: string
+  /**
+   * <p>服务的principal</p>
+   */
+  HttpPrincipal?: string
+}
+
+/**
  * DescribeInspectionTaskResult请求参数结构体
  */
 export interface DescribeInspectionTaskResultRequest {
@@ -1044,6 +1070,48 @@ export interface DescribeHDFSStorageInfoRequest {
    * 获取查询信息结束时间 (s)
    */
   EndTime: number
+}
+
+/**
+ * 外部KDC信息
+ */
+export interface ExternalKdcInfo {
+  /**
+   * <p>realm域名</p>
+   */
+  RealmName?: string
+  /**
+   * <p>kdc地址</p>
+   */
+  KdcHosts?: Array<string>
+  /**
+   * <p>凭据模式</p>
+   */
+  CredentialMode?: string
+  /**
+   * <p>KAdmin地址</p>
+   */
+  KAdminHosts?: Array<string>
+  /**
+   * <p>KAdmin的principal</p>
+   */
+  KAdminPrincipal?: string
+  /**
+   * <p>KAdmin密码</p>
+   */
+  KAdminPassword?: string
+  /**
+   * <p>凭据</p>
+   */
+  ServiceCredentials?: Array<ServiceCredential>
+  /**
+   * <p>依赖HDFS服务</p>
+   */
+  DependServicesHDFS?: ExternalHdfsInfo
+  /**
+   * <p>依赖zookeeper服务</p>
+   */
+  DependServicesZooKeeper?: ExternalZkInfo
 }
 
 /**
@@ -1165,6 +1233,10 @@ export interface DescribeMetaDBInfoResponse {
    * <p>自定义db数据</p>
    */
   MetaDBGroupInfo?: Array<CustomMetaDBInfo>
+  /**
+   * <p>TCQA元数据信息</p>
+   */
+  TCQASoftwareList?: Array<TCQASoftware>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -2544,25 +2616,33 @@ export interface ModifyResourceScheduleConfigRequest {
  */
 export interface UserInfoForUserManager {
   /**
-   * 用户名
+   * <p>用户名</p>
    */
   UserName: string
   /**
-   * 用户所属的组
+   * <p>用户所属的组</p>
    */
   UserGroup: string
   /**
-   * 密码
+   * <p>密码</p>
    */
   PassWord: string
   /**
-   * 备注
+   * <p>备注</p>
    */
   ReMark?: string
   /**
-   * 用户副组
+   * <p>用户副组</p>
    */
   Groups?: Array<string>
+  /**
+   * <p>密码</p>
+   */
+  Password?: string
+  /**
+   * <p>备注</p>
+   */
+  Remark?: string
 }
 
 /**
@@ -2776,6 +2856,11 @@ export interface CustomMetaDBInfo {
    * <p>CDBId</p>
    */
   LinkInstanceId?: string
+  /**
+   *
+   * @deprecated
+   */
+  Clustertype?: string
 }
 
 /**
@@ -2802,71 +2887,79 @@ export interface DescribeStarRocksQueryInfoResponse {
  */
 export interface StageInfoDetail {
   /**
-   * 步骤
+   * <p>步骤</p>
    */
   Stage?: string
   /**
-   * 步骤名
+   * <p>步骤名</p>
    */
   Name?: string
   /**
-   * 是否展示
+   * <p>是否展示</p>
    */
   IsShow?: boolean
   /**
-   * 是否子流程
+   * <p>是否子流程</p>
    */
   IsSubFlow?: boolean
   /**
-   * 子流程标签
+   * <p>子流程标签</p>
    */
   SubFlowFlag?: string
   /**
-   * 步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败
+   * <p>步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败</p>
    */
   Status?: number
   /**
-   * 步骤运行状态描述
+   * <p>步骤运行状态描述</p>
    */
   Desc?: string
   /**
-   * 运行进度
+   * <p>运行进度</p>
    */
   Progress?: number
   /**
-   * 开始时间
+   * <p>结束时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Starttime?: string
   /**
-   * 结束时间
+   * <p>开始时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Endtime?: string
   /**
-   * 是否有详情信息
+   * <p>是否有详情信息</p>
    */
   HadWoodDetail?: boolean
   /**
-   * Wood子流程Id
+   * <p>Wood子流程Id</p>
    */
   WoodJobId?: number
   /**
-   * 多语言版本Key
+   * <p>多语言版本Key</p>
    */
   LanguageKey?: string
   /**
-   * 如果stage失败，失败原因
+   * <p>如果stage失败，失败原因</p>
    */
   FailedReason?: string
   /**
-   * 步骤耗时
+   * <p>步骤耗时</p>
    */
   TimeConsuming?: string
   /**
-   * id，前端用
+   * <p>id，前端用</p>
    */
   Id?: number
+  /**
+   * <p>开始时间</p>
+   */
+  EndTime?: string
+  /**
+   * <p>结束时间</p>
+   */
+  StartTime?: string
 }
 
 /**
@@ -2914,17 +3007,21 @@ export interface ShortNodeInfo {
 }
 
 /**
- * NameValue 键值
+ * 外部hdfs信息
  */
-export interface NameValue {
+export interface ExternalHdfsNameNode {
   /**
-   * name
+   * <p>namenode名称</p>
    */
-  Name: string
+  Name?: string
   /**
-   * value
+   * <p>rpc地址</p>
    */
-  Value: string
+  RpcAddress?: string
+  /**
+   * <p>http地址</p>
+   */
+  HttpAddress?: string
 }
 
 /**
@@ -3173,6 +3270,28 @@ export interface PodSpecInfo {
    * POD自定义权限和自定义参数
    */
   PodParameter?: PodNewParameter
+}
+
+/**
+ * TcqaSoftware
+ */
+export interface TCQASoftware {
+  /**
+   * <p>软件名称</p>
+   */
+  SoftName?: string
+  /**
+   * <p>加速空间ID</p>
+   */
+  SpaceId?: string
+  /**
+   * <p>加速空间名称</p>
+   */
+  SpaceName?: string
+  /**
+   * <p>容量大小</p>
+   */
+  Capacity?: number
 }
 
 /**
@@ -4541,6 +4660,20 @@ export interface DescribeHiveQueriesResponse {
 }
 
 /**
+ * 外部zk信息
+ */
+export interface ExternalZkInfo {
+  /**
+   * <p>是否依赖外部</p>
+   */
+  Depend?: boolean
+  /**
+   * <p>主机ip端口</p>
+   */
+  Hosts?: Array<string>
+}
+
+/**
  * CreateDynamicInstance请求参数结构体
  */
 export interface CreateDynamicInstanceRequest {
@@ -4778,6 +4911,18 @@ export interface CreateClusterRequest {
    * <p>自定义metadb数据</p>
    */
   MetaDBGroupInfo?: Array<CustomMetaDBInfo>
+  /**
+   * <p>CFS信息</p>
+   */
+  CFSVolumes?: Array<CFSVolume>
+  /**
+   * <p>kdc来源</p>
+   */
+  KdcSource?: string
+  /**
+   * <p>外部kdc信息</p>
+   */
+  ExternalKdcInfo?: ExternalKdcInfo
 }
 
 /**
@@ -6044,6 +6189,42 @@ export interface ExportConfMeta {
 }
 
 /**
+ * NameValue 键值
+ */
+export interface NameValue {
+  /**
+   * name
+   */
+  Name: string
+  /**
+   * value
+   */
+  Value: string
+}
+
+/**
+ * cfs简要信息
+ */
+export interface CFSVolumeInfo {
+  /**
+   * <p>cfs类型</p>
+   */
+  Type?: string
+  /**
+   * <p>cfs的id</p>
+   */
+  FileSystemId?: string
+  /**
+   * <p>挂载的子目录</p>
+   */
+  SubPath?: string
+  /**
+   * <p>是否禁用cfs</p>
+   */
+  Disable?: boolean
+}
+
+/**
  * 可用区配置信息
  */
 export interface ZoneResourceConfiguration {
@@ -6183,6 +6364,14 @@ export interface InquiryPriceCreateInstanceRequest {
    * <p>自定义db数据</p>
    */
   MetaDBGroupInfo?: Array<CustomMetaDBInfo>
+  /**
+   * <p>kdc来源</p>
+   */
+  KdcSource?: string
+  /**
+   * <p>外部kdc信息</p>
+   */
+  ExternalKdcInfo?: ExternalKdcInfo
 }
 
 /**
@@ -7077,57 +7266,65 @@ export interface DescribeAutoScaleGroupGlobalConfRequest {
  */
 export interface PreExecuteFileSetting {
   /**
-   * 脚本在COS上路径
+   * <p>脚本在COS上路径</p>
    */
   Path?: string
   /**
-   * 执行脚本参数
+   * <p>执行脚本参数</p>
    */
   Args?: string
   /**
-   * COS的Bucket名称
+   * <p>COS的Bucket名称</p>
    */
   Bucket?: string
   /**
-   * COS的Region名称
+   * <p>COS的Region名称</p>
    */
   Region?: string
   /**
-   * COS的Domain数据
+   * <p>COS的Domain数据</p>
    */
   Domain?: string
   /**
-   * 执行顺序
+   * <p>执行顺序</p>
    */
   RunOrder?: number
   /**
-   * resourceAfter 或 clusterAfter
+   * <p>resourceAfter（资源申请完成、主机初始化完成后）、clusterBefore（软件安装完成后、集群启动前）、clusterAfter（集群启动完成后）、serviceBefore（节点销毁（缩容）流程中）</p>
    */
   WhenRun?: string
   /**
-   * 脚本文件名
+   * <p>脚本文件名</p>
    */
   CosFileName?: string
   /**
-   * 脚本的cos地址
+   * <p>脚本的cos地址</p>
    */
   CosFileURI?: string
   /**
-   * cos的SecretId
+   * <p>cos的SecretId</p>
    */
   CosSecretId?: string
   /**
-   * Cos的SecretKey
+   * <p>Cos的SecretKey</p>
    */
   CosSecretKey?: string
   /**
-   * cos的appid
+   * <p>cos的appid</p>
    */
   AppId?: string
   /**
-   * 备注
+   * <p>备注</p>
    */
   Remark?: string
+  /**
+   * <p>节点类型</p>
+   */
+  NodeTypes?: Array<string>
+  /**
+   * <p>脚本执行规则</p>
+   */
+  FailurePolicy?: string
 }
 
 /**
@@ -7733,13 +7930,17 @@ export interface ModifyBootScriptRequest {
  */
 export interface FlowParamsDesc {
   /**
-   * 参数key
+   * <p>参数key</p>
    */
   PKey?: string
   /**
-   * 参数value
+   * <p>参数value</p>
    */
   PValue?: string
+  /**
+   * <p>提示信息</p>
+   */
+  Tips?: string
 }
 
 /**
@@ -8803,6 +9004,10 @@ export interface ImageInfoV2 {
    * <p>镜像拉取策略</p>
    */
   ImagePullPolicy?: string
+  /**
+   * <p>用户名</p>
+   */
+  UserName?: string
 }
 
 /**
@@ -10495,6 +10700,26 @@ export interface ClusterInstancesInfo {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   MetaDBGroupInfo?: Array<CustomMetaDBInfo>
+  /**
+   * <p>是否开启实例保护</p>
+   */
+  IsTerminateProtection?: boolean
+  /**
+   * <p>CFS挂载信息</p>
+   */
+  CFSVolumeList?: Array<CFSVolumeInfo>
+  /**
+   * <p>集群是否支持多db场景</p>
+   */
+  SupportMultiDB?: boolean
+  /**
+   * <p>元数据库信息</p>
+   */
+  MetaDB?: string
+  /**
+   * <p>KDC来源</p>
+   */
+  KdcSource?: string
 }
 
 /**
@@ -11691,6 +11916,24 @@ export interface ModifyInspectionSettingsRequest {
 }
 
 /**
+ * 外部HDFS信息
+ */
+export interface ExternalHdfsInfo {
+  /**
+   * <p>是否依赖外部</p>
+   */
+  Depend?: boolean
+  /**
+   * <p>namenode服务id</p>
+   */
+  NameService?: string
+  /**
+   * <p>namenode地址</p>
+   */
+  NameNodes?: Array<ExternalHdfsNameNode>
+}
+
+/**
  * 节点续费询价明细
  */
 export interface NodeRenewPriceDetail {
@@ -11877,6 +12120,10 @@ export interface ModifySLInstanceRequest {
    * <p>存储空间大小，需要是100的倍数，且不允许比当前存储空间小（只允许扩容）</p><p>单位：GB</p>
    */
   DiskSize?: number
+  /**
+   * <p>实例节点规格，可填写4C16G、8C32G、16C64G、32C128G，不区分大小写。</p>
+   */
+  NodeType?: string
 }
 
 /**
@@ -12867,6 +13114,10 @@ export interface AirflowGitCredentialInput {
    * <p>用户凭证</p>
    */
   Token?: string
+  /**
+   * <p>用户名</p>
+   */
+  UserName?: string
 }
 
 /**
@@ -13517,6 +13768,10 @@ export interface NodeHardwareInfo {
    * <p>是否已安装EMR Agent</p>
    */
   AgentInstalled?: boolean
+  /**
+   * <p>弹性伸缩组名称</p>
+   */
+  AutoScaleGroupName?: string
 }
 
 /**
@@ -13568,11 +13823,11 @@ export interface TerminateClusterNodesRequest {
  */
 export interface Filters {
   /**
-   * 字段名称
+   * <p>字段名称</p>
    */
   Name: string
   /**
-   * 过滤字段值
+   * <p>过滤字段值</p>
    */
   Values: Array<string>
 }

@@ -14478,319 +14478,327 @@ export interface CancelNotebookSessionStatementResponse {
  */
 export interface DataEngineInfo {
   /**
-   * DataEngine名称
+   * <p>DataEngine名称</p>
    */
   DataEngineName: string
   /**
-   * 引擎类型 spark/presto
+   * <p>引擎类型 spark/presto</p>
    */
   EngineType: string
   /**
-   * 集群资源类型 spark_private/presto_private/presto_cu/spark_cu
+   * <p>集群资源类型 spark_private/presto_private/presto_cu/spark_cu</p>
    */
   ClusterType: string
   /**
-   * 引用ID
+   * <p>引用ID</p>
    */
   QuotaId?: string
   /**
-   * 数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中
+   * <p>数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中</p>
    */
   State?: number
   /**
-   * 创建时间
+   * <p>创建时间</p>
    */
   CreateTime?: number
   /**
-   * 更新时间
+   * <p>更新时间</p>
    */
   UpdateTime?: number
   /**
-   * 集群规格
+   * <p>集群规格</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Size?: number
   /**
-   * 计费模式 0共享模式 1按量计费 2包年包月
+   * <p>计费模式 0共享模式 1按量计费 2包年包月</p>
    */
   Mode?: number
   /**
-   * 最小集群数
+   * <p>最小集群数</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   MinClusters?: number
   /**
-   * 最大集群数
+   * <p>最大集群数</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   MaxClusters?: number
   /**
-   * 是否自动恢复
+   * <p>是否自动恢复</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AutoResume?: boolean
   /**
-   * 自动恢复时间
+   * <p>自动恢复时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   SpendAfter?: number
   /**
-   * 集群网段
+   * <p>集群网段</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   CidrBlock?: string
   /**
-   * 是否为默认引擎
+   * <p>是否为默认引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   DefaultDataEngine?: boolean
   /**
-   * 返回信息
+   * <p>返回信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Message?: string
   /**
-   * 引擎id
+   * <p>引擎id</p>
    */
   DataEngineId?: string
   /**
-   * 操作者
+   * <p>操作者</p>
    */
   SubAccountUin?: string
   /**
-   * 到期时间
+   * <p>到期时间</p>
    */
   ExpireTime?: string
   /**
-   * 隔离时间
+   * <p>隔离时间</p>
    */
   IsolatedTime?: string
   /**
-   * 冲正时间
+   * <p>冲正时间</p>
    */
   ReversalTime?: string
   /**
-   * 用户名称
+   * <p>用户名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   UserAlias?: string
   /**
-   * 标签对集合
+   * <p>标签对集合</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TagList?: Array<TagInfo>
   /**
-   * 引擎拥有的权限
+   * <p>引擎拥有的权限</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Permissions?: Array<string>
   /**
-   * 是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起
+   * <p>是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AutoSuspend?: boolean
   /**
-   * 定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）
+   * <p>定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   CrontabResumeSuspend?: number
   /**
-   * 定时启停策略，复杂类型：包含启停时间、挂起集群策略
+   * <p>定时启停策略，复杂类型：包含启停时间、挂起集群策略</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   CrontabResumeSuspendStrategy?: CrontabResumeSuspendStrategy
   /**
-   * 引擎执行任务类型，有效值：SQL/BATCH
+   * <p>引擎执行任务类型，有效值：SQL/BATCH</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   EngineExecType?: string
   /**
-   * 自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费
+   * <p>自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   RenewFlag?: number
   /**
-   * 集群自动挂起时间
+   * <p>集群自动挂起时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AutoSuspendTime?: number
   /**
-   * 网络连接配置
+   * <p>网络连接配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   NetworkConnectionSet?: Array<NetworkConnection>
   /**
-   * ui的跳转地址
+   * <p>ui的跳转地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   UiURL?: string
   /**
-   * 引擎的资源类型
+   * <p>引擎的资源类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ResourceType?: string
   /**
-   * 集群镜像版本ID
+   * <p>集群镜像版本ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ImageVersionId?: string
   /**
-   * 集群镜像小版本ID
+   * <p>集群镜像小版本ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ChildImageVersionId?: string
   /**
-   * 集群镜像版本名字
+   * <p>集群镜像版本名字</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ImageVersionName?: string
   /**
-   * 是否开启备集群
+   * <p>是否开启备集群</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   StartStandbyCluster?: boolean
   /**
-   * spark jar 包年包月集群是否开启弹性
+   * <p>spark jar 包年包月集群是否开启弹性</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ElasticSwitch?: boolean
   /**
-   * spark jar 包年包月集群弹性上限
+   * <p>spark jar 包年包月集群弹性上限</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ElasticLimit?: number
   /**
-   * 是否为默认引擎
+   * <p>是否为默认引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   DefaultHouse?: boolean
   /**
-   * 单个集群任务最大并发数
+   * <p>单个集群任务最大并发数</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   MaxConcurrency?: number
   /**
-   * 任务排队上限时间
+   * <p>任务排队上限时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TolerableQueueTime?: number
   /**
-   * 用户appid
+   * <p>用户appid</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   UserAppId?: number
   /**
-   * 用户uin
+   * <p>用户uin</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   UserUin?: string
   /**
-   * SessionResourceTemplate
+   * <p>SessionResourceTemplate</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   SessionResourceTemplate?: SessionResourceTemplate
   /**
-   * 自动授权开关
+   * <p>自动授权开关</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AutoAuthorization?: boolean
   /**
-   * 引擎版本，支持Native/SuperSQL
+   * <p>引擎版本，支持Native/SuperSQL</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   EngineGeneration?: string
   /**
-   * 引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi
+   * <p>引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   EngineTypeDetail?: string
   /**
-   * 引擎网络ID
+   * <p>引擎网络ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   EngineNetworkId?: string
   /**
-   * 标准引擎关联的资源组个数
+   * <p>标准引擎关联的资源组个数</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   EngineResourceGroupCount?: number
   /**
-   * 引擎当前使用量（Cu）
+   * <p>引擎当前使用量（Cu）</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   EngineResourceUsedCU?: number
   /**
-   * 引擎的访问信息
+   * <p>引擎的访问信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AccessInfos?: Array<AccessInfo>
   /**
-   * 引擎所在网络名称
+   * <p>引擎所在网络名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   EngineNetworkName?: string
   /**
-   * 是否使用预留池
+   * <p>是否使用预留池</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   IsPoolMode?: string
   /**
-   * 是否支持AI，false: 不支持；true：支持
+   * <p>是否支持AI，false: 不支持；true：支持</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   IsSupportAI?: boolean
   /**
-   * 网关id
+   * <p>网关id</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   GatewayId?: string
   /**
-   * 网关状态
+   * <p>网关状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   GatewayState?: number
   /**
-   * 是否能执行AI任务
+   * <p>是否能执行AI任务</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   IsAIGateway?: boolean
   /**
-   * 1:AI引擎，0:非AI引擎
+   * <p>1:AI引擎，0:非AI引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   IsAIEngine?: number
   /**
-   * 引擎资源弹性伸缩策略
+   * <p>引擎资源弹性伸缩策略</p>
    */
   ScheduleElasticityConf?: ScheduleElasticityConf
   /**
-   * GPU 信息
+   * <p>GPU 信息</p>
    */
   GPUInfo?: GPUInfo
   /**
-   * GPU 使用量
+   * <p>GPU 使用量</p>
    */
   EngineResourceUsedGPU?: number
   /**
-   * GPU 总规格
+   * <p>GPU 总规格</p>
    */
   GPUTotalSize?: number
   /**
-   * GPU 机型
+   * <p>GPU 机型</p>
    */
   InstanceModel?: string
   /**
-   * 节点数量
+   * <p>节点数量</p>
    */
   NodeNum?: number
   /**
-   * 引擎规格，包含负载弹性或分时弹性
+   * <p>引擎规格，包含负载弹性或分时弹性</p>
    */
   SizeWithElastic?: number
   /**
-   * 最大弹性值，包含负载弹性或分时弹性
+   * <p>最大弹性值，包含负载弹性或分时弹性</p>
    */
   MaxElasticSize?: number
+  /**
+   * <p>当前查询身份及地域的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul>
+   */
+  EngineTenantType?: number
+  /**
+   * <p>是否支持多租</p>
+   */
+  SupportTccMultiTenant?: boolean
 }
 
 /**
@@ -19765,84 +19773,92 @@ export interface UpdateRayJobPriorityRequest {
  */
 export interface DatasourceConnectionInfo {
   /**
-   * 数据源数字Id
+   * <p>数据源数字Id</p>
    */
   Id: number
   /**
-   * 数据源字符串Id
+   * <p>数据源字符串Id</p>
    */
   DatasourceConnectionId: string
   /**
-   * 数据源名称
+   * <p>数据源名称</p>
    */
   DatasourceConnectionName: string
   /**
-   * 数据源描述
+   * <p>数据源描述</p>
    */
   DatasourceConnectionDesc: string
   /**
-   * 数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs
+   * <p>数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs</p>
    */
   DatasourceConnectionType: string
   /**
-   * 数据源属性
+   * <p>数据源属性</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   DatasourceConnectionConfig: DatasourceConnectionConfig
   /**
-   * 数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中）
+   * <p>数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中）</p>
    */
   State: number
   /**
-   * 地域
+   * <p>地域</p>
    */
   Region: string
   /**
-   * 用户AppId
+   * <p>用户AppId</p>
    */
   AppId: string
   /**
-   * 数据源创建时间
+   * <p>数据源创建时间</p>
    */
   CreateTime: string
   /**
-   * 数据源最近一次更新时间
+   * <p>数据源最近一次更新时间</p>
    */
   UpdateTime: string
   /**
-   * 数据源同步失败原因
+   * <p>数据源同步失败原因</p>
    */
   Message: string
   /**
-   * 数据源绑定的计算引擎信息
+   * <p>数据源绑定的计算引擎信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   DataEngines?: Array<DataEngineInfo>
   /**
-   * 创建人
+   * <p>创建人</p>
    */
   UserAlias?: string
   /**
-   * 网络配置列表
+   * <p>网络配置列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   NetworkConnectionSet?: Array<NetworkConnection>
   /**
-   * 连通性状态：0（未测试，默认）、1（正常）、2（失败）
+   * <p>连通性状态：0（未测试，默认）、1（正常）、2（失败）</p>
    */
   ConnectivityState?: number
   /**
-   * 连通性测试提示信息
+   * <p>连通性测试提示信息</p>
    */
   ConnectivityTips?: string
   /**
-   * 自定义参数
+   * <p>自定义参数</p>
    */
   CustomConfig?: Array<CustomConfig>
   /**
-   * 是否允许回退
+   * <p>是否允许回退</p>
    */
   AllowRollback?: boolean
+  /**
+   * <p>当前 Catalog 场景的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul>
+   */
+  CatalogTenantType?: number
+  /**
+   * <p>是否支持多租</p>
+   */
+  SupportTccMultiTenant?: boolean
 }
 
 /**

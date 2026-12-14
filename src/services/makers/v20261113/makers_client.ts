@@ -23,6 +23,7 @@ import {
   DeleteProjectRequest,
   RotateDatabaseCredentialResponse,
   DescribeDatabasesRequest,
+  ModifyEventSubscriptionsRequest,
   CloudFunctionProjectRequestCountItem,
   DescribeProjectDatabasesRequest,
   BindDatabaseResponse,
@@ -36,11 +37,14 @@ import {
   AgentMetricChart,
   UnbindDatabaseRequest,
   DescribeCosTempTokenResponse,
+  CreateEventSubscriptionsResponse,
   Project,
+  DescribeEventSubscriptionsRequest,
   DescribeTimingFunctionRequestCountDataResponse,
   DnsVerification,
+  EventSubscription,
   DeleteTokensRequest,
-  ModifyDatabaseBindingResponse,
+  CreateEnvironmentResponse,
   CreateZoneCustomDomainRequest,
   CreateDatabaseRequest,
   DescribeEnvironmentsRequest,
@@ -52,10 +56,12 @@ import {
   ProjectDeployment,
   CosCredentials,
   CloudFunctionMetricsSeries,
+  CustomDomainItem,
   DescribeDatabaseBindingsRequest,
   CloudFunctionProjectRequestCountScope,
   L7AnalysisDataItem,
   AgentMetricPoint,
+  DeleteEventSubscriptionsResponse,
   DescribeDatabaseQuotaRequest,
   CloudFunctionStatusCodePoint,
   DeleteProjectEnvsRequest,
@@ -79,7 +85,9 @@ import {
   DescribeCloudFunctionMetricsRequest,
   DatabaseTable,
   CloudFunctionMemDurationPoint,
+  ModifyEventSubscriptionsResponse,
   RevertDeploymentResponse,
+  CreateEnvironmentRequest,
   CreateTenantTokenResponse,
   DescribeDatabaseDetailRequest,
   DescribeCloudFunctionMetricsResponse,
@@ -88,7 +96,8 @@ import {
   DescribeDeploymentsRequest,
   Environment,
   AgentZoneProjectMetric,
-  CustomDomainItem,
+  ModifyEnvironmentRequest,
+  DeleteEnvironmentResponse,
   DescribeDatabaseObjectsResponse,
   CloudFunctionMaxAvgPoint,
   BlockProjectRequest,
@@ -99,11 +108,12 @@ import {
   DescribeEnvironmentsResponse,
   NsVerification,
   DescribeBlobStatsResponse,
+  ModifyDatabaseBindingResponse,
   DeleteProjectCustomDomainsResponse,
   CreateDeploymentResponse,
   CreateDeploymentRequest,
   DeleteDatabaseRequest,
-  Database,
+  DeleteEnvironmentRequest,
   EnvironmentEnvVar,
   CreateZoneCustomDomainResponse,
   ModifyZoneCustomDomainEnvRequest,
@@ -112,6 +122,7 @@ import {
   ExecuteDatabaseStatementResponse,
   CloudFunctionErrorRatePoint,
   CancelDeploymentResponse,
+  DeleteEventSubscriptionsRequest,
   DescribeDatabasesResponse,
   RotateDatabaseCredentialRequest,
   ForceRedirectConfig,
@@ -128,7 +139,8 @@ import {
   DescribeProjectsRequest,
   GroupedTypeValueItem,
   DescribeProjectsResponse,
-  DeleteTokensResponse,
+  CreateEventSubscriptionsRequest,
+  Database,
   ModifyProjectResponse,
   Deployment,
   AnalysisFilter,
@@ -145,15 +157,19 @@ import {
   RevealDatabaseCredentialResponse,
   DescribeTimingFunctionRequestCountDataRequest,
   DescribeDeploymentsResponse,
+  EnvironmentVariableInput,
   DescribeZoneCustomDomainsRequest,
   DescribeProjectEnvsRequest,
   DescribeAgentMetricsByZoneResponse,
   DescribeDatabaseDetailResponse,
+  DescribeEventSubscriptionsResponse,
   DescribeTimingL7StatusCategoryDataRequest,
+  ModifyEnvironmentResponse,
   UnbindDatabaseResponse,
   DescribeCloudFunctionProjectRequestCountResponse,
   EnvVar,
   DeploymentFilter,
+  DeleteTokensResponse,
 } from "./makers_models"
 
 /**
@@ -206,13 +222,23 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查询项目在站点下的自定义域名和预设域名。
+   * 查询项目的部署记录。
    */
-  async DescribeZoneCustomDomains(
-    req: DescribeZoneCustomDomainsRequest,
-    cb?: (error: string, rep: DescribeZoneCustomDomainsResponse) => void
-  ): Promise<DescribeZoneCustomDomainsResponse> {
-    return this.request("DescribeZoneCustomDomains", req, cb)
+  async DescribeDeployments(
+    req: DescribeDeploymentsRequest,
+    cb?: (error: string, rep: DescribeDeploymentsResponse) => void
+  ): Promise<DescribeDeploymentsResponse> {
+    return this.request("DescribeDeployments", req, cb)
+  }
+
+  /**
+   * 分页查询站点下的事件订阅，支持按项目、事件类型、通知方式和启用状态筛选，按订阅 ID 升序返回。
+   */
+  async DescribeEventSubscriptions(
+    req: DescribeEventSubscriptionsRequest,
+    cb?: (error: string, rep: DescribeEventSubscriptionsResponse) => void
+  ): Promise<DescribeEventSubscriptionsResponse> {
+    return this.request("DescribeEventSubscriptions", req, cb)
   }
 
   /**
@@ -296,6 +322,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 修改项目环境的名称、关联分支、自动部署开关或环境专属环境变量，通过 ProjectId + Slug 定位环境，Slug 不可修改。内置环境（Production、Preview）不允许修改名称；Production 始终自动部署，AutoDeploy 对其不生效。传入 EnvVars 时全量替换该环境下可见的环境变量。
+   */
+  async ModifyEnvironment(
+    req: ModifyEnvironmentRequest,
+    cb?: (error: string, rep: ModifyEnvironmentResponse) => void
+  ): Promise<ModifyEnvironmentResponse> {
+    return this.request("ModifyEnvironment", req, cb)
+  }
+
+  /**
    * 取消 Pending 或 Process 状态的部署。
    */
   async CancelDeployment(
@@ -306,13 +342,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 返回构建日志的访问地址。
+   * 查询指定时间范围内站点下各项目的云函数或 Agent 请求总数，按请求数倒序返回最多 1000 个项目。
    */
-  async DescribeDeploymentLog(
-    req: DescribeDeploymentLogRequest,
-    cb?: (error: string, rep: DescribeDeploymentLogResponse) => void
-  ): Promise<DescribeDeploymentLogResponse> {
-    return this.request("DescribeDeploymentLog", req, cb)
+  async DescribeCloudFunctionProjectRequestCount(
+    req: DescribeCloudFunctionProjectRequestCountRequest,
+    cb?: (error: string, rep: DescribeCloudFunctionProjectRequestCountResponse) => void
+  ): Promise<DescribeCloudFunctionProjectRequestCountResponse> {
+    return this.request("DescribeCloudFunctionProjectRequestCount", req, cb)
   }
 
   /**
@@ -366,6 +402,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 在站点下创建事件订阅，项目部署、项目变更、域名变更等事件发生时按通知方式推送。每个站点每种通知方式只能创建一个订阅。Webhook 方式需提供推送地址，推送时通过 WebhookToken 供接收方校验来源，未指定时自动生成。
+   */
+  async CreateEventSubscriptions(
+    req: CreateEventSubscriptionsRequest,
+    cb?: (error: string, rep: CreateEventSubscriptionsResponse) => void
+  ): Promise<CreateEventSubscriptionsResponse> {
+    return this.request("CreateEventSubscriptions", req, cb)
+  }
+
+  /**
    * 查询云函数或 Agent 的调用次数、执行时长、内存占用、资源使用量、状态码分布、错误率与路径 Top 时序数据。
    */
   async DescribeCloudFunctionMetrics(
@@ -386,13 +432,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查询项目的部署记录。
+   * 返回构建日志的访问地址。
    */
-  async DescribeDeployments(
-    req: DescribeDeploymentsRequest,
-    cb?: (error: string, rep: DescribeDeploymentsResponse) => void
-  ): Promise<DescribeDeploymentsResponse> {
-    return this.request("DescribeDeployments", req, cb)
+  async DescribeDeploymentLog(
+    req: DescribeDeploymentLogRequest,
+    cb?: (error: string, rep: DescribeDeploymentLogResponse) => void
+  ): Promise<DescribeDeploymentLogResponse> {
+    return this.request("DescribeDeploymentLog", req, cb)
   }
 
   /**
@@ -446,6 +492,26 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 查询项目在站点下的自定义域名和预设域名。
+   */
+  async DescribeZoneCustomDomains(
+    req: DescribeZoneCustomDomainsRequest,
+    cb?: (error: string, rep: DescribeZoneCustomDomainsResponse) => void
+  ): Promise<DescribeZoneCustomDomainsResponse> {
+    return this.request("DescribeZoneCustomDomains", req, cb)
+  }
+
+  /**
+   * 为项目创建自定义环境（Custom 类型）。可指定环境标识 Slug、关联 Git 分支、自动部署开关及环境专属环境变量。自定义环境数量受站点套餐限制，免费版不支持；分支规则不能与项目内其他环境重叠。
+   */
+  async CreateEnvironment(
+    req: CreateEnvironmentRequest,
+    cb?: (error: string, rep: CreateEnvironmentResponse) => void
+  ): Promise<CreateEnvironmentResponse> {
+    return this.request("CreateEnvironment", req, cb)
+  }
+
+  /**
    * 查询站点或项目下边缘函数总请求数、执行成功数与执行异常数三条时序曲线。
    */
   async DescribeTimingFunctionRequestCountData(
@@ -456,13 +522,23 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查询指定时间范围内站点下各项目的云函数或 Agent 请求总数，按请求数倒序返回最多 1000 个项目。
+   * 修改站点下已有事件订阅的项目范围、事件类型、推送地址、鉴权 Token 或启用状态，通过 SubscriptionId 定位订阅，通知方式不可修改。未传入的字段保持不变，ProjectIds、EventTypes 传入即整体替换；至少需要传入一个可修改字段。
    */
-  async DescribeCloudFunctionProjectRequestCount(
-    req: DescribeCloudFunctionProjectRequestCountRequest,
-    cb?: (error: string, rep: DescribeCloudFunctionProjectRequestCountResponse) => void
-  ): Promise<DescribeCloudFunctionProjectRequestCountResponse> {
-    return this.request("DescribeCloudFunctionProjectRequestCount", req, cb)
+  async ModifyEventSubscriptions(
+    req: ModifyEventSubscriptionsRequest,
+    cb?: (error: string, rep: ModifyEventSubscriptionsResponse) => void
+  ): Promise<ModifyEventSubscriptionsResponse> {
+    return this.request("ModifyEventSubscriptions", req, cb)
+  }
+
+  /**
+   * 删除项目的自定义环境，内置环境（Production、Preview）不可删除。删除后该环境下的部署记录归入 Preview 环境；仅作用于该环境的环境变量被删除，多环境共享的变量仅移除该环境作用域。
+   */
+  async DeleteEnvironment(
+    req: DeleteEnvironmentRequest,
+    cb?: (error: string, rep: DeleteEnvironmentResponse) => void
+  ): Promise<DeleteEnvironmentResponse> {
+    return this.request("DeleteEnvironment", req, cb)
   }
 
   /**
@@ -483,6 +559,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: BlockProjectResponse) => void
   ): Promise<BlockProjectResponse> {
     return this.request("BlockProject", req, cb)
+  }
+
+  /**
+   * 批量删除站点下的事件订阅，单次最多 100 个，重复 ID 自动去重。任一订阅不存在或不属于该站点时整批不删除并返回错误。
+   */
+  async DeleteEventSubscriptions(
+    req: DeleteEventSubscriptionsRequest,
+    cb?: (error: string, rep: DeleteEventSubscriptionsResponse) => void
+  ): Promise<DeleteEventSubscriptionsResponse> {
+    return this.request("DeleteEventSubscriptions", req, cb)
   }
 
   /**

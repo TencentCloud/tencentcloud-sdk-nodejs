@@ -3311,6 +3311,40 @@ export interface DescribeAssetInfoRequest {
 }
 
 /**
+ * 主机基础信息，包括机器类型、IP、标签、主机唯一标识和地域
+ */
+export interface AIAgentMachineInfo {
+  /**
+   * <p>机器所属专区类型</p><p>枚举值：</p><ul><li>CVM：云服务器</li><li>BM：黑石</li><li>ECM：边缘计算</li><li>LH：轻量应用服务器</li><li>EKS-NATIVE：TKE原生节点</li><li>Other：混合云专区</li></ul>
+   */
+  MachineType?: string
+  /**
+   * <p>主机 agent 状态</p><p>枚举值：</p><ul><li>在线： ONLINE</li><li>离线： OFFLINE</li><li>未安装： UNINSTALL</li></ul>
+   */
+  AgentStatus?: string
+  /**
+   * <p>公网 IP</p>
+   */
+  WanIP?: string
+  /**
+   * <p>内网 IP</p>
+   */
+  PrivateIP?: string
+  /**
+   * <p>资产标签列表，包含标签 ID、键值、中英文名称和颜色</p>
+   */
+  TagItems?: Array<MiniTagItem>
+  /**
+   * <p>云主机唯一标识</p>
+   */
+  Quuid?: string
+  /**
+   * <p>地域数字 ID</p>
+   */
+  RegionId?: number
+}
+
+/**
  * 弱口令风险高级配置
  */
 export interface TaskCenterWeakPwdRiskInputParam {
@@ -5143,6 +5177,24 @@ export interface DescribeAIScheduleStatsResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 主机上的单个 AI Agent 信息
+ */
+export interface AIAgentAgentInfo {
+  /**
+   * <p>AI Agent 名称，如 OpenClaw、ClaudeCode、Hermes</p>
+   */
+  AgentName?: string
+  /**
+   * <p>AI Agent 使用的模型列表</p>
+   */
+  AgentModel?: Array<string>
+  /**
+   * <p>该 Agent 的发现时间（首次识别时间）</p>
+   */
+  IdentityTimeFirst?: string
 }
 
 /**
@@ -7849,6 +7901,20 @@ export interface ModifyCosMarkInfoRequest {
 }
 
 /**
+ * DescribeAIAgentHostList请求参数结构体
+ */
+export interface DescribeAIAgentHostListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选器</p>
+   */
+  Filter?: Filter
+}
+
+/**
  * DescribeAIAnalysisSMTP返回参数结构体
  */
 export interface DescribeAIAnalysisSMTPResponse {
@@ -8516,6 +8582,28 @@ export interface ModifyDspmPersonalIdentifyResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 主机列表中单台主机的沙箱模块统计
+ */
+export interface SandboxHostStat {
+  /**
+   * <p>沙箱模块名</p><p>枚举值：</p><ul><li>ACL：访问控制</li><li>DLP：数据防泄漏</li><li>LLM_AUDIT：LLM 审计</li></ul>
+   */
+  Name?: string
+  /**
+   * <p>该模块规则在本主机的生效状态</p><p>枚举值：</p><ul><li>ON：有已开启规则覆盖该主机</li><li>OFF：无已开启规则覆盖该主机</li></ul>
+   */
+  Status?: string
+  /**
+   * <p>覆盖该主机的主机规则数（未删除，含已关闭）</p>
+   */
+  RuleCount?: number
+  /**
+   * <p>该主机的未处理告警数</p>
+   */
+  AlertCount?: number
 }
 
 /**
@@ -14764,6 +14852,24 @@ export interface DescribeCWPTaskDurationResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 技能扫描统计（租户维度）
+ */
+export interface SkillScanStat {
+  /**
+   * <p>技能扫描未处理告警数</p>
+   */
+  AlertCount?: number
+  /**
+   * <p>今日新增告警数，按告警首次产生时间统计</p>
+   */
+  AlertNewCount?: number
+  /**
+   * <p>AI Agent 主机总数</p>
+   */
+  AssetCount?: number
 }
 
 /**
@@ -23451,6 +23557,20 @@ export interface DescribeAlertListResponse {
 }
 
 /**
+ * AI Agent 资产统计项（按主机资产 AgentName 分组）
+ */
+export interface AIAgentStat {
+  /**
+   * <p>AI Agent 名称</p>
+   */
+  Name?: string
+  /**
+   * <p>该 AgentName 下的主机资产数</p>
+   */
+  Count?: number
+}
+
+/**
  * UpdateAlertStatusList请求参数结构体
  */
 export interface UpdateAlertStatusListRequest {
@@ -24486,25 +24606,17 @@ export interface DescribeAssetDetailResponse {
 }
 
 /**
- * DescribeTaskLogURL请求参数结构体
+ * 云资源配置检测检查类型统计
  */
-export interface DescribeTaskLogURLRequest {
+export interface ComplianceCheckTypeItem {
   /**
-   * 0: 预览， 1: 下载
+   * <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
    */
-  Type: number
+  CheckType?: string
   /**
-   * 集团账号的成员id
+   * <p>关联检查项数量</p>
    */
-  MemberId?: Array<string>
-  /**
-   * 任务报告Id 列表
-   */
-  ReportItemKeyList?: Array<ReportItemKey>
-  /**
-   * 报告中任务id列表
-   */
-  ReportTaskIdList?: Array<ReportTaskIdList>
+  Count?: number
 }
 
 /**
@@ -26172,6 +26284,40 @@ export interface OperateRiskResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 概览页沙箱模块统计（资产口径仅主机）
+ */
+export interface SandboxStat {
+  /**
+   * <p>沙箱模块名</p><p>枚举值：</p><ul><li>ACL：访问控制</li><li>DLP：数据防泄漏</li><li>LLM_AUDIT：LLM 审计</li></ul>
+   */
+  Name?: string
+  /**
+   * <p>已开启规则数</p>
+   */
+  RuleEnabledCount?: number
+  /**
+   * <p>规则总数，即未删除的自定义规则数</p>
+   */
+  RuleCount?: number
+  /**
+   * <p>已生效资产数，即至少被该模块一条已开启的主机规则覆盖的主机数</p>
+   */
+  AssetEnabledCount?: number
+  /**
+   * <p>资产总数，即 AI Agent 主机数</p>
+   */
+  AssetCount?: number
+  /**
+   * <p>未处理告警数</p>
+   */
+  AlertCount?: number
+  /**
+   * <p>今日新增告警数，按告警首次产生时间统计</p>
+   */
+  AlertNewCount?: number
 }
 
 /**
@@ -28161,6 +28307,32 @@ export interface DescribeDspmAccessTopologySummaryRequest {
    * <p>集团账号的成员id</p>
    */
   MemberId?: Array<string>
+}
+
+/**
+ * DescribeAIAgentOverview返回参数结构体
+ */
+export interface DescribeAIAgentOverviewResponse {
+  /**
+   * <p>AI Agent 资产统计列表（按主机资产 AgentName 分组）</p>
+   */
+  AIAgentStat?: Array<AIAgentStat>
+  /**
+   * <p>沙箱模块统计列表（ACL/DLP/LLM_AUDIT），含规则开启数、主机生效覆盖、未处理告警与今日新增告警</p>
+   */
+  SandboxStat?: Array<SandboxStat>
+  /**
+   * <p>技能扫描统计</p>
+   */
+  SkillScanStat?: SkillScanStat
+  /**
+   * <p>资产凭据统计（按凭据指纹去重的凭据组数）</p>
+   */
+  CredStat?: CredStat
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -31826,6 +31998,60 @@ export interface AttackStageCount {
    * <p>策略数量</p>
    */
   Count?: number
+}
+
+/**
+ * AI Agent 主机信息
+ */
+export interface AIAgentHost {
+  /**
+   * <p>主机 UUID</p>
+   */
+  UUID?: string
+  /**
+   * <p>实例 ID</p>
+   */
+  InstanceID?: string
+  /**
+   * <p>实例名称</p>
+   */
+  InstanceName?: string
+  /**
+   * <p>该主机上的 AI Agent 列表</p>
+   */
+  AgentList?: Array<AIAgentAgentInfo>
+  /**
+   * <p>主机元数据风险列表，主机上任一 Agent 命中即计入</p><p>枚举值：</p><ul><li>AK_TMP：元数据可获取临时密钥</li><li>USER_DATA：元数据可获取用户数据</li></ul>
+   */
+  MetadataRiskList?: Array<string>
+  /**
+   * <p>首次识别时间</p>
+   */
+  IdentityTimeFirst?: string
+  /**
+   * <p>最近识别时间</p>
+   */
+  IdentityTimeLast?: string
+  /**
+   * <p>资产识别方式</p><p>枚举值：</p><ul><li>ASSET：资产识别</li><li>NETWORK：网络识别</li></ul>
+   */
+  IdentityMethod?: string
+  /**
+   * <p>该主机的沙箱信息：流量/命令沙箱插件状态与各模块统计</p>
+   */
+  SandboxStat?: AIAgentHostSandbox
+  /**
+   * <p>该主机的技能扫描统计</p>
+   */
+  SkillStat?: SkillHostStat
+  /**
+   * <p>主机付费版本</p><p>枚举值：</p><ul><li>空（付费版本不可知：云主机信息缺失）</li><li>BASIC：基础版</li><li>PRO：专业版</li><li>ULTIMATE：旗舰版</li><li>CHEAP_PRO：普惠版</li></ul>
+   */
+  PayStatus?: string
+  /**
+   * <p>主机基础信息，包括机器类型、IP、标签、主机唯一标识和地域</p>
+   */
+  MachineInfo?: AIAgentMachineInfo
 }
 
 /**
@@ -35745,17 +35971,25 @@ export interface ImageScanRegistryFilter {
 }
 
 /**
- * 云资源配置检测检查类型统计
+ * DescribeTaskLogURL请求参数结构体
  */
-export interface ComplianceCheckTypeItem {
+export interface DescribeTaskLogURLRequest {
   /**
-   * <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
+   * 0: 预览， 1: 下载
    */
-  CheckType?: string
+  Type: number
   /**
-   * <p>关联检查项数量</p>
+   * 集团账号的成员id
    */
-  Count?: number
+  MemberId?: Array<string>
+  /**
+   * 任务报告Id 列表
+   */
+  ReportItemKeyList?: Array<ReportItemKey>
+  /**
+   * 报告中任务id列表
+   */
+  ReportTaskIdList?: Array<ReportTaskIdList>
 }
 
 /**
@@ -38244,6 +38478,16 @@ export interface ModifyExposureAutoTagRuleStatusRequest {
    * <p>集团账号的成员id</p>
    */
   MemberId?: Array<string>
+}
+
+/**
+ * 主机列表中单台主机的技能扫描统计
+ */
+export interface SkillHostStat {
+  /**
+   * <p>该主机的技能扫描未处理告警数</p>
+   */
+  AlertCount?: number
 }
 
 /**
@@ -41926,6 +42170,20 @@ export interface StopPreventUninstallResponse {
 }
 
 /**
+ * 资产凭据统计（按凭据指纹去重的凭据组数）
+ */
+export interface CredStat {
+  /**
+   * <p>未托管的凭据组数（按凭据指纹去重）</p>
+   */
+  LocalCount?: number
+  /**
+   * <p>已托管的凭据组数（按凭据指纹去重）</p>
+   */
+  EscrowCount?: number
+}
+
+/**
  * ModifyDspmIdentifyLevelGroup请求参数结构体
  */
 export interface ModifyDspmIdentifyLevelGroupRequest {
@@ -42640,6 +42898,40 @@ export interface DescribeRiskBucketListResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 主机沙箱信息：插件状态为主机级，ModuleStat 为各沙箱模块统计
+ */
+export interface AIAgentHostSandbox {
+  /**
+   * <p>流量沙箱插件安装状态</p><p>枚举值：</p><ul><li>UNINSTALL：未安装</li><li>INSTALLING：安装中</li><li>INSTALLED：已安装</li><li>INSTALL_FAIL：安装失败</li></ul>
+   */
+  TrafficPluginInstallStatus?: string
+  /**
+   * <p>流量沙箱插件最近活跃时间</p>
+   */
+  TrafficPluginActivityTime?: string
+  /**
+   * <p>流量沙箱插件细分状态，安装失败时给出具体原因</p><p>枚举值：</p><ul><li>SUCCESS：成功</li><li>NOT_SUPPORT：cgroup/netns/内核不支持</li><li>CONTAINER_NOT_FOUND：容器未找到</li><li>REQUIRE_RESTART：需重启目标进程</li><li>CA_FAILED：CA 证书安装失败</li><li>EBPF_FAILED：eBPF 挂载失败</li><li>IPTABLE_FAILED：iptables 规则安装失败</li><li>REDIRECT_FAILED：重定向器失效</li></ul>
+   */
+  TrafficPluginStatus?: string
+  /**
+   * <p>流量沙箱插件状态文案（由细分状态按请求语言生成）</p>
+   */
+  TrafficPluginMessage?: string
+  /**
+   * <p>命令沙箱插件安装状态</p><p>枚举值：</p><ul><li>UNINSTALL：未安装</li><li>INSTALLING：安装中</li><li>INSTALLED：已安装</li><li>INSTALL_FAIL：安装失败</li></ul>
+   */
+  CommandPluginInstallStatus?: string
+  /**
+   * <p>流量沙箱自动 hook 开关，true：开启，false：关闭</p>
+   */
+  AutoHookEnable?: boolean
+  /**
+   * <p>各沙箱模块统计（ACL/DLP/LLM_AUDIT）</p>
+   */
+  ModuleStat?: Array<SandboxHostStat>
 }
 
 /**
@@ -43989,6 +44281,24 @@ export interface DescribeNetAttackSettingResponse {
 }
 
 /**
+ * DescribeAIAgentHostList返回参数结构体
+ */
+export interface DescribeAIAgentHostListResponse {
+  /**
+   * <p>AI Agent 主机列表</p>
+   */
+  HostList?: Array<AIAgentHost>
+  /**
+   * <p>主机总数</p>
+   */
+  TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeCosIpInvokeRecordFile请求参数结构体
  */
 export interface DescribeCosIpInvokeRecordFileRequest {
@@ -44441,6 +44751,16 @@ export interface DeleteAssetTagRequest {
    * 标签ID
    */
   TagID: number
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+}
+
+/**
+ * DescribeAIAgentOverview请求参数结构体
+ */
+export interface DescribeAIAgentOverviewRequest {
   /**
    * <p>集团账号的成员id</p>
    */

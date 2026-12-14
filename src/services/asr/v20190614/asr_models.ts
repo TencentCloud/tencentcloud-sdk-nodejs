@@ -251,6 +251,14 @@ export interface TaskStatus {
    * <p>说话人上下文 ID</p>
    */
   SpeakerContextId?: string
+  /**
+   * <p>本音频的语种（仅用于 16k_auto_lang）</p>
+   */
+  LangType?: string
+  /**
+   * <p>本音频识别使用的引擎名（仅用于 16k_auto_lang）</p>
+   */
+  EngineModelType?: string
 }
 
 /**
