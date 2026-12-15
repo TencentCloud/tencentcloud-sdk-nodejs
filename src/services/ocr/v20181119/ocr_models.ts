@@ -8187,7 +8187,7 @@ export interface RecognizeGeneralCardWarnResponse {
    */
   Watermark?: GeneralCardWarnInfo
   /**
-   * <p>是否电子证照（目前仅支持电子身份证、电子营业执照识别</p>
+   * <p>是否电子证照（目前仅支持电子身份证、电子营业执照识别、电子行驶证、电子驾驶证）</p>
    */
   Electron?: GeneralCardWarnInfo
   /**

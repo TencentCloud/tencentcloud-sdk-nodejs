@@ -18,6 +18,16 @@ const client = new tencentcloud.dbbrain.v20210527.Client({
 })
 describe("dbbrain.v20210527.test.js", function () {
 
+it("dbbrain.v20210527.DescribeProcessListV2", async function () {
+    try {
+       const data = await client.DescribeProcessListV2({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("dbbrain.v20210527.DescribeMySqlProcessList", async function () {
     try {
        const data = await client.DescribeMySqlProcessList({})

@@ -681,6 +681,32 @@ export interface MetricMapByIndexId {
 }
 
 /**
+ * UpdateServerlessDi请求参数结构体
+ */
+export interface UpdateServerlessDiRequest {
+  /**
+   * 数据接入id
+   */
+  DiId: string
+  /**
+   * 变更cvm数据源配置
+   */
+  DiSourceCvm?: DiSourceCvm
+  /**
+   * 变更tke数据源配置
+   */
+  DiSourceTke?: DiSourceTke
+  /**
+   * 目的端serverless
+   */
+  DiSinkServerless?: DiSinkServerless
+  /**
+   * 目的端serverless索引id
+   */
+  ServerlessId?: string
+}
+
+/**
  * UpdateInstancePublicAccess返回参数结构体
  */
 export interface UpdateInstancePublicAccessResponse {
@@ -2532,6 +2558,16 @@ export interface DescribeForceMergeTaskRequest {
 }
 
 /**
+ * UpdateServerlessDi返回参数结构体
+ */
+export interface UpdateServerlessDiResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * QueryIpTraceLog返回参数结构体
  */
 export interface QueryIpTraceLogResponse {
@@ -3450,6 +3486,16 @@ export interface DescribeClusterDiskRangeRequest {
    * 实例名称
    */
   InstanceId: string
+}
+
+/**
+ * 数据接入serverless目的端
+ */
+export interface DiSinkServerless {
+  /**
+   * serverless实例ID
+   */
+  ServerlessId: string
 }
 
 /**
@@ -7738,43 +7784,43 @@ export interface CreateAutoBackUpStrategyResponse {
  */
 export interface DiSourceTke {
   /**
-   * 数据源所属vpc id，创建后不允许修改
+   * <p>数据源所属vpc id，创建后不允许修改</p>
    */
   VpcId?: string
   /**
-   * tke实例id，创建后不允许修改
+   * <p>tke实例id，创建后不允许修改</p>
    */
   TkeId?: string
   /**
-   * tke包含的命名空间
+   * <p>tke包含的命名空间</p>
    */
   IncludeNamespaces?: Array<string>
   /**
-   * tke不包含的命名空间
+   * <p>tke不包含的命名空间</p>
    */
   ExcludeNamespaces?: Array<string>
   /**
-   * tke容器名称
+   * <p>tke容器名称</p>
    */
   ContainerName?: string
   /**
-   * tke日志内容过滤
+   * <p>tke日志内容过滤</p>
    */
   LogFilters?: string
   /**
-   * tke beats配置项
+   * <p>tke beats配置项</p>
    */
   ConfigContent?: string
   /**
-   * tke pod标签
+   * <p>tke pod标签</p>
    */
   PodLabel?: Array<DiSourceTkePodLabel>
   /**
-   * /
+   * <p>/</p>
    */
   InputType?: string
   /**
-   * tke 日志采集路径
+   * <p>tke 日志采集路径</p>
    */
   InputPath?: string
 }
@@ -7947,15 +7993,15 @@ export interface DescribeInstancePluginListResponse {
  */
 export interface DiSourceCvm {
   /**
-   * 数据源所属vpc id，创建后不允许修改
+   * <p>数据源所属vpc id，创建后不允许修改</p>
    */
   VpcId?: string
   /**
-   * cvm列表
+   * <p>cvm列表</p>
    */
   CvmIds?: Array<string>
   /**
-   * 采集路径列表，支持通配符
+   * <p>采集路径列表，支持通配符</p>
    */
   LogPaths?: Array<string>
 }

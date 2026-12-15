@@ -3195,7 +3195,7 @@ export interface DeleteCustomRuleRequest {
    */
   Domain: string
   /**
-   * 删除的规则ID
+   * 删除的规则ID，可通过查询自定义规则列表接口（DescribeCustomRuleList）获取或在控制台查看
 说明：支持批量删除，多个规则ID用英文逗号分隔
 与DomainRuleIdList二选一，优先使用DomainRuleIdList
    */
@@ -4772,7 +4772,7 @@ export interface ModifyIpAccessControlRequest {
    */
   Edition?: string
   /**
-   * 是否为批量防护IP黑白名单，当为批量防护IP黑白名单时，取值为batch，否则为空
+   * 数据来源，batch表示批量防护IP黑白名单，custom或空表示单域名自定义IP黑白名单
    */
   SourceType?: string
   /**
@@ -5673,112 +5673,105 @@ export interface BatchOperateUserSignatureRulesResponse {
  */
 export interface TopicInfo {
   /**
-   * 日志集ID
+   * <p>日志集ID</p>
    */
   LogsetId?: string
   /**
-   * 主题ID
+   * <p>主题ID</p>
    */
   TopicId?: string
   /**
-   * 主题名称
+   * <p>主题名称</p>
    */
   TopicName?: string
   /**
-   * 主题分区个数
+   * <p>主题分区个数</p>
    */
   PartitionCount?: number
   /**
-   * 主题是否开启索引（主题类型需为日志主题）
+   * <p>主题是否开启索引（主题类型需为日志主题）</p>
    */
   Index?: boolean
   /**
-   * 云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE
+   * <p>云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AssumerName?: string
   /**
-   * 创建时间
+   * <p>创建时间</p>
    */
   CreateTime?: string
   /**
-   * 主题是否开启采集，true：开启采集；false：关闭采集。
-创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。
-控制台目前不支持修改此参数。
+   * <p>主题是否开启采集，true：开启采集；false：关闭采集。<br>创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。<br>控制台目前不支持修改此参数。</p>
    */
   Status?: boolean
   /**
-   * 主题绑定的标签信息
+   * <p>主题绑定的标签信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Tags?: Array<Tag>
   /**
-   * 该主题是否开启自动分裂
+   * <p>该主题是否开启自动分裂</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AutoSplit?: boolean
   /**
-   * 若开启自动分裂的话，该主题能够允许的最大分区数
+   * <p>若开启自动分裂的话，该主题能够允许的最大分区数</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   MaxSplitPartitions?: number
   /**
-   * 主题的存储类型
+   * <p>主题的存储类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   StorageType?: string
   /**
-   * 生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存
+   * <p>生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Period?: number
   /**
-   * 云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。
+   * <p>云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   SubAssumerName?: string
   /**
-   * 主题描述
+   * <p>主题描述</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Describes?: string
   /**
-   * 开启日志沉降，标准存储的生命周期， hotPeriod < Period。
-标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）
-HotPeriod=0为没有开启日志沉降。
+   * <p>开启日志沉降，标准存储的生命周期， hotPeriod &lt; Period。<br>标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）<br>HotPeriod=0为没有开启日志沉降。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   HotPeriod?: number
   /**
-   * 主题类型。
-- 0: 日志主题 
-- 1: 指标主题
+   * <p>主题类型。</p><ul><li>0: 日志主题 </li><li>1: 指标主题</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   BizType?: number
   /**
-   * 免鉴权开关。 false：关闭； true：开启。
-开启后将支持指定操作匿名访问该日志主题。详情请参见[日志主题](https://cloud.tencent.com/document/product/614/41035)。
+   * <p>免鉴权开关。 false：关闭； true：开启。<br>开启后将支持指定操作匿名访问该日志主题。详情请参见<a href="https://cloud.tencent.com/document/product/614/41035">日志主题</a>。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   IsWebTracking?: boolean
   /**
-   * 日志主题扩展信息
+   * <p>日志主题扩展信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Extends?: TopicExtendInfo
   /**
-   * 异步迁移任务ID
+   * <p>异步迁移任务ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TopicAsyncTaskID?: string
   /**
-   * 异步迁移状态
+   * <p>异步迁移状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   MigrationStatus?: number
   /**
-   * 异步迁移完成后，预计生效日期
+   * <p>异步迁移完成后，预计生效日期</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   EffectiveDate?: string
@@ -6075,7 +6068,7 @@ export interface TopicExtendInfo {
  */
 export interface ModifyAttackWhiteRuleResponse {
   /**
-   * 规则总数
+   * 被修改的规则ID
    */
   RuleId?: number
   /**
@@ -6643,7 +6636,7 @@ export interface DescribeAreaBanSupportAreasResponse {
  */
 export interface DescribeBatchCustomRuleListResponse {
   /**
-   * 操作成功
+   * 批量自定义规则列表数据
    */
   Data?: BatchCustomRuleListData
   /**
@@ -6699,11 +6692,11 @@ export interface LLMTokenTrendItem {
  */
 export interface AnonymousInfo {
   /**
-   * 操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志)
+   * <p>操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志)</p>
    */
   Operations?: Array<string>
   /**
-   * 条件列表
+   * <p>条件列表</p>
    */
   Conditions?: Array<ConditionInfo>
 }
@@ -10125,7 +10118,7 @@ export interface DeleteSessionRequest {
    */
   Domain: string
   /**
-   * clb-waf 或者 sprta-waf
+   * clb-waf 或者 sparta-waf
    */
   Edition?: string
   /**
@@ -11638,7 +11631,7 @@ export interface IpAccessControlItem {
    */
   ValidStatus?: number
   /**
-   * 55000001
+   * 黑白名单规则ID
    */
   RuleId?: number
   /**
@@ -12022,7 +12015,7 @@ export interface FreshAntiFakeUrlRequest {
    */
   Domain: string
   /**
-   * Id
+   * 防篡改配置记录 ID，可通过查询防篡改规则列表接口（DescribeAntiFakeRules）获取或在控制台查看
    */
   Id: number
 }
@@ -12096,7 +12089,7 @@ export interface GetAttackTotalCountRequest {
  */
 export interface DeleteDomainWhiteRulesResponse {
   /**
-   * 出参
+   * 删除结果信息，正常情况下为null
    */
   Data?: string
   /**
@@ -13741,7 +13734,7 @@ export interface DeleteIpAccessControlV2Request {
    */
   DeleteAll?: boolean
   /**
-   * 数据来源，'batch'表示批量黑白名单规则，空/不传表示单域名黑白名单规则
+   * 数据来源，'batch'表示批量黑白名单规则，'custom'或空/不传表示单域名黑白名单规则
    */
   SourceType?: string
   /**
@@ -14713,7 +14706,7 @@ export interface DescribeHistogramRequest {
  */
 export interface DeleteCCRuleResponse {
   /**
-   * 一般为null
+   * 删除结果信息，正常情况下为null
    */
   Data?: string
   /**
@@ -14861,15 +14854,15 @@ export interface UpsertCCRuleRequest {
    */
   Source?: string
   /**
-   * forever
+   * 定时任务类型：forever（永久生效）、TimedJob（定时执行）、CronJob（周期执行）
    */
   JobType?: string
   /**
-   * 无
+   * 定时或周期任务时间配置
    */
   JobDateTime?: JobDateTime
   /**
-   * 0
+   * 规则过期时间（秒级Unix时间戳），0表示永不过期
    */
   ExpireTime?: number
   /**
@@ -15047,7 +15040,7 @@ export interface UpsertCCAutoStatusRequest {
    */
   Value: number
   /**
-   * 版本：clb-waf, spart-waf
+   * 版本：clb-waf, sparta-waf
    */
   Edition?: string
 }
@@ -17522,19 +17515,19 @@ export interface InOutputBotUCBRule {
  */
 export interface AttackLogInfo {
   /**
-   * 攻击日志的详情内容
+   * <p>攻击日志的详情内容</p>
    */
   Content?: string
   /**
-   * CLS返回内容
+   * <p>日志文件名称</p>
    */
   FileName?: string
   /**
-   * CLS返回内容
+   * <p>日志来源</p>
    */
   Source?: string
   /**
-   * CLS返回内容
+   * <p>日志时间</p>
    */
   TimeStamp?: string
 }
@@ -17985,7 +17978,7 @@ export interface ModifyAntiFakeUrlStatusRequest {
    */
   Domain: string
   /**
-   * 防篡改规则状态，0表示关闭，1表示开启
+   * 防篡改规则状态，0或2表示关闭，1或3表示开启
    */
   Status: number
   /**
@@ -18750,7 +18743,7 @@ export interface ModifyLLMContentRuleRequest {
  */
 export interface DeleteBatchIpAccessControlRequest {
   /**
-   * 规则ID列表，支持批量删除
+   * 规则ID列表，支持批量删除，可通过查询批量IP黑白名单接口（DescribeBatchIpAccessControl）获取或在控制台查看
    */
   Ids?: Array<number | bigint>
 }

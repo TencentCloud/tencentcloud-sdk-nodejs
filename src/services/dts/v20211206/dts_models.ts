@@ -1201,6 +1201,20 @@ export interface DescribeModifyCheckSyncJobResultResponse {
 }
 
 /**
+ * 一致性校验任务额外参数
+ */
+export interface CompareKeyValuePairOpt {
+  /**
+   * 选项key
+   */
+  Key?: string
+  /**
+   * 选项value
+   */
+  Value?: string
+}
+
+/**
  * StartModifySyncJob返回参数结构体
  */
 export interface StartModifySyncJobResponse {
@@ -1829,18 +1843,22 @@ export interface ResetSubscribeResponse {
  */
 export interface CompareObject {
   /**
-   * 对象模式 整实例-all,部分对象-partial
+   * <p>对象模式 整实例-all,部分对象-partial</p>
    */
   ObjectMode: string
   /**
-   * 对象列表
+   * <p>对象列表</p>
    */
   ObjectItems?: Array<CompareObjectItem>
   /**
-   * 高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)
+   * <p>高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AdvancedObjects?: Array<string>
+  /**
+   * <p>透传额外参数，支持redis链路在一致性校验时可设置迁移过滤规则的子集。透传示例：<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixCollect&quot;,    //需要校验的key前缀，集合元素必须小于等于配置迁移任务中PrefixCollect元素，若不传默认为PrefixCollect<br>    &quot;Value&quot;: &quot;["prefix-1","prefix-2"]&quot;    //key前缀值，值为array字符串<br>},<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixFilter&quot;,    //校验时需要过滤的key前缀，集合元素必须大于等于配置迁移任务中PrefixFilter元素，若不传默认为PrefixFilter<br>    &quot;Value&quot;: &quot;["prefix-1","prefix-2","prefix-3","prefix-4"]&quot;    //key前缀值，值为array字符串<br>}</p>
+   */
+  ExtraAttr?: Array<CompareKeyValuePairOpt>
 }
 
 /**

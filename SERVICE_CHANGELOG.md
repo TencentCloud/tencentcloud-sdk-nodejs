@@ -1,4 +1,4 @@
-# Release 4.1.364
+# Release 4.1.365
 
 ## 腾讯云智能体开发平台(adp) 版本：2026-05-20
 
@@ -271,6 +271,30 @@
 
 
 ## Agent 沙箱服务(ags) 版本：2025-09-20
+
+### 第 47 次发布
+
+发布时间：2026-12-16 01:05:09
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增数据结构：
+
+* [LivenessProbeConfiguration](https://cloud.tencent.com/document/api/1814/124823#LivenessProbeConfiguration)
+* [RestartConfiguration](https://cloud.tencent.com/document/api/1814/124823#RestartConfiguration)
+
+修改数据结构：
+
+* [CustomConfiguration](https://cloud.tencent.com/document/api/1814/124823#CustomConfiguration)
+
+	* 新增成员：LivenessProbe, RestartPolicy, RestartConfig
+
+* [CustomConfigurationDetail](https://cloud.tencent.com/document/api/1814/124823#CustomConfigurationDetail)
+
+	* 新增成员：LivenessProbe, RestartPolicy, RestartConfig
+
 
 ### 第 46 次发布
 
@@ -780,6 +804,25 @@
 
 
 
+## 访问管理(cam) 版本：2019-01-16
+
+### 第 74 次发布
+
+发布时间：2026-12-16 01:15:19
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateMessageReceiver](https://cloud.tencent.com/document/api/598/96136)
+
+	* <font color="#dd0000">**修改入参**：</font>CountryCode, PhoneNumber
+
+
+
+
 ## 验证码(captcha) 版本：2019-07-22
 
 ### 第 21 次发布
@@ -860,6 +903,26 @@
 
 
 ## 云数据库 MySQL(cdb) 版本：2017-03-20
+
+### 第 240 次发布
+
+发布时间：2026-12-16 01:18:21
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [LockAccount](https://cloud.tencent.com/document/api/236/142361)
+* [UnlockAccount](https://cloud.tencent.com/document/api/236/142360)
+
+修改数据结构：
+
+* [AccountInfo](https://cloud.tencent.com/document/api/236/15878#AccountInfo)
+
+	* 新增成员：AccountLockStatus
+
 
 ### 第 239 次发布
 
@@ -1403,6 +1466,21 @@
 
 
 ## 日志服务(cls) 版本：2020-10-16
+
+### 第 191 次发布
+
+发布时间：2026-12-16 01:30:08
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [TopicInfo](https://cloud.tencent.com/document/api/614/56471#TopicInfo)
+
+	* 新增成员：EnableClsAuditLog
+
 
 ### 第 190 次发布
 
@@ -2112,6 +2190,21 @@
 
 ## 大数据智能体工作台DataBuddy(databuddy) 版本：2026-07-15
 
+### 第 28 次发布
+
+发布时间：2026-12-16 01:52:07
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [GetAnalysisSpaceRsp](https://cloud.tencent.com/document/api/1835/138006#GetAnalysisSpaceRsp)
+
+	* 新增成员：Health, PrepareStatus, PrepareError, ReportStyle
+
+
 ### 第 27 次发布
 
 发布时间：2026-12-15 01:44:30
@@ -2429,6 +2522,60 @@
 
 ## 数据库智能管家 DBbrain(dbbrain) 版本：2021-05-27
 
+### 第 73 次发布
+
+发布时间：2026-12-16 01:53:58
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribeProcessListV2](https://cloud.tencent.com/document/api/1130/142363)
+
+修改接口：
+
+* [DescribeTopSpaceSchemasV2](https://cloud.tencent.com/document/api/1130/140188)
+
+	* 新增出参：SqlServerObjects
+
+* [DescribeTopSpaceTablesV2](https://cloud.tencent.com/document/api/1130/138545)
+
+	* 新增出参：SqlServerObjects
+
+
+新增数据结构：
+
+* [DescribeProcessListMongodbParams](https://cloud.tencent.com/document/api/1130/57812#DescribeProcessListMongodbParams)
+* [DescribeProcessListMysqlParams](https://cloud.tencent.com/document/api/1130/57812#DescribeProcessListMysqlParams)
+* [DescribeProcessListPostgresParams](https://cloud.tencent.com/document/api/1130/57812#DescribeProcessListPostgresParams)
+* [DescribeProcessListRedisParams](https://cloud.tencent.com/document/api/1130/57812#DescribeProcessListRedisParams)
+* [DescribeProcessListSqlServerParams](https://cloud.tencent.com/document/api/1130/57812#DescribeProcessListSqlServerParams)
+* [MongodbProcessResult](https://cloud.tencent.com/document/api/1130/57812#MongodbProcessResult)
+* [MySqlProcessItem](https://cloud.tencent.com/document/api/1130/57812#MySqlProcessItem)
+* [MysqlProcessResult](https://cloud.tencent.com/document/api/1130/57812#MysqlProcessResult)
+* [NodeStatItem](https://cloud.tencent.com/document/api/1130/57812#NodeStatItem)
+* [PostgresProcessItem](https://cloud.tencent.com/document/api/1130/57812#PostgresProcessItem)
+* [PostgresProcessList](https://cloud.tencent.com/document/api/1130/57812#PostgresProcessList)
+* [PostgresProcessResult](https://cloud.tencent.com/document/api/1130/57812#PostgresProcessResult)
+* [ProcessStatisticInfo](https://cloud.tencent.com/document/api/1130/57812#ProcessStatisticInfo)
+* [ProcessStatistics](https://cloud.tencent.com/document/api/1130/57812#ProcessStatistics)
+* [RedisProcessItem](https://cloud.tencent.com/document/api/1130/57812#RedisProcessItem)
+* [RedisProcessResult](https://cloud.tencent.com/document/api/1130/57812#RedisProcessResult)
+* [SqlServerProcessItem](https://cloud.tencent.com/document/api/1130/57812#SqlServerProcessItem)
+* [SqlServerProcessList](https://cloud.tencent.com/document/api/1130/57812#SqlServerProcessList)
+* [SqlServerProcessResult](https://cloud.tencent.com/document/api/1130/57812#SqlServerProcessResult)
+* [SqlTplStatItem](https://cloud.tencent.com/document/api/1130/57812#SqlTplStatItem)
+* [StatItem](https://cloud.tencent.com/document/api/1130/57812#StatItem)
+
+修改数据结构：
+
+* [SqlServerSpaceObjectItem](https://cloud.tencent.com/document/api/1130/57812#SqlServerSpaceObjectItem)
+
+	* 新增成员：LogLength
+
+
 ### 第 72 次发布
 
 发布时间：2026-12-03 01:44:59
@@ -2619,6 +2766,25 @@
 
 ## 数据传输服务(dts) 版本：2021-12-06
 
+### 第 65 次发布
+
+发布时间：2026-12-16 02:03:51
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增数据结构：
+
+* [CompareKeyValuePairOpt](https://cloud.tencent.com/document/api/571/82108#CompareKeyValuePairOpt)
+
+修改数据结构：
+
+* [CompareObject](https://cloud.tencent.com/document/api/571/82108#CompareObject)
+
+	* 新增成员：ExtraAttr
+
+
 ### 第 64 次发布
 
 发布时间：2026-12-08 02:43:59
@@ -2734,6 +2900,27 @@
 
 
 ## 弹性 MapReduce(emr) 版本：2019-01-03
+
+### 第 167 次发布
+
+发布时间：2026-12-16 02:07:03
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [AddShellScriptTask](https://cloud.tencent.com/document/api/589/141512)
+
+	* 新增入参：Cycle, StartDate, EndDate, ExecuteType
+
+	* 新增出参：ScheduleId
+
+
+新增数据结构：
+
+* [Cycle](https://cloud.tencent.com/document/api/589/33981#Cycle)
 
 ### 第 166 次发布
 
@@ -2915,6 +3102,22 @@
 
 
 ## Elasticsearch Service(es) 版本：2018-04-16
+
+### 第 117 次发布
+
+发布时间：2026-12-16 02:08:26
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [UpdateServerlessDi](https://cloud.tencent.com/document/api/845/142364)
+
+新增数据结构：
+
+* [DiSinkServerless](https://cloud.tencent.com/document/api/845/30634#DiSinkServerless)
 
 ### 第 116 次发布
 
@@ -3109,6 +3312,21 @@
 
 
 ## 数据加速器 GooseFS(goosefs) 版本：2022-05-19
+
+### 第 28 次发布
+
+发布时间：2026-12-16 02:13:35
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [DataRepositoryTaskAttribute](https://cloud.tencent.com/document/api/1424/95076#DataRepositoryTaskAttribute)
+
+	* 新增成员：FilePerSec, BytesPerSec
+
 
 ### 第 27 次发布
 
@@ -4212,6 +4430,25 @@
 
 
 
+## 腾讯健康组学平台(omics) 版本：2022-11-28
+
+### 第 33 次发布
+
+发布时间：2026-12-16 02:43:58
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [HPCCluster](https://cloud.tencent.com/document/api/1643/89100#HPCCluster)
+
+	* 新增成员：DeleteProtected
+
+
+
+
 ## 集团账号管理(organization) 版本：2021-03-31
 
 ### 第 64 次发布
@@ -4593,6 +4830,28 @@
 
 
 ## 云开发 CloudBase(tcb) 版本：2018-06-08
+
+### 第 189 次发布
+
+发布时间：2026-12-16 02:58:01
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeCurveData](https://cloud.tencent.com/document/api/876/129258)
+
+	* 新增入参：Resources
+
+	* 新增出参：CurveDataList
+
+
+新增数据结构：
+
+* [CurveDataItem](https://cloud.tencent.com/document/api/876/34822#CurveDataItem)
+* [CurveResource](https://cloud.tencent.com/document/api/876/34822#CurveResource)
 
 ### 第 188 次发布
 

@@ -287,6 +287,7 @@ import {
   ModifyBootScriptRequest,
   FlowParamsDesc,
   ModifyYarnDeployResponse,
+  Cycle,
   DescribeMetaDBInfoRequest,
   UserManagerUserBriefInfo,
   Placement,

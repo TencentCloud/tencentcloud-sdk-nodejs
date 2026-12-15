@@ -5380,6 +5380,10 @@ export interface AddShellScriptTaskResponse {
    */
   FlowId?: number
   /**
+   * <p>周期任务id</p>
+   */
+  ScheduleId?: string
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -7959,6 +7963,27 @@ export interface ModifyYarnDeployResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 周期任务
+ */
+export interface Cycle {
+  /**
+   * <p>周期类型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Unit?: number
+  /**
+   * <p>执行天数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Days?: Array<number | bigint>
+  /**
+   * <p>执行时间</p><p>参数格式：hh-mm-ss</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Time?: string
 }
 
 /**
@@ -11651,6 +11676,22 @@ export interface AddShellScriptTaskRequest {
    * <p>单节点的任务超时时间</p>
    */
   TimeOut?: number
+  /**
+   * <p>周期任务设置</p>
+   */
+  Cycle?: Cycle
+  /**
+   * <p>周期开始时间</p>
+   */
+  StartDate?: string
+  /**
+   * <p>周期结束时间</p>
+   */
+  EndDate?: string
+  /**
+   * <p>周期任务/单次任务</p><p>枚举值：</p><ul><li>0： 单次任务</li><li>1： 周期任务</li></ul>
+   */
+  ExecuteType?: number
 }
 
 /**

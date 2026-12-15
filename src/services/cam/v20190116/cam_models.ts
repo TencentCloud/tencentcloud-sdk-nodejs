@@ -82,17 +82,17 @@ export interface CreateMessageReceiverRequest {
    */
   Name: string
   /**
-   * <p>手机号国际区号，国内为86</p>
-   */
-  CountryCode: string
-  /**
    * <p>邮箱，例如：57<strong>*</strong>@qq.com</p>
    */
   Email: string
   /**
+   * <p>手机号国际区号，国内为86</p>
+   */
+  CountryCode?: string
+  /**
    * <p>手机号码, 例如：132****2492</p>
    */
-  PhoneNumber: string
+  PhoneNumber?: string
   /**
    * <p>消息接收人的备注，选填</p>
    */

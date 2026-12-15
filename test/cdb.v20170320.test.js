@@ -528,6 +528,16 @@ it("cdb.v20170320.ReleaseIsolatedDBInstances", async function () {
     }
 })
 
+it("cdb.v20170320.UnlockAccount", async function () {
+    try {
+       const data = await client.UnlockAccount({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cdb.v20170320.CreateCloneInstance", async function () {
     try {
        const data = await client.CreateCloneInstance({})
@@ -1691,6 +1701,16 @@ it("cdb.v20170320.StartCpuExpand", async function () {
 it("cdb.v20170320.DescribeSupportedPrivileges", async function () {
     try {
        const data = await client.DescribeSupportedPrivileges({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cdb.v20170320.LockAccount", async function () {
+    try {
+       const data = await client.LockAccount({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

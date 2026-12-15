@@ -1903,6 +1903,10 @@ export interface HPCCluster {
    * <p>消息</p>
    */
   Message?: string
+  /**
+   * <p>是否开启删除保护</p>
+   */
+  DeleteProtected?: boolean
 }
 
 /**

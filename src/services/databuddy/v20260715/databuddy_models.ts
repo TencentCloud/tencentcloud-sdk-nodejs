@@ -12657,6 +12657,22 @@ export interface GetAnalysisSpaceRsp {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Avatar?: string
+  /**
+   * 健康度汇总（2026-11）；HealthStatus=UNCHECKED 表示从未成功检查过或结果已过期。
+   */
+  Health?: AnalysisAgentHealth
+  /**
+   * <p>数据资产准备状态：READY（就绪）/ PREPARING（准备中，不能对话、不能再次编辑资源）/ FAILED（准备失败，资源已回滚到提交前）</p>
+   */
+  PrepareStatus?: string
+  /**
+   * <p>最近一次准备失败的原因，仅 FAILED 时有值</p>
+   */
+  PrepareError?: string
+  /**
+   * <p>分析报告偏好：TRACEABLE=分析溯源，PRESENTATION=汇报与分享。</p>
+   */
+  ReportStyle?: string
 }
 
 /**

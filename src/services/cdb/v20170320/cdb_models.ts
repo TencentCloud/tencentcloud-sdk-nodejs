@@ -1362,6 +1362,11 @@ export interface CreateCdbProxyAddressRequest {
 }
 
 /**
+ * UnlockAccount请求参数结构体
+ */
+export type UnlockAccountRequest = null
+
+/**
  * DeleteRotationPassword返回参数结构体
  */
 export interface DeleteRotationPasswordResponse {
@@ -1496,6 +1501,16 @@ export interface StopCpuExpandRequest {
    * 实例 ID。可通过 [DescribeDBInstances](https://cloud.tencent.com/document/product/236/15872) 接口获取。
    */
   InstanceId: string
+}
+
+/**
+ * LockAccount返回参数结构体
+ */
+export interface LockAccountResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -8125,6 +8140,10 @@ export interface AccountInfo {
    * <p>用户账号是否开启了密码轮转</p>
    */
   OpenCam?: boolean
+  /**
+   * <p>账号锁定状态</p><p>枚举值：</p><ul><li>locked： 账号已锁定</li><li>normal： 账号正常</li><li>not_supported： 此实例的账号不支持锁定</li></ul><p>MySQL5.7版本及以上支持此功能</p>
+   */
+  AccountLockStatus?: string
 }
 
 /**
@@ -10790,6 +10809,36 @@ export interface SqlFileInfo {
 }
 
 /**
+ * UpgradeCDBProxyVersion请求参数结构体
+ */
+export interface UpgradeCDBProxyVersionRequest {
+  /**
+   * <p>实例 ID。可通过 <a href="https://cloud.tencent.com/document/product/236/15872">DescribeDBInstances</a> 接口获取。</p>
+   */
+  InstanceId: string
+  /**
+   * <p>数据库代理 ID。可通过 <a href="https://cloud.tencent.com/document/api/236/90585">DescribeCdbProxyInfo</a> 接口获取。</p>
+   */
+  ProxyGroupId: string
+  /**
+   * <p>数据库代理当前版本</p>
+   */
+  SrcProxyVersion: string
+  /**
+   * <p>数据库代理升级版本</p>
+   */
+  DstProxyVersion: string
+  /**
+   * <p>升级切换时间</p><p>枚举值：</p><ul><li>nowTime： 升级完成时</li><li>timeWindow： 实例维护时间</li><li>rollUpgrade： 滚动升级</li></ul>
+   */
+  UpgradeTime: string
+  /**
+   * <p>滚动升级等待时间</p><p>取值范围：[10, 3600]</p><p>单位：秒</p>
+   */
+  RollUpgradeWaitingTime?: number
+}
+
+/**
  * RO 组的配置信息
  */
 export interface RoGroupAttr {
@@ -11399,6 +11448,11 @@ export interface DeleteTimeWindowRequest {
 }
 
 /**
+ * LockAccount请求参数结构体
+ */
+export type LockAccountRequest = null
+
+/**
  * SwitchCDBProxy返回参数结构体
  */
 export interface SwitchCDBProxyResponse {
@@ -11517,33 +11571,13 @@ export interface UpgradeDBInstanceResponse {
 }
 
 /**
- * UpgradeCDBProxyVersion请求参数结构体
+ * UnlockAccount返回参数结构体
  */
-export interface UpgradeCDBProxyVersionRequest {
+export interface UnlockAccountResponse {
   /**
-   * <p>实例 ID。可通过 <a href="https://cloud.tencent.com/document/product/236/15872">DescribeDBInstances</a> 接口获取。</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  InstanceId: string
-  /**
-   * <p>数据库代理 ID。可通过 <a href="https://cloud.tencent.com/document/api/236/90585">DescribeCdbProxyInfo</a> 接口获取。</p>
-   */
-  ProxyGroupId: string
-  /**
-   * <p>数据库代理当前版本</p>
-   */
-  SrcProxyVersion: string
-  /**
-   * <p>数据库代理升级版本</p>
-   */
-  DstProxyVersion: string
-  /**
-   * <p>升级切换时间</p><p>枚举值：</p><ul><li>nowTime： 升级完成时</li><li>timeWindow： 实例维护时间</li><li>rollUpgrade： 滚动升级</li></ul>
-   */
-  UpgradeTime: string
-  /**
-   * <p>滚动升级等待时间</p><p>取值范围：[10, 3600]</p><p>单位：秒</p>
-   */
-  RollUpgradeWaitingTime?: number
+  RequestId?: string
 }
 
 /**

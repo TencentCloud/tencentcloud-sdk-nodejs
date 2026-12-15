@@ -743,13 +743,13 @@ export interface CreateDataRepositoryTaskRequest {
  */
 export interface DescribeDataRepositoryTasksResponse {
   /**
-   * 数据流通任务列表
+   * <p>数据流动任务列表</p>
    */
-  DataRepositoryTaskList: Array<DataRepositoryTaskAttribute>
+  DataRepositoryTaskList?: Array<DataRepositoryTaskAttribute>
   /**
-   * 任务总数
+   * <p>任务总数</p>
    */
-  TotalCount: number
+  TotalCount?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -1031,15 +1031,15 @@ export interface CreateFileSystemRequest {
  */
 export interface DescribeDataRepositoryTasksRequest {
   /**
-   * 文件系统ID
+   * <p>文件系统ID</p>
    */
   FileSystemId: string
   /**
-   * 偏移量
+   * <p>偏移量</p>
    */
   Offset: number
   /**
-   * 最大返回数量
+   * <p>最大返回数量</p>
    */
   Limit: number
 }
@@ -1097,7 +1097,7 @@ export interface MountMultipleStorageFileSystemResponse {
 }
 
 /**
- * 数据流通任务属性
+ * 数据流动任务属性
  */
 export interface DataRepositoryTaskAttribute {
   /**
@@ -1207,6 +1207,14 @@ export interface DataRepositoryTaskAttribute {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   CustomSrcPath?: string
+  /**
+   * <p>每秒完成文件数（非实时速率）</p><p>单位：Count</p>
+   */
+  FilePerSec?: number
+  /**
+   * <p>每秒完成字节数（非实时速率）</p><p>单位：B/s</p>
+   */
+  BytesPerSec?: number
 }
 
 /**

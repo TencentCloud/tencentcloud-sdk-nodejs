@@ -15821,23 +15821,23 @@ cluster 集群级别
  */
 export interface GPUArgs {
   /**
-   * CUDA版本信息
+   * <p>CUDA版本信息</p>
    */
   CUDA?: DriverVersion
   /**
-   * cuDNN版本信息
+   * <p>cuDNN版本信息</p>
    */
   CUDNN?: CUDNN
   /**
-   * 自定义GPU驱动信息
+   * <p>自定义GPU驱动信息</p>
    */
   CustomDriver?: CustomDriver
   /**
-   * GPU驱动版本信息
+   * <p>GPU驱动版本信息</p>
    */
   Driver?: DriverVersion
   /**
-   * 是否启用MIG特性
+   * <p>是否启用MIG特性</p>
    */
   MIGEnable?: boolean
 }

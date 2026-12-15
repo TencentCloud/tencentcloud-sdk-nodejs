@@ -43,6 +43,7 @@ import {
   TagInfo,
   DescribeClusterSnapshotRequest,
   MetricMapByIndexId,
+  UpdateServerlessDiRequest,
   UpdateInstancePublicAccessResponse,
   DescribeAutoScaleDiskInfoResponse,
   DescribeInstancesResponse,
@@ -111,6 +112,7 @@ import {
   UpdateServerlessInstanceResponse,
   RequestInstancesByGetRequest,
   DescribeForceMergeTaskRequest,
+  UpdateServerlessDiResponse,
   QueryIpTraceLogResponse,
   EventTypeInfo,
   SubTaskDetail,
@@ -153,6 +155,7 @@ import {
   DescribeIndexListResponse,
   StopLogstashPipelinesRequest,
   DescribeClusterDiskRangeRequest,
+  DiSinkServerless,
   UpgradeLicenseResponse,
   DescribeLogstashInstanceOperationsRequest,
   QueryIpTraceLogRequest,
@@ -524,6 +527,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeInstancePluginListResponse) => void
   ): Promise<DescribeInstancePluginListResponse> {
     return this.request("DescribeInstancePluginList", req, cb)
+  }
+
+  /**
+   * 更新serverless数据接入
+   */
+  async UpdateServerlessDi(
+    req: UpdateServerlessDiRequest,
+    cb?: (error: string, rep: UpdateServerlessDiResponse) => void
+  ): Promise<UpdateServerlessDiResponse> {
+    return this.request("UpdateServerlessDi", req, cb)
   }
 
   /**

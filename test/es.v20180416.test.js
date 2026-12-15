@@ -228,6 +228,16 @@ it("es.v20180416.DescribeInstancePluginList", async function () {
     }
 })
 
+it("es.v20180416.UpdateServerlessDi", async function () {
+    try {
+       const data = await client.UpdateServerlessDi({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("es.v20180416.StopLogstashPipelines", async function () {
     try {
        const data = await client.StopLogstashPipelines({})

@@ -77,6 +77,7 @@ import {
   CreateCheckSyncJobRequest,
   StopSyncCompareRequest,
   DescribeModifyCheckSyncJobResultResponse,
+  CompareKeyValuePairOpt,
   StartModifySyncJobResponse,
   DescribeSubscribeReturnableRequest,
   DescribeMigrationDetailRequest,
