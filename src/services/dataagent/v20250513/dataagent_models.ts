@@ -461,13 +461,21 @@ export interface QueryChunkListRequest {
  */
 export interface StopChatAIRequest {
   /**
-   * 会话ID
+   * <p>会话ID</p>
    */
   SessionId?: string
   /**
-   * 实例ID
+   * <p>实例ID</p>
    */
   InstanceId?: string
+  /**
+   * <p>项目id</p>
+   */
+  ProjectId?: string
+  /**
+   * <p>指定停止某个 Run；省略时停止当前活动 Run</p>
+   */
+  RunId?: string
 }
 
 /**
@@ -840,6 +848,22 @@ export interface ChatAIRequest {
    * <p>版本信息</p>
    */
   ArchVersion?: string
+  /**
+   * <p>新增。提交幂等键：前端生成并持久化，断线重试必须保持原值；不填时后台自动生成，但重试将无法命中幂等（可能重复提交）。冲突时后台返回 409</p>
+   */
+  ClientRequestId?: string
+  /**
+   * <p>队列操作</p><p>枚举值：</p><ul><li>submit： 默认，发消息/运行中自动入队</li><li>run_now： 立即执行排队消息</li></ul>
+   */
+  Operation?: string
+  /**
+   * <p>目标排队消息 ID，run_now 必填</p>
+   */
+  QueueId?: string
+  /**
+   * <p>立即执行幂等键，重试保持不变，run_now 必填</p>
+   */
+  CommandId?: string
 }
 
 /**
@@ -1037,7 +1061,7 @@ export interface FileTaskStatus {
  */
 export interface StopChatAIResponse {
   /**
-   * 会话
+   * <p>会话</p>
    */
   SessionId?: string
   /**

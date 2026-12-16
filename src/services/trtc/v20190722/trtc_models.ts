@@ -418,43 +418,57 @@ export interface MixLayout {
 }
 
 /**
- * 混流转推的视频相关参数。
+ * CreateImageModerationSync返回参数结构体
  */
-export interface McuVideoParams {
+export interface CreateImageModerationSyncResponse {
   /**
-   * 输出流视频编码参数。
+   * <p>返回传入的DataId</p>
    */
-  VideoEncode?: VideoEncode
+  DataId?: string
   /**
-   * 混流布局参数。
+   * <p>审核返回的任务id</p>
    */
-  LayoutParams?: McuLayoutParams
+  TaskId?: string
   /**
-   * 整个画布背景颜色，常用的颜色有：
-红色：0xcc0033。
-黄色：0xcc9900。
-绿色：0xcccc33。
-蓝色：0x99CCFF。
-黑色：0x000000。
-白色：0xFFFFFF。
-灰色：0x999999。
+   * <p>文件名</p>
    */
-  BackGroundColor?: string
+  FileName?: string
   /**
-   * 整个画布的背景图片url，优先级高于BackGroundColor。支持png、jpg、jpeg格式。图片分辨率限制不超过2K，图片大小限制不超过5MB。
-注：
-1，您需要确保图片链接的可访问性，后台单次下载超时时间为10秒，最多重试3次，若最终图片下载失败，背景图片将不会生效。
-2，url可支持字符集：【'0-9','a-z','A-Z','-', '.', '_', '~', ':', '/', '?', '#', '[', ']','@', '!', '&', '(', ')', '*', '+', ',', '%', '=', ';', '|'】，您需要确保url字符在可支持字符集内，若存在可支持字符集外的字符，背景图片将不会生效。
+   * <p>1：语音。 2：图片。</p>
    */
-  BackgroundImageUrl?: string
+  MediaType?: number
   /**
-   * 混流布局的水印参数。
+   * <p>0：建议通过。 1 ：建议人工重新内容识别。 2：建议屏蔽。</p>
    */
-  WaterMarkList?: Array<McuWaterMarkParams>
+  Suggest?: number
   /**
-   * 背景图在输出时的显示模式：0为裁剪，1为缩放并显示黑底，2为变比例伸缩。后台默认为变比例伸缩。
+   * <p>置信度分数，取值范围：0（置信度最低）-100（置信度最高 ），越高代表越有可能属于当前返回的标签。 实例值：100</p>
    */
-  BackgroundRenderMode?: number
+  Rate?: number
+  /**
+   * <p>Normal：正常文本  Ad:广告 Porn：色情 Abuse：谩骂 Illegal: 违禁 Polity: 涉政 Terror: 暴恐 Sexy: 性感 Moan: 呻吟/娇喘 QRCode: 二维码 Custom: 自定义</p>
+   */
+  Label?: string
+  /**
+   * <p>子标签</p>
+   */
+  SubLabel?: string
+  /**
+   * <p>图片链接地址</p>
+   */
+  Image?: string
+  /**
+   * <p>图片ocr识别文字</p>
+   */
+  ImageOcr?: string
+  /**
+   * <p>审核明细</p>
+   */
+  CheckDetail?: Array<ModerationCheckDetail>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -2260,6 +2274,46 @@ export interface DescribeRecordStatisticRequest {
    * 应用ID，可不传。传应用ID时返回的是该应用的用量，不传时返回多个应用的合计值。
    */
   SdkAppId?: number
+}
+
+/**
+ * 混流转推的视频相关参数。
+ */
+export interface McuVideoParams {
+  /**
+   * 输出流视频编码参数。
+   */
+  VideoEncode?: VideoEncode
+  /**
+   * 混流布局参数。
+   */
+  LayoutParams?: McuLayoutParams
+  /**
+   * 整个画布背景颜色，常用的颜色有：
+红色：0xcc0033。
+黄色：0xcc9900。
+绿色：0xcccc33。
+蓝色：0x99CCFF。
+黑色：0x000000。
+白色：0xFFFFFF。
+灰色：0x999999。
+   */
+  BackGroundColor?: string
+  /**
+   * 整个画布的背景图片url，优先级高于BackGroundColor。支持png、jpg、jpeg格式。图片分辨率限制不超过2K，图片大小限制不超过5MB。
+注：
+1，您需要确保图片链接的可访问性，后台单次下载超时时间为10秒，最多重试3次，若最终图片下载失败，背景图片将不会生效。
+2，url可支持字符集：【'0-9','a-z','A-Z','-', '.', '_', '~', ':', '/', '?', '#', '[', ']','@', '!', '&', '(', ')', '*', '+', ',', '%', '=', ';', '|'】，您需要确保url字符在可支持字符集内，若存在可支持字符集外的字符，背景图片将不会生效。
+   */
+  BackgroundImageUrl?: string
+  /**
+   * 混流布局的水印参数。
+   */
+  WaterMarkList?: Array<McuWaterMarkParams>
+  /**
+   * 背景图在输出时的显示模式：0为裁剪，1为缩放并显示黑底，2为变比例伸缩。后台默认为变比例伸缩。
+   */
+  BackgroundRenderMode?: number
 }
 
 /**
@@ -4148,6 +4202,10 @@ export interface AsrParam {
    */
   Lang: string
   /**
+   * <p>ASR模型类型。ASR模型高级参数，使用请联系我们技术人员。</p>
+   */
+  ModelType?: string
+  /**
    * <p>语音识别vad的时间，范围为240-2000，默认为1000，单位为ms。更小的值会让语音识别分句更快。<br>示例值：1000</p>
    */
   VadSilenceTime?: number
@@ -4175,6 +4233,10 @@ export interface AsrParam {
    * <p>是否过滤句末的句号（目前仅支持填写基础语言引擎和标准语言引擎），范围为[0, 1]，默认值为 0。<br>0：不过滤句末的句号；1：过滤句末的句号。</p>
    */
   FilterPunc?: number
+  /**
+   * <p>ASR模型扩展参数。</p>
+   */
+  AsrExtendParams?: string
 }
 
 /**
@@ -6986,6 +7048,40 @@ export interface RemoveUserByStrRoomIdRequest {
    * 要移出的用户列表，最多10个。
    */
   UserIds: Array<string>
+}
+
+/**
+ * CreateImageModerationSync请求参数结构体
+ */
+export interface CreateImageModerationSyncRequest {
+  /**
+   * <p>sdkappid app账号</p>
+   */
+  Sdkappid?: number
+  /**
+   * <p>BizType为策略的具体的编号, GME业务 2_2_3_sdkappid</p>
+   */
+  BizType?: string
+  /**
+   * <p>数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
+   */
+  DataId?: string
+  /**
+   * <p>图片格式： jpg/jpeg/png/bmp/webp/gif/tiff/heic</p>
+   */
+  FileFormat?: string
+  /**
+   * <p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符 示例值：file_name</p>
+   */
+  FileName?: string
+  /**
+   * <p>数据Base64编码，图片内容； 支持范围：文件大小不能超过5M</p>
+   */
+  FileContent?: string
+  /**
+   * <p>图片资源访问链接，与FileContent参数必须二选一输入； 支持范围及格式：同FileContent；</p>
+   */
+  FileUrl?: string
 }
 
 /**

@@ -338,6 +338,57 @@ export interface CreateAgentMemoryImportRequest {
 }
 
 /**
+ * 会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs；只叠加到当前会话，不改 Agent 发布版本、不影响其他会话。
+ */
+export interface SessionConfig {
+  /**
+   * 会话级 Skill 声明集合；不传=不动
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Skills?: SessionConfigSkillSet
+  /**
+   * 会话级专家声明集合；不传=不动
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Experts?: SessionConfigExpertSet
+  /**
+   * 会话级 MCP 声明集合（connectorId 简写或自定义 mcpJson）；不传=不动
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Mcp?: SessionConfigMCPSet
+  /**
+   * 会话级系统提示词调整；不传=不动
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SystemPrompt?: SessionConfigSystemPrompt
+  /**
+   * 会话级临时模型覆盖（单值，只有覆盖语义）；空串=不动
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Model?: string
+  /**
+   * 会话级环境变量集合；不传=不动
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Envs?: SessionConfigEnvSet
+}
+
+/**
+ * UnbindExternalAgent返回参数结构体
+ */
+export interface UnbindExternalAgentResponse {
+  /**
+   * 操作结果状态（大写枚举）：BOUND=已绑定 / UNBOUND=已解绑
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Status?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateAgentMemoryImport返回参数结构体
  */
 export interface CreateAgentMemoryImportResponse {
@@ -514,6 +565,27 @@ export interface ConnectorInfo {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   DisplayName?: string
+}
+
+/**
+ * 一条会话级 MCP 声明，connectorId 与 name+mcpJson 二选一
+ */
+export interface SessionConfigMCP {
+  /**
+   * 连接器 id（简写形态必填，与 mcpJson 互斥）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ConnectorId?: string
+  /**
+   * 条目名（自定义形态必填）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Name?: string
+  /**
+   * 自定义 MCP 配置原文（对象形态，≤64KB，{"mcpServers":{...}}）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  McpJson?: SessionConfigMCPJson
 }
 
 /**
@@ -780,6 +852,22 @@ export interface CapabilityIntro {
    * <p>有序内容块，顺序即展示顺序；最多 8 块，图片块 ≤6，视频块 ≤1，序列化后不超过 32 KB</p>
    */
   Blocks?: Array<CapabilityBlock>
+}
+
+/**
+ * 会话级 MCP 声明集合
+ */
+export interface SessionConfigMCPSet {
+  /**
+   * append（默认）追加 | override 覆盖
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Mode?: string
+  /**
+   * MCP 条目列表；缺省=不动，[]=按 mode 执行
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Items?: Array<SessionConfigMCP>
 }
 
 /**
@@ -1265,6 +1353,22 @@ export interface ModifyAgentVersionResponse {
 }
 
 /**
+ * 会话级系统提示词调整
+ */
+export interface SessionConfigSystemPrompt {
+  /**
+   * append（默认，拼在基础 SP 之后）| replace（整体替换基础 SP）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Mode?: string
+  /**
+   * 追加或替换的内容
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Content?: string
+}
+
+/**
  * 全局技能计数
  */
 export interface SkillCounts {
@@ -1283,6 +1387,22 @@ export interface SkillCounts {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Total?: number
+}
+
+/**
+ * 一条会话级专家声明
+ */
+export interface SessionConfigExpert {
+  /**
+   * 专家标识（必填）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Id?: string
+  /**
+   * 专家来源：market（市场/内置）| custom（本企业自建），空=market
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Source?: string
 }
 
 /**
@@ -1369,6 +1489,22 @@ export interface DescribeSessionArtifactDownloadUrlResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 会话级专家声明集合
+ */
+export interface SessionConfigExpertSet {
+  /**
+   * append（默认）追加 | override 覆盖
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Mode?: string
+  /**
+   * 专家条目列表；缺省=不动，[]=按 mode 执行
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Items?: Array<SessionConfigExpert>
 }
 
 /**
@@ -2410,6 +2546,32 @@ export interface DeleteScheduledTaskRequest {
 }
 
 /**
+ * 一条会话级 Skill 声明
+ */
+export interface SessionConfigSkill {
+  /**
+   * 资源来源：builtin（平台内置/市场）| custom（本企业自建）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Type?: string
+  /**
+   * 资源标识（必填）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Id?: string
+  /**
+   * 期望版本（可选，空=最新可用）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Version?: string
+  /**
+   * 授权方企业 ID（仅 authorized 使用，本期保留字段）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AuthEnterpriseId?: string
+}
+
+/**
  * ModifyScheduledTask返回参数结构体
  */
 export interface ModifyScheduledTaskResponse {
@@ -2919,6 +3081,22 @@ export interface DescribeExpertListResponse {
 }
 
 /**
+ * 一条会话级环境变量
+ */
+export interface SessionConfigEnv {
+  /**
+   * 环境变量名
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Key?: string
+  /**
+   * 环境变量值
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Value?: string
+}
+
+/**
  * 自定义请求头键值对
  */
 export interface Header {
@@ -3175,6 +3353,17 @@ export interface CreateAgentVersionResponse {
 }
 
 /**
+ * 自定义 MCP 配置原文（JSON 对象，仅允许 mcpServers，形如 {"mcpServers":{...}}）
+ */
+export interface SessionConfigMCPJson {
+  /**
+   * mcpServers 映射（JSON Map：key 为 server 名，value 为 {type,url,headers} 对象）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  McpServers?: string
+}
+
+/**
  * 投递目标配置，按 Type 选用不同字段组
  */
 export interface TargetOptions {
@@ -3365,6 +3554,22 @@ export interface RoutingItem {
 }
 
 /**
+ * 会话级环境变量集合
+ */
+export interface SessionConfigEnvSet {
+  /**
+   * append（默认）| override；env 仅同 key 覆盖
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Mode?: string
+  /**
+   * 环境变量条目列表；缺省=不动，[]=按 mode 执行
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Items?: Array<SessionConfigEnv>
+}
+
+/**
  * CreateAgentSession返回参数结构体
  */
 export interface CreateAgentSessionResponse {
@@ -3550,6 +3755,10 @@ export interface CreateAgentSessionRequest {
    * <p>会话创建来源，仅用于监控统计，不参与鉴权。</p><p>page 表示页面端，adk 表示 ADK/API；不传或无法识别时统计为 unknown。</p>
    */
   MetricEntry?: string
+  /**
+   * 会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs；只叠加到当前会话，不改 Agent 发布版本、不影响其他会话。
+   */
+  SessionConfig?: SessionConfig
 }
 
 /**
@@ -3775,18 +3984,19 @@ export interface DescribeScheduledTaskLogResponse {
 }
 
 /**
- * UnbindExternalAgent返回参数结构体
+ * 会话级 Skill 声明集合
  */
-export interface UnbindExternalAgentResponse {
+export interface SessionConfigSkillSet {
   /**
-   * 操作结果状态（大写枚举）：BOUND=已绑定 / UNBOUND=已解绑
+   * append（默认）追加 | override 覆盖
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  Status?: string
+  Mode?: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * Skill 条目列表；缺省=不动，[]=按 mode 执行
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  RequestId?: string
+  Items?: Array<SessionConfigSkill>
 }
 
 /**

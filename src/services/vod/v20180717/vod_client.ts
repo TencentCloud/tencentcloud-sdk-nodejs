@@ -274,6 +274,7 @@ import {
   DescribeDailyMostPlayedStatResponse,
   ModifyAIRecognitionTemplateResponse,
   SplitMediaTaskConfig,
+  WatermarkCycleConfigForUpdate,
   TEHDConfig,
   PlayStatFileInfo,
   FaceSwapPerson,
@@ -334,6 +335,7 @@ import {
   DescribeProcessImageAsyncTemplatesRequest,
   AigcImageOutputConfig,
   ProcessImageAsyncRequest,
+  VideoFaceSwapRequest,
   AiRecognitionTaskOcrWordsResult,
   PornAsrReviewTemplateInfo,
   CloneViralContent,
@@ -641,6 +643,7 @@ import {
   ModifyVodDomainConfigRequest,
   AiSampleTagOperation,
   ComplexAdaptiveDynamicStreamingTaskOutput,
+  VideoCharacterSwapResponse,
   MPSSubtitleShadowConfig,
   ComplexAdaptiveDynamicStreamingTaskResult,
   ConfirmEventsRequest,
@@ -1124,7 +1127,7 @@ import {
   AigcTextDetailData,
   FileDeleteResultItem,
   CommitUploadRequest,
-  WatermarkCycleConfigForUpdate,
+  VideoFaceSwapResponse,
   SnapshotByTimeOffsetTask2017,
   CreateAigcHunyuan3DTaskResponse,
   AigcHunyuan3DMultiViewImageInfo,
@@ -1187,6 +1190,7 @@ import {
   CreateReviewTemplateResponse,
   ExtractCopyRightWatermarkTask,
   CreateSceneAigcVideoTaskRequest,
+  VideoCharacterSwapRequest,
   DeleteWatermarkTemplateResponse,
   DeleteQualityInspectTemplateRequest,
   SubtitleInfoInput,
@@ -2102,6 +2106,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DeleteAIAnalysisTemplateResponse) => void
   ): Promise<DeleteAIAnalysisTemplateResponse> {
     return this.request("DeleteAIAnalysisTemplate", req, cb)
+  }
+
+  /**
+   * 该接口用于视频重制，接口调用会产生实际费用。
+   */
+  async VideoCharacterSwap(
+    req: VideoCharacterSwapRequest,
+    cb?: (error: string, rep: VideoCharacterSwapResponse) => void
+  ): Promise<VideoCharacterSwapResponse> {
+    return this.request("VideoCharacterSwap", req, cb)
   }
 
   /**
@@ -3533,6 +3547,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: TextToSpeechSyncResponse) => void
   ): Promise<TextToSpeechSyncResponse> {
     return this.request("TextToSpeechSync", req, cb)
+  }
+
+  /**
+   * 该接口用于视频形象重制，接口调用会产生实际费用。
+   */
+  async VideoFaceSwap(
+    req: VideoFaceSwapRequest,
+    cb?: (error: string, rep: VideoFaceSwapResponse) => void
+  ): Promise<VideoFaceSwapResponse> {
+    return this.request("VideoFaceSwap", req, cb)
   }
 
   /**

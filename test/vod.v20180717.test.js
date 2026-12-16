@@ -778,6 +778,16 @@ it("vod.v20180717.DeleteAIAnalysisTemplate", async function () {
     }
 })
 
+it("vod.v20180717.VideoCharacterSwap", async function () {
+    try {
+       const data = await client.VideoCharacterSwap({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("vod.v20180717.DescribeKnowledgeBases", async function () {
     try {
        const data = await client.DescribeKnowledgeBases({})
@@ -2041,6 +2051,16 @@ it("vod.v20180717.CommitUpload", async function () {
 it("vod.v20180717.TextToSpeechSync", async function () {
     try {
        const data = await client.TextToSpeechSync({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("vod.v20180717.VideoFaceSwap", async function () {
+    try {
+       const data = await client.VideoFaceSwap({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

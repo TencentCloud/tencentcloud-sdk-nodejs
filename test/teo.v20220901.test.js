@@ -98,9 +98,9 @@ it("teo.v20220901.DescribeMultiPathGatewayRegions", async function () {
     }
 })
 
-it("teo.v20220901.DownloadL4Logs", async function () {
+it("teo.v20220901.DescribeTimingL7CacheData", async function () {
     try {
-       const data = await client.DownloadL4Logs({})
+       const data = await client.DescribeTimingL7CacheData({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -468,6 +468,16 @@ it("teo.v20220901.CreateMultiPathGateway", async function () {
     }
 })
 
+it("teo.v20220901.DownloadL4Logs", async function () {
+    try {
+       const data = await client.DownloadL4Logs({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("teo.v20220901.CreatePrefetchTask", async function () {
     try {
        const data = await client.CreatePrefetchTask({})
@@ -578,9 +588,9 @@ it("teo.v20220901.CreateEdgeKVNamespace", async function () {
     }
 })
 
-it("teo.v20220901.DescribeCustomGroups", async function () {
+it("teo.v20220901.DeleteLogStore", async function () {
     try {
-       const data = await client.DescribeCustomGroups({})
+       const data = await client.DeleteLogStore({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -788,6 +798,16 @@ it("teo.v20220901.ModifyL4Proxy", async function () {
     }
 })
 
+it("teo.v20220901.DescribeLogStores", async function () {
+    try {
+       const data = await client.DescribeLogStores({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("teo.v20220901.CheckFreeCertificateVerification", async function () {
     try {
        const data = await client.CheckFreeCertificateVerification({})
@@ -858,9 +878,9 @@ it("teo.v20220901.ModifyDnsRecords", async function () {
     }
 })
 
-it("teo.v20220901.DescribeTimingL7CacheData", async function () {
+it("teo.v20220901.DescribeCustomGroups", async function () {
     try {
-       const data = await client.DescribeTimingL7CacheData({})
+       const data = await client.DescribeCustomGroups({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1278,6 +1298,16 @@ it("teo.v20220901.DescribePrefetchOriginLimit", async function () {
     }
 })
 
+it("teo.v20220901.CreateLogStore", async function () {
+    try {
+       const data = await client.CreateLogStore({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("teo.v20220901.ModifyMultiPathGateway", async function () {
     try {
        const data = await client.ModifyMultiPathGateway({})
@@ -1348,9 +1378,9 @@ it("teo.v20220901.CreateConfigGroupVersion", async function () {
     }
 })
 
-it("teo.v20220901.ModifyDnsRecordsStatus", async function () {
+it("teo.v20220901.CheckResource", async function () {
     try {
-       const data = await client.ModifyDnsRecordsStatus({})
+       const data = await client.CheckResource({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1361,6 +1391,16 @@ it("teo.v20220901.ModifyDnsRecordsStatus", async function () {
 it("teo.v20220901.ModifyFunction", async function () {
     try {
        const data = await client.ModifyFunction({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("teo.v20220901.ModifyLogStore", async function () {
+    try {
+       const data = await client.ModifyLogStore({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -2341,6 +2381,16 @@ it("teo.v20220901.DeleteSharedCNAME", async function () {
 it("teo.v20220901.ModifyFunctionComponentBindings", async function () {
     try {
        const data = await client.ModifyFunctionComponentBindings({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("teo.v20220901.ModifyDnsRecordsStatus", async function () {
+    try {
+       const data = await client.ModifyDnsRecordsStatus({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

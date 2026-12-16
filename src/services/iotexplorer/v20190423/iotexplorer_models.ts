@@ -807,6 +807,16 @@ export interface DeleteProductPrivateCAResponse {
 }
 
 /**
+ * DeleteCloudStorageVideo返回参数结构体
+ */
+export interface DeleteCloudStorageVideoResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateCloudStorageAIServiceTask请求参数结构体
  */
 export interface CreateCloudStorageAIServiceTaskRequest {
@@ -6387,6 +6397,36 @@ export interface BatchDescribeTWeSeeOrdersResult {
    * <p>单个订单的查询错误信息，查询成功时为空</p>
    */
   ErrorMessage?: string
+}
+
+/**
+ * DeleteCloudStorageVideo请求参数结构体
+ */
+export interface DeleteCloudStorageVideoRequest {
+  /**
+   * <p>产品id</p>
+   */
+  ProductId: string
+  /**
+   * <p>设备名</p>
+   */
+  DeviceName: string
+  /**
+   * <p>指定删除视频的开始时间</p><p>参数格式：秒级时间戳</p>
+   */
+  StartTime?: string
+  /**
+   * <p>指定删除视频的结束时间</p><p>参数格式：秒级时间戳</p>
+   */
+  EndTime?: string
+  /**
+   * <p>通道id</p>
+   */
+  ChannelId?: string
+  /**
+   * <p>视频fileId,与时间范围(StartTIme/EndTime)二选一</p>
+   */
+  FileId?: string
 }
 
 /**

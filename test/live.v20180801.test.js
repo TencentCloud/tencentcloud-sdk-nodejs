@@ -788,9 +788,9 @@ it("live.v20180801.DescribeTimeShiftRecordDetail", async function () {
     }
 })
 
-it("live.v20180801.DescribeLiveRecordTemplate", async function () {
+it("live.v20180801.DescribeDomainBlackWhiteIpList", async function () {
     try {
-       const data = await client.DescribeLiveRecordTemplate({})
+       const data = await client.DescribeDomainBlackWhiteIpList({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1381,6 +1381,16 @@ it("live.v20180801.DescribePullTransformPushInfoList", async function () {
 it("live.v20180801.CreateCaster", async function () {
     try {
        const data = await client.CreateCaster({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("live.v20180801.DescribeLiveRecordTemplate", async function () {
+    try {
+       const data = await client.DescribeLiveRecordTemplate({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

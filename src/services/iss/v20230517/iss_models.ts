@@ -2976,25 +2976,29 @@ export interface UpdateRecordTemplateRequest {
  */
 export interface DescribeRecordPlaybackUrlRequest {
   /**
-   * 设备通道ID
+   * <p>设备通道ID</p>
    */
   ChannelId: string
   /**
-   * 回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天
+   * <p>回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天</p>
    */
   StartTime: number
   /**
-   * 回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天
+   * <p>回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天</p>
    */
   EndTime: number
   /**
-   * 是否获取内网地址
+   * <p>是否获取内网地址</p>
    */
   IsInternal?: boolean
   /**
-   * 云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放
+   * <p>云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放</p>
    */
   CorrectTimestamp?: boolean
+  /**
+   * <p>播放倍速，仅对 flv 地址生效。可选值：0.25、0.5、1、2、4、8。不带默认是 1 倍速</p><p>默认值：1</p>
+   */
+  Scale?: number
 }
 
 /**
@@ -5215,7 +5219,7 @@ export interface DeleteTaskResponse {
  */
 export interface DescribeRecordPlaybackUrlResponse {
   /**
-   * 返回结果
+   * <p>返回结果</p>
    */
   Data?: RecordPlaybackUrl
   /**

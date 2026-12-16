@@ -33,7 +33,7 @@ import {
   AsyncTTSTextSegment,
   McuRecordParams,
   MixLayout,
-  McuVideoParams,
+  CreateImageModerationSyncResponse,
   DescribeTRTCRealTimeScaleDataRequest,
   RegisterTRTCVoicePrintResponse,
   STTConfig,
@@ -114,6 +114,7 @@ import {
   AmbientSound,
   CreateRecognizeVocabV3Request,
   DescribeRecordStatisticRequest,
+  McuVideoParams,
   BatchDeleteTRTCVoicePrintRequest,
   StorageParams,
   CloudVod,
@@ -316,6 +317,7 @@ import {
   DescribeVoiceConversationResponse,
   SeriesInfos,
   RemoveUserByStrRoomIdRequest,
+  CreateImageModerationSyncRequest,
   WaterMarkTimestamp,
   UpdateRecognizeVocabV3Response,
   TranscriptionParam,
@@ -1183,6 +1185,16 @@ peakCurrentUsers：峰值同时在线人数。
     cb?: (error: string, rep: DescribeUserInfoResponse) => void
   ): Promise<DescribeUserInfoResponse> {
     return this.request("DescribeUserInfo", req, cb)
+  }
+
+  /**
+   * 图片同步内容理解接口
+   */
+  async CreateImageModerationSync(
+    req: CreateImageModerationSyncRequest,
+    cb?: (error: string, rep: CreateImageModerationSyncResponse) => void
+  ): Promise<CreateImageModerationSyncResponse> {
+    return this.request("CreateImageModerationSync", req, cb)
   }
 
   /**

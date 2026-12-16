@@ -3408,6 +3408,10 @@ export interface ExplorationEventItem {
    * <p>事件标签列表。APM 全链路时包含 Key=trace_id，Value 为 32 位 hex TraceId（不是整段 traceparent）。无标签时省略或空数组。</p>
    */
   Tags?: Array<StringKeyValue>
+  /**
+   * <p>原始URL</p>
+   */
+  RawResourceUrl?: string
 }
 
 /**
@@ -10132,6 +10136,10 @@ export interface EventView {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Tags?: Array<StringKeyValue>
+  /**
+   * <p>原始URL</p>
+   */
+  RawResourceUrl?: string
 }
 
 /**

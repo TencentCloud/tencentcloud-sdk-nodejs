@@ -1,4 +1,4 @@
-# Release 4.1.365
+# Release 4.1.366
 
 ## 腾讯云智能体开发平台(adp) 版本：2026-05-20
 
@@ -1187,6 +1187,40 @@
 
 ## 负载均衡(clb) 版本：2018-03-17
 
+### 第 184 次发布
+
+发布时间：2026-12-17 01:28:04
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateIntentRouter](https://cloud.tencent.com/document/api/214/133638)
+
+	* 新增入参：DecisionThreshold
+
+* [ModifyIntentRouterAttribute](https://cloud.tencent.com/document/api/214/133633)
+
+	* 新增入参：DecisionThreshold
+
+
+修改数据结构：
+
+* [IntentRouterItem](https://cloud.tencent.com/document/api/214/30694#IntentRouterItem)
+
+	* 新增成员：DecisionThreshold
+
+* [IntentRouterTierItem](https://cloud.tencent.com/document/api/214/30694#IntentRouterTierItem)
+
+	* 新增成员：TierDescription
+
+* [TierItem](https://cloud.tencent.com/document/api/214/30694#TierItem)
+
+	* 新增成员：TierDescription
+
+
 ### 第 183 次发布
 
 发布时间：2026-12-11 01:23:18
@@ -2188,7 +2222,45 @@
 
 
 
+## 腾讯云数据分析智能体(dataagent) 版本：2025-05-13
+
+### 第 27 次发布
+
+发布时间：2026-12-17 01:52:28
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [ChatAI](https://cloud.tencent.com/document/api/1800/125015)
+
+	* 新增入参：ClientRequestId, Operation, QueueId, CommandId
+
+* [StopChatAI](https://cloud.tencent.com/document/api/1800/125011)
+
+	* 新增入参：ProjectId, RunId
+
+
+
+
 ## 大数据智能体工作台DataBuddy(databuddy) 版本：2026-07-15
+
+### 第 29 次发布
+
+发布时间：2026-12-17 01:52:47
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [TagItem](https://cloud.tencent.com/document/api/1835/138006#TagItem)
+
+	* 新增成员：IsDeleted, DeletedBy, DeletedTime
+
 
 ### 第 28 次发布
 
@@ -3458,6 +3530,18 @@
 
 ## 物联网开发平台(iotexplorer) 版本：2019-04-23
 
+### 第 171 次发布
+
+发布时间：2026-12-17 02:18:46
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DeleteCloudStorageVideo](https://cloud.tencent.com/document/api/1081/142387)
+
 ### 第 170 次发布
 
 发布时间：2026-12-09 02:27:55
@@ -3510,6 +3594,21 @@
 
 
 ## 智能视图计算平台(iss) 版本：2023-05-17
+
+### 第 41 次发布
+
+发布时间：2026-12-17 02:24:50
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeRecordPlaybackUrl](https://cloud.tencent.com/document/api/1344/95933)
+
+	* 新增入参：Scale
+
 
 ### 第 40 次发布
 
@@ -3607,6 +3706,18 @@
 
 
 ## 云直播CSS(live) 版本：2018-08-01
+
+### 第 201 次发布
+
+发布时间：2026-12-17 02:29:12
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [DescribeDomainBlackWhiteIpList](https://cloud.tencent.com/document/api/267/142389)
 
 ### 第 200 次发布
 
@@ -4528,6 +4639,25 @@
 
 ## 前端性能监控(rum) 版本：2021-06-22
 
+### 第 62 次发布
+
+发布时间：2026-12-17 02:49:46
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改数据结构：
+
+* [EventView](https://cloud.tencent.com/document/api/1464/61476#EventView)
+
+	* 新增成员：RawResourceUrl
+
+* [ExplorationEventItem](https://cloud.tencent.com/document/api/1464/61476#ExplorationEventItem)
+
+	* 新增成员：RawResourceUrl
+
+
 ### 第 61 次发布
 
 发布时间：2026-12-08 04:11:21
@@ -5289,6 +5419,27 @@
 
 
 ## 边缘安全加速平台(teo) 版本：2022-09-01
+
+### 第 180 次发布
+
+发布时间：2026-12-17 03:08:37
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CheckResource](https://cloud.tencent.com/document/api/1552/142390)
+* [CreateLogStore](https://cloud.tencent.com/document/api/1552/142395)
+* [DeleteLogStore](https://cloud.tencent.com/document/api/1552/142393)
+* [DescribeLogStores](https://cloud.tencent.com/document/api/1552/142392)
+* [ModifyLogStore](https://cloud.tencent.com/document/api/1552/142391)
+
+新增数据结构：
+
+* [LogStore](https://cloud.tencent.com/document/api/1552/80721#LogStore)
+* [LogStoreDataSource](https://cloud.tencent.com/document/api/1552/80721#LogStoreDataSource)
 
 ### 第 179 次发布
 
@@ -6075,6 +6226,25 @@
 
 ## 实时音视频(trtc) 版本：2019-07-22
 
+### 第 165 次发布
+
+发布时间：2026-12-17 03:20:36
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [CreateImageModerationSync](https://cloud.tencent.com/document/api/647/142396)
+
+修改数据结构：
+
+* [AsrParam](https://cloud.tencent.com/document/api/647/44055#AsrParam)
+
+	* 新增成员：ModelType, AsrExtendParams
+
+
 ### 第 164 次发布
 
 发布时间：2026-12-10 03:04:06
@@ -6387,6 +6557,19 @@
 
 ## 云点播(vod) 版本：2018-07-17
 
+### 第 304 次发布
+
+发布时间：2026-12-17 03:27:05
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [VideoCharacterSwap](https://cloud.tencent.com/document/api/266/142398)
+* [VideoFaceSwap](https://cloud.tencent.com/document/api/266/142397)
+
 ### 第 303 次发布
 
 发布时间：2026-12-15 03:01:34
@@ -6535,6 +6718,28 @@
 
 
 ## 私有网络(vpc) 版本：2017-03-12
+
+### 第 318 次发布
+
+发布时间：2026-12-17 03:30:32
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeNatGatewayFlowMonitorDetail](https://cloud.tencent.com/document/api/215/117599)
+
+	* 新增入参：PrivateIpAddress
+
+
+修改数据结构：
+
+* [NatGatewayFlowMonitorDetail](https://cloud.tencent.com/document/api/215/15824#NatGatewayFlowMonitorDetail)
+
+	* 新增成员：InBandwidthLimit, OutBandwidthLimit
+
 
 ### 第 317 次发布
 
@@ -6720,6 +6925,35 @@
 
 
 ## WorkBuddy Enterprise(workbuddyenterprise) 版本：2026-07-09
+
+### 第 15 次发布
+
+发布时间：2026-12-17 03:43:46
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateAgentSession](https://cloud.tencent.com/document/api/1831/138630)
+
+	* 新增入参：SessionConfig
+
+
+新增数据结构：
+
+* [SessionConfig](https://cloud.tencent.com/document/api/1831/138580#SessionConfig)
+* [SessionConfigEnv](https://cloud.tencent.com/document/api/1831/138580#SessionConfigEnv)
+* [SessionConfigEnvSet](https://cloud.tencent.com/document/api/1831/138580#SessionConfigEnvSet)
+* [SessionConfigExpert](https://cloud.tencent.com/document/api/1831/138580#SessionConfigExpert)
+* [SessionConfigExpertSet](https://cloud.tencent.com/document/api/1831/138580#SessionConfigExpertSet)
+* [SessionConfigMCP](https://cloud.tencent.com/document/api/1831/138580#SessionConfigMCP)
+* [SessionConfigMCPJson](https://cloud.tencent.com/document/api/1831/138580#SessionConfigMCPJson)
+* [SessionConfigMCPSet](https://cloud.tencent.com/document/api/1831/138580#SessionConfigMCPSet)
+* [SessionConfigSkill](https://cloud.tencent.com/document/api/1831/138580#SessionConfigSkill)
+* [SessionConfigSkillSet](https://cloud.tencent.com/document/api/1831/138580#SessionConfigSkillSet)
+* [SessionConfigSystemPrompt](https://cloud.tencent.com/document/api/1831/138580#SessionConfigSystemPrompt)
 
 ### 第 14 次发布
 

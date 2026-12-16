@@ -6633,6 +6633,25 @@ export interface SplitMediaTaskConfig {
 }
 
 /**
+ * 水印周期配置。
+ */
+export interface WatermarkCycleConfigForUpdate {
+  /**
+   * 水印在视频里第一次出现的播放时间点，单位：秒。
+   */
+  StartTime?: number
+  /**
+   * 在一个水印周期内，水印显示的持续时间，单位：秒。
+   */
+  DisplayDuration?: number
+  /**
+   * 一个水印周期的持续时间，单位：秒。
+填 0 表示水印只持续一个水印周期（即在整个视频里只显示 DisplayDuration 秒）。
+   */
+  CycleDuration?: number
+}
+
+/**
  * 极速高清参数配置。
  */
 export interface TEHDConfig {
@@ -8253,6 +8272,44 @@ export interface ProcessImageAsyncRequest {
   SessionId?: string
   /**
    * <p>来源上下文，用于透传用户请求信息，音画质重生完成回调将返回该字段值，最长 1000 个字符。</p>
+   */
+  SessionContext?: string
+  /**
+   * <p>任务的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
+   */
+  TasksPriority?: number
+  /**
+   * <p>保留字段，特殊用途时使用。</p>
+   */
+  ExtInfo?: string
+}
+
+/**
+ * VideoFaceSwap请求参数结构体
+ */
+export interface VideoFaceSwapRequest {
+  /**
+   * <p>需编辑的输入视频 URL。</p>
+   */
+  Url: string
+  /**
+   * <p>需编辑的角色。</p>
+   */
+  Persons: Array<FaceSwapPerson>
+  /**
+   * <p><b>点播<a href="https://cloud.tencent.com/document/product/266/14574">应用</a> ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b></p>
+   */
+  SubAppId?: number
+  /**
+   * <p>编辑任务的输出媒体文件配置。</p>
+   */
+  OutputConfig?: VideoFaceSwapOutputConfig
+  /**
+   * <p>用于去重的识别码，如果三天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>
+   */
+  SessionId?: string
+  /**
+   * <p>来源上下文，用于透传用户请求信息，任务完成回调将返回该字段值，最长 1000 个字符。</p>
    */
   SessionContext?: string
   /**
@@ -16394,6 +16451,20 @@ export interface ComplexAdaptiveDynamicStreamingTaskOutput {
    * 自适应码流的播放地址。
    */
   Url?: string
+}
+
+/**
+ * VideoCharacterSwap返回参数结构体
+ */
+export interface VideoCharacterSwapResponse {
+  /**
+   * <p>任务 ID。</p>
+   */
+  TaskId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -28870,22 +28941,17 @@ export interface CommitUploadRequest {
 }
 
 /**
- * 水印周期配置。
+ * VideoFaceSwap返回参数结构体
  */
-export interface WatermarkCycleConfigForUpdate {
+export interface VideoFaceSwapResponse {
   /**
-   * 水印在视频里第一次出现的播放时间点，单位：秒。
+   * <p>任务 ID。</p>
    */
-  StartTime?: number
+  TaskId?: string
   /**
-   * 在一个水印周期内，水印显示的持续时间，单位：秒。
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  DisplayDuration?: number
-  /**
-   * 一个水印周期的持续时间，单位：秒。
-填 0 表示水印只持续一个水印周期（即在整个视频里只显示 DisplayDuration 秒）。
-   */
-  CycleDuration?: number
+  RequestId?: string
 }
 
 /**
@@ -30420,6 +30486,44 @@ export interface CreateSceneAigcVideoTaskRequest {
    * 用户自定义prompt
    */
   Prompt?: string
+}
+
+/**
+ * VideoCharacterSwap请求参数结构体
+ */
+export interface VideoCharacterSwapRequest {
+  /**
+   * <p>需编辑的输入视频 URL。</p>
+   */
+  Url: string
+  /**
+   * <p>新角色图片 URL。</p>
+   */
+  CharacterUrl: string
+  /**
+   * <p><b>点播<a href="https://cloud.tencent.com/document/product/266/14574">应用</a> ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b></p>
+   */
+  SubAppId?: number
+  /**
+   * <p>编辑任务的输出媒体文件配置。</p>
+   */
+  OutputConfig?: VideoCharacterSwapOutputConfig
+  /**
+   * <p>用于去重的识别码，如果三天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>
+   */
+  SessionId?: string
+  /**
+   * <p>来源上下文，用于透传用户请求信息，任务完成回调将返回该字段值，最长 1000 个字符。</p>
+   */
+  SessionContext?: string
+  /**
+   * <p>任务的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
+   */
+  TasksPriority?: number
+  /**
+   * <p>保留字段，特殊用途时使用。</p>
+   */
+  ExtInfo?: string
 }
 
 /**

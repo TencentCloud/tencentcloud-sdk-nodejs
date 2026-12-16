@@ -54,6 +54,7 @@ import {
   ModifyEdgeKVNamespaceRequest,
   PrepaidPlanParam,
   MinimalRequestBodyTransferRate,
+  ManagedRuleAction,
   AccessURLRedirectQueryString,
   BrowserImpersonationDetectionRule,
   DescribeInferenceAPITokensRequest,
@@ -112,7 +113,7 @@ import {
   IdentifyZoneResponse,
   DescribeSecurityAPIServiceRequest,
   UpstreamRequestQueryString,
-  FloatTimingDataItem,
+  CreateLogStoreResponse,
   DeleteJustInTimeTranscodeTemplatesRequest,
   ConfigGroupFunctionRegionSelection,
   ModifyLoadBalancerResponse,
@@ -160,6 +161,7 @@ import {
   OriginGroupReference,
   DeleteLoadBalancerRequest,
   CacheKeyCookie,
+  ModifyLogStoreRequest,
   DescribeInferenceServicesResponse,
   ExceptUserRule,
   SecEntry,
@@ -195,6 +197,7 @@ import {
   DeleteCustomErrorPageRequest,
   CustomField,
   RangeOriginPullParameters,
+  ModifyCustomGroupResponse,
   ApplyFreeCertificateResponse,
   FloatTimingTypeValue,
   BrowserImpersonationDetectionAction,
@@ -207,6 +210,7 @@ import {
   CreateEdgeKVNamespaceRequest,
   SecurityConfig,
   CreateSecurityIPGroupRequest,
+  CheckResourceRequest,
   ModifyPlanRequest,
   DescribeOriginACLResponse,
   SharedCNAMEInfo,
@@ -294,6 +298,7 @@ import {
   Task,
   CreateZoneRequest,
   CreateInferenceAPITokenRequest,
+  LogStoreDataSource,
   DescribeSecurityIPGroupRequest,
   ZoneConfig,
   DescribeTimingL7OriginPullDataRequest,
@@ -311,7 +316,7 @@ import {
   DeleteApplicationProxyRuleResponse,
   DescribeTopFunctionAnalysisDataRequest,
   URLPath,
-  DeleteAccelerationDomainsResponse,
+  DeleteFunctionRulesResponse,
   ExceptionRules,
   ExceptConfig,
   RedirectActionParameters,
@@ -399,6 +404,7 @@ import {
   RuleCondition,
   DescribeOverviewL7DataResponse,
   DescribeSecurityPolicyRequest,
+  OriginGroup,
   DescribeTimingFunctionAnalysisDataRequest,
   DescribeEnvironmentsResponse,
   CacheParameters,
@@ -511,10 +517,10 @@ import {
   FailReason,
   ConfigGroupFunctionTrigger,
   ModifyHostsCertificateRequest,
-  ModifyCustomGroupResponse,
+  DescribeLogStoresRequest,
   ModifyOriginGroupResponse,
   DeleteAccelerationDomainsRequest,
-  ManagedRuleAction,
+  DescribeLogStoresResponse,
   RenewPlanResponse,
   CustomErrorPage,
   DescribeDeployHistoryRequest,
@@ -539,6 +545,7 @@ import {
   DescribeL7AccSettingResponse,
   UpstreamHTTP2Parameters,
   ModifyAliasDomainRequest,
+  LogStore,
   OriginInfo,
   CreateDnsRecordRequest,
   ModifyCustomGroupRequest,
@@ -575,7 +582,7 @@ import {
   CustomVariableOperationRuleAction,
   FileAscriptionInfo,
   CreateRealtimeLogDeliveryTaskResponse,
-  SessionIdAffinityConfig,
+  FloatTimingDataItem,
   DescribeTopL7CacheDataResponse,
   DescribeFunctionRuntimeEnvironmentResponse,
   DescribeInferenceServiceDeploymentLogsRequest,
@@ -607,7 +614,7 @@ import {
   CreateApplicationProxyRuleRequest,
   JustInTimeTranscodeTemplate,
   ModifyInferenceServiceResponse,
-  DescribeDnsRecordsResponse,
+  DDosProtectionConfig,
   CreateWebSecurityTemplateRequest,
   CreateL4ProxyRequest,
   InferenceEnvironmentVariable,
@@ -646,6 +653,7 @@ import {
   ModifyApplicationProxyResponse,
   ModifySecurityIPGroupResponse,
   SecurityType,
+  DeleteLogStoreResponse,
   ZoneSetting,
   ModifyL4ProxyRequest,
   DescribeSecurityJSInjectionRuleRequest,
@@ -667,6 +675,7 @@ import {
   DescribeMultiPathGatewayResponse,
   IPRegionInfo,
   CustomGroupReference,
+  DeleteLogStoreRequest,
   DestroyPlanResponse,
   CreateSecurityAPIResourceRequest,
   TLSConfigParameters,
@@ -681,7 +690,7 @@ import {
   OfflineCacheParameters,
   CustomActionParameters,
   DeleteAliasDomainRequest,
-  DeleteFunctionRulesResponse,
+  DeleteAccelerationDomainsResponse,
   DescribeTopL7AnalysisDataResponse,
   DescribeInferenceDomainsRequest,
   DeleteMultiPathGatewayLineRequest,
@@ -691,8 +700,9 @@ import {
   DescribeOriginProtectionRequest,
   DeleteContentIdentifierResponse,
   DescribeHostsSettingRequest,
+  CreateLogStoreRequest,
   DescribeDDoSAttackEventRequest,
-  OriginGroup,
+  ModifyLogStoreResponse,
   ModifySecurityIPGroupRequest,
   DescribeFunctionReplicasRequest,
   ZoneFullConfig,
@@ -767,7 +777,7 @@ import {
   AliasDomain,
   ImportZoneConfigRequest,
   IpTableRule,
-  DDosProtectionConfig,
+  DescribeDnsRecordsResponse,
   UserRiskProfile,
   ModifyFunctionRuleRequest,
   DescribeSecurityIPGroupResponse,
@@ -841,6 +851,7 @@ import {
   ModifyApplicationProxyStatusResponse,
   DescribeInferenceHardwareSpecificationsRequest,
   DescribeMultiPathGatewayLineResponse,
+  SessionIdAffinityConfig,
   OriginGroupInLoadBalancer,
   FunctionRuleCondition,
   HTTPResponseParameters,
@@ -908,6 +919,7 @@ import {
   CheckCnameStatusRequest,
   CheckFreeCertificateVerificationRequest,
   DetectLengthLimitCondition,
+  CheckResourceResponse,
   InferenceService,
   DeleteInferenceAPITokenResponse,
   ModifySecurityAPIResourceResponse,
@@ -1043,14 +1055,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 本接口（DownloadL4Logs）用于获取四层代理业务的离线日志下载链接。
-   **注意：**仅当离线日志功能开启期间，EO 才会存储相关离线日志并提供下载服务。具体功能介绍请见[文档](https://cloud.tencent.com/document/product/1552/73660)。
+   * 本接口用于查询七层缓存分析时序类流量数据。此接口待废弃，请使用 <a href="https://cloud.tencent.com/document/product/1552/80648">DescribeTimingL7AnalysisData</a> 接口。
    */
-  async DownloadL4Logs(
-    req: DownloadL4LogsRequest,
-    cb?: (error: string, rep: DownloadL4LogsResponse) => void
-  ): Promise<DownloadL4LogsResponse> {
-    return this.request("DownloadL4Logs", req, cb)
+  async DescribeTimingL7CacheData(
+    req: DescribeTimingL7CacheDataRequest,
+    cb?: (error: string, rep: DescribeTimingL7CacheDataResponse) => void
+  ): Promise<DescribeTimingL7CacheDataResponse> {
+    return this.request("DescribeTimingL7CacheData", req, cb)
   }
 
   /**
@@ -1418,6 +1429,17 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 本接口（DownloadL4Logs）用于获取四层代理业务的离线日志下载链接。
+   **注意：**仅当离线日志功能开启期间，EO 才会存储相关离线日志并提供下载服务。具体功能介绍请见[文档](https://cloud.tencent.com/document/product/1552/73660)。
+   */
+  async DownloadL4Logs(
+    req: DownloadL4LogsRequest,
+    cb?: (error: string, rep: DownloadL4LogsResponse) => void
+  ): Promise<DownloadL4LogsResponse> {
+    return this.request("DownloadL4Logs", req, cb)
+  }
+
+  /**
    * 创建预热任务
    */
   async CreatePrefetchTask(
@@ -1532,13 +1554,15 @@ CNAME 模式接入时，若您未完成站点归属权校验，本接口将为�
   }
 
   /**
-   * 查询指定站点下的自定义组列表。本接口只返回每个自定义组前 500 个条目，如需查询组内完整条目请使用 DescribeSecurityCustomGroup 接口查询。
-   */
-  async DescribeCustomGroups(
-    req: DescribeCustomGroupsRequest,
-    cb?: (error: string, rep: DescribeCustomGroupsResponse) => void
-  ): Promise<DescribeCustomGroupsResponse> {
-    return this.request("DescribeCustomGroups", req, cb)
+     * 通过本接口删除 EdgeOne 日志库。通过传入  `ZoneId + LogStoreId` 删除指定日志库。
+删除时会检查待删除的日志库  `LogStore.DataSources` 中是否还存在数据来源，若存在会拒绝删除并返回 `ResourceInUse.LogStoreInUse` 。
+若需要删除存在数据来源的日志库，需要先进行数据来源清理，可根据 `LogStore.DataSources` 中的信息，通过 `DescribeRealtimeLogDeliveryTasks` 接口找到对应的实时日志推送任务，删除推送任务或者修改推送任务目的地。
+     */
+  async DeleteLogStore(
+    req: DeleteLogStoreRequest,
+    cb?: (error: string, rep: DeleteLogStoreResponse) => void
+  ): Promise<DeleteLogStoreResponse> {
+    return this.request("DeleteLogStore", req, cb)
   }
 
   /**
@@ -1740,10 +1764,10 @@ CNAME 模式接入时，若您未完成站点归属权校验，本接口将为�
 | --- | --- |
 | 四层代理日志、边缘函数运行日志 | `custom_endpoint`、`s3`、`aws_s3` 三选一 |
 
-当 `TaskType` 为 `log_analysis` 时：
+当 `TaskType` 为 `log_analysis` 或 `edgeone_logstore` 时：
 
 - 仅支持 `LogType` 为 `l7-access-logs` 或 `web-attack`。
-- 同一 `ZoneId` + `Area` 下，每种 `LogType` 仅允许创建一个任务。
+- 同一 `ZoneId` + `Area` 下，每种 `LogType` 仅允许创建一个任务，`log_analysis`  与 `edgeone_logstore` 两种类型互斥。
 
 **建议**：创建前先通过 [DescribeRealtimeLogDeliveryTasks](https://cloud.tencent.com/document/product/1552/104110) 接口查询已有任务，避免重复添加。
      */
@@ -1762,6 +1786,16 @@ CNAME 模式接入时，若您未完成站点归属权校验，本接口将为�
     cb?: (error: string, rep: ModifyL4ProxyResponse) => void
   ): Promise<ModifyL4ProxyResponse> {
     return this.request("ModifyL4Proxy", req, cb)
+  }
+
+  /**
+   * 通过本接口查询 EdgeOne 日志库列表，支持通过日志库 ID（log-store-id）, 日志类型（log-type）， 数据区域（area）等多个查询条件进行数据过滤，查询支持分页。
+   */
+  async DescribeLogStores(
+    req: DescribeLogStoresRequest,
+    cb?: (error: string, rep: DescribeLogStoresResponse) => void
+  ): Promise<DescribeLogStoresResponse> {
+    return this.request("DescribeLogStores", req, cb)
   }
 
   /**
@@ -1836,13 +1870,13 @@ CNAME 模式接入时，若您未完成站点归属权校验，本接口将为�
   }
 
   /**
-   * 本接口用于查询七层缓存分析时序类流量数据。此接口待废弃，请使用 <a href="https://cloud.tencent.com/document/product/1552/80648">DescribeTimingL7AnalysisData</a> 接口。
+   * 查询指定站点下的自定义组列表。本接口只返回每个自定义组前 500 个条目，如需查询组内完整条目请使用 DescribeSecurityCustomGroup 接口查询。
    */
-  async DescribeTimingL7CacheData(
-    req: DescribeTimingL7CacheDataRequest,
-    cb?: (error: string, rep: DescribeTimingL7CacheDataResponse) => void
-  ): Promise<DescribeTimingL7CacheDataResponse> {
-    return this.request("DescribeTimingL7CacheData", req, cb)
+  async DescribeCustomGroups(
+    req: DescribeCustomGroupsRequest,
+    cb?: (error: string, rep: DescribeCustomGroupsResponse) => void
+  ): Promise<DescribeCustomGroupsResponse> {
+    return this.request("DescribeCustomGroups", req, cb)
   }
 
   /**
@@ -2270,6 +2304,17 @@ CNAME 模式接入时，若您未完成站点归属权校验，本接口将为�
   }
 
   /**
+     * 通过本接口创建 EdgeOne 日志库，创建时需要指定站点（`ZoneId`）、数据地区（`Area`）、日志类型（`LogType`）和日志留存时长（`RetentionDays`），创建成功会返回日志集 ID（`LogStoreId`）。
+同一 `ZoneId` 在同一 `LogType` + `Area` 组合下，只允许创建一个日志库。
+     */
+  async CreateLogStore(
+    req: CreateLogStoreRequest,
+    cb?: (error: string, rep: CreateLogStoreResponse) => void
+  ): Promise<CreateLogStoreResponse> {
+    return this.request("CreateLogStore", req, cb)
+  }
+
+  /**
    * 通过本接口修改多通道安全加速网关信息，如名称、网关 ID、IP、端口等。
    */
   async ModifyMultiPathGateway(
@@ -2341,13 +2386,13 @@ CNAME 模式接入时，若您未完成站点归属权校验，本接口将为�
   }
 
   /**
-   * 您可以通过本接口批量修改 DNS 记录的状态，批量对记录进行开启和停用。
+   * 检查资源是否存在
    */
-  async ModifyDnsRecordsStatus(
-    req: ModifyDnsRecordsStatusRequest,
-    cb?: (error: string, rep: ModifyDnsRecordsStatusResponse) => void
-  ): Promise<ModifyDnsRecordsStatusResponse> {
-    return this.request("ModifyDnsRecordsStatus", req, cb)
+  async CheckResource(
+    req?: CheckResourceRequest,
+    cb?: (error: string, rep: CheckResourceResponse) => void
+  ): Promise<CheckResourceResponse> {
+    return this.request("CheckResource", req, cb)
   }
 
   /**
@@ -2358,6 +2403,18 @@ CNAME 模式接入时，若您未完成站点归属权校验，本接口将为�
     cb?: (error: string, rep: ModifyFunctionResponse) => void
   ): Promise<ModifyFunctionResponse> {
     return this.request("ModifyFunction", req, cb)
+  }
+
+  /**
+     * 通过本接口修改日志库。
+根据站点ID （ZoneId）和日志库 ID（LogStoreId）可指定修改对应日志库的配置，待修改的日志库 ID 可通过 `DescribeLogStores` 接口进行查询。
+当前可支持修改日志库内日志留存时长（RetentionDays）。
+     */
+  async ModifyLogStore(
+    req: ModifyLogStoreRequest,
+    cb?: (error: string, rep: ModifyLogStoreResponse) => void
+  ): Promise<ModifyLogStoreResponse> {
+    return this.request("ModifyLogStore", req, cb)
   }
 
   /**
@@ -3405,6 +3462,16 @@ CNAME 模式接入时，若您未完成站点归属权校验，本接口将为�
     cb?: (error: string, rep: ModifyFunctionComponentBindingsResponse) => void
   ): Promise<ModifyFunctionComponentBindingsResponse> {
     return this.request("ModifyFunctionComponentBindings", req, cb)
+  }
+
+  /**
+   * 您可以通过本接口批量修改 DNS 记录的状态，批量对记录进行开启和停用。
+   */
+  async ModifyDnsRecordsStatus(
+    req: ModifyDnsRecordsStatusRequest,
+    cb?: (error: string, rep: ModifyDnsRecordsStatusResponse) => void
+  ): Promise<ModifyDnsRecordsStatusResponse> {
+    return this.request("ModifyDnsRecordsStatus", req, cb)
   }
 
   /**

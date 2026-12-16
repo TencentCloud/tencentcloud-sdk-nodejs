@@ -3153,7 +3153,7 @@ export interface PGConfig {
    */
   PGSpec?: string
   /**
-   * <p>磁盘大小</p><p>单位：GB</p>
+   * <p>磁盘大小；取值必须大于或等于20且为10的倍数。</p><p>单位：GB</p>
    */
   PGStorage?: number
   /**

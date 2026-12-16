@@ -58,6 +58,7 @@ import {
   DescribeActivateLicenseServiceResponse,
   RenewTWeSeeSubscriptionRequest,
   DeleteProductPrivateCAResponse,
+  DeleteCloudStorageVideoResponse,
   CreateCloudStorageAIServiceTaskRequest,
   DescribeCloudStorageOrderRequest,
   CreateTWeTalkAgentRequest,
@@ -307,6 +308,7 @@ import {
   DescribeTWeSeePersonResponse,
   AppDeviceInfo,
   BatchDescribeTWeSeeOrdersResult,
+  DeleteCloudStorageVideoRequest,
   DescribeCloudStorageResponse,
   ModifyTWeSeePersonRequest,
   TalkAgentBinding,
@@ -2290,6 +2292,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: InvokeCloudStorageAIServiceTaskResponse) => void
   ): Promise<InvokeCloudStorageAIServiceTaskResponse> {
     return this.request("InvokeCloudStorageAIServiceTask", req, cb)
+  }
+
+  /**
+   * 删除云存视频
+   */
+  async DeleteCloudStorageVideo(
+    req: DeleteCloudStorageVideoRequest,
+    cb?: (error: string, rep: DeleteCloudStorageVideoResponse) => void
+  ): Promise<DeleteCloudStorageVideoResponse> {
+    return this.request("DeleteCloudStorageVideo", req, cb)
   }
 
   /**

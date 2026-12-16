@@ -8985,33 +8985,41 @@ export interface DescribeInstanceJumboRequest {
  */
 export interface NatGatewayFlowMonitorDetail {
   /**
-   * 来源`IP`。
+   * <p>来源<code>IP</code>。</p>
    */
   PrivateIpAddress?: string
   /**
-   * 入包量。
+   * <p>入包量。</p>
    */
   InPkg?: number
   /**
-   * 出包量。
+   * <p>出包量。</p>
    */
   OutPkg?: number
   /**
-   * 入流量，单位：`Byte`。
+   * <p>入流量，单位：<code>Byte</code>。</p>
    */
   InTraffic?: number
   /**
-   * 出流量，单位：`Byte`。
+   * <p>出流量，单位：<code>Byte</code>。</p>
    */
   OutTraffic?: number
   /**
-   * 并发连接数。仅标准型nat支持此参数。
+   * <p>并发连接数。仅标准型nat支持此参数。</p>
    */
   ConcurrentConnectionCount?: number
   /**
-   * 新建连接速率。仅标准型nat支持此参数。
+   * <p>新建连接速率。仅标准型nat支持此参数。</p>
    */
   NewConnectionRate?: number
+  /**
+   * <p>入方向带宽限速值。当值为 -1 时，表示未限速；当值大于等于 0 时，表示入方向带宽限速上限。</p><p>单位：Mbps</p><p>默认值：-1</p>
+   */
+  InBandwidthLimit?: number
+  /**
+   * <p>出方向带宽限速值。当值为 -1 时，表示未限速；当值大于等于 0 时，表示出方向带宽限速上限。</p><p>单位：Mbps</p><p>默认值：-1</p>
+   */
+  OutBandwidthLimit?: number
 }
 
 /**
@@ -12416,27 +12424,31 @@ export interface ModifyTrafficMirrorAttributeResponse {
  */
 export interface DescribeNatGatewayFlowMonitorDetailRequest {
   /**
-   * 时间点。表示要查询的时刻。聚合粒度为60、300时，会查询最近一个整分钟开始的聚合周期；聚合粒度为3600时，会查询最近一个整点开始的聚合周期；聚合粒度为86400时，会查询最近一个整天开始的聚合周期。形如：`2019-03-24T10:51:23+08:00`。
+   * <p>时间点。表示要查询的时刻。聚合粒度为60、300时，会查询最近一个整分钟开始的聚合周期；聚合粒度为3600时，会查询最近一个整点开始的聚合周期；聚合粒度为86400时，会查询最近一个整天开始的聚合周期。形如：<code>2019-03-24T10:51:23+08:00</code>。</p>
    */
   TimePoint: string
   /**
-   * NAT网关的ID，形如：`nat-ig8xpno8`。
+   * <p>NAT网关的ID，形如：<code>nat-ig8xpno8</code>。</p>
    */
   NatGatewayId: string
   /**
-   * 展示排序靠前的数据。默认值：10，表示默认展示排序前 10 的数据。最大值：100。
+   * <p>展示排序靠前的数据。默认值：10，表示默认展示排序前 10 的数据。最大值：100。</p>
    */
   TopN?: number
   /**
-   * 排序字段。支持：入包量`InPkg`、出包量`OutPkg`、入流量`InTraffic`、出流量`OutTraffic`，标准型nat额外支持 并发连接数`ConcurrentConnectionCount` 、新建连接速率`NewConnectionRate`。默认值`OutTraffic`。
+   * <p>VPC内部IPv4地址，精确匹配</p>
+   */
+  PrivateIpAddress?: string
+  /**
+   * <p>排序字段。支持：入包量<code>InPkg</code>、出包量<code>OutPkg</code>、入流量<code>InTraffic</code>、出流量<code>OutTraffic</code>，标准型nat额外支持 并发连接数<code>ConcurrentConnectionCount</code> 、新建连接速率<code>NewConnectionRate</code>。默认值<code>OutTraffic</code>。</p>
    */
   OrderField?: string
   /**
-   * 聚合时间粒度。支持：60、300、3600、86400，即按照1分钟、5分钟、1小时、1天进行聚合查询。
+   * <p>聚合时间粒度。支持：60、300、3600、86400，即按照1分钟、5分钟、1小时、1天进行聚合查询。</p>
    */
   AggregationTimeRange?: number
   /**
-   * 是否查询全部指标。默认值：True，表示查询全部指标。
+   * <p>是否查询全部指标。默认值：True，表示查询全部指标。</p>
    */
   AllMetricMode?: boolean
 }
@@ -12466,11 +12478,11 @@ export interface ModifyNetworkInterfaceQosResponse {
  */
 export interface DescribeNatGatewayFlowMonitorDetailResponse {
   /**
-   * 符合条件的对象数。
+   * <p>符合条件的对象数。</p>
    */
   TotalCount?: number
   /**
-   * 网关流量监控明细。
+   * <p>网关流量监控明细。</p>
    */
   NatGatewayFlowMonitorDetailSet?: Array<NatGatewayFlowMonitorDetail>
   /**

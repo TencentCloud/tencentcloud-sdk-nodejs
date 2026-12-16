@@ -698,6 +698,16 @@ it("trtc.v20190722.DescribeUserInfo", async function () {
     }
 })
 
+it("trtc.v20190722.CreateImageModerationSync", async function () {
+    try {
+       const data = await client.CreateImageModerationSync({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("trtc.v20190722.StartMCUMixTranscodeByStrRoomId", async function () {
     try {
        const data = await client.StartMCUMixTranscodeByStrRoomId({})

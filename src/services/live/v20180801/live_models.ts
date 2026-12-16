@@ -12805,6 +12805,40 @@ ExpireTimeDesc：证书过期时间降序。
 }
 
 /**
+ * DescribeDomainBlackWhiteIpList返回参数结构体
+ */
+export interface DescribeDomainBlackWhiteIpListResponse {
+  /**
+   * 黑白名单标识。
+1: 白名单。
+2: 黑名单。
+   */
+  Type?: number
+  /**
+   * ip、ip段，逗号分隔。为空标识未配置。
+   */
+  Ips?: string
+  /**
+   * 调度状态：
+open 表示打开。
+stop 表示关闭。
+   */
+  Action?: string
+  /**
+   * 配置状态：
+on 表示开启状态。
+opening 表示正在开启。
+stopping 表示正在关闭。
+off 表示关闭状态。
+   */
+  Status?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateLiveRecordTemplate请求参数结构体
  */
 export interface CreateLiveRecordTemplateRequest {
@@ -14182,6 +14216,20 @@ export interface DeleteAuditKeywordsResponse {
    * 关键词详情列表。
    */
   Infos?: Array<AuditKeywordDeleteDetail>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DescribeLiveDomain返回参数结构体
+ */
+export interface DescribeLiveDomainResponse {
+  /**
+   * 域名信息。
+   */
+  DomainInfo?: DomainInfo
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -15850,17 +15898,13 @@ export interface DescribeAllStreamPlayInfoListRequest {
 }
 
 /**
- * DescribeLiveDomain返回参数结构体
+ * DescribeDomainBlackWhiteIpList请求参数结构体
  */
-export interface DescribeLiveDomainResponse {
+export interface DescribeDomainBlackWhiteIpListRequest {
   /**
-   * 域名信息。
+   * 域名
    */
-  DomainInfo?: DomainInfo
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
+  Domain: string
 }
 
 /**

@@ -781,6 +781,20 @@ export interface MinimalRequestBodyTransferRate {
 }
 
 /**
+ * 托管规则的项配置
+ */
+export interface ManagedRuleAction {
+  /**
+   * 托管规则组下的具体项，用于改写此单条规则项配置的内容，具体参考产品文档。
+   */
+  RuleId: string
+  /**
+   * RuleId 中指定托管规则项的处置动作。 SecurityAction 的 Name 取值支持：<li>Deny：拦截，响应拦截页面；</li><li>Monitor：观察，不处理请求记录安全事件到日志中；</li><li>Disabled：未启用，不扫描请求跳过该规则。</li>
+   */
+  Action: SecurityAction
+}
+
+/**
  * 访问 URL 重定向 配置参数。
  */
 export interface AccessURLRedirectQueryString {
@@ -1388,7 +1402,7 @@ export interface CreateRealtimeLogDeliveryTaskRequest {
    */
   TaskName: string
   /**
-   * <p>实时日志投递任务类型，取值有：<ul><li>cls: 推送到腾讯云 CLS；</li><li>custom_endpoint：推送到自定义 HTTP(S) 地址；</li><li>s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址，当 <code>LogType = web-attack</code> 时不支持该任务类型；</li><li>aws_s3：推送到 AWS S3 存储桶地址，使用 IAM 角色授权，免长期密钥，仅适用于 AWS 原生 S3；</li><li>edgeone_logstore：推送到 EdgeOne 日志库，作为<a href="https://cloud.tencent.com/document/product/1552/124661"> EdgeOne 日志分析</a> 的数据来源。仅当 <code>LogType = l7-access-logs</code> 或 <code>web-attack</code> 时支持。</li><li><s>log_analysis：推送到 EdgeOne 日志分析。</s><strong>注意</strong>：此类型已废弃不再支持新增，如需继续推送日志到 EdgeOne 日志分析功能使用，请使用 edgeone_logstore 作为替代。</li></ul></p>
+   * <p>实时日志投递任务类型，取值有：</p><ul><li>cls: 推送到腾讯云 CLS；</li><li>custom_endpoint：推送到自定义 HTTP(S) 地址；</li><li>s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址，当 <code>LogType = web-attack</code> 时不支持该任务类型；</li><li>aws_s3：推送到 AWS S3 存储桶地址，使用 IAM 角色授权，免长期密钥，仅适用于 AWS 原生 S3；</li><li>edgeone_logstore：推送到 EdgeOne 日志库，作为<a href="https://cloud.tencent.com/document/product/1552/124661"> EdgeOne 日志分析</a> 的数据来源。仅当 <code>LogType = l7-access-logs</code> 或 <code>web-attack</code> 时支持。</li><li><s>log_analysis：推送到 EdgeOne 日志分析。</s><strong>注意</strong>：此类型已废弃不再支持新增，如需继续推送日志到 EdgeOne 日志分析功能使用，请使用 edgeone_logstore 作为替代。</li></ul><p></p>
    */
   TaskType: string
   /**
@@ -2033,17 +2047,17 @@ export interface UpstreamRequestQueryString {
 }
 
 /**
- * 统计曲线数据项
+ * CreateLogStore返回参数结构体
  */
-export interface FloatTimingDataItem {
+export interface CreateLogStoreResponse {
   /**
-   * 返回数据对应时间点，采用 unix 秒级时间戳。
+   * <p>本次创建出的日志库 ID 。</p>
    */
-  Timestamp?: number
+  LogStoreId?: string
   /**
-   * 具体数值。
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Value?: number
+  RequestId?: string
 }
 
 /**
@@ -3199,6 +3213,24 @@ export interface CacheKeyCookie {
 }
 
 /**
+ * ModifyLogStore请求参数结构体
+ */
+export interface ModifyLogStoreRequest {
+  /**
+   * <p>待修改的日志库所属站点 ID。</p>
+   */
+  ZoneId: string
+  /**
+   * <p>待修改的日志库 ID 。</p>
+   */
+  LogStoreId: string
+  /**
+   * <p>日志库内日志留存时长，单位：天。可选值：<ul><li>31 ；</li><li>183 ；</li><li>365 。</li></ul><strong>注意</strong>：修改日志存储时长后，已有日志与新增日志将统一按照修改后存储时长淘汰，预计 24 小时左右生效。<strong>上一次修改生效前不可再次修改，请谨慎修改</strong>。</p>
+   */
+  RetentionDays?: number
+}
+
+/**
  * DescribeInferenceServices返回参数结构体
  */
 export interface DescribeInferenceServicesResponse {
@@ -4043,6 +4075,16 @@ export interface RangeOriginPullParameters {
 }
 
 /**
+ * ModifyCustomGroup返回参数结构体
+ */
+export interface ModifyCustomGroupResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ApplyFreeCertificate返回参数结构体
  */
 export interface ApplyFreeCertificateResponse {
@@ -4301,6 +4343,11 @@ export interface CreateSecurityIPGroupRequest {
    */
   IPGroup: IPGroup
 }
+
+/**
+ * CheckResource请求参数结构体
+ */
+export type CheckResourceRequest = null
 
 /**
  * ModifyPlan请求参数结构体
@@ -6077,6 +6124,21 @@ export interface CreateInferenceAPITokenRequest {
 }
 
 /**
+ * 日志库内日志来源，当前支持的日志来源为实时日志投递任务。
+可通过 [DescribeRealtimeLogDeliveryTasks](https://cloud.tencent.com/document/product/1552/104110) 接口查询对应实时日志投递任务详情。
+ */
+export interface LogStoreDataSource {
+  /**
+   * <p>实时日志投递任务归属站点 ID 。</p>
+   */
+  ZoneId?: string
+  /**
+   * <p>写入本日志库的实时日志投递任务 ID 。</p>
+   */
+  RealtimeLogDeliveryTaskId?: string
+}
+
+/**
  * DescribeSecurityIPGroup请求参数结构体
  */
 export interface DescribeSecurityIPGroupRequest {
@@ -6533,9 +6595,9 @@ export interface URLPath {
 }
 
 /**
- * DeleteAccelerationDomains返回参数结构体
+ * DeleteFunctionRules返回参数结构体
  */
-export interface DeleteAccelerationDomainsResponse {
+export interface DeleteFunctionRulesResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -8647,6 +8709,46 @@ export interface DescribeSecurityPolicyRequest {
    * 指定域名。当 Entity 参数值为 Host 时，使用本参数指定的域名级策略查询域名配置，例如：使用 www.example.com ，配置该域名的域名级策略。
    */
   Host?: string
+}
+
+/**
+ * 源站组信息
+ */
+export interface OriginGroup {
+  /**
+   * 源站组ID。
+   */
+  GroupId?: string
+  /**
+   * 源站组名称。
+   */
+  Name?: string
+  /**
+   * 源站组类型，取值有：
+<li>GENERAL：通用型源站组；</li>
+<li>HTTP： HTTP专用型源站组。</li>
+   */
+  Type?: string
+  /**
+   * 源站记录信息。
+   */
+  Records?: Array<OriginRecord>
+  /**
+   * 源站组被引用实例列表。
+   */
+  References?: Array<OriginGroupReference>
+  /**
+   * 源站组创建时间。
+   */
+  CreateTime?: string
+  /**
+   * 源站组更新时间。
+   */
+  UpdateTime?: string
+  /**
+   * 回源Host Header。
+   */
+  HostHeader?: string
 }
 
 /**
@@ -11048,13 +11150,25 @@ export interface ModifyHostsCertificateRequest {
 }
 
 /**
- * ModifyCustomGroup返回参数结构体
+ * DescribeLogStores请求参数结构体
  */
-export interface ModifyCustomGroupResponse {
+export interface DescribeLogStoresRequest {
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>站点 ID 集合。最多传入 100 个站点 ID，若需查询腾讯云主账号下所有站点数据，请用 <code>["*"]</code> 代替，查询账号级别数据需具备本接口全部站点资源权限。</p>
    */
-  RequestId?: string
+  ZoneIds: Array<string>
+  /**
+   * <p>过滤条件，Filters.Values 的上限为 20。详细的过滤条件如下：</p><ul><li>log-store-id：按日志库 ID 过滤；</li><li>area：按数据区域过滤，取值有： <ol>mainland：中国大陆;</ol><ol>overseas：全球（不含中国大陆）；</ol></li><li>log-type：按日志类型过滤，取值有： <ol>l7-access-logs：七层访问日志；</ol><ol>web-attack：托管规则日志。</ol></li></ul><p></p>
+   */
+  Filters?: Array<AdvancedFilter>
+  /**
+   * <p>分页查询限制数目，默认值：20，最大值 100。</p>
+   */
+  Limit?: number
+  /**
+   * <p>分页查询偏移量，默认为 0。</p>
+   */
+  Offset?: number
 }
 
 /**
@@ -11088,17 +11202,21 @@ export interface DeleteAccelerationDomainsRequest {
 }
 
 /**
- * 托管规则的项配置
+ * DescribeLogStores返回参数结构体
  */
-export interface ManagedRuleAction {
+export interface DescribeLogStoresResponse {
   /**
-   * 托管规则组下的具体项，用于改写此单条规则项配置的内容，具体参考产品文档。
+   * <p>符合条件的日志库列表。</p>
    */
-  RuleId: string
+  LogStores?: Array<LogStore>
   /**
-   * RuleId 中指定托管规则项的处置动作。 SecurityAction 的 Name 取值支持：<li>Deny：拦截，响应拦截页面；</li><li>Monitor：观察，不处理请求记录安全事件到日志中；</li><li>Disabled：未启用，不扫描请求跳过该规则。</li>
+   * <p>符合条件的日志库总数。</p>
    */
-  Action: SecurityAction
+  TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -11522,6 +11640,48 @@ export interface ModifyAliasDomainRequest {
    * 当 CertType 取值为 hosting 时填入相应证书 ID。
    */
   CertId?: Array<string>
+}
+
+/**
+ * 日志分析日志库。
+ */
+export interface LogStore {
+  /**
+   * <p>日志库所属站点 ID 。</p>
+   */
+  ZoneId?: string
+  /**
+   * <p>日志库 ID 。</p>
+   */
+  LogStoreId?: string
+  /**
+   * <p>日志类型。取值有：</p><ul><li>l7-access-logs ：七层访问日志；</li><li>web-attack ：托管规则日志。</li></ul><p></p>
+   */
+  LogType?: string
+  /**
+   * <p>数据区域。取值有：</p><ul><li>mainland ：中国大陆；</li><li>overseas ：全球（不含中国大陆）。</li></ul><p></p>
+   */
+  Area?: string
+  /**
+   * <p>日志库当前存储量，单位：<code>Byte</code> 。</p>
+   */
+  UsedStorageSize?: number
+  /**
+   * <p>日志库内日志留存时长，单位：天。取值有：</p><ul><li>31；</li><li>183；</li><li>365。</li></ul><p></p>
+   */
+  RetentionDays?: number
+  /**
+   * <p>日志库内日志来源明细列表。</p>
+   */
+  DataSources?: Array<LogStoreDataSource>
+  /**
+   * <p>创建时间。</p>
+   */
+  CreateTime?: string
+  /**
+   * <p>更新时间。</p>
+   */
+  UpdateTime?: string
 }
 
 /**
@@ -12320,17 +12480,17 @@ export interface CreateRealtimeLogDeliveryTaskResponse {
 }
 
 /**
- * 基于会话ID的亲和配置。
+ * 统计曲线数据项
  */
-export interface SessionIdAffinityConfig {
+export interface FloatTimingDataItem {
   /**
-   * <p>会话 ID 参数的传递位置。不填写时默认为 Header。</p><p>枚举值：</p><ul><li>Header： 在请求头中传递参数。</li></ul><p>默认值：Header。</p>
+   * 返回数据对应时间点，采用 unix 秒级时间戳。
    */
-  Source?: string
+  Timestamp?: number
   /**
-   * <p>传递会话 ID 的请求头名称。当 Source 为 Header 时必填。<br>不填写时默认为 EO-Infer-Session-Id。</p><p>入参限制：长度为 1-64 个字符，仅支持字母、数字、中划线。</p><p>默认值：EO-Infer-Session-Id。</p>
+   * 具体数值。
    */
-  HeaderName?: string
+  Value?: number
 }
 
 /**
@@ -13037,21 +13197,31 @@ export interface ModifyInferenceServiceResponse {
 }
 
 /**
- * DescribeDnsRecords返回参数结构体
+ * 适用于四层代理或 Web 站点服务的独立 DDoS 防护规格配置。
  */
-export interface DescribeDnsRecordsResponse {
+export interface DDosProtectionConfig {
   /**
-   * DNS 记录总数。
+   * 中国大陆地区独立 DDoS 防护的规格。详情请参考 [独立 DDoS 防护相关费用](https://cloud.tencent.com/document/product/1552/94162)
+<li>PLATFORM：平台默认防护，即不开启独立 DDoS 防护；</li>
+<li>BASE30_MAX300：开启独立 DDoS 防护，提供 30 Gbps 保底防护带宽以及 300 Gbps 弹性防护带宽；</li>
+<li>BASE60_MAX600：开启独立 DDoS 防护，提供 60 Gbps 保底防护带宽以及 600 Gbps 弹性防护带宽。</li>不填写参数时，取默认值 PLATFORM。
    */
-  TotalCount?: number
+  LevelMainland?: string
   /**
-   * DNS 记录列表。
+   * 中国大陆地区独立 DDoS 防护的弹性防护带宽配置。
+仅当开启中国大陆区域独立 DDos 防护时有效（详见 LevelMainland 参数配置），且取值范围有如下限制：
+<li>开启中国大陆地区独立 DDoS 防护，使用 30 Gbps 保底防护带宽规格时（ LevelMainland 参数值为 BASE30_MAX300 ）：有效取值范围为 30 至 300，单位为 Gbps；</li>
+<li>开启中国大陆地区独立 DDoS 防护，使用 60 Gbps 保底防护带宽规格时（ LevelMainland 参数值为 BASE60_MAX600 ）：有效取值范围为 60 至 600，单位为 Gbps；</li>
+<li>使用平台默认防护（ LevelMainland 参数值为 PLATFORM ）：不支持配置，本参数值无效。</li>
    */
-  DnsRecords?: Array<DnsRecord>
+  MaxBandwidthMainland?: number
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * 全球（除中国大陆以外）地区独立 DDoS 防护的规格。
+<li>PLATFORM：平台默认防护，即不开启独立 DDoS 防护；</li>
+<li>ANYCAST300：开启独立 DDoS 防护，提供 300 Gbps 防护带宽；</li>
+<li>ANYCAST_ALLIN：开启独立 DDoS 防护，使用全部可用防护资源进行防护。</li>不填写参数时，取默认值 PLATFORM。
    */
-  RequestId?: string
+  LevelOverseas?: string
 }
 
 /**
@@ -14121,6 +14291,16 @@ export interface SecurityType {
 }
 
 /**
+ * DeleteLogStore返回参数结构体
+ */
+export interface DeleteLogStoreResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 站点配置。
  */
 export interface ZoneSetting {
@@ -14693,6 +14873,20 @@ export interface CustomGroupReference {
 }
 
 /**
+ * DeleteLogStore请求参数结构体
+ */
+export interface DeleteLogStoreRequest {
+  /**
+   * <p>待删除的日志库所属站点 ID 。</p>
+   */
+  ZoneId: string
+  /**
+   * <p>待删除的日志库 ID 。</p>
+   */
+  LogStoreId: string
+}
+
+/**
  * DestroyPlan返回参数结构体
  */
 export interface DestroyPlanResponse {
@@ -14922,9 +15116,9 @@ export interface DeleteAliasDomainRequest {
 }
 
 /**
- * DeleteFunctionRules返回参数结构体
+ * DeleteAccelerationDomains返回参数结构体
  */
-export interface DeleteFunctionRulesResponse {
+export interface DeleteAccelerationDomainsResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -15163,6 +15357,28 @@ export interface DescribeHostsSettingRequest {
 }
 
 /**
+ * CreateLogStore请求参数结构体
+ */
+export interface CreateLogStoreRequest {
+  /**
+   * <p>日志库所属站点 ID 。</p>
+   */
+  ZoneId: string
+  /**
+   * <p>日志类型。取值有：</p><ul><li>l7-access-logs ：七层访问日志；</li><li>web-attack ：托管规则日志。</li></ul><p></p>
+   */
+  LogType: string
+  /**
+   * <p>数据区域。取值有：</p><ul><li>mainland ：中国大陆；</li><li>overseas ：全球（不含中国大陆）。</li></ul><p></p>
+   */
+  Area: string
+  /**
+   * <p>日志库内日志留存时长，单位：天。可选值：</p><ul><li>31 ；</li><li>183 ；</li><li>365 。</li></ul><p></p>
+   */
+  RetentionDays: number
+}
+
+/**
  * DescribeDDoSAttackEvent请求参数结构体
  */
 export interface DescribeDDoSAttackEventRequest {
@@ -15216,43 +15432,13 @@ export interface DescribeDDoSAttackEventRequest {
 }
 
 /**
- * 源站组信息
+ * ModifyLogStore返回参数结构体
  */
-export interface OriginGroup {
+export interface ModifyLogStoreResponse {
   /**
-   * 源站组ID。
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  GroupId?: string
-  /**
-   * 源站组名称。
-   */
-  Name?: string
-  /**
-   * 源站组类型，取值有：
-<li>GENERAL：通用型源站组；</li>
-<li>HTTP： HTTP专用型源站组。</li>
-   */
-  Type?: string
-  /**
-   * 源站记录信息。
-   */
-  Records?: Array<OriginRecord>
-  /**
-   * 源站组被引用实例列表。
-   */
-  References?: Array<OriginGroupReference>
-  /**
-   * 源站组创建时间。
-   */
-  CreateTime?: string
-  /**
-   * 源站组更新时间。
-   */
-  UpdateTime?: string
-  /**
-   * 回源Host Header。
-   */
-  HostHeader?: string
+  RequestId?: string
 }
 
 /**
@@ -16903,31 +17089,21 @@ export interface IpTableRule {
 }
 
 /**
- * 适用于四层代理或 Web 站点服务的独立 DDoS 防护规格配置。
+ * DescribeDnsRecords返回参数结构体
  */
-export interface DDosProtectionConfig {
+export interface DescribeDnsRecordsResponse {
   /**
-   * 中国大陆地区独立 DDoS 防护的规格。详情请参考 [独立 DDoS 防护相关费用](https://cloud.tencent.com/document/product/1552/94162)
-<li>PLATFORM：平台默认防护，即不开启独立 DDoS 防护；</li>
-<li>BASE30_MAX300：开启独立 DDoS 防护，提供 30 Gbps 保底防护带宽以及 300 Gbps 弹性防护带宽；</li>
-<li>BASE60_MAX600：开启独立 DDoS 防护，提供 60 Gbps 保底防护带宽以及 600 Gbps 弹性防护带宽。</li>不填写参数时，取默认值 PLATFORM。
+   * DNS 记录总数。
    */
-  LevelMainland?: string
+  TotalCount?: number
   /**
-   * 中国大陆地区独立 DDoS 防护的弹性防护带宽配置。
-仅当开启中国大陆区域独立 DDos 防护时有效（详见 LevelMainland 参数配置），且取值范围有如下限制：
-<li>开启中国大陆地区独立 DDoS 防护，使用 30 Gbps 保底防护带宽规格时（ LevelMainland 参数值为 BASE30_MAX300 ）：有效取值范围为 30 至 300，单位为 Gbps；</li>
-<li>开启中国大陆地区独立 DDoS 防护，使用 60 Gbps 保底防护带宽规格时（ LevelMainland 参数值为 BASE60_MAX600 ）：有效取值范围为 60 至 600，单位为 Gbps；</li>
-<li>使用平台默认防护（ LevelMainland 参数值为 PLATFORM ）：不支持配置，本参数值无效。</li>
+   * DNS 记录列表。
    */
-  MaxBandwidthMainland?: number
+  DnsRecords?: Array<DnsRecord>
   /**
-   * 全球（除中国大陆以外）地区独立 DDoS 防护的规格。
-<li>PLATFORM：平台默认防护，即不开启独立 DDoS 防护；</li>
-<li>ANYCAST300：开启独立 DDoS 防护，提供 300 Gbps 防护带宽；</li>
-<li>ANYCAST_ALLIN：开启独立 DDoS 防护，使用全部可用防护资源进行防护。</li>不填写参数时，取默认值 PLATFORM。
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  LevelOverseas?: string
+  RequestId?: string
 }
 
 /**
@@ -18608,6 +18784,20 @@ export interface DescribeMultiPathGatewayLineResponse {
 }
 
 /**
+ * 基于会话ID的亲和配置。
+ */
+export interface SessionIdAffinityConfig {
+  /**
+   * <p>会话 ID 参数的传递位置。不填写时默认为 Header。</p><p>枚举值：</p><ul><li>Header： 在请求头中传递参数。</li></ul><p>默认值：Header。</p>
+   */
+  Source?: string
+  /**
+   * <p>传递会话 ID 的请求头名称。当 Source 为 Header 时必填。<br>不填写时默认为 EO-Infer-Session-Id。</p><p>入参限制：长度为 1-64 个字符，仅支持字母、数字、中划线。</p><p>默认值：EO-Infer-Session-Id。</p>
+   */
+  HeaderName?: string
+}
+
+/**
  * 负载均衡实例中需要绑定的源站组和优先级关系。
  */
 export interface OriginGroupInLoadBalancer {
@@ -19887,6 +20077,20 @@ export interface DetectLengthLimitCondition {
 <li>128KB。</li>
    */
   Values: Array<string>
+}
+
+/**
+ * CheckResource返回参数结构体
+ */
+export interface CheckResourceResponse {
+  /**
+   * <p>资源是否存在</p>
+   */
+  IsExistsResource?: boolean
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**

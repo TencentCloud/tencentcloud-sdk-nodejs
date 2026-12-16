@@ -1568,6 +1568,16 @@ it("iotexplorer.v20190423.InvokeCloudStorageAIServiceTask", async function () {
     }
 })
 
+it("iotexplorer.v20190423.DeleteCloudStorageVideo", async function () {
+    try {
+       const data = await client.DeleteCloudStorageVideo({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("iotexplorer.v20190423.ModifyProject", async function () {
     try {
        const data = await client.ModifyProject({})

@@ -565,6 +565,7 @@ import {
   CreateRecordTaskResponse,
   DescribeCustomDictTemplatesRequest,
   DescribeLiveDomainCertBindingsRequest,
+  DescribeDomainBlackWhiteIpListResponse,
   CreateLiveRecordTemplateRequest,
   CreateVideoRedrawTaskResponse,
   AddCasterOutputInfoResponse,
@@ -633,6 +634,7 @@ import {
   ModifyCasterMarkPicInfoResponse,
   PlaySumStatInfo,
   DeleteAuditKeywordsResponse,
+  DescribeLiveDomainResponse,
   DescribeLiveAvatarTemporaryScriptListRequest,
   RefererAuthConfig,
   TranscodeDetailInfo,
@@ -710,7 +712,7 @@ import {
   CreateAvatarEditingLiveRequest,
   DescribeMonitorReportRequest,
   DescribeAllStreamPlayInfoListRequest,
-  DescribeLiveDomainResponse,
+  DescribeDomainBlackWhiteIpListRequest,
   DescribeLiveXP2PDetailInfoListRequest,
   DescribePullTransformPushInfoListResponse,
   CreateCasterPgmFromPvwRequest,
@@ -1556,13 +1558,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 获取单个录制模板。
+   * 获取播放域名，ip 访问控制，黑白名单信息。
    */
-  async DescribeLiveRecordTemplate(
-    req: DescribeLiveRecordTemplateRequest,
-    cb?: (error: string, rep: DescribeLiveRecordTemplateResponse) => void
-  ): Promise<DescribeLiveRecordTemplateResponse> {
-    return this.request("DescribeLiveRecordTemplate", req, cb)
+  async DescribeDomainBlackWhiteIpList(
+    req: DescribeDomainBlackWhiteIpListRequest,
+    cb?: (error: string, rep: DescribeDomainBlackWhiteIpListResponse) => void
+  ): Promise<DescribeDomainBlackWhiteIpListResponse> {
+    return this.request("DescribeDomainBlackWhiteIpList", req, cb)
   }
 
   /**
@@ -2172,6 +2174,16 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
     cb?: (error: string, rep: CreateCasterResponse) => void
   ): Promise<CreateCasterResponse> {
     return this.request("CreateCaster", req, cb)
+  }
+
+  /**
+   * 获取单个录制模板。
+   */
+  async DescribeLiveRecordTemplate(
+    req: DescribeLiveRecordTemplateRequest,
+    cb?: (error: string, rep: DescribeLiveRecordTemplateResponse) => void
+  ): Promise<DescribeLiveRecordTemplateResponse> {
+    return this.request("DescribeLiveRecordTemplate", req, cb)
   }
 
   /**
