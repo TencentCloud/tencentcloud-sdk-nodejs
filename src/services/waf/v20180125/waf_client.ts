@@ -49,7 +49,7 @@ import {
   ModifyApiSecSensitiveRuleResponse,
   CCRuleItem,
   DescribeCertificateVerifyResultResponse,
-  ModifyUserSignatureRuleResponse,
+  CustomPageItem,
   ModifyApiAnalyzeStatusRequest,
   InstanceBriefInfo,
   DescribeWafAutoDenyRulesRequest,
@@ -71,10 +71,12 @@ import {
   DescribeModuleStatusResponse,
   AccessKeyValueInfo,
   LLMOptionsItem,
+  DescribeLogHistogramResponse,
   KVInt,
   ProtectGroupInfo,
   AddAntiInfoLeakRulesRequest,
   BotToken,
+  AddBlockPageResponse,
   UpdateRateLimitV2Request,
   DeleteAttackWhiteRuleResponse,
   LLMRisks,
@@ -139,7 +141,7 @@ import {
   Rule,
   DescribePostCKafkaFlowsResponse,
   ModifyLLMKeywordLibraryResponse,
-  Strategy,
+  AddBlockPageRequest,
   RemoveBypassAllRuleRequest,
   ModifyOwaspDomainUpdateStatusRequest,
   DescribeLLMSdkAccessResponse,
@@ -170,6 +172,7 @@ import {
   ModifySpartaProtectionRequest,
   LLMImageTrendItem,
   DeleteAttackDownloadRecordRequest,
+  ModifyUserSignatureRuleResponse,
   DescribeAntiFakeRulesRequest,
   DescribeVipInfoRequest,
   DescribeExportsResponse,
@@ -184,9 +187,10 @@ import {
   CreatePostCKafkaFlowResponse,
   FieldWriteConfig,
   LLMTokenUsage,
+  DeleteBlockPageRequest,
   ModifyWafThreatenIntelligenceResponse,
   DescribeUserDomainInfoResponse,
-  QueryBypassAllStatusResponse,
+  AddResponsePageRequest,
   MatchOption,
   ModifyOwaspRuleTypeActionResponse,
   LoadBalancer,
@@ -259,7 +263,7 @@ import {
   ModifyBotStatusRequest,
   ModifyHostFlowModeRequest,
   GetOrganizationRoleResponse,
-  DescribeLogHistogramResponse,
+  CustomHeader,
   LLMSensitiveValueLevel,
   CreateHostRequest,
   ModifyInstanceAttackLogPostRequest,
@@ -268,6 +272,7 @@ import {
   DescribeApiSecSensitiveRuleListRequest,
   ModifyCustomWhiteRuleResponse,
   SearchItem,
+  DescribePortsResponse,
   ApiPkg,
   ModifyBotSceneStatusRequest,
   DescribeAreaBanSupportAreasResponse,
@@ -279,6 +284,7 @@ import {
   DescribeUserSignatureClassResponse,
   DescribePortsRequest,
   DeleteOwaspWhiteRuleRequest,
+  DescribeCustomPageResponse,
   ModifyLLMWafDLPRuleResponse,
   AreaBanRule,
   DescribeTlsVersionRequest,
@@ -313,6 +319,7 @@ import {
   BatchIpAccessControlItem,
   UserWhiteRule,
   PortInfo,
+  AddResponsePageResponse,
   AddAttackWhiteRuleRequest,
   ModifyProtectionLevelResponse,
   ApiSecSensitiveRule,
@@ -326,6 +333,7 @@ import {
   PromptDetectResult,
   ModifyOwaspRuleTypeActionRequest,
   ModifyWafThreatenIntelligenceRequest,
+  Strategy,
   DescribeApiListVersionTwoRequest,
   ModifyInstanceQpsLimitResponse,
   ReqUserRule,
@@ -356,10 +364,12 @@ import {
   ApiSecSensitiveWhiteField,
   DescribeRuleLimitResponse,
   DeleteProtectGroupRequest,
+  QueryBypassAllStatusResponse,
   LimitPath,
   TLSVersion,
   DescribeBatchCustomWhiteRulesResponse,
   ModifyOwaspRuleTypeLevelRequest,
+  DeleteResponsePageResponse,
   GetInstanceQpsLimitRequest,
   LLMMonPkg,
   ModifyOwaspDomainUpdateStatusResponse,
@@ -379,6 +389,7 @@ import {
   DescribeIpHitItemsResponse,
   ModifyHostResponse,
   ModifyLLMWafDLPRuleRequest,
+  DescribeCustomPageRequest,
   DescribeCertificateVerifyResultRequest,
   DescribeUserCdcClbWafRegionsRequest,
   ParamCompareList,
@@ -478,7 +489,7 @@ import {
   TimedJob,
   SwitchElasticModeRequest,
   DomainPackageNew,
-  ModifyDomainsCLSStatusResponse,
+  DescribeCustomPageRuleResponse,
   ModifyBotStatusResponse,
   ModifyCustomRuleStatusResponse,
   CreateExportRequest,
@@ -538,6 +549,7 @@ import {
   ModifyUserLevelRequest,
   DeleteProtectGroupDomainResponse,
   DescribeCCRuleRequest,
+  ModifyDomainsCLSStatusRequest,
   BatchOperateUserSignatureRulesRequest,
   IntentDetectResult,
   GetAttackDownloadRecordsResponse,
@@ -561,7 +573,9 @@ import {
   DescribeAccessExportsResponse,
   DeleteCustomRuleResponse,
   SkillScanCapabilityTag,
+  ModifyOwaspRuleTypeLevelResponse,
   UpstreamRule,
+  DeleteBlockPageResponse,
   DescribeHistogramRequest,
   DeleteCCRuleResponse,
   DescribeAreaBanAreasRsp,
@@ -590,11 +604,11 @@ import {
   ModifyUserSignatureRuleV2Response,
   AccessLogItems,
   ModifyInstanceNameRequest,
-  DescribePortsResponse,
+  DescribeCiphersDetailRequest,
   DedicatedIPPkg,
   ModifyBatchCustomWhiteRuleResponse,
   DescribeProtectGroupRequest,
-  ModifyOwaspRuleTypeLevelResponse,
+  ModifyDomainsCLSStatusResponse,
   ModifyDomainWhiteRuleRequest,
   DescribeLLMContentSecCheckResponse,
   DescribePeakPointsRequest,
@@ -614,7 +628,7 @@ import {
   DescribeAntiInfoLeakageRulesResponse,
   AddAreaBanAreasResponse,
   DescribeScanIpResponse,
-  DescribeSkillSecScanResultRequest,
+  CustomPageRuleItem,
   OwaspRule,
   GetAttackHistogramRequest,
   RuleList,
@@ -625,11 +639,11 @@ import {
   ModifyCustomWhiteRuleRequest,
   DeleteCustomWhiteRuleRequest,
   ModifyInstanceRenewFlagResponse,
-  ModifySpartaProtectionResponse,
+  DescribeSkillSecScanResultRequest,
   ModifyOwaspRuleTypeStatusResponse,
   AddAttackWhiteRuleResponse,
   DescribeApiAggregateTopNResponse,
-  ImportIpAccessControlResponse,
+  DescribeCustomPageRuleRequest,
   DescribeWafThreatenIntelligenceResponse,
   DescribeTopicsResponse,
   BatchCustomWhiteRule,
@@ -644,6 +658,7 @@ import {
   DescribeExportsRequest,
   ModifyAreaBanAreasRequest,
   ModifyModuleStatusResponse,
+  DeleteResponsePageRequest,
   RuleDetail,
   InOutputBotUCBRule,
   AttackLogInfo,
@@ -686,7 +701,6 @@ import {
   EnableClientMsgResponse,
   DestroyPostCKafkaFlowResponse,
   ModifyLLMContentRuleStatusRequest,
-  DescribeCiphersDetailRequest,
   DescribeDomainVerifyResultResponse,
   AddCustomRuleRequest,
   DeleteCCRuleRequest,
@@ -711,13 +725,14 @@ import {
   DescribeBotSceneOverviewResponse,
   DescribeVipInfoResponse,
   DescribeLLMKeywordLibraryResponse,
+  ModifySpartaProtectionResponse,
   ProtectGroupDomainInfo,
   TokenVerifyRule,
   BotTopItem,
   DescribeRuleLimitRequest,
   UrlHitInfo,
   LimitMethod,
-  ModifyDomainsCLSStatusRequest,
+  ImportIpAccessControlResponse,
   DeleteAccessExportRequest,
   DescribeTlsVersionResponse,
   DescribeDomainWhiteRulesResponse,
@@ -783,6 +798,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DeleteBatchCustomRuleResponse) => void
   ): Promise<DeleteBatchCustomRuleResponse> {
     return this.request("DeleteBatchCustomRule", req, cb)
+  }
+
+  /**
+   * 更新大模型内容安全规则
+   */
+  async ModifyLLMContentRule(
+    req: ModifyLLMContentRuleRequest,
+    cb?: (error: string, rep: ModifyLLMContentRuleResponse) => void
+  ): Promise<ModifyLLMContentRuleResponse> {
+    return this.request("ModifyLLMContentRule", req, cb)
   }
 
   /**
@@ -1288,6 +1313,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 添加自定义拦截页面，每个用户最多允许添加5个自定义拦截页面，添加完后需要审核通过才可以应用到域名。
+   */
+  async AddBlockPage(
+    req: AddBlockPageRequest,
+    cb?: (error: string, rep: AddBlockPageResponse) => void
+  ): Promise<AddBlockPageResponse> {
+    return this.request("AddBlockPage", req, cb)
+  }
+
+  /**
    * 删除一键bypass规则
    */
   async RemoveBypassAllRule(
@@ -1408,13 +1443,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 计费资源购买、续费下单接口
+   * 删除自定义拦截页面，所有应用了该拦截页面的域名都会自动删除该拦截页面。
    */
-  async CreateDeals(
-    req: CreateDealsRequest,
-    cb?: (error: string, rep: CreateDealsResponse) => void
-  ): Promise<CreateDealsResponse> {
-    return this.request("CreateDeals", req, cb)
+  async DeleteBlockPage(
+    req: DeleteBlockPageRequest,
+    cb?: (error: string, rep: DeleteBlockPageResponse) => void
+  ): Promise<DeleteBlockPageResponse> {
+    return this.request("DeleteBlockPage", req, cb)
   }
 
   /**
@@ -1458,13 +1493,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 修改Bot-ID规则配置1
+   * 删除自定义响应页面，所有应用了该响应页面的域名都会自动删除该响应页面。
    */
-  async ModifyBotIdRule(
-    req: ModifyBotIdRuleRequest,
-    cb?: (error: string, rep: ModifyBotIdRuleResponse) => void
-  ): Promise<ModifyBotIdRuleResponse> {
-    return this.request("ModifyBotIdRule", req, cb)
+  async DeleteResponsePage(
+    req: DeleteResponsePageRequest,
+    cb?: (error: string, rep: DeleteResponsePageResponse) => void
+  ): Promise<DeleteResponsePageResponse> {
+    return this.request("DeleteResponsePage", req, cb)
   }
 
   /**
@@ -1589,13 +1624,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 更新大模型内容安全规则
+   * 信息防泄漏切换规则开关
    */
-  async ModifyLLMContentRule(
-    req: ModifyLLMContentRuleRequest,
-    cb?: (error: string, rep: ModifyLLMContentRuleResponse) => void
-  ): Promise<ModifyLLMContentRuleResponse> {
-    return this.request("ModifyLLMContentRule", req, cb)
+  async ModifyAntiInfoLeakRuleStatus(
+    req: ModifyAntiInfoLeakRuleStatusRequest,
+    cb?: (error: string, rep: ModifyAntiInfoLeakRuleStatusResponse) => void
+  ): Promise<ModifyAntiInfoLeakRuleStatusResponse> {
+    return this.request("ModifyAntiInfoLeakRuleStatus", req, cb)
   }
 
   /**
@@ -1819,6 +1854,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 添加自定义响应页面，每个用户最多允许添加5个自定义响应页面，添加完后需要审核通过才可以应用到域名。
+   */
+  async AddResponsePage(
+    req: AddResponsePageRequest,
+    cb?: (error: string, rep: AddResponsePageResponse) => void
+  ): Promise<AddResponsePageResponse> {
+    return this.request("AddResponsePage", req, cb)
+  }
+
+  /**
    * 查询规则引擎的规则类型列表
    */
   async DescribeOwaspRuleTypes(
@@ -1859,13 +1904,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 获取防护配置中的访问控制策略列表
+   * 添加地域封禁中的地域信息
    */
-  async DescribeCustomRuleList(
-    req: DescribeCustomRuleListRequest,
-    cb?: (error: string, rep: DescribeCustomRuleListResponse) => void
-  ): Promise<DescribeCustomRuleListResponse> {
-    return this.request("DescribeCustomRuleList", req, cb)
+  async AddAreaBanAreas(
+    req: AddAreaBanAreasRequest,
+    cb?: (error: string, rep: AddAreaBanAreasResponse) => void
+  ): Promise<AddAreaBanAreasResponse> {
+    return this.request("AddAreaBanAreas", req, cb)
   }
 
   /**
@@ -1886,6 +1931,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: GetOrganizationRoleResponse) => void
   ): Promise<GetOrganizationRoleResponse> {
     return this.request("GetOrganizationRole", req, cb)
+  }
+
+  /**
+   * 查看CLB/TSE防护对象列表
+   */
+  async DescribeObjects(
+    req: DescribeObjectsRequest,
+    cb?: (error: string, rep: DescribeObjectsResponse) => void
+  ): Promise<DescribeObjectsResponse> {
+    return this.request("DescribeObjects", req, cb)
   }
 
   /**
@@ -2309,13 +2364,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查看CLB/TSE防护对象列表
+   * 计费资源购买、续费下单接口
    */
-  async DescribeObjects(
-    req: DescribeObjectsRequest,
-    cb?: (error: string, rep: DescribeObjectsResponse) => void
-  ): Promise<DescribeObjectsResponse> {
-    return this.request("DescribeObjects", req, cb)
+  async CreateDeals(
+    req: CreateDealsRequest,
+    cb?: (error: string, rep: CreateDealsResponse) => void
+  ): Promise<CreateDealsResponse> {
+    return this.request("CreateDeals", req, cb)
   }
 
   /**
@@ -2399,13 +2454,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 添加地域封禁中的地域信息
+   * 获取防护配置中的访问控制策略列表
    */
-  async AddAreaBanAreas(
-    req: AddAreaBanAreasRequest,
-    cb?: (error: string, rep: AddAreaBanAreasResponse) => void
-  ): Promise<AddAreaBanAreasResponse> {
-    return this.request("AddAreaBanAreas", req, cb)
+  async DescribeCustomRuleList(
+    req: DescribeCustomRuleListRequest,
+    cb?: (error: string, rep: DescribeCustomRuleListResponse) => void
+  ): Promise<DescribeCustomRuleListResponse> {
+    return this.request("DescribeCustomRuleList", req, cb)
   }
 
   /**
@@ -2612,13 +2667,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 信息防泄漏切换规则开关
+   * 展示自定义页面的引用规则
    */
-  async ModifyAntiInfoLeakRuleStatus(
-    req: ModifyAntiInfoLeakRuleStatusRequest,
-    cb?: (error: string, rep: ModifyAntiInfoLeakRuleStatusResponse) => void
-  ): Promise<ModifyAntiInfoLeakRuleStatusResponse> {
-    return this.request("ModifyAntiInfoLeakRuleStatus", req, cb)
+  async DescribeCustomPageRule(
+    req: DescribeCustomPageRuleRequest,
+    cb?: (error: string, rep: DescribeCustomPageRuleResponse) => void
+  ): Promise<DescribeCustomPageRuleResponse> {
+    return this.request("DescribeCustomPageRule", req, cb)
   }
 
   /**
@@ -3064,6 +3119,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 展示自定义页面
+   */
+  async DescribeCustomPage(
+    req: DescribeCustomPageRequest,
+    cb?: (error: string, rep: DescribeCustomPageResponse) => void
+  ): Promise<DescribeCustomPageResponse> {
+    return this.request("DescribeCustomPage", req, cb)
+  }
+
+  /**
    * clb-waf中添加防护域名
    */
   async CreateHost(
@@ -3242,5 +3307,15 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: ModifyUserLevelResponse) => void
   ): Promise<ModifyUserLevelResponse> {
     return this.request("ModifyUserLevel", req, cb)
+  }
+
+  /**
+   * 修改Bot-ID规则配置1
+   */
+  async ModifyBotIdRule(
+    req: ModifyBotIdRuleRequest,
+    cb?: (error: string, rep: ModifyBotIdRuleResponse) => void
+  ): Promise<ModifyBotIdRuleResponse> {
+    return this.request("ModifyBotIdRule", req, cb)
   }
 }

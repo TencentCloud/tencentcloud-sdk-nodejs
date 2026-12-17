@@ -164,6 +164,20 @@ export interface CustomGuardrailBindableResource {
 }
 
 /**
+ * DescribeAIGWLLMModelBillingCatalogs返回参数结构体
+ */
+export interface DescribeAIGWLLMModelBillingCatalogsResponse {
+  /**
+   * <p>模型计费目录查询结果。</p>
+   */
+  Result?: AIGWLLMModelBillingCatalogsResult
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * AI 网关意图路由配置
  */
 export interface AIGWIntentRoute {
@@ -450,20 +464,6 @@ export interface CNAPIGwAIServiceSourceList {
    * <p>总数</p>
    */
   TotalCount?: number
-}
-
-/**
- * 模型和供应商明细
- */
-export interface AIGWAllowedModel {
-  /**
-   * <p>模型名称。</p>
-   */
-  Model?: string
-  /**
-   * <p>模型供应商标识；请求按所属接口要求填写，历史响应可能省略。</p>
-   */
-  Provider?: string
 }
 
 /**
@@ -790,6 +790,36 @@ export interface AIGWJWTCredentialConfig {
 }
 
 /**
+ * DescribeCloudNativeAPIGatewayLLMModelPriceList请求参数结构体
+ */
+export interface DescribeCloudNativeAPIGatewayLLMModelPriceListRequest {
+  /**
+   * <p>网关实例Id</p>
+   */
+  GatewayId: string
+  /**
+   * 过滤条件，Name支持Provider、PriceType、PriceUnit、CustomProviderName、CustomProviderId、SceneType；SceneType仅作分类，不改变价格唯一身份。
+   */
+  Filters?: Array<Filter>
+  /**
+   * <p>模型服务/模型供应商 关键字模糊查询</p>
+   */
+  Keyword?: string
+  /**
+   * <p>分页查询限制</p>
+   */
+  Limit?: number
+  /**
+   * <p>分页查询偏移量</p>
+   */
+  Offset?: number
+  /**
+   * 是否仅返回可应用官方价的单价。可选且不设置默认值；显式传入优先于旧拼写OnlyAppliableOfficialPrice，包括false。
+   */
+  OnlyApplicableOfficialPrice?: boolean
+}
+
+/**
  * DescribeCloudNativeAPIGatewayLLMCacheOverview请求参数结构体
  */
 export interface DescribeCloudNativeAPIGatewayLLMCacheOverviewRequest {
@@ -851,6 +881,56 @@ export interface AIGWOIDCAuthPluginConfig {
    * <p>客户端密钥</p>
    */
   ClientSecret?: string
+}
+
+/**
+ * ModifyCloudNativeAPIGatewayMCPTool请求参数结构体
+ */
+export interface ModifyCloudNativeAPIGatewayMCPToolRequest {
+  /**
+   * <p>网关实例 id</p>
+   */
+  GatewayId: string
+  /**
+   * <p>MCPserverId</p>
+   */
+  ServerId: string
+  /**
+   * <p>工具 id</p>
+   */
+  ToolId: string
+  /**
+   * <p>工具名字</p>
+   */
+  Name: string
+  /**
+   * <p>路径</p>
+   */
+  Path: string
+  /**
+   * <p>报文格式</p>
+   */
+  ContentType: string
+  /**
+   * <p>请求方法</p><p>枚举值：</p><ul><li>GET： GET</li><li>PUT： PUT</li><li>POST： POST</li><li>DELETE： DELETE</li><li>PATCH： PATCH</li></ul>
+   */
+  Method: string
+  /**
+   * <p>展示</p>
+   */
+  DisplayName?: string
+  /**
+   * <p>输入参数</p>
+   */
+  InputParams?: Array<CNAPIGwMCPToolParam>
+  /**
+   * <p>描述</p>
+   */
+  Description?: string
+  /**
+   * <p>tool版本</p>
+   */
+  ToolVersion?: string
 }
 
 /**
@@ -1583,6 +1663,28 @@ export interface ApplyCloudNativeAPIGatewayLLMCacheRequest {
 }
 
 /**
+ * DescribeAIGWMAGList请求参数结构体
+ */
+export interface DescribeAIGWMAGListRequest {
+  /**
+   * <p>网关实例id</p>
+   */
+  GatewayId: string
+  /**
+   * <p>每页条数</p>
+   */
+  Limit: number
+  /**
+   * <p>起始位置</p>
+   */
+  Offset: number
+  /**
+   * <p>过滤条件：支持 Name（MAG 名称）/ ModelName（模型名称，如 gpt-4o）/ Provider（供应商）</p>
+   */
+  Filters?: Array<Filter>
+}
+
+/**
  * AI 网关token长度路由配置
  */
 export interface AIGWTokenLengthRoute {
@@ -1787,6 +1889,20 @@ export interface DeleteCloudNativeAPIGatewaySecretKeyResponse {
 }
 
 /**
+ * AI网关创建模型服务单价响应结果
+ */
+export interface AIGWLLMModelPriceCreationResult {
+  /**
+   * <p>创建模型单价配置是否成功</p><p>枚举值：</p><ul><li>true： 创建成功</li><li>false： 创建失败</li></ul>
+   */
+  Success?: boolean
+  /**
+   * <p>模型单价Id</p>
+   */
+  ModelPriceId?: string
+}
+
+/**
  * DescribeCloudNativeAPIGatewayMCPTool请求参数结构体
  */
 export interface DescribeCloudNativeAPIGatewayMCPToolRequest {
@@ -1942,17 +2058,13 @@ export interface AIGWQuotaDetail {
 }
 
 /**
- * 列表过滤条件，模糊匹配
+ * 缓存感知路由
  */
-export interface ListFilter {
+export interface AIGWCacheAwareRouteConfig {
   /**
-   * 过滤字段
+   * <p>前缀缓存感知路由模型服务列表</p>
    */
-  Key?: string
-  /**
-   * 过滤值
-   */
-  Value?: string
+  Candidates?: Array<AIGWCacheAwareRouteCandidate>
 }
 
 /**
@@ -2301,6 +2413,62 @@ export interface ModifyAIGWLLMModelAPIIPRestrictionRequest {
 }
 
 /**
+ * AI网关模型官方价格结构
+ */
+export interface AIGWOfficialModelPriceItem {
+  /**
+   * <p>单价类型</p><p>枚举值：</p><ul><li>Fixed： 固定价</li><li>Tiered： 阶梯价</li></ul>
+   */
+  PriceType?: string
+  /**
+   * <p>单价计量单位</p><p>枚举值：</p><ul><li>Per1KTokens： 每1千Tokens</li><li>Per1MTokens： 每1百万Tokens</li></ul>
+   */
+  PriceUnit?: string
+  /**
+   * <p>货币单位</p><p>枚举值：</p><ul><li>CNY： 人民币元</li></ul><p>当前仅支持CNY</p>
+   */
+  Currency?: string
+  /**
+   * <p>模型输入单价</p>
+   */
+  InputPrice?: string
+  /**
+   * <p>缓存命中模型输入单价</p>
+   */
+  CachedInputPrice?: string
+  /**
+   * <p>模型输出单价</p>
+   */
+  OutputPrice?: string
+  /**
+   * <p>阶梯价配置</p>
+   */
+  Tiers?: Array<AIGWLLMModelPriceTier>
+  /**
+   * <p>分时段计费单价配置</p>
+   */
+  TimePeriods?: Array<AIGWModelPriceTimePeriodItem>
+  /**
+   * <p>分时段计价未命中任何时段时使用的默认价格</p>
+   */
+  DefaultPrice?: AIGWModelPriceDefaultPrice
+}
+
+/**
+ * DescribeCloudNativeAPIGatewayLLMModelPriceList返回参数结构体
+ */
+export interface DescribeCloudNativeAPIGatewayLLMModelPriceListResponse {
+  /**
+   * <p>模型单价配置列表查询结果</p>
+   */
+  Result?: AIGWLLMModelPriceListResult
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeAIGWCustomGuardrailCapabilities请求参数结构体
  */
 export interface DescribeAIGWCustomGuardrailCapabilitiesRequest {
@@ -2565,6 +2733,20 @@ export interface AIGWOAuthCredentialConfig {
 }
 
 /**
+ * 模型支持的固定计费项定义。
+ */
+export interface AIGWLLMModelBillingItemDefinition {
+  /**
+   * 固定计费项编码。
+   */
+  ItemCode?: string
+  /**
+   * 计费项或固定档位的展示说明。
+   */
+  DisplayName?: string
+}
+
+/**
  * DescribeAIGWConsumerGroupAIQuotaList返回参数结构体
  */
 export interface DescribeAIGWConsumerGroupAIQuotaListResponse {
@@ -2576,6 +2758,40 @@ export interface DescribeAIGWConsumerGroupAIQuotaListResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeAIGWLLMModelBillingCatalogs请求参数结构体
+ */
+export interface DescribeAIGWLLMModelBillingCatalogsRequest {
+  /**
+   * <p>网关实例ID。</p>
+   */
+  GatewayId: string
+  /**
+   * <p>供应商type，最多64字符。</p>
+   */
+  Provider?: string
+  /**
+   * <p>最多6项：Embedding / Rerank / Video / ASR / TTS / Image。</p>
+   */
+  SceneTypes?: Array<string>
+  /**
+   * <p>按目录ID精确筛选，上限64字符，新ID为32位无连字符UUID。</p>
+   */
+  CatalogId?: string
+  /**
+   * <p>匹配模型ID及目录模型展示名，最多128字符。</p>
+   */
+  Keyword?: string
+  /**
+   * <p>每页条数，默认20，最大200。</p>
+   */
+  Limit?: number
+  /**
+   * <p>分页偏移量，默认0。</p>
+   */
+  Offset?: number
 }
 
 /**
@@ -3002,6 +3218,20 @@ export interface DescribeAIGWCustomGuardrailPolicyListRequest {
 }
 
 /**
+ * DescribeAIGWCustomGuardrailPolicy返回参数结构体
+ */
+export interface DescribeAIGWCustomGuardrailPolicyResponse {
+  /**
+   * <p>接口业务结果，位于完整云 API 响应 Response.Result。存在 Success 时仍须单独判断；Response.RequestId 是本次云 API 请求标识。</p>
+   */
+  Result?: DescribeAIGWCustomGuardrailPolicyResult
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * AI 网关 MCP Server 网关验签配置
  */
 export interface AIGWGatewayVerifyConfig {
@@ -3179,16 +3409,6 @@ export interface AIGWRouteSessionAffinityConfig {
 }
 
 /**
- * DeleteCloudNativeAPIGatewayAIQuota返回参数结构体
- */
-export interface DeleteCloudNativeAPIGatewayAIQuotaResponse {
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
-}
-
-/**
  * 降级服务元素
  */
 export interface AIGWFallbackServiceItem {
@@ -3260,6 +3480,97 @@ export interface DescribeCloudNativeAPIGatewayMCPServerAuthResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * ModifyCloudNativeAPIGatewayLLMModelPrice请求参数结构体
+ */
+export interface ModifyCloudNativeAPIGatewayLLMModelPriceRequest {
+  /**
+   * <p>网关实例Id</p>
+   */
+  GatewayId: string
+  /**
+   * <p>模型单价配置Id</p>
+   * @deprecated
+   */
+  Id?: number
+  /**
+   * <p>模型单价配置UUID</p>
+   */
+  ModelPriceId?: string
+  /**
+   * <p>模型输入单价</p>
+   */
+  InputPrice?: string
+  /**
+   * <p>模型输出单价</p>
+   */
+  OutputPrice?: string
+  /**
+   * <p>单价类型支持 Fixed、Tiered、TimeBased，多模态计价仅支持 Fixed。</p>
+   */
+  PriceType?: string
+  /**
+   * <p>计价单位支持 Per1KTokens、Per1MTokens、PerSecond、PerMinute、Per1KCharacters、Per10KCharacters、PerImage、PerRequest、PerCredit（按积分），新格式的所有计费项共用目录 PriceUnits 中的一个单位。</p>
+   */
+  PriceUnit?: string
+  /**
+   * <p>货币单位，当前只支持CNY</p><p>枚举值：</p><ul><li>CNY： 人民币</li></ul>
+   */
+  Currency?: string
+  /**
+   * <p>模型命中缓存输入单价</p>
+   */
+  CachedInputPrice?: string
+  /**
+   * <p>模型阶梯价配置</p>
+   */
+  Tiers?: Array<AIGWLLMModelPriceTier>
+  /**
+   * <p>模型供应商type</p>
+   */
+  Provider?: string
+  /**
+   * <p>模型名称</p>
+   */
+  ModelName?: string
+  /**
+   * <p>自定义模型供应商名称</p>
+   */
+  CustomProviderName?: string
+  /**
+   * <p>自定义供应商 ID。只有 provider- 前缀才绑定；不传或空串表示不绑定。其他取值忽略，不落库、不下发。</p>
+   */
+  CustomProviderId?: string
+  /**
+   * <p>额外信息列表</p>
+   */
+  ExtParams?: Array<KeyValue>
+  /**
+   * <p>分时段计费单价配置</p>
+   */
+  TimePeriods?: Array<AIGWModelPriceTimePeriodItem>
+  /**
+   * <p>分时段计费为命中任一时段时的默认单价</p>
+   */
+  DefaultPrice?: AIGWModelPriceDefaultPrice
+  /**
+   * <p>已有多模态单价的模型场景，传入时须与原值一致。</p>
+   */
+  SceneType?: string
+  /**
+   * <p>已有多模态单价绑定的目录 ID，传入时须与原值一致。</p>
+   */
+  CatalogId?: string
+  /**
+   * <p>已有多模态单价绑定的目录版本，传入时须与原值一致。</p>
+   */
+  CatalogVersion?: number
+  /**
+   * <p>传入时用 1 至 256 个目录计费项完整替换原列表，序列化后最多 65535 字节。</p>
+   */
+  PriceItems?: Array<AIGWLLMModelPriceBillingItem>
 }
 
 /**
@@ -3600,6 +3911,20 @@ export interface KongServicePreview {
 }
 
 /**
+ * 模型访问组列表
+ */
+export interface AIGWMAGList {
+  /**
+   * <p>总数</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>MAG列表</p>
+   */
+  MagList?: Array<AIGWMAGInfo>
+}
+
+/**
  * CreateCloudNativeAPIGatewayLLMModelService返回参数结构体
  */
 export interface CreateCloudNativeAPIGatewayLLMModelServiceResponse {
@@ -3672,6 +3997,20 @@ export interface AIGWHeaderRule {
 }
 
 /**
+ * 模型单价固定计费项，共用顶层PriceUnit。
+ */
+export interface AIGWLLMModelPriceBillingItem {
+  /**
+   * 目录返回的固定计费项编码，不支持自定义条件表达式。
+   */
+  ItemCode: string
+  /**
+   * 非负十进制人民币单价字符串，最多8位整数和8位小数，允许零价，不支持科学计数法。
+   */
+  Price: string
+}
+
+/**
  * DescribeCloudNativeAPIGatewayLLMCacheOverview返回参数结构体
  */
 export interface DescribeCloudNativeAPIGatewayLLMCacheOverviewResponse {
@@ -3700,17 +4039,102 @@ export interface AIGWCustomHeaderCredentialConfig {
 }
 
 /**
- * 数据库探测信息
+ * 服务的后端配置
  */
-export interface AIGWAISourceProbeInfo {
+export interface KongUpstreamInfo {
   /**
-   * <p>探测到的数据库服务端版本</p>
+   * 负载均衡算法，默认为 round-robin，还支持 least-connections，consisten_hashing
    */
-  Version?: string
+  Algorithm?: string
   /**
-   * <p>本次探测的连接耗时（毫秒）</p>
+   * CVM弹性伸缩组端口
    */
-  LatencyMs?: number
+  AutoScalingCvmPort?: number
+  /**
+   * CVM弹性伸缩组ID
+   */
+  AutoScalingGroupID?: string
+  /**
+   * CVM弹性伸缩组生命周期挂钩状态
+   */
+  AutoScalingHookStatus?: string
+  /**
+   * CVM弹性伸缩组使用的CVM TAT命令状态
+   */
+  AutoScalingTatCmdStatus?: string
+  /**
+   * upstream健康状态HEALTHY（健康）, UNHEALTHY（异常）, HEALTHCHECKS_OFF（未开启）和NONE（不支持健康检查）
+   */
+  HealthStatus?: string
+  /**
+   * IP或域名
+   */
+  Host?: string
+  /**
+   * 命名空间
+   */
+  Namespace?: string
+  /**
+   * 端口
+   */
+  Port?: number
+  /**
+   * 精确的服务来源类型，新建服务来源时候传入的类型
+   */
+  RealSourceType?: string
+  /**
+   * 云函数是否开启CAM鉴权，不填时默认为开启(true)
+   */
+  ScfCamAuthEnable?: boolean
+  /**
+   * 云函数是否开启Base64编码，默认为false
+   */
+  ScfIsBase64Encoded?: boolean
+  /**
+   * 云函数是否开启响应集成，默认为false
+   */
+  ScfIsIntegratedResponse?: boolean
+  /**
+   * SCF函数名
+   */
+  ScfLambdaName?: string
+  /**
+   * SCF函数版本
+   */
+  ScfLambdaQualifier?: string
+  /**
+   * SCF函数命名空间
+   */
+  ScfNamespace?: string
+  /**
+   * SCF函数类型
+   */
+  ScfType?: string
+  /**
+   * 服务（注册中心或Kubernetes中的服务）名字
+   */
+  ServiceName?: string
+  /**
+   * 冷启动时间，单位秒
+   */
+  SlowStart?: number
+  /**
+   * 服务来源ID
+   */
+  SourceID?: string
+  /**
+   * 服务来源的名字
+   */
+  SourceName?: string
+  /**
+   * 服务来源类型
+   */
+  SourceType?: string
+  /**
+   * 服务后端类型是IPList时提供
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Targets?: Array<KongTarget>
 }
 
 /**
@@ -4152,6 +4576,24 @@ export interface CustomGuardrailFilterConfig {
 }
 
 /**
+ * 分时段计价未命中任何时段时使用的默认价格。
+ */
+export interface AIGWModelPriceDefaultPrice {
+  /**
+   * <p>模型输入单价</p>
+   */
+  InputPrice?: string
+  /**
+   * <p>模型缓存命中输入单价</p>
+   */
+  CachedInputPrice?: string
+  /**
+   * <p>模型输出单价</p>
+   */
+  OutputPrice?: string
+}
+
+/**
  * DescribeAIGWConsumerGroupAIQuotaAllocation返回参数结构体
  */
 export interface DescribeAIGWConsumerGroupAIQuotaAllocationResponse {
@@ -4560,6 +5002,25 @@ export interface DeleteCloudNativeAPIGatewayMCPRouteRequest {
 }
 
 /**
+ * DeleteCloudNativeAPIGatewayLLMModelPrice请求参数结构体
+ */
+export interface DeleteCloudNativeAPIGatewayLLMModelPriceRequest {
+  /**
+   * <p>网关实例ID</p>
+   */
+  GatewayId: string
+  /**
+   * <p>模型价格ID</p>
+   * @deprecated
+   */
+  Id?: number
+  /**
+   * <p>模型单价配置UUID</p>
+   */
+  ModelPriceId?: string
+}
+
+/**
  * 修改配额接口响应结构
  */
 export interface AIGWModifyAIQuotaResult {
@@ -4924,6 +5385,20 @@ export interface CustomGuardrailDecisionConfigInput {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   RewriteEnabled?: boolean
+}
+
+/**
+ * CreateCloudNativeAPIGatewayLLMModelPrice返回参数结构体
+ */
+export interface CreateCloudNativeAPIGatewayLLMModelPriceResponse {
+  /**
+   * <p>创建模型单价配置结果</p>
+   */
+  Result?: AIGWLLMModelPriceCreationResult
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -5368,6 +5843,20 @@ export interface AddCloudNativeAPIGatewayConsumerGroupAuthRequest {
 }
 
 /**
+ * 模型单价供应商出参
+ */
+export interface AIGWLLMModelPriceProvider {
+  /**
+   * <p>供应商类型标识，如 openai。</p>
+   */
+  Provider?: string
+  /**
+   * <p>供应商名称</p>
+   */
+  ProviderName?: string
+}
+
+/**
  * CreateCloudNativeAPIGatewayMCPTool返回参数结构体
  */
 export interface CreateCloudNativeAPIGatewayMCPToolResponse {
@@ -5382,48 +5871,13 @@ export interface CreateCloudNativeAPIGatewayMCPToolResponse {
 }
 
 /**
- * 通过OpenAPI文件导入MCP tools的预览内容
+ * DeleteCloudNativeAPIGatewayAIQuota返回参数结构体
  */
-export interface CNAPIGwMCPToolPreview {
+export interface DeleteCloudNativeAPIGatewayAIQuotaResponse {
   /**
-   * <p>MCP Tool入参的ContentType</p><p>枚举值：</p><ul><li>application/json： json格式</li><li>application/x-www-form-urlencoded： 表单格式</li></ul>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  ContentType?: string
-  /**
-   * <p>MCP Tool的描述</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Description?: string
-  /**
-   * <p>MCP Tool的参数</p>
-   */
-  InputParams?: Array<CNAPIGwMCPToolParam>
-  /**
-   * <p>MCP Tool的请求方法</p>
-   */
-  Method?: string
-  /**
-   * <p>MCP Tool名字</p>
-   */
-  Name?: string
-  /**
-   * <p>MCP Tool的请求路径</p>
-   */
-  Path?: string
-  /**
-   * <p>MCP Tool的状态</p><p>枚举值：</p><ul><li>Valid： 可导入</li><li>Invalid： 不可导入</li></ul>
-   */
-  Status?: string
-  /**
-   * <p>不可导入的原因</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  StatusMessage?: string
-  /**
-   * <p>虚拟MCP Server的tools的完整url路径</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  UpstreamUrl?: string
+  RequestId?: string
 }
 
 /**
@@ -5576,6 +6030,32 @@ export interface DeleteCloudNativeAPIGatewayMCPToolRequest {
 }
 
 /**
+ * CreateAIGWMAG请求参数结构体
+ */
+export interface CreateAIGWMAGRequest {
+  /**
+   * <p>网关实例id</p>
+   */
+  GatewayId: string
+  /**
+   * <p>MAG 名称</p>
+   */
+  Name: string
+  /**
+   * <p>模型名称列表</p>
+   */
+  ModelNames: Array<string>
+  /**
+   * <p>描述</p>
+   */
+  Description?: string
+  /**
+   * <p>模型和供应商明细</p>
+   */
+  AllowedModels?: Array<AIGWAllowedModel>
+}
+
+/**
  * 查询自定义安全护栏能力结果
  */
 export interface DescribeAIGWCustomGuardrailCapabilitiesResult {
@@ -5702,6 +6182,84 @@ export interface AIGWLLMCacheConfigList {
 }
 
 /**
+ * CreateCloudNativeAPIGatewayMCPServer请求参数结构体
+ */
+export interface CreateCloudNativeAPIGatewayMCPServerRequest {
+  /**
+   * <p>实例 ID</p>
+   */
+  GatewayId: string
+  /**
+   * <p>名字</p>
+   */
+  Name: string
+  /**
+   * <p>展示名字</p>
+   */
+  DisplayName: string
+  /**
+   * <p>MCP服务类型</p><p>枚举值：</p><ul><li>MCP： MCP</li><li>Rest2MCP： Rest2MCP</li><li>Database： Database</li></ul>
+   */
+  ServerType: string
+  /**
+   * <p>传输协议：StreamableHttp或SSE</p><p>枚举值：</p><ul><li>StreamableHttp： Streamable HTTP</li><li>SSE： Server-Sent Events</li></ul>
+   */
+  Transport: string
+  /**
+   * <p>后端类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Registry： 普通注册中心</li><li>HostIP： 域名或ip</li><li>VirtualMCPServer： 虚拟MCPServer</li><li>DNS： 私有域名</li><li>Kubernetes： Kubernetes服务</li><li>Database： 数据库</li></ul>
+   */
+  UpstreamType: string
+  /**
+   * <p>注册中心来源信息</p>
+   */
+  UpstreamInfo?: AIGWMCPUpstreamInfo
+  /**
+   * <p>会话配置</p>
+   */
+  SessionConfig?: AIGWMCPSessionConfig
+  /**
+   * <p>超时时间，单位ms，最大60000</p>
+   */
+  Timeout?: number
+  /**
+   * <p>重试次数，最大3次</p>
+   */
+  RetryCount?: number
+  /**
+   * <p>描述</p>
+   */
+  Description?: string
+  /**
+   * <p>是否启用健康检查</p>
+   */
+  EnableHealthCheck?: boolean
+  /**
+   * <p>健康检查配置</p>
+   */
+  HealthCheck?: AIGWHealthCheckSetting
+  /**
+   * <p>是否开启保留原Host功能</p>
+   */
+  PreserveHost?: boolean
+  /**
+   * <p>日志采集配置</p>
+   */
+  LogConfig?: AIGWLogConfig
+  /**
+   * <p>服务级参数改写规则</p>
+   */
+  ParamRewriteConfig?: AIGWMCPServerParamRewriteConfig
+  /**
+   * <p>Rest2MCP类型服务的响应格式</p><p>枚举值：</p><ul><li>text/event-stream： 流式传输</li><li>application/json： json格式</li></ul>
+   */
+  ResponseContentType?: string
+  /**
+   * <p>数据库映射配置</p>
+   */
+  MappingConfig?: AIGWDBMappingConfig
+}
+
+/**
  * ModifyCloudNativeAPIGatewaySecretKey返回参数结构体
  */
 export interface ModifyCloudNativeAPIGatewaySecretKeyResponse {
@@ -5712,17 +6270,17 @@ export interface ModifyCloudNativeAPIGatewaySecretKeyResponse {
 }
 
 /**
- * DescribeAIGWCustomGuardrailPolicy返回参数结构体
+ * 模型和供应商明细
  */
-export interface DescribeAIGWCustomGuardrailPolicyResponse {
+export interface AIGWAllowedModel {
   /**
-   * <p>接口业务结果，位于完整云 API 响应 Response.Result。存在 Success 时仍须单独判断；Response.RequestId 是本次云 API 请求标识。</p>
+   * <p>模型名称。</p>
    */
-  Result?: DescribeAIGWCustomGuardrailPolicyResult
+  Model?: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>模型供应商标识；请求按所属接口要求填写，历史响应可能省略。</p>
    */
-  RequestId?: string
+  Provider?: string
 }
 
 /**
@@ -6303,6 +6861,36 @@ export interface CreateCloudNativeAPIGatewayAIServiceSourceResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * AI网关模型阶梯价
+ */
+export interface AIGWLLMModelPriceTier {
+  /**
+   * <p>阶梯价阶梯索引</p><p>取值范围：[1, 5]</p>
+   */
+  TierIndex: number
+  /**
+   * <p>最小输入Token数</p>
+   */
+  MinPromptTokens: number
+  /**
+   * <p>模型输入单价</p>
+   */
+  InputPrice: string
+  /**
+   * <p>模型输出单价</p>
+   */
+  OutputPrice: string
+  /**
+   * <p>最大输入Token数</p>
+   */
+  MaxPromptTokens?: number
+  /**
+   * <p>缓存命中模型输入单价</p>
+   */
+  CachedInputPrice?: string
 }
 
 /**
@@ -6930,6 +7518,20 @@ export interface ModifyCloudNativeAPIGatewaySecretKeyRequest {
 }
 
 /**
+ * DeleteAIGWMAG请求参数结构体
+ */
+export interface DeleteAIGWMAGRequest {
+  /**
+   * <p>网关实例id</p>
+   */
+  GatewayId: string
+  /**
+   * <p>MAG ID</p>
+   */
+  MagId: string
+}
+
+/**
  * AI 网关 Tool ACL 单条记录（DescribeMCPToolACLList 数组元素）
  */
 export interface AIGWMCPToolACLItem {
@@ -7117,6 +7719,20 @@ export interface CreateCloudNativeAPIGatewayMCPRouteResponse {
 }
 
 /**
+ * DescribeAIGWMAG请求参数结构体
+ */
+export interface DescribeAIGWMAGRequest {
+  /**
+   * <p>网关实例id</p>
+   */
+  GatewayId: string
+  /**
+   * <p>MAG ID</p>
+   */
+  MagId: string
+}
+
+/**
  * DeleteCloudNativeAPIGatewayAIServiceSource返回参数结构体
  */
 export interface DeleteCloudNativeAPIGatewayAIServiceSourceResponse {
@@ -7255,102 +7871,17 @@ export interface AIGWLatencyPriorityConfig {
 }
 
 /**
- * 服务的后端配置
+ * 数据库探测信息
  */
-export interface KongUpstreamInfo {
+export interface AIGWAISourceProbeInfo {
   /**
-   * 负载均衡算法，默认为 round-robin，还支持 least-connections，consisten_hashing
+   * <p>探测到的数据库服务端版本</p>
    */
-  Algorithm?: string
+  Version?: string
   /**
-   * CVM弹性伸缩组端口
+   * <p>本次探测的连接耗时（毫秒）</p>
    */
-  AutoScalingCvmPort?: number
-  /**
-   * CVM弹性伸缩组ID
-   */
-  AutoScalingGroupID?: string
-  /**
-   * CVM弹性伸缩组生命周期挂钩状态
-   */
-  AutoScalingHookStatus?: string
-  /**
-   * CVM弹性伸缩组使用的CVM TAT命令状态
-   */
-  AutoScalingTatCmdStatus?: string
-  /**
-   * upstream健康状态HEALTHY（健康）, UNHEALTHY（异常）, HEALTHCHECKS_OFF（未开启）和NONE（不支持健康检查）
-   */
-  HealthStatus?: string
-  /**
-   * IP或域名
-   */
-  Host?: string
-  /**
-   * 命名空间
-   */
-  Namespace?: string
-  /**
-   * 端口
-   */
-  Port?: number
-  /**
-   * 精确的服务来源类型，新建服务来源时候传入的类型
-   */
-  RealSourceType?: string
-  /**
-   * 云函数是否开启CAM鉴权，不填时默认为开启(true)
-   */
-  ScfCamAuthEnable?: boolean
-  /**
-   * 云函数是否开启Base64编码，默认为false
-   */
-  ScfIsBase64Encoded?: boolean
-  /**
-   * 云函数是否开启响应集成，默认为false
-   */
-  ScfIsIntegratedResponse?: boolean
-  /**
-   * SCF函数名
-   */
-  ScfLambdaName?: string
-  /**
-   * SCF函数版本
-   */
-  ScfLambdaQualifier?: string
-  /**
-   * SCF函数命名空间
-   */
-  ScfNamespace?: string
-  /**
-   * SCF函数类型
-   */
-  ScfType?: string
-  /**
-   * 服务（注册中心或Kubernetes中的服务）名字
-   */
-  ServiceName?: string
-  /**
-   * 冷启动时间，单位秒
-   */
-  SlowStart?: number
-  /**
-   * 服务来源ID
-   */
-  SourceID?: string
-  /**
-   * 服务来源的名字
-   */
-  SourceName?: string
-  /**
-   * 服务来源类型
-   */
-  SourceType?: string
-  /**
-   * 服务后端类型是IPList时提供
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Targets?: Array<KongTarget>
+  LatencyMs?: number
 }
 
 /**
@@ -7432,6 +7963,16 @@ export interface DeleteCloudNativeAPIGatewayAIServiceSourceRequest {
 }
 
 /**
+ * ModifyAIGWMAG返回参数结构体
+ */
+export interface ModifyAIGWMAGResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeCloudNativeAPIGatewayMCPServerAuth请求参数结构体
  */
 export interface DescribeCloudNativeAPIGatewayMCPServerAuthRequest {
@@ -7460,6 +8001,60 @@ export interface DeleteCloudNativeAPIGatewayLLMModelServiceRequest {
 }
 
 /**
+ * 已启用且当前网关版本支持的多模态模型计费目录。
+ */
+export interface AIGWLLMModelBillingCatalog {
+  /**
+   * 目录稳定ID，新ID为32位无连字符UUID，客户端使用返回值。
+   */
+  CatalogId?: string
+  /**
+   * 目录版本，保存单价时原样提交。
+   */
+  CatalogVersion?: number
+  /**
+   * 供应商type标识。
+   */
+  Provider?: string
+  /**
+   * 模型ID。
+   */
+  ModelName?: string
+  /**
+   * 目录模型展示名。
+   */
+  DisplayName?: string
+  /**
+   * 非Chat场景：Embedding / Rerank / Video / ASR / TTS / Image。
+   */
+  SceneType?: string
+  /**
+   * 可选计价单位数组，非空且不重复，仅包含同量纲已适配单位；创建单价选择一个PriceUnit提交。
+   */
+  PriceUnits?: Array<string>
+  /**
+   * 操作展示信息，不参与计费选择。
+   */
+  SupportedOperations?: Array<string>
+  /**
+   * 固定计费项定义，不返回Unit、Metric或Conditions。
+   */
+  PriceItemDefinitions?: Array<AIGWLLMModelBillingItemDefinition>
+  /**
+   * 最低网关版本，本期多模态计价至少为3.9.9。
+   */
+  MinGatewayVersion?: string
+  /**
+   * 目录是否可用，当前只返回可用项。
+   */
+  Available?: boolean
+  /**
+   * 不可用原因；当前会过滤不可用目录，此字段通常省略。
+   */
+  UnavailableReason?: string
+}
+
+/**
  * DescribeCloudNativeAPIGatewayMCPToolImportTask请求参数结构体
  */
 export interface DescribeCloudNativeAPIGatewayMCPToolImportTaskRequest {
@@ -7481,6 +8076,48 @@ export interface DeleteCloudNativeAPIGatewayConsumerGroupResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 模型访问组信息
+ */
+export interface AIGWMAGInfo {
+  /**
+   * <p>MAG ID</p>
+   */
+  MagId?: string
+  /**
+   * <p>MAG名字</p>
+   */
+  Name?: string
+  /**
+   * <p>MAG描述</p>
+   */
+  Description?: string
+  /**
+   * <p>模型列表</p>
+   */
+  ModelNames?: Array<string>
+  /**
+   * <p>包含的模型数量</p>
+   */
+  ModelCount?: number
+  /**
+   * <p>被引用的授权记录数</p>
+   */
+  ReferencedByCount?: number
+  /**
+   * <p>创建时间</p>
+   */
+  CreatedAt?: string
+  /**
+   * <p>修改时间</p>
+   */
+  UpdatedAt?: string
+  /**
+   * <p>模型 + 供应商明细</p>
+   */
+  AllowedModels?: Array<AIGWAllowedModel>
 }
 
 /**
@@ -7566,81 +8203,47 @@ export interface DescribeAIGWCustomGuardrailHitsResult {
 }
 
 /**
- * CreateCloudNativeAPIGatewayMCPServer请求参数结构体
+ * 多模态模型计费目录查询结果。
  */
-export interface CreateCloudNativeAPIGatewayMCPServerRequest {
+export interface AIGWLLMModelBillingCatalogsResult {
   /**
-   * <p>实例 ID</p>
+   * 分页后的可用目录列表。
+   */
+  Items?: Array<AIGWLLMModelBillingCatalog>
+  /**
+   * 分页前目录总数。
+   */
+  TotalCount?: number
+}
+
+/**
+ * ModifyAIGWMAG请求参数结构体
+ */
+export interface ModifyAIGWMAGRequest {
+  /**
+   * <p>网关实例id</p>
    */
   GatewayId: string
   /**
-   * <p>名字</p>
+   * <p>MAG ID</p>
+   */
+  MagId: string
+  /**
+   * <p>MAG名称</p>
    */
   Name: string
   /**
-   * <p>展示名字</p>
+   * <p>模型名称列表</p>
    */
-  DisplayName: string
+  ModelNames: Array<string>
   /**
-   * <p>MCP服务类型</p><p>枚举值：</p><ul><li>MCP： MCP</li><li>Rest2MCP： Rest2MCP</li><li>Database： Database</li></ul>
-   */
-  ServerType: string
-  /**
-   * <p>传输协议：StreamableHttp或SSE</p><p>枚举值：</p><ul><li>StreamableHttp： Streamable HTTP</li><li>SSE： Server-Sent Events</li></ul>
-   */
-  Transport: string
-  /**
-   * <p>后端类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Registry： 普通注册中心</li><li>HostIP： 域名或ip</li><li>VirtualMCPServer： 虚拟MCPServer</li><li>DNS： 私有域名</li><li>Kubernetes： Kubernetes服务</li><li>Database： 数据库</li></ul>
-   */
-  UpstreamType: string
-  /**
-   * <p>注册中心来源信息</p>
-   */
-  UpstreamInfo?: AIGWMCPUpstreamInfo
-  /**
-   * <p>会话配置</p>
-   */
-  SessionConfig?: AIGWMCPSessionConfig
-  /**
-   * <p>超时时间，单位ms，最大60000</p>
-   */
-  Timeout?: number
-  /**
-   * <p>重试次数，最大3次</p>
-   */
-  RetryCount?: number
-  /**
-   * <p>描述</p>
+   * <p>MAG描述</p>
    */
   Description?: string
   /**
-   * <p>是否启用健康检查</p>
+   * <p>模型和供应商明细</p>
    */
-  EnableHealthCheck?: boolean
-  /**
-   * <p>健康检查配置</p>
-   */
-  HealthCheck?: AIGWHealthCheckSetting
-  /**
-   * <p>是否开启保留原Host功能</p>
-   */
-  PreserveHost?: boolean
-  /**
-   * <p>日志采集配置</p>
-   */
-  LogConfig?: AIGWLogConfig
-  /**
-   * <p>服务级参数改写规则</p>
-   */
-  ParamRewriteConfig?: AIGWMCPServerParamRewriteConfig
-  /**
-   * <p>Rest2MCP类型服务的响应格式</p><p>枚举值：</p><ul><li>text/event-stream： 流式传输</li><li>application/json： json格式</li></ul>
-   */
-  ResponseContentType?: string
-  /**
-   * <p>数据库映射配置</p>
-   */
-  MappingConfig?: AIGWDBMappingConfig
+  AllowedModels?: Array<AIGWAllowedModel>
 }
 
 /**
@@ -7695,6 +8298,20 @@ export interface CustomGuardrailBehaviorConfigInput {
    * <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
    */
   FailureMode: string
+}
+
+/**
+ * 查询过滤通用对象
+ */
+export interface Filter {
+  /**
+   * <p>过滤参数名</p>
+   */
+  Name: string
+  /**
+   * <p>过滤参数值</p>
+   */
+  Values: Array<string>
 }
 
 /**
@@ -7866,6 +8483,20 @@ export interface DeleteCloudNativeAPIGatewaySecretKeyRequest {
 }
 
 /**
+ * CreateAIGWMAG返回参数结构体
+ */
+export interface CreateAIGWMAGResponse {
+  /**
+   * <p>创建结果。包含成功标识与新建资源 ID。</p>
+   */
+  Result?: CNAPIGwCreateCommonResult
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 消费者结构
  */
 export interface CNAPIGwConsumer {
@@ -7947,6 +8578,126 @@ export interface CNAPIGwConsumer {
    * <p>从消费者组继承的模型范围</p>
    */
   ConsumerInheritModelScope?: AIGWConsumerModelScope
+}
+
+/**
+ * CreateCloudNativeAPIGatewayLLMModelPrice请求参数结构体
+ */
+export interface CreateCloudNativeAPIGatewayLLMModelPriceRequest {
+  /**
+   * <p>网关实例Id</p>
+   */
+  GatewayId: string
+  /**
+   * <p>模型提供商的Type类型</p>
+   */
+  Provider: string
+  /**
+   * <p>模型名称</p>
+   */
+  ModelName: string
+  /**
+   * <p>单价类型支持 Fixed、Tiered、TimeBased，多模态计价仅支持 Fixed。</p>
+   */
+  PriceType: string
+  /**
+   * <p>计价单位支持 Per1KTokens、Per1MTokens、PerSecond、PerMinute、Per1KCharacters、Per10KCharacters、PerImage、PerRequest、PerCredit（按积分），新格式的所有计费项共用目录 PriceUnits 中的一个单位。</p>
+   */
+  PriceUnit: string
+  /**
+   * <p>模型单价货币类型</p><p>枚举值：</p><ul><li>CNY： 人民币</li></ul><p>当前仅支持CNY</p>
+   */
+  Currency: string
+  /**
+   * <p>自定义供应商名称</p>
+   */
+  CustomProviderName?: string
+  /**
+   * <p>自定义供应商 ID。只有 provider- 前缀才绑定；不传或空串表示不绑定。其他取值忽略，不落库、不下发。</p>
+   */
+  CustomProviderId?: string
+  /**
+   * <p>模型输入单价</p>
+   */
+  InputPrice?: string
+  /**
+   * <p>模型输出单价</p>
+   */
+  OutputPrice?: string
+  /**
+   * <p>缓存命中模型输入单价</p>
+   */
+  CachedInputPrice?: string
+  /**
+   * <p>模型阶梯价</p>
+   */
+  Tiers?: Array<AIGWLLMModelPriceTier>
+  /**
+   * <p>分时段计价配置</p>
+   */
+  TimePeriods?: Array<AIGWModelPriceTimePeriodItem>
+  /**
+   * <p>分时段计价未命中任意时间段时的默认单价</p>
+   */
+  DefaultPrice?: AIGWModelPriceDefaultPrice
+  /**
+   * <p>额外参数</p>
+   */
+  ExtParams?: Array<KeyValue>
+  /**
+   * <p>模型场景支持 Chat、Embedding、Rerank、Video、ASR、TTS、Image，多模态创建时使用目录返回的场景。</p>
+   */
+  SceneType?: string
+  /**
+   * <p>目录接口返回的稳定ID；新ID为32位无连字符UUID，兼容历史ID，上限64字符。多模态创建必填。</p>
+   */
+  CatalogId?: string
+  /**
+   * <p>启用中的目录版本，多模态创建时必填。</p>
+   */
+  CatalogVersion?: number
+  /**
+   * <p>多模态创建时填写 1 至 256 个目录计费项及单价，序列化后最多 65535 字节。</p>
+   */
+  PriceItems?: Array<AIGWLLMModelPriceBillingItem>
+}
+
+/**
+ * AI 网关模型分时计价时段
+ */
+export interface AIGWModelPriceTimePeriodItem {
+  /**
+   * <p>时段序号，取值范围 1～10；在同一 <code>TimePeriods</code> 数组内必须从 1 连续编号。</p><p>取值范围：[1, 10]</p>
+   */
+  PeriodIndex: number
+  /**
+   * <p>计费时段展示名称，允许不同时段使用相同名称。</p>
+   */
+  PeriodName: string
+  /**
+   * <p>适用日：<code>Everyday</code>（每天）、<code>Weekday</code>（周一至周五）或 <code>Weekend</code>（周六、周日）。按请求时间戳和实例时区判定。</p><p>枚举值：</p><ul><li>Everyday： 每天</li><li>Weekday： 工作日</li><li>Weekend： 周末</li></ul>
+   */
+  ApplicableDay: string
+  /**
+   * <p>网关实例所在时区的开始时间，严格使用 <code>HH:MM</code> 格式，取值范围 <code>00:00</code>～<code>23:59</code>，包含该边界。</p><p>参数格式：HH:MM</p>
+   */
+  StartTime: string
+  /**
+   * <p>网关实例所在时区的结束时间，严格使用 <code>HH:MM</code> 格式，取值范围 <code>00:00</code>～<code>23:59</code>，不包含该边界；<code>00:00</code>～<code>00:00</code> 表示全天，其他相同起止时间非法，早于开始时间表示跨零点。</p><p>参数格式：HH:MM</p>
+   */
+  EndTime: string
+  /**
+   * <p>模型输入单价</p>
+   */
+  InputPrice: string
+  /**
+   * <p>模型输出单价</p>
+   */
+  OutputPrice: string
+  /**
+   * <p>缓存命中模型输入单价</p>
+   */
+  CachedInputPrice?: string
 }
 
 /**
@@ -8144,13 +8895,17 @@ export interface ModifyCloudNativeAPIGatewayAIQuotaResponse {
 }
 
 /**
- * 缓存感知路由
+ * 列表过滤条件，模糊匹配
  */
-export interface AIGWCacheAwareRouteConfig {
+export interface ListFilter {
   /**
-   * <p>前缀缓存感知路由模型服务列表</p>
+   * 过滤字段
    */
-  Candidates?: Array<AIGWCacheAwareRouteCandidate>
+  Key?: string
+  /**
+   * 过滤值
+   */
+  Value?: string
 }
 
 /**
@@ -8309,6 +9064,16 @@ export interface AIGWModelRewriteRule {
    * <p>目标模型</p>
    */
   TargetModel?: string
+}
+
+/**
+ * ModifyCloudNativeAPIGatewayLLMModelPrice返回参数结构体
+ */
+export interface ModifyCloudNativeAPIGatewayLLMModelPriceResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -8538,53 +9303,17 @@ export interface CNAPIGwParseMCPToolsResult {
 }
 
 /**
- * ModifyCloudNativeAPIGatewayMCPTool请求参数结构体
+ * DescribeAIGWMAGList返回参数结构体
  */
-export interface ModifyCloudNativeAPIGatewayMCPToolRequest {
+export interface DescribeAIGWMAGListResponse {
   /**
-   * <p>网关实例 id</p>
+   * <p>分组列表</p>
    */
-  GatewayId: string
+  Result?: AIGWMAGList
   /**
-   * <p>MCPserverId</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  ServerId: string
-  /**
-   * <p>工具 id</p>
-   */
-  ToolId: string
-  /**
-   * <p>工具名字</p>
-   */
-  Name: string
-  /**
-   * <p>路径</p>
-   */
-  Path: string
-  /**
-   * <p>报文格式</p>
-   */
-  ContentType: string
-  /**
-   * <p>请求方法</p><p>枚举值：</p><ul><li>GET： GET</li><li>PUT： PUT</li><li>POST： POST</li><li>DELETE： DELETE</li><li>PATCH： PATCH</li></ul>
-   */
-  Method: string
-  /**
-   * <p>展示</p>
-   */
-  DisplayName?: string
-  /**
-   * <p>输入参数</p>
-   */
-  InputParams?: Array<CNAPIGwMCPToolParam>
-  /**
-   * <p>描述</p>
-   */
-  Description?: string
-  /**
-   * <p>tool版本</p>
-   */
-  ToolVersion?: string
+  RequestId?: string
 }
 
 /**
@@ -8854,6 +9583,108 @@ export interface AIGWCommonResult {
 }
 
 /**
+ * AI网关模型单价
+ */
+export interface AIGWLLMModelPrice {
+  /**
+   * <p>模型单价UUID</p>
+   */
+  ModelPriceId?: string
+  /**
+   * <p>模型供应商名称</p>
+   */
+  ProviderName?: string
+  /**
+   * <p>自定义模型供应商名称</p>
+   */
+  CustomProviderName?: string
+  /**
+   * <p>绑定的自定义供应商 ID。未绑定时不返回。</p>
+   */
+  CustomProviderId?: string
+  /**
+   * <p>模型名称</p>
+   */
+  ModelName?: string
+  /**
+   * <p>模型单价货币单位</p><p>枚举值：</p><ul><li>CNY： 人民币</li></ul><p>当前仅支持CNY</p>
+   */
+  Currency?: string
+  /**
+   * <p>模型输入单价</p>
+   */
+  InputPrice?: string
+  /**
+   * <p>模型输出单价</p>
+   */
+  OutputPrice?: string
+  /**
+   * <p>计价单位支持 Per1KTokens、Per1MTokens、PerSecond、PerMinute、Per1KCharacters、Per10KCharacters、PerImage、PerRequest、PerCredit（按积分），新格式的所有计费项共用目录 PriceUnits 中的一个单位。</p>
+   */
+  PriceUnit?: string
+  /**
+   * <p>单价类型支持 Fixed、Tiered、TimeBased，多模态计价为 Fixed。</p>
+   */
+  PriceType?: string
+  /**
+   * <p>模型命中缓存输入单价</p>
+   */
+  CachedInputPrice?: string
+  /**
+   * <p>模型单价配置创建时间</p>
+   */
+  CreateTime?: string
+  /**
+   * <p>模型单价配置更新时间</p>
+   */
+  UpdateTime?: string
+  /**
+   * <p>模型阶梯价配置</p>
+   */
+  Tiers?: Array<AIGWLLMModelPriceTier>
+  /**
+   * <p>官方当前价格状态</p>
+   */
+  OfficialPriceStatus?: AIGWOfficialModelPriceItem
+  /**
+   * <p>额外参数</p>
+   */
+  ExtParams?: Array<KeyValue>
+  /**
+   * <p>模型供应商</p>
+   */
+  Provider?: string
+  /**
+   * <p>分时段计费单价配置</p>
+   */
+  TimePeriods?: Array<AIGWModelPriceTimePeriodItem>
+  /**
+   * <p>分时段计价未命中任何时段时使用的默认价格</p>
+   */
+  DefaultPrice?: AIGWModelPriceDefaultPrice
+  /**
+   * <p>模型计价场景为 Chat、Embedding、Rerank、Video、ASR、TTS 或 Image。</p>
+   */
+  SceneType?: string
+  /**
+   * <p>模型单价绑定的计费目录 ID。</p>
+   */
+  CatalogId?: string
+  /**
+   * <p>模型单价绑定的计费目录版本。</p>
+   */
+  CatalogVersion?: number
+  /**
+   * <p>已配置的计费项及单价，所有计费项共用 PriceUnit。</p>
+   */
+  PriceItems?: Array<AIGWLLMModelPriceBillingItem>
+  /**
+   * <p>供应商 ID，优先返回绑定的自定义供应商 ID，否则返回目录 ID（查不到时省略）。</p>
+   */
+  ProviderId?: string
+}
+
+/**
  * DescribeCloudNativeAPIGatewayMCPToolACLList返回参数结构体
  */
 export interface DescribeCloudNativeAPIGatewayMCPToolACLListResponse {
@@ -8966,6 +9797,20 @@ export interface CustomGuardrailServiceConfigPatch {
 }
 
 /**
+ * DescribeAIGWMAG返回参数结构体
+ */
+export interface DescribeAIGWMAGResponse {
+  /**
+   * <p>MAG详情</p>
+   */
+  Result?: AIGWMAGDetail
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * AI 网关 AUTO 智能路由规则
  */
 export interface AIGWAutoRouteRule {
@@ -9022,6 +9867,16 @@ export interface AIGWModelTimeWindow {
    * <p>同一挂载点内的时间窗规则，满足任一规则即有效，最多 3 条。</p>
    */
   Rules?: Array<AIGWTimeWindowRule>
+}
+
+/**
+ * DeleteAIGWMAG返回参数结构体
+ */
+export interface DeleteAIGWMAGResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -9214,17 +10069,66 @@ export interface AIGWLLMTokenUsageListResult {
 }
 
 /**
- * 查询过滤通用对象
+ * 通过OpenAPI文件导入MCP tools的预览内容
  */
-export interface Filter {
+export interface CNAPIGwMCPToolPreview {
   /**
-   * <p>过滤参数名</p>
+   * <p>MCP Tool入参的ContentType</p><p>枚举值：</p><ul><li>application/json： json格式</li><li>application/x-www-form-urlencoded： 表单格式</li></ul>
    */
-  Name: string
+  ContentType?: string
   /**
-   * <p>过滤参数值</p>
+   * <p>MCP Tool的描述</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  Values: Array<string>
+  Description?: string
+  /**
+   * <p>MCP Tool的参数</p>
+   */
+  InputParams?: Array<CNAPIGwMCPToolParam>
+  /**
+   * <p>MCP Tool的请求方法</p>
+   */
+  Method?: string
+  /**
+   * <p>MCP Tool名字</p>
+   */
+  Name?: string
+  /**
+   * <p>MCP Tool的请求路径</p>
+   */
+  Path?: string
+  /**
+   * <p>MCP Tool的状态</p><p>枚举值：</p><ul><li>Valid： 可导入</li><li>Invalid： 不可导入</li></ul>
+   */
+  Status?: string
+  /**
+   * <p>不可导入的原因</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  StatusMessage?: string
+  /**
+   * <p>虚拟MCP Server的tools的完整url路径</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UpstreamUrl?: string
+}
+
+/**
+ * AI网关查询模型单价列表响应结果
+ */
+export interface AIGWLLMModelPriceListResult {
+  /**
+   * <p>模型单价配置列表</p>
+   */
+  DataList?: Array<AIGWLLMModelPrice>
+  /**
+   * <p>当前筛选条件下分页前的供应商列表，按供应商类型升序。</p>
+   */
+  ProviderList?: Array<AIGWLLMModelPriceProvider>
+  /**
+   * <p>记录总数</p>
+   */
+  TotalCount?: number
 }
 
 /**
@@ -9510,6 +10414,16 @@ export interface DeleteAIGWCustomGuardrailPolicyResult {
 }
 
 /**
+ * DeleteCloudNativeAPIGatewayLLMModelPrice返回参数结构体
+ */
+export interface DeleteCloudNativeAPIGatewayLLMModelPriceResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * UnbindCloudNativeAPIGatewaySecretKey请求参数结构体
  */
 export interface UnbindCloudNativeAPIGatewaySecretKeyRequest {
@@ -9573,6 +10487,20 @@ export interface DescribeCloudNativeAPIGatewayMCPToolListResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 模型访问组详情
+ */
+export interface AIGWMAGDetail {
+  /**
+   * <p>MAG 基础信息</p>
+   */
+  MagInfo?: AIGWMAGInfo
+  /**
+   * <p>引用该 MAG 的消费者组 ID 列表</p>
+   */
+  ReferencedByConsumerGroups?: Array<string>
 }
 
 /**

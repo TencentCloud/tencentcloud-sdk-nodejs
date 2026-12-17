@@ -337,9 +337,29 @@ export interface AuthConfig {
    */
   ExternalEmailMagicLinkEnabled?: boolean
   /**
+   * <p>github OAuth client id</p>
+   */
+  ExternalGithubClientId?: string
+  /**
+   * <p>github 启用开关</p>
+   */
+  ExternalGithubEnabled?: boolean
+  /**
+   * <p>github OAuth client secret(敏感)</p>
+   */
+  ExternalGithubSecret?: string
+  /**
    * <p>启用手机号登录</p>
    */
   ExternalPhoneEnabled?: boolean
+  /**
+   * <p>OAuth默认回调URL</p>
+   */
+  ExternalRedirectUrl?: string
+  /**
+   * <p>JWT过期时间(秒)</p>
+   */
+  JwtExp?: number
   /**
    * <p>允许未验证邮箱登录</p>
    */
@@ -360,6 +380,162 @@ export interface AuthConfig {
    * <p>安全邮箱变更</p>
    */
   MailerSecureEmailChangeEnabled?: boolean
+  /**
+   * <p>确认邮件主题</p>
+   */
+  MailerSubjectsConfirmation?: string
+  /**
+   * <p>邮箱变更邮件主题</p>
+   */
+  MailerSubjectsEmailChange?: string
+  /**
+   * <p>邀请邮件主题</p>
+   */
+  MailerSubjectsInvite?: string
+  /**
+   * <p>魔法链接邮件主题</p>
+   */
+  MailerSubjectsMagicLink?: string
+  /**
+   * <p>重认证邮件主题</p>
+   */
+  MailerSubjectsREAUTHENTICATION?: string
+  /**
+   * <p>密码恢复邮件主题</p>
+   */
+  MailerSubjectsRecovery?: string
+  /**
+   * <p>密码已变更通知邮件主题</p>
+   */
+  MailerSubjectsPasswordChangedNotification?: string
+  /**
+   * <p>邮箱已变更通知邮件主题</p>
+   */
+  MailerSubjectsEmailChangedNotification?: string
+  /**
+   * <p>手机号已变更通知邮件主题</p>
+   */
+  MailerSubjectsPhoneChangedNotification?: string
+  /**
+   * <p>身份已绑定通知邮件主题</p>
+   */
+  MailerSubjectsIdentityLinkedNotification?: string
+  /**
+   * <p>身份已解绑通知邮件主题</p>
+   */
+  MailerSubjectsIdentityUnLinkedNotification?: string
+  /**
+   * <p>MFA因子已绑定通知邮件主题</p>
+   */
+  MailerSubjectsMfaFactorEnrolledNotification?: string
+  /**
+   * <p>MFA因子已解绑通知邮件主题</p>
+   */
+  MailerSubjectsMfaFactorUnEnrolledNotification?: string
+  /**
+   * <p>确认邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_CONFIRMATION_CONTENT;非空时直接作邮件正文)</p>
+   */
+  MailerTemplatesConfirmationContent?: string
+  /**
+   * <p>邮箱变更邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGE_CONTENT;非空时直接作邮件正文)</p>
+   */
+  MailerTemplatesEmailChangeContent?: string
+  /**
+   * <p>邀请邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_INVITE_CONTENT;非空时直接作邮件正文)</p>
+   */
+  MailerTemplatesInviteContent?: string
+  /**
+   * <p>魔法链接邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MAGIC_LINK_CONTENT;非空时直接作邮件正文)</p>
+   */
+  MailerTemplatesMagicLinkContent?: string
+  /**
+   * <p>重认证邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_REAUTHENTICATION_CONTENT;非空时直接作邮件正文)</p>
+   */
+  MailerTemplatesREAUTHENTICATIONContent?: string
+  /**
+   * <p>密码恢复邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_RECOVERY_CONTENT;非空时直接作邮件正文)</p>
+   */
+  MailerTemplatesRecoveryContent?: string
+  /**
+   * <p>密码已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PASSWORD_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+   */
+  MailerTemplatesPasswordChangedNotificationContent?: string
+  /**
+   * <p>邮箱已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+   */
+  MailerTemplatesEmailChangedNotificationContent?: string
+  /**
+   * <p>手机号已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PHONE_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+   */
+  MailerTemplatesPhoneChangedNotificationContent?: string
+  /**
+   * <p>身份已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_LINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+   */
+  MailerTemplatesIdentityLinkedNotificationContent?: string
+  /**
+   * <p>身份已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_UNLINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+   */
+  MailerTemplatesIdentityUnLinkedNotificationContent?: string
+  /**
+   * <p>MFA因子已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_ENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+   */
+  MailerTemplatesMfaFactorEnrolledNotificationContent?: string
+  /**
+   * <p>MFA因子已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_UNENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+   */
+  MailerTemplatesMfaFactorUnEnrolledNotificationContent?: string
+  /**
+   * <p>启用密码已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PASSWORD_CHANGED_ENABLED)</p>
+   */
+  MailerNotificationsPasswordChangedEnabled?: boolean
+  /**
+   * <p>启用邮箱已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_EMAIL_CHANGED_ENABLED)</p>
+   */
+  MailerNotificationsEmailChangedEnabled?: boolean
+  /**
+   * <p>启用手机号已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PHONE_CHANGED_ENABLED)</p>
+   */
+  MailerNotificationsPhoneChangedEnabled?: boolean
+  /**
+   * <p>启用身份已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_LINKED_ENABLED)</p>
+   */
+  MailerNotificationsIdentityLinkedEnabled?: boolean
+  /**
+   * <p>启用身份已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_UNLINKED_ENABLED)</p>
+   */
+  MailerNotificationsIdentityUnLinkedEnabled?: boolean
+  /**
+   * <p>启用MFA因子已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_ENROLLED_ENABLED)</p>
+   */
+  MailerNotificationsMfaFactorEnrolledEnabled?: boolean
+  /**
+   * <p>启用MFA因子已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_UNENROLLED_ENABLED)</p>
+   */
+  MailerNotificationsMfaFactorUnEnrolledEnabled?: boolean
+  /**
+   * <p>确认邮件回跳URL相对路径</p>
+   */
+  MailerUrlPathsConfirmation?: string
+  /**
+   * <p>邮箱变更邮件回跳URL相对路径</p>
+   */
+  MailerUrlPathsEmailChange?: string
+  /**
+   * <p>邀请邮件回跳URL相对路径</p>
+   */
+  MailerUrlPathsInvite?: string
+  /**
+   * <p>密码恢复邮件回跳URL相对路径</p>
+   */
+  MailerUrlPathsRecovery?: string
+  /**
+   * <p>密码最短长度</p>
+   */
+  PasswordMinLength?: number
+  /**
+   * <p>密码必需字符类别</p>
+   */
+  PasswordRequiredCharacters?: string
   /**
    * <p>匿名用户请求上限</p>
    */
@@ -385,9 +561,53 @@ export interface AuthConfig {
    */
   RateLimitVerify?: number
   /**
+   * <p>允许加密断言</p>
+   */
+  SamlAllowEncryptedAssertions?: boolean
+  /**
+   * <p>启用SAML</p>
+   */
+  SamlEnabled?: boolean
+  /**
+   * <p>SAML对外URL</p>
+   */
+  SamlExternalUrl?: string
+  /**
+   * <p>启用CAPTCHA</p>
+   */
+  SecurityCaptchaEnabled?: boolean
+  /**
+   * <p>CAPTCHA提供商(hcaptcha/turnstile)</p>
+   */
+  SecurityCaptchaProvider?: string
+  /**
+   * <p>CAPTCHA密钥(敏感)</p>
+   */
+  SecurityCaptchaSecret?: string
+  /**
+   * <p>允许手动绑定identity</p>
+   */
+  SecurityManualLinkingEnabled?: boolean
+  /**
+   * <p>refresh token复用窗口(秒)</p>
+   */
+  SecurityRefreshTokenReuseInterval?: number
+  /**
+   * <p>SecurityUpdatePwdReAuth</p>
+   */
+  SecurityUpdatePwdReAuth?: boolean
+  /**
+   * <p>主站URL</p>
+   */
+  SiteUrl?: string
+  /**
    * <p>是否免短信验证直接确认手机号</p>
    */
   SmsAUTOCONFIRM?: boolean
+  /**
+   * <p>同一手机号最短发信间隔(秒)</p>
+   */
+  SmsMaxFrequency?: number
   /**
    * <p>短信OTP过期时间(秒)</p>
    */
@@ -6307,6 +6527,18 @@ export interface AuthUser {
    */
   ConfirmedAt?: string
   /**
+   * <p>上次确认邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+   */
+  ConfirmationSentAt?: string
+  /**
+   * <p>上次恢复邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+   */
+  RecoverySentAt?: string
+  /**
+   * <p>上次邮箱变更邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+   */
+  EmailChangeSentAt?: string
+  /**
    * <p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>
    */
   AppMetadata?: string
@@ -6315,6 +6547,18 @@ export interface AuthUser {
    */
   UserMetadata?: string
   /**
+   * <p>封禁截止时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+   */
+  BannedUntil?: string
+  /**
+   * <p>是否匿名用户</p>
+   */
+  IsAnonymous?: boolean
+  /**
+   * <p>是否SSO用户</p>
+   */
+  IsSsoUser?: boolean
+  /**
    * <p>创建时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
    */
   CreatedAt?: string
@@ -6322,6 +6566,14 @@ export interface AuthUser {
    * <p>更新时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
    */
   UpdatedAt?: string
+  /**
+   * <p>最近登录时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+   */
+  LastSignInAt?: string
+  /**
+   * <p>软删除时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+   */
+  DeletedAt?: string
   /**
    * <p>用户的身份（登录方式）列表，一个用户可绑定多个 identity。</p>
    */

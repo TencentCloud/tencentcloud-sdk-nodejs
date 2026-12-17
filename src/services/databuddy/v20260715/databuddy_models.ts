@@ -16,6 +16,20 @@
  */
 
 /**
+ * 计算资源接入方式信息
+ */
+export interface ComputeAccessInfo {
+  /**
+   * 接入连接详情
+   */
+  AccessConnectionDetail?: string
+  /**
+   * 接入方式类型。枚举值：0（未指定）、1（引擎 JDBC 连接）、2（引擎 ODBC 连接）
+   */
+  AccessType?: number
+}
+
+/**
  * 统一搜索返回结果
  */
 export interface SearchResult {
@@ -672,6 +686,16 @@ export interface AttachAssetTagItem {
 }
 
 /**
+ * 修改表信息响应
+ */
+export interface UpdateTableRsp {
+  /**
+   * 更新后的表信息
+   */
+  Table?: TableInfo
+}
+
+/**
  * 创建工作空间响应
  */
 export interface CreateWorkspaceRsp {
@@ -1195,6 +1219,24 @@ export interface DeleteConsoleGroupsRsp {
    * 操作是否成功
    */
   Status?: boolean
+}
+
+/**
+ * 付费信息（OpenAPI）
+ */
+export interface PayInfoOpenAPI {
+  /**
+   * 自动续费。枚举值：0-手动续费（默认）、1-自动续费、2-明确不续费；后付费无需续费，固定 0
+   */
+  AutoRenew?: number
+  /**
+   * 购买/续费时长，包年包月必填，最少 1，最长 120
+   */
+  TimeSpan?: number
+  /**
+   * 时长单位。枚举值：m（月，默认）、y（年）；实时集群包年包月仅接受 m 或 y
+   */
+  TimeUnit?: string
 }
 
 /**
@@ -2556,13 +2598,17 @@ export interface CreateFileRequest {
 }
 
 /**
- * 修改表信息响应
+ * UpdateCompute返回参数结构体
  */
-export interface UpdateTableRsp {
+export interface UpdateComputeResponse {
   /**
-   * 更新后的表信息
+   * <p>更新计算资源返回结果</p>
    */
-  Table?: TableInfo
+  Data?: UpdateComputeRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -4409,6 +4455,20 @@ export interface WorkspaceInfo {
 }
 
 /**
+ * CreateCompute返回参数结构体
+ */
+export interface CreateComputeResponse {
+  /**
+   * <p>创建计算资源返回结果</p>
+   */
+  Data?: CreateComputeRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ListWorkflowTaskRuns请求参数结构体
  */
 export interface ListWorkflowTaskRunsRequest {
@@ -4771,15 +4831,19 @@ export interface NameIdentifier {
    */
   Status?: string
   /**
-   * 数据源连接ID（仅 CONNECTION 来源时返回）
+   * <p>数据源连接ID（仅 CONNECTION 来源时返回）</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ConnectionId?: string
   /**
-   * 数据源连接名称（仅CatalogSource=CONNECTION）
+   * <p>数据源连接名称（仅CatalogSource=CONNECTION）</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ConnectionName?: string
+  /**
+   * <p>数据源类型（仅 CONNECTION 来源时返回）</p>
+   */
+  ConnectionType?: string
 }
 
 /**
@@ -5053,6 +5117,20 @@ export interface OffsetWindowVO {
 }
 
 /**
+ * 创建计算资源返回结果
+ */
+export interface CreateComputeRsp {
+  /**
+   * [已废弃，请使用 ComputeResourceId] 创建成功返回的计算资源 ID；与 ComputeResourceId 双写同值
+   */
+  ResourceId?: string
+  /**
+   * 创建成功返回的计算资源 ID（规范命名，替代已废弃的 ResourceId）；与 ResourceId 双写同值
+   */
+  ComputeResourceId?: string
+}
+
+/**
  * 修改脱敏策略关联的 wrapper（三态语义：不传=保持/PolicyId非空=关联或更换/PolicyId空字符串=解绑）
  */
 export interface UpdatePolicyAttaching {
@@ -5261,6 +5339,16 @@ export interface ScheduledTaskDetail {
    * <p>mcpId列表（逗号分隔）</p>
    */
   MCPIds?: string
+}
+
+/**
+ * 更新计算资源返回结果
+ */
+export interface UpdateComputeRsp {
+  /**
+   * 操作是否成功
+   */
+  Status?: boolean
 }
 
 /**
@@ -9797,6 +9885,20 @@ export interface GetLocationRequest {
 }
 
 /**
+ * GetCompute返回参数结构体
+ */
+export interface GetComputeResponse {
+  /**
+   * 查询计算资源详情返回结果
+   */
+  Data?: GetComputeRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * UnbindWorkflowBundleRsp
  */
 export interface UnbindWorkflowBundleRsp {
@@ -9893,6 +9995,20 @@ export interface DeleteSemanticModelResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * GetCompute请求参数结构体
+ */
+export interface GetComputeRequest {
+  /**
+   * 工作空间 ID
+   */
+  WorkspaceId: string
+  /**
+   * 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
+   */
+  ComputeResourceId?: string
 }
 
 /**
@@ -10915,6 +11031,52 @@ export interface DeleteWorkflowRsp {
 }
 
 /**
+ * 计算资源基本信息
+ */
+export interface ComputeBasicInfo {
+  /**
+   * 集群类型（引擎内核类型）。枚举值：SPARK（Spark 集群）、RAY（Ray 集群）、Flink（实时集群）、DORIS（TCHouse-D 集群）
+   */
+  ClusterType?: string
+  /**
+   * <p>引擎 ID</p>
+   */
+  EngineId?: string
+  /**
+   * 根据计算资源状态映射的执行可用状态。枚举值：0 不可用、1 可用
+   */
+  ExecAvailableStatus?: number
+  /**
+   * <p>[已废弃，请使用 ComputeResourceId]（原描述：资源 ID）</p>
+   */
+  ResourceId?: string
+  /**
+   * <p>资源名称</p>
+   */
+  ResourceName?: string
+  /**
+   * 资源状态。枚举值：1 待创建、2 创建中、3 运行中、4 已停止、5 停止中、6 启动中、7 更新中、8 删除中、9 已删除、10 隔离中、11 已隔离、13 失败、14 续费中、15 待支付（12 未使用）
+   */
+  ResourceStatus?: number
+  /**
+   * 资源类型。枚举值：1（平台集群，仅 CPU，用于数据接入，不支持集群类型）、2（作业集群，批量作业运行）、3（交互式集群，即席分析，支持 Spark/Doris 等引擎内核，内核由 Config.ClusterType 指定）、4（实时集群，Flink 实时任务）
+   */
+  ResourceType?: number
+  /**
+   * <p>Flink SQL 任务开关状态（仅实时集群 ClusterType=Flink 有意义；值域与 Oceanus ClusterSession.Status 对齐）。0-未指定；1-未开启；2-开启中；3-已开启（可承接 Flink SQL 查询）；4-开启失败；5-关闭中。上游筛选口径：ResourceType=4 且 ClusterType=Flink 且 FlinkSQLStatus=3</p>
+   */
+  FlinkSQLStatus?: number
+  /**
+   * 计算资源 ID（规范命名，替代已废弃的 ResourceId）；与 ResourceId 双写同值
+   */
+  ComputeResourceId?: string
+  /**
+   * 计费模式。枚举值：postpaid（按量计费）、prepaid（包年包月）
+   */
+  BillType?: string
+}
+
+/**
  * ListScheduledTasks请求参数结构体
  */
 export interface ListScheduledTasksRequest {
@@ -11212,6 +11374,157 @@ export interface ListConsoleGroupsRequest {
    * <p>多字段排序，如 [{Name: &#39;CreateTime&#39;, Direction: &#39;Desc&#39;}, {Name: &#39;UserName&#39;, Direction: &#39;Asc&#39;}]，默认按创建时间降序</p>
    */
   OrderBys?: Array<OrderBy>
+}
+
+/**
+ * 查询计算资源详情返回结果
+ */
+export interface GetComputeRsp {
+  /**
+   * 接入信息列表
+   */
+  AccessInfos?: Array<ComputeAccessInfo>
+  /**
+   * 基本信息
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BasicInfo?: ComputeBasicInfo
+  /**
+   * 计费模式。枚举值：postpaid（按量计费）、prepaid（包年包月）
+   */
+  BillType?: string
+  /**
+   * 资源能力列表：当前调用者对该计算资源拥有的操作能力，由平台 ACL 权限按最高档位收敛后返回。取值：read（查看资源）、read1（备用查看标识，历史兼容字段，始终与 read 成对返回、语义相同且无独立业务含义，调用方按 read 判断即可）、edit（编辑资源配置）、delete（删除资源）、manage（管理资源，含授权、变配与绑定）、run（启动资源）、stop（停止资源）、use（使用资源提交任务）。返回规则：MANAGE 档返回 read/read1/delete/edit/manage/run/stop/use 共 8 项；EDIT 档返回 read/read1/edit/run/stop/use；USE 档返回 read/read1/use；VIEW 档返回 read/read1；无查看权限时 GetCompute 直接返回权限错误，不返回空列表
+   */
+  Capabilities?: Array<string>
+  /**
+   * 创建时间，Unix 时间戳（毫秒）
+   */
+  CreateTime?: string
+  /**
+   * 创建者
+   */
+  Creator?: string
+  /**
+   * 描述信息
+   */
+  Description?: string
+  /**
+   * 引擎 ID
+   */
+  EngineId?: string
+  /**
+   * 引擎地域
+   */
+  EngineRegion?: string
+  /**
+   * 到期时间，Unix 时间戳（毫秒）
+   */
+  ExpirationTime?: string
+  /**
+   * 付费信息
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PayInfo?: PayInfoOpenAPI
+  /**
+   * 资源配置信息
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ResourceConfig?: ComputeConfig
+  /**
+   * 更新时间，Unix 时间戳（毫秒）
+   */
+  UpdateTime?: string
+}
+
+/**
+ * 计算资源配置信息
+ */
+export interface ComputeConfig {
+  /**
+   * <p>是否开启自动启停（默认 true）</p>
+   */
+  AutoStartStop?: boolean
+  /**
+   * <p>自动停止时间（秒），开启 AutoStartStop 后生效，集群空闲超过该时长自动挂起，传引擎时按分钟换算</p>
+   */
+  AutoStopSeconds?: number
+  /**
+   * <p>集群类型（引擎内核类型），仅 ResourceType=3（交互式集群）等支持集群类型的场景生效。枚举值：SPARK（Spark 集群，默认）、RAY（Ray 集群，DLC Serverless Ray）、Flink（Flink 实时集群）、DORIS（Doris 集群，TCHouse-D）。不传默认 SPARK；平台集群（ResourceType=1）不支持此参数，列表集群类型显示为空</p>
+   */
+  ClusterType?: string
+  /**
+   * <p>计算类型：枚举值 1-CPU（默认）、2-GPU；取值 2 时需同时传 InstanceType 和 InstanceCount</p>
+   */
+  ComputeType?: number
+  /**
+   * <p>扩展信息（JSON 字符串）</p>
+   */
+  Ext?: string
+  /**
+   * <p>GPU 机器数量，范围 [1, 50]</p>
+   */
+  InstanceCount?: number
+  /**
+   * <p>GPU 机器规格，如 GN10X.2XLARGE40</p>
+   */
+  InstanceType?: string
+  /**
+   * <p>是否支持机器学习：true-支持，false-不支持（默认 false）</p>
+   */
+  MLEnabled?: boolean
+  /**
+   * <p>最大 CU 数（仅数据接入/数据计算型可选，最小 1，最大 256，步长 1，且 max_cu &gt;= min_cu）</p>
+   */
+  MaxCU?: number
+  /**
+   * <p>数据分析型：单实例最大并发数（可选，最小 1，最大 512，步长 1，默认 32）</p>
+   */
+  MaxConcurrency?: number
+  /**
+   * <p>数据分析型: 实例个数，可选，最小 1，最大 200，步长 1</p>
+   */
+  MaxInstances?: number
+  /**
+   * <p>最小 CU 数（仅数据接入/数据计算型可选，最小 1，最大 256，步长 1）</p>
+   */
+  MinCU?: number
+  /**
+   * <p>交互式集群：最小实例数</p>
+   */
+  MinInstances?: number
+  /**
+   * <p>数据分析型：单实例配额（CU，可选，最小 1，最大 256，步长 1）</p>
+   */
+  SingleInstanceQuota?: number
+  /**
+   * <p>规格标识</p>
+   */
+  Spec?: string
+  /**
+   * <p>规格快照（JSON 字符串）</p>
+   */
+  SpecSnapshot?: string
+  /**
+   * <p>子网 ID</p>
+   */
+  SubnetId?: string
+  /**
+   * <p>VPC ID</p>
+   */
+  VpcId?: string
+  /**
+   * <p>计算资源id</p>
+   */
+  BoundResourceId?: string
+  /**
+   * <p>已绑定的计算资源 ID（规范命名，替代已废弃的 BoundResourceId）；空表示未绑定；与 BoundResourceId 双写同值</p>
+   */
+  BoundComputeResourceId?: string
+  /**
+   * <p>可用区</p>
+   */
+  Zone?: string
 }
 
 /**
@@ -14318,6 +14631,52 @@ export interface GetWorkflowTaskRunResponse {
 }
 
 /**
+ * CreateCompute请求参数结构体
+ */
+export interface CreateComputeRequest {
+  /**
+   * <p>工作空间 ID</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>计算资源名称，字母、数字、下划线，最大 128 字符</p>
+   */
+  ResourceName: string
+  /**
+   * 计算资源类型，必填，无默认值，需显式指定下列取值之一。枚举值：1（平台集群，仅 CPU，用于数据接入，不支持集群类型）、2（作业集群，批量作业运行）、3（交互式集群，即席分析，支持 Spark/Doris 等引擎内核，内核由 Config.ClusterType 指定）、4（实时集群，Flink 实时任务）。需创建带引擎内核的集群（如 Spark）请传 3，并配合 Config.ClusterType 字段
+   */
+  ResourceType: number
+  /**
+   * 计费模式。枚举值：postpaid（按量计费，默认值）、prepaid（包年包月）。规则：取值 prepaid 时必须同时传 PayInfo（TimeSpan 取 1~120）；取值 postpaid 时不应传 PayInfo；不传默认 postpaid
+   */
+  BillType?: string
+  /**
+   * <p>资源配置信息</p>
+   */
+  Config?: ComputeConfig
+  /**
+   * 资源创建方式，可选，不传默认为 0。枚举值：0（未指定）、1（仅创建，集群创建后不自动启动）、2（创建并启动，集群创建后自动拉起）。0 与 1 行为一致，均为仅创建；ResourceType=2（作业集群）时后端强制按 2 处理，此参数不生效
+   */
+  CreateType?: number
+  /**
+   * <p>描述信息，最大 300 字符，可选</p>
+   */
+  Description?: string
+  /**
+   * 引擎 ID，仅包年包月（BillType=prepaid）场景需要传入：Ray 集群传在 DLC 购买页预创建的引擎 ID，TCHouse-D（ClusterType=DORIS）集群传在 TCHouse-D 购买页预生成的集群 ID；按量计费（postpaid）场景无需传入，由平台自动创建引擎
+   */
+  EngineId?: string
+  /**
+   * 引擎镜像版本，可选。对应引擎镜像 ID，如 "Standard-S 1.1"、"Ai-Universal"。不传默认使用最新版本；传入时需在配置的镜像列表中存在，否则报错
+   */
+  EngineVersion?: string
+  /**
+   * 付费信息，仅 BillType=prepaid（包年包月）时必填，postpaid 时不应传。TimeSpan：购买时长，必填，1~120；TimeUnit：时长单位，m-月（默认）、y-年；AutoRenew：续费方式，0-手动续费（默认）、1-自动续费、2-明确不续费
+   */
+  PayInfo?: PayInfoOpenAPI
+}
+
+/**
  * 获取文件内容响应
  */
 export interface GetFileContentRsp {
@@ -14515,6 +14874,36 @@ export interface ListTagsResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * UpdateCompute请求参数结构体
+ */
+export interface UpdateComputeRequest {
+  /**
+   * <p>工作空间 ID</p>
+   */
+  WorkspaceId: string
+  /**
+   * 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
+   */
+  ComputeResourceId?: string
+  /**
+   * <p>资源配置信息</p>
+   */
+  Config?: ComputeConfig
+  /**
+   * <p>描述信息</p>
+   */
+  Description?: string
+  /**
+   * <p>计算资源名称</p>
+   */
+  ResourceName?: string
+  /**
+   * <p>更新字段掩码，空列表表示全量更新，包含 &quot;Config&quot; 触发引擎变配</p>
+   */
+  UpdateFields?: Array<string>
 }
 
 /**

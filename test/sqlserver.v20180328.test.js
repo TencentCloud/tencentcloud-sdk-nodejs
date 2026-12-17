@@ -618,6 +618,16 @@ it("sqlserver.v20180328.DescribeInstanceParams", async function () {
     }
 })
 
+it("sqlserver.v20180328.PauseDBInstance", async function () {
+    try {
+       const data = await client.PauseDBInstance({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("sqlserver.v20180328.ModifyDatabasePrivilege", async function () {
     try {
        const data = await client.ModifyDatabasePrivilege({})
@@ -1161,6 +1171,16 @@ it("sqlserver.v20180328.CloseLog", async function () {
 it("sqlserver.v20180328.DescribeInquiryPriceParameter", async function () {
     try {
        const data = await client.DescribeInquiryPriceParameter({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("sqlserver.v20180328.StartDBInstance", async function () {
+    try {
+       const data = await client.StartDBInstance({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

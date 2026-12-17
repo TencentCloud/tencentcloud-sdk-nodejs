@@ -29,6 +29,7 @@ import {
   BindDatabaseResponse,
   CustomDomainInput,
   DescribeZoneL7AnalysisDataResponse,
+  BindKVNamespaceToProjectRequest,
   DescribeTimingFunctionAnalysisDataResponse,
   DescribeAgentMetricsByZoneRequest,
   DescribeProjectDatabasesResponse,
@@ -37,39 +38,47 @@ import {
   AgentMetricChart,
   UnbindDatabaseRequest,
   DescribeCosTempTokenResponse,
+  DescribeKVRecordResponse,
   CreateEventSubscriptionsResponse,
   Project,
   DescribeEventSubscriptionsRequest,
+  DescribeKVNamespacesResponse,
   DescribeTimingFunctionRequestCountDataResponse,
   DnsVerification,
+  PutKVRecordRequest,
   EventSubscription,
   DeleteTokensRequest,
   CreateEnvironmentResponse,
   CreateZoneCustomDomainRequest,
-  CreateDatabaseRequest,
+  DeleteKVNamespaceResponse,
   DescribeEnvironmentsRequest,
   AgentOverviewItem,
+  DescribeKVKeysRequest,
   DescribeCosTempTokenRequest,
   CreateProjectRequest,
   TenantTokenData,
-  CreateDatabaseResponse,
+  DescribeDeploymentLogResponse,
   ProjectDeployment,
   CosCredentials,
   CloudFunctionMetricsSeries,
   CustomDomainItem,
   DescribeDatabaseBindingsRequest,
   CloudFunctionProjectRequestCountScope,
+  DescribeKVBindingsResponse,
   L7AnalysisDataItem,
   AgentMetricPoint,
   DeleteEventSubscriptionsResponse,
+  CreateKVNamespaceResponse,
   DescribeDatabaseQuotaRequest,
   CloudFunctionStatusCodePoint,
   DeleteProjectEnvsRequest,
   DeleteProjectEnvsResponse,
   DescribeDatabaseQuotaResponse,
+  UnbindKVNamespaceFromProjectRequest,
   CreateTenantTokenRequest,
   DescribeProjectEnvsResponse,
   DeleteDatabaseResponse,
+  KVBindingItem,
   DescribeCloudFunctionProjectRequestCountRequest,
   SwitchConfig,
   ModifyDatabaseBindingRequest,
@@ -81,6 +90,7 @@ import {
   FileVerification,
   CreateProjectResponse,
   TimingDetail,
+  CreateKVNamespaceRequest,
   DeleteProjectResponse,
   DescribeCloudFunctionMetricsRequest,
   DatabaseTable,
@@ -101,10 +111,12 @@ import {
   DescribeDatabaseObjectsResponse,
   CloudFunctionMaxAvgPoint,
   BlockProjectRequest,
+  DescribeKVBindingsRequest,
   DatabaseBinding,
   CancelDeploymentRequest,
   CloudFunctionPathTopItem,
   ModifyProjectEnvsRequest,
+  DeleteKVRecordRequest,
   DescribeEnvironmentsResponse,
   NsVerification,
   DescribeBlobStatsResponse,
@@ -115,6 +127,7 @@ import {
   DeleteDatabaseRequest,
   DeleteEnvironmentRequest,
   EnvironmentEnvVar,
+  UnbindKVNamespaceFromProjectResponse,
   CreateZoneCustomDomainResponse,
   ModifyZoneCustomDomainEnvRequest,
   DescribeTimingL7StatusCategoryDataResponse,
@@ -123,6 +136,8 @@ import {
   CloudFunctionErrorRatePoint,
   CancelDeploymentResponse,
   DeleteEventSubscriptionsRequest,
+  PutKVRecordResponse,
+  DescribeKVRecordRequest,
   DescribeDatabasesResponse,
   RotateDatabaseCredentialRequest,
   ForceRedirectConfig,
@@ -130,6 +145,7 @@ import {
   ProjectEnvVar,
   DescribeDatabaseBindingsResponse,
   ProjectFilter,
+  DeleteKVNamespaceRequest,
   BindDatabaseRequest,
   OwnershipVerification,
   CloudFunctionMetricsData,
@@ -137,20 +153,25 @@ import {
   DescribeZoneL7AnalysisDataRequest,
   Regions,
   DescribeProjectsRequest,
+  DescribeKVNamespacesRequest,
+  CreateDatabaseRequest,
   GroupedTypeValueItem,
+  BindKVNamespaceToProjectResponse,
   DescribeProjectsResponse,
-  CreateEventSubscriptionsRequest,
+  DeleteTokensResponse,
   Database,
   ModifyProjectResponse,
   Deployment,
   AnalysisFilter,
   HstsConfig,
+  KVNamespaceItem,
   DescribeDeploymentLogRequest,
-  DescribeDeploymentLogResponse,
+  CreateDatabaseResponse,
   BlobStoragePoint,
   DescribeZoneCustomDomainsResponse,
   ModifyProjectRequest,
   ModifyZoneCustomDomainEnvResponse,
+  DescribeKVKeysResponse,
   DatabaseFilter,
   DescribeBlobStatsRequest,
   CloudFunctionProjectRequestCountData,
@@ -169,7 +190,8 @@ import {
   DescribeCloudFunctionProjectRequestCountResponse,
   EnvVar,
   DeploymentFilter,
-  DeleteTokensResponse,
+  CreateEventSubscriptionsRequest,
+  DeleteKVRecordResponse,
 } from "./makers_models"
 
 /**
@@ -189,6 +211,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CreateZoneCustomDomainResponse) => void
   ): Promise<CreateZoneCustomDomainResponse> {
     return this.request("CreateZoneCustomDomain", req, cb)
+  }
+
+  /**
+   * 删除指定站点内已无项目绑定的新 KV 命名空间。仍被任何项目绑定时返回 ResourceInUse.KVNamespaceBound，须先解除全部绑定；不支持 Force 参数，不级联解绑。命名空间不存在时返回错误，不按删除成功处理。成功时无业务返回字段。
+   */
+  async DeleteKVNamespace(
+    req: DeleteKVNamespaceRequest,
+    cb?: (error: string, rep: DeleteKVNamespaceResponse) => void
+  ): Promise<DeleteKVNamespaceResponse> {
+    return this.request("DeleteKVNamespace", req, cb)
   }
 
   /**
@@ -212,13 +244,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 下发 Data API 的 pk_、sk_ 和地址。库必须 READY。Scope 只接受 authenticator。不返回数据库密码。
+   * 查询站点或项目下边缘函数总请求数、执行成功数与执行异常数三条时序曲线。
    */
-  async RevealDatabaseCredential(
-    req: RevealDatabaseCredentialRequest,
-    cb?: (error: string, rep: RevealDatabaseCredentialResponse) => void
-  ): Promise<RevealDatabaseCredentialResponse> {
-    return this.request("RevealDatabaseCredential", req, cb)
+  async DescribeTimingFunctionRequestCountData(
+    req: DescribeTimingFunctionRequestCountDataRequest,
+    cb?: (error: string, rep: DescribeTimingFunctionRequestCountDataResponse) => void
+  ): Promise<DescribeTimingFunctionRequestCountDataResponse> {
+    return this.request("DescribeTimingFunctionRequestCountData", req, cb)
   }
 
   /**
@@ -239,6 +271,26 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeEventSubscriptionsResponse) => void
   ): Promise<DescribeEventSubscriptionsResponse> {
     return this.request("DescribeEventSubscriptions", req, cb)
+  }
+
+  /**
+   * 查询当前账号在指定站点的新 KV 项目绑定。省略所有过滤条件时列出本站新 KV 的绑定；同时传入 NamespaceId 和 ProjectId 时取交集。按 ProjectId 查询时，项目校验可能返回 ResourceNotFound。
+   */
+  async DescribeKVBindings(
+    req: DescribeKVBindingsRequest,
+    cb?: (error: string, rep: DescribeKVBindingsResponse) => void
+  ): Promise<DescribeKVBindingsResponse> {
+    return this.request("DescribeKVBindings", req, cb)
+  }
+
+  /**
+   * 在指定命名空间内分页列出键名，可按前缀过滤；不返回值。NextCursor 为空字符串时停止翻页。
+   */
+  async DescribeKVKeys(
+    req: DescribeKVKeysRequest,
+    cb?: (error: string, rep: DescribeKVKeysResponse) => void
+  ): Promise<DescribeKVKeysResponse> {
+    return this.request("DescribeKVKeys", req, cb)
   }
 
   /**
@@ -302,6 +354,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 按完整键名删除单条记录，成功时无业务返回字段。已确认键不存在也视为成功；命名空间不存在、无权限或服务出错不视为成功。
+   */
+  async DeleteKVRecord(
+    req: DeleteKVRecordRequest,
+    cb?: (error: string, rep: DeleteKVRecordResponse) => void
+  ): Promise<DeleteKVRecordResponse> {
+    return this.request("DeleteKVRecord", req, cb)
+  }
+
+  /**
    * 查询项目环境变量。不传 Env 时返回全部作用域。
    */
   async DescribeProjectEnvs(
@@ -342,6 +404,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 在显式指定的站点创建新 KV 命名空间，返回其 NamespaceId；创建时不可传入 NamespaceId。
+   */
+  async CreateKVNamespace(
+    req: CreateKVNamespaceRequest,
+    cb?: (error: string, rep: CreateKVNamespaceResponse) => void
+  ): Promise<CreateKVNamespaceResponse> {
+    return this.request("CreateKVNamespace", req, cb)
+  }
+
+  /**
    * 查询指定时间范围内站点下各项目的云函数或 Agent 请求总数，按请求数倒序返回最多 1000 个项目。
    */
   async DescribeCloudFunctionProjectRequestCount(
@@ -352,13 +424,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 获取上传制品用的 COS 桶、地域、目标路径和临时密钥。
+   * 查询云函数或 Agent 的调用次数、执行时长、内存占用、资源使用量、状态码分布、错误率与路径 Top 时序数据。
    */
-  async DescribeCosTempToken(
-    req: DescribeCosTempTokenRequest,
-    cb?: (error: string, rep: DescribeCosTempTokenResponse) => void
-  ): Promise<DescribeCosTempTokenResponse> {
-    return this.request("DescribeCosTempToken", req, cb)
+  async DescribeCloudFunctionMetrics(
+    req: DescribeCloudFunctionMetricsRequest,
+    cb?: (error: string, rep: DescribeCloudFunctionMetricsResponse) => void
+  ): Promise<DescribeCloudFunctionMetricsResponse> {
+    return this.request("DescribeCloudFunctionMetrics", req, cb)
   }
 
   /**
@@ -382,6 +454,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 写入单条文本记录；键已存在时覆盖其值。不支持设置过期时间。存储容量限制只阻止写入；同时达到写操作配额时优先返回 LimitExceeded.CreateKvStorageQuotaExceeded。成功时无业务返回字段。
+   */
+  async PutKVRecord(
+    req: PutKVRecordRequest,
+    cb?: (error: string, rep: PutKVRecordResponse) => void
+  ): Promise<PutKVRecordResponse> {
+    return this.request("PutKVRecord", req, cb)
+  }
+
+  /**
    * 为租户签发子 API Token（Type 为 tenant）。子 Token 只能访问 TenantId 相同的项目。同一租户只有一个子 Token，再次签发会按新的 Expired 续期并返回同一个 Token。可用 DeleteTokens 接口按 TenantId 删除。
    */
   async CreateTenantToken(
@@ -389,6 +471,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CreateTenantTokenResponse) => void
   ): Promise<CreateTenantTokenResponse> {
     return this.request("CreateTenantToken", req, cb)
+  }
+
+  /**
+   * 将当前账号和站点下的新 KV 命名空间按变量名绑定到同站点的存活项目；不接受旧 KV 命名空间。成功时无业务返回字段。
+   */
+  async BindKVNamespaceToProject(
+    req: BindKVNamespaceToProjectRequest,
+    cb?: (error: string, rep: BindKVNamespaceToProjectResponse) => void
+  ): Promise<BindKVNamespaceToProjectResponse> {
+    return this.request("BindKVNamespaceToProject", req, cb)
   }
 
   /**
@@ -412,13 +504,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查询云函数或 Agent 的调用次数、执行时长、内存占用、资源使用量、状态码分布、错误率与路径 Top 时序数据。
+   * 获取上传制品用的 COS 桶、地域、目标路径和临时密钥。
    */
-  async DescribeCloudFunctionMetrics(
-    req: DescribeCloudFunctionMetricsRequest,
-    cb?: (error: string, rep: DescribeCloudFunctionMetricsResponse) => void
-  ): Promise<DescribeCloudFunctionMetricsResponse> {
-    return this.request("DescribeCloudFunctionMetrics", req, cb)
+  async DescribeCosTempToken(
+    req: DescribeCosTempTokenRequest,
+    cb?: (error: string, rep: DescribeCosTempTokenResponse) => void
+  ): Promise<DescribeCosTempTokenResponse> {
+    return this.request("DescribeCosTempToken", req, cb)
   }
 
   /**
@@ -439,6 +531,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeDeploymentLogResponse) => void
   ): Promise<DescribeDeploymentLogResponse> {
     return this.request("DescribeDeploymentLog", req, cb)
+  }
+
+  /**
+   * 下发 Data API 的 pk_、sk_ 和地址。库必须 READY。Scope 只接受 authenticator。不返回数据库密码。
+   */
+  async RevealDatabaseCredential(
+    req: RevealDatabaseCredentialRequest,
+    cb?: (error: string, rep: RevealDatabaseCredentialResponse) => void
+  ): Promise<RevealDatabaseCredentialResponse> {
+    return this.request("RevealDatabaseCredential", req, cb)
   }
 
   /**
@@ -512,13 +614,23 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查询站点或项目下边缘函数总请求数、执行成功数与执行异常数三条时序曲线。
+   * 按完整键名读取单条记录。仅确认键不存在时返回 Found=false、Value=null；无权限、命名空间不存在或服务出错均不算缺键。
    */
-  async DescribeTimingFunctionRequestCountData(
-    req: DescribeTimingFunctionRequestCountDataRequest,
-    cb?: (error: string, rep: DescribeTimingFunctionRequestCountDataResponse) => void
-  ): Promise<DescribeTimingFunctionRequestCountDataResponse> {
-    return this.request("DescribeTimingFunctionRequestCountData", req, cb)
+  async DescribeKVRecord(
+    req: DescribeKVRecordRequest,
+    cb?: (error: string, rep: DescribeKVRecordResponse) => void
+  ): Promise<DescribeKVRecordResponse> {
+    return this.request("DescribeKVRecord", req, cb)
+  }
+
+  /**
+   * 查询当前账号在指定站点的新 KV 命名空间。省略所有过滤条件时列出本站新 KV；同时传入 NamespaceId 和 Name 时取交集，Name 精确相等，不支持 LIKE 模糊匹配。
+   */
+  async DescribeKVNamespaces(
+    req: DescribeKVNamespacesRequest,
+    cb?: (error: string, rep: DescribeKVNamespacesResponse) => void
+  ): Promise<DescribeKVNamespacesResponse> {
+    return this.request("DescribeKVNamespaces", req, cb)
   }
 
   /**
@@ -529,6 +641,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: ModifyEventSubscriptionsResponse) => void
   ): Promise<ModifyEventSubscriptionsResponse> {
     return this.request("ModifyEventSubscriptions", req, cb)
+  }
+
+  /**
+   * 解除指定站点内新 KV 命名空间与项目的绑定。两者均仍有效时，即使绑定已不存在，重复解绑也成功；项目校验可能返回 ResourceNotFound。解绑只修改管理面配置，不会实时撤销已部署版本的访问权；原部署需重新部署或刷新相关配置后才生效。成功时无业务返回字段。
+   */
+  async UnbindKVNamespaceFromProject(
+    req: UnbindKVNamespaceFromProjectRequest,
+    cb?: (error: string, rep: UnbindKVNamespaceFromProjectResponse) => void
+  ): Promise<UnbindKVNamespaceFromProjectResponse> {
+    return this.request("UnbindKVNamespaceFromProject", req, cb)
   }
 
   /**

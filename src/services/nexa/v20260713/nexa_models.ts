@@ -100,7 +100,7 @@ export interface ReleaseIsolatedInstancesResponse {
    */
   SuccessInstanceIds?: Array<string>
   /**
-   * <p>解隔离失败的实例ID列表，当前实现仅在数据库更新报错时计入；实例不存在或状态不满足时更新 0 行，仍会计入成功列表</p>
+   * <p>解隔离失败的实例ID列表，包含实例不存在、状态不是 isolated（更新 0 行）以及数据库更新报错的情况</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   FailedInstanceIds?: Array<string>
@@ -291,7 +291,7 @@ export interface IsolateInstancesResponse {
    */
   SuccessInstanceIds?: Array<string>
   /**
-   * <p>隔离失败的实例ID列表，当前实现仅在数据库更新报错时计入；实例不存在或状态不满足时更新 0 行，仍会计入成功列表</p>
+   * <p>隔离失败的实例ID列表，包含实例不存在、状态不是 running（更新 0 行）以及数据库更新报错的情况</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   FailedInstanceIds?: Array<string>
@@ -401,35 +401,35 @@ export interface CreateInstancesRequest {
 export type DescribeVersionsRequest = null
 
 /**
- * <p>SearchSpec 搜索引擎规格（searchmaster + search + searchDashboard 三类组件）。传入本结构即视为启用搜索引擎；Cpu 与 Memory 须命中 DescribeSpecs（Engine=Search）返回的售卖档位，searchmaster 的副本数由实例的 DeployMode 决定。</p>
+ * SearchSpec 搜索引擎规格（SearchMaster + Search + SearchDashboard）
  */
 export interface SearchSpec {
   /**
-   * <p>是否启用搜索引擎。注意：创建流程按 Search 结构是否存在判断，传入本结构即启用，本字段当前不参与判断。</p>
+   * 是否启用搜索引擎
    */
   Enable?: boolean
   /**
-   * <p>search 数据面组件的 CPU 核数，单位：核。必填，须为大于 0 的整数，且与 Memory 组合命中 DescribeSpecs（Engine=Search）返回的档位，否则返回 InvalidParameterValue.Spec。</p>
+   * CPU核数
    */
   Cpu?: number
   /**
-   * <p>search 数据面组件的内存大小，单位：GB。必填，须为大于 0 的整数，且与 Cpu 组合命中售卖档位。</p>
+   * 内存大小(GB)
    */
   Memory?: number
   /**
-   * <p>search 数据面组件的节点数，单位：个，最小 1。searchmaster 为管控组件，其副本数由实例的 DeployMode 决定（高可用版 3、单节点版 1），不取本字段。</p>
+   * 节点数量
    */
   NodeCount?: number
   /**
-   * <p>search 数据面组件的磁盘容量，单位：GB；不传时使用默认值 20GB。仅作用于 search 组件，searchmaster 始终使用管控侧默认磁盘。</p>
+   * 磁盘大小(GB)，不传时使用默认值
    */
   DiskSize?: number
   /**
-   * <p>Search 数据面组件的存储类型，取值须在该引擎 DescribeSpecs（Engine=Search）返回的 DiskTypes 内，常见 CLOUD_PREMIUM、CLOUD_SSD、CLOUD_HSSD、LOCAL_SSD。不传默认 CLOUD_SSD，不会沿用实例顶层 DiskType</p>
+   * 存储类型，不传时默认云盘（CLOUD_SSD）
    */
   StorageType?: string
   /**
-   * <p>是否额外部署 SearchDashboard（Kibana 类）组件，默认 false。该组件规格固定为 1C1G 单节点，不接受调用方指定。</p>
+   * 是否启用 SearchDashboard 组件，默认关闭
    */
   EnableDashboard?: boolean
 }
@@ -466,7 +466,7 @@ export interface CreateInstanceAccountRequest {
    */
   InstanceId: string
   /**
-   * <p>账号名，长度 1-32 个字符</p>
+   * <p>账号名，长度 1-32 个字符。同一实例下同名同可登录主机的账号不允许重复创建，重复时返回 InvalidParameterValue.AccountExists</p>
    */
   Name: string
   /**
@@ -484,41 +484,41 @@ export interface CreateInstanceAccountRequest {
  */
 export interface DestroyInstancesRequest {
   /**
-   * <p>待销毁的实例ID列表，至少 1 个。不存在的实例当前会被静默跳过，建议调用后按实例ID查询状态确认</p>
+   * <p>待销毁的实例ID列表，至少 1 个。不存在的实例会被静默跳过，建议调用后按实例ID查询状态确认</p>
    */
   InstanceIds?: Array<string>
 }
 
 /**
- * <p>AnalysisSpec 分析引擎规格（analysiscatalog + sqle 组件）。传入本结构即视为启用分析引擎；Cpu 与 Memory 须命中 DescribeSpecs（Engine=Analysis）返回的售卖档位；TDE 透明数据加密开关在本结构内。</p>
+ * AnalysisSpec 分析引擎规格（SqlEngineCS + SqlEngine）
  */
 export interface AnalysisSpec {
   /**
-   * <p>是否启用分析引擎。注意：创建流程按 Analysis 结构是否存在判断，传入本结构即启用，本字段当前不参与判断。</p>
+   * 是否启用分析引擎
    */
   Enable?: boolean
   /**
-   * <p>分析引擎数据面组件的 CPU 核数，单位：核。必填，须为大于 0 的整数，且与 Memory 组合命中 DescribeSpecs（Engine=Analysis）返回的档位，否则返回 InvalidParameterValue.Spec。</p>
+   * CPU核数
    */
   Cpu?: number
   /**
-   * <p>分析引擎数据面组件的内存大小，单位：GB。必填，须为大于 0 的整数，且与 Cpu 组合命中售卖档位。</p>
+   * 内存大小(GB)
    */
   Memory?: number
   /**
-   * <p>分析引擎数据面组件的节点数，单位：个，最小 1。analysiscatalog 管控组件的副本数由实例的 DeployMode 决定（高可用版 3、单节点版 1）。</p>
+   * 节点数量
    */
   NodeCount?: number
   /**
-   * <p>分析引擎数据面组件的磁盘容量，单位：GB；不传时使用默认值 20GB。仅作用于分析引擎数据面，管控组件使用默认磁盘。</p>
+   * 磁盘大小(GB)，不传时使用默认值
    */
   DiskSize?: number
   /**
-   * <p>Analysis 数据面组件的存储类型，取值须在该引擎 DescribeSpecs（Engine=Analysis）返回的 DiskTypes 内，常见 CLOUD_PREMIUM、CLOUD_SSD、CLOUD_HSSD、LOCAL_SSD。不传默认 CLOUD_SSD，不会沿用实例顶层 DiskType</p>
+   * 存储类型，不传时默认云盘（CLOUD_SSD）
    */
   StorageType?: string
   /**
-   * <p>是否开启 TDE 透明数据加密，默认 false，开启后实例生命周期内不可关闭（内核约束）。仅启用分析引擎时可开启：开启时校验 CAM 服务角色授权，未授权返回 AuthFailure.TDEKmsRole；并在客户账号下幂等创建 KMS CMK，失败返回 FailedOperation.TDECreateKey；TDE 地域未配置时返回 UnsupportedOperation.TDEVersion。</p>
+   * 是否开启 TDE 透明数据加密，开启后不可关闭
    */
   EnableEncryption?: boolean
 }
@@ -854,7 +854,7 @@ export interface DescribeInstancesRequest {
  */
 export interface ReleaseIsolatedInstancesRequest {
   /**
-   * <p>待解隔离的实例ID列表，至少 1 个。只有状态为 isolated 的实例会被恢复；实例不存在或状态不是 isolated 时当前实现不会报错</p>
+   * <p>待解隔离的实例ID列表，至少 1 个。只有状态为 isolated 的实例会被恢复；实例不存在或状态不是 isolated 时计入 FailedInstanceIds</p>
    */
   InstanceIds?: Array<string>
 }
@@ -874,7 +874,7 @@ export interface DescribeInstanceNTSRequest {
  */
 export interface DestroyInstancesResponse {
   /**
-   * <p>异步任务流ID，格式为 {InstanceId}-destroy-instance-{唯一后缀}。批量销毁时按请求中第一个实例ID生成，仅用于日志追踪，不代表整批任务的进度</p>
+   * <p>异步任务流ID，为第一个实际启动成功的销毁流程ID，格式为 {InstanceId}-destroy-instance-{唯一后缀}；不存在或未启动任何流程时为空字符串。仅用于日志追踪，不代表整批任务的进度</p>
    */
   FlowId?: string
   /**
@@ -898,27 +898,27 @@ export interface CreateInstanceAccountResponse {
 }
 
 /**
- * <p>NTSSpec NTS 传输服务规格（ntsmaster + nts 组件）。传入本结构即视为启用 NTS；ntsmaster 固定 2 个节点，NodeCount 全部作为 nts 组件的节点数；Cpu 与 Memory 两个组件共用同一份规格，与 ModifyInstanceNTSSpec 口径一致。</p>
+ * NTSSpec NTS 传输服务规格（ntsmaster + nts 组件）。  ntsmaster 固定 2 个节点；NodeCount 全部作为 nts 组件的节点数。 Cpu / Memory 两个组件共用同一份规格，与 ModifyInstanceNTSSpec 口径一致。
  */
 export interface NTSSpec {
   /**
-   * <p>是否启用 NTS 传输服务。注意：创建流程按 NTS 结构是否存在判断，传入本结构即启用，本字段当前不参与判断。</p>
+   * 是否启用NTS传输服务
    */
   Enable?: boolean
   /**
-   * <p>ntsmaster 与 nts 组件共用的 CPU 核数，单位：核。</p>
+   * CPU核数（ntsmaster 与 nts 组件共用）
    */
   Cpu?: number
   /**
-   * <p>ntsmaster 与 nts 组件共用的内存大小，单位：GB。</p>
+   * 内存大小(GB)（ntsmaster 与 nts 组件共用）
    */
   Memory?: number
   /**
-   * <p>nts 组件的节点数，单位：个；ntsmaster 固定 2 节点，由系统分配，不占用本字段。</p>
+   * nts 组件节点数（ntsmaster 固定 2 节点）
    */
   NodeCount?: number
   /**
-   * <p>各 NTS 组件的磁盘容量，单位：GB；不传时使用默认值 20GB。NTS 挂盘只存日志，盘型固定为 CLOUD_SSD，不对外提供。</p>
+   * 磁盘大小(GB)，不传时使用默认值
    */
   DiskSize?: number
 }
@@ -1020,15 +1020,15 @@ export interface EngineConfig {
 }
 
 /**
- * <p>AiEngineSpec AI 计算引擎（Ray 算力底座）购买参数。仅 Enable=true 时开通，开通作为创建流程的阻塞子步骤。</p>
+ * AiEngineSpec AI 计算引擎购买参数
  */
 export interface AiEngineSpec {
   /**
-   * <p>是否开通 AI 计算引擎。开通作为创建流程的阻塞子步骤，实例需等 AI 引擎就绪后才置为 running，开通失败实例进入 blocked。</p>
+   * 是否开通AI计算引擎
    */
   Enable?: boolean
   /**
-   * <p>AI 计算引擎使用的安全组ID列表，元素格式为 sg- 加 1-40 位字母或数字，最多 5 个，重复项自动去重；不传时使用平台默认配置。格式非法或超过 5 个返回 InvalidParameterValue.SecurityGroupIds。</p>
+   * AI计算引擎使用的安全组ID列表，不传使用平台默认配置
    */
   SecurityGroupIds?: Array<string>
 }
@@ -1087,7 +1087,7 @@ export interface DescribeInstanceAccountsResponse {
  */
 export interface IsolateInstancesRequest {
   /**
-   * <p>待隔离的实例ID列表，至少 1 个。只有状态为 running 的实例会被隔离；实例不存在或状态不是 running 时当前实现不会报错</p>
+   * <p>待隔离的实例ID列表，至少 1 个。只有状态为 running 的实例会被隔离；实例不存在或状态不是 running 时计入 FailedInstanceIds</p>
    */
   InstanceIds?: Array<string>
 }
@@ -1130,27 +1130,27 @@ export interface CreateInstancesResponse {
 }
 
 /**
- * <p>WideTableSpec 宽表引擎规格的对外契约，创建实例与添加引擎两个入口共用。宽表引擎由 Nexa 代持创建外部 TDSQL-B 集群，用户不感知该集群；StorageType、Cpu、Memory、DiskSize 须命中 DescribeSpecs（Engine=WideTable）返回的盘型与档位，NodeCount 须与实例的 DeployMode 匹配。流程内部规格见 workflow/types.WideTableSpec。</p>
+ * WideTableSpec 宽表引擎规格的对外契约，创建实例与添加引擎两个入口共用；流程内部规格见 workflow/types.WideTableSpec。
  */
 export interface WideTableSpec {
   /**
-   * <p>宽表存储类型。取值：CLOUD_SSD-云盘、LOCAL_SSD-本地SSD盘；兼容别名 CLOUD_HSSD、CLOUD_TCS（内部归一化为对应盘型）。必填，且该盘型须出现在上游档位目录中，否则返回 InvalidParameterValue.Spec。</p>
+   * 存储类型：直管新建支持 CLOUD_HSSD（增强 SSD）与 LOCAL_SSD（本地 SSD）；转发沿用 CLOUD_SSD、LOCAL_SSD 及原有别名
    */
   StorageType: string
   /**
-   * <p>单节点 CPU 核数（整数核），必填。Cpu 与 Memory 必须命中 DescribeSpecs（Engine=WideTable）返回的档位，且内存需为 CPU 的 2 倍或 4 倍，否则返回 InvalidParameterValue.Spec。</p>
+   * CPU核数（整数核）
    */
   Cpu: number
   /**
-   * <p>单节点内存大小，单位：GB，必填。需与 Cpu 组成上游档位目录中真实存在的规格。</p>
+   * 内存大小(GB)，整数
    */
   Memory: number
   /**
-   * <p>单节点磁盘容量，单位：GB，必填；须落在该档位的磁盘上下限（DescribeSpecs 返回的 DiskMin～DiskMax）之间，实例总容量 = 单节点容量 × 节点数。</p>
+   * 单节点磁盘容量(GB)
    */
   DiskSize: number
   /**
-   * <p>宽表数据节点数：基础版（DeployMode=SingleNode）必须为 1；高可用版（DeployMode=HighAvailability）必须至少 3，须显式传入。超出该档位的节点数范围时返回 InvalidParameterValue.Spec。</p>
+   * 宽表数据节点数：基础版必须为1；高可用版必须至少3，须显式传入
    */
   NodeCount?: number
 }

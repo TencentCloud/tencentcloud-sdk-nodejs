@@ -907,21 +907,25 @@ export interface UpdateShareUnitRequest {
  */
 export interface AddOrganizationMemberEmailRequest {
   /**
-   * 成员Uin。
+   * <p>成员Uin。</p>
    */
   MemberUin: number
   /**
-   * 邮箱地址。
+   * <p>邮箱地址。</p>
    */
   Email: string
   /**
-   * 国际区号。
+   * <p>国际区号。</p>
    */
   CountryCode: string
   /**
-   * 手机号。
+   * <p>手机号。</p>
    */
   Phone: string
+  /**
+   * <p>是否同步联系手机</p><p>枚举值：</p><ul><li>true： 同步</li><li>false： 不同步</li></ul>
+   */
+  IsSyncReceiver?: boolean
 }
 
 /**
@@ -3906,7 +3910,7 @@ export interface CreateOrgServiceAssignResponse {
  */
 export interface AddOrganizationMemberEmailResponse {
   /**
-   * 绑定Id
+   * <p>绑定Id</p>
    */
   BindId?: number
   /**
@@ -6465,25 +6469,29 @@ export interface ShareResource {
  */
 export interface UpdateOrganizationMemberEmailBindRequest {
   /**
-   * 成员Uin。
+   * <p>成员Uin。</p>
    */
   MemberUin: number
   /**
-   * 绑定ID。可以通过[DescribeOrganizationMemberEmailBind](https://cloud.tencent.com/document/product/850/93332)获取
+   * <p>绑定ID。可以通过<a href="https://cloud.tencent.com/document/product/850/93332">DescribeOrganizationMemberEmailBind</a>获取</p>
    */
   BindId: number
   /**
-   * 邮箱地址。
+   * <p>邮箱地址。</p>
    */
   Email: string
   /**
-   * 国际区号。
+   * <p>国际区号。</p>
    */
   CountryCode: string
   /**
-   * 手机号。
+   * <p>手机号。</p>
    */
   Phone: string
+  /**
+   * <p>是否同步联系手机</p><p>枚举值：</p><ul><li>true： 同步</li><li>false： 不同步</li></ul>
+   */
+  IsSyncReceiver?: boolean
 }
 
 /**

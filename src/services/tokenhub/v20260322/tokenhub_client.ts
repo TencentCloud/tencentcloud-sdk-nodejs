@@ -71,6 +71,7 @@ import {
   ApiKeyDetail,
   UsageDetailItem,
   SubPackageBalance,
+  TokenPlanDowngradeSpec,
   DeleteApiKeyRequest,
   UpgradeTokenPlanTeamOrderResponse,
   TokenPlanPackageInfo,

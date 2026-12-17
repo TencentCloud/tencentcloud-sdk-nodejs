@@ -69,7 +69,7 @@ import {
   DeleteAccountRequest,
   DescribeDBCharsetsRequest,
   RestoreInstanceRequest,
-  StartIncrementalMigrationResponse,
+  StartDBInstanceRequest,
   ModifyDBInstanceNetworkResponse,
   AssociateSecurityGroupsResponse,
   ModifyDatabaseMdfResponse,
@@ -93,6 +93,7 @@ import {
   DBPrivilege,
   DescribeReadOnlyGroupDetailsResponse,
   ResourceTag,
+  StartDBInstanceResponse,
   InquiryPriceRenewDBInstanceRequest,
   DeleteBackupMigrationResponse,
   DescribePublishSubscribeRequest,
@@ -233,6 +234,7 @@ import {
   DeletePublishSubscribeRequest,
   StartBackupMigrationResponse,
   ModifyOpenWanIpResponse,
+  DescribeBackupCommandRequest,
   DeleteExportTaskRequest,
   OpenLogRequest,
   DescribeProductConfigRequest,
@@ -300,6 +302,7 @@ import {
   RenewPostpaidDBInstanceRequest,
   DescribeMigrationDetailRequest,
   SelectAllDB,
+  PauseDBInstanceRequest,
   DescribeReadOnlyGroupDetailsRequest,
   CreateDBInstancesRequest,
   ModifyCrossBackupStrategyRequest,
@@ -366,6 +369,7 @@ import {
   DescribeBackupMonitorRequest,
   RemoveBackupsResponse,
   ModifyCloseWanIpResponse,
+  StartIncrementalMigrationResponse,
   ModifyDBInstanceSecurityGroupsResponse,
   DescribeDBPrivilegeByAccountRequest,
   LogResult,
@@ -387,7 +391,7 @@ import {
   OldVip,
   StartMigrationCheckRequest,
   Filter,
-  DescribeBackupCommandRequest,
+  PauseDBInstanceResponse,
   CrossSummaryDetailRes,
   DescribeBackupSummaryRequest,
   RenewDBInstanceResponse,
@@ -1028,6 +1032,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 暂停实例（单/批量合一，暂停计费 + 断流 + CVM关机 + HA排除）
+   */
+  async PauseDBInstance(
+    req: PauseDBInstanceRequest,
+    cb?: (error: string, rep: PauseDBInstanceResponse) => void
+  ): Promise<PauseDBInstanceResponse> {
+    return this.request("PauseDBInstance", req, cb)
+  }
+
+  /**
    * 本接口（ModifyDatabasePrivilege）用于修改实例数据库权限。
    */
   async ModifyDatabasePrivilege(
@@ -1577,6 +1591,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeInquiryPriceParameterResponse) => void
   ): Promise<DescribeInquiryPriceParameterResponse> {
     return this.request("DescribeInquiryPriceParameter", req, cb)
+  }
+
+  /**
+   * 启动实例（单实例，恢复计费 + 恢复断流 + CVM开机 + 恢复HA拨测）
+   */
+  async StartDBInstance(
+    req: StartDBInstanceRequest,
+    cb?: (error: string, rep: StartDBInstanceResponse) => void
+  ): Promise<StartDBInstanceResponse> {
+    return this.request("StartDBInstance", req, cb)
   }
 
   /**

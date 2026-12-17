@@ -104,11 +104,11 @@ export interface CreateForwardingRuleRequest {
    */
   OriginHeaders?: Array<OriginHeader>
   /**
-   * <p>是否开启回源sni。</p><p>默认值：False</p><p>当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
+   * <p>是否开启回源sni。</p><p>默认值：True</p>
    */
   EnableOriginSni?: boolean
   /**
-   * <p>回源sni。</p><p>入参限制：长度不能超过80。</p><p>当EnableOriginSni为True时，此字段必传。当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
+   * <p>回源sni。长度不能超过80。</p><p>默认值：$host</p>
    */
   OriginSni?: string
   /**
@@ -170,7 +170,7 @@ export interface CreateGlobalAcceleratorRequest {
    */
   Name: string
   /**
-   * <p>计费模式，PREPAID：表示预付费，即包年包月，POSTPAID：表示后付费，即按量计费。默认：POSTPAID。当前仅支持后付费。</p>
+   * <p>计费模式。</p><p>枚举值：</p><ul><li>POSTPAID： 按量计费。</li></ul><p>默认值：POSTPAID</p>
    */
   InstanceChargeType?: string
   /**
@@ -264,11 +264,11 @@ export interface DescribeEndpointGroupsRequest {
    */
   GlobalAcceleratorId: string
   /**
-   * <p>偏移量，默认为0。</p>
+   * <p>偏移量</p><p>默认值：0</p>
    */
   Offset?: number
   /**
-   * <p>返回数量，默认为10，最大值为10。</p>
+   * <p>返回数量</p><p>取值范围：[1, 10]</p><p>默认值：10</p>
    */
   Limit?: number
   /**
@@ -300,11 +300,11 @@ export interface DescribeGlobalAcceleratorAclRulesRequest {
    */
   GlobalAcceleratorAclPolicyId: string
   /**
-   * <p>偏移量，默认为0。</p>
+   * <p>偏移量</p><p>默认值：0</p>
    */
   Offset?: number
   /**
-   * <p>返回数量。</p><p>取值范围：[1, 200]</p><p>默认值：20</p>
+   * <p>返回数量</p><p>取值范围：[1, 200]</p><p>默认值：20</p>
    */
   Limit?: number
   /**
@@ -744,7 +744,7 @@ export interface CreateForwardingPolicyRequest {
    */
   ListenerId: string
   /**
-   * <p>域名。</p><p>参数格式：格式，必须满足正则表达式：^(<a href="?:[a-z0-9-]{0,61}[a-z0-9]">a-z0-9</a>?.)+[a-z]{2,}$</p><p>入参限制：长度范围是1-80。</p>
+   * <p>域名。</p><p>参数格式：必须满足正则表达式：^(?:*.)?(<a href="?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9]">a-zA-Z0-9</a>?.)+[a-zA-Z]{2,}$</p><p>入参限制：长度范围是1-128</p>
    */
   Host: string
 }
@@ -806,7 +806,7 @@ export interface ModifyForwardingPolicyRequest {
    */
   ForwardingPolicyId: string
   /**
-   * <p>域名。</p><p>入参限制：长度范围在1-80。</p><p>格式必须满足正则表达式：^(<a href="?:[a-z0-9-]{0,61}[a-z0-9]">a-z0-9</a>?.)+[a-z]{2,}$</p>
+   * <p>域名。</p><p>参数格式：必须满足正则表达式：^(?:*.)?(<a href="?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9]">a-zA-Z0-9</a>?.)+[a-zA-Z]{2,}$</p><p>入参限制：长度范围在1-128</p>
    */
   Host: string
 }
@@ -874,7 +874,7 @@ export interface DeleteListenerAdditionalCertRequest {
  */
 export interface DescribeGlobalAcceleratorsRequest {
   /**
-   * <p>偏移量，默认为0。</p>
+   * <p>偏移量。</p><p>默认值：0</p>
    */
   Offset?: number
   /**
@@ -885,6 +885,24 @@ export interface DescribeGlobalAcceleratorsRequest {
    * <p>过滤条件。<li>global-accelerator-id - String -（过滤条件）全球加速实例ID。</li> <li>global-accelerator-state - String -（过滤条件）全球加速实例状态。</li><li>global-accelerator-name - String -（过滤条件）全球加速实例名称。</li></p>
    */
   Filters?: Array<Filter>
+}
+
+/**
+ * DescribeGlobalAcceleratorAclPolicies返回参数结构体
+ */
+export interface DescribeGlobalAcceleratorAclPoliciesResponse {
+  /**
+   * <p>访问控制策略信息。</p>
+   */
+  GlobalAcceleratorAclPolicySet?: Array<GlobalAcceleratorAclPolicies>
+  /**
+   * <p>符合条件实例总个数。</p>
+   */
+  TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -938,7 +956,7 @@ export interface ModifyAccelerateAreasResponse {
  */
 export interface EndpointConfigurations {
   /**
-   * <p>域名类型。可选值&#39;Domain&#39;, &#39;PublicIp&#39;。</p>
+   * <p>终端节点服务类型</p><p>枚举值：</p><ul><li>CustomDomain： 自定义域名</li><li>CustomPublicIp： 自定义公网IP</li><li>VpcPrivateIp： 自定义私网IP</li><li>CVM： CVM实例。</li><li>ENI： 弹性网卡</li><li>CLB： 负载均衡</li><li>COS： 对象存储</li></ul>
    */
   EndpointType: string
   /**
@@ -1048,11 +1066,11 @@ export interface DescribeForwardingRuleRequest {
    */
   ForwardingPolicyId: string
   /**
-   * <p>偏移量，默认为0。</p>
+   * <p>偏移量</p><p>默认值：0</p>
    */
   Offset?: number
   /**
-   * <p>返回数量，默认为20，最大值为200。</p>
+   * <p>返回数量</p><p>取值范围：[0, 200]</p><p>默认值：20</p>
    */
   Limit?: number
   /**
@@ -1122,7 +1140,7 @@ export interface EndpointGroupConfiguration {
   /**
    * <p>终端节点配置。</p>
    */
-  EndpointConfigurations: Array<EndpointConfigurations>
+  EndpointConfigurations: Array<EndpointConfigurationInfo>
   /**
    * <p>检查协议。支持配置&#39;TCP&#39;, &#39;HTTP&#39;, &#39;PING&#39;, &#39;CUSTOM&#39;。</p><p>枚举值：</p><ul><li>TCP： 当终端节点组所在监听器协议是TCP时，可以选择检查协议为TCP。</li><li>HTTP： 当终端节点组所在监听器协议是HTTP或HTTPS时，可以选择检查协议为HTTP。</li><li>PING： 当终端节点组所在监听器协议是UDP时，可以选择检查协议为PING。</li><li>CUSTOM： 当终端节点组所在监听器协议是UDP或TCP时，可以选择检查协议为CUSTOM。</li><li>HTTPS： 当终端节点组所在监听器协议是HTTPS时，可以选择检查协议为HTTPS。</li></ul><p>当开启健康检查时此字段必传。</p>
    */
@@ -1262,6 +1280,10 @@ export interface GlobalAcceleratorSet {
    * <p>标签信息。</p>
    */
   TagSet?: Array<Tag>
+  /**
+   * <p>WAF防护地域类型</p><p>枚举值：</p><ul><li>0： 未关联</li><li>1： 中国大陆</li><li>2： 海外</li></ul>
+   */
+  WafProtectRegionType?: Array<number | bigint>
 }
 
 /**
@@ -1392,7 +1414,7 @@ export interface ForwardingRuleSet {
    */
   OriginSni?: string
   /**
-   * <p>回源Herder信息。</p>
+   * <p>回源Header信息。</p>
    */
   OriginHeaders?: Array<OriginHeader>
   /**
@@ -1416,11 +1438,11 @@ export interface ForwardingRuleSet {
    */
   ForwardingRuleId?: string
   /**
-   * <p>源站响应头</p>
+   * <p>删除源站响应头</p>
    */
   HideResponseHeaders?: Array<HideResponseHeaders>
   /**
-   * <p>删除源站响应头</p>
+   * <p>源站响应头</p>
    */
   ResponseHeaders?: Array<ResponseHeaders>
 }
@@ -1646,7 +1668,7 @@ export interface ModifyListenerRequest {
    */
   IdleTimeout?: number
   /**
-   * <p>是否开启会话保持。</p><p>枚举值：</p><ul><li>Open： 打开。</li><li>Close： 关闭。</li></ul><p>TCP/UDP监听器支持修改此参数。</p>
+   * <p>是否开启会话保持。</p><p>枚举值：</p><ul><li>Open： 打开。</li><li>Close： 关闭。</li></ul>
    */
   ClientAffinity?: string
   /**
@@ -1693,14 +1715,16 @@ export interface ModifyListenerRequest {
 export interface RuleCondition {
   /**
    * <p>七层转发规则条件类型</p><p>枚举值：</p><ul><li>Path： Path</li></ul>
-注意：此字段可能返回 null，表示取不到有效值。
    */
   RuleConditionType: string
   /**
-   * <p>七层转发规则条件值</p><p>参数格式：格式必须满足正则表达：^[a-zA-Z0-9_.-/]{1,80}$</p><p>数组长度不能超过1。</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>七层转发规则条件值</p><p>参数格式：当 PathMatchType 为 LEGACY 时，只允许大小写字母、数字及 $ - _ . + / &amp; ~ @ : 单引号；当 PathMatchType 为 REGEX 或 REGEX_IGNORE_CASE 时，为 PCRE 兼容的正则表达式（不带 ~ 前缀），只允许大小写字母、数字及 . - _ / = ? ~ ^ * $ : ( ) [ ] + | ! &amp; 单引号 @ 反斜杠；</p><p>入参限制：数组长度不能超过1</p>
    */
   RuleConditionValue: Array<string>
+  /**
+   * <p>七层转发规则路径匹配类型</p><p>枚举值：</p><ul><li>LEGACY： 精确匹配</li><li>REGEX： 正则匹配（区分大小写）</li><li>REGEX_IGNORE_CASE： 正则匹配（不区分大小写）</li></ul><p>默认值：LEGACY</p>
+   */
+  PathMatchType?: string
 }
 
 /**
@@ -1914,11 +1938,11 @@ export interface CreateListenerRequest {
    */
   Description?: string
   /**
-   * <p>监听类型，默认为智能路由。</p><p>枚举值：</p><ul><li>Standard： 智能路由。</li></ul>
+   * <p>监听类型，默认为智能路由。</p><p>枚举值：</p><ul><li>Standard： 智能路由。</li></ul><p>默认值：Standard</p>
    */
   ListenerType?: string
   /**
-   * <p>协议，默认为TCP。支持配置&#39;TCP&#39;, &#39;UDP&#39;, &#39;HTTP&#39;, &#39;HTTPS&#39;。</p>
+   * <p>协议。</p><p>枚举值：</p><ul><li>TCP： TCP</li><li>UDP： UDP</li><li>HTTP： HTTP</li><li>HTTPS： HTTPS</li></ul><p>默认值：TCP</p>
    */
   Protocol?: string
   /**
@@ -1930,7 +1954,7 @@ export interface CreateListenerRequest {
    */
   GetRealIpType?: string
   /**
-   * <p>是否开启会话保持。支持配置&#39;Open&#39;, &#39;Close&#39;。</p><p>枚举值：</p><ul><li>Open： 开启。</li><li>Close： 关闭。</li></ul><p>仅支持4层监听器 ，7层不支持修改</p>
+   * <p>是否开启会话保持。</p><p>枚举值：</p><ul><li>Open： 开启。</li><li>Close： 关闭。</li></ul><p>默认值：Close</p>
    */
   ClientAffinity?: string
   /**
@@ -2459,31 +2483,43 @@ export interface DescribeGlobalAcceleratorAclPoliciesRequest {
    */
   GlobalAcceleratorId: string
   /**
-   * <p>偏移量。默认值为0。</p>
+   * <p>偏移量</p><p>默认值：0</p>
    */
   Offset?: number
   /**
-   * <p>返回数量，默认值为20，最大值为200。</p>
+   * <p>返回数量</p><p>入参限制：取值范围：[1, 200]</p><p>默认值：20</p>
    */
   Limit?: string
 }
 
 /**
- * DescribeGlobalAcceleratorAclPolicies返回参数结构体
+ * 终端节点配置
  */
-export interface DescribeGlobalAcceleratorAclPoliciesResponse {
+export interface EndpointConfigurationInfo {
   /**
-   * <p>访问控制策略信息。</p>
+   * <p>终端节点服务类型。</p><p>枚举值：</p><ul><li>CustomDomain： 自定义域名。</li><li>CustomPublicIp： 自定义公网IP。</li><li>VpcPrivateIp： 自定义私网IP。</li><li>CVM： 云服务器。</li><li>ENI： 弹性网卡。</li><li>CLB： 负载均衡。</li><li>COS： 对象存储。</li></ul>
    */
-  GlobalAcceleratorAclPolicySet?: Array<GlobalAcceleratorAclPolicies>
+  EndpointType: string
   /**
-   * <p>符合条件实例总个数。</p>
+   * <p>域名。</p>
    */
-  TotalCount?: number
+  EndpointService: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>权重。</p>
    */
-  RequestId?: string
+  Weight: number
+  /**
+   * <p>内网IP地址/域名</p>
+   */
+  EndpointPrivateAddress?: string
+  /**
+   * <p>VPC实例ID</p>
+   */
+  VpcId?: string
+  /**
+   * <p>VPC子网ID</p>
+   */
+  SubnetId?: string
 }
 
 /**
@@ -2541,7 +2577,7 @@ export interface DescribeListenersRequest {
    */
   GlobalAcceleratorId: string
   /**
-   * <p>偏移量，默认为0。</p>
+   * <p>偏移量</p><p>默认值：0</p>
    */
   Offset?: number
   /**
@@ -2567,11 +2603,11 @@ export interface DescribeForwardingPolicyRequest {
    */
   ListenerId: string
   /**
-   * <p>偏移量，默认为0。</p>
+   * <p>偏移量</p><p>默认值：0</p>
    */
   Offset?: number
   /**
-   * <p>返回数量，默认为20，最大值为200。</p>
+   * <p>返回数量</p><p>取值范围：[0, 200]</p><p>默认值：20</p>
    */
   Limit?: number
   /**

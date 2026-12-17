@@ -3390,11 +3390,11 @@ export interface DescribeInstanceJumboResponse {
  */
 export interface DescribeCcnPolicyBasedRoutingRuleResponse {
   /**
-   * 云联网策略路由下一跳信息
+   * <p>云联网策略路由下一跳信息</p>
    */
   CcnPolicyBasedRoutingRuleSet?: Array<CcnPolicyBasedRoutingRule>
   /**
-   * 符合条件的对象数
+   * <p>符合条件的对象数</p>
    */
   TotalCount?: number
   /**
@@ -13168,15 +13168,19 @@ export interface ModifyNatGatewayAttributeResponse {
  */
 export interface DescribeCcnPolicyBasedRoutingRuleRequest {
   /**
-   * 云联网 ID
+   * <p>云联网 ID</p>
    */
   CcnId: string
   /**
-   * 偏移量
+   * <p>过滤条件</p>
+   */
+  Filters?: Array<Filter>
+  /**
+   * <p>偏移量</p>
    */
   Offset?: number
   /**
-   * 返回数量
+   * <p>返回数量</p>
    */
   Limit?: number
 }
@@ -20114,105 +20118,109 @@ export interface DeleteGlobalRoutesResponse {
  */
 export interface CrossBorderCompliance {
   /**
-   * 服务商，可选值：`UNICOM`。
+   * <p>服务商，可选值：<code>UNICOM</code>。</p>
    */
   ServiceProvider?: string
   /**
-   * 合规化审批单`ID`。
+   * <p>合规化审批单<code>ID</code>。</p>
    */
   ComplianceId?: number
   /**
-   * 公司全称。
+   * <p>公司全称。</p>
    */
   Company?: string
   /**
-   * 统一社会信用代码。
+   * <p>统一社会信用代码。</p>
    */
   UniformSocialCreditCode?: string
   /**
-   * 法定代表人。
+   * <p>法定代表人。</p>
    */
   LegalPerson?: string
   /**
-   * 发证机关。
+   * <p>发证机关。</p>
    */
   IssuingAuthority?: string
   /**
-   * 营业执照。
+   * <p>营业执照。</p>
    */
   BusinessLicense?: string
   /**
-   * 营业执照住所。
+   * <p>营业执照住所。</p>
    */
   BusinessAddress?: string
   /**
-   * 邮编。
+   * <p>邮编。</p>
    */
   PostCode?: number
   /**
-   * 经办人。
+   * <p>经办人。</p>
    */
   Manager?: string
   /**
-   * 经办人身份证号。
+   * <p>经办人身份证号。</p>
    */
   ManagerId?: string
   /**
-   * 经办人身份证。
+   * <p>经办人身份证。</p>
    */
   ManagerIdCard?: string
   /**
-   * 经办人身份证地址。
+   * <p>经办人身份证地址。</p>
    */
   ManagerAddress?: string
   /**
-   * 经办人联系电话。
+   * <p>经办人联系电话。</p>
    */
   ManagerTelephone?: string
   /**
-   * 电子邮箱。
+   * <p>电子邮箱。</p>
    */
   Email?: string
   /**
-   * 服务受理单。
+   * <p>服务受理单。</p>
    */
   ServiceHandlingForm?: string
   /**
-   * 授权函。
+   * <p>授权函。</p>
    */
   AuthorizationLetter?: string
   /**
-   * 信息安全承诺书。
+   * <p>信息安全承诺书。</p>
    */
   SafetyCommitment?: string
   /**
-   * 服务开始时间。
+   * <p>服务开始时间。</p>
    */
   ServiceStartDate?: string
   /**
-   * 服务截止时间。
+   * <p>服务截止时间。</p>
    */
   ServiceEndDate?: string
   /**
-   * 状态。待审批：`PENDING`，已通过：`APPROVED`，已拒绝：`DENY`。
+   * <p>状态。待审批：<code>PENDING</code>，已通过：<code>APPROVED</code>，已拒绝：<code>DENY</code>。</p>
    */
   State?: string
   /**
-   * 审批单创建时间。
+   * <p>审批单创建时间。</p>
    */
   CreatedTime?: string
   /**
-   * 法定代表人身份证号。
+   * <p>法定代表人身份证号。</p>
    */
   LegalPersonId?: string
   /**
-   * 法定代表人身份证。
+   * <p>法定代表人身份证。</p>
    */
   LegalPersonIdCard?: string
   /**
-   * 白名单开关是否开启
+   * <p>白名单开关是否开启</p>
    */
   WhiteListFlag?: boolean
+  /**
+   * <p>账户类型</p><p>枚举值：</p><ul><li>DOMESTIC： 国内站</li><li>INTERNATIONAL： 国际站</li></ul>
+   */
+  AccountType?: string
 }
 
 /**

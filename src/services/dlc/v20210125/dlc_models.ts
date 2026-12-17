@@ -6803,47 +6803,55 @@ export interface BindApiKeyRequest {
  */
 export interface UserInfo {
   /**
-   * 用户Id，和子用户uin相同
+   * <p>用户Id，和子用户uin相同</p>
    */
   UserId?: string
   /**
-   * 用户描述信息，方便区分不同用户
+   * <p>用户描述信息，方便区分不同用户</p>
    */
   UserDescription?: string
   /**
-   * 单独给用户绑定的权限集合
+   * <p>单独给用户绑定的权限集合</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   PolicySet?: Array<Policy>
   /**
-   * 当前用户的创建者
+   * <p>当前用户的创建者</p>
    */
   Creator?: string
   /**
-   * 创建时间，格式如2021-07-28 16:19:32
+   * <p>创建时间，格式如2021-07-28 16:19:32</p>
    */
   CreateTime?: string
   /**
-   * 关联的工作组集合
+   * <p>关联的工作组集合</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   WorkGroupSet?: Array<WorkGroupMessage>
   /**
-   * 是否是主账号
+   * <p>是否是主账号</p>
    */
   IsOwner?: boolean
   /**
-   * 用户类型。ADMIN：管理员 COMMON：普通用户。
+   * <p>用户类型。ADMIN：管理员 COMMON：普通用户。</p>
    */
   UserType?: string
   /**
-   * 用户别名
+   * <p>用户别名</p>
    */
   UserAlias?: string
   /**
-   * 账号类型
+   * <p>账号类型</p>
    */
   AccountType?: string
+  /**
+   * <p>policy集合长度</p><p>单位：个</p><p>默认值：1</p>
+   */
+  PolicySetLength?: number
+  /**
+   * <p>workgroup集合长度</p><p>单位：个</p><p>默认值：1</p>
+   */
+  WorkGroupSetLength?: number
 }
 
 /**

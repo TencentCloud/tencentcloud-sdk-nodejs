@@ -10973,6 +10973,10 @@ export interface SubmitMultimodalDocParseJobRequest {
    * <p>是否输出单元格坐标。开启后，耗时会稍有增加。<br>默认值：false</p>
    */
   EnableTableCellCoord?: boolean
+  /**
+   * <p>Markdown文件中图片返回的形式。仅当ResultType=2或9时生效。</p><ul><li>0:markdown中图片以链接+文本内容返回。</li><li>1:markdown中图片以链接形式返回。</li><li>2:markdown中图片以图片中提取的文本内容返回。</li></ul><p>默认值：0</p>
+   */
+  MarkdownImageResponseType?: number
 }
 
 /**

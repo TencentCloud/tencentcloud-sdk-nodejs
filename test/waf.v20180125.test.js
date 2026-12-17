@@ -48,6 +48,16 @@ it("waf.v20180125.DeleteBatchCustomRule", async function () {
     }
 })
 
+it("waf.v20180125.ModifyLLMContentRule", async function () {
+    try {
+       const data = await client.ModifyLLMContentRule({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("waf.v20180125.DescribePeakPoints", async function () {
     try {
        const data = await client.DescribePeakPoints({})
@@ -548,6 +558,16 @@ it("waf.v20180125.DescribeWafThreatenIntelligence", async function () {
     }
 })
 
+it("waf.v20180125.AddBlockPage", async function () {
+    try {
+       const data = await client.AddBlockPage({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("waf.v20180125.RemoveBypassAllRule", async function () {
     try {
        const data = await client.RemoveBypassAllRule({})
@@ -668,9 +688,9 @@ it("waf.v20180125.ModifyOwaspRuleStatus", async function () {
     }
 })
 
-it("waf.v20180125.CreateDeals", async function () {
+it("waf.v20180125.DeleteBlockPage", async function () {
     try {
-       const data = await client.CreateDeals({})
+       const data = await client.DeleteBlockPage({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -718,9 +738,9 @@ it("waf.v20180125.DescribeRuleLimit", async function () {
     }
 })
 
-it("waf.v20180125.ModifyBotIdRule", async function () {
+it("waf.v20180125.DeleteResponsePage", async function () {
     try {
-       const data = await client.ModifyBotIdRule({})
+       const data = await client.DeleteResponsePage({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -848,9 +868,9 @@ it("waf.v20180125.GetAttackHistogram", async function () {
     }
 })
 
-it("waf.v20180125.ModifyLLMContentRule", async function () {
+it("waf.v20180125.ModifyAntiInfoLeakRuleStatus", async function () {
     try {
-       const data = await client.ModifyLLMContentRule({})
+       const data = await client.ModifyAntiInfoLeakRuleStatus({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1078,6 +1098,16 @@ it("waf.v20180125.DescribeApiSecSensitiveRuleList", async function () {
     }
 })
 
+it("waf.v20180125.AddResponsePage", async function () {
+    try {
+       const data = await client.AddResponsePage({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("waf.v20180125.DescribeOwaspRuleTypes", async function () {
     try {
        const data = await client.DescribeOwaspRuleTypes({})
@@ -1118,9 +1148,9 @@ it("waf.v20180125.ModifyLLMWafProtectRule", async function () {
     }
 })
 
-it("waf.v20180125.DescribeCustomRuleList", async function () {
+it("waf.v20180125.AddAreaBanAreas", async function () {
     try {
-       const data = await client.DescribeCustomRuleList({})
+       const data = await client.AddAreaBanAreas({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1141,6 +1171,16 @@ it("waf.v20180125.DescribeAttackOverview", async function () {
 it("waf.v20180125.GetOrganizationRole", async function () {
     try {
        const data = await client.GetOrganizationRole({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("waf.v20180125.DescribeObjects", async function () {
+    try {
+       const data = await client.DescribeObjects({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1558,9 +1598,9 @@ it("waf.v20180125.DescribeUserClbWafRegions", async function () {
     }
 })
 
-it("waf.v20180125.DescribeObjects", async function () {
+it("waf.v20180125.CreateDeals", async function () {
     try {
-       const data = await client.DescribeObjects({})
+       const data = await client.CreateDeals({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1648,9 +1688,9 @@ it("waf.v20180125.AddAttackWhiteRule", async function () {
     }
 })
 
-it("waf.v20180125.AddAreaBanAreas", async function () {
+it("waf.v20180125.DescribeCustomRuleList", async function () {
     try {
-       const data = await client.AddAreaBanAreas({})
+       const data = await client.DescribeCustomRuleList({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1858,9 +1898,9 @@ it("waf.v20180125.ModifyWebshellStatus", async function () {
     }
 })
 
-it("waf.v20180125.ModifyAntiInfoLeakRuleStatus", async function () {
+it("waf.v20180125.DescribeCustomPageRule", async function () {
     try {
-       const data = await client.ModifyAntiInfoLeakRuleStatus({})
+       const data = await client.DescribeCustomPageRule({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -2308,6 +2348,16 @@ it("waf.v20180125.DescribeCCRuleList", async function () {
     }
 })
 
+it("waf.v20180125.DescribeCustomPage", async function () {
+    try {
+       const data = await client.DescribeCustomPage({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("waf.v20180125.CreateHost", async function () {
     try {
        const data = await client.CreateHost({})
@@ -2481,6 +2531,16 @@ it("waf.v20180125.DescribeAttackWhiteRule", async function () {
 it("waf.v20180125.ModifyUserLevel", async function () {
     try {
        const data = await client.ModifyUserLevel({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("waf.v20180125.ModifyBotIdRule", async function () {
+    try {
+       const data = await client.ModifyBotIdRule({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

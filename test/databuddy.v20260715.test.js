@@ -318,6 +318,16 @@ it("databuddy.v20260715.GrantEntityPermission", async function () {
     }
 })
 
+it("databuddy.v20260715.CreateCompute", async function () {
+    try {
+       const data = await client.CreateCompute({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("databuddy.v20260715.ListScheduledTasks", async function () {
     try {
        const data = await client.ListScheduledTasks({})
@@ -358,9 +368,9 @@ it("databuddy.v20260715.DeleteCompute", async function () {
     }
 })
 
-it("databuddy.v20260715.CreateCatalog", async function () {
+it("databuddy.v20260715.GetQueryRun", async function () {
     try {
-       const data = await client.CreateCatalog({})
+       const data = await client.GetQueryRun({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -508,9 +518,9 @@ it("databuddy.v20260715.UpdateLocation", async function () {
     }
 })
 
-it("databuddy.v20260715.GetQueryRun", async function () {
+it("databuddy.v20260715.CreateCatalog", async function () {
     try {
-       const data = await client.GetQueryRun({})
+       const data = await client.CreateCatalog({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -998,6 +1008,16 @@ it("databuddy.v20260715.ListWorkspaceGroups", async function () {
     }
 })
 
+it("databuddy.v20260715.GetCompute", async function () {
+    try {
+       const data = await client.GetCompute({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("databuddy.v20260715.ListConsoleRoles", async function () {
     try {
        const data = await client.ListConsoleRoles({})
@@ -1081,6 +1101,16 @@ it("databuddy.v20260715.DeleteWorkspaceRole", async function () {
 it("databuddy.v20260715.ListSchemaNames", async function () {
     try {
        const data = await client.ListSchemaNames({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.UpdateCompute", async function () {
+    try {
+       const data = await client.UpdateCompute({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

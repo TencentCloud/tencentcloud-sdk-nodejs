@@ -18,6 +18,7 @@
 import { AbstractClient } from "../../../common/abstract_client"
 import { ClientConfig } from "../../../common/interface"
 import {
+  ComputeAccessInfo,
   SearchResult,
   GetTagsRsp,
   CreateQueryRequest,
@@ -44,6 +45,7 @@ import {
   TaskTypeNotebookExt,
   DeleteModelResponse,
   AttachAssetTagItem,
+  UpdateTableRsp,
   CreateWorkspaceRsp,
   RerunWorkflowRunResponse,
   SemanticSkippedOfflineItem,
@@ -67,6 +69,7 @@ import {
   UpdateWorkspaceGroupsTagsRsp,
   GetLocationRsp,
   DeleteConsoleGroupsRsp,
+  PayInfoOpenAPI,
   GrantEntityPermissionRsp,
   DeleteWorkspaceResponse,
   GetModelResponse,
@@ -119,7 +122,7 @@ import {
   SimpleDimensionVO,
   UpdateSchemaResponse,
   CreateFileRequest,
-  UpdateTableRsp,
+  UpdateComputeResponse,
   SimpleMetricVO,
   DeleteScheduledTaskRsp,
   SessionStatusQueryItem,
@@ -193,6 +196,7 @@ import {
   AddWorkspaceUsersResponse,
   UpdateFunctionResponse,
   WorkspaceInfo,
+  CreateComputeResponse,
   ListWorkflowTaskRunsRequest,
   ListPartitioning,
   CreateExperimentResponse,
@@ -218,6 +222,7 @@ import {
   ListSemanticModelsResponse,
   ListEntityPermissionScopesResponse,
   OffsetWindowVO,
+  CreateComputeRsp,
   UpdatePolicyAttaching,
   GetWorkflowRunRsp,
   LocationInfo,
@@ -227,6 +232,7 @@ import {
   BatchAttachAssetTagRsp,
   GetWorkspaceRsp,
   ScheduledTaskDetail,
+  UpdateComputeRsp,
   CreateConsoleGroupRequest,
   DeleteQueryRsp,
   ConsoleUserInfo,
@@ -407,11 +413,13 @@ import {
   PlatformStatusRsp,
   GetQueryRunRsp,
   GetLocationRequest,
+  GetComputeResponse,
   UnbindWorkflowBundleRsp,
   DeleteTagsRequest,
   RunWorkflowRequest,
   GetModelVersionRequest,
   DeleteSemanticModelResponse,
+  GetComputeRequest,
   UpdateTagInfo,
   ColumnBrief,
   UpdateWorkspaceUsersTagsRequest,
@@ -457,6 +465,7 @@ import {
   GetModelRequest,
   AlarmGroup,
   DeleteWorkflowRsp,
+  ComputeBasicInfo,
   ListScheduledTasksRequest,
   ListConsoleUsersRsp,
   GroupUserInfo,
@@ -473,6 +482,8 @@ import {
   DictItemVO,
   DeleteFolderResponse,
   ListConsoleGroupsRequest,
+  GetComputeRsp,
+  ComputeConfig,
   QueryBrief,
   ListQueriesRsp,
   WorkflowTriggerAdvancedConfiguration,
@@ -593,6 +604,7 @@ import {
   Audit,
   DeleteCatalogResponse,
   GetWorkflowTaskRunResponse,
+  CreateComputeRequest,
   GetFileContentRsp,
   PermissionDetail,
   GetWorkflowRunResponse,
@@ -600,6 +612,7 @@ import {
   GetWorkflowRsp,
   WorkspaceGroupInfo,
   ListTagsResponse,
+  UpdateComputeRequest,
   TagItem,
   GitRepoConfig,
   ListModelsResponse,
@@ -945,6 +958,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 创建计算资源
+   */
+  async CreateCompute(
+    req: CreateComputeRequest,
+    cb?: (error: string, rep: CreateComputeResponse) => void
+  ): Promise<CreateComputeResponse> {
+    return this.request("CreateCompute", req, cb)
+  }
+
+  /**
    * 分页查询工作空间下的定时任务列表；支持按 SessionType、AnalysisSpaceId、TaskName 过滤。返回内容包含任务的完整详情，含 SkillIds 与 MCPIds。
    */
   async ListScheduledTasks(
@@ -985,13 +1008,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 创建数据目录接口
+   * 获取SQL脚本运行记录的结果
    */
-  async CreateCatalog(
-    req: CreateCatalogRequest,
-    cb?: (error: string, rep: CreateCatalogResponse) => void
-  ): Promise<CreateCatalogResponse> {
-    return this.request("CreateCatalog", req, cb)
+  async GetQueryRun(
+    req: GetQueryRunRequest,
+    cb?: (error: string, rep: GetQueryRunResponse) => void
+  ): Promise<GetQueryRunResponse> {
+    return this.request("GetQueryRun", req, cb)
   }
 
   /**
@@ -1142,13 +1165,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 获取SQL脚本运行记录的结果
+   * 创建数据目录接口
    */
-  async GetQueryRun(
-    req: GetQueryRunRequest,
-    cb?: (error: string, rep: GetQueryRunResponse) => void
-  ): Promise<GetQueryRunResponse> {
-    return this.request("GetQueryRun", req, cb)
+  async CreateCatalog(
+    req: CreateCatalogRequest,
+    cb?: (error: string, rep: CreateCatalogResponse) => void
+  ): Promise<CreateCatalogResponse> {
+    return this.request("CreateCatalog", req, cb)
   }
 
   /**
@@ -1669,6 +1692,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 查询计算资源详情
+   */
+  async GetCompute(
+    req: GetComputeRequest,
+    cb?: (error: string, rep: GetComputeResponse) => void
+  ): Promise<GetComputeResponse> {
+    return this.request("GetCompute", req, cb)
+  }
+
+  /**
    * 查询控制台角色列表，该接口为控制台级接口，仅支持在中心地域调用：国内站请传入 ap-guangzhou，国际站请传入 ap-singapore；其他地域调用将返回 UnsupportedRegion。
    */
   async ListConsoleRoles(
@@ -1756,6 +1789,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: ListSchemaNamesResponse) => void
   ): Promise<ListSchemaNamesResponse> {
     return this.request("ListSchemaNames", req, cb)
+  }
+
+  /**
+   * 更新计算资源
+   */
+  async UpdateCompute(
+    req: UpdateComputeRequest,
+    cb?: (error: string, rep: UpdateComputeResponse) => void
+  ): Promise<UpdateComputeResponse> {
+    return this.request("UpdateCompute", req, cb)
   }
 
   /**

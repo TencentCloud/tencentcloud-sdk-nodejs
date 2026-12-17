@@ -108,6 +108,16 @@ it("cngw.v20230418.CheckCloudNativeAPIGatewayMCPToolVersionExist", async functio
     }
 })
 
+it("cngw.v20230418.ModifyCloudNativeAPIGatewayMCPServerStatus", async function () {
+    try {
+       const data = await client.ModifyCloudNativeAPIGatewayMCPServerStatus({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cngw.v20230418.DeleteCloudNativeAPIGatewaySecretKey", async function () {
     try {
        const data = await client.DeleteCloudNativeAPIGatewaySecretKey({})
@@ -178,6 +188,16 @@ it("cngw.v20230418.CheckCloudNativeAPIGatewayAIQuotaConflict", async function ()
     }
 })
 
+it("cngw.v20230418.CreateCloudNativeAPIGatewayLLMModelPrice", async function () {
+    try {
+       const data = await client.CreateCloudNativeAPIGatewayLLMModelPrice({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cngw.v20230418.UpdateCloudNativeAPIGatewayMCPTools", async function () {
     try {
        const data = await client.UpdateCloudNativeAPIGatewayMCPTools({})
@@ -188,9 +208,9 @@ it("cngw.v20230418.UpdateCloudNativeAPIGatewayMCPTools", async function () {
     }
 })
 
-it("cngw.v20230418.ModifyCloudNativeAPIGatewayMCPServerStatus", async function () {
+it("cngw.v20230418.DescribeAIGWLLMModelBillingCatalogs", async function () {
     try {
-       const data = await client.ModifyCloudNativeAPIGatewayMCPServerStatus({})
+       const data = await client.DescribeAIGWLLMModelBillingCatalogs({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -251,6 +271,26 @@ it("cngw.v20230418.DeleteAIGWCustomGuardrailPolicy", async function () {
 it("cngw.v20230418.DescribeCloudNativeAPIGatewayLLMModelAPI", async function () {
     try {
        const data = await client.DescribeCloudNativeAPIGatewayLLMModelAPI({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cngw.v20230418.ModifyCloudNativeAPIGatewayLLMModelPrice", async function () {
+    try {
+       const data = await client.ModifyCloudNativeAPIGatewayLLMModelPrice({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cngw.v20230418.ModifyAIGWMAG", async function () {
+    try {
+       const data = await client.ModifyAIGWMAG({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -398,6 +438,26 @@ it("cngw.v20230418.DescribeCloudNativeAPIGatewayMCPTool", async function () {
     }
 })
 
+it("cngw.v20230418.DescribeCloudNativeAPIGatewayLLMModelPriceList", async function () {
+    try {
+       const data = await client.DescribeCloudNativeAPIGatewayLLMModelPriceList({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cngw.v20230418.DescribeAIGWMAGList", async function () {
+    try {
+       const data = await client.DescribeAIGWMAGList({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cngw.v20230418.DescribeCloudNativeAPIGatewayMCPToolList", async function () {
     try {
        const data = await client.DescribeCloudNativeAPIGatewayMCPToolList({})
@@ -518,6 +578,16 @@ it("cngw.v20230418.ModifyCloudNativeAPIGatewayMCPToolACL", async function () {
     }
 })
 
+it("cngw.v20230418.DeleteCloudNativeAPIGatewayLLMModelPrice", async function () {
+    try {
+       const data = await client.DeleteCloudNativeAPIGatewayLLMModelPrice({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cngw.v20230418.ApplyCloudNativeAPIGatewayLLMCache", async function () {
     try {
        const data = await client.ApplyCloudNativeAPIGatewayLLMCache({})
@@ -538,6 +608,16 @@ it("cngw.v20230418.DeleteCloudNativeAPIGatewayAIServiceSource", async function (
     }
 })
 
+it("cngw.v20230418.RemoveCloudNativeAPIGatewayConsumerInGroup", async function () {
+    try {
+       const data = await client.RemoveCloudNativeAPIGatewayConsumerInGroup({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cngw.v20230418.DescribeAIGWCustomGuardrailPolicyList", async function () {
     try {
        const data = await client.DescribeAIGWCustomGuardrailPolicyList({})
@@ -548,9 +628,9 @@ it("cngw.v20230418.DescribeAIGWCustomGuardrailPolicyList", async function () {
     }
 })
 
-it("cngw.v20230418.RemoveCloudNativeAPIGatewayConsumerInGroup", async function () {
+it("cngw.v20230418.CreateAIGWMAG", async function () {
     try {
-       const data = await client.RemoveCloudNativeAPIGatewayConsumerInGroup({})
+       const data = await client.CreateAIGWMAG({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -858,6 +938,16 @@ it("cngw.v20230418.DescribeCNGWServicesWithRoutes", async function () {
     }
 })
 
+it("cngw.v20230418.DeleteAIGWMAG", async function () {
+    try {
+       const data = await client.DeleteAIGWMAG({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cngw.v20230418.CreateOrModifyCloudNativeAPIGatewayIPRestriction", async function () {
     try {
        const data = await client.CreateOrModifyCloudNativeAPIGatewayIPRestriction({})
@@ -931,6 +1021,16 @@ it("cngw.v20230418.CreateCloudNativeAPIGatewayMCPServer", async function () {
 it("cngw.v20230418.DescribeCloudNativeAPIGatewayLLMTokenUsageList", async function () {
     try {
        const data = await client.DescribeCloudNativeAPIGatewayLLMTokenUsageList({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cngw.v20230418.DescribeAIGWMAG", async function () {
+    try {
+       const data = await client.DescribeAIGWMAG({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

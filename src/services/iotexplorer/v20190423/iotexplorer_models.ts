@@ -7147,57 +7147,57 @@ export interface InvokeAISearchServiceRequest {
    */
   DeviceName: string
   /**
-   * <p>自然语言查询</p>
+   * <p>用户输入的自然语言检索文本</p>
    */
   Query: string
   /**
-   * <p>搜索结果总结的语言类型，支持的类型有：en-US、zh-CN、id-ID、th-TH</p>
+   * <p>是否需要返回搜索结果的总结文本</p><p>枚举值：</p><ul><li>true： 返回搜索结果总结（默认）</li><li>false： 不返回搜索结果总结</li></ul><p>默认值：true</p><p>开启该功能会略微增大响应时延</p>
+   */
+  EnableSummary?: boolean
+  /**
+   * <p>搜索结果总结的语言类型</p><p>枚举值：</p><ul><li>zh-CN： 简体中文</li><li>en-US： 英语</li><li>id-ID： 印度尼西亚语</li><li>th-TH： 泰语</li></ul>
    */
   SummaryLang?: string
+  /**
+   * <p>搜索模式</p><p>枚举值：</p><ul><li>1： 高级搜索（默认）</li><li>2： 快速搜索（响应速度更快，但精度低于高级搜索）</li></ul><p>默认值：1</p>
+   */
+  SearchMode?: number
+  /**
+   * <p>时区</p><p>参数格式：填写符合 IANA 标准的时区，例如：Asia/Shanghai、Asia/Bangkok</p><p>默认值：Asia/Shanghai</p>
+   */
+  TimeZone?: string
+  /**
+   * <p>搜索范围的开始时间 UNIX 时间戳</p><p>单位：毫秒</p>
+   */
+  StartTimeMs?: number
+  /**
+   * <p>搜索范围的结束时间 UNIX 时间戳</p><p>单位：毫秒</p>
+   */
+  EndTimeMs?: number
+  /**
+   * <p>搜索结果的排序方式</p><p>枚举值：</p><ul><li>CORRELATION： 按相关性（默认）</li><li>TIME_ASC： 按时间升序</li><li>TIME_DESC： 按时间降序</li></ul><p>默认值：CORRELATION</p>
+   */
+  Order?: string
+  /**
+   * <p>最终输出的结果条数</p><p>非语义类型的检索意图（例如仅时间条件的 Query “昨天的视频”），最多返回 1000 条；语义类型的检索意图，最多返回 100 条。设置 Limit 不影响搜索结果总结中体现的实际检索到的结果数。</p>
+   */
+  Limit?: number
+  /**
+   * <p>是否输出原始任务信息</p>
+   */
+  WithTaskInfo?: boolean
   /**
    * <p>通道ID</p>
    */
   ChannelId?: number
   /**
-   * <p>是否需要返回总结，默认为True；  开启后会加大接口响应时长</p>
-   */
-  EnableSummary?: boolean
-  /**
-   * <p>开始时间。</p><p>注：</p><ol><li>单位为毫秒（ms）</li><li>如果同时指定了StartTimeMs与EndTimeMs，时间区间不能大于7天；如果只指定其中一个（例如只指定StartTimeMs，则查询自StartTimeMs后1天内的数据， 反之EndTimeMs也一样）</li><li>只要指定了其中一个参数，接口则会忽略Query参数中关于时间的描述；（例如Query为&quot;过去三天关于猫咪的视频&quot;， 则会将&quot;过去三天忽略&quot;）</li></ol>
-   */
-  StartTimeMs?: number
-  /**
-   * <p>结束时间。</p><p>注：</p><ol><li>单位为毫秒（ms）</li><li>如果同时指定了StartTimeMs与EndTimeMs，时间区间不能大于7天；如果只指定其中一个（例如只指定StartTimeMs，则查询自StartTimeMs后1天内的数据， 反之EndTimeMs也一样）</li><li>只要指定了其中一个参数，接口则会忽略Query参数中关于时间的描述；（例如Query为&quot;过去三天关于猫咪的视频&quot;， 则会将&quot;过去三天忽略&quot;）</li></ol>
-   */
-  EndTimeMs?: number
-  /**
-   * <p>时区。默认值：Asia/Shanghai</p><p>注：<br>符合iana标准 https://www.iana.org/time-zones，例如Asia/Shanghai、Asia/Bangkok</p>
-   */
-  TimeZone?: string
-  /**
-   * <p>取值为1表示高级搜索，取值为2表示简单搜索，默认为1</p>
-   */
-  SearchMode?: number
-  /**
-   * <p>最终输出的条数；仅当SearchMode为2时支持自定义设置，默认为50</p>
-   */
-  Limit?: number
-  /**
-   * <p>向量搜索的相似度搜索半径，取值范围[-1, 1]；仅当SearchMode为2时支持自定义设置，默认为0.5</p>
+   * <p>向量搜索的相似度搜索半径</p><p>此参数已废弃</p>
    */
   VectorSearchRadius?: number
   /**
-   * <p>指定向量搜索最相似的 Top K；仅当SearchMode为2时支持自定义设置，默认为100</p>
+   * <p>指定向量搜索最相似的 Top K</p><p>此参数已废弃</p>
    */
   VectorSearchTopK?: number
-  /**
-   * <p>搜索结果的排序方式，可选值：</p><ul><li><code>CORRELATION</code>：按相关性（默认）</li><li><code>TIME_ASC</code>：按时间升序</li><li><code>TIME_DESC</code>：按时间降序</li></ul>
-   */
-  Order?: string
-  /**
-   * <p>是否输出原始任务信息</p>
-   */
-  WithTaskInfo?: boolean
 }
 
 /**

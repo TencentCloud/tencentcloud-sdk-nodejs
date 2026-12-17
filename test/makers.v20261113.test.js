@@ -28,6 +28,16 @@ it("makers.v20261113.CreateZoneCustomDomain", async function () {
     }
 })
 
+it("makers.v20261113.DeleteKVNamespace", async function () {
+    try {
+       const data = await client.DeleteKVNamespace({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("makers.v20261113.DescribeDatabaseObjects", async function () {
     try {
        const data = await client.DescribeDatabaseObjects({})
@@ -48,9 +58,9 @@ it("makers.v20261113.DescribeTimingL7StatusCategoryData", async function () {
     }
 })
 
-it("makers.v20261113.RevealDatabaseCredential", async function () {
+it("makers.v20261113.DescribeTimingFunctionRequestCountData", async function () {
     try {
-       const data = await client.RevealDatabaseCredential({})
+       const data = await client.DescribeTimingFunctionRequestCountData({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -71,6 +81,26 @@ it("makers.v20261113.DescribeDeployments", async function () {
 it("makers.v20261113.DescribeEventSubscriptions", async function () {
     try {
        const data = await client.DescribeEventSubscriptions({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribeKVBindings", async function () {
+    try {
+       const data = await client.DescribeKVBindings({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribeKVKeys", async function () {
+    try {
+       const data = await client.DescribeKVKeys({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -138,6 +168,16 @@ it("makers.v20261113.ModifyDatabaseBinding", async function () {
     }
 })
 
+it("makers.v20261113.DeleteKVRecord", async function () {
+    try {
+       const data = await client.DeleteKVRecord({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("makers.v20261113.DescribeProjectEnvs", async function () {
     try {
        const data = await client.DescribeProjectEnvs({})
@@ -178,6 +218,16 @@ it("makers.v20261113.CancelDeployment", async function () {
     }
 })
 
+it("makers.v20261113.CreateKVNamespace", async function () {
+    try {
+       const data = await client.CreateKVNamespace({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("makers.v20261113.DescribeCloudFunctionProjectRequestCount", async function () {
     try {
        const data = await client.DescribeCloudFunctionProjectRequestCount({})
@@ -188,9 +238,9 @@ it("makers.v20261113.DescribeCloudFunctionProjectRequestCount", async function (
     }
 })
 
-it("makers.v20261113.DescribeCosTempToken", async function () {
+it("makers.v20261113.DescribeCloudFunctionMetrics", async function () {
     try {
-       const data = await client.DescribeCosTempToken({})
+       const data = await client.DescribeCloudFunctionMetrics({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -218,9 +268,29 @@ it("makers.v20261113.ModifyProject", async function () {
     }
 })
 
+it("makers.v20261113.PutKVRecord", async function () {
+    try {
+       const data = await client.PutKVRecord({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("makers.v20261113.CreateTenantToken", async function () {
     try {
        const data = await client.CreateTenantToken({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.BindKVNamespaceToProject", async function () {
+    try {
+       const data = await client.BindKVNamespaceToProject({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -248,9 +318,9 @@ it("makers.v20261113.CreateEventSubscriptions", async function () {
     }
 })
 
-it("makers.v20261113.DescribeCloudFunctionMetrics", async function () {
+it("makers.v20261113.DescribeCosTempToken", async function () {
     try {
-       const data = await client.DescribeCloudFunctionMetrics({})
+       const data = await client.DescribeCosTempToken({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -271,6 +341,16 @@ it("makers.v20261113.DescribeDatabaseQuota", async function () {
 it("makers.v20261113.DescribeDeploymentLog", async function () {
     try {
        const data = await client.DescribeDeploymentLog({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.RevealDatabaseCredential", async function () {
+    try {
+       const data = await client.RevealDatabaseCredential({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -348,9 +428,19 @@ it("makers.v20261113.CreateEnvironment", async function () {
     }
 })
 
-it("makers.v20261113.DescribeTimingFunctionRequestCountData", async function () {
+it("makers.v20261113.DescribeKVRecord", async function () {
     try {
-       const data = await client.DescribeTimingFunctionRequestCountData({})
+       const data = await client.DescribeKVRecord({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribeKVNamespaces", async function () {
+    try {
+       const data = await client.DescribeKVNamespaces({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -361,6 +451,16 @@ it("makers.v20261113.DescribeTimingFunctionRequestCountData", async function () 
 it("makers.v20261113.ModifyEventSubscriptions", async function () {
     try {
        const data = await client.ModifyEventSubscriptions({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.UnbindKVNamespaceFromProject", async function () {
+    try {
+       const data = await client.UnbindKVNamespaceFromProject({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

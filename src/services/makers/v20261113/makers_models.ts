@@ -242,6 +242,28 @@ export interface DescribeZoneL7AnalysisDataResponse {
 }
 
 /**
+ * BindKVNamespaceToProject请求参数结构体
+ */
+export interface BindKVNamespaceToProjectRequest {
+  /**
+   * <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+   */
+  ZoneId: string
+  /**
+   * <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+   */
+  NamespaceId: string
+  /**
+   * <p>同一站点下的项目 ID，至少包含一个非空白字符</p>
+   */
+  ProjectId: string
+  /**
+   * <p>绑定变量名，1–63 位字母、数字或下划线，不能以数字开头；精确名称 MAKERS_KV_CACHE 为缓存保留名（区分大小写）</p>
+   */
+  VarName: string
+}
+
+/**
  * DescribeTimingFunctionAnalysisData返回参数结构体
  */
 export interface DescribeTimingFunctionAnalysisDataResponse {
@@ -464,6 +486,26 @@ export interface DescribeCosTempTokenResponse {
 }
 
 /**
+ * DescribeKVRecord返回参数结构体
+ */
+export interface DescribeKVRecordResponse {
+  /**
+   * <p>键存在时为 true；仅在已确认该键不存在时为 false</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Found?: boolean
+  /**
+   * <p>键存在时为文本，空文本也算命中；仅在已确认缺键时为 null</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Value?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateEventSubscriptions返回参数结构体
  */
 export interface CreateEventSubscriptionsResponse {
@@ -673,6 +715,26 @@ export interface DescribeEventSubscriptionsRequest {
 }
 
 /**
+ * DescribeKVNamespaces返回参数结构体
+ */
+export interface DescribeKVNamespacesResponse {
+  /**
+   * <p>同时满足所有过滤条件的总行数，不受 Offset 和 Limit 影响</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TotalCount?: number
+  /**
+   * <p>本页的命名空间列表；本页无结果时为空数组</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Namespaces?: Array<KVNamespaceItem>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeTimingFunctionRequestCountData返回参数结构体
  */
 export interface DescribeTimingFunctionRequestCountDataResponse {
@@ -706,6 +768,28 @@ export interface DnsVerification {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   RecordValue?: string
+}
+
+/**
+ * PutKVRecord请求参数结构体
+ */
+export interface PutKVRecordRequest {
+  /**
+   * <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+   */
+  ZoneId: string
+  /**
+   * <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+   */
+  NamespaceId: string
+  /**
+   * <p>UTF-8 文本，1–512 字节；保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+   */
+  Key: string
+  /**
+   * <p>非空 UTF-8 文本，1–1048576 字节（1 MiB）；不允许未配对的 UTF-16 代理项。直接提交文本，不做 Base64 编码</p>
+   */
+  Value: string
 }
 
 /**
@@ -815,33 +899,13 @@ export interface CreateZoneCustomDomainRequest {
 }
 
 /**
- * CreateDatabase请求参数结构体
+ * DeleteKVNamespace返回参数结构体
  */
-export interface CreateDatabaseRequest {
+export interface DeleteKVNamespaceResponse {
   /**
-   * <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  ZoneId: string
-  /**
-   * <p>库名 1–31 字符，小写字母开头，仅含小写字母、数字或下划线，不允许保留字。</p><p>数据库名称。最长 31，^[a-z][a-z0-9_]{0,30}$，且不能是保留字</p>
-   */
-  Name: string
-  /**
-   * <p>数据库地域：ap-guangzhou 或 ap-singapore。不能用公共参数 Region 替代。</p><p>库所在地域。ap-guangzhou、ap-singapore</p>
-   */
-  DatabaseRegion: string
-  /**
-   * <p>要绑定的项目 ID。省略则不绑定。</p><p>项目 ID。缺省不绑定；传入则库 READY 后绑定，别名缺省为 Name</p>
-   */
-  ProjectId?: string
-  /**
-   * <p>绑定别名，只在指定 ProjectId 时生效；默认为 Name，同一项目内唯一。</p><p>只在同时传入 ProjectId 时生效。缺省为 Name。^[A-Za-z][A-Za-z0-9_]{0,62}$，同一项目内唯一</p>
-   */
-  Alias?: string
-  /**
-   * <p>展示名，最长 128，默认等于 Name。</p><p>展示名。最长 128，默认等于 Name</p>
-   */
-  DisplayName?: string
+  RequestId?: string
 }
 
 /**
@@ -892,6 +956,32 @@ export interface AgentOverviewItem {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   DeltaSemantic?: string
+}
+
+/**
+ * DescribeKVKeys请求参数结构体
+ */
+export interface DescribeKVKeysRequest {
+  /**
+   * <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+   */
+  ZoneId: string
+  /**
+   * <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+   */
+  NamespaceId: string
+  /**
+   * <p>按键前缀过滤，不过滤时省略。提供时为 1–512 字节 UTF-8 文本，保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+   */
+  Prefix?: string
+  /**
+   * <p>不透明分页游标，1–4096 字节 UTF-8 文本，不允许未配对的 UTF-16 代理项。首页省略；后续页原样传入上页非空的 NextCursor，不要传空字符串</p>
+   */
+  Cursor?: string
+  /**
+   * <p>每页最多返回的键数；省略时为 20；范围 1–1000</p>
+   */
+  Limit?: number
 }
 
 /**
@@ -1044,79 +1134,14 @@ export interface TenantTokenData {
 }
 
 /**
- * CreateDatabase返回参数结构体
+ * DescribeDeploymentLog返回参数结构体
  */
-export interface CreateDatabaseResponse {
+export interface DescribeDeploymentLogResponse {
   /**
-   * <p>平台托管 PostgreSQL 的库 ID。</p><p>平台托管 PostgreSQL 的库 ID，makers- 加 8 位小写字母或数字</p>
+   * <p>构建日志地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  DatabaseId?: string
-  /**
-   * <p>数据库名称。</p><p>数据库名称</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Name?: string
-  /**
-   * <p>数据库展示名称。</p><p>展示名</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  DisplayName?: string
-  /**
-   * <p>生效套餐，配额按此套餐计算。</p><p>按站点推导的套餐。plan-free、plan-makers-pro、plan-makers-business。库数上限按这个套餐算</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Plan?: string
-  /**
-   * <p>数据库所在地域，不是公共请求接入地域。</p><p>库所在地域。ap-guangzhou、ap-singapore。这是库地域，不是公共参数 Region</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Region?: string
-  /**
-   * <p>数据库归属工作空间。</p><p>库归属站点</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  ZoneId?: string
-  /**
-   * <p>库状态：CREATING、READY、MIGRATING、DELETING、DELETED 或 FAILED。</p><p>库状态。CREATING、READY、MIGRATING、DELETING、DELETED、FAILED</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Status?: string
-  /**
-   * <p>建库失败码，例如 ProvisionFailed；成功时为 null。</p><p>失败码。成功时为空</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  FailureCode?: string
-  /**
-   * <p>是否因存储超限被设为只读；读取失败时为 false。</p><p>存储达到配额、库已被设为只读时为 true。查询失败按 false</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  StorageOverLimit?: boolean
-  /**
-   * <p>Data API 主机名；不可用时不返回。</p><p>Data API 主机名。未知地域时不返回</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  DataApiHost?: string
-  /**
-   * <p>Data API 地址；不可用时不返回。</p><p>Data API 地址，https://{DataApiHost}/rest/v1。未知地域时不返回</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  DataApiUrl?: string
-  /**
-   * <p>Data API 可公开密钥，以 pk_ 开头；没有时不返回。</p><p>Data API 可公开密钥，pk_ 开头。台账里没有时不返回。sk_ 只在 RevealDatabaseCredential 下发</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  PublishableKey?: string
-  /**
-   * <p>创建时间。</p><p>创建时间，ISO 8601</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  CreatedOn?: string
-  /**
-   * <p>最后修改时间。</p><p>最后修改时间，ISO 8601</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  ModifiedOn?: string
+  LogUrl?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -1308,6 +1333,26 @@ export interface CloudFunctionProjectRequestCountScope {
 }
 
 /**
+ * DescribeKVBindings返回参数结构体
+ */
+export interface DescribeKVBindingsResponse {
+  /**
+   * <p>同时满足所有过滤条件的总行数，不受 Offset 和 Limit 影响</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TotalCount?: number
+  /**
+   * <p>本页的绑定列表；本页无结果时为空数组</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Bindings?: Array<KVBindingItem>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * L7 或边缘函数时序数据块
  */
 export interface L7AnalysisDataItem {
@@ -1343,6 +1388,21 @@ export interface AgentMetricPoint {
  * DeleteEventSubscriptions返回参数结构体
  */
 export interface DeleteEventSubscriptionsResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * CreateKVNamespace返回参数结构体
+ */
+export interface CreateKVNamespaceResponse {
+  /**
+   * <p>新创建命名空间的 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NamespaceId?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -1448,6 +1508,24 @@ export interface DescribeDatabaseQuotaResponse {
 }
 
 /**
+ * UnbindKVNamespaceFromProject请求参数结构体
+ */
+export interface UnbindKVNamespaceFromProjectRequest {
+  /**
+   * <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+   */
+  ZoneId: string
+  /**
+   * <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+   */
+  NamespaceId: string
+  /**
+   * <p>同一站点下的项目 ID，至少包含一个非空白字符</p>
+   */
+  ProjectId: string
+}
+
+/**
  * CreateTenantToken请求参数结构体
  */
 export interface CreateTenantTokenRequest {
@@ -1502,6 +1580,27 @@ export interface DeleteDatabaseResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * KV 命名空间与项目的绑定关系
+ */
+export interface KVBindingItem {
+  /**
+   * <p>命名空间 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NamespaceId?: string
+  /**
+   * <p>项目 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ProjectId?: string
+  /**
+   * <p>项目中绑定此命名空间的变量名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  VarName?: string
 }
 
 /**
@@ -1711,6 +1810,20 @@ export interface TimingDetail {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Value?: number
+}
+
+/**
+ * CreateKVNamespace请求参数结构体
+ */
+export interface CreateKVNamespaceRequest {
+  /**
+   * <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+   */
+  ZoneId: string
+  /**
+   * <p>命名空间名称，1–50 位 ASCII 字母、数字、下划线或短横线；短横线不能位于首尾，也不能连续</p>
+   */
+  Name: string
 }
 
 /**
@@ -2210,6 +2323,32 @@ export interface BlockProjectRequest {
 }
 
 /**
+ * DescribeKVBindings请求参数结构体
+ */
+export interface DescribeKVBindingsRequest {
+  /**
+   * <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+   */
+  ZoneId: string
+  /**
+   * <p>精确筛选命名空间 ID，至少包含一个非空白字符</p>
+   */
+  NamespaceId?: string
+  /**
+   * <p>精确筛选本站项目 ID，至少包含一个非空白字符</p>
+   */
+  ProjectId?: string
+  /**
+   * <p>从第几行开始返回（从 0 计，不是页码）。仅接受非负安全整数，默认 0</p>
+   */
+  Offset?: number
+  /**
+   * <p>每页最多返回的行数，取值为 1–100 的整数，默认 20</p>
+   */
+  Limit?: number
+}
+
+/**
  * 数据库已绑定的项目
  */
 export interface DatabaseBinding {
@@ -2285,6 +2424,24 @@ export interface ModifyProjectEnvsRequest {
    * <p>要写入的环境变量</p>
    */
   EnvVars: Array<EnvVar>
+}
+
+/**
+ * DeleteKVRecord请求参数结构体
+ */
+export interface DeleteKVRecordRequest {
+  /**
+   * <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+   */
+  ZoneId: string
+  /**
+   * <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+   */
+  NamespaceId: string
+  /**
+   * <p>UTF-8 文本，1–512 字节；保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+   */
+  Key: string
 }
 
 /**
@@ -2515,6 +2672,16 @@ export interface EnvironmentEnvVar {
 }
 
 /**
+ * UnbindKVNamespaceFromProject返回参数结构体
+ */
+export interface UnbindKVNamespaceFromProjectResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateZoneCustomDomain返回参数结构体
  */
 export interface CreateZoneCustomDomainResponse {
@@ -2741,6 +2908,34 @@ export interface DeleteEventSubscriptionsRequest {
 }
 
 /**
+ * PutKVRecord返回参数结构体
+ */
+export interface PutKVRecordResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DescribeKVRecord请求参数结构体
+ */
+export interface DescribeKVRecordRequest {
+  /**
+   * <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+   */
+  ZoneId: string
+  /**
+   * <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+   */
+  NamespaceId: string
+  /**
+   * <p>UTF-8 文本，1–512 字节；保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+   */
+  Key: string
+}
+
+/**
  * DescribeDatabases返回参数结构体
  */
 export interface DescribeDatabasesResponse {
@@ -2852,6 +3047,20 @@ export interface ProjectFilter {
    * <p>过滤值</p>
    */
   Values: Array<string>
+}
+
+/**
+ * DeleteKVNamespace请求参数结构体
+ */
+export interface DeleteKVNamespaceRequest {
+  /**
+   * <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+   */
+  ZoneId: string
+  /**
+   * <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+   */
+  NamespaceId: string
 }
 
 /**
@@ -3049,6 +3258,62 @@ export interface DescribeProjectsRequest {
 }
 
 /**
+ * DescribeKVNamespaces请求参数结构体
+ */
+export interface DescribeKVNamespacesRequest {
+  /**
+   * <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+   */
+  ZoneId: string
+  /**
+   * <p>精确筛选命名空间 ID，至少包含一个非空白字符</p>
+   */
+  NamespaceId?: string
+  /**
+   * <p>按名称精确相等过滤，不支持 LIKE 模糊匹配。限 1–63 个 ASCII 字母、数字、下划线或短横线</p>
+   */
+  Name?: string
+  /**
+   * <p>从第几行开始返回（从 0 计，不是页码）。仅接受非负安全整数，默认 0</p>
+   */
+  Offset?: number
+  /**
+   * <p>每页最多返回的行数，取值为 1–100 的整数，默认 20</p>
+   */
+  Limit?: number
+}
+
+/**
+ * CreateDatabase请求参数结构体
+ */
+export interface CreateDatabaseRequest {
+  /**
+   * <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+   */
+  ZoneId: string
+  /**
+   * <p>库名 1–31 字符，小写字母开头，仅含小写字母、数字或下划线，不允许保留字。</p><p>数据库名称。最长 31，^[a-z][a-z0-9_]{0,30}$，且不能是保留字</p>
+   */
+  Name: string
+  /**
+   * <p>数据库地域：ap-guangzhou 或 ap-singapore。不能用公共参数 Region 替代。</p><p>库所在地域。ap-guangzhou、ap-singapore</p>
+   */
+  DatabaseRegion: string
+  /**
+   * <p>要绑定的项目 ID。省略则不绑定。</p><p>项目 ID。缺省不绑定；传入则库 READY 后绑定，别名缺省为 Name</p>
+   */
+  ProjectId?: string
+  /**
+   * <p>绑定别名，只在指定 ProjectId 时生效；默认为 Name，同一项目内唯一。</p><p>只在同时传入 ProjectId 时生效。缺省为 Name。^[A-Za-z][A-Za-z0-9_]{0,62}$，同一项目内唯一</p>
+   */
+  Alias?: string
+  /**
+   * <p>展示名，最长 128，默认等于 Name。</p><p>展示名。最长 128，默认等于 Name</p>
+   */
+  DisplayName?: string
+}
+
+/**
  * 分组时序曲线（如状态码分类或执行状态）
  */
 export interface GroupedTypeValueItem {
@@ -3067,6 +3332,16 @@ export interface GroupedTypeValueItem {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TypeValue?: Array<MetricTypeValue>
+}
+
+/**
+ * BindKVNamespaceToProject返回参数结构体
+ */
+export interface BindKVNamespaceToProjectResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -3090,37 +3365,18 @@ export interface DescribeProjectsResponse {
 }
 
 /**
- * CreateEventSubscriptions请求参数结构体
+ * DeleteTokens返回参数结构体
  */
-export interface CreateEventSubscriptionsRequest {
+export interface DeleteTokensResponse {
   /**
-   * <p>Makers 站点 ID</p>
+   * <p>删除的 Token 数</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  ZoneId: string
+  DeleteCount?: number
   /**
-   * <p>订阅的事件类型列表，至少 1 个。取值：deployment.created（部署创建）、deployment.building（部署构建中）、deployment.succeeded（部署成功）、deployment.failed（部署失败）、deployment.promoted（部署发布）、project.created（项目创建）、project.deleted（项目删除）、project.updated（项目更新）、domain.added（域名添加）、domain.verified（域名验证通过）、domain.ssl.issued（域名证书签发）</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  EventTypes: Array<string>
-  /**
-   * <p>通知方式。取值：webhook（Webhook 推送）、internal（站内信）</p>
-   */
-  NotificationType: string
-  /**
-   * <p>订阅的项目 ID 列表，单个 ID 长度 6~64。不传表示订阅站点下全部项目（含后续新建项目）</p>
-   */
-  ProjectIds?: Array<string>
-  /**
-   * <p>Webhook 推送地址，必须以 http:// 或 https:// 开头，最长 500 个字符。NotificationType 为 webhook 时必填</p>
-   */
-  TargetUrl?: string
-  /**
-   * <p>Webhook 鉴权 Token，长度 8~128，推送时携带供接收方校验来源。不传时自动生成并在出参中返回</p>
-   */
-  WebhookToken?: string
-  /**
-   * <p>是否启用订阅，默认 true</p>
-   */
-  IsActive?: boolean
+  RequestId?: string
 }
 
 /**
@@ -3355,6 +3611,22 @@ export interface HstsConfig {
 }
 
 /**
+ * KV 命名空间元数据
+ */
+export interface KVNamespaceItem {
+  /**
+   * <p>命名空间 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NamespaceId?: string
+  /**
+   * <p>命名空间名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Name?: string
+}
+
+/**
  * DescribeDeploymentLog请求参数结构体
  */
 export interface DescribeDeploymentLogRequest {
@@ -3373,14 +3645,79 @@ export interface DescribeDeploymentLogRequest {
 }
 
 /**
- * DescribeDeploymentLog返回参数结构体
+ * CreateDatabase返回参数结构体
  */
-export interface DescribeDeploymentLogResponse {
+export interface CreateDatabaseResponse {
   /**
-   * <p>构建日志地址</p>
+   * <p>平台托管 PostgreSQL 的库 ID。</p><p>平台托管 PostgreSQL 的库 ID，makers- 加 8 位小写字母或数字</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  LogUrl?: string
+  DatabaseId?: string
+  /**
+   * <p>数据库名称。</p><p>数据库名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Name?: string
+  /**
+   * <p>数据库展示名称。</p><p>展示名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DisplayName?: string
+  /**
+   * <p>生效套餐，配额按此套餐计算。</p><p>按站点推导的套餐。plan-free、plan-makers-pro、plan-makers-business。库数上限按这个套餐算</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Plan?: string
+  /**
+   * <p>数据库所在地域，不是公共请求接入地域。</p><p>库所在地域。ap-guangzhou、ap-singapore。这是库地域，不是公共参数 Region</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Region?: string
+  /**
+   * <p>数据库归属工作空间。</p><p>库归属站点</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ZoneId?: string
+  /**
+   * <p>库状态：CREATING、READY、MIGRATING、DELETING、DELETED 或 FAILED。</p><p>库状态。CREATING、READY、MIGRATING、DELETING、DELETED、FAILED</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Status?: string
+  /**
+   * <p>建库失败码，例如 ProvisionFailed；成功时为 null。</p><p>失败码。成功时为空</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FailureCode?: string
+  /**
+   * <p>是否因存储超限被设为只读；读取失败时为 false。</p><p>存储达到配额、库已被设为只读时为 true。查询失败按 false</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  StorageOverLimit?: boolean
+  /**
+   * <p>Data API 主机名；不可用时不返回。</p><p>Data API 主机名。未知地域时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DataApiHost?: string
+  /**
+   * <p>Data API 地址；不可用时不返回。</p><p>Data API 地址，https://{DataApiHost}/rest/v1。未知地域时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DataApiUrl?: string
+  /**
+   * <p>Data API 可公开密钥，以 pk_ 开头；没有时不返回。</p><p>Data API 可公开密钥，pk_ 开头。台账里没有时不返回。sk_ 只在 RevealDatabaseCredential 下发</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PublishableKey?: string
+  /**
+   * <p>创建时间。</p><p>创建时间，ISO 8601</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CreatedOn?: string
+  /**
+   * <p>最后修改时间。</p><p>最后修改时间，ISO 8601</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ModifiedOn?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -3492,6 +3829,26 @@ export interface ModifyZoneCustomDomainEnvResponse {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Env?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DescribeKVKeys返回参数结构体
+ */
+export interface DescribeKVKeysResponse {
+  /**
+   * <p>匹配的键名列表，不含值；没有匹配项时为空数组</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Keys?: Array<string>
+  /**
+   * <p>还有下一页时，作为下次请求的 Cursor 原样传入；末页为空字符串</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NextCursor?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -4014,14 +4371,43 @@ export interface DeploymentFilter {
 }
 
 /**
- * DeleteTokens返回参数结构体
+ * CreateEventSubscriptions请求参数结构体
  */
-export interface DeleteTokensResponse {
+export interface CreateEventSubscriptionsRequest {
   /**
-   * <p>删除的 Token 数</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>Makers 站点 ID</p>
    */
-  DeleteCount?: number
+  ZoneId: string
+  /**
+   * <p>订阅的事件类型列表，至少 1 个。取值：deployment.created（部署创建）、deployment.building（部署构建中）、deployment.succeeded（部署成功）、deployment.failed（部署失败）、deployment.promoted（部署发布）、project.created（项目创建）、project.deleted（项目删除）、project.updated（项目更新）、domain.added（域名添加）、domain.verified（域名验证通过）、domain.ssl.issued（域名证书签发）</p>
+   */
+  EventTypes: Array<string>
+  /**
+   * <p>通知方式。取值：webhook（Webhook 推送）、internal（站内信）</p>
+   */
+  NotificationType: string
+  /**
+   * <p>订阅的项目 ID 列表，单个 ID 长度 6~64。不传表示订阅站点下全部项目（含后续新建项目）</p>
+   */
+  ProjectIds?: Array<string>
+  /**
+   * <p>Webhook 推送地址，必须以 http:// 或 https:// 开头，最长 500 个字符。NotificationType 为 webhook 时必填</p>
+   */
+  TargetUrl?: string
+  /**
+   * <p>Webhook 鉴权 Token，长度 8~128，推送时携带供接收方校验来源。不传时自动生成并在出参中返回</p>
+   */
+  WebhookToken?: string
+  /**
+   * <p>是否启用订阅，默认 true</p>
+   */
+  IsActive?: boolean
+}
+
+/**
+ * DeleteKVRecord返回参数结构体
+ */
+export interface DeleteKVRecordResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */

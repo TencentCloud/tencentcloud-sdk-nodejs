@@ -1164,17 +1164,17 @@ export interface RestoreInstanceRequest {
 }
 
 /**
- * StartIncrementalMigration返回参数结构体
+ * StartDBInstance请求参数结构体
  */
-export interface StartIncrementalMigrationResponse {
+export interface StartDBInstanceRequest {
   /**
-   * 流程ID
+   * <p>实例ID</p>
    */
-  FlowId: number
+  InstanceId: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>暂停设置，0-立刻暂停，1-维护时间窗口内暂停，默认0</p><p>枚举值：</p><ul><li>立刻暂停： 0</li><li>维护时间窗口内暂停： 1</li></ul>
    */
-  RequestId?: string
+  WaitSwitch?: number
 }
 
 /**
@@ -1665,6 +1665,20 @@ export interface ResourceTag {
    * 标签value
    */
   TagValue?: string
+}
+
+/**
+ * StartDBInstance返回参数结构体
+ */
+export interface StartDBInstanceResponse {
+  /**
+   * <p>任务id</p>
+   */
+  FlowId?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -5269,6 +5283,28 @@ export interface ModifyOpenWanIpResponse {
 }
 
 /**
+ * DescribeBackupCommand请求参数结构体
+ */
+export interface DescribeBackupCommandRequest {
+  /**
+   * 备份文件类型，FULL-全量备份，FULL_LOG-全量备份需要日志增量，FULL_DIFF-全量备份需要差异增量，LOG-日志备份，DIFF-差异备份
+   */
+  BackupFileType: string
+  /**
+   * 数据库名称
+   */
+  DataBaseName: string
+  /**
+   * 是否需要恢复，NO-不需要，YES-需要
+   */
+  IsRecovery: string
+  /**
+   * 备份文件保存的路径；如果不填则默认在D:\\
+   */
+  LocalPath?: string
+}
+
+/**
  * DeleteExportTask请求参数结构体
  */
 export interface DeleteExportTaskRequest {
@@ -6913,6 +6949,20 @@ export interface SelectAllDB {
 }
 
 /**
+ * PauseDBInstance请求参数结构体
+ */
+export interface PauseDBInstanceRequest {
+  /**
+   * <p>实例ID</p>
+   */
+  InstanceId: string
+  /**
+   * <p>暂停设置，默认0</p><p>枚举值：</p><ul><li>立刻暂停： 0</li><li>维护时间窗口内暂停： 1</li></ul>
+   */
+  WaitSwitch?: number
+}
+
+/**
  * DescribeReadOnlyGroupDetails请求参数结构体
  */
 export interface DescribeReadOnlyGroupDetailsRequest {
@@ -8515,6 +8565,20 @@ export interface ModifyCloseWanIpResponse {
 }
 
 /**
+ * StartIncrementalMigration返回参数结构体
+ */
+export interface StartIncrementalMigrationResponse {
+  /**
+   * 流程ID
+   */
+  FlowId: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ModifyDBInstanceSecurityGroups返回参数结构体
  */
 export interface ModifyDBInstanceSecurityGroupsResponse {
@@ -9276,25 +9340,17 @@ export interface Filter {
 }
 
 /**
- * DescribeBackupCommand请求参数结构体
+ * PauseDBInstance返回参数结构体
  */
-export interface DescribeBackupCommandRequest {
+export interface PauseDBInstanceResponse {
   /**
-   * 备份文件类型，FULL-全量备份，FULL_LOG-全量备份需要日志增量，FULL_DIFF-全量备份需要差异增量，LOG-日志备份，DIFF-差异备份
+   * <p>任务id</p>
    */
-  BackupFileType: string
+  FlowId?: number
   /**
-   * 数据库名称
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  DataBaseName: string
-  /**
-   * 是否需要恢复，NO-不需要，YES-需要
-   */
-  IsRecovery: string
-  /**
-   * 备份文件保存的路径；如果不填则默认在D:\\
-   */
-  LocalPath?: string
+  RequestId?: string
 }
 
 /**
