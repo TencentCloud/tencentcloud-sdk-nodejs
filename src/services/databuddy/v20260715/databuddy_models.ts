@@ -2881,6 +2881,24 @@ export interface GetViewRequest {
 }
 
 /**
+ * CreateSemanticModel请求参数结构体
+ */
+export interface CreateSemanticModelRequest {
+  /**
+   * <p>YAML</p>
+   */
+  YamlContent: string
+  /**
+   * <p>工作空间ID</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>异步开关,缺省false保持同步;true时始终返回TaskId+TaskStatus=RUNNING</p>
+   */
+  Async?: boolean
+}
+
+/**
  * 用户基础展示信息
  */
 export interface StandardUserInfo {
@@ -3743,6 +3761,20 @@ export interface RangePartition {
    * 属性
    */
   Properties?: Array<KVPair>
+}
+
+/**
+ * CreateSemanticModel返回参数结构体
+ */
+export interface CreateSemanticModelResponse {
+  /**
+   * <p>返回结果</p>
+   */
+  Data?: YamlOpRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -8166,6 +8198,28 @@ export interface ListEntityPermissionScopesRequest {
 }
 
 /**
+ * UpdateSemanticModel请求参数结构体
+ */
+export interface UpdateSemanticModelRequest {
+  /**
+   * <p>YAML</p>
+   */
+  YamlContent: string
+  /**
+   * <p>工作空间ID</p>
+   */
+  WorkspaceId: string
+  /**
+   * <p>异步开关,缺省false保持同步</p>
+   */
+  Async?: boolean
+  /**
+   * <p>强制下线开关,缺省false保持存量校验;Async+Force可组合</p>
+   */
+  Force?: boolean
+}
+
+/**
  * UpdateScheduledTask请求参数结构体
  */
 export interface UpdateScheduledTaskRequest {
@@ -11028,6 +11082,20 @@ export interface DeleteWorkflowRsp {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Status?: boolean
+}
+
+/**
+ * UpdateSemanticModel返回参数结构体
+ */
+export interface UpdateSemanticModelResponse {
+  /**
+   * <p>返回结果</p>
+   */
+  Data?: YamlOpRsp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**

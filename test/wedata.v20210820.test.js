@@ -608,9 +608,9 @@ it("wedata.v20210820.DeleteRuleTemplate", async function () {
     }
 })
 
-it("wedata.v20210820.UpdateDataModelRegistryInfo", async function () {
+it("wedata.v20210820.RestoreRecycleBinFiles", async function () {
     try {
-       const data = await client.UpdateDataModelRegistryInfo({})
+       const data = await client.RestoreRecycleBinFiles({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -2781,6 +2781,16 @@ it("wedata.v20210820.CreateTaskFolder", async function () {
 it("wedata.v20210820.ModifyTaskAlarmRegular", async function () {
     try {
        const data = await client.ModifyTaskAlarmRegular({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("wedata.v20210820.UpdateDataModelRegistryInfo", async function () {
+    try {
+       const data = await client.UpdateDataModelRegistryInfo({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

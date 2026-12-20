@@ -201,6 +201,10 @@ export interface UpdatePrivateCARequest {
    * <p>验证证书内容，PEM 格式文本。须由所上传的 CA 签发，且 CN 为 sha256(&quot;iothub_主账号Uin&quot;) 的小写十六进制值，用于验证您持有 CA 私钥。</p>
    */
   VerifyCertText: string
+  /**
+   * <p>实例 ID，选填。长度不超过 64 个字符。</p>
+   */
+  InstanceId?: string
 }
 
 /**
@@ -361,6 +365,10 @@ export interface DescribeProductCARequest {
    * <p>产品ID。</p>
    */
   ProductId: string
+  /**
+   * <p>实例 ID，选填。长度不超过 64 个字符。</p>
+   */
+  InstanceId?: string
 }
 
 /**
@@ -2387,6 +2395,10 @@ export interface DescribePrivateCABindedProductsRequest {
    * <p>单次返回的数量。</p><p>取值范围：[1, 200]</p>
    */
   Limit: number
+  /**
+   * <p>实例 ID，选填。长度不超过 64 个字符。</p>
+   */
+  InstanceId?: string
 }
 
 /**
@@ -3927,6 +3939,10 @@ export interface DescribePrivateCARequest {
    * <p>证书名称。</p>
    */
   CertName: string
+  /**
+   * <p>实例 ID，选填。长度不超过 64 个字符。</p>
+   */
+  InstanceId?: string
 }
 
 /**
@@ -5350,6 +5366,10 @@ export interface DeleteProductPrivateCARequest {
    * <p>产品ID</p>
    */
   ProductId: string
+  /**
+   * <p>实例 ID，选填。长度不超过 64 个字符。</p>
+   */
+  InstanceId?: string
 }
 
 /**
@@ -5562,6 +5582,10 @@ export interface CreatePrivateCARequest {
    * <p>验证证书内容，PEM 格式文本。须由所上传的 CA 签发，且 CN 为 sha256(&quot;iothub_主账号Uin&quot;) 的小写十六进制值，用于验证您持有 CA 私钥。</p>
    */
   VerifyCertText: string
+  /**
+   * <p>实例 ID，选填。长度不超过 64 个字符。</p>
+   */
+  InstanceId?: string
 }
 
 /**
@@ -6658,7 +6682,12 @@ export interface PublishMessageResponse {
 /**
  * DescribePrivateCAs请求参数结构体
  */
-export type DescribePrivateCAsRequest = null
+export interface DescribePrivateCAsRequest {
+  /**
+   * <p>实例 ID，选填。长度不超过 64 个字符。</p>
+   */
+  InstanceId?: string
+}
 
 /**
  * 搜索关键词
@@ -12683,6 +12712,10 @@ export interface UpdateProductPrivateCARequest {
    * <p>证书名称，长度 1~32 个字符。</p>
    */
   CertName: string
+  /**
+   * <p>实例 ID，选填。长度不超过 64 个字符。</p>
+   */
+  InstanceId?: string
 }
 
 /**
@@ -14681,6 +14714,10 @@ export interface DeletePrivateCARequest {
    * <p>证书名称。</p>
    */
   CertName: string
+  /**
+   * <p>实例 ID，选填。长度不超过 64 个字符。</p>
+   */
+  InstanceId?: string
 }
 
 /**

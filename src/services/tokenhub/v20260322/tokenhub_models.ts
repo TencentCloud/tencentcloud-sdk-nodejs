@@ -1020,6 +1020,56 @@ export interface ModifyGlossaryEntryInput {
 }
 
 /**
+ * CreateLogUsageDetailExport请求参数结构体
+ */
+export interface CreateLogUsageDetailExportRequest {
+  /**
+   * <p>起始时间，RFC3339 格式（例如：2026-10-01T00:00:00+08:00）。最大 32 字符。必填。</p>
+   */
+  From: string
+  /**
+   * <p>结束时间，RFC3339 格式（例如：2026-10-02T00:00:00+08:00）。最大 32 字符。必填，且必须晚于 From。</p>
+   */
+  To: string
+  /**
+   * <p>服务类型。必填。取值：</p><ul><li>tokenhub：TokenHub 按量付费</li><li>token_plan_personal_common：TokenPlan 个人版</li><li>token_plan_personal_hy：TokenPlan 个人版（混元）</li><li>token_plan_enterprise：TokenPlan 企业版</li></ul>
+   */
+  ServiceType: string
+  /**
+   * <p>排序方向。取值：</p><ul><li>asc：按时间升序</li><li>desc：按时间降序（默认）</li></ul>
+   */
+  Sort?: string
+  /**
+   * <p>在线推理服务 ID（endpoint id）。选填，仅 tokenhub 场景生效。可通过 DescribeEndpointList 接口获取。</p>
+   */
+  ServiceId?: string
+  /**
+   * <p>套餐 ID。选填，仅 token_plan_enterprise 场景生效。可通过 DescribeTokenPlanList 接口获取。</p>
+   */
+  TeamId?: string
+  /**
+   * <p>APIKey ID 精确过滤。选填。可通过 DescribeApiKeyList 或 DescribeTokenPlanApiKeyList 接口获取。</p>
+   */
+  ApiKeyId?: string
+  /**
+   * <p>HTTP 状态码过滤（如 200、429）。选填，仅 tokenhub 场景生效。取值为三位数字字符串。</p>
+   */
+  Status?: string
+  /**
+   * <p>模糊搜索关键字（匹配 request_id / api_key_id 等）。选填。支持字母、数字、点、下划线和中划线，最大 128 字符。</p>
+   */
+  Keyword?: string
+  /**
+   * <p>模型分类过滤。选填。取值：llm / embedding / multimodal / vision / speech。</p>
+   */
+  ModelType?: string
+  /**
+   * <p>模型 ID 精确过滤（如 glm-4.5-turbo）。选填。可通过 DescribeModelList 接口获取。</p>
+   */
+  ModelId?: string
+}
+
+/**
  * ModifyApiKeyBindings请求参数结构体
  */
 export interface ModifyApiKeyBindingsRequest {
@@ -2121,6 +2171,44 @@ export interface TokenPlanListItem {
    * <p>是否开启自动续费。取值：0（未开启），1（开启）</p>
    */
   AutoRenewFlag?: number
+}
+
+/**
+ * CreateLogUsageDetailExport返回参数结构体
+ */
+export interface CreateLogUsageDetailExportResponse {
+  /**
+   * <p>导出任务 ID。</p>
+   */
+  ExportId?: string
+  /**
+   * <p>任务状态。取值：</p><ul><li>pending：排队中，等待后台推进</li><li>exporting：CLS 导出中</li><li>merging：CLS 已完成，正在回填结算状态并生成文件</li><li>completed：已完成，DownloadUrl 可用</li><li>failed：失败</li><li>expired：已过期</li></ul>
+   */
+  Status?: string
+  /**
+   * <p>实际生效的起始时间，RFC3339 格式。若请求的 From 早于日志保留期，会被裁剪到此值，此时 Truncated 为 true。</p>
+   */
+  EffectiveFrom?: string
+  /**
+   * <p>日志主题当前保留天数。由 CLS 主题配置动态读取，非固定值。</p>
+   */
+  RetentionDays?: number
+  /**
+   * <p>是否因超出日志保留期被裁剪。为 true 表示请求的起始时间早于保留期，仅导出了保留期内的数据。</p>
+   */
+  Truncated?: boolean
+  /**
+   * <p>预估导出条数。预检为强制步骤，创建前必定执行；本字段为预检得到的精确行数。</p>
+   */
+  EstimatedRows?: number
+  /**
+   * <p>实际创建的分片数。CLS 单任务有 5000 万条上限，数据量较大时会自动分片。</p>
+   */
+  ShardCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**

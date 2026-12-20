@@ -108,9 +108,9 @@ it("databuddy.v20260715.ListCatalogNames", async function () {
     }
 })
 
-it("databuddy.v20260715.GetSchema", async function () {
+it("databuddy.v20260715.CreateWorkspace", async function () {
     try {
-       const data = await client.GetSchema({})
+       const data = await client.CreateWorkspace({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -131,6 +131,16 @@ it("databuddy.v20260715.ListReleasedQueries", async function () {
 it("databuddy.v20260715.CreateConsoleGroup", async function () {
     try {
        const data = await client.CreateConsoleGroup({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.UpdateSemanticModel", async function () {
+    try {
+       const data = await client.UpdateSemanticModel({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -611,6 +621,16 @@ it("databuddy.v20260715.GetLocation", async function () {
 it("databuddy.v20260715.CreateAnalysisSpace", async function () {
     try {
        const data = await client.CreateAnalysisSpace({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("databuddy.v20260715.CreateSemanticModel", async function () {
+    try {
+       const data = await client.CreateSemanticModel({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1278,9 +1298,9 @@ it("databuddy.v20260715.UpdateScheduledTask", async function () {
     }
 })
 
-it("databuddy.v20260715.CreateWorkspace", async function () {
+it("databuddy.v20260715.GetSchema", async function () {
     try {
-       const data = await client.CreateWorkspace({})
+       const data = await client.GetSchema({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

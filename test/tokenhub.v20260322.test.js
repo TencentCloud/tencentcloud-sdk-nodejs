@@ -138,6 +138,16 @@ it("tokenhub.v20260322.ModifyApiKeyInfo", async function () {
     }
 })
 
+it("tokenhub.v20260322.CreateLogUsageDetailExport", async function () {
+    try {
+       const data = await client.CreateLogUsageDetailExport({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tokenhub.v20260322.CreateEndpoint", async function () {
     try {
        const data = await client.CreateEndpoint({})

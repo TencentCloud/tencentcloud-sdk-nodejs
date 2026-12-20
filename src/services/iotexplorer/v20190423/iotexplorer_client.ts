@@ -2708,7 +2708,7 @@ export class Client extends AbstractClient {
    * 查询私有CA证书列表
    */
   async DescribePrivateCAs(
-    req?: DescribePrivateCAsRequest,
+    req: DescribePrivateCAsRequest,
     cb?: (error: string, rep: DescribePrivateCAsResponse) => void
   ): Promise<DescribePrivateCAsResponse> {
     return this.request("DescribePrivateCAs", req, cb)

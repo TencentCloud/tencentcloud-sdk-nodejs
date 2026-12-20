@@ -64,6 +64,7 @@ import {
   ColumnLineageInfo,
   TriggerManualTasksRequest,
   TableMetaNoColumn,
+  RestoreRecycleBinFilesResponse,
   TaskLineageInfoPair,
   BindProjectExecutorResourceRequest,
   JudgeResourceFileResponse,
@@ -306,6 +307,7 @@ import {
   TaskLogRequest,
   TaskDataRegistryDTO,
   TaskCycleLinkDTO,
+  RestoreFileDto,
   OpsTaskLinkInfoDto,
   ScriptInfoResponse,
   TaskImportInfo,
@@ -337,6 +339,7 @@ import {
   DeleteTaskDsResponse,
   ExecutorResourcePackageUsageInfo,
   DescribeAllByFolderNewResponse,
+  RestoreRecycleBinFilesRequest,
   DescribeDsParentFolderTreeRequest,
   DescribeDataServicePublishedApiListResp,
   KillScheduleInstancesResponse,
@@ -984,6 +987,7 @@ import {
   DagInstancesRequest,
   DryRunDIOfflineTaskResponse,
   FolderOpsDto,
+  RecycleFileReq,
   DescribeTaskLockStatusRequest,
   DescribeRuleExecStatRequest,
   GetPaginationTaskScriptResponse,
@@ -1635,13 +1639,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 数语向wedata注册，提供自身cam角色信息，跳转域名、ip、端口信息等
+   * 批量恢复回收站中文件
    */
-  async UpdateDataModelRegistryInfo(
-    req: UpdateDataModelRegistryInfoRequest,
-    cb?: (error: string, rep: UpdateDataModelRegistryInfoResponse) => void
-  ): Promise<UpdateDataModelRegistryInfoResponse> {
-    return this.request("UpdateDataModelRegistryInfo", req, cb)
+  async RestoreRecycleBinFiles(
+    req: RestoreRecycleBinFilesRequest,
+    cb?: (error: string, rep: RestoreRecycleBinFilesResponse) => void
+  ): Promise<RestoreRecycleBinFilesResponse> {
+    return this.request("RestoreRecycleBinFiles", req, cb)
   }
 
   /**
@@ -3821,6 +3825,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: ModifyTaskAlarmRegularResponse) => void
   ): Promise<ModifyTaskAlarmRegularResponse> {
     return this.request("ModifyTaskAlarmRegular", req, cb)
+  }
+
+  /**
+   * 数语向wedata注册，提供自身cam角色信息，跳转域名、ip、端口信息等
+   */
+  async UpdateDataModelRegistryInfo(
+    req: UpdateDataModelRegistryInfoRequest,
+    cb?: (error: string, rep: UpdateDataModelRegistryInfoResponse) => void
+  ): Promise<UpdateDataModelRegistryInfoResponse> {
+    return this.request("UpdateDataModelRegistryInfo", req, cb)
   }
 
   /**

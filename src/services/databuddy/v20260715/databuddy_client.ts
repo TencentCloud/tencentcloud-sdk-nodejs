@@ -134,6 +134,7 @@ import {
   UpdateModelResponse,
   UpdateTagsRsp,
   GetViewRequest,
+  CreateSemanticModelRequest,
   StandardUserInfo,
   UpdateEntityPermissionResponse,
   UpdateWorkflowRsp,
@@ -170,6 +171,7 @@ import {
   DisableSemanticModelRequest,
   ListWorkspacesRsp,
   RangePartition,
+  CreateSemanticModelResponse,
   DeleteSchemaRequest,
   UpdateConsoleUsersRequest,
   ListScheduledTaskLogsRequest,
@@ -335,6 +337,7 @@ import {
   DeleteModelRsp,
   CreateVolumeRequest,
   ListEntityPermissionScopesRequest,
+  UpdateSemanticModelRequest,
   UpdateScheduledTaskRequest,
   GetWorkspaceResponse,
   RemoveConsoleUsersResponse,
@@ -465,6 +468,7 @@ import {
   GetModelRequest,
   AlarmGroup,
   DeleteWorkflowRsp,
+  UpdateSemanticModelResponse,
   ComputeBasicInfo,
   ListScheduledTasksRequest,
   ListConsoleUsersRsp,
@@ -728,13 +732,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查询schema详情
+   * 创建工作空间，该接口为控制台级接口，仅支持在中心地域调用：国内站请传入 ap-guangzhou，国际站请传入 ap-singapore；其他地域调用将返回 UnsupportedRegion。
    */
-  async GetSchema(
-    req: GetSchemaRequest,
-    cb?: (error: string, rep: GetSchemaResponse) => void
-  ): Promise<GetSchemaResponse> {
-    return this.request("GetSchema", req, cb)
+  async CreateWorkspace(
+    req: CreateWorkspaceRequest,
+    cb?: (error: string, rep: CreateWorkspaceResponse) => void
+  ): Promise<CreateWorkspaceResponse> {
+    return this.request("CreateWorkspace", req, cb)
   }
 
   /**
@@ -755,6 +759,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CreateConsoleGroupResponse) => void
   ): Promise<CreateConsoleGroupResponse> {
     return this.request("CreateConsoleGroup", req, cb)
+  }
+
+  /**
+   * 更新语义实体（YAML格式）
+   */
+  async UpdateSemanticModel(
+    req: UpdateSemanticModelRequest,
+    cb?: (error: string, rep: UpdateSemanticModelResponse) => void
+  ): Promise<UpdateSemanticModelResponse> {
+    return this.request("UpdateSemanticModel", req, cb)
   }
 
   /**
@@ -1265,6 +1279,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CreateAnalysisSpaceResponse) => void
   ): Promise<CreateAnalysisSpaceResponse> {
     return this.request("CreateAnalysisSpace", req, cb)
+  }
+
+  /**
+   * 创建语义实体（YAML格式）
+   */
+  async CreateSemanticModel(
+    req: CreateSemanticModelRequest,
+    cb?: (error: string, rep: CreateSemanticModelResponse) => void
+  ): Promise<CreateSemanticModelResponse> {
+    return this.request("CreateSemanticModel", req, cb)
   }
 
   /**
@@ -1984,13 +2008,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 创建工作空间，该接口为控制台级接口，仅支持在中心地域调用：国内站请传入 ap-guangzhou，国际站请传入 ap-singapore；其他地域调用将返回 UnsupportedRegion。
+   * 查询schema详情
    */
-  async CreateWorkspace(
-    req: CreateWorkspaceRequest,
-    cb?: (error: string, rep: CreateWorkspaceResponse) => void
-  ): Promise<CreateWorkspaceResponse> {
-    return this.request("CreateWorkspace", req, cb)
+  async GetSchema(
+    req: GetSchemaRequest,
+    cb?: (error: string, rep: GetSchemaResponse) => void
+  ): Promise<GetSchemaResponse> {
+    return this.request("GetSchema", req, cb)
   }
 
   /**

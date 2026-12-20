@@ -9479,7 +9479,7 @@ export interface CreateDynamicAssetsExportJobRequest {
 }
 
 /**
- * 镜像关联主机资产
+ * 镜像关联容器资产
  */
 export interface ImageAssociatedContainer {
   /**
@@ -9534,6 +9534,10 @@ export interface ImageAssociatedContainer {
    * <p>集群唯一Id</p>
    */
   ClusterCaMd5?: string
+  /**
+   * <p>容器资产状态</p><p>枚举值：</p><ul><li>Running： 运行中</li><li>Unknown： 未知</li></ul>
+   */
+  ContainerStatus?: string
 }
 
 /**

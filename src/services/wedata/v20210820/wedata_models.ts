@@ -1982,6 +1982,20 @@ export interface TableMetaNoColumn {
 }
 
 /**
+ * RestoreRecycleBinFiles返回参数结构体
+ */
+export interface RestoreRecycleBinFilesResponse {
+  /**
+   * 恢复状态
+   */
+  Data?: Array<RestoreFileDto>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 任务血缘信息，包括源表和目标表
  */
 export interface TaskLineageInfoPair {
@@ -11490,6 +11504,35 @@ export interface TaskCycleLinkDTO {
 }
 
 /**
+ * 恢复文件结果
+ */
+export interface RestoreFileDto {
+  /**
+   * 文件/文件夹ID
+   */
+  ItemId?: string
+  /**
+   * 是否恢复成功
+   */
+  Success?: boolean
+  /**
+   * 父文件夹是否存在
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ParentExist?: boolean
+  /**
+   * 是否有权限修改父目录
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  HasPermission?: boolean
+  /**
+   * 文件名是否唯一
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NameUnique?: boolean
+}
+
+/**
  * 任务依赖的边信息
  */
 export interface OpsTaskLinkInfoDto {
@@ -12489,6 +12532,20 @@ export interface DescribeAllByFolderNewResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * RestoreRecycleBinFiles请求参数结构体
+ */
+export interface RestoreRecycleBinFilesRequest {
+  /**
+   * 项目id
+   */
+  ProjectId?: string
+  /**
+   * 文件列表
+   */
+  RecycleFiles?: Array<RecycleFileReq>
 }
 
 /**
@@ -34700,6 +34757,48 @@ export interface FolderOpsDto {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   FindType?: string
+}
+
+/**
+ * 回收站文件通用请求
+ */
+export interface RecycleFileReq {
+  /**
+   * 文件id
+   */
+  ItemId?: string
+  /**
+   * 文件名
+   */
+  ItemName?: string
+  /**
+   * 文件类型
+   */
+  ItemType?: string
+  /**
+   * 业务来源类型
+   */
+  SourceType?: string
+  /**
+   * 工作空间id
+   */
+  CodeStudioWorkspaceId?: string
+  /**
+   * 权限范围
+   */
+  AccessScope?: string
+  /**
+   * 父目录ID
+   */
+  ParentFolderId?: string
+  /**
+   * 回收站中的路径
+   */
+  TrashPath?: string
+  /**
+   * 恢复：目标文件夹来源类型
+   */
+  TargetSourceType?: string
 }
 
 /**

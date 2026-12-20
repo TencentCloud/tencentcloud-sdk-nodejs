@@ -4424,6 +4424,22 @@ export interface SwitchAvatarEditingSceneRequest {
    * <p>各种编辑场景的参考图</p>
    */
   ImageUrl?: string
+  /**
+   * <p>该接口支持的模型</p><p>枚举值：</p><ul><li>V-avatar-s3： avatar-s3</li><li>V-avatar-s2： avatar-s2</li></ul><p>默认值：V-avatar-s2</p>
+   */
+  Model?: string
+  /**
+   * <p>想编辑的内容提示词</p>
+   */
+  Prompt?: string
+  /**
+   * <p>编辑所需要的源图片</p>
+   */
+  ImageUrls?: Array<string>
+  /**
+   * <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
+   */
+  Enhance?: string
 }
 
 /**
@@ -11357,15 +11373,19 @@ export interface CreateAvatarRealtimeSessionRequest {
    */
   ImageUrl: string
   /**
-   * <p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p>
+   * <p>实时会话模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>
+   */
+  Model?: string
+  /**
+   * <p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p><p>只V-avatar-s2支持</p>
    */
   ActionEnabled?: boolean
   /**
-   * <p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p>
+   * <p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p><p>只V-avatar-s2模型支持</p>
    */
   ActionLibraryId?: string
   /**
-   * <p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p>
+   * <p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p><p>只V-avatar-s2模型支持</p>
    */
   Moderation?: string
   /**
@@ -11376,6 +11396,10 @@ export interface CreateAvatarRealtimeSessionRequest {
    * <p>转推目标地址：把数字人画面推到客户自己直播账号的推流地址，只支持 rtmp</p>
    */
   PublishCdnUrl?: string
+  /**
+   * <p>实时会话数字人人设</p><p>只有V-avatar-s3模型支持</p>
+   */
+  Persona?: string
 }
 
 /**
@@ -15797,6 +15821,14 @@ export interface SwitchAvatarEditingSceneResponse {
    */
   LiveId?: string
   /**
+   * <p>本次切换编辑场景的ID</p><p>用于查询编辑结果</p>
+   */
+  SwitchId?: string
+  /**
+   * <p>编辑状态</p><p>枚举值：</p><ul><li>pending： 已受理</li><li>success： 成功</li><li>failed： 失败</li><li>timeout： 超时</li><li>not_found： 无该 SwitchId</li></ul>
+   */
+  Status?: string
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -15859,7 +15891,7 @@ export interface CreateAvatarEditingLiveRequest {
   /**
    * <p>各种编辑场景的参考图</p>
    */
-  ImageUrl: string
+  ImageUrl?: string
   /**
    * <p>支持的编辑类型</p><p>枚举值：</p><ul><li>style_transfer： 整体风格迁移</li><li>virtual_tryon： 虚拟试穿</li><li>subject_replacement： 主体替换</li><li>background_replacement： 背景替换</li></ul><p>默认值：style_transfer</p>
    */
@@ -15868,6 +15900,22 @@ export interface CreateAvatarEditingLiveRequest {
    * <p>转推给cdn的url地址</p>
    */
   PublishCdnUrl?: string
+  /**
+   * <p>实时编辑模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>
+   */
+  Model?: string
+  /**
+   * <p>编辑所需要的源图片</p>
+   */
+  ImageUrls?: Array<string>
+  /**
+   * <p>想编辑的内容提示词</p>
+   */
+  Prompt?: string
+  /**
+   * <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
+   */
+  Enhance?: string
 }
 
 /**

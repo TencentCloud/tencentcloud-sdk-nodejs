@@ -1845,6 +1845,10 @@ export interface ScaleOutClusterRequest {
    */
   ScaleOutServiceConfGroupsInfo?: Array<ScaleOutServiceConfGroupsInfo>
   /**
+   * <p>从指定共享资源池扩容</p>
+   */
+  FromSharedResourceId?: string
+  /**
    * <p>节点标记信息，当前只提供给tf平台使用</p>
    */
   NodeMarks?: NodeMark

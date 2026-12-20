@@ -1364,7 +1364,7 @@ VPC间规则需指定EdgeId。Nat边界规则需指定地域Region与Direction�
      * 支持对封禁列表、放通列表如下操作：
 批量增加封禁IP、放通IP/域名
 批量删除封禁IP、放通IP/域名
-批量修改封禁IP、放通IP/域名生效事件
+批量修改封禁IP、放通IP/域名生效时间
      */
   async ModifyBlockIgnoreList(
     req: ModifyBlockIgnoreListRequest,
@@ -2169,7 +2169,7 @@ VPC间规则需指定EdgeId。Nat边界规则需指定地域Region与Direction�
   }
 
   /**
-   * 串行防火墙IP开关列表
+   * 串行防火墙开关列表
    */
   async DescribeFwEdgeIps(
     req: DescribeFwEdgeIpsRequest,
