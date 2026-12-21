@@ -27,6 +27,7 @@ import {
   AbTestUserItem,
   DescribeRiskItemListResponse,
   StopEDRScanTaskRequest,
+  DescribeVulFixedListResponse,
   AuditLogInfo,
   CreateAccessKeySyncTaskRequest,
   DescribeLicenseStatusResponse,
@@ -248,6 +249,7 @@ import {
   FieldStyle,
   CreateCloudFunctionExportJobRequest,
   ModifyOrganizationAccountStatusRequest,
+  ModifyBruteAttackConfigEDRRequest,
   DescribeAIScheduleStatsResponse,
   AIAgentAgentInfo,
   CosInvokeDetailInfo,
@@ -509,7 +511,7 @@ import {
   DeleteDspmExportTaskRequest,
   AIAgentAsset,
   DspmSecurityAnalyseStatusCount,
-  DescribeSubnetAssetsRequest,
+  DescribeSCFAliasListResponse,
   OperateRiskRequest,
   DescribeDspmRiskStrategyRequest,
   UninstallClusterAgentRequest,
@@ -730,6 +732,7 @@ import {
   DescribeCWPMachineVersionStatisticsResponse,
   DescribeCLSLogListV3Response,
   ModifyAgentRunModeResponse,
+  ModifyRiskLoginDetectConfigEDRResponse,
   BaselineItemRiskRecord,
   DescribeAssetTagAttributesResponse,
   StopPreventUninstallRequest,
@@ -1001,6 +1004,7 @@ import {
   DescribeCWPTaskDurationRequest,
   RiskRuleItem,
   DescribeDspmLogTypeConfigListRequest,
+  BruteAttackConfigRuleEDRInput,
   EDRExportJobItem,
   DescribeEdrExportJobListResponse,
   DescribeUserAKInfoListRequest,
@@ -1171,7 +1175,6 @@ import {
   TrafficSandboxLLMAuditRuleInfo,
   ModifyRuleItem,
   ModifyExposureAutoTagRuleResponse,
-  DescribeSCFAliasListResponse,
   DescribeCloudFunctionListRequest,
   DescribeKeySandboxCredentialListResponse,
   DescribeNFSScanHostResponse,
@@ -1258,6 +1261,7 @@ import {
   DescribeDspmIdentifyLevelGroupListRequest,
   CreateHostVulExportJobRequest,
   DescribeAssetTagsRequest,
+  DescribeSubnetAssetsRequest,
   DescribeBaselinePolicyListResponse,
   ModifyRaspLicenseBindsResponse,
   DescribeEDRScanRecordListResponse,
@@ -1288,6 +1292,7 @@ import {
   DescribeProcessDaemonGlobalConfRequest,
   CheckRiskRequest,
   DescribeRiskRuleDetailResponse,
+  ModifyRiskLoginDetectConfigEDRRequest,
   DescribeDspmBackupSettingResponse,
   DescribeCosAkAssetResponse,
   DescribeCWPMachineOsListRequest,
@@ -1389,6 +1394,7 @@ import {
   DescribeSCFAliasListRequest,
   ImageScanRegistryFilter,
   DescribeTaskLogURLRequest,
+  DescribeRiskLoginDetectConfigEDRResponse,
   DeleteImageVulWhitelistResponse,
   CreateImageAssociatedContainerListExportJobResponse,
   AddDspmAssetManagerResponse,
@@ -1398,6 +1404,7 @@ import {
   DescribeCWPMachineSystemPkgsRequest,
   DescribeCosOverviewResponse,
   DescribeVULRiskAdvanceCFGListResponse,
+  DescribeBruteAttackConfigEDRRequest,
   DescribeCWPSummaryResponse,
   DescribeRepositoryImageAssetsRequest,
   DescribeImageRegistryTimedScanTaskConfigResponse,
@@ -1499,7 +1506,7 @@ import {
   DspmFrequency,
   ExportCSIPMalwareScanTaskDetailResponse,
   ClusterNamespaceListItem,
-  DescribeVulFixedListResponse,
+  DescribeBruteAttackConfigEDRResponse,
   TestWebhookReceiverRequest,
   DescribeVULRiskDetailRequest,
   DynamicTab,
@@ -1635,6 +1642,7 @@ import {
   DescribeDspmAssetsResponse,
   DescribeDspmAccessTopologyAccountsRequest,
   DescribeClusterSuperNodeInfoRequest,
+  BruteAttackConfigRuleEDR,
   DescribeDspmIdentifyComplianceGroupListRequest,
   CloudAssetInfo,
   DescribeAIAgentSkillListResponse,
@@ -1867,6 +1875,7 @@ import {
   DescribeScanTaskListResponse,
   LicenseUnbindFailedItem,
   DeleteDspmApplyOrderResponse,
+  DescribeRiskLoginDetectConfigEDRRequest,
   RevertDspmAssetAccountRequest,
   DescribeDspmAssetIdentifyInfoListRequest,
   CreateImageRegistryScanTaskResponse,
@@ -1912,6 +1921,7 @@ import {
   DescribeRiskItemListRequest,
   DescribeAssetOverviewRequest,
   DescribeAssetInfoResponse,
+  ModifyBruteAttackConfigEDRResponse,
   CreateImageVulListExportJobResponse,
   DescribeTagRuleAssetsRequest,
   DescribePodContainerListRequest,
@@ -3010,13 +3020,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查询资产数据库信息
+   * 查询密码破解配置，包含判定规则、三个阻断开关、阻断时长以及自定义规则与内置规则各自的生效资产范围；租户未保存过判定规则时返回默认规则（未落库，IsDefault=true）
    */
-  async ModifyImageVirusWhitelist(
-    req: ModifyImageVirusWhitelistRequest,
-    cb?: (error: string, rep: ModifyImageVirusWhitelistResponse) => void
-  ): Promise<ModifyImageVirusWhitelistResponse> {
-    return this.request("ModifyImageVirusWhitelist", req, cb)
+  async DescribeBruteAttackConfigEDR(
+    req: DescribeBruteAttackConfigEDRRequest,
+    cb?: (error: string, rep: DescribeBruteAttackConfigEDRResponse) => void
+  ): Promise<DescribeBruteAttackConfigEDRResponse> {
+    return this.request("DescribeBruteAttackConfigEDR", req, cb)
   }
 
   /**
@@ -5601,6 +5611,16 @@ capi 层处理流程：
   }
 
   /**
+   * 查询异常登录检测设置；租户无配置记录时返回按付费等级构造的默认配置（不落库）
+   */
+  async DescribeRiskLoginDetectConfigEDR(
+    req: DescribeRiskLoginDetectConfigEDRRequest,
+    cb?: (error: string, rep: DescribeRiskLoginDetectConfigEDRResponse) => void
+  ): Promise<DescribeRiskLoginDetectConfigEDRResponse> {
+    return this.request("DescribeRiskLoginDetectConfigEDR", req, cb)
+  }
+
+  /**
    * 删除dspmg共享账号数据
    */
   async DeleteDspmShareUserData(
@@ -5698,6 +5718,16 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeAccessKeyUserDetailResponse) => void
   ): Promise<DescribeAccessKeyUserDetailResponse> {
     return this.request("DescribeAccessKeyUserDetail", req, cb)
+  }
+
+  /**
+   * 修改异常登录检测设置，按AppId全量覆盖保存配置
+   */
+  async ModifyRiskLoginDetectConfigEDR(
+    req: ModifyRiskLoginDetectConfigEDRRequest,
+    cb?: (error: string, rep: ModifyRiskLoginDetectConfigEDRResponse) => void
+  ): Promise<ModifyRiskLoginDetectConfigEDRResponse> {
+    return this.request("ModifyRiskLoginDetectConfigEDR", req, cb)
   }
 
   /**
@@ -6148,6 +6178,16 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeClusterPodDetailResponse) => void
   ): Promise<DescribeClusterPodDetailResponse> {
     return this.request("DescribeClusterPodDetail", req, cb)
+  }
+
+  /**
+   * 查询资产数据库信息
+   */
+  async ModifyImageVirusWhitelist(
+    req: ModifyImageVirusWhitelistRequest,
+    cb?: (error: string, rep: ModifyImageVirusWhitelistResponse) => void
+  ): Promise<ModifyImageVirusWhitelistResponse> {
+    return this.request("ModifyImageVirusWhitelist", req, cb)
   }
 
   /**
@@ -7675,6 +7715,16 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeUebaRuleResponse) => void
   ): Promise<DescribeUebaRuleResponse> {
     return this.request("DescribeUebaRule", req, cb)
+  }
+
+  /**
+   * 修改密码破解配置，按AppId全量覆盖保存；判定规则支持1-5条，按5档全量覆盖、未使用档位置0；支持按安全中心标签选择资产范围，Scope=0时标签与对应Quuids为或关系
+   */
+  async ModifyBruteAttackConfigEDR(
+    req: ModifyBruteAttackConfigEDRRequest,
+    cb?: (error: string, rep: ModifyBruteAttackConfigEDRResponse) => void
+  ): Promise<ModifyBruteAttackConfigEDRResponse> {
+    return this.request("ModifyBruteAttackConfigEDR", req, cb)
   }
 
   /**

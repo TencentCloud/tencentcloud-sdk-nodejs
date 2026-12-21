@@ -1819,6 +1819,10 @@ export interface UpdateServiceConfigsRequest {
    * <p>启动参数、环境变量等参数</p>
    */
   DeploymentConfigs?: Array<DeploymentConfig>
+  /**
+   * <p>服务名称</p>
+   */
+  ServiceName?: string
 }
 
 /**

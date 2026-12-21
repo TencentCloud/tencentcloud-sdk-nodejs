@@ -11947,7 +11947,7 @@ export interface ModifyBaselineRuleIgnoreResponse {
  */
 export interface CreateVulFixResponse {
   /**
-   * 任务id
+   * <p>任务id</p>
    */
   FixId?: number
   /**
@@ -13276,17 +13276,21 @@ export interface ExportAssetJarListRequest {
  */
 export interface CreateVulFixRequest {
   /**
-   * 漏洞对应要修复的主机列表
+   * <p>漏洞对应要修复的主机列表</p>
    */
   CreateVulFixTaskQuuids: Array<CreateVulFixTaskQuuids>
   /**
-   * 快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复
+   * <p>快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复</p>
    */
   SaveDays: number
   /**
-   * 快照名称
+   * <p>快照名称</p>
    */
   SnapshotName?: string
+  /**
+   * <p>主机跳过快照并直接修复</p>
+   */
+  SnapshotExceptionQuuids?: Array<string>
 }
 
 /**

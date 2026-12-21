@@ -49,6 +49,7 @@ import {
   LiveRealTimeClipResponse,
   AiReviewTaskProhibitedAsrResult,
   AdaptiveDynamicStreamingTemplate,
+  CloneViralRequest,
   TextToSpeechAsyncInput,
   DeleteJustInTimeTranscodeTemplateRequest,
   DeleteAnimatedGraphicsTemplateResponse,
@@ -1026,6 +1027,7 @@ import {
   ExtractCopyRightWatermarkTaskInput,
   AsrTranslateConfigureInfo,
   ImportMediaKnowledgeTaskInput,
+  CloneViralResponse,
   DescribeSampleSnapshotTemplatesResponse,
   ModifyProcessImageAsyncTemplateRequest,
   MPSRawSmartSubtitleParameter,
@@ -2689,6 +2691,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: RefreshUrlCacheResponse) => void
   ): Promise<RefreshUrlCacheResponse> {
     return this.request("RefreshUrlCache", req, cb)
+  }
+
+  /**
+   * 创建爆款复刻任务。
+   */
+  async CloneViral(
+    req: CloneViralRequest,
+    cb?: (error: string, rep: CloneViralResponse) => void
+  ): Promise<CloneViralResponse> {
+    return this.request("CloneViral", req, cb)
   }
 
   /**

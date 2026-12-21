@@ -2875,6 +2875,10 @@ export interface CreateCfsFileSystemRequest {
    * <p>业务场景。</p><p>枚举值：</p><ul><li>AgentSandbox： 创建 AgentCFS 时必传</li></ul>
    */
   Scenario?: string
+  /**
+   * <p>容量型文件系统的缓存（NVMe）容量，单位 GiB。仅 StorageType=TVOL 时生效，其余类型传入将被忽略。起售 80TiB（81920 GiB），步长 40TiB（40960 GiB）。不传时按起售值 81920 创建。示例值：81920</p><p>单位：GiB</p>
+   */
+  CacheSize?: number
 }
 
 /**

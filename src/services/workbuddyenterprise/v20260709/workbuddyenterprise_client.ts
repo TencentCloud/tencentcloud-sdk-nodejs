@@ -74,6 +74,7 @@ import {
   DescribeSkillListRequest,
   CreateScheduledTaskRequest,
   DescribeExternalAgentListRequest,
+  ModifyAgentSessionRequest,
   DescribeScheduledTaskListResponse,
   DescribeUserAccessTokenResponse,
   DescribeAgentListRequest,
@@ -149,6 +150,7 @@ import {
   CreateAgentSessionRequest,
   CreateAgentVersionFromSourceRequest,
   DescribeAgentVersionListResponse,
+  ModifyAgentSessionResponse,
   AgentVersionItem,
   MessageEventContentBlock,
   DescribeBuiltinModelListRequest,
@@ -265,6 +267,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeMemoryEvolutionReviewListResponse) => void
   ): Promise<DescribeMemoryEvolutionReviewListResponse> {
     return this.request("DescribeMemoryEvolutionReviewList", req, cb)
+  }
+
+  /**
+   * 修改会话名称、更新会话级配置，或两者同时进行。
+   */
+  async ModifyAgentSession(
+    req: ModifyAgentSessionRequest,
+    cb?: (error: string, rep: ModifyAgentSessionResponse) => void
+  ): Promise<ModifyAgentSessionResponse> {
+    return this.request("ModifyAgentSession", req, cb)
   }
 
   /**

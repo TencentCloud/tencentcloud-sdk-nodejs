@@ -147,7 +147,7 @@ import {
   IpTraceConfig,
   Metric,
   LogstashZoneResource,
-  UpdateInstanceResponse,
+  CreateServerlessSpaceUserResponse,
   CreateCollectorResponse,
   DeleteIndexRequest,
   DescribeViewsRequest,
@@ -243,6 +243,7 @@ import {
   NodeTypeResource,
   UpdateIndexResponse,
   DiagnoseJobResult,
+  UpdateInstanceResponse,
   EnableScheduleOperationDuration,
   NodeTypeInfo,
   DiskSizeRange,
@@ -258,7 +259,7 @@ import {
   UpdateServerlessSpaceResponse,
   DescribeAutoScaleDiskInfoRequest,
   UpdateInstancePublicAccessRequest,
-  UpdateServerlessInstanceRequest,
+  CreateServerlessSpaceUserRequest,
   NodeView,
   DescribeSpaceKibanaToolsResponse,
   ModifyEsVipSecurityGroupResponse,
@@ -300,6 +301,7 @@ import {
   DeleteLogstashInstanceRequest,
   DiSourceTkePodLabel,
   DescribeViewsResponse,
+  UpdateServerlessInstanceRequest,
   KibanaPublicAcl,
   CollectorOutputInstance,
   CreateClusterSnapshotResponse,
@@ -867,13 +869,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 用于重启集群节点
+   * 创建Serverless空间子用户
    */
-  async RestartNodes(
-    req: RestartNodesRequest,
-    cb?: (error: string, rep: RestartNodesResponse) => void
-  ): Promise<RestartNodesResponse> {
-    return this.request("RestartNodes", req, cb)
+  async CreateServerlessSpaceUser(
+    req: CreateServerlessSpaceUserRequest,
+    cb?: (error: string, rep: CreateServerlessSpaceUserResponse) => void
+  ): Promise<CreateServerlessSpaceUserResponse> {
+    return this.request("CreateServerlessSpaceUser", req, cb)
   }
 
   /**
@@ -1229,6 +1231,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DeleteClusterSnapshotResponse) => void
   ): Promise<DeleteClusterSnapshotResponse> {
     return this.request("DeleteClusterSnapshot", req, cb)
+  }
+
+  /**
+   * 用于重启集群节点
+   */
+  async RestartNodes(
+    req: RestartNodesRequest,
+    cb?: (error: string, rep: RestartNodesResponse) => void
+  ): Promise<RestartNodesResponse> {
+    return this.request("RestartNodes", req, cb)
   }
 
   /**

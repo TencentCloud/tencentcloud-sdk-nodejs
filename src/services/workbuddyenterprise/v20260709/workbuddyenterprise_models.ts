@@ -1706,6 +1706,28 @@ export interface DescribeExternalAgentListRequest {
 }
 
 /**
+ * ModifyAgentSession请求参数结构体
+ */
+export interface ModifyAgentSessionRequest {
+  /**
+   * 会话 ID（必填）
+   */
+  SessionId: string
+  /**
+   * Agent 业务 ID（必填），用于归属校验，必须与会话原绑定的 Agent 一致
+   */
+  AgentId: string
+  /**
+   * 新的会话名称（可选）。去除首尾空白后需同时满足不超过 60 个字符且不超过 128 字节（约 42 个汉字），不允许纯空白；只在 SessionConfig 不传时必填
+   */
+  SessionName?: string
+  /**
+   * 会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs。
+   */
+  SessionConfig?: SessionConfig
+}
+
+/**
  * DescribeScheduledTaskList返回参数结构体
  */
 export interface DescribeScheduledTaskListResponse {
@@ -1849,6 +1871,11 @@ export interface ScheduledTaskLogSummary {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Result?: string
+  /**
+   * <p>日志所属任务的创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Creator?: string
 }
 
 /**
@@ -2288,6 +2315,16 @@ export interface DescribeScheduledTaskResponse {
    * <p>投递目标集合（BOT_CHANNEL / WEBHOOK 可并存）</p>
    */
   DeliveryTargetSet?: Array<DeliveryTarget>
+  /**
+   * <p>调度类型：CRON（周期）/ ONCE（单次）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FrequencyType?: string
+  /**
+   * <p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ScheduleDesc?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -3810,6 +3847,28 @@ export interface DescribeAgentVersionListResponse {
 }
 
 /**
+ * ModifyAgentSession返回参数结构体
+ */
+export interface ModifyAgentSessionResponse {
+  /**
+   * 会话 ID
+   */
+  SessionId?: string
+  /**
+   * 修改后的会话名称（已去除首尾空白）；只改配置时回显会话当前名称
+   */
+  SessionName?: string
+  /**
+   * 本次请求的 SessionConfig 是否已被服务端处理；请求带了配置且处理成功时为 true，未携带配置时缺省
+   */
+  SessionConfigProcessed?: boolean
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * Agent 版本列表项（原 AgentVersionSummary / AgentVersionBrief 合并，字段取并集）
  */
 export interface AgentVersionItem {
@@ -4278,6 +4337,26 @@ export interface ScheduledTaskSummary {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AgentConfig?: AgentConfig
+  /**
+   * <p>任务描述，与 DescribeScheduledTask 详情同源；有描述返回原文，无描述返回空字符串并保留该键，最长 2000 字符</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Description?: string
+  /**
+   * <p>调度类型：CRON（周期）/ ONCE（单次）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FrequencyType?: string
+  /**
+   * <p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ScheduleDesc?: string
+  /**
+   * <p>任务创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Creator?: string
 }
 
 /**

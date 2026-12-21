@@ -105,36 +105,35 @@ export interface CreateSplitDocumentFlowRequest {
  */
 export interface ReconstructDocumentSSEResponse {
   /**
-   * 任务ID。本次请求的唯一标识
+   * <p>任务ID。本次请求的唯一标识</p>
    */
   TaskId?: string
   /**
-   * 响应类型。1：返回进度信息， 2：返回解析结果
+   * <p>响应类型。1：返回进度信息， 2：返回解析结果</p>
    */
   ResponseType?: string
   /**
-   * 进度。0~100
+   * <p>进度。0~100</p>
    */
   Progress?: string
   /**
-   * 进度信息。
+   * <p>进度信息。</p>
    */
   ProgressMessage?: string
   /**
-   * 文档解析结果的临时下载地址。文件类型为zip压缩包，下载链接有效期30分钟。压缩包内包含*.md、*.json以及images文件夹。
-
+   * <p>文档解析结果的临时下载地址。文件类型为zip压缩包，下载链接有效期30分钟。压缩包内包含<em>.md、</em>.json以及images文件夹。</p>
    */
   DocumentRecognizeResultUrl?: string
   /**
-   * 文档解析失败的页码。
+   * <p>文档解析失败的页码。</p>
    */
   FailedPages?: Array<ReconstructDocumentFailedPage>
   /**
-   * 文档解析失败页数
+   * <p>文档解析失败页数</p>
    */
   FailPageNum?: number
   /**
-   * 文档解析成功页数
+   * <p>文档解析成功页数</p>
    */
   SuccessPageNum?: number
   /**
@@ -496,39 +495,27 @@ export interface Delta {
  */
 export interface ReconstructDocumentSSERequest {
   /**
-   * 支持解析的文件类型。**支持的文件类型**：WPS、PDF、DOC、DOCX、PPT、PPTX、MD、TXT、XLS、XLSX、CSV、PNG、JPG、JPEG、BMP、GIF、WEBP、HEIC、EPS、ICNS、IM、PCX、PPM、TIFF、XBM、HEIF、JP2**支持的文件大小**：- WPS、PDF、DOC、DOCX、PPT、PPTX 支持100M- MD、TXT、XLS、XLSX、CSV 支持10M- 其他支持20M
+   * <p>支持解析的文件类型。<strong>支持的文件类型</strong>：WPS、PDF、DOC、DOCX、PPT、PPTX、MD、TXT、XLS、XLSX、CSV、PNG、JPG、JPEG、BMP、GIF、WEBP、HEIC、TIFF、HEIF <strong>支持的文件大小</strong>：- WPS、PDF、DOC、DOCX、PPT、PPTX 支持100M- MD、TXT、XLS、XLSX、CSV 支持10M- 其他支持20M</p>
    */
   FileType: string
   /**
-   * 文件的 URL 地址。文件存储于腾讯云的 URL 可保障更高的下载速度和稳定性，建议文件存储于腾讯云。 非腾讯云存储的 URL 速度和稳定性可能受一定影响。文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。
-参考：[腾讯云COS文档](https://cloud.tencent.com/document/product/436/7749)
-
-默认值：无
+   * <p>文件的 URL 地址。文件存储于腾讯云的 URL 可保障更高的下载速度和稳定性，建议文件存储于腾讯云。 非腾讯云存储的 URL 速度和稳定性可能受一定影响。文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。<br>参考：<a href="https://cloud.tencent.com/document/product/436/7749">腾讯云COS文档</a></p><p>默认值：无</p>
    */
   FileUrl?: string
   /**
-   * 说明：文件的 Base64 值。
-备注：支持的文件大小：所下载文件经Base64编码后不超过 8M。文件下载时间不超过 3 秒。
-支持的图片像素：单边介于20-10000px之间。文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。
-
-默认值：无
+   * <p>说明：文件的 Base64 值。<br>备注：支持的文件大小：所下载文件经Base64编码后不超过 8M。文件下载时间不超过 3 秒。<br>支持的图片像素：单边介于20-10000px之间。文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。</p><p>默认值：无</p>
    */
   FileBase64?: string
   /**
-   * 说明：文档的起始页码。
-备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的起始页码，识别的页码包含当前值。
-默认值：无
+   * <p>说明：文档的起始页码。<br>备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的起始页码，识别的页码包含当前值。<br>默认值：无</p>
    */
   FileStartPageNumber?: number
   /**
-   * 说明：文档的结束页码。备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的结束页码，识别的页码包含当前值，文档页码大于100页建议使用异步解析接入。默认值：无
+   * <p>说明：文档的结束页码。备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的结束页码，识别的页码包含当前值，文档页码大于100页建议使用异步解析接入。默认值：无</p>
    */
   FileEndPageNumber?: number
   /**
-   * 说明：文档解析配置信息	
-备注：可设置返回markdown结果的格式
-默认值：无
-
+   * <p>说明：文档解析配置信息<br>备注：可设置返回markdown结果的格式<br>默认值：无</p>
    */
   Config?: ReconstructDocumentSSEConfig
 }
@@ -538,39 +525,27 @@ export interface ReconstructDocumentSSERequest {
  */
 export interface CreateReconstructDocumentFlowRequest {
   /**
-   * 文件类型。**支持的文件类型：**- `WPS、PDF`、`DOC`、`DOCX`、`XLS`、`XLSX`、`PPT`、`PPTX`、`MD`、`TXT`、`PNG`、`JPG`、`JPEG`、`CSV`、`HTML`、`EPUB`、`BMP`、`GIF`、`WEBP`、`HEIC`、`EPS`、`ICNS`、`IM`、`PCX`、`PPM`、`TIFF`、`XBM`、`HEIF`、`JP2`**支持的文件大小：** - `PDF` 最大300M - `WPS`、`DOCX`、`DOC`、`PPT`、`PPTX` 最大 200M - `TXT`、`MD` 最大10M - 其他 最大20M
+   * <p>文件类型。<strong>支持的文件类型：</strong>- <code>WPS、PDF</code>、<code>DOC</code>、<code>DOCX</code>、<code>XLS</code>、<code>XLSX</code>、<code>PPT</code>、<code>PPTX</code>、<code>MD</code>、<code>TXT</code>、<code>PNG</code>、<code>JPG</code>、<code>JPEG</code>、<code>CSV</code>、<code>HTML</code>、<code>EPUB</code>、<code>BMP</code>、<code>GIF</code>、<code>WEBP</code>、<code>HEIC</code>、<code>TIFF</code>、<code>HEIF</code> <strong>支持的文件大小：</strong> - <code>PDF</code> 最大300M - <code>WPS</code>、<code>DOCX</code>、<code>DOC</code>、<code>PPT</code>、<code>PPTX</code> 最大 200M - <code>TXT</code>、<code>MD</code> 最大10M - 其他 最大20M</p>
    */
   FileType: string
   /**
-   * 说明：文件的 URL 地址。
-备注：文件存储于腾讯云的 URL 可保障更高的下载速度和稳定性，建议文件存储于腾讯云。 非腾讯云存储的 URL 速度和稳定性可能受一定影响。
-参考：[腾讯云COS文档](https://cloud.tencent.com/document/product/436/7749)
+   * <p>说明：文件的 URL 地址。<br>备注：文件存储于腾讯云的 URL 可保障更高的下载速度和稳定性，建议文件存储于腾讯云。 非腾讯云存储的 URL 速度和稳定性可能受一定影响。<br>参考：<a href="https://cloud.tencent.com/document/product/436/7749">腾讯云COS文档</a></p>
    */
   FileUrl?: string
   /**
-   * 文件的 Base64 值。
-支持的文件类型： PNG、JPG、JPEG、PDF、GIF、BMP、TIFF
-支持的文件大小：所下载文件经Base64编码后不超过 8M。文件下载时间不超过 3 秒。
-支持的图片像素：单边介于20-10000px之间。
-文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。
+   * <p>文件的 Base64 值。<br>支持的文件类型： PNG、JPG、JPEG、PDF、GIF、BMP、TIFF<br>支持的文件大小：所下载文件经Base64编码后不超过 8M。文件下载时间不超过 3 秒。<br>支持的图片像素：单边介于20-10000px之间。<br>文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。</p>
    */
   FileBase64?: string
   /**
-   * 说明：文档的起始页码。
-备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的起始页码，识别的页码包含当前值。
-默认值：无
+   * <p>说明：文档的起始页码。<br>备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的起始页码，识别的页码包含当前值。<br>默认值：无</p>
    */
   FileStartPageNumber?: number
   /**
-   * 说明：文档的结束页码。
-备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的结束页码，识别的页码包含当前值。
-默认值：无
+   * <p>说明：文档的结束页码。<br>备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的结束页码，识别的页码包含当前值。<br>默认值：无</p>
    */
   FileEndPageNumber?: number
   /**
-   * 说明：创建文档解析任务配置信息。
-备注：可设置结果的返回格式
-默认值：无
+   * <p>说明：创建文档解析任务配置信息。<br>备注：可设置结果的返回格式<br>默认值：无</p>
    */
   Config?: CreateReconstructDocumentFlowConfig
 }
@@ -756,7 +731,7 @@ export interface RunRerankResponse {
  */
 export interface CreateReconstructDocumentFlowResponse {
   /**
-   * 任务唯一id。30天内可以通过GetReconstructDocumentResult接口查询TaskId对应的处理结果。
+   * <p>任务唯一id。30天内可以通过GetReconstructDocumentResult接口查询TaskId对应的处理结果。</p>
    */
   TaskId?: string
   /**

@@ -558,9 +558,9 @@ it("es.v20180416.DescribeSnapshotViews", async function () {
     }
 })
 
-it("es.v20180416.RestartNodes", async function () {
+it("es.v20180416.CreateServerlessSpaceUser", async function () {
     try {
-       const data = await client.RestartNodes({})
+       const data = await client.CreateServerlessSpaceUser({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -911,6 +911,16 @@ it("es.v20180416.UpgradeInstance", async function () {
 it("es.v20180416.DeleteClusterSnapshot", async function () {
     try {
        const data = await client.DeleteClusterSnapshot({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("es.v20180416.RestartNodes", async function () {
+    try {
+       const data = await client.RestartNodes({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

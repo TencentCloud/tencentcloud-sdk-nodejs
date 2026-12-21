@@ -1268,6 +1268,16 @@ it("vod.v20180717.RefreshUrlCache", async function () {
     }
 })
 
+it("vod.v20180717.CloneViral", async function () {
+    try {
+       const data = await client.CloneViral({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("vod.v20180717.DescribeEventsState", async function () {
     try {
        const data = await client.DescribeEventsState({})

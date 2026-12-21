@@ -10537,6 +10537,10 @@ export interface DescribeUserJourneySanKeyRequest {
    * <p>是否有挣扎事件</p>
    */
   HasStruggle?: boolean
+  /**
+   * <p>是否仅返回全局统计数据</p><p>枚举值：</p><ul><li>true： 不返回节点、连线及步骤明细</li><li>false： 返回全量数据</li></ul><p>默认值：false</p>
+   */
+  StatsOnly?: boolean
 }
 
 /**

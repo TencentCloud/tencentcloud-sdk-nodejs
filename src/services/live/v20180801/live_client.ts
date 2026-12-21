@@ -30,6 +30,7 @@ import {
   CasterMarkPicInfo,
   CreateLiveAvatarCloneFigureRequest,
   DeleteLiveRecordTemplateRequest,
+  SendAvatarRealtimeCommandRequest,
   ModifyLiveTimeShiftTemplateResponse,
   AuditImage,
   DescribeLiveTranscodeTemplatesRequest,
@@ -224,6 +225,7 @@ import {
   LiveStreamMonitorInputInfo,
   DeleteLivePullStreamTaskRequest,
   DescribeCasterMarkPicInfosResponse,
+  SendAvatarRealtimeCommandResponse,
   CreateAuditKeywordsRequest,
   OutputStatisticsDataInfo,
   DescribeLiveAvatarImageListResponse,
@@ -1698,6 +1700,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 解绑域名证书
+   */
+  async UnBindLiveDomainCert(
+    req: UnBindLiveDomainCertRequest,
+    cb?: (error: string, rep: UnBindLiveDomainCertResponse) => void
+  ): Promise<UnBindLiveDomainCertResponse> {
+    return this.request("UnBindLiveDomainCert", req, cb)
+  }
+
+  /**
      * 创建直播时移规则，需要先调用[CreateLiveTimeShiftTemplate](/document/product/267/86169)接口创建直播时移模板，将返回的模板id绑定到流使用。
 <br>直播时移相关文档：[直播时移](/document/product/267/86134)。
      */
@@ -2388,13 +2400,13 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
   }
 
   /**
-   * 解绑域名证书
+   * 调用该接口，用于临时驱动数字人播报。
    */
-  async UnBindLiveDomainCert(
-    req: UnBindLiveDomainCertRequest,
-    cb?: (error: string, rep: UnBindLiveDomainCertResponse) => void
-  ): Promise<UnBindLiveDomainCertResponse> {
-    return this.request("UnBindLiveDomainCert", req, cb)
+  async SendAvatarRealtimeCommand(
+    req: SendAvatarRealtimeCommandRequest,
+    cb?: (error: string, rep: SendAvatarRealtimeCommandResponse) => void
+  ): Promise<SendAvatarRealtimeCommandResponse> {
+    return this.request("SendAvatarRealtimeCommand", req, cb)
   }
 
   /**

@@ -108,6 +108,16 @@ it("workbuddyenterprise.v20260709.DescribeMemoryEvolutionReviewList", async func
     }
 })
 
+it("workbuddyenterprise.v20260709.ModifyAgentSession", async function () {
+    try {
+       const data = await client.ModifyAgentSession({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("workbuddyenterprise.v20260709.DescribeAgentVersionList", async function () {
     try {
        const data = await client.DescribeAgentVersionList({})

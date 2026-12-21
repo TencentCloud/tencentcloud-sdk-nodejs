@@ -3354,14 +3354,9 @@ export interface LogstashZoneResource {
 }
 
 /**
- * UpdateInstance返回参数结构体
+ * CreateServerlessSpaceUser返回参数结构体
  */
-export interface UpdateInstanceResponse {
-  /**
-   * <p>订单号</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  DealName?: string
+export interface CreateServerlessSpaceUserResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -6978,6 +6973,21 @@ export interface DiagnoseJobResult {
 }
 
 /**
+ * UpdateInstance返回参数结构体
+ */
+export interface UpdateInstanceResponse {
+  /**
+   * <p>订单号</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DealName?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 置放群组异步任务维护的时间段
  */
 export interface EnableScheduleOperationDuration {
@@ -7418,33 +7428,29 @@ export interface UpdateInstancePublicAccessRequest {
 }
 
 /**
- * UpdateServerlessInstance请求参数结构体
+ * CreateServerlessSpaceUser请求参数结构体
  */
-export interface UpdateServerlessInstanceRequest {
+export interface CreateServerlessSpaceUserRequest {
   /**
-   * Serveless实例ID
+   * <p>空间的ID</p>
    */
-  InstanceId: string
+  SpaceId: string
   /**
-   * 更新的索引元数据JSON，如mappings、settings
+   * <p>创建索引的用户名</p>
    */
-  UpdateMetaJson?: string
+  Username: string
   /**
-   * 实例访问密码
+   * <p>创建索引的密码</p>
    */
-  Password?: string
+  Password: string
   /**
-   * 开启kibana内网访问，如OPEN、CLOSE
+   * <p>索引权限</p>
    */
-  KibanaPrivateAccess?: string
+  PrivilegeType: number
   /**
-   * 开启kibana外网访问，如OPEN、CLOSE
+   * <p>索引名称数组</p>
    */
-  KibanaPublicAccess?: string
-  /**
-   * 访问控制列表
-   */
-  KibanaPublicAcl?: KibanaPublicAcl
+  IndicesScope?: Array<string>
 }
 
 /**
@@ -8642,6 +8648,36 @@ export interface DescribeViewsResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * UpdateServerlessInstance请求参数结构体
+ */
+export interface UpdateServerlessInstanceRequest {
+  /**
+   * Serveless实例ID
+   */
+  InstanceId: string
+  /**
+   * 更新的索引元数据JSON，如mappings、settings
+   */
+  UpdateMetaJson?: string
+  /**
+   * 实例访问密码
+   */
+  Password?: string
+  /**
+   * 开启kibana内网访问，如OPEN、CLOSE
+   */
+  KibanaPrivateAccess?: string
+  /**
+   * 开启kibana外网访问，如OPEN、CLOSE
+   */
+  KibanaPublicAccess?: string
+  /**
+   * 访问控制列表
+   */
+  KibanaPublicAcl?: KibanaPublicAcl
 }
 
 /**

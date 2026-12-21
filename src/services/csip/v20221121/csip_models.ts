@@ -166,6 +166,24 @@ export interface StopEDRScanTaskRequest {
 }
 
 /**
+ * DescribeVulFixedList返回参数结构体
+ */
+export interface DescribeVulFixedListResponse {
+  /**
+   * <p>已修复漏洞列表</p>
+   */
+  Data?: Array<VulFixedItem>
+  /**
+   * <p>总数量</p>
+   */
+  TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 审计日志列表信息
  */
 export interface AuditLogInfo {
@@ -5162,6 +5180,72 @@ export interface ModifyOrganizationAccountStatusRequest {
 }
 
 /**
+ * ModifyBruteAttackConfigEDR请求参数结构体
+ */
+export interface ModifyBruteAttackConfigEDRRequest {
+  /**
+   * <p>自定义规则（判定规则）档位，1-5条；每条TimeRange取值1、5、10、15、20、30、60且不允许重复，LoginFailTimes大于0；按5档全量覆盖，未使用档位置0</p>
+   */
+  Rules: Array<BruteAttackConfigRuleEDRInput>
+  /**
+   * <p>自定义规则阻断开关：0-关 1-开</p>
+   */
+  BanByRule: number
+  /**
+   * <p>内置黑IP阻断开关：0-关 1-开</p>
+   */
+  BanBlackIp: number
+  /**
+   * <p>内置漏洞IP阻断开关：0-关 1-开</p>
+   */
+  BanVulIp: number
+  /**
+   * <p>阻断时长，单位秒，最小300</p>
+   */
+  BanTtl: number
+  /**
+   * <p>自定义规则生效资产范围：0-指定主机 1-全部主机；为0时CustomQuuids与CustomTagIds不可同时为空</p>
+   */
+  CustomScope: number
+  /**
+   * <p>内置规则生效资产范围：0-指定主机 1-全部主机；为0时SystemQuuids与SystemTagIds不可同时为空</p>
+   */
+  SystemScope: number
+  /**
+   * <p>是否打开智能过白</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+   */
+  OpenSmartMode: number
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>自定义规则-自选主机QUUID列表（CustomScope=0时有效）</p>
+   */
+  CustomQuuids?: Array<string>
+  /**
+   * <p>自定义规则-剔除主机QUUID列表，优先级最高，对所有CustomScope生效</p>
+   */
+  CustomExcludeQuuids?: Array<string>
+  /**
+   * <p>自定义规则-安全中心标签ID列表（CustomScope=0时与CustomQuuids为或关系）</p>
+   */
+  CustomTagIds?: Array<string>
+  /**
+   * <p>内置规则-自选主机QUUID列表（SystemScope=0时有效）</p>
+   */
+  SystemQuuids?: Array<string>
+  /**
+   * <p>内置规则-剔除主机QUUID列表，优先级最高，对所有SystemScope生效</p>
+   */
+  SystemExcludeQuuids?: Array<string>
+  /**
+   * <p>内置规则-安全中心标签ID列表（SystemScope=0时与SystemQuuids为或关系）</p>
+   */
+  SystemTagIds?: Array<string>
+}
+
+/**
  * DescribeAIScheduleStats返回参数结构体
  */
 export interface DescribeAIScheduleStatsResponse {
@@ -6472,6 +6556,14 @@ export interface AiScheduleInfo {
    * <p>身份信息</p>
    */
   Identity?: AIScheduleUserIdentity
+  /**
+   * <p>定时任务类型：HUNT=狩猎分析定时任务；普通任务不返回该字段（缺省按普通任务处理）</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li></ul><p>默认值：GENERAL</p>
+   */
+  ScheduleType?: string
+  /**
+   * <p>狩猎分析定时任务的配置主键，仅 ScheduleType=HUNT 时返回；供编辑态回显与修改任务定位配置记录</p>
+   */
+  ConfigId?: string
 }
 
 /**
@@ -6694,19 +6786,20 @@ export interface DescribeCheckConnectivityHostListResponse {
 }
 
 /**
- * 漏洞修复项，指定一个漏洞/KB补丁及其需要修复的目标主机
+ * 漏洞修复项，指定一个漏洞或KB补丁及其目标主机
  */
 export interface VulFixItem {
   /**
-   * <p>需要修复的主机实例ID列表<br>入参限制：单项最多1000个实例ID</p>
+   * 需要修复的主机实例ID列表
+入参限制：单项最多3000个实例ID
    */
   InstanceIds: Array<string>
   /**
-   * <p>漏洞ID，VulId和KBId二选一</p>
+   * 漏洞ID，与KBId二选一
    */
   VulId?: number
   /**
-   * <p>KB补丁ID，VulId和KBId二选一</p>
+   * KB补丁ID，与VulId二选一
    */
   KBId?: number
 }
@@ -11714,17 +11807,21 @@ export interface DspmSecurityAnalyseStatusCount {
 }
 
 /**
- * DescribeSubnetAssets请求参数结构体
+ * DescribeSCFAliasList返回参数结构体
  */
-export interface DescribeSubnetAssetsRequest {
+export interface DescribeSCFAliasListResponse {
   /**
-   * 集团账号的成员id
+   * SCF 函数别名列表
    */
-  MemberId?: Array<string>
+  List?: Array<SCFAliasInfo>
   /**
-   * 过滤参数
+   * 别名总数
    */
-  Filter?: Filter
+  TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -17648,6 +17745,16 @@ export interface DescribeCLSLogListV3Response {
  * ModifyAgentRunMode返回参数结构体
  */
 export interface ModifyAgentRunModeResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * ModifyRiskLoginDetectConfigEDR返回参数结构体
+ */
+export interface ModifyRiskLoginDetectConfigEDRResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -25265,6 +25372,20 @@ export interface DescribeDspmLogTypeConfigListRequest {
 }
 
 /**
+ * 密码破解判定规则（入参）
+ */
+export interface BruteAttackConfigRuleEDRInput {
+  /**
+   * <p>判定时长，单位分钟，取值1、5、10、15、20、30、60，各档不允许重复</p>
+   */
+  TimeRange: number
+  /**
+   * <p>判定阈值，登录失败（爆破）次数，大于0</p>
+   */
+  LoginFailTimes: number
+}
+
+/**
  * EDR任务列表
  */
 export interface EDRExportJobItem {
@@ -29775,24 +29896,6 @@ export interface ModifyExposureAutoTagRuleResponse {
 }
 
 /**
- * DescribeSCFAliasList返回参数结构体
- */
-export interface DescribeSCFAliasListResponse {
-  /**
-   * SCF 函数别名列表
-   */
-  List?: Array<SCFAliasInfo>
-  /**
-   * 别名总数
-   */
-  TotalCount?: number
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
-}
-
-/**
  * DescribeCloudFunctionList请求参数结构体
  */
 export interface DescribeCloudFunctionListRequest {
@@ -32517,6 +32620,20 @@ export interface DescribeAssetTagsRequest {
 }
 
 /**
+ * DescribeSubnetAssets请求参数结构体
+ */
+export interface DescribeSubnetAssetsRequest {
+  /**
+   * 集团账号的成员id
+   */
+  MemberId?: Array<string>
+  /**
+   * 过滤参数
+   */
+  Filter?: Filter
+}
+
+/**
  * DescribeBaselinePolicyList返回参数结构体
  */
 export interface DescribeBaselinePolicyListResponse {
@@ -32705,6 +32822,10 @@ export interface CreateVulFixTaskRequest {
    */
   FixItems: Array<VulFixItem>
   /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
    * <p>最大修复时间<br>单位：秒<br>默认值：3600</p>
    */
   Timeout?: number
@@ -32721,9 +32842,9 @@ export interface CreateVulFixTaskRequest {
    */
   SaveDays?: number
   /**
-   * 集团账号的成员id
+   * <p>不打快照的实例ID</p>
    */
-  MemberId?: Array<string>
+  SkipSnapshotInstanceIds?: Array<string>
 }
 
 /**
@@ -33219,6 +33340,10 @@ export interface AiScheduleTaskInfo {
    * <p>定时任务提示词</p>
    */
   Prompts?: string
+  /**
+   * <p>任务类型</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li><li>SELFDEF： 自定义定时任务</li></ul>
+   */
+  ScheduleType?: string
 }
 
 /**
@@ -33277,6 +33402,72 @@ export interface DescribeRiskRuleDetailResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * ModifyRiskLoginDetectConfigEDR请求参数结构体
+ */
+export interface ModifyRiskLoginDetectConfigEDRRequest {
+  /**
+   * <p>海外IP登录开关：0-关 1-开</p>
+   */
+  OverseasIPEnable: number
+  /**
+   * <p>海外IP登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+   */
+  OverseasIPLevel: number
+  /**
+   * <p>IP非常用登录地开关：0-关 1-开</p>
+   */
+  UnusualAreaEnable: number
+  /**
+   * <p>IP非常用登录地告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+   */
+  UnusualAreaLevel: number
+  /**
+   * <p>非工作时间登录开关：0-关 1-开</p>
+   */
+  OffWorkTimeEnable: number
+  /**
+   * <p>非工作时间登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+   */
+  OffWorkTimeLevel: number
+  /**
+   * <p>合法工作时段起，格式HH:MM，如08:00</p>
+   */
+  WorkTimeStart: string
+  /**
+   * <p>合法工作时段止，格式HH:MM，如18:00</p>
+   */
+  WorkTimeEnd: string
+  /**
+   * <p>登录基线自动学习开关：0-关 1-开</p>
+   */
+  AutoLearnEnable: number
+  /**
+   * <p>生效资产范围：0-指定主机（Quuids或TagIds命中） 1-全部主机；Scope=0时Quuids与TagIds不可同时为空</p>
+   */
+  Scope: number
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>生效星期，逗号分隔1-7（1=周一），不允许重复或空白项；留空表示全部</p>
+   */
+  WorkDays?: string
+  /**
+   * <p>自选主机QUUID列表（Scope=0时有效）</p>
+   */
+  Quuids?: Array<string>
+  /**
+   * <p>剔除主机QUUID列表，优先级最高，对所有Scope生效</p>
+   */
+  ExcludeQuuids?: Array<string>
+  /**
+   * <p>安全中心标签ID列表（Scope=0时与Quuids为或关系）</p>
+   */
+  TagIds?: Array<string>
 }
 
 /**
@@ -35997,6 +36188,80 @@ export interface DescribeTaskLogURLRequest {
 }
 
 /**
+ * DescribeRiskLoginDetectConfigEDR返回参数结构体
+ */
+export interface DescribeRiskLoginDetectConfigEDRResponse {
+  /**
+   * <p>海外IP登录开关：0-关 1-开</p>
+   */
+  OverseasIPEnable?: number
+  /**
+   * <p>海外IP登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+   */
+  OverseasIPLevel?: number
+  /**
+   * <p>IP非常用登录地开关：0-关 1-开</p>
+   */
+  UnusualAreaEnable?: number
+  /**
+   * <p>IP非常用登录地告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+   */
+  UnusualAreaLevel?: number
+  /**
+   * <p>非工作时间登录开关：0-关 1-开</p>
+   */
+  OffWorkTimeEnable?: number
+  /**
+   * <p>非工作时间登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+   */
+  OffWorkTimeLevel?: number
+  /**
+   * <p>合法工作时段起，HH:MM（00:00-23:59）</p>
+   */
+  WorkTimeStart?: string
+  /**
+   * <p>合法工作时段止，HH:MM（00:00-23:59）</p>
+   */
+  WorkTimeEnd?: string
+  /**
+   * <p>生效星期，逗号分隔1-7（1=周一），空串表示全部</p>
+   */
+  WorkDays?: string
+  /**
+   * <p>登录基线自动学习开关：0-关 1-开</p>
+   */
+  AutoLearnEnable?: number
+  /**
+   * <p>生效资产范围：0-指定主机（Quuids或TagIds命中） 1-全部主机</p>
+   */
+  Scope?: number
+  /**
+   * <p>自选主机QUUID列表（Scope=0时有效）</p>
+   */
+  Quuids?: Array<string>
+  /**
+   * <p>剔除主机QUUID列表，优先级最高，对所有Scope生效</p>
+   */
+  ExcludeQuuids?: Array<string>
+  /**
+   * <p>安全中心标签ID列表（Scope=0时与Quuids为或关系）</p>
+   */
+  TagIds?: Array<string>
+  /**
+   * <p>true表示该租户无配置记录，本响应为按付费等级构造的默认配置（未落库）；false表示库中已保存的配置</p>
+   */
+  IsDefault?: boolean
+  /**
+   * <p>最近修改时间（YYYY-MM-DD HH:MM:SS），IsDefault=true时为空串</p>
+   */
+  ModifyTime?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DeleteImageVulWhitelist返回参数结构体
  */
 export interface DeleteImageVulWhitelistResponse {
@@ -36152,6 +36417,16 @@ export interface DescribeVULRiskAdvanceCFGListResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeBruteAttackConfigEDR请求参数结构体
+ */
+export interface DescribeBruteAttackConfigEDRRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
 }
 
 /**
@@ -38784,17 +39059,73 @@ export interface ClusterNamespaceListItem {
 }
 
 /**
- * DescribeVulFixedList返回参数结构体
+ * DescribeBruteAttackConfigEDR返回参数结构体
  */
-export interface DescribeVulFixedListResponse {
+export interface DescribeBruteAttackConfigEDRResponse {
   /**
-   * <p>已修复漏洞列表</p>
+   * <p>自定义规则（判定规则）当前生效档位，1-5条；IsDefault=true时为默认规则集的展示子集（默认3条）</p>
    */
-  Data?: Array<VulFixedItem>
+  Rules?: Array<BruteAttackConfigRuleEDR>
   /**
-   * <p>总数量</p>
+   * <p>自定义规则阻断开关：0-关 1-开</p>
    */
-  TotalCount?: number
+  BanByRule?: number
+  /**
+   * <p>内置黑IP阻断开关：0-关 1-开</p>
+   */
+  BanBlackIp?: number
+  /**
+   * <p>内置漏洞IP阻断开关：0-关 1-开</p>
+   */
+  BanVulIp?: number
+  /**
+   * <p>阻断时长，单位秒；IsDefault=true时为默认值3600</p>
+   */
+  BanTtl?: number
+  /**
+   * <p>自定义规则生效资产范围：0-指定主机（CustomQuuids或CustomTagIds命中） 1-全部主机</p>
+   */
+  CustomScope?: number
+  /**
+   * <p>自定义规则-自选主机QUUID列表（CustomScope=0时有效）</p>
+   */
+  CustomQuuids?: Array<string>
+  /**
+   * <p>自定义规则-剔除主机QUUID列表，优先级最高，对所有CustomScope生效</p>
+   */
+  CustomExcludeQuuids?: Array<string>
+  /**
+   * <p>自定义规则-安全中心标签ID列表（CustomScope=0时与CustomQuuids为或关系）</p>
+   */
+  CustomTagIds?: Array<string>
+  /**
+   * <p>内置规则生效资产范围：0-指定主机（SystemQuuids或SystemTagIds命中） 1-全部主机</p>
+   */
+  SystemScope?: number
+  /**
+   * <p>内置规则-自选主机QUUID列表（SystemScope=0时有效）</p>
+   */
+  SystemQuuids?: Array<string>
+  /**
+   * <p>内置规则-剔除主机QUUID列表，优先级最高，对所有SystemScope生效</p>
+   */
+  SystemExcludeQuuids?: Array<string>
+  /**
+   * <p>内置规则-安全中心标签ID列表（SystemScope=0时与SystemQuuids为或关系）</p>
+   */
+  SystemTagIds?: Array<string>
+  /**
+   * <p>true表示该租户从未保存过判定规则，Rules与BanTtl为默认值（未落库）；false表示库中已保存的配置</p>
+   */
+  IsDefault?: boolean
+  /**
+   * <p>最近修改时间（YYYY-MM-DD HH:MM:SS），IsDefault=true时为空串</p>
+   */
+  ModifyTime?: string
+  /**
+   * <p>是否开启智能过白</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+   */
+  OpenSmartMode?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -42353,6 +42684,20 @@ export interface DescribeClusterSuperNodeInfoRequest {
    * <p>集团账号的成员id</p>
    */
   MemberId?: Array<string>
+}
+
+/**
+ * 密码破解判定规则（出参）
+ */
+export interface BruteAttackConfigRuleEDR {
+  /**
+   * <p>判定时长，单位分钟</p>
+   */
+  TimeRange?: number
+  /**
+   * <p>判定阈值，登录失败（爆破）次数，大于0</p>
+   */
+  LoginFailTimes?: number
 }
 
 /**
@@ -48185,6 +48530,16 @@ export interface DeleteDspmApplyOrderResponse {
 }
 
 /**
+ * DescribeRiskLoginDetectConfigEDR请求参数结构体
+ */
+export interface DescribeRiskLoginDetectConfigEDRRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+}
+
+/**
  * RevertDspmAssetAccount请求参数结构体
  */
 export interface RevertDspmAssetAccountRequest {
@@ -49701,6 +50056,16 @@ export interface DescribeAssetInfoResponse {
    * 防护信息
    */
   Protection?: Array<FieldConfig>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * ModifyBruteAttackConfigEDR返回参数结构体
+ */
+export interface ModifyBruteAttackConfigEDRResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */

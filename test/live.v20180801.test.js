@@ -928,6 +928,16 @@ it("live.v20180801.DescribeLiveDomainCertBindings", async function () {
     }
 })
 
+it("live.v20180801.UnBindLiveDomainCert", async function () {
+    try {
+       const data = await client.UnBindLiveDomainCert({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("live.v20180801.CreateLiveTimeShiftRule", async function () {
     try {
        const data = await client.CreateLiveTimeShiftRule({})
@@ -1598,9 +1608,9 @@ it("live.v20180801.StopLiveSubtitle", async function () {
     }
 })
 
-it("live.v20180801.UnBindLiveDomainCert", async function () {
+it("live.v20180801.SendAvatarRealtimeCommand", async function () {
     try {
-       const data = await client.UnBindLiveDomainCert({})
+       const data = await client.SendAvatarRealtimeCommand({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

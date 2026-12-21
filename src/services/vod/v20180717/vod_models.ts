@@ -994,6 +994,60 @@ export interface AdaptiveDynamicStreamingTemplate {
 }
 
 /**
+ * CloneViral请求参数结构体
+ */
+export interface CloneViralRequest {
+  /**
+   * <p><b>点播<a href="/document/product/266/14574">应用</a> ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b></p>
+   */
+  SubAppId?: number
+  /**
+   * <p>参考视频，有且只能有一个。</p>
+   */
+  FileInfos?: Array<CloneViralInputFileInfo>
+  /**
+   * <p>生成模式。</p><p>枚举值：</p><ul><li>script： 脚本级爆款复刻。</li><li>motion： 动作级爆款复刻。</li></ul><p>默认值：script</p>
+   */
+  Mode?: string
+  /**
+   * <p>产品信息。当生成模式 为 script 和 motion 时必填。</p>
+   */
+  Product?: CloneViralProduct
+  /**
+   * <p>内容/风格相关参数。</p>
+   */
+  Content?: CloneViralContent
+  /**
+   * <p>模特形象相关参数。</p>
+   */
+  Persona?: CloneViralPersona
+  /**
+   * <p>其他参考素材（如背景、服装）。</p>
+   */
+  Reference?: CloneViralReference
+  /**
+   * <p>输出配置信息。</p>
+   */
+  OutputConfig?: CloneViralOutputConfig
+  /**
+   * <p>用于去重的识别码，如果三天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>
+   */
+  SessionId?: string
+  /**
+   * <p>来源上下文，用于透传用户请求信息，音画质重生完成回调将返回该字段值，最长 1000 个字符。</p>
+   */
+  SessionContext?: string
+  /**
+   * <p>任务的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
+   */
+  TasksPriority?: number
+  /**
+   * <p>保留字段，特殊用途时使用。</p>
+   */
+  ExtInfo?: string
+}
+
+/**
  * 语音合成任务输入。
  */
 export interface TextToSpeechAsyncInput {
@@ -26102,6 +26156,20 @@ export interface ImportMediaKnowledgeTaskInput {
    * <p>知识库ID列表，留空时将使用默认知识库</p>
    */
   KnowledgeBaseIds?: Array<string>
+}
+
+/**
+ * CloneViral返回参数结构体
+ */
+export interface CloneViralResponse {
+  /**
+   * <p>任务 ID。</p>
+   */
+  TaskId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**

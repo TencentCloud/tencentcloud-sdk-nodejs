@@ -1564,7 +1564,7 @@ export interface UpgradeDBInstanceRequest {
  */
 export interface ModifyDBInstanceSSLResponse {
   /**
-   * 异步任务流程ID
+   * <p>异步任务流程ID</p>
    */
   FlowId?: number
   /**
@@ -6708,27 +6708,27 @@ export interface DescribeDBsNormalRequest {
  */
 export interface ModifyDBInstanceSSLRequest {
   /**
-   * 实例ID
+   * <p>实例ID</p>
    */
   InstanceId: string
   /**
-   * 操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期
+   * <p>操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期</p>
    */
   Type: string
   /**
-   * 操作设置。0-立即执行，1- 维护时间内执行，默认取值0。
+   * <p>操作设置。0-立即执行，1- 维护时间内执行，默认取值0。</p>
    */
   WaitSwitch: number
   /**
-   * 是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0
+   * <p>是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0</p>
    */
   IsKMS?: number
   /**
-   * IsKMS为1时必填
+   * <p>IsKMS为1时必填</p>
    */
   KeyId?: string
   /**
-   * IsKMS为1时必填
+   * <p>IsKMS为1时必填</p>
    */
   KeyRegion?: string
 }

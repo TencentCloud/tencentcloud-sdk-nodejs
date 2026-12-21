@@ -798,9 +798,9 @@ it("csip.v20221121.ModifyNotifySettingAk", async function () {
     }
 })
 
-it("csip.v20221121.ModifyImageVirusWhitelist", async function () {
+it("csip.v20221121.DescribeBruteAttackConfigEDR", async function () {
     try {
-       const data = await client.ModifyImageVirusWhitelist({})
+       const data = await client.DescribeBruteAttackConfigEDR({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -3368,6 +3368,16 @@ it("csip.v20221121.DescribeRaspLicenseList", async function () {
     }
 })
 
+it("csip.v20221121.DescribeRiskLoginDetectConfigEDR", async function () {
+    try {
+       const data = await client.DescribeRiskLoginDetectConfigEDR({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("csip.v20221121.DeleteDspmShareUserData", async function () {
     try {
        const data = await client.DeleteDspmShareUserData({})
@@ -3461,6 +3471,16 @@ it("csip.v20221121.DescribeCosAkAsset", async function () {
 it("csip.v20221121.DescribeAccessKeyUserDetail", async function () {
     try {
        const data = await client.DescribeAccessKeyUserDetail({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("csip.v20221121.ModifyRiskLoginDetectConfigEDR", async function () {
+    try {
+       const data = await client.ModifyRiskLoginDetectConfigEDR({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -3911,6 +3931,16 @@ it("csip.v20221121.DescribeVulItemList", async function () {
 it("csip.v20221121.DescribeClusterPodDetail", async function () {
     try {
        const data = await client.DescribeClusterPodDetail({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("csip.v20221121.ModifyImageVirusWhitelist", async function () {
+    try {
+       const data = await client.ModifyImageVirusWhitelist({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -5431,6 +5461,16 @@ it("csip.v20221121.DescribeDspmIdentifyInfo", async function () {
 it("csip.v20221121.DescribeUebaRule", async function () {
     try {
        const data = await client.DescribeUebaRule({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("csip.v20221121.ModifyBruteAttackConfigEDR", async function () {
+    try {
+       const data = await client.ModifyBruteAttackConfigEDR({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
