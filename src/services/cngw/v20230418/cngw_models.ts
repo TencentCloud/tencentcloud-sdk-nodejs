@@ -1703,29 +1703,17 @@ export interface AIGWTokenLengthRoute {
 }
 
 /**
- * ExportAIGWCustomGuardrailHits请求参数结构体
+ * CreateAIGWLLMAutoRouteRecommendation返回参数结构体
  */
-export interface ExportAIGWCustomGuardrailHitsRequest {
+export interface CreateAIGWLLMAutoRouteRecommendationResponse {
   /**
-   * <p>网关实例 ID</p>
+   * <p>创建结果。ID 为推荐任务 ID</p>
    */
-  GatewayId: string
+  Result?: CNAPIGwCreateCommonResult
   /**
-   * <p>导出起始时间，Unix 秒级时间戳</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  StartTime: number
-  /**
-   * <p>导出结束时间，Unix 秒级时间戳</p>
-   */
-  EndTime: number
-  /**
-   * <p>审核记录过滤条件</p>
-   */
-  Filters?: Array<CustomGuardrailHitFilter>
-  /**
-   * <p>导出格式：csv 或 json；默认 csv</p>
-   */
-  Format?: string
+  RequestId?: string
 }
 
 /**
@@ -5216,13 +5204,13 @@ export interface ModifyCloudNativeAPIGatewayMCPRouteRequest {
 }
 
 /**
- * CreateCloudNativeAPIGatewayConsumer返回参数结构体
+ * DescribeCloudNativeAPIGatewayMCPToolsFromFile返回参数结构体
  */
-export interface CreateCloudNativeAPIGatewayConsumerResponse {
+export interface DescribeCloudNativeAPIGatewayMCPToolsFromFileResponse {
   /**
-   * <p>创建结果。包含成功标识与新建资源 ID。</p>
+   * <p>解析结果</p>
    */
-  Result?: CNAPIGwCreateCommonResult
+  Result?: CNAPIGwParseMCPToolsResult
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -6414,17 +6402,21 @@ export interface CNAPIGwAIServiceSourceInfo {
 }
 
 /**
- * DescribeCloudNativeAPIGatewayLLMModelService返回参数结构体
+ * DescribeCloudNativeAPIGatewayLLMCacheList请求参数结构体
  */
-export interface DescribeCloudNativeAPIGatewayLLMModelServiceResponse {
+export interface DescribeCloudNativeAPIGatewayLLMCacheListRequest {
   /**
-   * <p>模型服务。</p>
+   * <p>网关实例ID</p>
    */
-  Result?: CloudNativeAPIGatewayLLMModelService
+  GatewayId: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>分页偏移量</p>
    */
-  RequestId?: string
+  Offset?: number
+  /**
+   * <p>分页大小</p>
+   */
+  Limit?: number
 }
 
 /**
@@ -6670,6 +6662,16 @@ export interface CloudNativeAPIGatewayLLMModelServiceRoute {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   CaseInsensitive?: boolean
+}
+
+/**
+ * DeleteAIGWLLMCustomModel返回参数结构体
+ */
+export interface DeleteAIGWLLMCustomModelResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -7518,6 +7520,20 @@ export interface ModifyCloudNativeAPIGatewaySecretKeyRequest {
 }
 
 /**
+ * CreateAIGWLLMAutoRouteRecommendation请求参数结构体
+ */
+export interface CreateAIGWLLMAutoRouteRecommendationRequest {
+  /**
+   * <p>网关 id。</p>
+   */
+  GatewayId: string
+  /**
+   * <p>候选模型服务 ID 列表，2 到 200 项，不能重复。每个服务属于本实例，指定模型，且至少有一个能力特性</p>
+   */
+  ModelServiceIds: Array<string>
+}
+
+/**
  * DeleteAIGWMAG请求参数结构体
  */
 export interface DeleteAIGWMAGRequest {
@@ -7704,6 +7720,32 @@ export interface CloudNativeAPIGatewayLLMModelFallbackRule {
 }
 
 /**
+ * ExportAIGWCustomGuardrailHits请求参数结构体
+ */
+export interface ExportAIGWCustomGuardrailHitsRequest {
+  /**
+   * <p>网关实例 ID</p>
+   */
+  GatewayId: string
+  /**
+   * <p>导出起始时间，Unix 秒级时间戳</p>
+   */
+  StartTime: number
+  /**
+   * <p>导出结束时间，Unix 秒级时间戳</p>
+   */
+  EndTime: number
+  /**
+   * <p>审核记录过滤条件</p>
+   */
+  Filters?: Array<CustomGuardrailHitFilter>
+  /**
+   * <p>导出格式：csv 或 json；默认 csv</p>
+   */
+  Format?: string
+}
+
+/**
  * CreateCloudNativeAPIGatewayMCPRoute返回参数结构体
  */
 export interface CreateCloudNativeAPIGatewayMCPRouteResponse {
@@ -7882,6 +7924,20 @@ export interface AIGWAISourceProbeInfo {
    * <p>本次探测的连接耗时（毫秒）</p>
    */
   LatencyMs?: number
+}
+
+/**
+ * DeleteAIGWLLMCustomModel请求参数结构体
+ */
+export interface DeleteAIGWLLMCustomModelRequest {
+  /**
+   * <p>网关实例 ID</p>
+   */
+  GatewayId: string
+  /**
+   * <p>自定义模型 ID。以 cm- 开头，其余仅允许字母、数字、-、_、.，且属于本实例。创建接口返回的 ID 为 cm- 加 8 位十六进制。</p>
+   */
+  CustomModelId: string
 }
 
 /**
@@ -9976,13 +10032,13 @@ export interface AddCloudNativeAPIGatewayConsumerInGroupRequest {
 }
 
 /**
- * DescribeCloudNativeAPIGatewayMCPToolsFromFile返回参数结构体
+ * CreateCloudNativeAPIGatewayConsumer返回参数结构体
  */
-export interface DescribeCloudNativeAPIGatewayMCPToolsFromFileResponse {
+export interface CreateCloudNativeAPIGatewayConsumerResponse {
   /**
-   * <p>解析结果</p>
+   * <p>创建结果。包含成功标识与新建资源 ID。</p>
    */
-  Result?: CNAPIGwParseMCPToolsResult
+  Result?: CNAPIGwCreateCommonResult
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -10142,21 +10198,17 @@ export interface ModifyCloudNativeAPIGatewayConsumerGroupResponse {
 }
 
 /**
- * DescribeCloudNativeAPIGatewayLLMCacheList请求参数结构体
+ * DescribeCloudNativeAPIGatewayLLMModelService返回参数结构体
  */
-export interface DescribeCloudNativeAPIGatewayLLMCacheListRequest {
+export interface DescribeCloudNativeAPIGatewayLLMModelServiceResponse {
   /**
-   * <p>网关实例ID</p>
+   * <p>模型服务。</p>
    */
-  GatewayId: string
+  Result?: CloudNativeAPIGatewayLLMModelService
   /**
-   * <p>分页偏移量</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Offset?: number
-  /**
-   * <p>分页大小</p>
-   */
-  Limit?: number
+  RequestId?: string
 }
 
 /**

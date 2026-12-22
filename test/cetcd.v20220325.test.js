@@ -88,6 +88,16 @@ it("cetcd.v20220325.DescribeEtcdCredentials", async function () {
     }
 })
 
+it("cetcd.v20220325.DeleteEtcdInstance", async function () {
+    try {
+       const data = await client.DeleteEtcdInstance({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cetcd.v20220325.ModifyEtcdSnapshotPolicy", async function () {
     try {
        const data = await client.ModifyEtcdSnapshotPolicy({})

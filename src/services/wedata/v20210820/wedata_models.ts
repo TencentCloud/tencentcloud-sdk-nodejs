@@ -20449,6 +20449,10 @@ export interface CreateTaskVersionDsRequest {
    * <p>MAKEUP:补录缺失的实例;FORCE_SUCCESS:将缺失的实例置成功;SKIP:不处理，忽略缺失的实例</p>
    */
   MissingInstanceStrategy?: string
+  /**
+   * foreach 任务本次要提交的子任务ID。不传表示提交全部子任务（与历史行为一致）；空数组表示只提交父任务（start/end 恒定提交）
+   */
+  SelectedSonTaskIds?: Array<string>
 }
 
 /**
@@ -36243,6 +36247,11 @@ export interface WorkflowDsDTO {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   WorkflowLabels?: Array<WorkflowLabel>
+  /**
+   * <p>工作流调度触发方式</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>CONTINUE_RUN： 持续运行</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TriggerMode?: string
 }
 
 /**

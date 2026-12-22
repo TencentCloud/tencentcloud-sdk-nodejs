@@ -44,6 +44,7 @@ import {
   JgwOperateResponse,
   MqttParam,
   BrokerTopicFlowData,
+  CreateSystemMaintenanceTimeRequest,
   Tag,
   ModifyAclRuleResponse,
   CreateMetaDataAndOffsetSyncDatahubTaskRequest,
@@ -394,6 +395,7 @@ import {
   ModifyPasswordResponse,
   DeleteGroupSubscribeTopicResponse,
   InquireCkafkaPriceResponse,
+  CreateSystemMaintenanceTimeResponse,
   ListCvmAndIpInfoRsp,
   CreateRouteResponse,
   DeleteThrottleRuleResponse,
@@ -945,6 +947,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: RestartDatahubTaskResponse) => void
   ): Promise<RestartDatahubTaskResponse> {
     return this.request("RestartDatahubTask", req, cb)
+  }
+
+  /**
+   * 创建，变更系统维护时间
+   */
+  async CreateSystemMaintenanceTime(
+    req: CreateSystemMaintenanceTimeRequest,
+    cb?: (error: string, rep: CreateSystemMaintenanceTimeResponse) => void
+  ): Promise<CreateSystemMaintenanceTimeResponse> {
+    return this.request("CreateSystemMaintenanceTime", req, cb)
   }
 
   /**

@@ -9154,6 +9154,14 @@ export interface Cluster {
    * <p>开启后会下发Gatekeeper和网络策略</p>
    */
   SecurityModeConfig?: SecurityModeConfig
+  /**
+   * <p>集群核心安全组</p>
+   */
+  MasterUSG?: string
+  /**
+   * <p>负载均衡Id</p>
+   */
+  ClbId?: string
 }
 
 /**

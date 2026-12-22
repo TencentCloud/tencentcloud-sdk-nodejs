@@ -69,7 +69,7 @@ import {
   ApplyCloudNativeAPIGatewayLLMCacheRequest,
   DescribeAIGWMAGListRequest,
   AIGWTokenLengthRoute,
-  ExportAIGWCustomGuardrailHitsRequest,
+  CreateAIGWLLMAutoRouteRecommendationResponse,
   DescribeCloudNativeAPIGatewayMCPToolVersionListRequest,
   CNAPIGwAIServiceSource,
   DescribeCloudNativeAPIGatewayAIQuotaResponse,
@@ -192,7 +192,7 @@ import {
   CNAPIGwMCPTool,
   ModifyCloudNativeAPIGatewayAIServiceSourceRequest,
   ModifyCloudNativeAPIGatewayMCPRouteRequest,
-  CreateCloudNativeAPIGatewayConsumerResponse,
+  DescribeCloudNativeAPIGatewayMCPToolsFromFileResponse,
   DescribeCloudNativeAPIGatewayAIServiceSourceListResponse,
   AIGWMCPRoute,
   AIGWMCPToolACLListResult,
@@ -237,7 +237,7 @@ import {
   DescribeAIGWCustomGuardrailBindableResourcesResponse,
   AIGWLogConfig,
   CNAPIGwAIServiceSourceInfo,
-  DescribeCloudNativeAPIGatewayLLMModelServiceResponse,
+  DescribeCloudNativeAPIGatewayLLMCacheListRequest,
   ExportAIGWCustomGuardrailHitsResult,
   DescribeAIGWCustomGuardrailHitsResponse,
   ModifyCloudNativeAPIGatewayMCPRouteResponse,
@@ -250,6 +250,7 @@ import {
   DescribeCloudNativeAPIGatewayLLMModelAPIsRequest,
   CNAPIGwCreateCommonResult,
   CloudNativeAPIGatewayLLMModelServiceRoute,
+  DeleteAIGWLLMCustomModelResponse,
   CNAPIGwConsumerGroup,
   AIGWMCPServerACLResult,
   CustomGuardrailCapabilityLimits,
@@ -288,6 +289,7 @@ import {
   ModifyCloudNativeAPIGatewayAIQuotaRequest,
   ModifyAIGWCustomGuardrailPolicyResponse,
   ModifyCloudNativeAPIGatewaySecretKeyRequest,
+  CreateAIGWLLMAutoRouteRecommendationRequest,
   DeleteAIGWMAGRequest,
   AIGWMCPToolACLItem,
   DescribeCloudNativeAPIGatewayLLMTokenUsageStatisticsResponse,
@@ -299,6 +301,7 @@ import {
   AIGWMCPRouteCheckResult,
   DeleteCloudNativeAPIGatewayMCPServerRequest,
   CloudNativeAPIGatewayLLMModelFallbackRule,
+  ExportAIGWCustomGuardrailHitsRequest,
   CreateCloudNativeAPIGatewayMCPRouteResponse,
   DescribeAIGWMAGRequest,
   DeleteCloudNativeAPIGatewayAIServiceSourceResponse,
@@ -311,6 +314,7 @@ import {
   AIGWMCPServerParamRewriteConfig,
   AIGWLatencyPriorityConfig,
   AIGWAISourceProbeInfo,
+  DeleteAIGWLLMCustomModelRequest,
   ModifyCloudNativeAPIGatewayMCPToolStatusRequest,
   ModifyCloudNativeAPIGatewayConsumerResponse,
   CloudNativeAPIGatewayLLMModelParamCheckInfo,
@@ -394,7 +398,7 @@ import {
   CompareCloudNativeAPIGatewayMCPToolVersionRequest,
   AIGWESConfig,
   AddCloudNativeAPIGatewayConsumerInGroupRequest,
-  DescribeCloudNativeAPIGatewayMCPToolsFromFileResponse,
+  CreateCloudNativeAPIGatewayConsumerResponse,
   DescribeAIGWCustomGuardrailPolicyListResult,
   CloudNativeAPIGatewayLLMModelServiceRouteModelNameStrategy,
   DeleteCloudNativeAPIGatewayLLMModelAPIResponse,
@@ -403,7 +407,7 @@ import {
   CNAPIGwMCPToolPreview,
   AIGWLLMModelPriceListResult,
   ModifyCloudNativeAPIGatewayConsumerGroupResponse,
-  DescribeCloudNativeAPIGatewayLLMCacheListRequest,
+  DescribeCloudNativeAPIGatewayLLMModelServiceResponse,
   DescribeCloudNativeAPIGatewayAIQuotaRequest,
   DescribeCloudNativeAPIGatewaySecretKeyRequest,
   AIGWMCPServerRequestRewriteConfig,
@@ -658,13 +662,15 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 删除 LLM 模型服务（被模型 API 绑定时需先解绑）。
-   */
-  async DeleteCloudNativeAPIGatewayLLMModelService(
-    req: DeleteCloudNativeAPIGatewayLLMModelServiceRequest,
-    cb?: (error: string, rep: DeleteCloudNativeAPIGatewayLLMModelServiceResponse) => void
-  ): Promise<DeleteCloudNativeAPIGatewayLLMModelServiceResponse> {
-    return this.request("DeleteCloudNativeAPIGatewayLLMModelService", req, cb)
+     * 修改AI网关配额
+
+根据规则 Id 修改，不能更换资源绑定。除 GatewayId、Id 外均可选；仅停用时可清理失效组规则。ConsumerGroup 只支持 Reject，修改规则不强校验上下级分配预算。
+     */
+  async ModifyCloudNativeAPIGatewayAIQuota(
+    req: ModifyCloudNativeAPIGatewayAIQuotaRequest,
+    cb?: (error: string, rep: ModifyCloudNativeAPIGatewayAIQuotaResponse) => void
+  ): Promise<ModifyCloudNativeAPIGatewayAIQuotaResponse> {
+    return this.request("ModifyCloudNativeAPIGatewayAIQuota", req, cb)
   }
 
   /**
@@ -786,6 +792,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 删除指定网关实例下的自定义模型。
+   */
+  async DeleteAIGWLLMCustomModel(
+    req: DeleteAIGWLLMCustomModelRequest,
+    cb?: (error: string, rep: DeleteAIGWLLMCustomModelResponse) => void
+  ): Promise<DeleteAIGWLLMCustomModelResponse> {
+    return this.request("DeleteAIGWLLMCustomModel", req, cb)
+  }
+
+  /**
    * 查询指定网关实例下的所有 LLM 模型 API 列表。支持按名称关键词模糊搜索、按过滤器筛选，以及分页查询。用于绑定场景时，可通过 ConsumerGroupId 和 UseToBind 参数筛选可绑定的模型 API。
    */
   async DescribeCloudNativeAPIGatewayLLMModelAPIs(
@@ -803,6 +819,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeCloudNativeAPIGatewayMCPRouteListResponse) => void
   ): Promise<DescribeCloudNativeAPIGatewayMCPRouteListResponse> {
     return this.request("DescribeCloudNativeAPIGatewayMCPRouteList", req, cb)
+  }
+
+  /**
+   * 创建指定网关实例的 AUTO 路由推荐。
+   */
+  async CreateAIGWLLMAutoRouteRecommendation(
+    req: CreateAIGWLLMAutoRouteRecommendationRequest,
+    cb?: (error: string, rep: CreateAIGWLLMAutoRouteRecommendationResponse) => void
+  ): Promise<CreateAIGWLLMAutoRouteRecommendationResponse> {
+    return this.request("CreateAIGWLLMAutoRouteRecommendation", req, cb)
   }
 
   /**
@@ -1195,15 +1221,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-     * 修改AI网关配额
-
-根据规则 Id 修改，不能更换资源绑定。除 GatewayId、Id 外均可选；仅停用时可清理失效组规则。ConsumerGroup 只支持 Reject，修改规则不强校验上下级分配预算。
-     */
-  async ModifyCloudNativeAPIGatewayAIQuota(
-    req: ModifyCloudNativeAPIGatewayAIQuotaRequest,
-    cb?: (error: string, rep: ModifyCloudNativeAPIGatewayAIQuotaResponse) => void
-  ): Promise<ModifyCloudNativeAPIGatewayAIQuotaResponse> {
-    return this.request("ModifyCloudNativeAPIGatewayAIQuota", req, cb)
+   * 删除 LLM 模型服务（被模型 API 绑定时需先解绑）。
+   */
+  async DeleteCloudNativeAPIGatewayLLMModelService(
+    req: DeleteCloudNativeAPIGatewayLLMModelServiceRequest,
+    cb?: (error: string, rep: DeleteCloudNativeAPIGatewayLLMModelServiceResponse) => void
+  ): Promise<DeleteCloudNativeAPIGatewayLLMModelServiceResponse> {
+    return this.request("DeleteCloudNativeAPIGatewayLLMModelService", req, cb)
   }
 
   /**

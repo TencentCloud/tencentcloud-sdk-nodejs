@@ -16704,6 +16704,16 @@ export interface ModifyServiceTemplateGroupAttributeRequest {
 }
 
 /**
+ * DeleteSecurityGroups请求参数结构体
+ */
+export interface DeleteSecurityGroupsRequest {
+  /**
+   * 需要删除安全组的列表
+   */
+  SecurityGroupIds: Array<string>
+}
+
+/**
  * ReturnNormalAddresses返回参数结构体
  */
 export interface ReturnNormalAddressesResponse {
@@ -20447,6 +20457,16 @@ export interface DisassociateDirectConnectGatewayNatGatewayRequest {
    * 专线网关ID。形如：dcg-xxx
    */
   DirectConnectGatewayId: string
+}
+
+/**
+ * DeleteSecurityGroups返回参数结构体
+ */
+export interface DeleteSecurityGroupsResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**

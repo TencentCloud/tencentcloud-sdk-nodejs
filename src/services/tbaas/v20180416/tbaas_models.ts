@@ -242,21 +242,33 @@ export interface GetTransactionDetailForUserResponse {
 }
 
 /**
- * SrvInvoke请求参数结构体
+ * InvokeChainMakerDemoContract请求参数结构体
  */
-export interface SrvInvokeRequest {
+export interface InvokeChainMakerDemoContractRequest {
   /**
-   * 服务类型，iss或者dam
+   * 网络ID，可在区块链网络详情或列表中获取
    */
-  Service: string
+  ClusterId: string
   /**
-   * 服务接口，要调用的方法函数名
+   * 业务链ID，可在网络概览页获取
    */
-  Method: string
+  ChainId: string
   /**
-   * 用户自定义json字符串
+   * 合约名称，可在合约管理中获取
    */
-  Param: string
+  ContractName: string
+  /**
+   * 合约方法名，由合约代码定义，可以参考合约详情中的合约调用定义
+   */
+  FuncName: string
+  /**
+   * 合约方法入参，json格式字符串，key/value都是string类型的map，由合约代码定义，可以参考合约详情中的合约调用定义
+   */
+  FuncParam?: string
+  /**
+   * 是否异步执行，1为是，否则为0；如果异步执行，可使用返回值中的交易TxID查询执行结果
+   */
+  AsyncFlag?: number
 }
 
 /**
@@ -454,6 +466,32 @@ export interface GetTransactionDetailForUserRequest {
 }
 
 /**
+ * InviteExternalMemberJoinFabricChannel请求参数结构体
+ */
+export interface InviteExternalMemberJoinFabricChannelRequest {
+  /**
+   * <p>网络ID</p>
+   */
+  ClusterId: string
+  /**
+   * <p>通道ID</p>
+   */
+  ChannelId: number
+  /**
+   * <p>外部BaaS Id</p>
+   */
+  ExternalBaaSId: number
+  /**
+   * <p>外部成员AppId</p>
+   */
+  ExternalMemberAppId: string
+  /**
+   * <p>限制共识节点（Orderer）数量</p>
+   */
+  LimitOrdererCount: number
+}
+
+/**
  * GetBlockList返回参数结构体
  */
 export interface GetBlockListResponse {
@@ -548,33 +586,51 @@ export interface TransactionItem {
 }
 
 /**
- * InvokeChainMakerDemoContract请求参数结构体
+ * AllocateGrouptoMember请求参数结构体
  */
-export interface InvokeChainMakerDemoContractRequest {
+export interface AllocateGrouptoMemberRequest {
   /**
-   * 网络ID，可在区块链网络详情或列表中获取
+   * <p>模块名</p>
+   */
+  Module: string
+  /**
+   * <p>操作名</p>
+   */
+  Operation: string
+  /**
+   * <p>网络ID</p>
    */
   ClusterId: string
   /**
-   * 业务链ID，可在网络概览页获取
+   * <p>当前组织ID</p>
    */
-  ChainId: string
+  GroupId: number
   /**
-   * 合约名称，可在合约管理中获取
+   * <p>成员名称</p>
    */
-  ContractName: string
+  MemberName: string
   /**
-   * 合约方法名，由合约代码定义，可以参考合约详情中的合约调用定义
+   * <p>成员账号ID</p>
    */
-  FuncName: string
+  MemberUin: string
   /**
-   * 合约方法入参，json格式字符串，key/value都是string类型的map，由合约代码定义，可以参考合约详情中的合约调用定义
+   * <p>成员appid</p>
    */
-  FuncParam?: string
+  MemberAppid: string
   /**
-   * 是否异步执行，1为是，否则为0；如果异步执行，可使用返回值中的交易TxID查询执行结果
+   * <p>待分配组织ID</p>
    */
-  AsyncFlag?: number
+  AllocateGroupId: number
+}
+
+/**
+ * ExportCrossRegionLocalConfigFile请求参数结构体
+ */
+export interface ExportCrossRegionLocalConfigFileRequest {
+  /**
+   * <p>用户AppId列表</p>
+   */
+  AppIdList: Array<string>
 }
 
 /**
@@ -753,6 +809,24 @@ export interface QueryChainMakerDemoContractResponse {
    * 交易结果
    */
   Result?: ChainMakerContractResult
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * ExportCrossRegionLocalConfigFile返回参数结构体
+ */
+export interface ExportCrossRegionLocalConfigFileResponse {
+  /**
+   * <p>互联配置文件名称</p>
+   */
+  CrossRegionConfigFileName?: string
+  /**
+   * <p>互联配置文件内容</p>
+   */
+  CrossRegionConfigFile?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -968,6 +1042,60 @@ export interface QueryChainMakerDemoTransactionRequest {
 }
 
 /**
+ * SrvInvoke请求参数结构体
+ */
+export interface SrvInvokeRequest {
+  /**
+   * 服务类型，iss或者dam
+   */
+  Service: string
+  /**
+   * 服务接口，要调用的方法函数名
+   */
+  Method: string
+  /**
+   * 用户自定义json字符串
+   */
+  Param: string
+}
+
+/**
+ * InviteConsortiumMemberJoinFabricChannel请求参数结构体
+ */
+export interface InviteConsortiumMemberJoinFabricChannelRequest {
+  /**
+   * <p>网络ID</p>
+   */
+  ClusterId: string
+  /**
+   * <p>通道ID</p>
+   */
+  ChannelId: number
+  /**
+   * <p>联盟成员AppId</p>
+   */
+  ConsortiumMemberAppId: string
+  /**
+   * <p>限制共识节点（Orderer）数量</p>
+   */
+  LimitOrdererCount: number
+}
+
+/**
+ * InviteExternalMemberJoinFabricChannel返回参数结构体
+ */
+export interface InviteExternalMemberJoinFabricChannelResponse {
+  /**
+   * <p>事件ID</p>
+   */
+  EventId?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeFabricTransaction请求参数结构体
  */
 export interface DescribeFabricTransactionRequest {
@@ -1154,6 +1282,16 @@ export interface QueryFabricChaincodeRequest {
 }
 
 /**
+ * AllocateGrouptoMember返回参数结构体
+ */
+export interface AllocateGrouptoMemberResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * InvokeFabricChaincode请求参数结构体
  */
 export interface InvokeFabricChaincodeRequest {
@@ -1259,6 +1397,20 @@ export interface QueryChainMakerContractResponse {
    * 交易结果
    */
   Result?: ChainMakerContractResult
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * InviteConsortiumMemberJoinFabricChannel返回参数结构体
+ */
+export interface InviteConsortiumMemberJoinFabricChannelResponse {
+  /**
+   * <p>事件ID</p>
+   */
+  EventId?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */

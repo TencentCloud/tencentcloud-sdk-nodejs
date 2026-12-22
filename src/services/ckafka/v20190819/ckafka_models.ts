@@ -815,6 +815,28 @@ export interface BrokerTopicFlowData {
 }
 
 /**
+ * CreateSystemMaintenanceTime请求参数结构体
+ */
+export interface CreateSystemMaintenanceTimeRequest {
+  /**
+   * <p>ckafka集群实例Id</p>
+   */
+  InstanceId: string
+  /**
+   * <p>持续维护时长，1-24小时</p>
+   */
+  Duration: number
+  /**
+   * <p>维护时长，第一位表示周一，0表示不维护，1表示维护</p>
+   */
+  Week: Array<number | bigint>
+  /**
+   * <p>每天维护窗口打开时间</p>
+   */
+  StartTime: string
+}
+
+/**
  * 实例详情中的标签对象
  */
 export interface Tag {
@@ -9543,6 +9565,20 @@ export interface InquireCkafkaPriceResponse {
    * 返回结果
    */
   Result?: InquireCkafkaPriceResp
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * CreateSystemMaintenanceTime返回参数结构体
+ */
+export interface CreateSystemMaintenanceTimeResponse {
+  /**
+   * <p>返回结果集</p>
+   */
+  Result?: JgwOperateResponse
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */

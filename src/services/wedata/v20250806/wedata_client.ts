@@ -466,6 +466,7 @@ import {
   CreateTriggerWorkflowResult,
   DeleteFolderResult,
   ListWorkflowsRequest,
+  WorkflowRetryConfig,
   RevokePrivilegesResponse,
   CodeFileConfig,
   DeleteSQLScriptResponse,

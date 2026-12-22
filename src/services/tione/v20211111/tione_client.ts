@@ -21,7 +21,7 @@ import {
   DescribeEvaluationsMetricsResponse,
   CreateNotebookImageResponse,
   UpdateDataSourceRequest,
-  DescribeRolesResponse,
+  DescribeExportResponse,
   NotebookSetItem,
   DescribeBillingResourceGroupAttachedWorkspacesResponse,
   DescribeDataSourcesResponse,
@@ -60,7 +60,7 @@ import {
   CreateMountLimitResponse,
   ModifyNotebookRequest,
   DescribeModelServiceCallInfoRequest,
-  Tag,
+  ModifyServiceGroupWeightsResponse,
   DescribeSubjectiveEvaluationsRequest,
   DeleteEvaluationModelInfoRequest,
   DescribeBillingResourceGroupAttachedWorkspacesRequest,
@@ -73,6 +73,7 @@ import {
   CreatePresignedNotebookUrlResponse,
   DescribeEvaluationCustomSpecListResponse,
   ClsHighLightItem,
+  DescribeRolesResponse,
   CreateAggregatedMetricConfigResponse,
   DeleteExportResponse,
   DefaultInnerCallInfo,
@@ -92,15 +93,18 @@ import {
   SpecUnit,
   ClsAnonymousInfo,
   DescribeModelServiceGroupsRequest,
+  PreloadFileSource,
   ModelProgress,
   DescribeJudgeTemplateHintsResponse,
   CreateTrainingTaskResponse,
+  DescribeBillingResourceInstanceStatusStatisticRequest,
   ModifyWorkspaceMembersRequest,
   ComparisonModelTemplates,
   DeleteModelServiceRequest,
   ClsLogInfo,
   MetricScoreRange,
   DescribeJudgedDatumResponse,
+  ModifyBillingResourceGroupHotBackupRequest,
   DescribeWorkspaceQuotaUsageResponse,
   PipelineItem,
   Workspace,
@@ -109,10 +113,11 @@ import {
   EvaluationMountSpec,
   PerformanceEvaluationReuseCandidate,
   Instance,
+  ModifyBillingResourceGroupRequest,
   ObjevalEvent,
   SmartRouterResourceSpec,
   DeleteTrainingTaskResponse,
-  AuthToken,
+  DescribeCVMSemiPrecheckResponse,
   DescribeNotebooksResponse,
   EvaluationFrameworkEnv,
   DescribeObjectiveEvaluationReuseCandidatesResponse,
@@ -123,21 +128,23 @@ import {
   ScheduledAction,
   EvaluationModelDetailedStatus,
   CreateRoleResponse,
+  PodSSHInfo,
+  ModifyBillingResourceGroupEnableModelsRequest,
   DescribeBillingResourceInstanceRunningJobsRequest,
   ModifyModelServiceResponse,
   PodInfo,
   ProbeAction,
   DeleteModelServiceAuthTokenResponse,
-  PerformanceEvaluationConfig,
+  MountLimitInfo,
   JudgeModel,
   CreateDatasetRequest,
-  DescribeExportResponse,
   ModifySubjectiveEvaluationResponse,
+  CBSDisk,
   DescribeNotebookResponse,
   CreateAggregatedMetricConfigRequest,
   DescribeAggregatedMetricsFilesCredentialResponse,
   DescribeBaselineComparisonOverviewResponse,
-  HostPath,
+  DescribePresetImageListResponse,
   DescribeTrainingTaskPodUrlResponse,
   PublicAlgoVersion,
   SubjectiveMetric,
@@ -145,11 +152,12 @@ import {
   DescribeCrossAccountLogsResponse,
   RoleBriefInfo,
   DescribeEvaluationComparisonModelListRequest,
-  MountLimitInfo,
+  IsaacSimConfig,
   DatasetWithResults,
-  DescribePresetImageListResponse,
+  AuthorizationHTTPHeader,
   DescribeEvaluationJudgeAdjustmentResponseRequest,
   DeleteAggregatedMetricConfigRequest,
+  SmartRouterResourceConfig,
   LocalDisk,
   PerformanceTimeSeriesPoint,
   DescribeLogsResponse,
@@ -164,7 +172,7 @@ import {
   DescribeTrainingModelVersionsResponse,
   CreateEvaluationModelInfoRequest,
   PerformanceEvaluation,
-  ModifyEvaluationTemplateResponse,
+  CreateBillingPostpaidSWInstancesRequest,
   SubmitEvaluationScoreResponse,
   HDFSConfig,
   ClsLogsetInfo,
@@ -193,10 +201,12 @@ import {
   DescribeEvaluationsMetricsRequest,
   PerformanceStageMetrics,
   DescribeEvaluationComparisonResultsRequest,
+  CreateBillingResourceInstanceResponse,
   HyperParameter,
   EvaluationCustomSpec,
   ComparisonTaskSelection,
-  VolumeMount,
+  ModifyBillingResourceGroupContainerNetworkRequest,
+  DescribeBillingPermissionResourceGroupsRequest,
   DescribeMountInstanceResponse,
   DescribeRoleUsersRequest,
   EvalFilter,
@@ -211,30 +221,36 @@ import {
   DescribeEvaluationJudgeAdjustmentAsyncScoreRequest,
   CreateNotebookImageRequest,
   InferTemplate,
-  DescribeObjectiveEvaluationProgressResponse,
   DescribeUploadedAggregatedMetricsConfigRequest,
   ComparisonTaskGroup,
   ContainerStatus,
+  ModifyBillingResourceGroupSpaceEditEnabledResponse,
   ModifyEvaluationModelInfoResponse,
+  DeleteEvaluationTemplateRequest,
   DataPoint,
   CreateTrainingModelRequest,
   StartCmdInfo,
   Event,
-  PodSSHInfo,
+  CreateBillingInstanceSemiCheckTaskResponse,
+  DescribeBillingResourceInstanceStatusStatisticResponse,
   JudgedMetric,
   DescribeBillingResourceInstanceRunningJobsResponse,
+  ModifyBillingResourceGroupAttachedWorkspacesRequest,
   DescribeSubjectiveEvaluationResponse,
   DescribeObjectiveEvaluationProgressRequest,
   CreateNotebookRequest,
+  CreateBillingResourceInstanceHealthCheckTaskResponse,
   HorizontalPodAutoscaler,
   MetricIntro,
   DescribePerformanceEvaluationRequest,
   DescribeEvaluationJudgeAdjustmentAsyncResponseResponse,
   AuthTokenBase,
+  Tag,
   ComparisonTaskResult,
   DeleteTrainingModelResponse,
   EvaluationEventAttachment,
   DeleteEvaluationJudgeTemplateResponse,
+  ModifyEvaluationTemplateResponse,
   ModifySubjectiveEvaluationRequest,
   EvaluationStoppingCondition,
   PrivateLinkInfo,
@@ -248,7 +264,7 @@ import {
   ModelAccelerateVersion,
   LogReplayConfig,
   ImageInfo,
-  SmartRouterResourceConfig,
+  DescribeBillingPermissionResourceGroupsResponse,
   DescribeEvaluationJudgeAdjustmentResponseResponse,
   WeightsOfDataset,
   WeightEntry,
@@ -256,8 +272,10 @@ import {
   CreatePresignedNotebookUrlRequest,
   CreateEvaluationModelInfoResponse,
   DeleteEvaluationModelInfoResponse,
+  ModifyBillingResourceGroupPresetResourceRequest,
   MemberInfo,
   DescribeBuildInImagesResponse,
+  WorkspaceBriefInfo,
   DescribeDatasetsResponse,
   ImageUrl,
   ComparisonEvaluationSetOption,
@@ -268,8 +286,10 @@ import {
   DeleteEvaluationSetResponse,
   DescribeEventsResponse,
   EvaluationCountByDataset,
+  ModifyBillingResourceGroupQuotaRequest,
   DescribeAggregatedMetricsOutputFileRequest,
   StopPerformanceEvaluationResponse,
+  ModifyBillingResourceGroupAttachedWorkspacesResponse,
   DescribeCrossAccountLogHistogramRequest,
   DescribeBaselineComparisonDataRequest,
   LogParam,
@@ -286,6 +306,7 @@ import {
   ClsLogItem,
   CreateBaselineResponse,
   CreateModelServiceResponse,
+  CreateBillingPostpaidSWInstancesResponse,
   ServiceGroup,
   ComparisonCurrentTaskSelection,
   DescribeLatestComparisonEvaluationsResponse,
@@ -313,16 +334,20 @@ import {
   CreateModelServiceAuthTokenRequest,
   DatasetNameWithDatasetMetricsId,
   CreateExportResponse,
+  SSHConfig,
   CreateRoleRequest,
   GooseFSx,
   PostProcessDetail,
-  DescribePlatformImagesResponse,
+  AggregatePublicAlgoVersion,
   DescribeEvaluationTemplateListResponse,
+  InstanceStatusStatistic,
+  ModifyBillingResourceGroupResponse,
   DescribeSubAccountLinuxUserInfosResponse,
   DeleteDatasetRequest,
   DescribeUploadedDatasetMetricsFilesResponse,
   ComparisonMetricOption,
   DescribeEvaluationSetListResponse,
+  ResourceGroupJobInfo,
   EvaluationCOSCredential,
   ComparisonTemplateBrief,
   DeleteTrainingModelRequest,
@@ -330,25 +355,27 @@ import {
   DescribeTrainingTaskResponse,
   DescribeRoleResponse,
   ImageSecret,
+  DescribeCVMSemiPrecheckRequest,
   ResourceSpec,
   EnvVar,
   ThirdPartyAPIInfo,
+  ModifyBillingResourceGroupPresetResourceResponse,
   CreateModelServiceRequest,
   DescribeLogsRequest,
   DescribeModelAccelerateVersionsRequest,
   ClsColumn,
   EvaluationComparisonModelSummary,
   DescribeUploadedDatasetMetricsFilesRequest,
-  SSHConfig,
+  ModifyBillingResourceGroupHotBackupResponse,
   StartTrainingTaskRequest,
   DescribeAggregatedMetricConfigsRequest,
-  ModifyServiceGroupWeightsResponse,
+  DescribePerformanceEvaluationMetricsResponse,
+  CreateBillingResourceGroupResponse,
   StopObjectiveEvaluationResponse,
   AdjustmentInferenceResult,
   ModifySubevalTagsResponse,
   AggregatedMetric,
   DeleteEvaluationJudgeTemplateRequest,
-  AuthorizationHTTPHeader,
   DescribeEvaluationTemplateListRequest,
   Service,
   StopObjectiveEvaluationRequest,
@@ -362,8 +389,10 @@ import {
   DatasetProgress,
   DescribeAnnotatedTaskListRequest,
   DescribeTrainingTaskPodsRequest,
+  ModifyBillingResourceGroupScheduleStrategyResponse,
   DescribePerformanceEvaluationReuseCandidatesRequest,
   DescribeJudgedDatumScoringDetailResponse,
+  WorkerConfig,
   DescribePresetImageListRequest,
   EvalModel,
   PushTrainingMetricsRequest,
@@ -371,11 +400,12 @@ import {
   ModelMetricConclusionConfig,
   UpdateDataSourceResponse,
   EvaluationMetricConfig,
-  DeleteEvaluationTemplateRequest,
+  DescribeBillingResourceGroupRunningJobsRequest,
   ChatCompletionRequest,
   DescribeAccessRulesRequest,
   SimpleCFSConfig,
   DescribeWorkspacesResponse,
+  ModifyBillingResourceGroupEnableModelsResponse,
   TJCallInfo,
   DescribeEvaluationBuiltInDatasetsResponse,
   DescribeDatasetMetricsFilesCredentialResponse,
@@ -387,6 +417,7 @@ import {
   DescribeComparisonResultsResponse,
   StopPerformanceEvaluationRequest,
   Usage,
+  ReleaseBillingPostpaidSWInstancesResponse,
   ResourceConfigInfo,
   Spec,
   GooseFS,
@@ -398,6 +429,7 @@ import {
   Choice,
   ModifyRoleResponse,
   DescribeDatasetsRequest,
+  DescribeBillingResourceGroupRunningJobsResponse,
   StopModelAccelerateTaskResponse,
   DescribeModelServiceGroupsResponse,
   RDMAConfig,
@@ -416,10 +448,11 @@ import {
   DeleteEvaluationCustomSpecRequest,
   DeleteEvaluationTemplateResponse,
   SubAccountInfo,
+  DescribeAvailableSWInstancesResponse,
   ObjectiveEvaluationReuseCandidate,
   ModifyUserGrantRequest,
   SubevalCompResult,
-  CrossTenantENIInfo,
+  CreateEvaluationSetResponse,
   DescribeRoleRequest,
   DeleteModelServiceAuthTokenRequest,
   ModifyNotebookResponse,
@@ -432,6 +465,7 @@ import {
   CreateMountLimitRequest,
   EvaluationFile,
   DescribeDatasetMetricsFilesCredentialRequest,
+  TaskResourceInfo,
   PerformanceEvaluationMetricGroup,
   SidecarSpec,
   ResourceInfo,
@@ -446,6 +480,7 @@ import {
   UserRoleInfo,
   StopTrainingTaskResponse,
   ModelInfo,
+  VolumeMount,
   EvaluationTaskStatistics,
   DeleteExportRequest,
   DescribeEvaluationSummariesResponse,
@@ -454,7 +489,9 @@ import {
   DescribeModelServiceGroupResponse,
   CreateEvaluationJudgeTemplateRequest,
   DeleteMountLimitRequest,
+  SystemDiskConfig,
   CreateEvaluationSetRequest,
+  CreateBillingResourceInstanceRequest,
   DescribeCrossAccountLogsetsRequest,
   UpdateSubAccountLinuxUserInfoResponse,
   DeleteBaselineResponse,
@@ -474,6 +511,7 @@ import {
   WarmupDataset,
   JudgedMetricAndWeight,
   PublicAlgo,
+  ModifyBillingResourceGroupScheduleStrategyRequest,
   DataSourceInfo,
   DescribeBillingResourceGroupRequest,
   ChatCompletionResponse,
@@ -494,7 +532,9 @@ import {
   DescribeObjectiveEvaluationResponse,
   DescribeNotebookRequest,
   DescribeWorkspaceQuotasRequest,
+  ModifyBillingResourceGroupQuotaResponse,
   DeleteTrainingModelVersionRequest,
+  ModifyBillingResourceGroupSpaceEditEnabledRequest,
   DescribeBillingSpecsPriceResponse,
   CreateEvaluationTemplateRequest,
   DescribeTrainingModelVersionResponse,
@@ -516,7 +556,7 @@ import {
   DescribeTrainingModelVersionsRequest,
   DescribeEvaluationJudgeAdjustmentScoreRequest,
   CreateDatasetResponse,
-  CreateEvaluationSetResponse,
+  CrossTenantENIInfo,
   ResourceGroupInWorkspace,
   DescribeDataSourcesRequest,
   InferredResultsAsModel,
@@ -528,7 +568,7 @@ import {
   CodeRepoConfig,
   EvaluationSetReference,
   DescribeMountInstancesRequest,
-  DescribePerformanceEvaluationMetricsResponse,
+  DescribeObjectiveEvaluationProgressResponse,
   DescribeWorkspaceQuotasResponse,
   DeleteAggregatedMetricConfigResponse,
   DeletePerformanceEvaluationRequest,
@@ -544,10 +584,11 @@ import {
   DescribeMountInstanceRequest,
   ModifyTrainingTaskSchedulingPolicyRequest,
   StartNotebookRequest,
+  DescribeAvailableSWInstancesRequest,
   ModifyNotebookTagsRequest,
   DescribeObjectiveEvaluationMetricsRequest,
   ModelServiceAPIInfo,
-  AggregatePublicAlgoVersion,
+  DescribePlatformImagesResponse,
   SubevalCompMetric,
   DescribeMountInstancesResponse,
   ModifyModelServiceRequest,
@@ -564,6 +605,7 @@ import {
   CreateDataSourceResponse,
   LabelValue,
   ServiceEIPInfo,
+  PortElement,
   DescribePerformanceEvaluationResponse,
   EvaluationModelMetrics,
   DescribeWorkspaceMembersResponse,
@@ -579,6 +621,7 @@ import {
   StopSubjectiveEvaluationResponse,
   DescribeInferTemplatesResponse,
   DescribeUploadedDatasetMetricsConfigResponse,
+  AuthToken,
   TrainParam,
   DescribeInferTemplatesRequest,
   PipelineItemResult,
@@ -593,7 +636,9 @@ import {
   ModelPerfConfig,
   ReplayComparison,
   DescribeModelServiceRequest,
+  ModifyBillingResourceGroupContainerNetworkResponse,
   EnableTrainingTaskClsConfigResponse,
+  ReleaseBillingPostpaidSWInstancesRequest,
   ModifyRoleUserGrantRequest,
   Message,
   StatefulSetCondition,
@@ -607,6 +652,7 @@ import {
   ResourceReservationConfig,
   DescribeBillingSpecsResponse,
   DescribeEvaluationJudgeAdjustmentAsyncResponseRequest,
+  DescribeRolesRequest,
   SubmitEvaluationScoreRequest,
   DescribeEvaluationJudgeAdjustmentAsyncScoreResponse,
   CreateEvaluationCustomSpecRequest,
@@ -617,8 +663,9 @@ import {
   DescribeBaselineListRequest,
   ModifyUserGrantResponse,
   DeleteNotebookResponse,
-  CreateEvaluationDatasetMetricsRequest,
+  CreateBillingResourceInstanceHealthCheckTaskRequest,
   MetricData,
+  ContainerCidrConfig,
   DeviceMaterialInfo,
   CreateObjectiveEvaluationDraftResponse,
   EvalModelInfo,
@@ -627,11 +674,13 @@ import {
   DescribeEvaluationComparisonResultsResponse,
   ResourceGroupInfo,
   Attribute,
+  HostPath,
   DeleteDataSourceRequest,
   CreateTrainingModelResponse,
   LogIdentity,
   JudgedDetail,
   ScoringInput,
+  CreateBillingInstanceSemiCheckTaskRequest,
   IngressPrivateLinkInfo,
   SubjectiveEvaluationEvent,
   DescribeWorkspacesRequest,
@@ -653,6 +702,7 @@ import {
   StopNotebookRequest,
   EvaluationResource,
   DeleteEvaluationCustomSpecResponse,
+  CreateBillingResourceGroupRequest,
   DescribeEvaluationSetListRequest,
   UpdateSubAccountLinuxUserInfoRequest,
   ModifyObjectiveEvaluationNameResponse,
@@ -679,18 +729,20 @@ import {
   DeleteDataSourceResponse,
   ModelAccelerateTask,
   Pod,
-  DescribeRolesRequest,
+  CreateEvaluationDatasetMetricsRequest,
   DescribeSubjectiveEvaluationsResponse,
   DeleteMountLimitResponse,
   StorageExtraConf,
   DescribePlatformImagesRequest,
   SubjectiveEvaluation,
+  ContainerNetworkConfig,
   DescribeUploadedAggregatedMetricsConfigResponse,
   DescribeObjectiveEvaluationsRequest,
   CreateEvaluationTemplateResponse,
   AggregatedMetricConfig,
   DescribeDataSourceResponse,
   StopTrainingTaskRequest,
+  PerformanceEvaluationConfig,
 } from "./tione_models"
 
 /**
@@ -743,6 +795,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 对在线服务的回复进行打分
+   */
+  async SubmitEvaluationScore(
+    req: SubmitEvaluationScoreRequest,
+    cb?: (error: string, rep: SubmitEvaluationScoreResponse) => void
+  ): Promise<SubmitEvaluationScoreResponse> {
+    return this.request("SubmitEvaluationScore", req, cb)
+  }
+
+  /**
    * 查询单个服务组
    */
   async DescribeModelServiceGroup(
@@ -770,6 +832,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeWorkspaceMembersResponse) => void
   ): Promise<DescribeWorkspaceMembersResponse> {
     return this.request("DescribeWorkspaceMembers", req, cb)
+  }
+
+  /**
+   * 修改资源组关联的工作空间列表
+   */
+  async ModifyBillingResourceGroupAttachedWorkspaces(
+    req: ModifyBillingResourceGroupAttachedWorkspacesRequest,
+    cb?: (error: string, rep: ModifyBillingResourceGroupAttachedWorkspacesResponse) => void
+  ): Promise<ModifyBillingResourceGroupAttachedWorkspacesResponse> {
+    return this.request("ModifyBillingResourceGroupAttachedWorkspaces", req, cb)
   }
 
   /**
@@ -983,13 +1055,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 创建评测打分模板
+   * 按模型身份聚合评测模板任务，返回可参与任务报告对比的模型列表；筛选在服务端聚合与分页之前生效
    */
-  async CreateEvaluationJudgeTemplate(
-    req: CreateEvaluationJudgeTemplateRequest,
-    cb?: (error: string, rep: CreateEvaluationJudgeTemplateResponse) => void
-  ): Promise<CreateEvaluationJudgeTemplateResponse> {
-    return this.request("CreateEvaluationJudgeTemplate", req, cb)
+  async DescribeEvaluationComparisonModelList(
+    req: DescribeEvaluationComparisonModelListRequest,
+    cb?: (error: string, rep: DescribeEvaluationComparisonModelListResponse) => void
+  ): Promise<DescribeEvaluationComparisonModelListResponse> {
+    return this.request("DescribeEvaluationComparisonModelList", req, cb)
   }
 
   /**
@@ -1063,6 +1135,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 更新资源组预设资源
+   */
+  async ModifyBillingResourceGroupPresetResource(
+    req: ModifyBillingResourceGroupPresetResourceRequest,
+    cb?: (error: string, rep: ModifyBillingResourceGroupPresetResourceResponse) => void
+  ): Promise<ModifyBillingResourceGroupPresetResourceResponse> {
+    return this.request("ModifyBillingResourceGroupPresetResource", req, cb)
+  }
+
+  /**
    * 获取客观评测详情
    */
   async DescribeObjectiveEvaluation(
@@ -1093,13 +1175,23 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 按模型身份聚合评测模板任务，返回可参与任务报告对比的模型列表；筛选在服务端聚合与分页之前生效
+   * 修改资源组配额
    */
-  async DescribeEvaluationComparisonModelList(
-    req: DescribeEvaluationComparisonModelListRequest,
-    cb?: (error: string, rep: DescribeEvaluationComparisonModelListResponse) => void
-  ): Promise<DescribeEvaluationComparisonModelListResponse> {
-    return this.request("DescribeEvaluationComparisonModelList", req, cb)
+  async ModifyBillingResourceGroupQuota(
+    req: ModifyBillingResourceGroupQuotaRequest,
+    cb?: (error: string, rep: ModifyBillingResourceGroupQuotaResponse) => void
+  ): Promise<ModifyBillingResourceGroupQuotaResponse> {
+    return this.request("ModifyBillingResourceGroupQuota", req, cb)
+  }
+
+  /**
+   * 创建评测打分模板
+   */
+  async CreateEvaluationJudgeTemplate(
+    req: CreateEvaluationJudgeTemplateRequest,
+    cb?: (error: string, rep: CreateEvaluationJudgeTemplateResponse) => void
+  ): Promise<CreateEvaluationJudgeTemplateResponse> {
+    return this.request("CreateEvaluationJudgeTemplate", req, cb)
   }
 
   /**
@@ -1203,6 +1295,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 查询资源组运行中的任务
+   */
+  async DescribeBillingResourceGroupRunningJobs(
+    req: DescribeBillingResourceGroupRunningJobsRequest,
+    cb?: (error: string, rep: DescribeBillingResourceGroupRunningJobsResponse) => void
+  ): Promise<DescribeBillingResourceGroupRunningJobsResponse> {
+    return this.request("DescribeBillingResourceGroupRunningJobs", req, cb)
+  }
+
+  /**
    * 获取主观评测推理进度接口
    */
   async DescribeSubjectiveEvaluationProgress(
@@ -1243,13 +1345,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 删除挂载限制。注意：删除挂载限制后，该存储对应的所有数据源也会被删除
+   * 查询资源组节点状态统计
    */
-  async DeleteMountLimit(
-    req: DeleteMountLimitRequest,
-    cb?: (error: string, rep: DeleteMountLimitResponse) => void
-  ): Promise<DeleteMountLimitResponse> {
-    return this.request("DeleteMountLimit", req, cb)
+  async DescribeBillingResourceInstanceStatusStatistic(
+    req: DescribeBillingResourceInstanceStatusStatisticRequest,
+    cb?: (error: string, rep: DescribeBillingResourceInstanceStatusStatisticResponse) => void
+  ): Promise<DescribeBillingResourceInstanceStatusStatisticResponse> {
+    return this.request("DescribeBillingResourceInstanceStatusStatistic", req, cb)
   }
 
   /**
@@ -1260,6 +1362,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeWorkspaceResponse) => void
   ): Promise<DescribeWorkspaceResponse> {
     return this.request("DescribeWorkspace", req, cb)
+  }
+
+  /**
+   * 更新是否热备资源组
+   */
+  async ModifyBillingResourceGroupHotBackup(
+    req: ModifyBillingResourceGroupHotBackupRequest,
+    cb?: (error: string, rep: ModifyBillingResourceGroupHotBackupResponse) => void
+  ): Promise<ModifyBillingResourceGroupHotBackupResponse> {
+    return this.request("ModifyBillingResourceGroupHotBackup", req, cb)
   }
 
   /**
@@ -1303,6 +1415,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 更新资源组名称以及标签绑定
+   */
+  async ModifyBillingResourceGroup(
+    req: ModifyBillingResourceGroupRequest,
+    cb?: (error: string, rep: ModifyBillingResourceGroupResponse) => void
+  ): Promise<ModifyBillingResourceGroupResponse> {
+    return this.request("ModifyBillingResourceGroup", req, cb)
+  }
+
+  /**
    * 查询工作空间列表
    */
   async DescribeWorkspaces(
@@ -1320,6 +1442,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeMountInstanceResponse) => void
   ): Promise<DescribeMountInstanceResponse> {
     return this.request("DescribeMountInstance", req, cb)
+  }
+
+  /**
+   * 在纳管CVM节点前，检查CVM节点的配置是否符合纳管要求
+   */
+  async DescribeCVMSemiPrecheck(
+    req: DescribeCVMSemiPrecheckRequest,
+    cb?: (error: string, rep: DescribeCVMSemiPrecheckResponse) => void
+  ): Promise<DescribeCVMSemiPrecheckResponse> {
+    return this.request("DescribeCVMSemiPrecheck", req, cb)
   }
 
   /**
@@ -1536,23 +1668,43 @@ https://cloud.tencent.com/document/product/1278/85305
   }
 
   /**
-   * 编辑待评测模型服务配置；按供应商编辑与单独编辑模型互斥，Supplier 与 ModelInfo 必须且只能填写一个
+   * 创建资源组节点健康检测任务
    */
-  async ModifyEvaluationModelInfo(
-    req: ModifyEvaluationModelInfoRequest,
-    cb?: (error: string, rep: ModifyEvaluationModelInfoResponse) => void
-  ): Promise<ModifyEvaluationModelInfoResponse> {
-    return this.request("ModifyEvaluationModelInfo", req, cb)
+  async CreateBillingResourceInstanceHealthCheckTask(
+    req: CreateBillingResourceInstanceHealthCheckTaskRequest,
+    cb?: (error: string, rep: CreateBillingResourceInstanceHealthCheckTaskResponse) => void
+  ): Promise<CreateBillingResourceInstanceHealthCheckTaskResponse> {
+    return this.request("CreateBillingResourceInstanceHealthCheckTask", req, cb)
   }
 
   /**
-   * 对在线服务的回复进行打分
+   * 删除模型
    */
-  async SubmitEvaluationScore(
-    req: SubmitEvaluationScoreRequest,
-    cb?: (error: string, rep: SubmitEvaluationScoreResponse) => void
-  ): Promise<SubmitEvaluationScoreResponse> {
-    return this.request("SubmitEvaluationScore", req, cb)
+  async DeleteTrainingModel(
+    req: DeleteTrainingModelRequest,
+    cb?: (error: string, rep: DeleteTrainingModelResponse) => void
+  ): Promise<DeleteTrainingModelResponse> {
+    return this.request("DeleteTrainingModel", req, cb)
+  }
+
+  /**
+   * 释放按量计费的纳管节点
+   */
+  async ReleaseBillingPostpaidSWInstances(
+    req: ReleaseBillingPostpaidSWInstancesRequest,
+    cb?: (error: string, rep: ReleaseBillingPostpaidSWInstancesResponse) => void
+  ): Promise<ReleaseBillingPostpaidSWInstancesResponse> {
+    return this.request("ReleaseBillingPostpaidSWInstances", req, cb)
+  }
+
+  /**
+   * 更新第三方资源组独立容器网络配置
+   */
+  async ModifyBillingResourceGroupContainerNetwork(
+    req: ModifyBillingResourceGroupContainerNetworkRequest,
+    cb?: (error: string, rep: ModifyBillingResourceGroupContainerNetworkResponse) => void
+  ): Promise<ModifyBillingResourceGroupContainerNetworkResponse> {
+    return this.request("ModifyBillingResourceGroupContainerNetwork", req, cb)
   }
 
   /**
@@ -1563,6 +1715,16 @@ https://cloud.tencent.com/document/product/1278/85305
     cb?: (error: string, rep: DeleteEvaluationSetResponse) => void
   ): Promise<DeleteEvaluationSetResponse> {
     return this.request("DeleteEvaluationSet", req, cb)
+  }
+
+  /**
+   * 删除挂载限制。注意：删除挂载限制后，该存储对应的所有数据源也会被删除
+   */
+  async DeleteMountLimit(
+    req: DeleteMountLimitRequest,
+    cb?: (error: string, rep: DeleteMountLimitResponse) => void
+  ): Promise<DeleteMountLimitResponse> {
+    return this.request("DeleteMountLimit", req, cb)
   }
 
   /**
@@ -1596,6 +1758,16 @@ https://cloud.tencent.com/document/product/1278/85305
   }
 
   /**
+   * 获取有权限的资源组
+   */
+  async DescribeBillingPermissionResourceGroups(
+    req: DescribeBillingPermissionResourceGroupsRequest,
+    cb?: (error: string, rep: DescribeBillingPermissionResourceGroupsResponse) => void
+  ): Promise<DescribeBillingPermissionResourceGroupsResponse> {
+    return this.request("DescribeBillingPermissionResourceGroups", req, cb)
+  }
+
+  /**
    * 修改角色下用户的授权状态
    */
   async ModifyRoleUserGrant(
@@ -1606,13 +1778,13 @@ https://cloud.tencent.com/document/product/1278/85305
   }
 
   /**
-   * 停止模型加速任务
+   * 创建按量计费的资源组纳管节点
    */
-  async StopModelAccelerateTask(
-    req: StopModelAccelerateTaskRequest,
-    cb?: (error: string, rep: StopModelAccelerateTaskResponse) => void
-  ): Promise<StopModelAccelerateTaskResponse> {
-    return this.request("StopModelAccelerateTask", req, cb)
+  async CreateBillingPostpaidSWInstances(
+    req: CreateBillingPostpaidSWInstancesRequest,
+    cb?: (error: string, rep: CreateBillingPostpaidSWInstancesResponse) => void
+  ): Promise<CreateBillingPostpaidSWInstancesResponse> {
+    return this.request("CreateBillingPostpaidSWInstances", req, cb)
   }
 
   /**
@@ -1766,13 +1938,15 @@ https://cloud.tencent.com/document/product/1278/85305
   }
 
   /**
-   * 删除模型
-   */
-  async DeleteTrainingModel(
-    req: DeleteTrainingModelRequest,
-    cb?: (error: string, rep: DeleteTrainingModelResponse) => void
-  ): Promise<DeleteTrainingModelResponse> {
-    return this.request("DeleteTrainingModel", req, cb)
+     * 真实下单购买节点请至控制台！
+此接口仅用于校验子账号添加资源组节点资格(CAM鉴权)；
+支持场景(资源组添加节点);
+     */
+  async CreateBillingResourceInstance(
+    req: CreateBillingResourceInstanceRequest,
+    cb?: (error: string, rep: CreateBillingResourceInstanceResponse) => void
+  ): Promise<CreateBillingResourceInstanceResponse> {
+    return this.request("CreateBillingResourceInstance", req, cb)
   }
 
   /**
@@ -1843,6 +2017,16 @@ https://cloud.tencent.com/document/product/1278/85305
     cb?: (error: string, rep: DescribeScoringDetailResponse) => void
   ): Promise<DescribeScoringDetailResponse> {
     return this.request("DescribeScoringDetail", req, cb)
+  }
+
+  /**
+   * 编辑待评测模型服务配置；按供应商编辑与单独编辑模型互斥，Supplier 与 ModelInfo 必须且只能填写一个
+   */
+  async ModifyEvaluationModelInfo(
+    req: ModifyEvaluationModelInfoRequest,
+    cb?: (error: string, rep: ModifyEvaluationModelInfoResponse) => void
+  ): Promise<ModifyEvaluationModelInfoResponse> {
+    return this.request("ModifyEvaluationModelInfo", req, cb)
   }
 
   /**
@@ -2026,6 +2210,26 @@ https://cloud.tencent.com/document/product/1278/85305
   }
 
   /**
+   * 停止模型加速任务
+   */
+  async StopModelAccelerateTask(
+    req: StopModelAccelerateTaskRequest,
+    cb?: (error: string, rep: StopModelAccelerateTaskResponse) => void
+  ): Promise<StopModelAccelerateTaskResponse> {
+    return this.request("StopModelAccelerateTask", req, cb)
+  }
+
+  /**
+   * 获取可纳管实例
+   */
+  async DescribeAvailableSWInstances(
+    req: DescribeAvailableSWInstancesRequest,
+    cb?: (error: string, rep: DescribeAvailableSWInstancesResponse) => void
+  ): Promise<DescribeAvailableSWInstancesResponse> {
+    return this.request("DescribeAvailableSWInstances", req, cb)
+  }
+
+  /**
    * 按执行记录、模型下标和评测项指标范围查询对比取值；任一执行记录不存在、无权限或模型下标越界时整体失败，不返回部分结果
    */
   async DescribeEvaluationComparisonResults(
@@ -2166,6 +2370,16 @@ https://cloud.tencent.com/document/product/1278/85305
   }
 
   /**
+   * 创建纳管预检查任务
+   */
+  async CreateBillingInstanceSemiCheckTask(
+    req: CreateBillingInstanceSemiCheckTaskRequest,
+    cb?: (error: string, rep: CreateBillingInstanceSemiCheckTaskResponse) => void
+  ): Promise<CreateBillingInstanceSemiCheckTaskResponse> {
+    return this.request("CreateBillingInstanceSemiCheckTask", req, cb)
+  }
+
+  /**
    * 批量查询子账号Linux用户信息
    */
   async DescribeSubAccountLinuxUserInfos(
@@ -2203,6 +2417,16 @@ https://cloud.tencent.com/document/product/1278/85305
     cb?: (error: string, rep: CreateRoleResponse) => void
   ): Promise<CreateRoleResponse> {
     return this.request("CreateRole", req, cb)
+  }
+
+  /**
+   * 修改资源组空间内编辑开关
+   */
+  async ModifyBillingResourceGroupSpaceEditEnabled(
+    req: ModifyBillingResourceGroupSpaceEditEnabledRequest,
+    cb?: (error: string, rep: ModifyBillingResourceGroupSpaceEditEnabledResponse) => void
+  ): Promise<ModifyBillingResourceGroupSpaceEditEnabledResponse> {
+    return this.request("ModifyBillingResourceGroupSpaceEditEnabled", req, cb)
   }
 
   /**
@@ -2348,6 +2572,16 @@ https://cloud.tencent.com/document/product/1278/85305
   }
 
   /**
+   * 更新资源组资源出借范围、调度策略、回收策略
+   */
+  async ModifyBillingResourceGroupScheduleStrategy(
+    req: ModifyBillingResourceGroupScheduleStrategyRequest,
+    cb?: (error: string, rep: ModifyBillingResourceGroupScheduleStrategyResponse) => void
+  ): Promise<ModifyBillingResourceGroupScheduleStrategyResponse> {
+    return this.request("ModifyBillingResourceGroupScheduleStrategy", req, cb)
+  }
+
+  /**
    * 编辑评测模板
    */
   async ModifyEvaluationTemplate(
@@ -2395,6 +2629,16 @@ https://cloud.tencent.com/document/product/1278/85305
     cb?: (error: string, rep: CreateNotebookImageResponse) => void
   ): Promise<CreateNotebookImageResponse> {
     return this.request("CreateNotebookImage", req, cb)
+  }
+
+  /**
+   * 更新资源组可用模块
+   */
+  async ModifyBillingResourceGroupEnableModels(
+    req: ModifyBillingResourceGroupEnableModelsRequest,
+    cb?: (error: string, rep: ModifyBillingResourceGroupEnableModelsResponse) => void
+  ): Promise<ModifyBillingResourceGroupEnableModelsResponse> {
+    return this.request("ModifyBillingResourceGroupEnableModels", req, cb)
   }
 
   /**
@@ -2537,6 +2781,16 @@ https://cloud.tencent.com/document/product/1278/85305
     cb?: (error: string, rep: DescribeObjectiveEvaluationMetricsResponse) => void
   ): Promise<DescribeObjectiveEvaluationMetricsResponse> {
     return this.request("DescribeObjectiveEvaluationMetrics", req, cb)
+  }
+
+  /**
+   * 创建资源组
+   */
+  async CreateBillingResourceGroup(
+    req: CreateBillingResourceGroupRequest,
+    cb?: (error: string, rep: CreateBillingResourceGroupResponse) => void
+  ): Promise<CreateBillingResourceGroupResponse> {
+    return this.request("CreateBillingResourceGroup", req, cb)
   }
 
   /**

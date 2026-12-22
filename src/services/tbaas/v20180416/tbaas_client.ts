@@ -25,7 +25,7 @@ import {
   ApplyChainMakerBatchUserCertResponse,
   ApplyUserCertRequest,
   GetTransactionDetailForUserResponse,
-  SrvInvokeRequest,
+  InvokeChainMakerDemoContractRequest,
   ApplyUserCertResponse,
   GetInvokeTxRequest,
   InvokeFabricChaincodeResponse,
@@ -34,10 +34,12 @@ import {
   InvokeResponse,
   QueryFabricChaincodeResponse,
   GetTransactionDetailForUserRequest,
+  InviteExternalMemberJoinFabricChannelRequest,
   GetBlockListResponse,
   GetBlockTransactionListForUserRequest,
   TransactionItem,
-  InvokeChainMakerDemoContractRequest,
+  AllocateGrouptoMemberRequest,
+  ExportCrossRegionLocalConfigFileRequest,
   InvokeChainMakerContractResponse,
   SrvInvokeResponse,
   GetLatestTransactionListResponse,
@@ -45,6 +47,7 @@ import {
   DownloadUserCertRequest,
   GetClusterSummaryResponse,
   QueryChainMakerDemoContractResponse,
+  ExportCrossRegionLocalConfigFileResponse,
   PeerSet,
   ChainMakerTransactionResult,
   GetLatestTransactionListRequest,
@@ -53,6 +56,9 @@ import {
   QueryChainMakerDemoTransactionResponse,
   ApplyChainMakerBatchUserCertRequest,
   QueryChainMakerDemoTransactionRequest,
+  SrvInvokeRequest,
+  InviteConsortiumMemberJoinFabricChannelRequest,
+  InviteExternalMemberJoinFabricChannelResponse,
   DescribeFabricTransactionRequest,
   ChainMakerContractResult,
   GetClusterSummaryRequest,
@@ -60,10 +66,12 @@ import {
   DescribeFabricBlockRequest,
   GetBlockListRequest,
   QueryFabricChaincodeRequest,
+  AllocateGrouptoMemberResponse,
   InvokeFabricChaincodeRequest,
   InvokeRequest,
   GetInvokeTxResponse,
   QueryChainMakerContractResponse,
+  InviteConsortiumMemberJoinFabricChannelResponse,
   InvokeChainMakerContractRequest,
   QueryChainMakerContractRequest,
   QueryChainMakerTransactionRequest,
@@ -116,6 +124,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 导出跨域互联本地配置文件
+   */
+  async ExportCrossRegionLocalConfigFile(
+    req: ExportCrossRegionLocalConfigFileRequest,
+    cb?: (error: string, rep: ExportCrossRegionLocalConfigFileResponse) => void
+  ): Promise<ExportCrossRegionLocalConfigFileResponse> {
+    return this.request("ExportCrossRegionLocalConfigFile", req, cb)
+  }
+
+  /**
    * 调用长安链合约查询
    */
   async QueryChainMakerContract(
@@ -133,6 +151,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: QueryChainMakerDemoBlockTransactionResponse) => void
   ): Promise<QueryChainMakerDemoBlockTransactionResponse> {
     return this.request("QueryChainMakerDemoBlockTransaction", req, cb)
+  }
+
+  /**
+   * trustsql服务统一接口
+   */
+  async SrvInvoke(
+    req: SrvInvokeRequest,
+    cb?: (error: string, rep: SrvInvokeResponse) => void
+  ): Promise<SrvInvokeResponse> {
+    return this.request("SrvInvoke", req, cb)
   }
 
   /**
@@ -163,6 +191,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: GetClusterSummaryResponse) => void
   ): Promise<GetClusterSummaryResponse> {
     return this.request("GetClusterSummary", req, cb)
+  }
+
+  /**
+   * 为联盟成员分配组织
+   */
+  async AllocateGrouptoMember(
+    req: AllocateGrouptoMemberRequest,
+    cb?: (error: string, rep: AllocateGrouptoMemberResponse) => void
+  ): Promise<AllocateGrouptoMemberResponse> {
+    return this.request("AllocateGrouptoMember", req, cb)
   }
 
   /**
@@ -256,13 +294,23 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * trustsql服务统一接口
+   * 邀请外部成员加入Fabric通道
    */
-  async SrvInvoke(
-    req: SrvInvokeRequest,
-    cb?: (error: string, rep: SrvInvokeResponse) => void
-  ): Promise<SrvInvokeResponse> {
-    return this.request("SrvInvoke", req, cb)
+  async InviteExternalMemberJoinFabricChannel(
+    req: InviteExternalMemberJoinFabricChannelRequest,
+    cb?: (error: string, rep: InviteExternalMemberJoinFabricChannelResponse) => void
+  ): Promise<InviteExternalMemberJoinFabricChannelResponse> {
+    return this.request("InviteExternalMemberJoinFabricChannel", req, cb)
+  }
+
+  /**
+   * 邀请联盟成员加入Fabric通道
+   */
+  async InviteConsortiumMemberJoinFabricChannel(
+    req: InviteConsortiumMemberJoinFabricChannelRequest,
+    cb?: (error: string, rep: InviteConsortiumMemberJoinFabricChannelResponse) => void
+  ): Promise<InviteConsortiumMemberJoinFabricChannelResponse> {
+    return this.request("InviteConsortiumMemberJoinFabricChannel", req, cb)
   }
 
   /**

@@ -218,9 +218,9 @@ it("cngw.v20230418.DescribeAIGWLLMModelBillingCatalogs", async function () {
     }
 })
 
-it("cngw.v20230418.DeleteCloudNativeAPIGatewayLLMModelService", async function () {
+it("cngw.v20230418.ModifyCloudNativeAPIGatewayAIQuota", async function () {
     try {
-       const data = await client.DeleteCloudNativeAPIGatewayLLMModelService({})
+       const data = await client.ModifyCloudNativeAPIGatewayAIQuota({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -338,6 +338,16 @@ it("cngw.v20230418.DescribeCloudNativeAPIGatewayLLMCache", async function () {
     }
 })
 
+it("cngw.v20230418.DeleteAIGWLLMCustomModel", async function () {
+    try {
+       const data = await client.DeleteAIGWLLMCustomModel({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cngw.v20230418.DescribeCloudNativeAPIGatewayLLMModelAPIs", async function () {
     try {
        const data = await client.DescribeCloudNativeAPIGatewayLLMModelAPIs({})
@@ -351,6 +361,16 @@ it("cngw.v20230418.DescribeCloudNativeAPIGatewayLLMModelAPIs", async function ()
 it("cngw.v20230418.DescribeCloudNativeAPIGatewayMCPRouteList", async function () {
     try {
        const data = await client.DescribeCloudNativeAPIGatewayMCPRouteList({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cngw.v20230418.CreateAIGWLLMAutoRouteRecommendation", async function () {
+    try {
+       const data = await client.CreateAIGWLLMAutoRouteRecommendation({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -738,9 +758,9 @@ it("cngw.v20230418.DeleteCloudNativeAPIGatewayAIQuota", async function () {
     }
 })
 
-it("cngw.v20230418.ModifyCloudNativeAPIGatewayAIQuota", async function () {
+it("cngw.v20230418.DeleteCloudNativeAPIGatewayLLMModelService", async function () {
     try {
-       const data = await client.ModifyCloudNativeAPIGatewayAIQuota({})
+       const data = await client.DeleteCloudNativeAPIGatewayLLMModelService({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

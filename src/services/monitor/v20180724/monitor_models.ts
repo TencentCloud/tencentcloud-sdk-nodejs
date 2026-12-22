@@ -6008,6 +6008,11 @@ export interface StaffInfo {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   StaffIDs?: Array<string>
+  /**
+   * 班次持续天数，仅 RotationType 为 custom 时生效，取值 1-365
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ShiftDays?: number
 }
 
 /**

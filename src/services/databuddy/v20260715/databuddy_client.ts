@@ -513,6 +513,7 @@ import {
   CreateWorkspaceRoleRequest,
   FieldInfo,
   DeleteVolumeRsp,
+  ScheduledTaskPromptBlock,
   FileOutputConf,
   TagValueQueryItem,
   DeleteQueryRequest,

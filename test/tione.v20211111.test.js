@@ -58,6 +58,16 @@ it("tione.v20211111.DescribeBillingSpecs", async function () {
     }
 })
 
+it("tione.v20211111.SubmitEvaluationScore", async function () {
+    try {
+       const data = await client.SubmitEvaluationScore({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tione.v20211111.DescribeModelServiceGroup", async function () {
     try {
        const data = await client.DescribeModelServiceGroup({})
@@ -81,6 +91,16 @@ it("tione.v20211111.DescribeExport", async function () {
 it("tione.v20211111.DescribeWorkspaceMembers", async function () {
     try {
        const data = await client.DescribeWorkspaceMembers({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tione.v20211111.ModifyBillingResourceGroupAttachedWorkspaces", async function () {
+    try {
+       const data = await client.ModifyBillingResourceGroupAttachedWorkspaces({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -298,9 +318,9 @@ it("tione.v20211111.DescribeTrainingTaskPodUrl", async function () {
     }
 })
 
-it("tione.v20211111.CreateEvaluationJudgeTemplate", async function () {
+it("tione.v20211111.DescribeEvaluationComparisonModelList", async function () {
     try {
-       const data = await client.CreateEvaluationJudgeTemplate({})
+       const data = await client.DescribeEvaluationComparisonModelList({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -378,6 +398,16 @@ it("tione.v20211111.DescribeAggregatedMetricsOutputFile", async function () {
     }
 })
 
+it("tione.v20211111.ModifyBillingResourceGroupPresetResource", async function () {
+    try {
+       const data = await client.ModifyBillingResourceGroupPresetResource({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tione.v20211111.DescribeObjectiveEvaluation", async function () {
     try {
        const data = await client.DescribeObjectiveEvaluation({})
@@ -408,9 +438,19 @@ it("tione.v20211111.ModifySubjectiveEvaluationName", async function () {
     }
 })
 
-it("tione.v20211111.DescribeEvaluationComparisonModelList", async function () {
+it("tione.v20211111.ModifyBillingResourceGroupQuota", async function () {
     try {
-       const data = await client.DescribeEvaluationComparisonModelList({})
+       const data = await client.ModifyBillingResourceGroupQuota({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tione.v20211111.CreateEvaluationJudgeTemplate", async function () {
+    try {
+       const data = await client.CreateEvaluationJudgeTemplate({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -518,6 +558,16 @@ it("tione.v20211111.DescribeEvaluationJudgeTemplateContent", async function () {
     }
 })
 
+it("tione.v20211111.DescribeBillingResourceGroupRunningJobs", async function () {
+    try {
+       const data = await client.DescribeBillingResourceGroupRunningJobs({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tione.v20211111.DescribeSubjectiveEvaluationProgress", async function () {
     try {
        const data = await client.DescribeSubjectiveEvaluationProgress({})
@@ -558,9 +608,9 @@ it("tione.v20211111.DeleteEvaluationModelInfo", async function () {
     }
 })
 
-it("tione.v20211111.DeleteMountLimit", async function () {
+it("tione.v20211111.DescribeBillingResourceInstanceStatusStatistic", async function () {
     try {
-       const data = await client.DeleteMountLimit({})
+       const data = await client.DescribeBillingResourceInstanceStatusStatistic({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -571,6 +621,16 @@ it("tione.v20211111.DeleteMountLimit", async function () {
 it("tione.v20211111.DescribeWorkspace", async function () {
     try {
        const data = await client.DescribeWorkspace({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tione.v20211111.ModifyBillingResourceGroupHotBackup", async function () {
+    try {
+       const data = await client.ModifyBillingResourceGroupHotBackup({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -618,6 +678,16 @@ it("tione.v20211111.CreateObjectiveEvaluationDraft", async function () {
     }
 })
 
+it("tione.v20211111.ModifyBillingResourceGroup", async function () {
+    try {
+       const data = await client.ModifyBillingResourceGroup({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tione.v20211111.DescribeWorkspaces", async function () {
     try {
        const data = await client.DescribeWorkspaces({})
@@ -631,6 +701,16 @@ it("tione.v20211111.DescribeWorkspaces", async function () {
 it("tione.v20211111.DescribeMountInstance", async function () {
     try {
        const data = await client.DescribeMountInstance({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tione.v20211111.DescribeCVMSemiPrecheck", async function () {
+    try {
+       const data = await client.DescribeCVMSemiPrecheck({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -848,9 +928,9 @@ it("tione.v20211111.CreateBaseline", async function () {
     }
 })
 
-it("tione.v20211111.ModifyEvaluationModelInfo", async function () {
+it("tione.v20211111.CreateBillingResourceInstanceHealthCheckTask", async function () {
     try {
-       const data = await client.ModifyEvaluationModelInfo({})
+       const data = await client.CreateBillingResourceInstanceHealthCheckTask({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -858,9 +938,29 @@ it("tione.v20211111.ModifyEvaluationModelInfo", async function () {
     }
 })
 
-it("tione.v20211111.SubmitEvaluationScore", async function () {
+it("tione.v20211111.DeleteTrainingModel", async function () {
     try {
-       const data = await client.SubmitEvaluationScore({})
+       const data = await client.DeleteTrainingModel({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tione.v20211111.ReleaseBillingPostpaidSWInstances", async function () {
+    try {
+       const data = await client.ReleaseBillingPostpaidSWInstances({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tione.v20211111.ModifyBillingResourceGroupContainerNetwork", async function () {
+    try {
+       const data = await client.ModifyBillingResourceGroupContainerNetwork({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -871,6 +971,16 @@ it("tione.v20211111.SubmitEvaluationScore", async function () {
 it("tione.v20211111.DeleteEvaluationSet", async function () {
     try {
        const data = await client.DeleteEvaluationSet({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tione.v20211111.DeleteMountLimit", async function () {
+    try {
+       const data = await client.DeleteMountLimit({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -908,6 +1018,16 @@ it("tione.v20211111.ModifyPerformanceEvaluationConclusionConfig", async function
     }
 })
 
+it("tione.v20211111.DescribeBillingPermissionResourceGroups", async function () {
+    try {
+       const data = await client.DescribeBillingPermissionResourceGroups({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tione.v20211111.ModifyRoleUserGrant", async function () {
     try {
        const data = await client.ModifyRoleUserGrant({})
@@ -918,9 +1038,9 @@ it("tione.v20211111.ModifyRoleUserGrant", async function () {
     }
 })
 
-it("tione.v20211111.StopModelAccelerateTask", async function () {
+it("tione.v20211111.CreateBillingPostpaidSWInstances", async function () {
     try {
-       const data = await client.StopModelAccelerateTask({})
+       const data = await client.CreateBillingPostpaidSWInstances({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1078,9 +1198,9 @@ it("tione.v20211111.DescribeEvaluationComparisonContext", async function () {
     }
 })
 
-it("tione.v20211111.DeleteTrainingModel", async function () {
+it("tione.v20211111.CreateBillingResourceInstance", async function () {
     try {
-       const data = await client.DeleteTrainingModel({})
+       const data = await client.CreateBillingResourceInstance({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1151,6 +1271,16 @@ it("tione.v20211111.DescribeUploadedAggregatedMetricsConfig", async function () 
 it("tione.v20211111.DescribeScoringDetail", async function () {
     try {
        const data = await client.DescribeScoringDetail({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tione.v20211111.ModifyEvaluationModelInfo", async function () {
+    try {
+       const data = await client.ModifyEvaluationModelInfo({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1338,6 +1468,26 @@ it("tione.v20211111.DescribeTrainingTask", async function () {
     }
 })
 
+it("tione.v20211111.StopModelAccelerateTask", async function () {
+    try {
+       const data = await client.StopModelAccelerateTask({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tione.v20211111.DescribeAvailableSWInstances", async function () {
+    try {
+       const data = await client.DescribeAvailableSWInstances({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tione.v20211111.DescribeEvaluationComparisonResults", async function () {
     try {
        const data = await client.DescribeEvaluationComparisonResults({})
@@ -1478,6 +1628,16 @@ it("tione.v20211111.ModifyModelServiceAuthToken", async function () {
     }
 })
 
+it("tione.v20211111.CreateBillingInstanceSemiCheckTask", async function () {
+    try {
+       const data = await client.CreateBillingInstanceSemiCheckTask({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tione.v20211111.DescribeSubAccountLinuxUserInfos", async function () {
     try {
        const data = await client.DescribeSubAccountLinuxUserInfos({})
@@ -1511,6 +1671,16 @@ it("tione.v20211111.DescribeMountLimits", async function () {
 it("tione.v20211111.CreateRole", async function () {
     try {
        const data = await client.CreateRole({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tione.v20211111.ModifyBillingResourceGroupSpaceEditEnabled", async function () {
+    try {
+       const data = await client.ModifyBillingResourceGroupSpaceEditEnabled({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1658,6 +1828,16 @@ it("tione.v20211111.StopSubjectiveEvaluation", async function () {
     }
 })
 
+it("tione.v20211111.ModifyBillingResourceGroupScheduleStrategy", async function () {
+    try {
+       const data = await client.ModifyBillingResourceGroupScheduleStrategy({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tione.v20211111.ModifyEvaluationTemplate", async function () {
     try {
        const data = await client.ModifyEvaluationTemplate({})
@@ -1701,6 +1881,16 @@ it("tione.v20211111.DescribeModelServiceHotUpdated", async function () {
 it("tione.v20211111.CreateNotebookImage", async function () {
     try {
        const data = await client.CreateNotebookImage({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tione.v20211111.ModifyBillingResourceGroupEnableModels", async function () {
+    try {
+       const data = await client.ModifyBillingResourceGroupEnableModels({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1811,6 +2001,16 @@ it("tione.v20211111.DescribeObjectiveEvaluationProgress", async function () {
 it("tione.v20211111.DescribeObjectiveEvaluationMetrics", async function () {
     try {
        const data = await client.DescribeObjectiveEvaluationMetrics({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tione.v20211111.CreateBillingResourceGroup", async function () {
+    try {
+       const data = await client.CreateBillingResourceGroup({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

@@ -288,6 +288,16 @@ it("ess.v20201111.DescribeIntegrationRoles", async function () {
     }
 })
 
+it("ess.v20201111.VerifyDigitFile", async function () {
+    try {
+       const data = await client.VerifyDigitFile({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("ess.v20201111.DescribeFileConvertTask", async function () {
     try {
        const data = await client.DescribeFileConvertTask({})
@@ -511,16 +521,6 @@ it("ess.v20201111.ModifyExtendedService", async function () {
 it("ess.v20201111.DescribeContractReviewTask", async function () {
     try {
        const data = await client.DescribeContractReviewTask({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("ess.v20201111.RenewAutoSignLicense", async function () {
-    try {
-       const data = await client.RenewAutoSignLicense({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1038,9 +1038,9 @@ it("ess.v20201111.CreateArchiveFlowTask", async function () {
     }
 })
 
-it("ess.v20201111.VerifyDigitFile", async function () {
+it("ess.v20201111.ModifyOrganizationBusinessInfo", async function () {
     try {
-       const data = await client.VerifyDigitFile({})
+       const data = await client.ModifyOrganizationBusinessInfo({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

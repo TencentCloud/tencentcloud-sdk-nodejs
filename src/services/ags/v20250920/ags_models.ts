@@ -82,6 +82,20 @@ export interface AffinityConfiguration {
 }
 
 /**
+ * 镜像仓库配置
+ */
+export interface ImageRegistryConfig {
+  /**
+   * <p>registry 凭证资源 ID，作为唯一 credential 字段</p>
+   */
+  CredentialId?: string
+  /**
+   * <p>registry 只能通过用户 VPC 访问时传入</p>
+   */
+  NetworkConfig?: ImageRegistryNetworkConfig
+}
+
+/**
  * ApproveRegistryRecord请求参数结构体
  */
 export interface ApproveRegistryRecordRequest {
@@ -3555,6 +3569,24 @@ export interface SessionState {
 }
 
 /**
+ * 镜像仓库网络配置
+ */
+export interface ImageRegistryNetworkConfig {
+  /**
+   * <p>镜像仓库所在vpc，ImageRegistryNetworkConfig 非空时必填</p>
+   */
+  VpcId?: string
+  /**
+   * <p>镜像仓库所在subnet，ImageRegistryNetworkConfig 非空时必填</p>
+   */
+  SubnetId?: string
+  /**
+   * <p>可以访问镜像仓库的安全组，ImageRegistryNetworkConfig 非空时必填</p>
+   */
+  SecurityGroupId?: string
+}
+
+/**
  * AgentCbs 配置
  */
 export interface AgentCbsSource {
@@ -5490,6 +5522,10 @@ export interface CreatePreCacheImageTaskRequest {
    * <p>镜像仓库类型：<code>enterprise</code>、<code>personal</code>、<code>custom</code></p><p>枚举值：</p><ul><li>enterprise： tcr 企业容器镜像服务</li><li>personal： ccr 个人容器镜像服务</li></ul>
    */
   ImageRegistryType: string
+  /**
+   * <p>镜像仓库配置</p>
+   */
+  ImageRegistryConfig?: ImageRegistryConfig
   /**
    * <p>镜像预热类型</p><p>枚举值：</p><ul><li>image： 镜像预热</li><li>image_volume： 镜像卷预热</li></ul><p>默认值：image</p>
    */

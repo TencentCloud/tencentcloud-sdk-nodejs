@@ -48,6 +48,16 @@ it("tbaas.v20180416.QueryChainMakerDemoTransaction", async function () {
     }
 })
 
+it("tbaas.v20180416.ExportCrossRegionLocalConfigFile", async function () {
+    try {
+       const data = await client.ExportCrossRegionLocalConfigFile({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tbaas.v20180416.QueryChainMakerContract", async function () {
     try {
        const data = await client.QueryChainMakerContract({})
@@ -61,6 +71,16 @@ it("tbaas.v20180416.QueryChainMakerContract", async function () {
 it("tbaas.v20180416.QueryChainMakerDemoBlockTransaction", async function () {
     try {
        const data = await client.QueryChainMakerDemoBlockTransaction({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tbaas.v20180416.SrvInvoke", async function () {
+    try {
+       const data = await client.SrvInvoke({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -91,6 +111,16 @@ it("tbaas.v20180416.Invoke", async function () {
 it("tbaas.v20180416.GetClusterSummary", async function () {
     try {
        const data = await client.GetClusterSummary({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tbaas.v20180416.AllocateGrouptoMember", async function () {
+    try {
+       const data = await client.AllocateGrouptoMember({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -188,9 +218,19 @@ it("tbaas.v20180416.QueryFabricChaincode", async function () {
     }
 })
 
-it("tbaas.v20180416.SrvInvoke", async function () {
+it("tbaas.v20180416.InviteExternalMemberJoinFabricChannel", async function () {
     try {
-       const data = await client.SrvInvoke({})
+       const data = await client.InviteExternalMemberJoinFabricChannel({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tbaas.v20180416.InviteConsortiumMemberJoinFabricChannel", async function () {
+    try {
+       const data = await client.InviteConsortiumMemberJoinFabricChannel({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

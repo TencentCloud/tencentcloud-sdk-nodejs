@@ -346,7 +346,7 @@ export interface AssetsInfo {
    */
   Available: string
   /**
-   * <p>cdbOn</p>
+   * <p>是否开启 CDB 资产接入，1-开启，0-关闭</p>
    */
   CdbOn: number
   /**
@@ -397,6 +397,10 @@ export interface AssetsInfo {
    * <p>资产 DSGC 绑定信息</p>
    */
   DsgcBindingInfo: DsgcBindingInfo
+  /**
+   * <p>云原生审计开通失败/超时原因（cdb_on=0 且本字段非空表示上次开通失败/超时）</p>
+   */
+  CdbOnMsg?: string
   /**
    * <p>绑定的规则Ids</p>
    */

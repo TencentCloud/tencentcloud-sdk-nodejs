@@ -538,6 +538,16 @@ it("ckafka.v20190819.RestartDatahubTask", async function () {
     }
 })
 
+it("ckafka.v20190819.CreateSystemMaintenanceTime", async function () {
+    try {
+       const data = await client.CreateSystemMaintenanceTime({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("ckafka.v20190819.DescribeRoute", async function () {
     try {
        const data = await client.DescribeRoute({})

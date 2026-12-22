@@ -28,10 +28,11 @@ import {
   ModifyEtcdSnapshotPolicyRequest,
   TaskStepInfo,
   ModifyEtcdConfigurationResponse,
-  DescribeEtcdSnapshotsRequest,
+  DescribeEtcdCredentialsResponse,
   CreateEtcdSnapshotPolicyResponse,
   DescribeEtcdSnapshotPoliciesResponse,
   DescribeEtcdAvailableVersionsRequest,
+  EnableEtcdInstanceDeletionProtectionResponse,
   DescribeEtcdInstancesRequest,
   PrometheusCreationParam,
   DescribeRPCMethodListResponse,
@@ -53,7 +54,7 @@ import {
   DescribeEtcdCreatingProgressRequest,
   DescribeEtcdTasksRequest,
   Tag,
-  EnableEtcdInstanceDeletionProtectionResponse,
+  DeleteEtcdInstanceRequest,
   DescribeEtcdTasksResponse,
   ModifyEtcdSnapshotPolicyResponse,
   RPCMethod,
@@ -72,8 +73,9 @@ import {
   DescribeEtcdQuotaRequest,
   CreateEtcdInstanceRequest,
   DescribeEtcdSnapshotsResponse,
-  DescribeEtcdCredentialsResponse,
+  DescribeEtcdSnapshotsRequest,
   ModifyEtcdAttributeRequest,
+  DeleteEtcdInstanceResponse,
   CreateEtcdSnapshotRequest,
   EtcdTaskInfo,
   DescribeEtcdQuotaResponse,
@@ -157,6 +159,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeEtcdCredentialsResponse) => void
   ): Promise<DescribeEtcdCredentialsResponse> {
     return this.request("DescribeEtcdCredentials", req, cb)
+  }
+
+  /**
+   * 删除etcd实例
+   */
+  async DeleteEtcdInstance(
+    req: DeleteEtcdInstanceRequest,
+    cb?: (error: string, rep: DeleteEtcdInstanceResponse) => void
+  ): Promise<DeleteEtcdInstanceResponse> {
+    return this.request("DeleteEtcdInstance", req, cb)
   }
 
   /**

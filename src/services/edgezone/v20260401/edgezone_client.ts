@@ -20,6 +20,7 @@ import { ClientConfig } from "../../../common/interface"
 import {
   TerminateInstancesRequest,
   DescribeInstanceTypesResponse,
+  BgpNeighborAddress,
   DescribePrivateNetworkInstancesRequest,
   DescribePublicNetworkInstancesResponse,
   DeletePublicNetworkInstanceRequest,

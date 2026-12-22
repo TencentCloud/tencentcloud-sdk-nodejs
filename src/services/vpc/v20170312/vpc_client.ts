@@ -833,6 +833,7 @@ import {
   ModifyAddressTemplateGroupAttributeRequest,
   ModifyVpcPeeringConnectionResponse,
   ModifyServiceTemplateGroupAttributeRequest,
+  DeleteSecurityGroupsRequest,
   ReturnNormalAddressesResponse,
   DeleteVpcEndPointRequest,
   InquiryPriceAllocateAddressesRequest,
@@ -1028,6 +1029,7 @@ import {
   ModifyPrivateIpAddressesAttributeRequest,
   ResetNatGatewayConnectionResponse,
   DisassociateDirectConnectGatewayNatGatewayRequest,
+  DeleteSecurityGroupsResponse,
   UpdateTrafficMirrorAllFilterResponse,
   AssociateNetworkInterfaceSecurityGroupsRequest,
   DeleteVpnGatewayRoutesResponse,
@@ -4918,6 +4920,16 @@ LimitTypes取值范围：
     cb?: (error: string, rep: EnableVpcEndPointConnectResponse) => void
   ): Promise<EnableVpcEndPointConnectResponse> {
     return this.request("EnableVpcEndPointConnect", req, cb)
+  }
+
+  /**
+   * 批量删除安全组
+   */
+  async DeleteSecurityGroups(
+    req: DeleteSecurityGroupsRequest,
+    cb?: (error: string, rep: DeleteSecurityGroupsResponse) => void
+  ): Promise<DeleteSecurityGroupsResponse> {
+    return this.request("DeleteSecurityGroups", req, cb)
   }
 
   /**

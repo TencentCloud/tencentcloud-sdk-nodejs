@@ -44,6 +44,22 @@ export interface DescribeInstanceTypesResponse {
 }
 
 /**
+ * BgpNeighborAddress 是一个固定含 Ipv4/Ipv6 两个字段的对象，表示该实例BGP邻居地址（仅BGP模式有值，否则为null）。
+ */
+export interface BgpNeighborAddress {
+  /**
+   * <p>公网IPv4</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Ipv4?: string
+  /**
+   * <p>公网IPv6</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Ipv6?: string
+}
+
+/**
  * DescribePrivateNetworkInstances请求参数结构体
  */
 export interface DescribePrivateNetworkInstancesRequest {
@@ -74,11 +90,11 @@ export interface DescribePrivateNetworkInstancesRequest {
  */
 export interface DescribePublicNetworkInstancesResponse {
   /**
-   * 公网实例总数
+   * <p>公网实例总数</p>
    */
   TotalCount?: number
   /**
-   * 公网实例集合
+   * <p>公网实例集合</p>
    */
   PublicNetworkInstanceSet?: Array<PublicNetworkInstanceInfo>
   /**
@@ -319,23 +335,23 @@ export type DescribeZonesRequest = null
  */
 export interface DescribePublicNetworkInstancesRequest {
   /**
-   * 公网实例ID
+   * <p>公网实例ID</p>
    */
   NetworkInstanceId?: string
   /**
-   * 公网实例名称
+   * <p>公网实例名称</p>
    */
   NetworkInstanceName?: string
   /**
-   * 可用区Id
+   * <p>可用区ID</p>
    */
   ZoneId?: string
   /**
-   * 分页偏移量，默认 0
+   * <p>分页偏移量，默认 0</p>
    */
   Offset?: number
   /**
-   * 每页数量，默认 20，最大 100
+   * <p>每页数量，默认 20，最大 100</p>
    */
   Limit?: number
 }
@@ -431,13 +447,33 @@ export interface InstanceTypeQuota {
  */
 export interface ModifyPublicNetworkInstanceRequest {
   /**
-   * 公网实例 ID
+   * <p>公网实例 ID</p>
    */
   NetworkInstanceId: string
   /**
-   * 新实例名称
+   * <p>新实例名称</p>
    */
-  NetworkInstanceName: string
+  NetworkInstanceName?: string
+  /**
+   * <p>新带宽</p>
+   */
+  Bandwidth?: number
+  /**
+   * <p>BGP AS号，仅BGP模式实例可修改，仅允许无服务器时修改</p>
+   */
+  BgpAsNumber?: number
+  /**
+   * <p>BGP认证密码，传空字符串表示清除密码，仅BGP模式实例可修改，仅允许无服务器时修改</p>
+   */
+  BgpPassword?: string
+  /**
+   * <p>OSPF Area ID，十进制整数。下发时转成点分格式（如 100 → 0.0.0.100），用于 OSPFv2/OSPFv3 接口的 area 配置</p>
+   */
+  OspfAreaId?: number
+  /**
+   * <p>OSPF hello 报文间隔（秒）。dead 间隔不单独入参，由它派生：dead = hello × 10</p>
+   */
+  OspfHelloInterval?: number
 }
 
 /**
@@ -533,13 +569,18 @@ export interface DescribeInstancesRequest {
  */
 export interface PublicNetworkSegment {
   /**
-   * 网段Cidr
+   * <p>网段Cidr</p>
    */
   Cidr?: string
   /**
-   * 网关Ip
+   * <p>网关Ip</p>
    */
   Gateway?: string
+  /**
+   * <p>VlanId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  VlanId?: number
 }
 
 /**
@@ -915,61 +956,123 @@ export interface DescribeZonesResponse {
  */
 export interface PublicNetworkInstanceInfo {
   /**
-   * 公网实例ID
+   * <p>公网实例ID</p>
    */
   NetworkInstanceId?: string
   /**
-   * 可用区ID
+   * <p>可用区ID</p>
    */
   ZoneId?: string
   /**
-   * 公网实例名称
+   * <p>公网实例名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   NetworkInstanceName?: string
   /**
-   * 带宽，单位Mbps
+   * <p>带宽，单位Mbps</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Bandwidth?: number
   /**
-   * 线路信息
+   * <p>线路信息</p>
    */
   Line?: string
   /**
-   * 路由模式，枚举值：STATIC、BGP、OSPF
+   * <p>路由模式，枚举值：STATIC、BGP、OSPF</p>
    */
   RouteMode?: string
   /**
-   * 关联的物理服务器数量
+   * <p>BGP AS号</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BgpAsNumber?: number
+  /**
+   * <p>BGP密码</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BgpPassword?: string
+  /**
+   * <p>关联的物理服务器数量</p>
    */
   ServerCount?: number
   /**
-   * 已申请的Ipv4数量
+   * <p>已申请的Ipv4数量</p>
    */
   Ipv4Count?: number
   /**
-   * 已申请的Ipv6数量
+   * <p>已申请的Ipv6数量</p>
    */
   Ipv6Count?: number
   /**
-   * 关联的Ipv4网段
+   * <p>关联的Ipv4网段</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Ipv4CidrSet?: Array<PublicNetworkSegment>
   /**
-   * 关联的Ipv6网段
+   * <p>关联的Ipv6网段</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Ipv6CidrSet?: Array<PublicNetworkSegment>
   /**
-   * 公网实例创建时间
+   * <p>公网实例创建时间</p>
    */
   CreatedAt?: string
   /**
-   * 公网实例修改时间
+   * <p>公网实例修改时间</p>
    */
   UpdatedAt?: string
+  /**
+   * <p>公网实例类型</p><p>枚举值：</p><ul><li>STANDARD： 标准型公网实例</li><li>CUSTOM： 自定义型公网实例</li></ul>
+   */
+  InstanceType?: string
+  /**
+   * <p>腾讯侧AS号，仅BGP模式有值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TencentSideAs?: number
+  /**
+   * <p>租户侧AS号</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TenantSideAs?: number
+  /**
+   * <p>BGP邻居remote-as，仅BGP模式有值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NeighborRemoteAs?: number
+  /**
+   * <p>BGP模式邻居地址</p>
+   */
+  BgpNeighborAddress?: BgpNeighborAddress
+  /**
+   * <p>用户 ID</p>
+   */
+  AppId?: string
+  /**
+   * <p>OSPF Area ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  OspfAreaId?: number
+  /**
+   * <p>OSPF hello 间隔（秒）</p><p>默认值：1</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  OspfHelloInterval?: number
+  /**
+   * <p>OSPF dead 间隔（秒）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  OspfDeadInterval?: number
+  /**
+   * <p>OSPF MD5 认证密码，创建时一次确定，不支持修改和删除</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  OspfMd5Password?: string
+  /**
+   * <p>腾讯侧 OSPF router-id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  OspfRouterId?: string
 }
 
 /**
@@ -1008,6 +1111,18 @@ export interface CreatePublicNetworkInstanceRequest {
    * <p>公网实例类型</p><p>枚举值：</p><ul><li>standard： 标准型(默认)</li><li>custom： 自定义型(暂不支持创建)</li></ul>
    */
   InstanceType?: string
+  /**
+   * <p>OSPF Area ID，十进制整数。下发时转成点分格式（如 100 → 0.0.0.100），用于 OSPFv2/OSPFv3 接口的 area 配置</p>
+   */
+  OspfAreaId?: number
+  /**
+   * <p>OSPF hello 报文间隔（秒）。dead 间隔不单独入参，由它派生：dead = hello × 10</p><p>默认值：1</p>
+   */
+  OspfHelloInterval?: number
+  /**
+   * <p>OSPF 接口 MD5 认证密码</p><p>入参限制：只能用于 OSPF 模式，可打印非空白 ASCII（码值 33 到 126），不能含空格和 &lt; &gt; &amp; &#39; &quot;  空字符串在 OSPF 模式内视同未设置</p>
+   */
+  OspfMd5Password?: string
 }
 
 /**

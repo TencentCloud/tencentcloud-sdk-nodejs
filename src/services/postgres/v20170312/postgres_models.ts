@@ -3224,6 +3224,14 @@ export interface DescribeTasksRequest {
    * <p>排序方式，包括升序：asc，降序：desc，默认为desc。</p>
    */
   OrderByType?: string
+  /**
+   * <p>按任务类型过滤</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/409/116177">DescribeTasks</a> 返回值 <code>TaskSet</code></p>
+   */
+  TaskType?: Array<string>
+  /**
+   * <p>按任务状态过滤</p><p>取值参考：Initial-初始状态<br>Running-运行中<br>Success-成功<br>WaitSwitch-等待切换<br>Fail-失败</p>
+   */
+  Status?: Array<string>
 }
 
 /**

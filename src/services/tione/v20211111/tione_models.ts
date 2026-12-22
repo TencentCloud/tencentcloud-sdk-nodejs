@@ -70,17 +70,33 @@ export interface UpdateDataSourceRequest {
 }
 
 /**
- * DescribeRoles返回参数结构体
+ * DescribeExport返回参数结构体
  */
-export interface DescribeRolesResponse {
+export interface DescribeExportResponse {
   /**
-   * <p>总数</p>
+   * <p>日志下载任务的ID</p>
    */
-  TotalCount?: number
+  ExportId?: string
   /**
-   * <p>角色列表</p>
+   * <p>日志下载文件名</p>
    */
-  Roles?: Array<RoleInfo>
+  FileName?: string
+  /**
+   * <p>日志导出路径,有效期一个小时，请尽快使用该路径下载。</p>
+   */
+  CosPath?: string
+  /**
+   * <p>下载任务创建时间</p>
+   */
+  CreateTime?: string
+  /**
+   * <p>日志文件大小</p>
+   */
+  FileSize?: string
+  /**
+   * <p>日志下载状态。Processing:导出正在进行中，Completed:导出完成，Failed:导出失败，Expired:日志导出已过期(三天有效期), Queuing 排队中</p>
+   */
+  Status?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -1110,19 +1126,18 @@ export interface DescribeModelServiceCallInfoRequest {
 }
 
 /**
- * 描述腾讯云标签
+ * ModifyServiceGroupWeights返回参数结构体
  */
-export interface Tag {
+export interface ModifyServiceGroupWeightsResponse {
   /**
-   * <p>标签键</p>
+   * 更新权重后的服务组信息
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  TagKey: string
+  ServiceGroup?: ServiceGroup
   /**
-   * <p>标签值</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  TagValue: string
+  RequestId?: string
 }
 
 /**
@@ -1317,6 +1332,24 @@ export interface ClsHighLightItem {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Values?: Array<string>
+}
+
+/**
+ * DescribeRoles返回参数结构体
+ */
+export interface DescribeRolesResponse {
+  /**
+   * <p>总数</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>角色列表</p>
+   */
+  Roles?: Array<RoleInfo>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -1674,6 +1707,20 @@ export interface DescribeModelServiceGroupsRequest {
 }
 
 /**
+ * 预加载文件
+ */
+export interface PreloadFileSource {
+  /**
+   * <p>文件缓存 id</p>
+   */
+  FileId?: string
+  /**
+   * <p>预加载文件类型</p>
+   */
+  PreloadFileType?: string
+}
+
+/**
  * ModelProgress
  */
 export interface ModelProgress {
@@ -1725,6 +1772,20 @@ export interface CreateTrainingTaskResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeBillingResourceInstanceStatusStatistic请求参数结构体
+ */
+export interface DescribeBillingResourceInstanceStatusStatisticRequest {
+  /**
+   * 资源组id
+   */
+  ResourceGroupId: string
+  /**
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+   */
+  TiProjectId?: string
 }
 
 /**
@@ -1884,6 +1945,20 @@ export interface DescribeJudgedDatumResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * ModifyBillingResourceGroupHotBackup请求参数结构体
+ */
+export interface ModifyBillingResourceGroupHotBackupRequest {
+  /**
+   * 资源组id
+   */
+  ResourceGroupId: string
+  /**
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+   */
+  TiProjectId?: string
 }
 
 /**
@@ -2205,6 +2280,32 @@ export interface Instance {
 }
 
 /**
+ * ModifyBillingResourceGroup请求参数结构体
+ */
+export interface ModifyBillingResourceGroupRequest {
+  /**
+   * <p>资源组id</p>
+   */
+  ResourceGroupId: string
+  /**
+   * <p>资源组名称<br>注意：此字段仅支持英文、数字、下划线 _、短横 -，只能以英文、数字开头，长度为60个字<br>注意：此字段相同地域相同资源组类型下不可同名。</p>
+   */
+  Name: string
+  /**
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+   */
+  TiProjectId?: string
+  /**
+   * <p>资源组类型;<br>枚举值:<br>空: 通用, TRAIN: 训练, INFERENCE: 推理</p>
+   */
+  Type?: string
+  /**
+   * <p>资源组标签列表</p>
+   */
+  TagSet?: Array<Tag>
+}
+
+/**
  * 评测详细进度
  */
 export interface ObjevalEvent {
@@ -2336,17 +2437,13 @@ export interface DeleteTrainingTaskResponse {
 }
 
 /**
- * 在线服务的 AuthToken 数据
+ * DescribeCVMSemiPrecheck返回参数结构体
  */
-export interface AuthToken {
+export interface DescribeCVMSemiPrecheckResponse {
   /**
-   * AuthToken 基础信息
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Base?: AuthTokenBase
-  /**
-   * AuthToken 限流数组
-   */
-  Limits?: Array<AuthTokenLimit>
+  RequestId?: string
 }
 
 /**
@@ -2510,6 +2607,34 @@ export interface CreateRoleResponse {
 }
 
 /**
+ * SSH pod访问信息
+ */
+export interface PodSSHInfo {
+  /**
+   * pod访问ip
+   */
+  Host?: string
+  /**
+   * pod ssh访问端口
+   */
+  Port?: number
+  /**
+   * ssh访问命令
+   */
+  LoginCommand?: string
+}
+
+/**
+ * ModifyBillingResourceGroupEnableModels请求参数结构体
+ */
+export interface ModifyBillingResourceGroupEnableModelsRequest {
+  /**
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+   */
+  TiProjectId?: string
+}
+
+/**
  * DescribeBillingResourceInstanceRunningJobs请求参数结构体
  */
 export interface DescribeBillingResourceInstanceRunningJobsRequest {
@@ -2616,49 +2741,46 @@ export interface DeleteModelServiceAuthTokenResponse {
 }
 
 /**
- * 模型性能评测配置
+ * 挂载限制
  */
-export interface PerformanceEvaluationConfig {
+export interface MountLimitInfo {
   /**
-   * <p>性能评测配置名称</p>
+   * <p>数据源类型英文名</p>
    */
-  Name?: string
+  Type?: string
   /**
-   * <p>性能评测模式</p>
+   * <p>数据源所属存储实例ID</p>
    */
-  Mode?: string
+  StorageId?: string
   /**
-   * <p>多并发模式配置</p>
+   * <p>数据源所属存储实例名称</p>
    */
-  ConcurrencyTestConfig?: ConcurrencyTestConfig
+  StorageName?: string
   /**
-   * <p>容量探测配置</p>
+   * <p>限制开关是否开启，只有开启时才有限制</p>
    */
-  CapacityProbeConfig?: CapacityProbingConfig
+  LimitMount?: boolean
   /**
-   * <p>指标名列表</p>
+   * <p>创建者uin</p>
    */
-  ObservedMetrics?: Array<string>
+  Creator?: string
   /**
-   * <p>评测集</p>
+   * <p>创建者名称</p>
    */
-  EvaluationSet?: EvaluationSet
+  CreatorName?: string
   /**
-   * <p>评测集来源</p>
+   * <p>创建时间, 格式为yyyy-mm-ddThh:mm:ssZ</p>
    */
-  DatasetSource?: string
+  CreateTime?: string
   /**
-   * <p>Tokenizer路径</p>
+   * <p>更新时间, 格式为yyyy-mm-ddThh:mm:ssZ</p>
    */
-  TokenizerPath?: string
+  UpdateTime?: string
   /**
-   * <p>推理超参</p>
+   * <p>额外配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  InferenceParams?: string
-  /**
-   * CLS 日志数据回放模式配置 【后端校验】Mode = LOG_REPLAY 时必填
-   */
-  LogReplayConfig?: LogReplayConfig
+  ExtraConf?: StorageExtraConf
 }
 
 /**
@@ -2768,40 +2890,6 @@ export interface CreateDatasetRequest {
 }
 
 /**
- * DescribeExport返回参数结构体
- */
-export interface DescribeExportResponse {
-  /**
-   * <p>日志下载任务的ID</p>
-   */
-  ExportId?: string
-  /**
-   * <p>日志下载文件名</p>
-   */
-  FileName?: string
-  /**
-   * <p>日志导出路径,有效期一个小时，请尽快使用该路径下载。</p>
-   */
-  CosPath?: string
-  /**
-   * <p>下载任务创建时间</p>
-   */
-  CreateTime?: string
-  /**
-   * <p>日志文件大小</p>
-   */
-  FileSize?: string
-  /**
-   * <p>日志下载状态。Processing:导出正在进行中，Completed:导出完成，Failed:导出失败，Expired:日志导出已过期(三天有效期), Queuing 排队中</p>
-   */
-  Status?: string
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
-}
-
-/**
  * ModifySubjectiveEvaluation返回参数结构体
  */
 export interface ModifySubjectiveEvaluationResponse {
@@ -2809,6 +2897,20 @@ export interface ModifySubjectiveEvaluationResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * CBS 盘信息
+ */
+export interface CBSDisk {
+  /**
+   * <p>CBS 大小</p>
+   */
+  VolumeSizeInGB?: number
+  /**
+   * <p>CBS 类型</p>
+   */
+  DiskType?: string
 }
 
 /**
@@ -2893,13 +2995,21 @@ export interface DescribeBaselineComparisonOverviewResponse {
 }
 
 /**
- * 主机路径挂载配置
+ * DescribePresetImageList返回参数结构体
  */
-export interface HostPath {
+export interface DescribePresetImageListResponse {
   /**
-   * 需要挂载的主机路径
+   * <p>记录总数</p>
    */
-  Path?: string
+  TotalCount?: number
+  /**
+   * <p>镜像列表</p>
+   */
+  PresetImageList?: Array<PresetImageInfo>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -3182,46 +3292,17 @@ export interface DescribeEvaluationComparisonModelListRequest {
 }
 
 /**
- * 挂载限制
+ * 具身智能 Isaac Sim GUI 配置
  */
-export interface MountLimitInfo {
+export interface IsaacSimConfig {
   /**
-   * <p>数据源类型英文名</p>
+   * <p>是否启用</p>
    */
-  Type?: string
+  Enable?: boolean
   /**
-   * <p>数据源所属存储实例ID</p>
+   * <p>访问方式：BROWSER（浏览器访问）/ STREAMING（串流访问）</p>
    */
-  StorageId?: string
-  /**
-   * <p>数据源所属存储实例名称</p>
-   */
-  StorageName?: string
-  /**
-   * <p>限制开关是否开启，只有开启时才有限制</p>
-   */
-  LimitMount?: boolean
-  /**
-   * <p>创建者uin</p>
-   */
-  Creator?: string
-  /**
-   * <p>创建者名称</p>
-   */
-  CreatorName?: string
-  /**
-   * <p>创建时间, 格式为yyyy-mm-ddThh:mm:ssZ</p>
-   */
-  CreateTime?: string
-  /**
-   * <p>更新时间, 格式为yyyy-mm-ddThh:mm:ssZ</p>
-   */
-  UpdateTime?: string
-  /**
-   * <p>额外配置</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  ExtraConf?: StorageExtraConf
+  AccessType?: string
 }
 
 /**
@@ -3240,21 +3321,17 @@ export interface DatasetWithResults {
 }
 
 /**
- * DescribePresetImageList返回参数结构体
+ * 评测第三方服务鉴权HTTP Header信息
  */
-export interface DescribePresetImageListResponse {
+export interface AuthorizationHTTPHeader {
   /**
-   * <p>记录总数</p>
+   * 鉴权HTTP Header名称
    */
-  TotalCount?: number
+  Key?: string
   /**
-   * <p>镜像列表</p>
+   * 鉴权HTTP Header值
    */
-  PresetImageList?: Array<PresetImageInfo>
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
+  Value?: string
 }
 
 /**
@@ -3291,6 +3368,37 @@ export interface DeleteAggregatedMetricConfigRequest {
    * 聚合指标配置ID
    */
   AggregatedMetricConfigId?: string
+}
+
+/**
+ * Gateway（Envoy）与 Scheduler（EPP）资源配置（字段完全一致，合并为统一类型）
+ */
+export interface SmartRouterResourceConfig {
+  /**
+   * <p>副本数，最小 1，建议 &gt;=2 以确保高可用；Scheduler（EPP）默认 2（保障 EPP 高可用与 Gossip 同步）</p>
+   */
+  Replicas: number
+  /**
+   * <p>处理器资源，单位为 1/1000 核（milliCPU），与 EMS 一致</p>
+   */
+  Cpu: number
+  /**
+   * <p>内存资源，单位为 1MB，与 EMS 一致</p>
+   */
+  Memory: number
+  /**
+   * <p>自定义环境变量，用于覆盖 Deployment 内置默认环境变量。Gateway 典型用途：覆盖 BACKEND_SERVICE_HOST 等；Scheduler 典型用途：覆盖 LRU_CAPACITY、BLOCK_SIZE_TOKENS 等</p>
+   */
+  Env?: Array<EnvVar>
+  /**
+   * <p>实例类型/规格，用于指定组件运行的机器规格</p>
+   */
+  InstanceType?: string
+  /**
+   * <p>sidecar 容器配置，复用推理服务同款 SidecarSpec；未设置或 ImageInfo.ImageUrl 为空时不创建 sidecar 容器。sidecar 容器环境变量与组件主容器保持一致，不单独下发</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Sidecar?: SidecarSpec
 }
 
 /**
@@ -3723,17 +3831,13 @@ export interface PerformanceEvaluation {
 }
 
 /**
- * ModifyEvaluationTemplate返回参数结构体
+ * CreateBillingPostpaidSWInstances请求参数结构体
  */
-export interface ModifyEvaluationTemplateResponse {
+export interface CreateBillingPostpaidSWInstancesRequest {
   /**
-   * <p>评测模板ID</p>
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
    */
-  EvaluationTemplateId?: string
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
+  TiProjectId?: string
 }
 
 /**
@@ -4505,6 +4609,21 @@ export interface DescribeEvaluationComparisonResultsRequest {
 }
 
 /**
+ * CreateBillingResourceInstance返回参数结构体
+ */
+export interface CreateBillingResourceInstanceResponse {
+  /**
+   * 校验结果 true: 有权限 false 无权限
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CheckResult?: boolean
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 模型专业参数
  */
 export interface HyperParameter {
@@ -4637,26 +4756,31 @@ export interface ComparisonTaskSelection {
 }
 
 /**
- * 外部挂载信息
+ * ModifyBillingResourceGroupContainerNetwork请求参数结构体
  */
-export interface VolumeMount {
+export interface ModifyBillingResourceGroupContainerNetworkRequest {
   /**
-   * <p>cfs的配置信息</p>
+   * <p>资源组id</p>
    */
-  CFSConfig?: CFSConfig
+  ResourceGroupId: string
   /**
-   * <p>挂载源类型，CFS、COS、PUBLIC_DATA_SOURCE，默认为CFS</p>
+   * <p>独立容器网络配置</p>
    */
-  VolumeSourceType?: string
+  ContainerNetworkConfig?: ContainerNetworkConfig
   /**
-   * <p>自定义容器内挂载路径</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
    */
-  MountPath?: string
+  TiProjectId?: string
+}
+
+/**
+ * DescribeBillingPermissionResourceGroups请求参数结构体
+ */
+export interface DescribeBillingPermissionResourceGroupsRequest {
   /**
-   * <p>挂载数据源时的配置信息</p>
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
    */
-  PublicDataSource?: PublicDataSourceFS
+  TiProjectId?: string
 }
 
 /**
@@ -4912,25 +5036,6 @@ export interface InferTemplate {
 }
 
 /**
- * DescribeObjectiveEvaluationProgress返回参数结构体
- */
-export interface DescribeObjectiveEvaluationProgressResponse {
-  /**
-   * 评测进度
-   */
-  Progress?: number
-  /**
-   *  评测进度详情
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Events?: Array<ObjevalEvent>
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
-}
-
-/**
  * DescribeUploadedAggregatedMetricsConfig请求参数结构体
  */
 export interface DescribeUploadedAggregatedMetricsConfigRequest {
@@ -4999,6 +5104,16 @@ export interface ContainerStatus {
 }
 
 /**
+ * ModifyBillingResourceGroupSpaceEditEnabled返回参数结构体
+ */
+export interface ModifyBillingResourceGroupSpaceEditEnabledResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ModifyEvaluationModelInfo返回参数结构体
  */
 export interface ModifyEvaluationModelInfoResponse {
@@ -5006,6 +5121,20 @@ export interface ModifyEvaluationModelInfoResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DeleteEvaluationTemplate请求参数结构体
+ */
+export interface DeleteEvaluationTemplateRequest {
+  /**
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+   */
+  TiProjectId?: string
+  /**
+   * <p>评测模板ID</p>
+   */
+  EvaluationTemplateId?: string
 }
 
 /**
@@ -5206,21 +5335,33 @@ export interface Event {
 }
 
 /**
- * SSH pod访问信息
+ * CreateBillingInstanceSemiCheckTask返回参数结构体
  */
-export interface PodSSHInfo {
+export interface CreateBillingInstanceSemiCheckTaskResponse {
   /**
-   * pod访问ip
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Host?: string
+  RequestId?: string
+}
+
+/**
+ * DescribeBillingResourceInstanceStatusStatistic返回参数结构体
+ */
+export interface DescribeBillingResourceInstanceStatusStatisticResponse {
   /**
-   * pod ssh访问端口
+   * 资源组名称
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  Port?: number
+  ResourceGroupName?: string
   /**
-   * ssh访问命令
+   * 资源组节点状态信息统计
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  LoginCommand?: string
+  InstanceStatusSet?: Array<InstanceStatusStatistic>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -5258,6 +5399,16 @@ export interface DescribeBillingResourceInstanceRunningJobsResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * ModifyBillingResourceGroupAttachedWorkspaces请求参数结构体
+ */
+export interface ModifyBillingResourceGroupAttachedWorkspacesRequest {
+  /**
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+   */
+  TiProjectId?: string
 }
 
 /**
@@ -5516,9 +5667,29 @@ export interface CreateNotebookRequest {
    */
   VolumeSourceGooseFS?: GooseFS
   /**
+   * <p>自定义环境变量</p>
+   */
+  Envs?: Array<EnvVar>
+  /**
+   * <p>暴露开发机服务端口信息</p>
+   */
+  ExposePortConfig?: ExposePortConfig
+  /**
+   * <p>系统盘信息</p>
+   */
+  SystemDiskConfig?: SystemDiskConfig
+  /**
    * <p>描述</p>
    */
   Description?: string
+  /**
+   * <p>Isaac Sim GUI 配置</p>
+   */
+  IsaacSimConfig?: IsaacSimConfig
+  /**
+   * <p>开发机 worker 配置</p>
+   */
+  WorkerConfig?: WorkerConfig
   /**
    * <p>资源供应属性</p>
    */
@@ -5527,6 +5698,16 @@ export interface CreateNotebookRequest {
    * <p>队列ID</p>
    */
   Queues?: Array<string>
+}
+
+/**
+ * CreateBillingResourceInstanceHealthCheckTask返回参数结构体
+ */
+export interface CreateBillingResourceInstanceHealthCheckTaskResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -5637,6 +5818,22 @@ export interface AuthTokenBase {
 }
 
 /**
+ * 描述腾讯云标签
+ */
+export interface Tag {
+  /**
+   * <p>标签键</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TagKey: string
+  /**
+   * <p>标签值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  TagValue: string
+}
+
+/**
  * 单个执行记录中单个模型的对比结果
  */
 export interface ComparisonTaskResult {
@@ -5695,6 +5892,20 @@ export interface EvaluationEventAttachment {
  * DeleteEvaluationJudgeTemplate返回参数结构体
  */
 export interface DeleteEvaluationJudgeTemplateResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * ModifyEvaluationTemplate返回参数结构体
+ */
+export interface ModifyEvaluationTemplateResponse {
+  /**
+   * <p>评测模板ID</p>
+   */
+  EvaluationTemplateId?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -6140,37 +6351,21 @@ export interface ImageInfo {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ImageSecret?: ImageSecret
+  /**
+   * <p>镜像ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ImageId?: string
 }
 
 /**
- * Gateway（Envoy）与 Scheduler（EPP）资源配置（字段完全一致，合并为统一类型）
+ * DescribeBillingPermissionResourceGroups返回参数结构体
  */
-export interface SmartRouterResourceConfig {
+export interface DescribeBillingPermissionResourceGroupsResponse {
   /**
-   * <p>副本数，最小 1，建议 &gt;=2 以确保高可用；Scheduler（EPP）默认 2（保障 EPP 高可用与 Gossip 同步）</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Replicas: number
-  /**
-   * <p>处理器资源，单位为 1/1000 核（milliCPU），与 EMS 一致</p>
-   */
-  Cpu: number
-  /**
-   * <p>内存资源，单位为 1MB，与 EMS 一致</p>
-   */
-  Memory: number
-  /**
-   * <p>自定义环境变量，用于覆盖 Deployment 内置默认环境变量。Gateway 典型用途：覆盖 BACKEND_SERVICE_HOST 等；Scheduler 典型用途：覆盖 LRU_CAPACITY、BLOCK_SIZE_TOKENS 等</p>
-   */
-  Env?: Array<EnvVar>
-  /**
-   * <p>实例类型/规格，用于指定组件运行的机器规格</p>
-   */
-  InstanceType?: string
-  /**
-   * <p>sidecar 容器配置，复用推理服务同款 SidecarSpec；未设置或 ImageInfo.ImageUrl 为空时不创建 sidecar 容器。sidecar 容器环境变量与组件主容器保持一致，不单独下发</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Sidecar?: SidecarSpec
+  RequestId?: string
 }
 
 /**
@@ -6393,6 +6588,16 @@ export interface DeleteEvaluationModelInfoResponse {
 }
 
 /**
+ * ModifyBillingResourceGroupPresetResource请求参数结构体
+ */
+export interface ModifyBillingResourceGroupPresetResourceRequest {
+  /**
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+   */
+  TiProjectId?: string
+}
+
+/**
  * 空间成员信息
  */
 export interface MemberInfo {
@@ -6420,6 +6625,20 @@ export interface DescribeBuildInImagesResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 工作空间简要信息
+ */
+export interface WorkspaceBriefInfo {
+  /**
+   * <p>工作空间ID</p>
+   */
+  TiProjectId?: string
+  /**
+   * <p>工作空间名</p>
+   */
+  TiProjectName?: string
 }
 
 /**
@@ -6583,6 +6802,16 @@ export interface EvaluationCountByDataset {
 }
 
 /**
+ * ModifyBillingResourceGroupQuota请求参数结构体
+ */
+export interface ModifyBillingResourceGroupQuotaRequest {
+  /**
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+   */
+  TiProjectId?: string
+}
+
+/**
  * DescribeAggregatedMetricsOutputFile请求参数结构体
  */
 export interface DescribeAggregatedMetricsOutputFileRequest {
@@ -6604,6 +6833,16 @@ export interface DescribeAggregatedMetricsOutputFileRequest {
  * StopPerformanceEvaluation返回参数结构体
  */
 export interface StopPerformanceEvaluationResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * ModifyBillingResourceGroupAttachedWorkspaces返回参数结构体
+ */
+export interface ModifyBillingResourceGroupAttachedWorkspacesResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -7103,6 +7342,16 @@ export interface CreateModelServiceResponse {
    * <p>生成的模型服务</p>
    */
   Service?: Service
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * CreateBillingPostpaidSWInstances返回参数结构体
+ */
+export interface CreateBillingPostpaidSWInstancesResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -8130,6 +8379,50 @@ export interface CreateExportResponse {
 }
 
 /**
+ * notebook ssh端口配置
+ */
+export interface SSHConfig {
+  /**
+   * <p>是否开启ssh</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Enable?: boolean
+  /**
+   * <p>公钥信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PublicKey?: string
+  /**
+   * <p>端口号</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Port?: number
+  /**
+   * <p>登录命令</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LoginCommand?: string
+  /**
+   * <p>登录地址是否改变</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  IsAddressChanged?: boolean
+  /**
+   * <p>POD访问信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PodSSHInfo?: PodSSHInfo
+  /**
+   * <p>SSH凭证列表</p>
+   */
+  UserCredentialIdList?: Array<string>
+  /**
+   * <p>是否关闭 SSH 共享公网访问。仅在 SSHConfig.Enable=true 时生效。false 或未传表示使用共享公网入口；true 表示只开启任务 SSH，不申请共享公网入口。</p><p>默认值：false</p>
+   */
+  DisableSharedPublicAccess?: boolean
+}
+
+/**
  * CreateRole请求参数结构体
  */
 export interface CreateRoleRequest {
@@ -8176,21 +8469,19 @@ export interface PostProcessDetail {
 }
 
 /**
- * DescribePlatformImages返回参数结构体
+ * 聚合后的公共算法版本
  */
-export interface DescribePlatformImagesResponse {
+export interface AggregatePublicAlgoVersion {
   /**
-   * 数量
+   * 用于聚合的系列名字
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  TotalCount?: number
+  GroupName?: string
   /**
-   * 镜像列表
+   * 算法公共版本列表
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  PlatformImageInfos?: Array<PlatformImageInfo>
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
+  PublicAlgoVersions?: Array<PublicAlgoVersion>
 }
 
 /**
@@ -8205,6 +8496,43 @@ export interface DescribeEvaluationTemplateListResponse {
    * <p>评测模板列表</p>
    */
   EvaluationTemplateList?: Array<EvaluationTemplate>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * 资源组节点状态统计
+ */
+export interface InstanceStatusStatistic {
+  /**
+   * 节点状态
+注意：枚举值
+RUNNING (运行中)
+DEPLOYING （部署中）
+DEPLOY_FAILED （部署失败）
+RELEASED （已经释放）
+EXCEPTION （异常）
+RELEASING （释放中）
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  InstanceStatus: string
+  /**
+   * 此状态节点总数
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Count: number
+}
+
+/**
+ * ModifyBillingResourceGroup返回参数结构体
+ */
+export interface ModifyBillingResourceGroupResponse {
+  /**
+   * <p>资源组id</p>
+   */
+  ResourceGroupId?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -8295,6 +8623,76 @@ export interface DescribeEvaluationSetListResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 资源组运行/排队中的任务信息
+ */
+export interface ResourceGroupJobInfo {
+  /**
+   * <p>任务类型</p>
+   */
+  TaskType?: string
+  /**
+   * <p>任务 ID</p>
+   */
+  TaskId?: string
+  /**
+   * <p>任务名称</p>
+   */
+  TaskName?: string
+  /**
+   * <p>任务运行实例ID</p>
+   */
+  TaskInstanceId?: string
+  /**
+   * <p>占用资源的时长，单位秒</p>
+   */
+  RunningSeconds?: number
+  /**
+   * <p>资源配置信息</p>
+   */
+  TaskResourceInfos?: Array<TaskResourceInfo>
+  /**
+   * <p>排队序号</p>
+   */
+  WaitingQueueIndex?: number
+  /**
+   * <p>任务开始排队时间</p>
+   */
+  StartScheduleTime?: string
+  /**
+   * <p>排队时长</p>
+   */
+  PendingSeconds?: number
+  /**
+   * <p>用户UIN</p>
+   */
+  Uin?: string
+  /**
+   * <p>子账号UIN</p>
+   */
+  SubUin?: string
+  /**
+   * <p>子账号名称</p>
+   */
+  SubUinName?: string
+  /**
+   * <p>标签信息</p>
+   */
+  Tags?: Array<Tag>
+  /**
+   * <p>工作空间信息</p>
+   */
+  WorkspaceBriefInfo?: WorkspaceBriefInfo
+  /**
+   * <p>源头任务ID</p>
+   */
+  OriginalTaskId?: string
+  /**
+   * <p>任务运行优先级 0-9（0 为最高），默认值为5</p>
+   */
+  Priority?: number
 }
 
 /**
@@ -8468,6 +8866,16 @@ export interface ImageSecret {
 }
 
 /**
+ * DescribeCVMSemiPrecheck请求参数结构体
+ */
+export interface DescribeCVMSemiPrecheckRequest {
+  /**
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+   */
+  TiProjectId?: string
+}
+
+/**
  * TI资源规格
  */
 export interface ResourceSpec {
@@ -8524,6 +8932,16 @@ export interface ThirdPartyAPIInfo {
    * 调用对话补全的 Path
    */
   PathSuffix?: string
+}
+
+/**
+ * ModifyBillingResourceGroupPresetResource返回参数结构体
+ */
+export interface ModifyBillingResourceGroupPresetResourceResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -8880,43 +9298,17 @@ export interface DescribeUploadedDatasetMetricsFilesRequest {
 }
 
 /**
- * notebook ssh端口配置
+ * ModifyBillingResourceGroupHotBackup返回参数结构体
  */
-export interface SSHConfig {
+export interface ModifyBillingResourceGroupHotBackupResponse {
   /**
-   * <p>是否开启ssh</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * 资源组id
    */
-  Enable?: boolean
+  ResourceGroupId?: string
   /**
-   * <p>公钥信息</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  PublicKey?: string
-  /**
-   * <p>端口号</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Port?: number
-  /**
-   * <p>登录命令</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  LoginCommand?: string
-  /**
-   * <p>登录地址是否改变</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  IsAddressChanged?: boolean
-  /**
-   * <p>POD访问信息</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  PodSSHInfo?: PodSSHInfo
-  /**
-   * <p>是否关闭 SSH 共享公网访问。仅在 SSHConfig.Enable=true 时生效。false 或未传表示使用共享公网入口；true 表示只开启任务 SSH，不申请共享公网入口。</p><p>默认值：false</p>
-   */
-  DisableSharedPublicAccess?: boolean
+  RequestId?: string
 }
 
 /**
@@ -8944,14 +9336,31 @@ export interface DescribeAggregatedMetricConfigsRequest {
 }
 
 /**
- * ModifyServiceGroupWeights返回参数结构体
+ * DescribePerformanceEvaluationMetrics返回参数结构体
  */
-export interface ModifyServiceGroupWeightsResponse {
+export interface DescribePerformanceEvaluationMetricsResponse {
   /**
-   * 更新权重后的服务组信息
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>模型压测结果</p>
    */
-  ServiceGroup?: ServiceGroup
+  ModelMetrics?: Array<PerformanceModelMetrics>
+  /**
+   * <p>模型压测结论</p>
+   */
+  ModelMetricConclusionConfigList?: Array<ModelMetricConclusionConfig>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * CreateBillingResourceGroup返回参数结构体
+ */
+export interface CreateBillingResourceGroupResponse {
+  /**
+   * <p>资源组id;</p>
+   */
+  ResourceGroupId?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -9026,20 +9435,6 @@ export interface DeleteEvaluationJudgeTemplateRequest {
    * 打分模板ID
    */
   TemplateId?: string
-}
-
-/**
- * 评测第三方服务鉴权HTTP Header信息
- */
-export interface AuthorizationHTTPHeader {
-  /**
-   * 鉴权HTTP Header名称
-   */
-  Key?: string
-  /**
-   * 鉴权HTTP Header值
-   */
-  Value?: string
 }
 
 /**
@@ -9554,6 +9949,20 @@ export interface DescribeTrainingTaskPodsRequest {
 }
 
 /**
+ * ModifyBillingResourceGroupScheduleStrategy返回参数结构体
+ */
+export interface ModifyBillingResourceGroupScheduleStrategyResponse {
+  /**
+   * <p>资源组id</p>
+   */
+  ResourceGroupId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribePerformanceEvaluationReuseCandidates请求参数结构体
  */
 export interface DescribePerformanceEvaluationReuseCandidatesRequest {
@@ -9591,6 +10000,16 @@ export interface DescribeJudgedDatumScoringDetailResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 开发机 worker 参数
+ */
+export interface WorkerConfig {
+  /**
+   * <p>开启</p>
+   */
+  Enable?: boolean
 }
 
 /**
@@ -9792,17 +10211,13 @@ export interface EvaluationMetricConfig {
 }
 
 /**
- * DeleteEvaluationTemplate请求参数结构体
+ * DescribeBillingResourceGroupRunningJobs请求参数结构体
  */
-export interface DeleteEvaluationTemplateRequest {
+export interface DescribeBillingResourceGroupRunningJobsRequest {
   /**
    * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
    */
   TiProjectId?: string
-  /**
-   * <p>评测模板ID</p>
-   */
-  EvaluationTemplateId?: string
 }
 
 /**
@@ -9931,6 +10346,16 @@ export interface DescribeWorkspacesResponse {
    * <p>工作空间列表</p>
    */
   Workspaces?: Array<Workspace>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * ModifyBillingResourceGroupEnableModels返回参数结构体
+ */
+export interface ModifyBillingResourceGroupEnableModelsResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -10143,6 +10568,16 @@ export interface Usage {
    * 总共token数目
    */
   TotalTokens?: number
+}
+
+/**
+ * ReleaseBillingPostpaidSWInstances返回参数结构体
+ */
+export interface ReleaseBillingPostpaidSWInstancesResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -10436,6 +10871,20 @@ export interface DescribeDatasetsRequest {
    * <p>是否返回CFS详情。</p>
    */
   CFSDetail?: boolean
+}
+
+/**
+ * DescribeBillingResourceGroupRunningJobs返回参数结构体
+ */
+export interface DescribeBillingResourceGroupRunningJobsResponse {
+  /**
+   * <p>资源组中调度的任务信息</p>
+   */
+  ResourceGroupJobInfos?: Array<ResourceGroupJobInfo>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -11078,6 +11527,16 @@ export interface SubAccountInfo {
 }
 
 /**
+ * DescribeAvailableSWInstances返回参数结构体
+ */
+export interface DescribeAvailableSWInstancesResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 自动评测复用候选
  */
 export interface ObjectiveEvaluationReuseCandidate {
@@ -11167,19 +11626,17 @@ export interface SubevalCompResult {
 }
 
 /**
- * 跨租户弹性网卡下Pod调用信息
+ * CreateEvaluationSet返回参数结构体
  */
-export interface CrossTenantENIInfo {
+export interface CreateEvaluationSetResponse {
   /**
-   * Pod IP
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>评测项ID</p>
    */
-  PrimaryIP?: string
+  EvaluationSetId?: string
   /**
-   * Pod Port
-注意：此字段可能返回 null，表示取不到有效值。
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Port?: string
+  RequestId?: string
 }
 
 /**
@@ -11468,6 +11925,36 @@ export interface DescribeDatasetMetricsFilesCredentialRequest {
    * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
    */
   TiProjectId?: string
+}
+
+/**
+ * 任务占用的资源信息
+ */
+export interface TaskResourceInfo {
+  /**
+   * <p>单节点 CPU 资源，单位：1/1000 核</p>
+   */
+  CpuNum?: number
+  /**
+   * <p>单节点内存资源，单位：1 MB</p>
+   */
+  Memory?: number
+  /**
+   * <p>单节点 GPU 数量，单位：1/100 卡</p>
+   */
+  GpuNum?: number
+  /**
+   * <p>节点 GPU 类型</p>
+   */
+  GpuType?: string
+  /**
+   * <p>节点数量</p>
+   */
+  InstanceCount?: number
+  /**
+   * <p>是否开启 RDMA</p>
+   */
+  EnableRDMA?: boolean
 }
 
 /**
@@ -11813,6 +12300,29 @@ export interface ModelInfo {
 }
 
 /**
+ * 外部挂载信息
+ */
+export interface VolumeMount {
+  /**
+   * <p>cfs的配置信息</p>
+   */
+  CFSConfig?: CFSConfig
+  /**
+   * <p>挂载源类型，CFS、COS、PUBLIC_DATA_SOURCE，默认为CFS</p>
+   */
+  VolumeSourceType?: string
+  /**
+   * <p>自定义容器内挂载路径</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MountPath?: string
+  /**
+   * <p>挂载数据源时的配置信息</p>
+   */
+  PublicDataSource?: PublicDataSourceFS
+}
+
+/**
  * 评测列表顶部的逻辑任务统计；统计单位是逻辑任务的 latest execution，不受列表筛选和分页影响
  */
 export interface EvaluationTaskStatistics {
@@ -11958,6 +12468,22 @@ export interface DeleteMountLimitRequest {
 }
 
 /**
+ * 系统盘配置
+ */
+export interface SystemDiskConfig {
+  /**
+   * <p>系统盘类型：1-云硬盘，0-临时存储</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SystemDiskType?: number
+  /**
+   * <p>云硬盘信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CBSDisk?: CBSDisk
+}
+
+/**
  * CreateEvaluationSet请求参数结构体
  */
 export interface CreateEvaluationSetRequest {
@@ -11969,6 +12495,20 @@ export interface CreateEvaluationSetRequest {
    * <p>评测项</p>
    */
   EvaluationSet?: EvaluationSet
+}
+
+/**
+ * CreateBillingResourceInstance请求参数结构体
+ */
+export interface CreateBillingResourceInstanceRequest {
+  /**
+   * 资源组节点id
+   */
+  ResourceGroupId: string
+  /**
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+   */
+  TiProjectId?: string
 }
 
 /**
@@ -12263,6 +12803,20 @@ export interface PublicAlgo {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   PublicAlgoGroupId?: string
+}
+
+/**
+ * ModifyBillingResourceGroupScheduleStrategy请求参数结构体
+ */
+export interface ModifyBillingResourceGroupScheduleStrategyRequest {
+  /**
+   * <p>资源组id</p>
+   */
+  ResourceGroupId: string
+  /**
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+   */
+  TiProjectId?: string
 }
 
 /**
@@ -12642,11 +13196,11 @@ export interface DescribeScoringDetailResponse {
  */
 export interface TagFilter {
   /**
-   * 标签键
+   * <p>标签键</p>
    */
   TagKey?: string
   /**
-   * 多个标签值
+   * <p>多个标签值</p>
    */
   TagValues?: Array<string>
 }
@@ -12880,6 +13434,16 @@ export interface DescribeWorkspaceQuotasRequest {
 }
 
 /**
+ * ModifyBillingResourceGroupQuota返回参数结构体
+ */
+export interface ModifyBillingResourceGroupQuotaResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DeleteTrainingModelVersion请求参数结构体
  */
 export interface DeleteTrainingModelVersionRequest {
@@ -12895,6 +13459,16 @@ export interface DeleteTrainingModelVersionRequest {
    * 是否同步清理cos
    */
   EnableDeleteCos?: boolean
+}
+
+/**
+ * ModifyBillingResourceGroupSpaceEditEnabled请求参数结构体
+ */
+export interface ModifyBillingResourceGroupSpaceEditEnabledRequest {
+  /**
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+   */
+  TiProjectId?: string
 }
 
 /**
@@ -13319,17 +13893,19 @@ export interface CreateDatasetResponse {
 }
 
 /**
- * CreateEvaluationSet返回参数结构体
+ * 跨租户弹性网卡下Pod调用信息
  */
-export interface CreateEvaluationSetResponse {
+export interface CrossTenantENIInfo {
   /**
-   * <p>评测项ID</p>
+   * Pod IP
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  EvaluationSetId?: string
+  PrimaryIP?: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * Pod Port
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  RequestId?: string
+  Port?: string
 }
 
 /**
@@ -13558,17 +14134,18 @@ export interface DescribeMountInstancesRequest {
 }
 
 /**
- * DescribePerformanceEvaluationMetrics返回参数结构体
+ * DescribeObjectiveEvaluationProgress返回参数结构体
  */
-export interface DescribePerformanceEvaluationMetricsResponse {
+export interface DescribeObjectiveEvaluationProgressResponse {
   /**
-   * <p>模型压测结果</p>
+   * 评测进度
    */
-  ModelMetrics?: Array<PerformanceModelMetrics>
+  Progress?: number
   /**
-   * <p>模型压测结论</p>
+   *  评测进度详情
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  ModelMetricConclusionConfigList?: Array<ModelMetricConclusionConfig>
+  Events?: Array<ObjevalEvent>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -13820,6 +14397,16 @@ export interface StartNotebookRequest {
 }
 
 /**
+ * DescribeAvailableSWInstances请求参数结构体
+ */
+export interface DescribeAvailableSWInstancesRequest {
+  /**
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+   */
+  TiProjectId?: string
+}
+
+/**
  * ModifyNotebookTags请求参数结构体
  */
 export interface ModifyNotebookTagsRequest {
@@ -13886,19 +14473,21 @@ export interface ModelServiceAPIInfo {
 }
 
 /**
- * 聚合后的公共算法版本
+ * DescribePlatformImages返回参数结构体
  */
-export interface AggregatePublicAlgoVersion {
+export interface DescribePlatformImagesResponse {
   /**
-   * 用于聚合的系列名字
-注意：此字段可能返回 null，表示取不到有效值。
+   * 数量
    */
-  GroupName?: string
+  TotalCount?: number
   /**
-   * 算法公共版本列表
-注意：此字段可能返回 null，表示取不到有效值。
+   * 镜像列表
    */
-  PublicAlgoVersions?: Array<PublicAlgoVersion>
+  PlatformImageInfos?: Array<PlatformImageInfo>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -14460,6 +15049,39 @@ export interface ServiceEIPInfo {
 }
 
 /**
+ * CLB 暴露端口信息，单个条目
+ */
+export interface PortElement {
+  /**
+   * 任意符合条件字符串
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Name?: string
+  /**
+   * 容器服务监听端口号
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ServiceListenPort?: number
+  /**
+   * CLB监听暴露端口号
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PublicVisitPort?: number
+  /**
+   * 端口绑定状态
+   */
+  BindStatus?: string
+  /**
+   * 协议
+   */
+  Protocol?: string
+  /**
+   * 是否取消绑定 Clb
+   */
+  UnbindClb?: boolean
+}
+
+/**
  * DescribePerformanceEvaluation返回参数结构体
  */
 export interface DescribePerformanceEvaluationResponse {
@@ -14806,6 +15428,20 @@ export interface DescribeUploadedDatasetMetricsConfigResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 在线服务的 AuthToken 数据
+ */
+export interface AuthToken {
+  /**
+   * AuthToken 基础信息
+   */
+  Base?: AuthTokenBase
+  /**
+   * AuthToken 限流数组
+   */
+  Limits?: Array<AuthTokenLimit>
 }
 
 /**
@@ -15241,6 +15877,20 @@ export interface DescribeModelServiceRequest {
 }
 
 /**
+ * ModifyBillingResourceGroupContainerNetwork返回参数结构体
+ */
+export interface ModifyBillingResourceGroupContainerNetworkResponse {
+  /**
+   * <p>资源组id</p>
+   */
+  ResourceGroupId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * EnableTrainingTaskClsConfig返回参数结构体
  */
 export interface EnableTrainingTaskClsConfigResponse {
@@ -15248,6 +15898,16 @@ export interface EnableTrainingTaskClsConfigResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * ReleaseBillingPostpaidSWInstances请求参数结构体
+ */
+export interface ReleaseBillingPostpaidSWInstancesRequest {
+  /**
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+   */
+  TiProjectId?: string
 }
 
 /**
@@ -15520,6 +16180,40 @@ export interface DescribeEvaluationJudgeAdjustmentAsyncResponseRequest {
 }
 
 /**
+ * DescribeRoles请求参数结构体
+ */
+export interface DescribeRolesRequest {
+  /**
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+   */
+  TiProjectId?: string
+  /**
+   * <p>过滤条件</p>
+   */
+  Filters?: Array<Filter>
+  /**
+   * <p>偏移值</p>
+   */
+  Offset?: number
+  /**
+   * <p>分页数量</p>
+   */
+  Limit?: number
+  /**
+   * <p>排序方式</p>
+   */
+  Order?: string
+  /**
+   * <p>排序字段</p>
+   */
+  OrderField?: string
+  /**
+   * <p>是否返回绑定的用户数</p>
+   */
+  WithUserCount?: boolean
+}
+
+/**
  * SubmitEvaluationScore请求参数结构体
  */
 export interface SubmitEvaluationScoreRequest {
@@ -15728,21 +16422,13 @@ export interface DeleteNotebookResponse {
 }
 
 /**
- * CreateEvaluationDatasetMetrics请求参数结构体
+ * CreateBillingResourceInstanceHealthCheckTask请求参数结构体
  */
-export interface CreateEvaluationDatasetMetricsRequest {
+export interface CreateBillingResourceInstanceHealthCheckTaskRequest {
   /**
    * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
    */
   TiProjectId?: string
-  /**
-   * ID指标和数据集
-   */
-  DatasetMetricsId?: string
-  /**
-   * 该数据集包含的指标配置
-   */
-  UserMetrics?: Array<EvaluationMetricConfig>
 }
 
 /**
@@ -15783,6 +16469,32 @@ export interface MetricData {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Points?: Array<DataPoint>
+}
+
+/**
+ * 第三方资源组的一条容器网段配置
+ */
+export interface ContainerCidrConfig {
+  /**
+   * <p>名称</p>
+   */
+  Name?: string
+  /**
+   * <p>容器网段列表，1-10 个，IPv4 私有地址段标准 CIDR，掩码 /16-/28</p>
+   */
+  ContainerCidrList?: Array<string>
+  /**
+   * <p>排除 IP 列表，最多 50 条，单个 IP 或 CIDR，需落在本条容器网段内</p>
+   */
+  ExcludeIpList?: Array<string>
+  /**
+   * <p>适用节点范围：ALL（全部节点，含后续新增）/ SPECIFIED（指定节点 IP 范围）</p>
+   */
+  NodeScope?: string
+  /**
+   * <p>适用节点 IP 范围，单个 IP 或 CIDR；NodeScope=SPECIFIED 时必填</p>
+   */
+  NodeIpRangeList?: Array<string>
 }
 
 /**
@@ -16033,6 +16745,16 @@ export interface Attribute {
 }
 
 /**
+ * 主机路径挂载配置
+ */
+export interface HostPath {
+  /**
+   * 需要挂载的主机路径
+   */
+  Path?: string
+}
+
+/**
  * DeleteDataSource请求参数结构体
  */
 export interface DeleteDataSourceRequest {
@@ -16139,6 +16861,16 @@ export interface ScoringInput {
    * 该数据的推理结果
    */
   Responses?: Array<string>
+}
+
+/**
+ * CreateBillingInstanceSemiCheckTask请求参数结构体
+ */
+export interface CreateBillingInstanceSemiCheckTaskRequest {
+  /**
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+   */
+  TiProjectId?: string
 }
 
 /**
@@ -16662,6 +17394,28 @@ export interface DeleteEvaluationCustomSpecResponse {
 }
 
 /**
+ * CreateBillingResourceGroup请求参数结构体
+ */
+export interface CreateBillingResourceGroupRequest {
+  /**
+   * <p>资源组名称<br>注意：此字段仅支持英文、数字、下划线 _、短横 -，只能以英文、数字开头，长度为60个字<br>注意：此字段相同地域相同资源组类型下不可同名。</p>
+   */
+  Name: string
+  /**
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+   */
+  TiProjectId?: string
+  /**
+   * <p>资源组类型;<br>枚举值:<br>空: 通用, TRAIN: 训练, INFERENCE: 推理</p>
+   */
+  Type?: string
+  /**
+   * <p>资源组标签列表<br>注意：此字段从腾讯云标签服务获取。</p>
+   */
+  TagSet?: Array<Tag>
+}
+
+/**
  * DescribeEvaluationSetList请求参数结构体
  */
 export interface DescribeEvaluationSetListRequest {
@@ -16750,25 +17504,30 @@ export interface DescribeWorkspaceMembersRequest {
  */
 export interface ExposePortConfig {
   /**
-   * 是否开启暴露容器服务端口
+   * <p>是否开启暴露容器服务端口</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Enable?: boolean
   /**
-   * vpc id
+   * <p>vpc id</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   VpcId?: string
   /**
-   * clb id
+   * <p>clb id</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ClbId?: string
   /**
-   * clb domain
+   * <p>clb domain</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ClbHost?: string
+  /**
+   * <p>单条暴露端口信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PortElements?: Array<PortElement>
 }
 
 /**
@@ -17147,6 +17906,14 @@ export interface DataConfig {
    */
   PublicDataSource?: PublicDataSourceFS
   /**
+   * <p>预加载文件</p>
+   */
+  PreloadFileSource?: PreloadFileSource
+  /**
+   * <p>goosefsx client id</p>
+   */
+  GooseFSxClientClusterId?: string
+  /**
    * <p>是否是只读存储</p>
    */
   ReadOnly?: boolean
@@ -17157,46 +17924,34 @@ export interface DataConfig {
  */
 export interface ResourceConf {
   /**
-   * cpu 处理器资源, 单位为1/1000核 (for预付费)
+   * <p>cpu 处理器资源, 单位为1/1000核 (for预付费)</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Cpu?: number
   /**
-   * memory 内存资源, 单位为1M (for预付费)
+   * <p>memory 内存资源, 单位为1M (for预付费)</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Memory?: number
   /**
-   * gpu Gpu卡资源，单位为1/100卡，例如GpuType=T4时，1 Gpu = 1/100 T4卡 (for预付费)
+   * <p>gpu Gpu卡资源，单位为1/100卡，例如GpuType=T4时，1 Gpu = 1/100 T4卡 (for预付费)</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Gpu?: number
   /**
-   * GpuType 卡类型，参考资源组上对应的卡类型。eg: H800,A800,A100,T4,P4,V100等 (for预付费)
+   * <p>GpuType 卡类型，参考资源组上对应的卡类型。eg: H800,A800,A100,T4,P4,V100等 (for预付费)</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   GpuType?: string
   /**
-   * 计算规格 (for后付费)，可选值如下：
-TI.S.LARGE.POST: 4C8G 
-TI.S.2XLARGE16.POST:  8C16G 
-TI.S.2XLARGE32.POST:  8C32G 
-TI.S.4XLARGE32.POST:  16C32G
-TI.S.4XLARGE64.POST:  16C64G
-TI.S.6XLARGE48.POST:  24C48G
-TI.S.6XLARGE96.POST:  24C96G
-TI.S.8XLARGE64.POST:  32C64G
-TI.S.8XLARGE128.POST : 32C128G
-TI.GN10.2XLARGE40.POST: 8C40G V100*1 
-TI.GN10.5XLARGE80.POST:  18C80G V100*2 
-TI.GN10.10XLARGE160.POST :  32C160G V100*4
-TI.GN10.20XLARGE320.POST :  72C320G V100*8
-TI.GN7.8XLARGE128.POST: 32C128G T4*1 
-TI.GN7.10XLARGE160.POST: 40C160G T4*2 
-TI.GN7.20XLARGE320.POST: 80C320G T4*4
+   * <p>计算规格 (for后付费)，可选值如下：<br>TI.S.LARGE.POST: 4C8G<br>TI.S.2XLARGE16.POST:  8C16G<br>TI.S.2XLARGE32.POST:  8C32G<br>TI.S.4XLARGE32.POST:  16C32G<br>TI.S.4XLARGE64.POST:  16C64G<br>TI.S.6XLARGE48.POST:  24C48G<br>TI.S.6XLARGE96.POST:  24C96G<br>TI.S.8XLARGE64.POST:  32C64G<br>TI.S.8XLARGE128.POST : 32C128G<br>TI.GN10.2XLARGE40.POST: 8C40G V100<em>1<br>TI.GN10.5XLARGE80.POST:  18C80G V100</em>2<br>TI.GN10.10XLARGE160.POST :  32C160G V100<em>4<br>TI.GN10.20XLARGE320.POST :  72C320G V100</em>8<br>TI.GN7.8XLARGE128.POST: 32C128G T4<em>1<br>TI.GN7.10XLARGE160.POST: 40C160G T4</em>2<br>TI.GN7.20XLARGE320.POST: 80C320G T4*4</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   InstanceType?: string
+  /**
+   * <p>规格模版id</p>
+   */
+  SpecTemplateId?: string
 }
 
 /**
@@ -17860,37 +18615,21 @@ export interface Pod {
 }
 
 /**
- * DescribeRoles请求参数结构体
+ * CreateEvaluationDatasetMetrics请求参数结构体
  */
-export interface DescribeRolesRequest {
+export interface CreateEvaluationDatasetMetricsRequest {
   /**
    * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
    */
   TiProjectId?: string
   /**
-   * <p>过滤条件</p>
+   * ID指标和数据集
    */
-  Filters?: Array<Filter>
+  DatasetMetricsId?: string
   /**
-   * <p>偏移值</p>
+   * 该数据集包含的指标配置
    */
-  Offset?: number
-  /**
-   * <p>分页数量</p>
-   */
-  Limit?: number
-  /**
-   * <p>排序方式</p>
-   */
-  Order?: string
-  /**
-   * <p>排序字段</p>
-   */
-  OrderField?: string
-  /**
-   * <p>是否返回绑定的用户数</p>
-   */
-  WithUserCount?: boolean
+  UserMetrics?: Array<EvaluationMetricConfig>
 }
 
 /**
@@ -18126,6 +18865,32 @@ export interface SubjectiveEvaluation {
 }
 
 /**
+ * 独立容器网络配置
+ */
+export interface ContainerNetworkConfig {
+  /**
+   * <p>是否开启独立容器网络</p>
+   */
+  Enabled?: boolean
+  /**
+   * <p>容器网段，IPv4 私有地址段标准 CIDR；开启时必填</p>
+   */
+  ContainerCidr?: string
+  /**
+   * <p>RDMA 网段，IPv4 私有地址段标准 CIDR</p>
+   */
+  RdmaCidr?: string
+  /**
+   * <p>RDMA 网卡（RDMA 设备名，如 mlx5_0）</p>
+   */
+  RdmaDeviceList?: Array<string>
+  /**
+   * <p>新字段：容器网段配置列表，最多 10 条；非空时以此为准，ContainerCidr 仅为兼容旧调用方保留</p>
+   */
+  ContainerCidrConfigList?: Array<ContainerCidrConfig>
+}
+
+/**
  * DescribeUploadedAggregatedMetricsConfig返回参数结构体
  */
 export interface DescribeUploadedAggregatedMetricsConfigResponse {
@@ -18227,4 +18992,50 @@ export interface StopTrainingTaskRequest {
    * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
    */
   TiProjectId?: string
+}
+
+/**
+ * 模型性能评测配置
+ */
+export interface PerformanceEvaluationConfig {
+  /**
+   * <p>性能评测配置名称</p>
+   */
+  Name?: string
+  /**
+   * <p>性能评测模式</p>
+   */
+  Mode?: string
+  /**
+   * <p>多并发模式配置</p>
+   */
+  ConcurrencyTestConfig?: ConcurrencyTestConfig
+  /**
+   * <p>容量探测配置</p>
+   */
+  CapacityProbeConfig?: CapacityProbingConfig
+  /**
+   * <p>指标名列表</p>
+   */
+  ObservedMetrics?: Array<string>
+  /**
+   * <p>评测集</p>
+   */
+  EvaluationSet?: EvaluationSet
+  /**
+   * <p>评测集来源</p>
+   */
+  DatasetSource?: string
+  /**
+   * <p>Tokenizer路径</p>
+   */
+  TokenizerPath?: string
+  /**
+   * <p>推理超参</p>
+   */
+  InferenceParams?: string
+  /**
+   * CLS 日志数据回放模式配置 【后端校验】Mode = LOG_REPLAY 时必填
+   */
+  LogReplayConfig?: LogReplayConfig
 }

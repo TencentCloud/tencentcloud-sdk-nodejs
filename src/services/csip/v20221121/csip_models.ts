@@ -152,17 +152,93 @@ export interface DescribeRiskItemListResponse {
 }
 
 /**
- * StopEDRScanTask请求参数结构体
+ * Skill 安全检测告警列表单条记录
  */
-export interface StopEDRScanTaskRequest {
+export interface SkillScanAlertItem {
   /**
-   * <p>任务ID</p>
+   * <p>告警记录 ID</p>
    */
-  TaskId: number
+  ID?: number
   /**
-   * <p>集团账号的成员id</p>
+   * <p>租户 AppID</p>
    */
-  MemberId?: Array<string>
+  AppID?: number
+  /**
+   * <p>主机 UUID</p>
+   */
+  UUID?: string
+  /**
+   * <p>主机 IP 地址</p>
+   */
+  HostIP?: string
+  /**
+   * <p>实例 ID<br>参数格式：形如 ins-xxxxxxxx</p>
+   */
+  InstanceID?: string
+  /**
+   * <p>实例名称</p>
+   */
+  InstanceName?: string
+  /**
+   * <p>归属资产类型<br>枚举值：<br>HOST：主机<br>CONTAINER：容器</p>
+   */
+  BelongAssetType?: string
+  /**
+   * <p>Skill 名称</p>
+   */
+  SkillName?: string
+  /**
+   * <p>Skill 文件路径</p>
+   */
+  SkillPath?: string
+  /**
+   * <p>Skill 作用域</p>
+   */
+  Scope?: string
+  /**
+   * <p>Skill 版本号</p>
+   */
+  Version?: string
+  /**
+   * <p>文件内容 SHA256 哈希值<br>参数格式：sha256:&lt;64位hex&gt;</p>
+   */
+  ContentHash?: string
+  /**
+   * <p>风险等级<br>枚举值：<br>malicious：恶意<br>suspicious：可疑</p>
+   */
+  RiskLevel?: string
+  /**
+   * <p>安全评分<br>取值范围：[0, 100]</p>
+   */
+  SecurityScore?: number
+  /**
+   * <p>主命中规则 ID</p>
+   */
+  PrimaryRuleID?: string
+  /**
+   * <p>命中规则 ID 列表（9xxxx），按 RuleID 去重<br>展示名称通过响应外层 RuleCatalog 字典翻译<br>历史告警未持久化该字段时返回空数组</p>
+   */
+  HitRules?: Array<string>
+  /**
+   * <p>检测引擎版本号</p>
+   */
+  EngineVersion?: number
+  /**
+   * <p>处理状态<br>枚举值：<br>0：未处理<br>1：已处理<br>2：已忽略<br>3：已信任<br>4：已删除（软删除）</p>
+   */
+  Status?: number
+  /**
+   * <p>告警级别<br>枚举值：<br>high：高危<br>medium：中危</p>
+   */
+  Level?: string
+  /**
+   * <p>首次检出时间<br>参数格式：YYYY-MM-DDTHH:mm:ssZ（ISO8601格式）</p>
+   */
+  CreateTime?: string
+  /**
+   * <p>最后更新时间<br>参数格式：YYYY-MM-DDTHH:mm:ssZ（ISO8601格式）</p>
+   */
+  UpdateTime?: string
 }
 
 /**
@@ -934,6 +1010,20 @@ export interface DescribeTCRInstanceListResponse {
 }
 
 /**
+ * StopEDRScanTask请求参数结构体
+ */
+export interface StopEDRScanTaskRequest {
+  /**
+   * <p>任务ID</p>
+   */
+  TaskId: number
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+}
+
+/**
  * ModifyCSIPRaspLicenseUnBinds请求参数结构体
  */
 export interface ModifyCSIPRaspLicenseUnBindsRequest {
@@ -1096,6 +1186,16 @@ export interface ModifyWebhookPolicyResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 报告项key
+ */
+export interface ReportItemKey {
+  /**
+   * 日志Id列表
+   */
+  TaskLogList: Array<string>
 }
 
 /**
@@ -1527,6 +1627,16 @@ export interface DescribeBaselineOverviewRequest {
 }
 
 /**
+ * DescribeLogAnalysisStoreRegion请求参数结构体
+ */
+export interface DescribeLogAnalysisStoreRegionRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+}
+
+/**
  * DescribeVulViewVulRiskList请求参数结构体
  */
 export interface DescribeVulViewVulRiskListRequest {
@@ -1542,6 +1652,52 @@ export interface DescribeVulViewVulRiskListRequest {
    * 资产标签
    */
   Tags?: Array<AssetTag>
+}
+
+/**
+ * DescribeAgentRunModePolicy请求参数结构体
+ */
+export interface DescribeAgentRunModePolicyRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>安全优先偏移量，默认 0</p>
+   */
+  AdvanceOffset?: number
+  /**
+   * <p>安全优先分页大小，默认 20，最大 100</p>
+   */
+  AdvanceLimit?: number
+  /**
+   * <p>按安全优先机器的实例 ID、实例名、内网 IP 或公网 IP 模糊搜索</p>
+   */
+  AdvanceKeyword?: string
+  /**
+   * <p>自定义偏移量，默认 0</p>
+   */
+  CustomOffset?: number
+  /**
+   * <p>自定义分页大小，默认 20，最大 100</p>
+   */
+  CustomLimit?: number
+  /**
+   * <p>按自定义机器的实例 ID、实例名、内网 IP 或公网 IP 模糊搜索</p>
+   */
+  CustomKeyword?: string
+  /**
+   * <p>业务优先偏移量，默认 0</p>
+   */
+  BasicOffset?: number
+  /**
+   * <p>业务优先页大小，默认 20，最大 100</p>
+   */
+  BasicLimit?: number
+  /**
+   * <p>过滤条件数组（多个 Filter 间是 AND 关系；同 Filter 多 Values 是 OR 关系）</p>
+   */
+  BasicFilters?: Array<Filters>
 }
 
 /**
@@ -2462,6 +2618,24 @@ export interface DescribeVulRiskRelateHostRequest {
    * <p>排序字段<br>枚举值：<br>LatestScanTime：最近扫描时间<br>VPRLevel：VPR 评级<br>RiskStatus：修复状态<br>默认值：LatestScanTime</p>
    */
   By?: string
+}
+
+/**
+ * 产品日志存储语言配置条目
+ */
+export interface LogAnalysisStorageLanguageEntry {
+  /**
+   * <p>产品编码</p>
+   */
+  Product?: string
+  /**
+   * <p>日志保存的语言 zh/en</p>
+   */
+  Language?: string
+  /**
+   * <p>成员AppId</p>
+   */
+  AppId?: number
 }
 
 /**
@@ -4079,6 +4253,20 @@ export interface DescribeCosSourceIpResponse {
 }
 
 /**
+ * 云资源配置检测规则参数配置下拉选项
+ */
+export interface RiskRuleParamOption {
+  /**
+   * <p>值</p>
+   */
+  Value?: string
+  /**
+   * <p>名称</p>
+   */
+  Label?: string
+}
+
+/**
  * DescribeAIAnalysisRobotInfo返回参数结构体
  */
 export interface DescribeAIAnalysisRobotInfoResponse {
@@ -4106,6 +4294,85 @@ export interface DescribeAIAnalysisRobotInfoResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 用户kafka配置
+ */
+export interface KafkaConfigDetailV2 {
+  /**
+   * <p>实例名称 如 云镜测试环境</p>
+   */
+  KafkaName?: string
+  /**
+   * <p>实例ID 如 ckafka-ce80kte5</p>
+   */
+  KafkaId?: string
+  /**
+   * <p>接入方式，1公网域名接入，2支撑环境接入，3其他接入, 4 vpc接入</p>
+   */
+  AccessMethod?: number
+  /**
+   * <p>接入地址</p>
+   */
+  KafkaAddr?: string
+  /**
+   * <p>用户名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UserName?: string
+  /**
+   * <p>0不用密码，1有密码</p>
+   */
+  HasPwd?: number
+  /**
+   * <p>密码</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Password?: string
+  /**
+   * <p>是否启用SSL</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EnableSSL?: number
+  /**
+   * <p>kafka uin</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CkafkaUin?: string
+  /**
+   * <p>地域</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Region?: string
+  /**
+   * <p>峰值带宽</p>
+   */
+  BandWidth?: number
+  /**
+   * <p>磁盘容量</p>
+   */
+  DiskSize?: number
+  /**
+   * <p>kafka版本</p>
+   */
+  KafkaVersion?: string
+  /**
+   * <p>vpcid</p>
+   */
+  VpcId?: string
+  /**
+   * <p>子网id</p>
+   */
+  SubnetId?: string
+  /**
+   * <p>投递状态，1：健康，2：告警，3：异常</p>
+   */
+  InstanceStatus?: number
+  /**
+   * <p>密码格式类型：0-密文，1-明文</p><p>枚举值：</p><ul><li>0： 密文</li><li>1： 明文</li></ul>
+   */
+  PasswordType?: number
 }
 
 /**
@@ -4212,6 +4479,27 @@ export interface CreateImageAssetListExportJobRequest {
    * <p>导出文件名</p>
    */
   ExportName?: string
+}
+
+/**
+ * 当前生效的客户端自定义运行策略参数
+ */
+export interface CsipRunModeCustomPolicyInfo {
+  /**
+   * <p>CPU 限制</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Cpu?: number
+  /**
+   * <p>内存限制（MB）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Memory?: number
+  /**
+   * <p>网络包速率限制（pps）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NetworkPps?: number
 }
 
 /**
@@ -6230,24 +6518,6 @@ export interface DescribeDspmIdentifyComplianceGroupDetailRequest {
 }
 
 /**
- * DescribeDspmExportTask返回参数结构体
- */
-export interface DescribeDspmExportTaskResponse {
-  /**
-   * 任务列表
-   */
-  List?: Array<ExportTask>
-  /**
-   * 任务总数
-   */
-  TotalCount?: number
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
-}
-
-/**
  * AI Agent 的 skill 详情
  */
 export interface AIAgentSkillInfo {
@@ -6330,6 +6600,20 @@ export interface ClusterNodeListItem {
    * <p>节点实例ID</p>
    */
   InstanceId?: string
+}
+
+/**
+ * DescribeScanTaskStatus请求参数结构体
+ */
+export interface DescribeScanTaskStatusRequest {
+  /**
+   * <p>任务ID</p><p>参数格式：csip-main-task-xxxx</p>
+   */
+  TaskID: string
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
 }
 
 /**
@@ -6765,6 +7049,24 @@ export interface DeleteIaCAccessTokenResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 云资源配置检查单个处置分类趋势
+ */
+export interface CFGRiskClassifyTrendItem {
+  /**
+   * <p>处置分类</p>
+   */
+  Classify?: string
+  /**
+   * <p>分类名称</p>
+   */
+  ClassifyName?: string
+  /**
+   * <p>趋势统计项</p>
+   */
+  TrendList?: Array<CFGRiskTrendPoint>
 }
 
 /**
@@ -8228,17 +8530,13 @@ export interface DeleteCSIPMalwareScanTaskRequest {
 }
 
 /**
- * DescribeDspmAssetIds返回参数结构体
+ * DescribeCosAuditDictionaryList返回参数结构体
  */
-export interface DescribeDspmAssetIdsResponse {
+export interface DescribeCosAuditDictionaryListResponse {
   /**
-   * 数据库资产总数
+   * <p>结果集</p>
    */
-  TotalCount?: number
-  /**
-   * 资产id信息
-   */
-  AssetSet?: Array<DspmDbAssetId>
+  DataSet?: Array<CosDictionary>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -8413,6 +8711,20 @@ export interface ModifyDspmAssetAccountResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 云资源配置检查分析趋势统计
+ */
+export interface CFGRiskTrendPoint {
+  /**
+   * <p>日期</p>
+   */
+  Date?: string
+  /**
+   * <p>风险数量</p>
+   */
+  RiskCount?: number
 }
 
 /**
@@ -8757,6 +9069,28 @@ export interface ModifyBaselineUserOtherConfRequest {
    * 集团账号场景下的成员账号 Appid 列表。非集团账号或仅查询当前账号时传空。
    */
   MemberId?: Array<string>
+}
+
+/**
+ * ModifyLogAnalysisSplunkDeliveryConfig请求参数结构体
+ */
+export interface ModifyLogAnalysisSplunkDeliveryConfigRequest {
+  /**
+   * <p>SPLUNK 投递接入配置</p>
+   */
+  SPLUNKConfig?: LogAnalysisSplunkConfig
+  /**
+   * <p>投递配置详情</p>
+   */
+  DeliveryConfigs?: Array<LogAnalysisDeliveryConfig>
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>多账号场景下数据来源成员AppId列表</p>
+   */
+  SourceAppIds?: Array<number | bigint>
 }
 
 /**
@@ -11207,6 +11541,16 @@ export interface ModifyAssetTagsByAssetInfoResponse {
 }
 
 /**
+ * ModifyLogAnalysisCLSDeliveryConfig返回参数结构体
+ */
+export interface ModifyLogAnalysisCLSDeliveryConfigResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateIaCFileExportJob请求参数结构体
  */
 export interface CreateIaCFileExportJobRequest {
@@ -11984,6 +12328,24 @@ export interface DescribeUebaUserSummaryResponse {
 }
 
 /**
+ * ModifyLogAnalysisKafkaDeliveryConfig请求参数结构体
+ */
+export interface ModifyLogAnalysisKafkaDeliveryConfigRequest {
+  /**
+   * <p>kafka接入配置</p>
+   */
+  KafkaConfig: KafkaConfigDetailV2
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>多账号场景下数据来源成员AppId列表</p>
+   */
+  SourceAppIds?: Array<number | bigint>
+}
+
+/**
  * DescribeCWPMachineProcess请求参数结构体
  */
 export interface DescribeCWPMachineProcessRequest {
@@ -12094,6 +12456,24 @@ export interface VPRRatingStage {
    * 该阶段的评级结果
    */
   Result?: string
+}
+
+/**
+ * DescribeRiskRuleParams请求参数结构体
+ */
+export interface DescribeRiskRuleParamsRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>规则ID</p>
+   */
+  RuleID?: string
+  /**
+   * <p>用户AppID</p>
+   */
+  UserAppIDs?: Array<number | bigint>
 }
 
 /**
@@ -13967,6 +14347,42 @@ export interface ContainerPortItem {
 }
 
 /**
+ * 机器额外信息
+ */
+export interface MachineExtraInfo {
+  /**
+   * 公网IP
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  WanIP?: string
+  /**
+   * 内网IP
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PrivateIP?: string
+  /**
+   * 网络类型：1-vpc网络 2-基础网络 3-非腾讯云网络
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NetworkType?: number
+  /**
+   * VPC ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NetworkName?: string
+  /**
+   * CVM实例ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  InstanceID?: string
+  /**
+   * 主机名
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  HostName?: string
+}
+
+/**
  * DescribeBucketInvokeIpList请求参数结构体
  */
 export interface DescribeBucketInvokeIpListRequest {
@@ -14310,6 +14726,36 @@ export interface DescribeImageAssociatedContainerListRequest {
    * <p>筛选项</p>
    */
   Filter?: Filter
+}
+
+/**
+ * ModifyAgentRunModePolicy请求参数结构体
+ */
+export interface ModifyAgentRunModePolicyRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>自定义运行参数；省略不更新</p>
+   */
+  CustomPolicy?: CsipRunModeCustomPolicyInput
+  /**
+   * <p>添加到安全优先的机器 实例 ID</p>
+   */
+  AddAdvanceModeInstanceIDs?: Array<string>
+  /**
+   * <p>从安全优先移除的机器 实例 ID</p>
+   */
+  DelAdvanceModeInstanceIDs?: Array<string>
+  /**
+   * <p>添加到自定义的机器 实例 ID</p>
+   */
+  AddCustomModeInstanceIDs?: Array<string>
+  /**
+   * <p>从自定义移除的机器 实例 ID</p>
+   */
+  DelCustomModeInstanceIDs?: Array<string>
 }
 
 /**
@@ -16794,117 +17240,17 @@ export interface STSCredentialOutput {
 }
 
 /**
- * DescribeSkillScanAlertDetail返回参数结构体
+ * DescribeCWPMachineWebLocations返回参数结构体
  */
-export interface DescribeSkillScanAlertDetailResponse {
+export interface DescribeCWPMachineWebLocationsResponse {
   /**
-   * <p>告警记录 ID</p>
+   * <p>Web站点列表</p>
    */
-  ID?: number
+  WebLocations?: Array<MachineWebLocation>
   /**
-   * <p>租户 AppID</p>
+   * <p>总数</p>
    */
-  AppID?: number
-  /**
-   * <p>主机 UUID</p>
-   */
-  UUID?: string
-  /**
-   * <p>主机 IP 地址</p>
-   */
-  HostIP?: string
-  /**
-   * <p>实例 ID<br>参数格式：形如 ins-xxxxxxxx</p>
-   */
-  InstanceID?: string
-  /**
-   * <p>实例名称</p>
-   */
-  InstanceName?: string
-  /**
-   * <p>归属资产类型<br>枚举值：<br>HOST：主机<br>CONTAINER：容器</p>
-   */
-  BelongAssetType?: string
-  /**
-   * <p>Skill 名称</p>
-   */
-  SkillName?: string
-  /**
-   * <p>Skill 文件路径</p>
-   */
-  SkillPath?: string
-  /**
-   * <p>Skill 作用域</p>
-   */
-  Scope?: string
-  /**
-   * <p>Skill 版本号</p>
-   */
-  Version?: string
-  /**
-   * <p>文件内容 SHA256 哈希值<br>参数格式：sha256:&lt;64位hex&gt;</p>
-   */
-  ContentHash?: string
-  /**
-   * <p>风险等级<br>枚举值：<br>malicious：恶意<br>suspicious：可疑</p>
-   */
-  RiskLevel?: string
-  /**
-   * <p>安全评分<br>取值范围：[0, 100]</p>
-   */
-  SecurityScore?: number
-  /**
-   * <p>主命中规则 ID</p>
-   */
-  PrimaryRuleID?: string
-  /**
-   * <p>检测引擎版本号</p>
-   */
-  EngineVersion?: number
-  /**
-   * <p>处理状态<br>枚举值：<br>0：未处理<br>1：已处理<br>2：已忽略<br>3：已信任</p>
-   */
-  Status?: number
-  /**
-   * <p>告警级别<br>枚举值：<br>high：高危<br>medium：中危</p>
-   */
-  Level?: string
-  /**
-   * <p>首次检出时间<br>参数格式：YYYY-MM-DDTHH:mm:ssZ（ISO8601格式）</p>
-   */
-  CreateTime?: string
-  /**
-   * <p>Skill 功能描述（引擎实时查询返回）</p>
-   */
-  SkillDescription?: string
-  /**
-   * <p>综合风险摘要，概括本次检测发现的主要风险/攻击链（引擎实时查询返回）。传 Language=en-US 时返回英文文案</p>
-   */
-  RiskDescription?: string
-  /**
-   * <p>处置建议（引擎实时查询返回）</p>
-   */
-  Mitigation?: string
-  /**
-   * <p>Skill 能力标签列表（引擎实时查询返回）</p>
-   */
-  CapabilityTags?: Array<SkillCapabilityTag>
-  /**
-   * <p>融合规则目录列表（引擎实时查询返回）</p>
-   */
-  RuleCatalog?: Array<SkillRuleCatalogItem>
-  /**
-   * <p>扫描结果详情列表（引擎实时查询返回）</p>
-   */
-  ScanItems?: Array<SkillScanEngineResult>
-  /**
-   * <p>检测报告链接（引擎实时查询返回）</p>
-   */
-  ReportURL?: string
-  /**
-   * <p>扫描完成时间（引擎实时查询返回）<br>参数格式：ISO8601 格式</p>
-   */
-  ScannedAt?: string
+  Total?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -17000,6 +17346,20 @@ export interface HitRules {
    * 规则
    */
   RuleName: string
+}
+
+/**
+ * DescribeNetScanQuotaInfo返回参数结构体
+ */
+export interface DescribeNetScanQuotaInfoResponse {
+  /**
+   * <p>用户配额信息</p>
+   */
+  UserInfo?: UserItem
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -17538,93 +17898,33 @@ export interface DescribeVulIgnoreRuleListRequest {
 }
 
 /**
- * Skill 安全检测告警列表单条记录
+ * ModifyLogAnalysisAccessAutoSyncConfig请求参数结构体
  */
-export interface SkillScanAlertItem {
+export interface ModifyLogAnalysisAccessAutoSyncConfigRequest {
   /**
-   * <p>告警记录 ID</p>
+   * <p>自动同步开关。true：开启或更新策略；false：关闭自动同步（关闭时仅传 Enabled 即可）</p>
    */
-  ID?: number
+  Enabled: boolean
   /**
-   * <p>租户 AppID</p>
+   * <p>作为配置模板的源账号 AppId（Enabled=true 时必填，与 SourceMemberId 二选一或同时传入）</p>
    */
-  AppID?: number
+  SourceAppId?: number
   /**
-   * <p>主机 UUID</p>
+   * <p>自动同步目标账号范围。ALL：集团内全部成员账号（含后续新纳管账号）；SPECIFIED：指定 TargetAppIds + 后续新纳管账号</p>
    */
-  UUID?: string
+  AccountScope?: string
   /**
-   * <p>主机 IP 地址</p>
+   * <p>同步模式。1：仅同步未配置的账号；2：全部覆盖（默认 2）</p>
    */
-  HostIP?: string
+  SyncMode?: number
   /**
-   * <p>实例 ID<br>参数格式：形如 ins-xxxxxxxx</p>
+   * <p>是否连带同步存储语言配置，默认 false</p>
    */
-  InstanceID?: string
+  SyncStorageLanguage?: boolean
   /**
-   * <p>实例名称</p>
+   * <p>显式指定的存量目标成员 AppId 列表（可选）</p>
    */
-  InstanceName?: string
-  /**
-   * <p>归属资产类型<br>枚举值：<br>HOST：主机<br>CONTAINER：容器</p>
-   */
-  BelongAssetType?: string
-  /**
-   * <p>Skill 名称</p>
-   */
-  SkillName?: string
-  /**
-   * <p>Skill 文件路径</p>
-   */
-  SkillPath?: string
-  /**
-   * <p>Skill 作用域</p>
-   */
-  Scope?: string
-  /**
-   * <p>Skill 版本号</p>
-   */
-  Version?: string
-  /**
-   * <p>文件内容 SHA256 哈希值<br>参数格式：sha256:&lt;64位hex&gt;</p>
-   */
-  ContentHash?: string
-  /**
-   * <p>风险等级<br>枚举值：<br>malicious：恶意<br>suspicious：可疑</p>
-   */
-  RiskLevel?: string
-  /**
-   * <p>安全评分<br>取值范围：[0, 100]</p>
-   */
-  SecurityScore?: number
-  /**
-   * <p>主命中规则 ID</p>
-   */
-  PrimaryRuleID?: string
-  /**
-   * <p>命中规则 ID 列表（9xxxx），按 RuleID 去重<br>展示名称通过响应外层 RuleCatalog 字典翻译<br>历史告警未持久化该字段时返回空数组</p>
-   */
-  HitRules?: Array<string>
-  /**
-   * <p>检测引擎版本号</p>
-   */
-  EngineVersion?: number
-  /**
-   * <p>处理状态<br>枚举值：<br>0：未处理<br>1：已处理<br>2：已忽略<br>3：已信任<br>4：已删除（软删除）</p>
-   */
-  Status?: number
-  /**
-   * <p>告警级别<br>枚举值：<br>high：高危<br>medium：中危</p>
-   */
-  Level?: string
-  /**
-   * <p>首次检出时间<br>参数格式：YYYY-MM-DDTHH:mm:ssZ（ISO8601格式）</p>
-   */
-  CreateTime?: string
-  /**
-   * <p>最后更新时间<br>参数格式：YYYY-MM-DDTHH:mm:ssZ（ISO8601格式）</p>
-   */
-  UpdateTime?: string
+  TargetAppIds?: Array<number | bigint>
 }
 
 /**
@@ -17762,47 +18062,41 @@ export interface ModifyRiskLoginDetectConfigEDRResponse {
 }
 
 /**
- * 单个资产上单个检测项的风险结果记录。
+ * DescribeAgentRunModePolicy返回参数结构体
  */
-export interface BaselineItemRiskRecord {
+export interface DescribeAgentRunModePolicyResponse {
   /**
-   * <p>风险记录主键 ID。</p>
+   * <p>有效自定义运行参数</p>
    */
-  ID?: number
+  CustomPolicy?: CsipRunModeCustomPolicyInfo
   /**
-   * <p>命中风险的主机资产信息，无数据时为 null。</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>安全优先机器列表</p>
    */
-  HostInfo?: BaselineHostAsset
+  AdvanceMachines?: Array<CsipRunModePolicyMachine>
   /**
-   * <p>集群资产信息，无数据时为 null。</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>搜索后安全优先机器总数</p>
    */
-  ClusterInfo?: BaselineClusterAsset
+  AdvanceTotalCount?: number
   /**
-   * <p>命中资产的资产类型。取值：</p><ul><li>HOST：主机</li><li>CLUSTER：集群</li><li>POD：Pod</li><li>CONTAINER：容器</li><li>IMAGE：镜像</li></ul>
+   * <p>自定义机器列表</p>
    */
-  AssetType?: string
+  CustomMachines?: Array<CsipRunModePolicyMachine>
   /**
-   * <p>风险检测结果状态。取值：</p><ul><li>CHECKING：检测中</li><li>PASS：通过</li><li>NOT_PASS：未通过</li><li>CHECK_FAILED：检测失败</li><li>NOT_INVOLVED：不涉及</li><li>IGNORED：已忽略</li></ul>
+   * <p>搜索后自定义机器总数</p>
    */
-  ResultStatus?: string
+  CustomTotalCount?: number
   /**
-   * <p>最近检查时间。</p>
+   * <p>业务优先模式主机，排除启用的安全优先和自定义绑定</p>
    */
-  LatestCheckTime?: string
+  BasicMachines?: Array<CsipRunModePolicyMachine>
   /**
-   * <p>基线检测项 ID。</p>
+   * <p>过滤后的业务优先主机总数</p>
    */
-  ItemID?: number
+  BasicTotalCount?: number
   /**
-   * <p>风险事件 ID，用于唯一标识该风险记录。</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  RiskID?: string
-  /**
-   * <p>本次扫描的全局 JobID。</p>
-   */
-  JobID?: string
+  RequestId?: string
 }
 
 /**
@@ -17954,6 +18248,24 @@ export interface DescribeScfCustomDomainEndpointsResponse {
    * <p>端点列表</p>
    */
   Endpoints?: Array<ScfCustomDomainEndpointItem>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DescribeRiskCenterScanPlans返回参数结构体
+ */
+export interface DescribeRiskCenterScanPlansResponse {
+  /**
+   * 扫描计划
+   */
+  ScanPlans?: Array<RiskCenterScanPlanItem>
+  /**
+   * 计划数量
+   */
+  TotalCount?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -19665,6 +19977,28 @@ export interface DescribeBaselineUserWeakPasswordConfResponse {
 }
 
 /**
+ * ModifyRiskRuleParams请求参数结构体
+ */
+export interface ModifyRiskRuleParamsRequest {
+  /**
+   * <p>自定义配置内容</p>
+   */
+  Params: string
+  /**
+   * <p>规则ID</p>
+   */
+  RuleID: string
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>用户AppID</p>
+   */
+  UserAppIDs?: Array<number | bigint>
+}
+
+/**
  * 表权限
  */
 export interface DspmTablePrivilege {
@@ -20554,6 +20888,37 @@ export interface CheckIsUltimateVersionResponse {
 }
 
 /**
+ * 已选择运行模式的主机信息
+ */
+export interface CsipRunModePolicyMachine {
+  /**
+   * <p>机器 QUUID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Quuid?: string
+  /**
+   * <p>实例 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  InstanceId?: string
+  /**
+   * <p>实例名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  InstanceName?: string
+  /**
+   * <p>内网 IP</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PrivateIp?: string
+  /**
+   * <p>公网 IP</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PublicIp?: string
+}
+
+/**
  * 机器清理记录对象
  */
 export interface MachineClearHistory {
@@ -21052,6 +21417,36 @@ export interface ComplianceChapterItem {
    * <p>条款对应章节</p>
    */
   Terms?: Array<ComplianceTermItem>
+}
+
+/**
+ * DescribeLogAnalysisStoreRegion返回参数结构体
+ */
+export interface DescribeLogAnalysisStoreRegionResponse {
+  /**
+   * <p>存储地域</p>
+   */
+  StoreRegion?: string
+  /**
+   * <p>是否允许变更</p>
+   */
+  AllowedChangeRegion?: boolean
+  /**
+   * <p>是否变更中</p>
+   */
+  ChangePending?: boolean
+  /**
+   * <p>下次允许变更时间</p>
+   */
+  NextChangeTime?: string
+  /**
+   * <p>备份过期时间</p>
+   */
+  BackupExpireTime?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -21842,6 +22237,20 @@ export interface AssetFilterConfig {
 }
 
 /**
+ * DescribeCFGRiskClassifyTrend请求参数结构体
+ */
+export interface DescribeCFGRiskClassifyTrendRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>时间周期</p>
+   */
+  Period?: number
+}
+
+/**
  * DescribeHostVulOverview请求参数结构体
  */
 export interface DescribeHostVulOverviewRequest {
@@ -22299,6 +22708,20 @@ export interface DescribeCosSourceIpRequest {
 }
 
 /**
+ * ModifyLogAnalysisStorageLanguage请求参数结构体
+ */
+export interface ModifyLogAnalysisStorageLanguageRequest {
+  /**
+   * 集团账号的成员id
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>需要修改的产品日志存储语言配置列表</p>
+   */
+  StorageLanguageList?: Array<LogAnalysisStorageLanguageEntry>
+}
+
+/**
  * DescribeUserAKInfoList返回参数结构体
  */
 export interface DescribeUserAKInfoListResponse {
@@ -22591,6 +23014,24 @@ export interface Location {
    * 城市
    */
   City?: string
+}
+
+/**
+ * DescribeSecurityGroupBindCVMs返回参数结构体
+ */
+export interface DescribeSecurityGroupBindCVMsResponse {
+  /**
+   * <p>绑定了该安全组的云服务器（CVM）实例ID列表<br>补充说明：单次最多返回2000个实例ID，超出上限的部分不再返回</p>
+   */
+  InstanceIDs?: Array<string>
+  /**
+   * <p>返回的实例ID数量，即 InstanceIDs 的元素个数<br>取值范围：[0, 2000]</p>
+   */
+  TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -24463,6 +24904,80 @@ export interface DeleteBaselineIgnorePolicyRequest {
 }
 
 /**
+ * splunk投递目标的配置
+ */
+export interface LogAnalysisSplunkConfig {
+  /**
+   * <p>网络类型：1内网，2公网</p>
+   */
+  NetworkType: number
+  /**
+   * <p>服务类型：1clb，2cvm，3云联网，4专线网关</p>
+   */
+  ServiceType: number
+  /**
+   * <p>目的账号侧HEC的clbVip或外网HEC IP</p>
+   */
+  HECIp: string
+  /**
+   * <p>目的账号侧HEC端口</p>
+   */
+  HECPort: number
+  /**
+   * <p>HEC Token</p>
+   */
+  HECToken: string
+  /**
+   * <p>自定义 URI</p>
+   */
+  CustomUri: string
+  /**
+   * <p>来源类型</p>
+   */
+  SourceType: string
+  /**
+   * <p>索引名称</p>
+   */
+  IndexName: string
+  /**
+   * <p>目的账号 UIN</p>
+   */
+  SPLUNKUin: string
+  /**
+   * <p>地域</p>
+   */
+  Region?: string
+  /**
+   * <p>地域</p>
+   */
+  Zone?: string
+  /**
+   * <p>可用区</p>
+   */
+  Az?: string
+  /**
+   * <p>所属网络</p>
+   */
+  VpcId?: string
+  /**
+   * <p>投递状态，1：健康，2：告警，3：异常</p>
+   */
+  InstanceStatus?: number
+  /**
+   * <p>认证方式：0空，1ssl</p>
+   */
+  AuthType?: number
+  /**
+   * <p>是否启用索引器：0/1</p>
+   */
+  EnableIndexer?: number
+  /**
+   * <p>数据来源</p>
+   */
+  Source?: string
+}
+
+/**
  * ModifySandboxFileRule请求参数结构体
  */
 export interface ModifySandboxFileRuleRequest {
@@ -24954,6 +25469,28 @@ export interface ModifyBaselineUserOtherConfResponse {
 }
 
 /**
+ * EDR文件操作规则（ContentType=file_operation，高危命令聚合降噪新增）
+ */
+export interface RuleContentFileOperation {
+  /**
+   * <p>当前进程命令行信息（可选，未配置时该维度不参与匹配）</p>
+   */
+  Process?: RuleContentProcessInfo
+  /**
+   * <p>父进程命令行信息（可选，未配置时该维度不参与匹配）</p>
+   */
+  ParentProcess?: RuleContentProcessInfo
+  /**
+   * <p>目标文件路径（正则）</p>
+   */
+  FilePath?: string
+  /**
+   * <p>动作列表（多选为或关系）：read-读 write-写 rename-重命名 delete-删除 truncate-清空内容</p>
+   */
+  FileActions?: Array<string>
+}
+
+/**
  * ModifyWebhookPolicyStatus请求参数结构体
  */
 export interface ModifyWebhookPolicyStatusRequest {
@@ -25209,6 +25746,64 @@ export interface ProjectInfo {
    * <p>项目id</p>
    */
   ProjectId?: number
+}
+
+/**
+ * 风险中心周期计划
+ */
+export interface RiskCenterScanPlanItem {
+  /**
+   * 扫描计划ID
+   */
+  ID?: number
+  /**
+   * 计划创建者appid
+   */
+  CreateAppID?: number
+  /**
+   * 扫描计划名称
+   */
+  ScanPlanName?: string
+  /**
+   * 扫描计划表达式
+   */
+  ScanPlanContent?: string
+  /**
+   *  扫描模块(1:网络扫描;2:agentless扫描)
+   */
+  ScanModule?: number
+  /**
+   * 扫描项目
+   */
+  ScanItem?: string
+  /**
+   * 扫描资产类型(0:全部资产;1:剔除资产;2:自选资产;3:核心资产)
+   */
+  ScanAssetType?: number
+  /**
+   * 扫描指定账号数量
+   */
+  TargetAppIDCount?: number
+  /**
+   * 扫描资产数量
+   */
+  AssetCount?: number
+  /**
+   * 剔除资产数量
+   */
+  ExcludeAssetCount?: number
+  /**
+   * 扫描计划开启状态
+   */
+  ScanPlanStatus?: string
+  /**
+   * 计划已执行任务数量
+   */
+  TaskCount?: number
+  /**
+   * 时区
+   */
+  ScanPlanTimezone?: string
 }
 
 /**
@@ -26314,6 +26909,20 @@ export interface DescribeVulHostRelateComponentResponse {
 }
 
 /**
+ * ModifyLogAnalysisCLSDeliveryConfig请求参数结构体
+ */
+export interface ModifyLogAnalysisCLSDeliveryConfigRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>多账号场景下数据来源成员AppId列表</p>
+   */
+  SourceAppIds?: Array<number | bigint>
+}
+
+/**
  * CreateImageSensitiveInfoListExportJob请求参数结构体
  */
 export interface CreateImageSensitiveInfoListExportJobRequest {
@@ -26989,6 +27598,60 @@ export interface DescribeBaselineItemRiskListResponse {
 }
 
 /**
+ * 云资源检测规则阈值表单
+ */
+export interface RiskRuleParamField {
+  /**
+   * <p>参数名</p>
+   */
+  Key?: string
+  /**
+   * <p>值类型</p>
+   */
+  Type?: string
+  /**
+   * <p>控件类型</p>
+   */
+  InputType?: string
+  /**
+   * <p>阈值名称</p>
+   */
+  Label?: string
+  /**
+   * <p>阈值说明</p>
+   */
+  Description?: string
+  /**
+   * <p>默认值</p>
+   */
+  DefaultValue?: string
+  /**
+   * <p>可选项</p>
+   */
+  SelectOption?: Array<RiskRuleParamOption>
+  /**
+   * <p>格式校验器名</p>
+   */
+  Rule?: string
+  /**
+   * <p>最小值</p>
+   */
+  Min?: number
+  /**
+   * <p>最大值</p>
+   */
+  Max?: number
+  /**
+   * <p>最少元素数</p>
+   */
+  MinItems?: number
+  /**
+   * <p>最多元素数</p>
+   */
+  MaxItems?: number
+}
+
+/**
  * ModifyMachinesLoginType返回参数结构体
  */
 export interface ModifyMachinesLoginTypeResponse {
@@ -27046,6 +27709,16 @@ export interface DescribeCloudFunctionListResponse {
    * 地域列表选项
    */
   RegionList?: Array<AttributeOptionSet>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * ModifyAgentSecurityConfig返回参数结构体
+ */
+export interface ModifyAgentSecurityConfigResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -28147,6 +28820,88 @@ export interface DspmDbAccountPrivilege {
 }
 
 /**
+ * 漏洞风险信息
+ */
+export interface NetScanVulRiskItem {
+  /**
+   * <p>资产类型</p>
+   */
+  InstanceType?: string
+  /**
+   * <p>实例ID</p>
+   */
+  InstanceId?: string
+  /**
+   * <p>实例名称</p>
+   */
+  InstanceName?: string
+  /**
+   * <p>首次发现时间</p>
+   */
+  FirstFindTime?: string
+  /**
+   * <p>最近发现时间</p>
+   */
+  LastFindTime?: string
+  /**
+   * <p>云账号</p>
+   */
+  Uin?: string
+  /**
+   * <p>appid</p>
+   */
+  Appid?: number
+  /**
+   * <p>处理状态</p>
+   */
+  Status?: number
+  /**
+   * <p>漏洞名称</p>
+   */
+  VulName?: string
+  /**
+   * <p>漏洞地址</p>
+   */
+  VulUrl?: string
+  /**
+   * <p>AI研判</p>
+   */
+  AIJudge?: string
+  /**
+   * <p>漏洞详情</p>
+   */
+  VulDetail?: string
+  /**
+   * <p>风险等级</p>
+   */
+  RiskLevel?: string
+  /**
+   * <p>风险ID</p>
+   */
+  RiskId?: string
+  /**
+   * <p>EM风险ID</p>
+   */
+  EmRiskId?: number
+  /**
+   * <p>主机信息，IP或域名</p>
+   */
+  Host?: string
+  /**
+   * <p>端口</p>
+   */
+  Port?: number
+  /**
+   * <p>云厂商</p>
+   */
+  Provider?: string
+  /**
+   * <p>资产类型图标</p>
+   */
+  AssetTypeIconURL?: string
+}
+
+/**
  * 用户信息
  */
 export interface UserItem {
@@ -28384,6 +29139,16 @@ export interface ProductSupport {
  * ScanBaselineItemList返回参数结构体
  */
 export interface ScanBaselineItemListResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * ModifyLogAnalysisKafkaDeliveryConfig返回参数结构体
+ */
+export interface ModifyLogAnalysisKafkaDeliveryConfigResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -28811,13 +29576,17 @@ export interface CustomRiskRuleDetailItem {
 }
 
 /**
- * 报告项key
+ * DescribeLogAnalysisStorageLanguage返回参数结构体
  */
-export interface ReportItemKey {
+export interface DescribeLogAnalysisStorageLanguageResponse {
   /**
-   * 日志Id列表
+   * <p>产品日志存储语言配置列表</p>
    */
-  TaskLogList: Array<string>
+  StorageLanguageList?: Array<LogAnalysisStorageLanguageEntry>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -30924,6 +31693,20 @@ export interface LoginWhitePlaceInput {
    * <p>城市ID；99999 表示全部城市</p>
    */
   CityId?: number
+}
+
+/**
+ * ModifyRiskRuleParams返回参数结构体
+ */
+export interface ModifyRiskRuleParamsResponse {
+  /**
+   * <p>自定义风险规则返回信息</p>
+   */
+  Message?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -34343,21 +35126,13 @@ export interface UserDspmInfo {
 }
 
 /**
- * DescribeSandboxACLAlertList返回参数结构体
+ * DescribeSecurityRiskTrend请求参数结构体
  */
-export interface DescribeSandboxACLAlertListResponse {
+export interface DescribeSecurityRiskTrendRequest {
   /**
-   * 告警列表
+   * <p>集团账号的成员id</p>
    */
-  Data?: Array<TrafficSandboxACLAlertInfo>
-  /**
-   * 总数量
-   */
-  TotalCount?: number
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
+  MemberId?: Array<string>
 }
 
 /**
@@ -35195,6 +35970,44 @@ export interface ContainerProcessItem {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   StartTime?: string
+}
+
+/**
+ * ModifyAgentSecurityConfig请求参数结构体
+ */
+export interface ModifyAgentSecurityConfigRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>增强日志模式：0 关闭，1 开启；省略不修改</p>
+   */
+  EnhanceLogMode?: number
+  /**
+   * <p>自适应威胁检测：0 关闭，1 开启；省略不修改</p>
+   */
+  MalwarePocMode?: number
+  /**
+   * <p>日志采集类型：tcp_src_port、tcp_ingress、http_egress、http_ingress、app_access。省略不修改；全不选传 [&quot;none&quot;] 或显式空数组；none 不能混传。</p>
+   */
+  LogCollectSettings?: Array<string>
+  /**
+   * <p>资产选择方式：all、tag 或 direct；省略不修改范围，更新范围时必传</p>
+   */
+  AssetSelectionType?: string
+  /**
+   * <p>tag 模式选中的标签 ID</p>
+   */
+  TagIds?: Array<string>
+  /**
+   * <p>direct 模式直选的主机实例 ID</p>
+   */
+  InstanceIDs?: Array<string>
+  /**
+   * <p>all 模式排除的主机实例 ID</p>
+   */
+  ExcludeInstanceIDs?: Array<string>
 }
 
 /**
@@ -36430,6 +37243,16 @@ export interface DescribeBruteAttackConfigEDRRequest {
 }
 
 /**
+ * DescribeAgentSecurityConfig请求参数结构体
+ */
+export interface DescribeAgentSecurityConfigRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+}
+
+/**
  * DescribeCWPSummary返回参数结构体
  */
 export interface DescribeCWPSummaryResponse {
@@ -37074,6 +37897,24 @@ export interface CreateScanTaskRequest {
 }
 
 /**
+ * DescribeAIAgentHostList返回参数结构体
+ */
+export interface DescribeAIAgentHostListResponse {
+  /**
+   * <p>AI Agent 主机列表</p>
+   */
+  HostList?: Array<AIAgentHost>
+  /**
+   * <p>主机总数</p>
+   */
+  TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 规则统计信息
  */
 export interface RuleStatisticsItem {
@@ -37585,6 +38426,20 @@ export interface DescribeImageAssociatedContainerListResponse {
 }
 
 /**
+ * ModifyLogAnalysisKafkaDeliveryDetail请求参数结构体
+ */
+export interface ModifyLogAnalysisKafkaDeliveryDetailRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>按日志分类聚合的投递配置</p>
+   */
+  DeliveryCategories?: Array<LogAnalysisDeliveryCategory>
+}
+
+/**
  * 主机资产指纹-环境变量
  */
 export interface MachineEnv {
@@ -38078,6 +38933,32 @@ export interface DeleteDspmIdentifyComplianceRuleRelationRequest {
 }
 
 /**
+ * 云资源配置检测单个账号参数配置
+ */
+export interface RiskRuleAccountParams {
+  /**
+   * <p>用户AppID</p>
+   */
+  AppID?: number
+  /**
+   * <p>自定义配置参数信息</p>
+   */
+  Params?: string
+  /**
+   * <p>是否已配置</p>
+   */
+  IsCustomized?: boolean
+  /**
+   * <p>不合法参数key</p>
+   */
+  InvalidKeys?: Array<string>
+  /**
+   * <p>最近更新时间</p>
+   */
+  UpdateTime?: string
+}
+
+/**
  * 日志条目
  */
 export interface LogItem {
@@ -38496,6 +39377,20 @@ export interface DescribeDspmIdentifyDistributionStatisticsResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeNetScanVulRiskDetail请求参数结构体
+ */
+export interface DescribeNetScanVulRiskDetailRequest {
+  /**
+   * <p>风险ID</p>
+   */
+  RiskID: string
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
 }
 
 /**
@@ -39133,6 +40028,48 @@ export interface DescribeBruteAttackConfigEDRResponse {
 }
 
 /**
+ * DescribeAgentSecurityConfig返回参数结构体
+ */
+export interface DescribeAgentSecurityConfigResponse {
+  /**
+   * <p>增强日志模式：0 关闭，1 开启</p>
+   */
+  EnhanceLogMode?: number
+  /**
+   * <p>自适应威胁检测：0 关闭，1 开启</p>
+   */
+  MalwarePocMode?: number
+  /**
+   * <p>上报源端口：0 关闭，1 开启</p>
+   */
+  ReportSourcePort?: number
+  /**
+   * <p>已开启的日志采集类型</p>
+   */
+  LogCollectSettings?: Array<string>
+  /**
+   * <p>资产选择方式：all、tag 或 direct；无配置时为 all</p>
+   */
+  AssetSelectionType?: string
+  /**
+   * <p>按标签选择时的标签 ID</p>
+   */
+  TagIds?: Array<string>
+  /**
+   * <p>直选的主机实例 ID</p>
+   */
+  InstanceIDs?: Array<string>
+  /**
+   * <p>全部资产模式下排除的主机实例 ID</p>
+   */
+  ExcludeInstanceIDs?: Array<string>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * TestWebhookReceiver请求参数结构体
  */
 export interface TestWebhookReceiverRequest {
@@ -39144,6 +40081,16 @@ export interface TestWebhookReceiverRequest {
    * <p>自定义测试内容（明文）。不传时使用系统默认测试样例<br>入参限制：长度 0-2048</p>
    */
   Data?: string
+}
+
+/**
+ * DescribeNetScanQuotaInfo请求参数结构体
+ */
+export interface DescribeNetScanQuotaInfoRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
 }
 
 /**
@@ -40264,6 +41211,24 @@ export interface DescribeCWPMachineEnvsRequest {
 }
 
 /**
+ * ModifyLogAnalysisStorageLanguage返回参数结构体
+ */
+export interface ModifyLogAnalysisStorageLanguageResponse {
+  /**
+   * <p>修改结果码，0表示成功</p>
+   */
+  ReturnCode?: number
+  /**
+   * <p>修改结果信息</p>
+   */
+  ReturnMessage?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribePortScanTaskCount请求参数结构体
  */
 export interface DescribePortScanTaskCountRequest {
@@ -40948,6 +41913,24 @@ export interface TableField {
    * 字段敏感信息
    */
   Sensitive?: SensitiveDetail
+}
+
+/**
+ * DeleteAssetTag返回参数结构体
+ */
+export interface DeleteAssetTagResponse {
+  /**
+   * 状态码
+   */
+  Code?: string
+  /**
+   * 信息
+   */
+  Message?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -41711,6 +42694,24 @@ export interface DescribePublicCloudAssetsResponse {
 }
 
 /**
+ * ModifyLogAnalysisAccessAutoSyncConfig返回参数结构体
+ */
+export interface ModifyLogAnalysisAccessAutoSyncConfigResponse {
+  /**
+   * <p>保存结果。0 表示成功</p>
+   */
+  Result?: number
+  /**
+   * <p>结果说明</p>
+   */
+  Msg?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ModifyEdrAlertIsolation返回参数结构体
  */
 export interface ModifyEdrAlertIsolationResponse {
@@ -42167,25 +43168,77 @@ export interface DescribeExposeRiskStatisticsRequest {
 }
 
 /**
- * 漏洞风险信息
+ * 投递详情
  */
-export interface VULRiskInfo {
+export interface LogAnalysisDeliveryConfig {
   /**
-   * 修复建议
+   * <p>产品名</p>
    */
-  Fix?: string
+  Product: string
   /**
-   * 技术参考/参考链接
+   * <p>日志分类</p>
    */
-  References?: string
+  LogCategory: string
   /**
-   * 漏洞描述
+   * <p>投递开关 1:开启 0:关闭</p>
    */
-  Describe?: string
+  Switch: number
   /**
-   * 受影响组件
+   * <p>topic名称</p>
    */
-  ImpactComponent?: Array<VulImpactComponentInfo>
+  TopicName?: string
+  /**
+   * <p>实例ID</p>
+   */
+  InstanceId?: string
+  /**
+   * <p>日志子分类</p>
+   */
+  LogSubCategory?: Array<string>
+  /**
+   * <p>是否全部分类</p>
+   */
+  IsAllSubCategory?: number
+  /**
+   * <p>日志主题 ID</p>
+   */
+  TopicId?: string
+  /**
+   * <p>地域</p>
+   */
+  Region?: string
+  /**
+   * <p>日志名称</p>
+   */
+  LogsetName?: string
+  /**
+   * <p>日志集ID</p>
+   */
+  LogsetId?: string
+  /**
+   * <p>来源账号 Uin 列表</p>
+   */
+  Uin?: Array<string>
+  /**
+   * <p>投递配置对应的memberIDs</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>投递状态:1:正常 2:存在错误 3:失败</p>
+   */
+  DeliveryStatus?: number
+  /**
+   * <p>错误信息</p>
+   */
+  ErrorInfo?: string
+  /**
+   * <p>最近更新时间（只读字段）</p>
+   */
+  UpdateTime?: string
+  /**
+   * <p>来源账号 AppId 列表</p>
+   */
+  AppId?: Array<string>
 }
 
 /**
@@ -42719,6 +43772,36 @@ export interface DescribeDspmIdentifyComplianceGroupListRequest {
 }
 
 /**
+ * DescribeRiskCenterScanPlans请求参数结构体
+ */
+export interface DescribeRiskCenterScanPlansRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * 排序类型
+   */
+  Order?: string
+  /**
+   * 排序字段
+   */
+  By?: string
+  /**
+   * 过滤内容
+   */
+  Filters?: Array<Filters>
+  /**
+   * 分页大小
+   */
+  Limit?: number
+  /**
+   * 偏移量
+   */
+  Offset?: number
+}
+
+/**
  * 云厂商资产数量明细
  */
 export interface CloudAssetInfo {
@@ -42840,25 +43923,13 @@ export interface DescribeSubUserInfoResponse {
 }
 
 /**
- * EDR文件操作规则（ContentType=file_operation，高危命令聚合降噪新增）
+ * ModifyAgentRunModePolicy返回参数结构体
  */
-export interface RuleContentFileOperation {
+export interface ModifyAgentRunModePolicyResponse {
   /**
-   * <p>当前进程命令行信息（可选，未配置时该维度不参与匹配）</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Process?: RuleContentProcessInfo
-  /**
-   * <p>父进程命令行信息（可选，未配置时该维度不参与匹配）</p>
-   */
-  ParentProcess?: RuleContentProcessInfo
-  /**
-   * <p>目标文件路径（正则）</p>
-   */
-  FilePath?: string
-  /**
-   * <p>动作列表（多选为或关系）：read-读 write-写 rename-重命名 delete-删除 truncate-清空内容</p>
-   */
-  FileActions?: Array<string>
+  RequestId?: string
 }
 
 /**
@@ -44630,17 +45701,13 @@ export interface DescribeNetAttackSettingResponse {
 }
 
 /**
- * DescribeAIAgentHostList返回参数结构体
+ * DescribeCFGRiskClassifyTrend返回参数结构体
  */
-export interface DescribeAIAgentHostListResponse {
+export interface DescribeCFGRiskClassifyTrendResponse {
   /**
-   * <p>AI Agent 主机列表</p>
+   * <p>云资源配置检测处置分类趋势</p>
    */
-  HostList?: Array<AIAgentHost>
-  /**
-   * <p>主机总数</p>
-   */
-  TotalCount?: number
+  ClassifyTrendList?: Array<CFGRiskClassifyTrendItem>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -46177,6 +47244,24 @@ export interface DescribeRiskCallRecordRequest {
 }
 
 /**
+ * 任务扫描失败原因
+ */
+export interface TaskFailedReason {
+  /**
+   * <p>用户AppID</p>
+   */
+  AppID?: number
+  /**
+   * <p>用户昵称</p>
+   */
+  Nickname?: string
+  /**
+   * <p>失败原因</p>
+   */
+  Reason?: string
+}
+
+/**
  * 等级扣分明细
  */
 export interface SeverityItem {
@@ -47368,17 +48453,25 @@ export interface DescribeIaCFileReportRequest {
 }
 
 /**
- * DeleteAssetTag返回参数结构体
+ * DescribeRiskRuleParams返回参数结构体
  */
-export interface DeleteAssetTagResponse {
+export interface DescribeRiskRuleParamsResponse {
   /**
-   * 状态码
+   * <p>规则ID</p>
    */
-  Code?: string
+  RuleID?: string
   /**
-   * 信息
+   * <p>规则名称</p>
    */
-  Message?: string
+  RuleName?: string
+  /**
+   * <p>自定义字段配置</p>
+   */
+  Fields?: Array<RiskRuleParamField>
+  /**
+   * <p>当前账号配置信息</p>
+   */
+  AccountParams?: Array<RiskRuleAccountParams>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -49483,13 +50576,17 @@ export interface Machine {
 }
 
 /**
- * DescribeCosAuditDictionaryList返回参数结构体
+ * DescribeDspmAssetIds返回参数结构体
  */
-export interface DescribeCosAuditDictionaryListResponse {
+export interface DescribeDspmAssetIdsResponse {
   /**
-   * <p>结果集</p>
+   * 数据库资产总数
    */
-  DataSet?: Array<CosDictionary>
+  TotalCount?: number
+  /**
+   * 资产id信息
+   */
+  AssetSet?: Array<DspmDbAssetId>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -50171,6 +51268,16 @@ export interface ModifyUebaRuleSwitchRequest {
 }
 
 /**
+ * DescribeLogAnalysisStorageLanguage请求参数结构体
+ */
+export interface DescribeLogAnalysisStorageLanguageRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+}
+
+/**
  * DescribeAssetBaselineRiskList返回参数结构体
  */
 export interface DescribeAssetBaselineRiskListResponse {
@@ -50368,6 +51475,24 @@ export interface RegistryConnDetectResult {
    * <p>主机uuid</p>
    */
   Uuid?: string
+}
+
+/**
+ * 待更新的客户端自定义运行策略参数
+ */
+export interface CsipRunModeCustomPolicyInput {
+  /**
+   * <p>CPU 限制，可选 10/20/30/40/50/60</p>
+   */
+  Cpu?: number
+  /**
+   * <p>内存限制（MB），可选 0/200/300/500</p>
+   */
+  Memory?: number
+  /**
+   * <p>网络包速率限制（pps）</p>
+   */
+  NetworkPps?: number
 }
 
 /**
@@ -51303,6 +52428,124 @@ export interface RelatedEvent {
 }
 
 /**
+ * DescribeSkillScanAlertDetail返回参数结构体
+ */
+export interface DescribeSkillScanAlertDetailResponse {
+  /**
+   * <p>告警记录 ID</p>
+   */
+  ID?: number
+  /**
+   * <p>租户 AppID</p>
+   */
+  AppID?: number
+  /**
+   * <p>主机 UUID</p>
+   */
+  UUID?: string
+  /**
+   * <p>主机 IP 地址</p>
+   */
+  HostIP?: string
+  /**
+   * <p>实例 ID<br>参数格式：形如 ins-xxxxxxxx</p>
+   */
+  InstanceID?: string
+  /**
+   * <p>实例名称</p>
+   */
+  InstanceName?: string
+  /**
+   * <p>归属资产类型<br>枚举值：<br>HOST：主机<br>CONTAINER：容器</p>
+   */
+  BelongAssetType?: string
+  /**
+   * <p>Skill 名称</p>
+   */
+  SkillName?: string
+  /**
+   * <p>Skill 文件路径</p>
+   */
+  SkillPath?: string
+  /**
+   * <p>Skill 作用域</p>
+   */
+  Scope?: string
+  /**
+   * <p>Skill 版本号</p>
+   */
+  Version?: string
+  /**
+   * <p>文件内容 SHA256 哈希值<br>参数格式：sha256:&lt;64位hex&gt;</p>
+   */
+  ContentHash?: string
+  /**
+   * <p>风险等级<br>枚举值：<br>malicious：恶意<br>suspicious：可疑</p>
+   */
+  RiskLevel?: string
+  /**
+   * <p>安全评分<br>取值范围：[0, 100]</p>
+   */
+  SecurityScore?: number
+  /**
+   * <p>主命中规则 ID</p>
+   */
+  PrimaryRuleID?: string
+  /**
+   * <p>检测引擎版本号</p>
+   */
+  EngineVersion?: number
+  /**
+   * <p>处理状态<br>枚举值：<br>0：未处理<br>1：已处理<br>2：已忽略<br>3：已信任</p>
+   */
+  Status?: number
+  /**
+   * <p>告警级别<br>枚举值：<br>high：高危<br>medium：中危</p>
+   */
+  Level?: string
+  /**
+   * <p>首次检出时间<br>参数格式：YYYY-MM-DDTHH:mm:ssZ（ISO8601格式）</p>
+   */
+  CreateTime?: string
+  /**
+   * <p>Skill 功能描述（引擎实时查询返回）</p>
+   */
+  SkillDescription?: string
+  /**
+   * <p>综合风险摘要，概括本次检测发现的主要风险/攻击链（引擎实时查询返回）。传 Language=en-US 时返回英文文案</p>
+   */
+  RiskDescription?: string
+  /**
+   * <p>处置建议（引擎实时查询返回）</p>
+   */
+  Mitigation?: string
+  /**
+   * <p>Skill 能力标签列表（引擎实时查询返回）</p>
+   */
+  CapabilityTags?: Array<SkillCapabilityTag>
+  /**
+   * <p>融合规则目录列表（引擎实时查询返回）</p>
+   */
+  RuleCatalog?: Array<SkillRuleCatalogItem>
+  /**
+   * <p>扫描结果详情列表（引擎实时查询返回）</p>
+   */
+  ScanItems?: Array<SkillScanEngineResult>
+  /**
+   * <p>检测报告链接（引擎实时查询返回）</p>
+   */
+  ReportURL?: string
+  /**
+   * <p>扫描完成时间（引擎实时查询返回）<br>参数格式：ISO8601 格式</p>
+   */
+  ScannedAt?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * AI Agent 命令沙箱插件状态
  */
 export interface CommandPluginState {
@@ -51367,6 +52610,16 @@ export interface ModifySkillScanAlertStatusRequest {
    * 集团账号的成员 id
    */
   MemberId?: Array<string>
+}
+
+/**
+ * ModifyLogAnalysisSplunkDeliveryConfig返回参数结构体
+ */
+export interface ModifyLogAnalysisSplunkDeliveryConfigResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -51548,6 +52801,28 @@ export interface DescribeIaCFileReportResponse {
    * <p>风险列表</p>
    */
   Risks?: Array<IaCFileRisk>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DescribeScanTaskStatus返回参数结构体
+ */
+export interface DescribeScanTaskStatusResponse {
+  /**
+   * <p>失败原因</p>
+   */
+  FailedReasons?: Array<TaskFailedReason>
+  /**
+   * <p>任务ID</p>
+   */
+  TaskID?: string
+  /**
+   * <p>任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务进行中</li></ul>
+   */
+  Status?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -53259,17 +54534,17 @@ export interface DescribeClusterAssetSyncTaskStatusRequest {
 }
 
 /**
- * DescribeCWPMachineWebLocations返回参数结构体
+ * DescribeDspmExportTask返回参数结构体
  */
-export interface DescribeCWPMachineWebLocationsResponse {
+export interface DescribeDspmExportTaskResponse {
   /**
-   * <p>Web站点列表</p>
+   * 任务列表
    */
-  WebLocations?: Array<MachineWebLocation>
+  List?: Array<ExportTask>
   /**
-   * <p>总数</p>
+   * 任务总数
    */
-  Total?: number
+  TotalCount?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -53403,6 +54678,11 @@ export interface CreateImageAssociatedHostListExportJobResponse {
    */
   RequestId?: string
 }
+
+/**
+ * DescribeLogAnalysisAccessAutoSyncConfig请求参数结构体
+ */
+export type DescribeLogAnalysisAccessAutoSyncConfigRequest = null
 
 /**
  * 暴露资产
@@ -53653,39 +54933,17 @@ export interface DescribeDspmIdentifyRuleListResponse {
 }
 
 /**
- * 机器额外信息
+ * DescribeNetScanVulRiskDetail返回参数结构体
  */
-export interface MachineExtraInfo {
+export interface DescribeNetScanVulRiskDetailResponse {
   /**
-   * 公网IP
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>漏洞信息</p>
    */
-  WanIP?: string
+  VulRisk?: NetScanVulRiskItem
   /**
-   * 内网IP
-注意：此字段可能返回 null，表示取不到有效值。
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  PrivateIP?: string
-  /**
-   * 网络类型：1-vpc网络 2-基础网络 3-非腾讯云网络
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  NetworkType?: number
-  /**
-   * VPC ID
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  NetworkName?: string
-  /**
-   * CVM实例ID
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  InstanceID?: string
-  /**
-   * 主机名
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  HostName?: string
+  RequestId?: string
 }
 
 /**
@@ -54279,6 +55537,28 @@ export interface DescribeOtherCloudAssetsRequest {
 }
 
 /**
+ * 漏洞风险信息
+ */
+export interface VULRiskInfo {
+  /**
+   * 修复建议
+   */
+  Fix?: string
+  /**
+   * 技术参考/参考链接
+   */
+  References?: string
+  /**
+   * 漏洞描述
+   */
+  Describe?: string
+  /**
+   * 受影响组件
+   */
+  ImpactComponent?: Array<VulImpactComponentInfo>
+}
+
+/**
  * DescribeCWPMachineWebServices请求参数结构体
  */
 export interface DescribeCWPMachineWebServicesRequest {
@@ -54365,13 +55645,21 @@ export interface DescribeAILinkSettingResponse {
 }
 
 /**
- * DescribeSecurityRiskTrend请求参数结构体
+ * DescribeSandboxACLAlertList返回参数结构体
  */
-export interface DescribeSecurityRiskTrendRequest {
+export interface DescribeSandboxACLAlertListResponse {
   /**
-   * <p>集团账号的成员id</p>
+   * 告警列表
    */
-  MemberId?: Array<string>
+  Data?: Array<TrafficSandboxACLAlertInfo>
+  /**
+   * 总数量
+   */
+  TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -55869,6 +57157,44 @@ export interface DescribeClusterPodListRequest {
    * <p>集群ca证书md5值，集群的唯一标识</p>
    */
   ClusterCaMD5?: string
+}
+
+/**
+ * DescribeLogAnalysisAccessAutoSyncConfig返回参数结构体
+ */
+export interface DescribeLogAnalysisAccessAutoSyncConfigResponse {
+  /**
+   * <p>自动同步开关。true：开启；false：关闭</p>
+   */
+  Enabled?: boolean
+  /**
+   * <p>作为配置模板的源账号 AppId</p>
+   */
+  SourceAppId?: number
+  /**
+   * <p>自动同步目标账号范围。ALL：全部集团成员账号；SPECIFIED：指定成员 + 新纳管账号自动纳入</p>
+   */
+  AccountScope?: string
+  /**
+   * <p>同步模式。1：仅同步未配置的账号；2：全部覆盖</p>
+   */
+  SyncMode?: number
+  /**
+   * <p>是否同步存储语言配置</p>
+   */
+  SyncStorageLanguage?: boolean
+  /**
+   * <p>显式指定的目标成员 AppId 列表（AccountScope=ALL 时可为空）</p>
+   */
+  TargetAppIds?: Array<number | bigint>
+  /**
+   * <p>策略最近更新时间</p>
+   */
+  UpdateTime?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -57835,6 +59161,20 @@ export interface DownloadDspmExportLogRequest {
 }
 
 /**
+ * DescribeSecurityGroupBindCVMs请求参数结构体
+ */
+export interface DescribeSecurityGroupBindCVMsRequest {
+  /**
+   * <p>安全组ID<br>参数格式：形如 sg-xxxxxxxx<br>入参限制：不能为空，且长度不超过64个字符<br>取值参考：通过资产中心的安全组资产列表获取</p>
+   */
+  SecurityGroupID: string
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+}
+
+/**
  * DisableAISchedule请求参数结构体
  */
 export interface DisableAIScheduleRequest {
@@ -58307,6 +59647,16 @@ export interface DescribeDspmLogListResponse {
 }
 
 /**
+ * ModifyLogAnalysisKafkaDeliveryDetail返回参数结构体
+ */
+export interface ModifyLogAnalysisKafkaDeliveryDetailResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeSCFNamespaceList返回参数结构体
  */
 export interface DescribeSCFNamespaceListResponse {
@@ -58387,6 +59737,16 @@ export interface BatchModifyBaselinePolicyResponse {
 }
 
 /**
+ * ModifyBaselineSyncConf返回参数结构体
+ */
+export interface ModifyBaselineSyncConfResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeAssumeRole返回参数结构体
  */
 export interface DescribeAssumeRoleResponse {
@@ -58401,11 +59761,45 @@ export interface DescribeAssumeRoleResponse {
 }
 
 /**
- * ModifyBaselineSyncConf返回参数结构体
+ * 单个资产上单个检测项的风险结果记录。
  */
-export interface ModifyBaselineSyncConfResponse {
+export interface BaselineItemRiskRecord {
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>风险记录主键 ID。</p>
    */
-  RequestId?: string
+  ID?: number
+  /**
+   * <p>命中风险的主机资产信息，无数据时为 null。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  HostInfo?: BaselineHostAsset
+  /**
+   * <p>集群资产信息，无数据时为 null。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ClusterInfo?: BaselineClusterAsset
+  /**
+   * <p>命中资产的资产类型。取值：</p><ul><li>HOST：主机</li><li>CLUSTER：集群</li><li>POD：Pod</li><li>CONTAINER：容器</li><li>IMAGE：镜像</li></ul>
+   */
+  AssetType?: string
+  /**
+   * <p>风险检测结果状态。取值：</p><ul><li>CHECKING：检测中</li><li>PASS：通过</li><li>NOT_PASS：未通过</li><li>CHECK_FAILED：检测失败</li><li>NOT_INVOLVED：不涉及</li><li>IGNORED：已忽略</li></ul>
+   */
+  ResultStatus?: string
+  /**
+   * <p>最近检查时间。</p>
+   */
+  LatestCheckTime?: string
+  /**
+   * <p>基线检测项 ID。</p>
+   */
+  ItemID?: number
+  /**
+   * <p>风险事件 ID，用于唯一标识该风险记录。</p>
+   */
+  RiskID?: string
+  /**
+   * <p>本次扫描的全局 JobID。</p>
+   */
+  JobID?: string
 }
