@@ -367,6 +367,15 @@ describe("fetch proxy resolution", () => {
       expect(await requestProxy("https://cvm.tencentcloudapi.com/", {}, env)).toBe(proxy)
     })
 
+    it("treats an empty lowercase all_proxy as unset and keeps legacy http_proxy fallback", async () => {
+      const proxy = "http://legacy.example:8080"
+      const env = {
+        all_proxy: "",
+        http_proxy: proxy,
+      }
+      expect(await requestProxy("https://cvm.tencentcloudapi.com/", {}, env)).toBe(proxy)
+    })
+
     it("allows lowercase http_proxy in CGI environment", async () => {
       const proxy = "http://proxy.example:8080"
       const env = {
