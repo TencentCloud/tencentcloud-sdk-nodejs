@@ -1543,6 +1543,10 @@ export interface TrainToolConfig {
    * <p>Hang 超时时间</p><p>取值范围：[1, 14400]</p><p>单位：分</p>
    */
   LogHangTimeoutInMinute?: number
+  /**
+   * <p>是否开启训练诊断</p><p>默认值：false</p><p>只能在创建任务时指定，运行中不可修改；任务重启沿用创建时的值。</p>
+   */
+  EnableProfiling?: boolean
 }
 
 /**
@@ -14896,6 +14900,10 @@ export interface TrainingTaskSetItem {
    * <p>操作者信息</p>
    */
   LatestOperatorInfo?: OperatorInfo
+  /**
+   * <p>训练任务最新实例ID</p>
+   */
+  LatestInstanceId?: string
 }
 
 /**

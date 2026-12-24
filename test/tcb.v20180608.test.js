@@ -278,6 +278,16 @@ it("tcb.v20180608.DescribePlatformCreditsUsageDetail", async function () {
     }
 })
 
+it("tcb.v20180608.DescribePGRealtimeSettings", async function () {
+    try {
+       const data = await client.DescribePGRealtimeSettings({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tcb.v20180608.AddProvider", async function () {
     try {
        const data = await client.AddProvider({})
@@ -1111,6 +1121,16 @@ it("tcb.v20180608.DeleteCloudApp", async function () {
 it("tcb.v20180608.DescribeCloudBaseRunBuildLog", async function () {
     try {
        const data = await client.DescribeCloudBaseRunBuildLog({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tcb.v20180608.ModifyPGRealtimeSettings", async function () {
+    try {
+       const data = await client.ModifyPGRealtimeSettings({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

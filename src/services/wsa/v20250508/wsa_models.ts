@@ -55,6 +55,14 @@ export interface SearchProRequest {
    * <p>是否返回content全文，未传参默认返回截断content</p><p>枚举值：</p><ul><li>true： 返回content全文</li><li>false： 不返回content</li></ul>
    */
   NeedContent?: boolean
+  /**
+   * <p>请求版本</p><p>枚举值：</p><ul><li>general： 通用版</li><li>flagship： 旗舰版</li></ul><p>默认值：不传时使用账号在控制台设置的默认版本</p>
+   */
+  VersionID?: string
+  /**
+   * <p>信源范围控制</p><p>枚举值：</p><ul><li>global_acc： 召回境内+境外低风险站点</li><li>cn_only： 只召回境内站点，过滤全部境外站点</li><li>icp_only： 只召回境内有ICP备案站点</li></ul>
+   */
+  SourceScope?: string
 }
 
 /**

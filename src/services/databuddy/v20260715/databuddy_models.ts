@@ -4026,6 +4026,11 @@ export interface GetWorkflowTaskRunRsp {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   FileArrivalConfig?: FileArrivalConfig
+  /**
+   * <p>任务输出参数（JSON 字符串）。物理任务来自执行平台 BatchDescribeJobMetaData 的 ParamJson，质量任务取 RunResult。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  OutputParams?: string
 }
 
 /**
@@ -5794,6 +5799,11 @@ export interface WorkflowTaskRun {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   FileArrivalConfig?: FileArrivalConfig
+  /**
+   * <p>任务输出参数（JSON 字符串）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  OutputParams?: string
 }
 
 /**

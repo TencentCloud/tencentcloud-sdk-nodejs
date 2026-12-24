@@ -23,6 +23,7 @@ import {
   DescribeDeviceHardwareInfoListRspData,
   DeleteAccountGroupResourcesRequest,
   DeleteDeliveryStrategyResponse,
+  DeleteINacNetDevResponse,
   DescribeAccountResourcesData,
   Paging,
   ModifyVirtualDeviceGroupsReqItem,
@@ -49,6 +50,7 @@ import {
   DeliveryStrategyData,
   ModifyDeliveryStrategyResponse,
   DescribeAccountGroupsRequest,
+  DescribeResourceGrantedVirtualGroupsResponse,
   DescribeDeviceVirtualGroupsResponse,
   CreateBusinessResourceResponse,
   DescribeVirtualAccountsData,
@@ -60,7 +62,7 @@ import {
   CreateDeviceTaskRequest,
   DeviceDetail,
   DescribeAggrSoftDeviceListRequest,
-  DescribeResourceGrantedVirtualGroupsResponse,
+  DeleteAccountGroupResponse,
   DescribeSoftCensusListByDeviceRequest,
   GrantedAccountItem,
   DescribeResourceGrantedAccountGroupsData,
@@ -68,7 +70,7 @@ import {
   DescribeResourceGrantedAccountGroupsResponse,
   DirectoryConfigResultData,
   DescribeProfileFieldsMenuRequest,
-  DeleteAccountGroupResponse,
+  BindBusinessResourceConnectorGroupResponse,
   DescribeLocalAccountsRequest,
   CreateDeviceTaskResponse,
   CreateCompanyDirectoryConfigRequest,
@@ -82,6 +84,7 @@ import {
   BindBusinessResourceConnectorGroupRequest,
   DeliverServerItem,
   DeleteResourceData,
+  NetDevRadiusInfo,
   ModifyDeliveryServerResponse,
   DescribeSoftCensusListByDeviceData,
   DescribeDeviceSecurityInfoData,
@@ -106,6 +109,8 @@ import {
   ProfileTips,
   DescribeBusinessResourceData,
   DescribeAccountGroupsPageResp,
+  DescribeINacNetDeviceListData,
+  DescribeINacNetDeviceListRequest,
   DescribeDeviceSecurityInfoRequest,
   DescribeDLPEdgeNodesResponse,
   DescribeDeliveryStrategyResponse,
@@ -124,6 +129,7 @@ import {
   CreateDLPFileDetectTaskResponse,
   CreateDLPFileDetectTaskData,
   BindVirtualAccountResultData,
+  DescribeINacNetDeviceListResponse,
   DescribeDLPEdgeNodesRequest,
   DescribeAccountVirtualGroupsResponse,
   DescribeDeliveryServerResponse,
@@ -146,6 +152,7 @@ import {
   CreateDLPFileDetectionTaskData,
   DescribeDeviceVirtualGroupsPageRsp,
   CreateCompanyDirectoryConfigResponse,
+  ModifyINacNetDevConfigRequest,
   AggrSoftDeviceRow,
   AccountUserIdItem,
   DeleteDeviceVirtualGroupResponse,
@@ -174,6 +181,7 @@ import {
   DescribeDLPEdgeNodeGroupsResponse,
   Filter,
   GrantResourcesByVirtualGroupsResponse,
+  NetDeviceDetail,
   DeliveryStrategyItem,
   ModifyDeviceTrustStatusRequest,
   DescribeDeviceSecurityInfoResponse,
@@ -182,7 +190,9 @@ import {
   DeleteDeliveryServerResponse,
   DescribeDirectAccountGroupResourcesResponse,
   SimpleRule,
+  CreateINacNetDevData,
   DeleteBusinessResourceRequest,
+  CreateINacNetDevRequest,
   DescribeDLPFileDetectTaskResultRequest,
   DescribeDeviceDetailListRequest,
   DeviceServiceInfo,
@@ -194,7 +204,7 @@ import {
   DescribeVirtualAccountsPageData,
   GetAccountGroupData,
   Sort,
-  BindBusinessResourceConnectorGroupResponse,
+  CreateINacNetDevResponse,
   ModifyCompanyDirectoryConfigResponse,
   DescribeDLPEdgeNodeGroupsRspData,
   DescribeDirectAccountGroupResourcesRequest,
@@ -216,6 +226,8 @@ import {
   RuleItem,
   DescribeDeviceHardwareInfoListRequest,
   DeviceProfile,
+  ModifyINacNetDevConfigResponse,
+  DeleteINacNetDevRequest,
   ModifyDeliveryServerData,
   DescribeAggrSoftDetailResponse,
   DescribeVirtualAccountsResponse,
@@ -474,6 +486,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 修改网络设备配置
+   */
+  async ModifyINacNetDevConfig(
+    req: ModifyINacNetDevConfigRequest,
+    cb?: (error: string, rep: ModifyINacNetDevConfigResponse) => void
+  ): Promise<ModifyINacNetDevConfigResponse> {
+    return this.request("ModifyINacNetDevConfig", req, cb)
+  }
+
+  /**
    * 生成特权码，私有化调用path为：capi/Assets/Device/CreatePrivilegeCode，生成的特权码、卸载码，仅对该设备当天有效
    */
   async CreatePrivilegeCode(
@@ -484,7 +506,7 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 列表虚拟组的账户，私有化调用path为：/capi/Assets/AccountVirtualGroup/DescribeVirtualAccounts，从7.x版本开始支持
+   * 列表虚拟组的账户
    */
   async DescribeVirtualAccounts(
     req: DescribeVirtualAccountsRequest,
@@ -594,7 +616,17 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 创建业务资源
+   * 创建网络设备
+   */
+  async CreateINacNetDev(
+    req: CreateINacNetDevRequest,
+    cb?: (error: string, rep: CreateINacNetDevResponse) => void
+  ): Promise<CreateINacNetDevResponse> {
+    return this.request("CreateINacNetDev", req, cb)
+  }
+
+  /**
+   * 创建业务资源，会对一些必填参数进行校验和参数合法性校验，创建业务资源时，先调用下校验相同业务资源接口，看资源是不是有冲突。创建时也会做校验，但没有返回对应的异常信息
    */
   async CreateBusinessResource(
     req: CreateBusinessResourceRequest,
@@ -664,7 +696,7 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 以分页的方式查询账号分组列表，私有化调用path为：/capi/Assets/DescribeAccountGroups
+   * 以分页的方式查询账号分组列表
    */
   async DescribeAccountGroups(
     req: DescribeAccountGroupsRequest,
@@ -716,7 +748,7 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 修改业务资源
+   * 修改业务资源，会对一些必填参数进行校验和参数合法性校验，修改业务资源时，先调用下校验相同业务资源接口，看资源是不是有冲突。修改时也会做校验，但没有返回对应的异常信息
    */
   async ModifyBusinessResource(
     req: ModifyBusinessResourceRequest,
@@ -796,6 +828,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 删除网络设备
+   */
+  async DeleteINacNetDev(
+    req: DeleteINacNetDevRequest,
+    cb?: (error: string, rep: DeleteINacNetDevResponse) => void
+  ): Promise<DeleteINacNetDevResponse> {
+    return this.request("DeleteINacNetDev", req, cb)
+  }
+
+  /**
    * 终端自定义分组批量增减终端，私有化调用path为：/capi/Assets/Device/ModifyVirtualDeviceGroups
    */
   async ModifyVirtualDeviceGroups(
@@ -813,6 +855,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeBusinessResourcesResponse) => void
   ): Promise<DescribeBusinessResourcesResponse> {
     return this.request("DescribeBusinessResources", req, cb)
+  }
+
+  /**
+   * 获取网络设备列表
+   */
+  async DescribeINacNetDeviceList(
+    req: DescribeINacNetDeviceListRequest,
+    cb?: (error: string, rep: DescribeINacNetDeviceListResponse) => void
+  ): Promise<DescribeINacNetDeviceListResponse> {
+    return this.request("DescribeINacNetDeviceList", req, cb)
   }
 
   /**

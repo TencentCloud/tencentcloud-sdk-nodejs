@@ -2521,6 +2521,10 @@ export interface SpaceInfo {
    * <p>实例的内网IP</p>
    */
   PrivateIpAddresses?: Array<string>
+  /**
+   * <p>竞价工作空间实例回收的时间</p><p>参数格式：2026-12-02 17:46:11</p>
+   */
+  SpotTerminationTime?: string
 }
 
 /**

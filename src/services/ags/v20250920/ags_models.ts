@@ -4137,6 +4137,10 @@ export interface StartSandboxInstanceRequest {
    * <p>桌面电脑环境类沙箱配置</p>
    */
   ComputerConfiguration?: ComputerConfiguration
+  /**
+   * <p>指定配额组</p>
+   */
+  QuotaGroupId?: string
 }
 
 /**

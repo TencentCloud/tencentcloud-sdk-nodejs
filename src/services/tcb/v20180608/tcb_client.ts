@@ -166,7 +166,7 @@ import {
   ExecutePGSqlResponse,
   DescribeCreditsUsageRequest,
   DescribeMySQLClusterDetailRequest,
-  DescribePlatformCreditsUsageRequest,
+  ModifyEnvExtraRequest,
   CreateStaticStoreRequest,
   DescribeBillingInfoResponse,
   DescribeEnvsRequest,
@@ -205,6 +205,7 @@ import {
   CurveResource,
   PreviewPGUserMigrationsResponse,
   CreateMySQLRequest,
+  DescribePGRealtimeSettingsResponse,
   PasswordUpdateLoginConfig,
   CreateCloudAppResponse,
   PostgreSQLInfo,
@@ -223,6 +224,7 @@ import {
   ModifySafeRuleResponse,
   CloudAppWebHook,
   DeleteCloudAppVersionRequest,
+  ModifyPGRealtimeSettingsRequest,
   QpsConfig,
   DescribeCloudAppInfoResponse,
   EnvBillingInfoItem,
@@ -389,6 +391,7 @@ import {
   BuildArtifactInfo,
   HTTPServiceCacheParams,
   SMSTemplateParams,
+  ModifyPGRealtimeSettingsResponse,
   DescribeCloudAppInfoRequest,
   CreateEnvResourceRequest,
   DeleteCustomAuthProviderRequest,
@@ -427,7 +430,7 @@ import {
   DescribeEnvPlansRequest,
   DescribeBaasPackageListResponse,
   Provider,
-  ModifyEnvExtraRequest,
+  DescribePlatformCreditsUsageRequest,
   CloudAppFilter,
   User,
   Variable,
@@ -451,6 +454,7 @@ import {
   DescribeClientRequest,
   MigrationConflict,
   CloudAppTrigger,
+  DescribePGRealtimeSettingsRequest,
   DescribePlatformAccountCircleRequest,
   MongoConnector,
   HTTPServiceDomainParam,
@@ -813,6 +817,16 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
     cb?: (error: string, rep: DescribePlatformCreditsUsageDetailResponse) => void
   ): Promise<DescribePlatformCreditsUsageDetailResponse> {
     return this.request("DescribePlatformCreditsUsageDetail", req, cb)
+  }
+
+  /**
+   * 查询 Realtime 配置信息，包括冻结状态，连接数量、消息频率、消息大小等设置
+   */
+  async DescribePGRealtimeSettings(
+    req: DescribePGRealtimeSettingsRequest,
+    cb?: (error: string, rep: DescribePGRealtimeSettingsResponse) => void
+  ): Promise<DescribePGRealtimeSettingsResponse> {
+    return this.request("DescribePGRealtimeSettings", req, cb)
   }
 
   /**
@@ -1788,6 +1802,20 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
     cb?: (error: string, rep: DescribeCloudBaseRunBuildLogResponse) => void
   ): Promise<DescribeCloudBaseRunBuildLogResponse> {
     return this.request("DescribeCloudBaseRunBuildLog", req, cb)
+  }
+
+  /**
+     * 修改 Realtime 配置信息，可开启/关闭 Realtime 能力，关闭后断开所有已有连接。可更改 连接数、消息频率、消息体积等限制。
+
+使用时可配合 DescribePGRealtimeSettings 获取目前配置，基于当前配置可按需增量调整。
+
+资源描述六段式为 `qcs::tcb:${Region}:uin/:env/${EnvId}`
+     */
+  async ModifyPGRealtimeSettings(
+    req: ModifyPGRealtimeSettingsRequest,
+    cb?: (error: string, rep: ModifyPGRealtimeSettingsResponse) => void
+  ): Promise<ModifyPGRealtimeSettingsResponse> {
+    return this.request("ModifyPGRealtimeSettings", req, cb)
   }
 
   /**

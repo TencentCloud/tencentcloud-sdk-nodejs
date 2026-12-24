@@ -102,6 +102,16 @@ export interface DeleteDeliveryStrategyResponse {
 }
 
 /**
+ * DeleteINacNetDev返回参数结构体
+ */
+export interface DeleteINacNetDevResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 数据集
  */
 export interface DescribeAccountResourcesData {
@@ -222,41 +232,33 @@ export interface ModifyBusinessResourceRequest {
    */
   AreaId: number
   /**
-   * <p>业务资源协议类型,3：所有,2：UDP，1：TCP(只支持32位)</p>
-   */
-  Protocol: number
-  /**
-   * <p>业务资源名称，同一个资源模块下面不可重复</p>
-   */
-  ServiceName: string
-  /**
    * <p>业务资源优先级 1-65535(只支持32位)</p>
    */
   Levels: number
   /**
-   * <p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
+   * <p>业务资源协议类型,3：所有,2：UDP，1：TCP(只支持32位)</p>
    */
-  ServiceType: string
-  /**
-   * <p>业务资源端口 all,1-65535</p>
-   */
-  ServicePort: string
-  /**
-   * <p>修改业务资源的id(只支持32位)</p>
-   */
-  ServiceId: number
+  Protocol: number
   /**
    * <p>业务资源地址(ip、域名、ip段)</p>
    */
   ServiceAddress: string
   /**
-   * <p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
+   * <p>修改业务资源的id(只支持32位)</p>
    */
-  DirectConn?: number
+  ServiceId: number
   /**
-   * <p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
+   * <p>业务资源名称，同一个资源模块下面不可重复</p>
    */
-  ConnectivityCheckSwitch?: number
+  ServiceName: string
+  /**
+   * <p>业务资源端口 all,1-65535</p>
+   */
+  ServicePort: string
+  /**
+   * <p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
+   */
+  ServiceType: string
   /**
    * <p>连通性检查测试间隔数值，最小为1，默认1(只支持32位)</p>
    */
@@ -266,29 +268,37 @@ export interface ModifyBusinessResourceRequest {
    */
   ConnectivityCheckIntervalUnit?: string
   /**
-   * <p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
+   * <p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
    */
-  ServiceNetwork?: number
-  /**
-   * <p>是否启用L3网络：1-不启用 2-启用，默认1</p>
-   */
-  WireGuardTunnel?: number
+  ConnectivityCheckSwitch?: number
   /**
    * <p>资源描述</p>
    */
   Description?: string
   /**
-   * <p>URL审计开关：0-关闭 1-开启，默认0</p>
+   * <p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
    */
-  URLAuditState?: number
+  DirectConn?: number
+  /**
+   * <p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
+   */
+  ServiceNetwork?: number
   /**
    * <p>URL审计证书ID列表，多个用分号分隔</p>
    */
   URLAuditId?: string
   /**
+   * <p>URL审计开关：0-关闭 1-开启，默认0</p>
+   */
+  URLAuditState?: number
+  /**
    * <p>URL审计路径，多个用分号分隔</p>
    */
   URLPath?: string
+  /**
+   * <p>是否启用L3网络：1-不启用 2-启用，默认1</p>
+   */
+  WireGuardTunnel?: number
 }
 
 /**
@@ -850,7 +860,7 @@ export interface ModifyDeliveryStrategyResponse {
  */
 export interface DescribeAccountGroupsRequest {
   /**
-   * 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+   * <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
    */
   DomainInstanceId?: string
   /**
@@ -879,6 +889,20 @@ export interface DescribeAccountGroupsRequest {
 }
 
 /**
+ * DescribeResourceGrantedVirtualGroups返回参数结构体
+ */
+export interface DescribeResourceGrantedVirtualGroupsResponse {
+  /**
+   * 查询的数据集合
+   */
+  Data?: DescribeResourceGrantedVirtualGroupsData
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeDeviceVirtualGroups返回参数结构体
  */
 export interface DescribeDeviceVirtualGroupsResponse {
@@ -898,7 +922,6 @@ export interface DescribeDeviceVirtualGroupsResponse {
 export interface CreateBusinessResourceResponse {
   /**
    * <p>创建业务资源响应的数据</p>
-注意：此字段可能返回 null，表示取不到有效值。
    */
   Data?: CreateBusinessResourceData
   /**
@@ -1053,11 +1076,11 @@ export interface DeviceNetworkInfo {
  */
 export interface DescribeAccountVirtualGroupsRequest {
   /**
-   * 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+   * <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
    */
   DomainInstanceId?: string
   /**
-   * <p>滤条件、分页参数</p><li>Name - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按账号虚拟组名称过滤。</li>
+   * <p>过滤条件、分页参数</p><li>Name - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按账号虚拟组名称过滤。</li>
    */
   Condition?: Condition
   /**
@@ -1401,6 +1424,14 @@ export interface DeviceDetail {
    */
   AccountGroupId?: number
   /**
+   * <p>活跃状态 ，1： 活跃、 0： 不活跃</p>
+   */
+  ActiveStatus?: number
+  /**
+   * <p>最新登录时间</p>
+   */
+  LatestLoginTime?: string
+  /**
    * <p>是否开启录屏权限，仅macOS， 0： 未开启 、1： 开启</p>
    */
   ScreenRecordingPermission?: number
@@ -1449,13 +1480,9 @@ export interface DescribeAggrSoftDeviceListRequest {
 }
 
 /**
- * DescribeResourceGrantedVirtualGroups返回参数结构体
+ * DeleteAccountGroup返回参数结构体
  */
-export interface DescribeResourceGrantedVirtualGroupsResponse {
-  /**
-   * 查询的数据集合
-   */
-  Data?: DescribeResourceGrantedVirtualGroupsData
+export interface DeleteAccountGroupResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -1626,9 +1653,9 @@ export interface DescribeProfileFieldsMenuRequest {
 }
 
 /**
- * DeleteAccountGroup返回参数结构体
+ * BindBusinessResourceConnectorGroup返回参数结构体
  */
-export interface DeleteAccountGroupResponse {
+export interface BindBusinessResourceConnectorGroupResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -1987,6 +2014,44 @@ export interface DeleteResourceData {
 }
 
 /**
+ * Radius列表
+ */
+export interface NetDevRadiusInfo {
+  /**
+   * <p>名称</p>
+   */
+  Name?: string
+  /**
+   * <p>IP地址</p>
+   */
+  Ip?: string
+  /**
+   * <p>员工认证端口</p>
+   */
+  EmployeeAuthPort?: number
+  /**
+   * <p>员工计费端口</p>
+   */
+  EmployeeAccountingPort?: number
+  /**
+   * <p>访客认证端口</p>
+   */
+  GuestAuthPort?: number
+  /**
+   * <p>访客计费端口</p>
+   */
+  GuestAccountingPort?: number
+  /**
+   * <p>有线计费端口</p>
+   */
+  WiredAccountingPort?: number
+  /**
+   * <p>有线认证端口</p>
+   */
+  WiredAuthPort?: number
+}
+
+/**
  * ModifyDeliveryServer返回参数结构体
  */
 export interface ModifyDeliveryServerResponse {
@@ -2123,7 +2188,7 @@ export interface UnbindVirtualAccountsRequest {
    */
   AccountUserList?: Array<AccountUserIdItem>
   /**
-   * Comment: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+   * <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
    */
   DomainInstanceId?: string
 }
@@ -2137,11 +2202,11 @@ export interface DescribeVirtualAccountsRequest {
    */
   VirtualGroupId: number
   /**
-   * 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+   * <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
    */
   DomainInstanceId?: string
   /**
-   * <p>滤条件、分页参数</p><li>UserName - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户名称过滤。</li><li>UserId - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户账号过滤。</li><li>Phone - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按电话过滤。</li>
+   * <p>过滤条件、分页参数</p><li>UserName - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户名称过滤。</li><li>UserId - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户账号过滤。</li><li>Phone - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按电话过滤。</li>
    */
   Condition?: Condition
 }
@@ -2165,37 +2230,29 @@ export interface CreateBusinessResourceRequest {
    */
   AreaId: number
   /**
-   * <p>业务资源协议类型, 1:UDP, 2:TCP, 3:所有协议(只支持32位)</p>
-   */
-  Protocol: number
-  /**
-   * <p>业务资源名称，同一个资源模块下面不可重复</p>
-   */
-  ServiceName: string
-  /**
-   * <p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
-   */
-  ServiceType: string
-  /**
-   * <p>业务资源端口 all,1-65535</p>
-   */
-  ServicePort: string
-  /**
    * <p>业务资源优先级 1-65535(只支持32位)</p>
    */
   Levels: number
+  /**
+   * <p>业务资源协议类型, 1:UDP, 2:TCP, 3:所有协议(只支持32位)</p>
+   */
+  Protocol: number
   /**
    * <p>业务资源地址(ip、域名、ip段)</p>
    */
   ServiceAddress: string
   /**
-   * <p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
+   * <p>业务资源名称，同一个资源模块下面不可重复</p>
    */
-  DirectConn?: number
+  ServiceName: string
   /**
-   * <p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
+   * <p>业务资源端口 all,1-65535</p>
    */
-  ConnectivityCheckSwitch?: number
+  ServicePort: string
+  /**
+   * <p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
+   */
+  ServiceType: string
   /**
    * <p>连通性检查测试间隔数值，最小为1，默认1(只支持32位)</p>
    */
@@ -2205,33 +2262,41 @@ export interface CreateBusinessResourceRequest {
    */
   ConnectivityCheckIntervalUnit?: string
   /**
-   * <p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
+   * <p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
    */
-  ServiceNetwork?: number
-  /**
-   * <p>是否启用L3网络：1-不启用 2-启用，默认1</p>
-   */
-  WireGuardTunnel?: number
+  ConnectivityCheckSwitch?: number
   /**
    * <p>资源描述</p>
    */
   Description?: string
   /**
-   * <p>URL审计开关：0-关闭 1-开启，默认0</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+   * <p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
    */
-  URLAuditState?: number
+  DirectConn?: number
+  /**
+   * <p>证书Id</p>
+   */
+  SSLCertId?: string
+  /**
+   * <p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
+   */
+  ServiceNetwork?: number
   /**
    * <p>URL审计证书ID列表，多个用分号分隔</p>
    */
   URLAuditId?: string
   /**
+   * <p>URL审计开关：0-关闭 1-开启，默认0</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+   */
+  URLAuditState?: number
+  /**
    * <p>URL审计路径，多个用分号分隔</p>
    */
   URLPath?: string
   /**
-   * <p>证书Id</p>
+   * <p>是否启用L3网络：1-不启用 2-启用，默认1</p>
    */
-  SSLCertId?: string
+  WireGuardTunnel?: number
 }
 
 /**
@@ -2282,7 +2347,6 @@ export interface ExportSoftwareInformationListResponse {
 export interface CreateBusinessResourceData {
   /**
    * 创建成功的业务资源数据id
-注意：此字段可能返回 null，表示取不到有效值。
    */
   ServiceId?: number
 }
@@ -2416,66 +2480,66 @@ export interface DescribeDeviceChildGroupsRequest {
  */
 export interface AggrCategorySoftDetailRow {
   /**
-   * ID
+   * <p>软件列表行序号（从 0 开始递增）</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ID?: number
   /**
-   * 软件名称
+   * <p>软件名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Name?: string
   /**
-   * 盗版风险
+   * <p>盗版风险</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   PiracyRisk?: number
   /**
-   * 系统平台
+   * <p>系统平台</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   OsType?: number
   /**
-   * 企业名
+   * <p>企业名</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   CorpName?: string
   /**
-   * 安装设备数量(只支持32位)
+   * <p>安装设备数量(只支持32位)</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   InstalledDeviceNum?: number
   /**
-   * 盗版安装设备数
+   * <p>盗版安装设备数</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   PiracyInstalledDeviceNum?: number
   /**
-   * 已安装用户数
+   * <p>已安装用户数</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   InstalledUserNum?: number
   /**
-   * 盗版软件用户数
+   * <p>盗版软件用户数</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   PiracyInstalledUserNum?: number
   /**
-   * 授权总数
+   * <p>授权总数</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AuthNum?: number
   /**
-   * 正版率
+   * <p>正版率</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   GenuineRate?: number
   /**
-   * 有新版本可升级的设备数量
+   * <p>有新版本可升级的设备数量</p>
    */
   UpgradableDeviceNum?: number
   /**
-   * 有新版本可升级的设备数量
+   * <p>有新版本可升级的设备数量（下线废弃）</p>
    */
   UpgradeDeviceNum?: number
 }
@@ -2820,6 +2884,34 @@ export interface DescribeAccountGroupsPageResp {
 }
 
 /**
+ * 获取网络设备列表响应返回数据
+ */
+export interface DescribeINacNetDeviceListData {
+  /**
+   * <p>总数</p>
+   */
+  Count?: number
+  /**
+   * <p>网络设备列表</p>
+   */
+  NetDeviceList?: Array<NetDeviceDetail>
+  /**
+   * <p>Radius列表</p>
+   */
+  RadiusList?: Array<NetDevRadiusInfo>
+}
+
+/**
+ * DescribeINacNetDeviceList请求参数结构体
+ */
+export interface DescribeINacNetDeviceListRequest {
+  /**
+   * <p>分页查询条件</p>
+   */
+  Condition?: Condition
+}
+
+/**
  * DescribeDeviceSecurityInfo请求参数结构体
  */
 export interface DescribeDeviceSecurityInfoRequest {
@@ -3140,6 +3232,20 @@ export interface BindVirtualAccountResultData {
    * <p>登录账号（通过AccountUserList传入时回显，否则为空）</p>
    */
   UserId?: string
+}
+
+/**
+ * DescribeINacNetDeviceList返回参数结构体
+ */
+export interface DescribeINacNetDeviceListResponse {
+  /**
+   * <p>返回数据</p>
+   */
+  Data?: DescribeINacNetDeviceListData
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -3622,6 +3728,56 @@ export interface CreateCompanyDirectoryConfigResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * ModifyINacNetDevConfig请求参数结构体
+ */
+export interface ModifyINacNetDevConfigRequest {
+  /**
+   * <p>设备ID</p>
+   */
+  Id?: number
+  /**
+   * <p>设备名称</p>
+   */
+  Name?: string
+  /**
+   * <p>IP地址</p>
+   */
+  Ip?: string
+  /**
+   * <p>MAC地址</p>
+   */
+  Mac?: string
+  /**
+   * <p>CoA端口</p>
+   */
+  CoAPort?: number
+  /**
+   * <p>开启能力类型（1:访客wifi, 2:员工wifi, 3:有线）</p>
+   */
+  UseType?: Array<number | bigint>
+  /**
+   * <p>认证地址</p>
+   */
+  AuthAddress?: string
+  /**
+   * <p>用户名字段</p>
+   */
+  UsernameField?: string
+  /**
+   * <p>密码字段</p>
+   */
+  PasswordField?: string
+  /**
+   * <p>品牌</p>
+   */
+  Brand?: string
+  /**
+   * <p>自定义字段</p>
+   */
+  CustomField?: string
 }
 
 /**
@@ -4246,6 +4402,60 @@ export interface GrantResourcesByVirtualGroupsResponse {
 }
 
 /**
+ * 网络设备列表
+ */
+export interface NetDeviceDetail {
+  /**
+   * <p>设备ID</p>
+   */
+  Id?: number
+  /**
+   * <p>设备名称</p>
+   */
+  Name?: string
+  /**
+   * <p>IP地址</p>
+   */
+  Ip?: string
+  /**
+   * <p>MAC地址</p>
+   */
+  Mac?: string
+  /**
+   * <p>CoA端口</p>
+   */
+  CoAPort?: number
+  /**
+   * <p>开启能力类型（1:访客wifi, 2:员工wifi, 3:有线）</p>
+   */
+  UseType?: Array<number | bigint>
+  /**
+   * <p>共享密钥</p>
+   */
+  Secret?: string
+  /**
+   * <p>认证地址</p>
+   */
+  AuthAddress?: string
+  /**
+   * <p>用户名字段</p>
+   */
+  UsernameField?: string
+  /**
+   * <p>密码字段</p>
+   */
+  PasswordField?: string
+  /**
+   * <p>品牌</p>
+   */
+  Brand?: string
+  /**
+   * <p>自定义字段</p>
+   */
+  CustomField?: string
+}
+
+/**
  * 数据
  */
 export interface DeliveryStrategyItem {
@@ -4394,6 +4604,16 @@ export interface SimpleRule {
 }
 
 /**
+ * 创建网络设备响应返回数据
+ */
+export interface CreateINacNetDevData {
+  /**
+   * <p>新建设备ID</p>
+   */
+  Id?: number
+}
+
+/**
  * DeleteBusinessResource请求参数结构体
  */
 export interface DeleteBusinessResourceRequest {
@@ -4401,6 +4621,52 @@ export interface DeleteBusinessResourceRequest {
    * <p>删除的业务资源id数组(只支持32位)</p>
    */
   ServiceId: Array<number | bigint>
+}
+
+/**
+ * CreateINacNetDev请求参数结构体
+ */
+export interface CreateINacNetDevRequest {
+  /**
+   * <p>设备名称</p>
+   */
+  Name?: string
+  /**
+   * <p>品牌</p>
+   */
+  Brand?: string
+  /**
+   * <p>IP地址</p>
+   */
+  Ip?: string
+  /**
+   * <p>MAC地址</p>
+   */
+  Mac?: string
+  /**
+   * <p>CoA端口</p>
+   */
+  CoAPort?: number
+  /**
+   * <p>开启能力类型（1:访客wifi, 2:员工wifi, 3:有线）</p>
+   */
+  UseType?: Array<number | bigint>
+  /**
+   * <p>认证地址</p>
+   */
+  AuthAddress?: string
+  /**
+   * <p>用户名字段</p>
+   */
+  UsernameField?: string
+  /**
+   * <p>密码字段</p>
+   */
+  PasswordField?: string
+  /**
+   * <p>自定义字段</p>
+   */
+  CustomField?: string
 }
 
 /**
@@ -4668,9 +4934,13 @@ export interface Sort {
 }
 
 /**
- * BindBusinessResourceConnectorGroup返回参数结构体
+ * CreateINacNetDev返回参数结构体
  */
-export interface BindBusinessResourceConnectorGroupResponse {
+export interface CreateINacNetDevResponse {
+  /**
+   * <p>返回数据</p>
+   */
+  Data?: CreateINacNetDevData
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -5095,6 +5365,26 @@ export interface DeviceProfile {
 }
 
 /**
+ * ModifyINacNetDevConfig返回参数结构体
+ */
+export interface ModifyINacNetDevConfigResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DeleteINacNetDev请求参数结构体
+ */
+export interface DeleteINacNetDevRequest {
+  /**
+   * <p>设备ID</p>
+   */
+  Id?: number
+}
+
+/**
  * 修改转发服务器返回数据
  */
 export interface ModifyDeliveryServerData {
@@ -5258,7 +5548,7 @@ export interface BindVirtualAccountsRequest {
    */
   AccountUserList?: Array<AccountUserIdItem>
   /**
-   * Comment: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+   * <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
    */
   DomainInstanceId?: string
 }

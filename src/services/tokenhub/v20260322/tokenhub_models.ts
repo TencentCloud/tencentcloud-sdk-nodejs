@@ -2610,77 +2610,85 @@ export interface ModelFreeTrialInfo {
 }
 
 /**
- * Token Plan API Key 详情
+ * Token Plan 企业版 API Key 详情
  */
 export interface TokenPlanApiKeyInfo {
   /**
-   * API Key ID。
+   * <p>API Key ID。</p>
    */
   ApiKeyId?: string
   /**
-   * API Key 密钥值（脱敏）。
+   * <p>API Key 密钥值（脱敏）。</p>
    */
   ApiKey?: string
   /**
-   * API Key 名称。
+   * <p>API Key 名称。</p>
    */
   Name?: string
   /**
-   * 所属套餐 ID。
+   * <p>所属套餐 ID。</p>
    */
   TeamId?: string
   /**
-   * 账号APP ID。
+   * <p>账号APP ID。</p>
    */
   AppId?: string
   /**
-   * 主账号 UIN。
+   * <p>主账号 UIN。</p>
    */
   Uin?: string
   /**
-   * API Key 可用模型列表（JSON 数组字符串）。
+   * <p>API Key 可用模型列表（JSON 数组字符串）。</p>
    */
   AllowedModels?: string
   /**
-   * API Key 是否可用。取值：enable（启用）、disable（停用）。
+   * <p>API Key 是否可用。取值：enable（启用）、disable（停用）。</p>
    */
   Status?: string
   /**
-   * API Key 停用原因。取值：NORMAL（正常，默认值），QUOTA_EXHAUSTED（API Key额度包耗尽），ABNORMAL（异常，需人工介入）
+   * <p>API Key 停用原因。取值：NORMAL（正常，默认值），QUOTA_EXHAUSTED（API Key额度包耗尽），ABNORMAL（异常，需人工介入）</p>
    */
   StopReason?: string
   /**
-   * 用户侧开关。取值：enable（启用）、disable（停用）。
+   * <p>用户侧开关。取值：enable（启用）、disable（停用）。</p>
    */
   UseStatus?: string
   /**
-   * 密钥版本号。
+   * <p>密钥版本号。</p>
    */
   KeyVersion?: number
   /**
-   * 最近一次重置时间。（ISO 8601）
+   * <p>最近一次重置时间。（ISO 8601）</p>
    */
   LastRotatedAt?: string
   /**
-   * 创建人，如果是子账号创建，则该值为子账号UIN。
+   * <p>创建人，如果是子账号创建，则该值为子账号UIN。</p>
    */
   Creator?: string
   /**
-   * 创建时间。
+   * <p>创建时间。</p>
    */
   CreatedAt?: string
   /**
-   * 更新时间。
+   * <p>更新时间。</p>
    */
   UpdatedAt?: string
   /**
-   * TPM 限制（Tokens Per Minute）。
+   * <p>TPM 限制（Tokens Per Minute）。</p>
    */
   TPM?: number
   /**
-   * 套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）
+   * <p>套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）</p>
    */
   ProductType?: string
+  /**
+   * <p>IP 白名单列表。支持 IPv4 单地址与 IPv4 CIDR 格式，空数组表示不限制。</p>
+   */
+  IpWhitelist?: Array<string>
+  /**
+   * <p>是否开启超额按量计费。开启后，若 APIKey 用量达到总额度上限，并且使用的模型已开启按量计费，将自动切换至按量计费模式；未开启时用量达上限后调用报错。</p>
+   */
+  OverageEnabled?: boolean
 }
 
 /**

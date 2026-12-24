@@ -4248,21 +4248,17 @@ export interface DescribeMySQLClusterDetailRequest {
 }
 
 /**
- * DescribePlatformCreditsUsage请求参数结构体
+ * ModifyEnvExtra请求参数结构体
  */
-export interface DescribePlatformCreditsUsageRequest {
+export interface ModifyEnvExtraRequest {
   /**
-   * <p>开始日期</p><p>参数格式：2025-09-22</p>
+   * <p>环境ID</p>
    */
-  StartDate: string
+  EnvId: string
   /**
-   * <p>结束日期</p><p>参数格式：2025-09-22</p>
+   * <p>开启或关闭 <code>超限转按量</code>。<br>可取值： TRUE/FALSE （字符串类型）<br>非法制、不传、为空 则不变更该字段。</p>
    */
-  EndDate: string
-  /**
-   * <p>平台版套餐id</p>
-   */
-  PlatformId: string
+  EnableOverrun?: string
 }
 
 /**
@@ -5011,6 +5007,72 @@ export interface CreateMySQLRequest {
 }
 
 /**
+ * DescribePGRealtimeSettings返回参数结构体
+ */
+export interface DescribePGRealtimeSettingsResponse {
+  /**
+   * <p>是否挂起。<b>全局生效</b>(所有节点):设为 true 时立即断开该全部在线 WebSocket 连接,拒绝新连接(HTTP 403 <code>Realtime was disabled for this tenant</code>),并禁用服务端广播 API。设为 false 恢复。任何 suspend 值的变化都会触发一次断连(客户端需重连)。</p><p>默认值：false</p>
+   */
+  Suspend?: boolean
+  /**
+   * <p>仅允许 private 频道。设为 true 后,客户端无法 join 带 <code>public:</code> 前缀的频道(全部走 <code>private:</code> 前缀 + RLS 鉴权)。</p><p>默认值：false</p>
+   */
+  PrivateOnly?: boolean
+  /**
+   * <p>presence 总开关。设为 false 时客户端对频道的 presence join 请求被拒绝。</p><p>默认值：false</p>
+   */
+  PresenceEnabled?: boolean
+  /**
+   * <p>最大并发用户数(按用户统计,同一用户多连接合并计数)。超限时新连接被拒。压测/生产口径可调(如 50000)。</p><p>默认值：200</p>
+   */
+  MaxConcurrentUsers?: number
+  /**
+   * <p>每秒最大事件数(所有客户端 broadcast 事件计数总和)。超限返回 <code>RealtimeSubscribeConflictError</code> / 429 限流。</p><p>默认值：100</p>
+   */
+  MaxEventsPerSecond?: number
+  /**
+   * <p>每秒最大 join 数。超限新 join 被限流。容量口径:按重连风暴规模预留(如 40000 在线 / 30s 重连 ≈ 1300/s,配 3000 = 2 倍余量)。</p><p>默认值：100</p>
+   */
+  MaxJoinsPerSecond?: number
+  /**
+   * <p>每秒最大消息字节数(所有广播负载流量)。超限消息被拒。</p><p>默认值：100000</p>
+   */
+  MaxBytesPerSecond?: number
+  /**
+   * <p>单客户端最大频道数。超限时该客户端无法 join 更多频道。</p><p>默认值：100</p>
+   */
+  MaxChannelsPerClient?: number
+  /**
+   * <p>每秒最大 presence 事件数(所有客户端 track/untrack 计数总和)。超限 presence 变更被拒。</p><p>默认值：1000</p>
+   */
+  MaxPresenceEventsPerSecond?: number
+  /**
+   * <p>单条消息最大负载(KB)。超限消息被拒。</p><p>默认值：3000</p>
+   */
+  MaxPayloadSizeInKB?: number
+  /**
+   * <p>数据库连接池大小(供 RLS 鉴权查询使用)。每个客户端 join 需从池中借用一个连接执行鉴权查询,池满时 join 排队(表现为 join 延迟上升)。</p><p>默认值：1</p>
+   */
+  ConnectionPool?: number
+  /**
+   * <p>CDC(postgres_changes)专用数据库连接池大小,与广播/鉴权池隔离。影响 postgres_changes 订阅的读写与轮询吞吐。</p><p>默认值：1</p>
+   */
+  PostgresChangesPool?: number
+  /**
+   * <p>编辑更新时间</p><p>参数格式：ISO8601 格式，格式 格式  YYYY-MM-DDTHH:mm:ssZ</p>
+   */
+  UpdatedTime?: string
+  /**
+   * <p>创建时间</p><p>参数格式：ISO8601 格式，格式 格式  YYYY-MM-DDTHH:mm:ssZ</p>
+   */
+  CreatedTime?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 登录配置中密码更新配置策略，用于管理使用用户名密码登录方式时，密码的过期策略和更新策略。例如，首次登录需要更新密码、定期过期密码等策略。
  */
 export interface PasswordUpdateLoginConfig {
@@ -5357,6 +5419,64 @@ export interface DeleteCloudAppVersionRequest {
    * 版本名
    */
   VersionName: string
+}
+
+/**
+ * ModifyPGRealtimeSettings请求参数结构体
+ */
+export interface ModifyPGRealtimeSettingsRequest {
+  /**
+   * <p>云开发环境ID</p>
+   */
+  EnvId: string
+  /**
+   * <p>挂起租户。<b>全局生效</b>(所有节点):设为 true 时立即断开该租户全部在线 WebSocket 连接,拒绝新连接(HTTP 403 <code>Realtime was disabled for this tenant</code>),并禁用服务端广播 API。设为 false 恢复。任何 suspend 值的变化都会触发一次断连(客户端需重连)。</p>
+   */
+  Suspend?: boolean
+  /**
+   * <p>仅允许 private 频道。设为 true 后,客户端无法 join 带 <code>public:</code> 前缀的频道(全部走 <code>private:</code> 前缀 + RLS 鉴权)。</p><p>默认值：false</p>
+   */
+  PrivateOnly?: boolean
+  /**
+   * <p>presence 总开关。设为 false 时客户端对频道的 presence join 请求被拒绝。</p>
+   */
+  PresenceEnabled?: boolean
+  /**
+   * <p>租户最大并发用户数(按用户统计,同一用户多连接合并计数)。超限时新连接被拒。</p>
+   */
+  MaxConcurrentUsers?: number
+  /**
+   * <p>每秒最大事件数(所有客户端 broadcast 事件计数总和)。超限返回 <code>RealtimeSubscribeConflictError</code> / 429 限流。</p>
+   */
+  MaxEventsPerSecond?: number
+  /**
+   * <p>每秒最大 join 数。超限新 join 被限流</p>
+   */
+  MaxJoinsPerSecond?: number
+  /**
+   * <p>每秒最大消息字节数(所有广播负载流量)。超限消息被拒。</p>
+   */
+  MaxBytesPerSecond?: number
+  /**
+   * <p>单客户端最大频道数。超限时该客户端无法 join 更多频道。</p>
+   */
+  MaxChannelsPerClient?: number
+  /**
+   * <p>每秒最大 presence 事件数(所有客户端 track/untrack 计数总和)。超限 presence 变更被拒。</p>
+   */
+  MaxPresenceEventsPerSecond?: number
+  /**
+   * <p>单条消息最大负载(KB)。超限消息被拒。</p>
+   */
+  MaxPayloadSizeInKB?: number
+  /**
+   * <p>户数据库连接池大小(供 RLS 鉴权查询使用)。每个客户端 join 需从池中借用一个连接执行鉴权查询,池满时 join 排队(表现为 join 延迟上升)。高并发 join(重连风暴)场景为瓶颈点,可按 join 峰值速率与鉴权耗时的乘积估算调大。</p>
+   */
+  ConnectionPool?: number
+  /**
+   * <p>CDC(postgres_changes)专用数据库连接池大小,与广播/鉴权池隔离。影响 postgres_changes 订阅的读写与轮询吞吐。</p>
+   */
+  PostgresChangesPool?: number
 }
 
 /**
@@ -9649,6 +9769,16 @@ export interface SMSTemplateParams {
 }
 
 /**
+ * ModifyPGRealtimeSettings返回参数结构体
+ */
+export interface ModifyPGRealtimeSettingsResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeCloudAppInfo请求参数结构体
  */
 export type DescribeCloudAppInfoRequest = null
@@ -9715,6 +9845,10 @@ export interface FunctionVpcConfig {
    * <p>子网的 id</p>
    */
   SubnetId?: string
+  /**
+   * <p>安全组的 id</p>
+   */
+  SecurityGroupId?: string
 }
 
 /**
@@ -10441,17 +10575,21 @@ export interface Provider {
 }
 
 /**
- * ModifyEnvExtra请求参数结构体
+ * DescribePlatformCreditsUsage请求参数结构体
  */
-export interface ModifyEnvExtraRequest {
+export interface DescribePlatformCreditsUsageRequest {
   /**
-   * <p>环境ID</p>
+   * <p>开始日期</p><p>参数格式：2025-09-22</p>
    */
-  EnvId: string
+  StartDate: string
   /**
-   * <p>开启或关闭 <code>超限转按量</code>。<br>可取值： TRUE/FALSE （字符串类型）<br>非法制、不传、为空 则不变更该字段。</p>
+   * <p>结束日期</p><p>参数格式：2025-09-22</p>
    */
-  EnableOverrun?: string
+  EndDate: string
+  /**
+   * <p>平台版套餐id</p>
+   */
+  PlatformId: string
 }
 
 /**
@@ -10922,6 +11060,16 @@ export interface CloudAppTrigger {
    * <p>webhook 配置</p>
    */
   Webhook?: CloudAppWebHook
+}
+
+/**
+ * DescribePGRealtimeSettings请求参数结构体
+ */
+export interface DescribePGRealtimeSettingsRequest {
+  /**
+   * <p>云开发环境id</p>
+   */
+  EnvId: string
 }
 
 /**

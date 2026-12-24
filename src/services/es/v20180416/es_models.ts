@@ -5307,6 +5307,10 @@ export interface InstanceInfo {
    * <p>仅 LvmStatus=2 时返回，值为流程id</p>
    */
   LvmSwitchFlowId?: number
+  /**
+   * <p>TLS版本</p>
+   */
+  TlsVersion?: string
 }
 
 /**
@@ -7447,6 +7451,10 @@ export interface CreateServerlessSpaceUserRequest {
    * <p>索引权限</p>
    */
   PrivilegeType: number
+  /**
+   * <p>子用户角色类型</p><p>枚举值：</p><ul><li>0： 指定索引 / 部分索引（用户设置）</li><li>1： 所有索引（当前及未来创建的，用户设置）</li></ul>
+   */
+  RoleType: number
   /**
    * <p>索引名称数组</p>
    */

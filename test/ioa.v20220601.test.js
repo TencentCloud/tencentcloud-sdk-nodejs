@@ -248,6 +248,16 @@ it("ioa.v20220601.CreateDLPFileDetectionTask", async function () {
     }
 })
 
+it("ioa.v20220601.ModifyINacNetDevConfig", async function () {
+    try {
+       const data = await client.ModifyINacNetDevConfig({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("ioa.v20220601.CreatePrivilegeCode", async function () {
     try {
        const data = await client.CreatePrivilegeCode({})
@@ -361,6 +371,16 @@ it("ioa.v20220601.DescribeDirectAccountGroupResources", async function () {
 it("ioa.v20220601.GrantResourcesByAccountGroups", async function () {
     try {
        const data = await client.GrantResourcesByAccountGroups({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("ioa.v20220601.CreateINacNetDev", async function () {
+    try {
+       const data = await client.CreateINacNetDev({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -568,6 +588,16 @@ it("ioa.v20220601.DescribeDeviceChildGroups", async function () {
     }
 })
 
+it("ioa.v20220601.DeleteINacNetDev", async function () {
+    try {
+       const data = await client.DeleteINacNetDev({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("ioa.v20220601.ModifyVirtualDeviceGroups", async function () {
     try {
        const data = await client.ModifyVirtualDeviceGroups({})
@@ -581,6 +611,16 @@ it("ioa.v20220601.ModifyVirtualDeviceGroups", async function () {
 it("ioa.v20220601.DescribeBusinessResources", async function () {
     try {
        const data = await client.DescribeBusinessResources({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("ioa.v20220601.DescribeINacNetDeviceList", async function () {
+    try {
+       const data = await client.DescribeINacNetDeviceList({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

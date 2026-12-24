@@ -5161,11 +5161,11 @@ export interface ModifyRoutePolicyAttributeRequest {
  */
 export interface CreateNatGatewayResponse {
   /**
-   * NAT网关对象数组。
+   * <p>NAT网关对象数组。</p>
    */
   NatGatewaySet?: Array<NatGateway>
   /**
-   * 符合条件的 NAT网关对象数量。
+   * <p>符合条件的 NAT网关对象数量。</p>
    */
   TotalCount?: number
   /**
@@ -13681,33 +13681,37 @@ export interface CreateVpnConnRoute {
  */
 export interface CreatePrivateNatGatewayRequest {
   /**
-   * 私网网关名称，限制60个字符
+   * <p>私网网关名称，限制60个字符</p>
    */
   NatGatewayName: string
   /**
-   * 私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。
+   * <p>私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。</p>
    */
   VpcId?: string
   /**
-   * 跨域参数。仅当取值为True时，才会支持跨域绑定VPC。
+   * <p>跨域参数。仅当取值为True时，才会支持跨域绑定VPC。</p>
    */
   CrossDomain?: boolean
   /**
-   * 实例标签
+   * <p>实例标签</p>
    */
   Tags?: Array<Tag>
   /**
-   * VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。
+   * <p>VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。</p>
    */
   VpcType?: boolean
   /**
-   * 云联网类型私网NAT网关需要绑定的云联网实例ID。
+   * <p>云联网类型私网NAT网关需要绑定的云联网实例ID。</p>
    */
   CcnId?: string
   /**
-   * 私网NAT实例是否开启删除保护
+   * <p>私网NAT实例是否开启删除保护</p>
    */
   DeletionProtectionEnabled?: boolean
+  /**
+   * <p>客户端创建请求的幂等标识，相同账号下使用相同ClientToken和相同请求参数重复请求时，仅创建一个私网NAT实例。</p><p>入参限制：限制64个字符</p>
+   */
+  ClientToken?: string
 }
 
 /**
@@ -15081,66 +15085,70 @@ export interface ModifyVpnGatewayAttributeRequest {
  */
 export interface CreateNatGatewayRequest {
   /**
-   * NAT网关名称，限制60字符
+   * <p>NAT网关名称，限制60字符</p>
    */
   NatGatewayName: string
   /**
-   * VPC实例ID。可通过DescribeVpcs接口返回值中的VpcId获取。
+   * <p>VPC实例ID。可通过DescribeVpcs接口返回值中的VpcId获取。</p>
    */
   VpcId: string
   /**
-   * NAT网关最大外网出带宽(单位：Mbps)，支持的参数值：20, 50, 100, 200, 500, 1000, 2000, 5000，默认: 100Mbps。  当以下NatProductVersion参数值为2即标准型时，此参数无需填写，默认为5000Mbps。
+   * <p>NAT网关最大外网出带宽(单位：Mbps)，支持的参数值：20, 50, 100, 200, 500, 1000, 2000, 5000，默认: 100Mbps。  当以下NatProductVersion参数值为2即标准型时，此参数无需填写，默认为5000Mbps。</p>
    */
   InternetMaxBandwidthOut?: number
   /**
-   * NAT网关并发连接数上限，支持参数值：1000000、3000000、10000000，默认值为1000000。 当NatProductVersion参数值为2即标准型时，此参数无需填写，默认为2000000。
+   * <p>NAT网关并发连接数上限，支持参数值：1000000、3000000、10000000，默认值为1000000。 当NatProductVersion参数值为2即标准型时，此参数无需填写，默认为2000000。</p>
    */
   MaxConcurrentConnection?: number
   /**
-   * 新建弹性公网IP个数，系统会按您的要求创建对应数量的弹性公网IP，其中AddressCount和PublicAddresses两个参数至少填写一个。
+   * <p>新建弹性公网IP个数，系统会按您的要求创建对应数量的弹性公网IP，其中AddressCount和PublicAddresses两个参数至少填写一个。</p>
    */
   AddressCount?: number
   /**
-   * 绑定NAT网关的已有弹性公网IP数组，其中AddressCount和PublicAddresses两个参数至少填写一个。 示例值：["139.199.232.119"]
+   * <p>绑定NAT网关的已有弹性公网IP数组，其中AddressCount和PublicAddresses两个参数至少填写一个。 示例值：[&quot;139.199.232.119&quot;]</p>
    */
   PublicIpAddresses?: Array<string>
   /**
-   * 可用区，形如：`ap-guangzhou-1`。
+   * <p>可用区，形如：<code>ap-guangzhou-1</code>。</p>
    */
   Zone?: string
   /**
-   * 指定绑定的标签列表，例如：[{"Key": "city", "Value": "shanghai"}]
+   * <p>指定绑定的标签列表，例如：[{&quot;Key&quot;: &quot;city&quot;, &quot;Value&quot;: &quot;shanghai&quot;}]</p>
    */
   Tags?: Array<Tag>
   /**
-   * NAT网关所属子网，已废弃
+   * <p>NAT网关所属子网，已废弃</p>
    * @deprecated
    */
   SubnetId?: string
   /**
-   * 绑定NAT网关的弹性公网IP带宽值（单位：Mbps）。不填写此参数时：则该参数默认为弹性公网IP的带宽值，部分用户默认为该用户类型的弹性公网IP的带宽上限。
+   * <p>绑定NAT网关的弹性公网IP带宽值（单位：Mbps）。不填写此参数时：则该参数默认为弹性公网IP的带宽值，部分用户默认为该用户类型的弹性公网IP的带宽上限。</p>
    */
   StockPublicIpAddressesBandwidthOut?: number
   /**
-   * 需要申请公网IP带宽大小（单位Mbps），默认为当前用户类型所能使用的最大值。
+   * <p>需要申请公网IP带宽大小（单位Mbps），默认为当前用户类型所能使用的最大值。</p>
    */
   PublicIpAddressesBandwidthOut?: number
   /**
-   * 公网IP是否强制与NAT网关来自同可用区，true表示需要与NAT网关同可用区；false表示可与NAT网关不是同一个可用区。此参数只有当参数Zone存在时才能生效。
+   * <p>公网IP是否强制与NAT网关来自同可用区，true表示需要与NAT网关同可用区；false表示可与NAT网关不是同一个可用区。此参数只有当参数Zone存在时才能生效。</p>
    */
   PublicIpFromSameZone?: boolean
   /**
-   * NAT网关类型，1表示传统型NAT网关，2表示标准型NAT网关，默认值是1。
+   * <p>NAT网关类型，1表示传统型NAT网关，2表示标准型NAT网关，默认值是1。</p>
    */
   NatProductVersion?: number
   /**
-   * NAT实例是否开启删除保护
+   * <p>NAT实例是否开启删除保护</p>
    */
   DeletionProtectionEnabled?: boolean
   /**
-   * 独享实例规格。取值范围：ExclusiveSmall/ExclusiveMedium1/ExclusiveLarge1
+   * <p>独享实例规格。取值范围：ExclusiveSmall/ExclusiveMedium1/ExclusiveLarge1</p>
    */
   ExclusiveType?: string
+  /**
+   * <p>客户端创建请求的幂等标识，相同账号下使用相同ClientToken和相同请求参数重复请求时，仅创建一个NAT实例。</p><p>入参限制：限制64个字符</p>
+   */
+  ClientToken?: string
 }
 
 /**
@@ -19225,11 +19233,11 @@ export interface DescribeRoutePoliciesResponse {
  */
 export interface CreatePrivateNatGatewayResponse {
   /**
-   * 私网网关对象。
+   * <p>私网网关对象。</p>
    */
   PrivateNatGatewaySet?: Array<PrivateNatGateway>
   /**
-   * 创建实例个数
+   * <p>创建实例个数</p>
    */
   TotalCount?: number
   /**

@@ -523,6 +523,10 @@ export interface DescribeRemoteDisksRequest {
    * <p>过滤条件。此参数不支持与 RemoteDiskIds 同时指定。</p>
    */
   Filters?: Array<Filter>
+  /**
+   * <p>一个或多个单副本SSD硬盘ID。此参数不支持与 Filters 同时指定。一次最多传入100个。</p>
+   */
+  RemoteDiskIds?: Array<string>
 }
 
 /**
@@ -2485,6 +2489,10 @@ export interface ModifyRemoteDiskAttributesResponse {
  * CreateRemoteDisks返回参数结构体
  */
 export interface CreateRemoteDisksResponse {
+  /**
+   * <p>创建的单副本SSD硬盘ID列表</p>
+   */
+  RemoteDiskIdSet?: Array<string>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */

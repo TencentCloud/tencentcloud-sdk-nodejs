@@ -336,7 +336,7 @@ export interface InputDescribeNameListDetail {
 }
 
 /**
- * 全栈式风控引擎出参值
+ * 风险识别RCE出参值
  */
 export interface OutputManageMarketingRiskValue {
   /**
@@ -667,7 +667,7 @@ export interface InputModifyNameListDataFront {
 }
 
 /**
- * 全栈式风控引擎出参
+ * 风险识别RCE出参
  */
 export interface OutputManageMarketingRisk {
   /**
@@ -748,16 +748,15 @@ export interface DescribeNameListDataListRequest {
  */
 export interface InputCryptoManageMarketingRisk {
   /**
-   * 是否授权：1已授权，否则未授权。
- 调用全栈式风控引擎接口服务时，客户需先明确授权。
+   * <p>是否授权：1已授权，否则未授权。 调用风险识别RCE接口服务时，客户需先明确授权。</p>
    */
   IsAuthorized?: string
   /**
-   * 加密类型：1AES加密
+   * <p>加密类型：1AES加密</p>
    */
   CryptoType?: string
   /**
-   * 加密内容，非空时接口采用加密模式。
+   * <p>加密内容，非空时接口采用加密模式。</p>
    */
   CryptoContent?: string
 }
@@ -1036,7 +1035,7 @@ export interface ModifyNameListDataResponse {
 }
 
 /**
- * 全栈式风控引擎入参
+ * 风险识别RCE入参
  */
 export interface InputManageMarketingRisk {
   /**

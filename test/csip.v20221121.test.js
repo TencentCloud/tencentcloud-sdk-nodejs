@@ -368,9 +368,9 @@ it("csip.v20221121.DescribeBruteAttackRules", async function () {
     }
 })
 
-it("csip.v20221121.ModifyDspmAssetAccountPrivileges", async function () {
+it("csip.v20221121.DescribeLogAnalysisKafkaTopics", async function () {
     try {
-       const data = await client.ModifyDspmAssetAccountPrivileges({})
+       const data = await client.DescribeLogAnalysisKafkaTopics({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1268,6 +1268,16 @@ it("csip.v20221121.AddDspmAssetManager", async function () {
     }
 })
 
+it("csip.v20221121.ModifyDisableShareSecurityLake", async function () {
+    try {
+       const data = await client.ModifyDisableShareSecurityLake({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("csip.v20221121.CreateScanStatisticExportJob", async function () {
     try {
        const data = await client.CreateScanStatisticExportJob({})
@@ -1528,6 +1538,16 @@ it("csip.v20221121.CreateSandboxFileRule", async function () {
     }
 })
 
+it("csip.v20221121.DescribePreventUninstallGlobalConf", async function () {
+    try {
+       const data = await client.DescribePreventUninstallGlobalConf({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("csip.v20221121.CreateClusterNamespaceListExportJob", async function () {
     try {
        const data = await client.CreateClusterNamespaceListExportJob({})
@@ -1561,6 +1581,16 @@ it("csip.v20221121.DescribeVULList", async function () {
 it("csip.v20221121.ModifyDspmIdentifyLevelItem", async function () {
     try {
        const data = await client.ModifyDspmIdentifyLevelItem({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("csip.v20221121.ModifyEnableShareSecurityLake", async function () {
+    try {
+       const data = await client.ModifyEnableShareSecurityLake({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -2108,6 +2138,16 @@ it("csip.v20221121.ModifyEdrAlertStatus", async function () {
     }
 })
 
+it("csip.v20221121.DescribeCLSRegions", async function () {
+    try {
+       const data = await client.DescribeCLSRegions({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("csip.v20221121.ModifyAgentRunMode", async function () {
     try {
        const data = await client.ModifyAgentRunMode({})
@@ -2488,9 +2528,9 @@ it("csip.v20221121.DescribeAccessKeyAsset", async function () {
     }
 })
 
-it("csip.v20221121.DescribeCosAccessPermissions", async function () {
+it("csip.v20221121.DescribeBaselineCalculatingStatisticsPolicyIDList", async function () {
     try {
-       const data = await client.DescribeCosAccessPermissions({})
+       const data = await client.DescribeBaselineCalculatingStatisticsPolicyIDList({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -2611,6 +2651,16 @@ it("csip.v20221121.CreateImageRegistryListExportJob", async function () {
 it("csip.v20221121.AddNewBindRoleUser", async function () {
     try {
        const data = await client.AddNewBindRoleUser({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("csip.v20221121.ModifySandboxAutoHookSwitch", async function () {
+    try {
+       const data = await client.ModifySandboxAutoHookSwitch({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -2758,6 +2808,16 @@ it("csip.v20221121.DescribeAIAnalysisRobotInfo", async function () {
     }
 })
 
+it("csip.v20221121.ScanBaselineAssetItemList", async function () {
+    try {
+       const data = await client.ScanBaselineAssetItemList({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("csip.v20221121.DescribeAssetTagTree", async function () {
     try {
        const data = await client.DescribeAssetTagTree({})
@@ -2801,6 +2861,16 @@ it("csip.v20221121.DescribeVulHostRelateComponent", async function () {
 it("csip.v20221121.DescribeEdrAlertThreatTags", async function () {
     try {
        const data = await client.DescribeEdrAlertThreatTags({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("csip.v20221121.DescribeLogAnalysisAccessOrganization", async function () {
+    try {
+       const data = await client.DescribeLogAnalysisAccessOrganization({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -3011,6 +3081,16 @@ it("csip.v20221121.ModifyBaselinePolicy", async function () {
 it("csip.v20221121.DescribeCosAssetSyncTask", async function () {
     try {
        const data = await client.DescribeCosAssetSyncTask({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("csip.v20221121.DescribeUserSecurityLakeInfoList", async function () {
+    try {
+       const data = await client.DescribeUserSecurityLakeInfoList({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -3401,6 +3481,16 @@ it("csip.v20221121.DescribeNotifySetting", async function () {
 it("csip.v20221121.ModifyPolicyStatus", async function () {
     try {
        const data = await client.ModifyPolicyStatus({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("csip.v20221121.DescribeOrganizationAutoShareConfig", async function () {
+    try {
+       const data = await client.DescribeOrganizationAutoShareConfig({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -3908,9 +3998,9 @@ it("csip.v20221121.DescribeImageVulWhitelist", async function () {
     }
 })
 
-it("csip.v20221121.UpdateAlertStatusList", async function () {
+it("csip.v20221121.ModifyLogAnalysisDeliverySwitch", async function () {
     try {
-       const data = await client.UpdateAlertStatusList({})
+       const data = await client.ModifyLogAnalysisDeliverySwitch({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -4538,6 +4628,16 @@ it("csip.v20221121.OperateRisk", async function () {
     }
 })
 
+it("csip.v20221121.DescribeLogAnalysisCLSDelivery", async function () {
+    try {
+       const data = await client.DescribeLogAnalysisCLSDelivery({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("csip.v20221121.ModifyEdrLogCollectPath", async function () {
     try {
        const data = await client.ModifyEdrLogCollectPath({})
@@ -4671,6 +4771,16 @@ it("csip.v20221121.ScanEDRTaskAgain", async function () {
 it("csip.v20221121.CopyBaselinePolicy", async function () {
     try {
        const data = await client.CopyBaselinePolicy({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("csip.v20221121.SyncLogAnalysisAccessConfig", async function () {
+    try {
+       const data = await client.SyncLogAnalysisAccessConfig({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -5398,6 +5508,16 @@ it("csip.v20221121.DescribeSCFFunctionList", async function () {
     }
 })
 
+it("csip.v20221121.ModifyBruteAttackRules", async function () {
+    try {
+       const data = await client.ModifyBruteAttackRules({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("csip.v20221121.DescribeImageAssetDetail", async function () {
     try {
        const data = await client.DescribeImageAssetDetail({})
@@ -5538,6 +5658,16 @@ it("csip.v20221121.DescribeLogAnalysisAccessConfig", async function () {
     }
 })
 
+it("csip.v20221121.ModifyDspmAssetAccountPrivileges", async function () {
+    try {
+       const data = await client.ModifyDspmAssetAccountPrivileges({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("csip.v20221121.ModifySandboxDLPRuleStatus", async function () {
     try {
        const data = await client.ModifySandboxDLPRuleStatus({})
@@ -5581,6 +5711,16 @@ it("csip.v20221121.DescribeLoginWhiteLearnListEDR", async function () {
 it("csip.v20221121.CreateImageRegistryTimedScanTaskConfig", async function () {
     try {
        const data = await client.CreateImageRegistryTimedScanTaskConfig({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("csip.v20221121.ModifyAssetTags", async function () {
+    try {
+       const data = await client.ModifyAssetTags({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -5841,6 +5981,16 @@ it("csip.v20221121.DescribeDspmBackupLogList", async function () {
 it("csip.v20221121.CreateAllAssetsExportJob", async function () {
     try {
        const data = await client.CreateAllAssetsExportJob({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("csip.v20221121.DescribeLogAnalysisAccessSyncList", async function () {
+    try {
+       const data = await client.DescribeLogAnalysisAccessSyncList({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -6118,9 +6268,9 @@ it("csip.v20221121.DescribeHostVulRiskList", async function () {
     }
 })
 
-it("csip.v20221121.DescribePreventUninstallGlobalConf", async function () {
+it("csip.v20221121.DescribeLogAnalysisCategoryTree", async function () {
     try {
-       const data = await client.DescribePreventUninstallGlobalConf({})
+       const data = await client.DescribeLogAnalysisCategoryTree({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -6768,9 +6918,9 @@ it("csip.v20221121.DescribeAbnormalCallRecord", async function () {
     }
 })
 
-it("csip.v20221121.ModifyLogAnalysisAccessConfig", async function () {
+it("csip.v20221121.DescribeLogAnalysisPayInfo", async function () {
     try {
-       const data = await client.ModifyLogAnalysisAccessConfig({})
+       const data = await client.DescribeLogAnalysisPayInfo({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -6868,9 +7018,9 @@ it("csip.v20221121.ModifyRaspLicenseBinds", async function () {
     }
 })
 
-it("csip.v20221121.StopPreventUninstall", async function () {
+it("csip.v20221121.ModifyOrganizationAutoShareConfig", async function () {
     try {
-       const data = await client.StopPreventUninstall({})
+       const data = await client.ModifyOrganizationAutoShareConfig({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -7138,9 +7288,9 @@ it("csip.v20221121.DescribeCosAuditAppIdList", async function () {
     }
 })
 
-it("csip.v20221121.DescribeBaselineCalculatingStatisticsPolicyIDList", async function () {
+it("csip.v20221121.DescribeCosAccessPermissions", async function () {
     try {
-       const data = await client.DescribeBaselineCalculatingStatisticsPolicyIDList({})
+       const data = await client.DescribeCosAccessPermissions({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -7258,6 +7408,26 @@ it("csip.v20221121.DeleteBaselineSelfDefinedPolicyList", async function () {
     }
 })
 
+it("csip.v20221121.DescribeVulFixSnapshotPreCheck", async function () {
+    try {
+       const data = await client.DescribeVulFixSnapshotPreCheck({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("csip.v20221121.ModifyLogAnalysisAccessConfig", async function () {
+    try {
+       const data = await client.ModifyLogAnalysisAccessConfig({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("csip.v20221121.DescribeVulFixedList", async function () {
     try {
        const data = await client.DescribeVulFixedList({})
@@ -7301,6 +7471,16 @@ it("csip.v20221121.DescribeAssetTagAttributes", async function () {
 it("csip.v20221121.DescribeCosPolicy", async function () {
     try {
        const data = await client.DescribeCosPolicy({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("csip.v20221121.UpdateAlertStatusList", async function () {
+    try {
+       const data = await client.UpdateAlertStatusList({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -7388,9 +7568,9 @@ it("csip.v20221121.ModifyBruteAttackBanStatus", async function () {
     }
 })
 
-it("csip.v20221121.ScanBaselineAssetItemList", async function () {
+it("csip.v20221121.DescribeLogAnalysisKafkaInstances", async function () {
     try {
-       const data = await client.ScanBaselineAssetItemList({})
+       const data = await client.DescribeLogAnalysisKafkaInstances({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -7798,9 +7978,9 @@ it("csip.v20221121.DeleteDspmRiskStrategy", async function () {
     }
 })
 
-it("csip.v20221121.ModifyBruteAttackRules", async function () {
+it("csip.v20221121.DescribeLogAnalysisSplunkDelivery", async function () {
     try {
-       const data = await client.ModifyBruteAttackRules({})
+       const data = await client.DescribeLogAnalysisSplunkDelivery({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -7881,6 +8061,16 @@ it("csip.v20221121.DescribeDspmApproveOrderList", async function () {
 it("csip.v20221121.DescribeSandboxDLPSystemRuleList", async function () {
     try {
        const data = await client.DescribeSandboxDLPSystemRuleList({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("csip.v20221121.DescribeLogAnalysisKafkaRouters", async function () {
+    try {
+       const data = await client.DescribeLogAnalysisKafkaRouters({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -7988,6 +8178,16 @@ it("csip.v20221121.ModifyDspmApproveStatus", async function () {
     }
 })
 
+it("csip.v20221121.StopPreventUninstall", async function () {
+    try {
+       const data = await client.StopPreventUninstall({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("csip.v20221121.DescribeCloudFunctionList", async function () {
     try {
        const data = await client.DescribeCloudFunctionList({})
@@ -8008,6 +8208,16 @@ it("csip.v20221121.DescribeHostVulItemVPRInfo", async function () {
     }
 })
 
+it("csip.v20221121.DescribeLogAnalysisAccessSyncTask", async function () {
+    try {
+       const data = await client.DescribeLogAnalysisAccessSyncTask({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("csip.v20221121.DescribeBaselineCategoryItemList", async function () {
     try {
        const data = await client.DescribeBaselineCategoryItemList({})
@@ -8018,9 +8228,9 @@ it("csip.v20221121.DescribeBaselineCategoryItemList", async function () {
     }
 })
 
-it("csip.v20221121.ModifyAssetTags", async function () {
+it("csip.v20221121.DescribeLogAnalysisKafkaDelivery", async function () {
     try {
-       const data = await client.ModifyAssetTags({})
+       const data = await client.DescribeLogAnalysisKafkaDelivery({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
