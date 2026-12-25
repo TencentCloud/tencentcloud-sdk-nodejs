@@ -180,6 +180,24 @@ export interface ApplyUserCertRequest {
 }
 
 /**
+ * SrvInvoke请求参数结构体
+ */
+export interface SrvInvokeRequest {
+  /**
+   * 服务类型，iss或者dam
+   */
+  Service: string
+  /**
+   * 服务接口，要调用的方法函数名
+   */
+  Method: string
+  /**
+   * 用户自定义json字符串
+   */
+  Param: string
+}
+
+/**
  * GetTransactionDetailForUser返回参数结构体
  */
 export interface GetTransactionDetailForUserResponse {
@@ -384,6 +402,66 @@ export interface DownloadUserCertResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * InviteConsortiumMember返回参数结构体
+ */
+export interface InviteConsortiumMemberResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * 用户认证信息
+ */
+export interface AuthData {
+  /**
+   * <p>成员类型:0个人，1企业</p>
+   */
+  MemberType: string
+  /**
+   * <p>成员名称:个人姓名或企业名称</p>
+   */
+  MemberName: string
+  /**
+   * <p>成员地域:0大陆、1港澳、2台湾、3外籍</p>
+   */
+  MemberArea: string
+  /**
+   * <p>实名认证方式:0未知，1有效证件，2财富通，3银行卡，4微信，5手Q</p>
+   */
+  AuthType: string
+  /**
+   * <p>企业认证类型:0营业执照号认证,1社会信用代码认证,2非盈利机构认证；type=1时才关注这个字段</p>
+   */
+  AuthenticateType: string
+  /**
+   * <p>证件类型:身份证号/护照/回乡证/台胞证/营业执照号/社会信用代码</p>
+   */
+  IdCardType: string
+  /**
+   * <p>证件号码:身份证号/护照/回乡证/台胞证/营业执照号/社会信用代码</p>
+   */
+  IdCard: string
+  /**
+   * <p>组织结构代码:0营业执照号认证,1社会信用代码认证,2非盈利机构认证；type=1时才关注这个字段</p>
+   */
+  OrgCode: string
+  /**
+   * <p>企业联系人</p>
+   */
+  Contact: string
+  /**
+   * <p>实名认证通过时间</p>
+   */
+  PassTime: string
+  /**
+   * <p>地址</p>
+   */
+  Address: string
 }
 
 /**
@@ -886,6 +964,28 @@ export interface ChainMakerTransactionResult {
 }
 
 /**
+ * GetConsortiumMemberAuthData请求参数结构体
+ */
+export interface GetConsortiumMemberAuthDataRequest {
+  /**
+   * <p>模块名</p>
+   */
+  Module: string
+  /**
+   * <p>操作名</p>
+   */
+  Operation: string
+  /**
+   * <p>成员账号ID</p>
+   */
+  MemberUin: string
+  /**
+   * <p>成员APPID</p>
+   */
+  MemberAppId: string
+}
+
+/**
  * GetLatestTransactionList请求参数结构体
  */
 export interface GetLatestTransactionListRequest {
@@ -1042,21 +1142,49 @@ export interface QueryChainMakerDemoTransactionRequest {
 }
 
 /**
- * SrvInvoke请求参数结构体
+ * Invoke请求参数结构体
  */
-export interface SrvInvokeRequest {
+export interface InvokeRequest {
   /**
-   * 服务类型，iss或者dam
+   * 模块名，固定字段：transaction
    */
-  Service: string
+  Module: string
   /**
-   * 服务接口，要调用的方法函数名
+   * 操作名，固定字段：invoke
    */
-  Method: string
+  Operation: string
   /**
-   * 用户自定义json字符串
+   * 区块链网络ID，可在区块链网络详情或列表中获取
    */
-  Param: string
+  ClusterId: string
+  /**
+   * 业务所属智能合约名称，可在智能合约详情或列表中获取
+   */
+  ChaincodeName: string
+  /**
+   * 业务所属通道名称，可在通道详情或列表中获取
+   */
+  ChannelName: string
+  /**
+   * 对该笔交易进行背书的节点列表（包括节点名称和节点所属组织名称，详见数据结构一节），可以在通道详情中获取该通道上的节点名称及其所属组织名称
+   */
+  Peers: Array<PeerSet>
+  /**
+   * 该笔交易需要调用的智能合约中的函数名称
+   */
+  FuncName: string
+  /**
+   * 调用合约的组织名称，可以在组织管理列表中获取当前组织的名称
+   */
+  GroupName: string
+  /**
+   * 被调用的函数参数列表，参数列表大小总和要求小于2M
+   */
+  Args?: Array<string>
+  /**
+   * 同步调用标识，可选参数，值为0或者不传表示使用同步方法调用，调用后会等待交易执行后再返回执行结果；值为1时表示使用异步方式调用Invoke，执行后会立即返回交易对应的Txid，后续需要通过GetInvokeTx这个API查询该交易的执行结果。（对于逻辑较为简单的交易，可以使用同步模式；对于逻辑较为复杂的交易，建议使用异步模式，否则容易导致API因等待时间过长，返回等待超时）
+   */
+  AsyncFlag?: number
 }
 
 /**
@@ -1322,49 +1450,21 @@ export interface InvokeFabricChaincodeRequest {
 }
 
 /**
- * Invoke请求参数结构体
+ * GetConsortiumMemberAuthData返回参数结构体
  */
-export interface InvokeRequest {
+export interface GetConsortiumMemberAuthDataResponse {
   /**
-   * 模块名，固定字段：transaction
+   * <p>是否实名认证：0，无；1，有</p>
    */
-  Module: string
+  IsAuthenticated?: number
   /**
-   * 操作名，固定字段：invoke
+   * <p>用户认证信息，IsAuthenticated=1时有效</p>
    */
-  Operation: string
+  AuthData?: AuthData
   /**
-   * 区块链网络ID，可在区块链网络详情或列表中获取
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  ClusterId: string
-  /**
-   * 业务所属智能合约名称，可在智能合约详情或列表中获取
-   */
-  ChaincodeName: string
-  /**
-   * 业务所属通道名称，可在通道详情或列表中获取
-   */
-  ChannelName: string
-  /**
-   * 对该笔交易进行背书的节点列表（包括节点名称和节点所属组织名称，详见数据结构一节），可以在通道详情中获取该通道上的节点名称及其所属组织名称
-   */
-  Peers: Array<PeerSet>
-  /**
-   * 该笔交易需要调用的智能合约中的函数名称
-   */
-  FuncName: string
-  /**
-   * 调用合约的组织名称，可以在组织管理列表中获取当前组织的名称
-   */
-  GroupName: string
-  /**
-   * 被调用的函数参数列表，参数列表大小总和要求小于2M
-   */
-  Args?: Array<string>
-  /**
-   * 同步调用标识，可选参数，值为0或者不传表示使用同步方法调用，调用后会等待交易执行后再返回执行结果；值为1时表示使用异步方式调用Invoke，执行后会立即返回交易对应的Txid，后续需要通过GetInvokeTx这个API查询该交易的执行结果。（对于逻辑较为简单的交易，可以使用同步模式；对于逻辑较为复杂的交易，建议使用异步模式，否则容易导致API因等待时间过长，返回等待超时）
-   */
-  AsyncFlag?: number
+  RequestId?: string
 }
 
 /**
@@ -1415,6 +1515,52 @@ export interface InviteConsortiumMemberJoinFabricChannelResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * InviteConsortiumMember请求参数结构体
+ */
+export interface InviteConsortiumMemberRequest {
+  /**
+   * <p>模块名称</p>
+   */
+  Module: string
+  /**
+   * <p>操作名</p>
+   */
+  Operation: string
+  /**
+   * <p>成员名称</p>
+   */
+  MemberName: string
+  /**
+   * <p>成员账号</p>
+   */
+  MemberUin: string
+  /**
+   * <p>联盟ID</p>
+   */
+  ConsortiumId: number
+  /**
+   * <p>邀请成员Appid</p>
+   */
+  MemberAppId: string
+  /**
+   * <p>成员电话</p>
+   */
+  PhoneNumber?: string
+  /**
+   * <p>成员邮箱</p>
+   */
+  Email?: string
+  /**
+   * <p>备注</p>
+   */
+  Notes?: string
+  /**
+   * <p>邀请原因</p>
+   */
+  InviteReason?: string
 }
 
 /**

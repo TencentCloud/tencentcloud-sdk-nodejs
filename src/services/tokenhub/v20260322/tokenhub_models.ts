@@ -886,33 +886,37 @@ export interface DeleteGlossaryEntryInput {
  */
 export interface QuotaInfo {
   /**
-   * 限额包 ID。
+   * <p>限额包 ID。</p>
    */
   PkgId?: string
   /**
-   * 限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。
+   * <p>限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。</p>
    */
   Status?: number
   /**
-   * 限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。
+   * <p>限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。</p>
    */
   CycleUnit?: string
   /**
-   * 维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。
+   * <p>维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。</p>
    */
   CycleCredits?: string
   /**
-   * 维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。
+   * <p>维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。</p>
    */
   CycleUsed?: string
   /**
-   * 限额生效起始时间。
+   * <p>限额生效起始时间。</p>
    */
   StartTime?: string
   /**
-   * 限额过期时间。
+   * <p>限额过期时间。</p>
    */
   ExpireTime?: string
+  /**
+   * <p>月度重置日，1–31；仅月度周期返回。</p>
+   */
+  MonthStartDay?: number
 }
 
 /**
@@ -1234,77 +1238,81 @@ export interface DescribeGlossaryEntriesResponse {
  */
 export interface ApiKeyDetail {
   /**
-   * API 密钥 ID。
+   * <p>API 密钥 ID。</p>
    */
   ApiKeyId?: string
   /**
-   * 名称。
+   * <p>名称。</p>
    */
   Name?: string
   /**
-   * API 密钥值。接口返回脱敏值
+   * <p>API 密钥值。接口返回脱敏值</p>
    */
   ApiKey?: string
   /**
-   * 备注。
+   * <p>备注。</p>
    */
   Remark?: string
   /**
-   * 平台类型。当前支持填值：maas
+   * <p>平台类型。当前支持填值：maas</p>
    */
   Platform?: string
   /**
-   * 主账号。
+   * <p>主账号。</p>
    */
   Uin?: string
   /**
-   * 子账号。
+   * <p>子账号。</p>
    */
   SubUin?: string
   /**
-   * 状态。取值：enable（启用）、disable（禁用）。
+   * <p>状态。取值：enable（启用）、disable（禁用）。</p>
    */
   Status?: string
   /**
-   * 绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。
+   * <p>绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。</p>
    */
   BindType?: string
   /**
-   * 创建时间。格式：YYYY-MM-DD HH:mm:ss。
+   * <p>创建时间。格式：YYYY-MM-DD HH:mm:ss。</p>
    */
   CreateTime?: string
   /**
-   * 更新时间。格式：YYYY-MM-DD HH:mm:ss。
+   * <p>更新时间。格式：YYYY-MM-DD HH:mm:ss。</p>
    */
   UpdateTime?: string
   /**
-   * 应用 ID。
+   * <p>应用 ID。</p>
    */
   AppId?: string
   /**
-   * 是否可编辑。true 表示可编辑，false 表示不可编辑。
+   * <p>是否可编辑。true 表示可编辑，false 表示不可编辑。</p>
    */
   Editable?: boolean
   /**
-   * 绑定资源列表，区分 endpoint 和 model 类型。
+   * <p>绑定资源列表，区分 endpoint 和 model 类型。</p>
    */
   BindingItems?: Array<BindingItem>
   /**
-   * IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。
+   * <p>IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。</p>
    */
   IpWhitelist?: Array<string>
   /**
-   * 当Platform为maas时该字段为空
+   * <p>当Platform为maas时该字段为空</p>
    */
   Creator?: string
   /**
-   * Token 限额信息多维度列表。未配置限额时不返回该字段。
+   * <p>Token 限额信息多维度列表。未配置限额时不返回该字段。</p>
    */
   QuotaSet?: Array<QuotaInfo>
   /**
-   * Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽
+   * <p>Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽</p>
    */
   QuotaStatus?: string
+  /**
+   * <p>所属企业空间 ID。</p>
+   */
+  WorkspaceId?: string
 }
 
 /**
@@ -1687,6 +1695,14 @@ export interface DescribeModelQuotaResponse {
    * <p>TPM 预留后付费 output 配额</p>
    */
   TPMOutputReservePostPaidLimit?: number
+  /**
+   * <p>是否开通 Flex 低优模式</p>
+   */
+  FlexEnabled?: boolean
+  /**
+   * <p>当前用户该模型生效的 Flex TPM 额度</p>
+   */
+  FlexTpmLimit?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */

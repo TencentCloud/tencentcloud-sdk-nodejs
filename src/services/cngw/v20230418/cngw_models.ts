@@ -16,33 +16,59 @@
  */
 
 /**
- * CreateOrModifyCloudNativeAPIGatewayIPRestriction请求参数结构体
+ * DescribeCloudNativeAPIGatewayMCPToolGroupToolList返回参数结构体
  */
-export interface CreateOrModifyCloudNativeAPIGatewayIPRestrictionRequest {
+export interface DescribeCloudNativeAPIGatewayMCPToolGroupToolListResponse {
   /**
-   * cidr｜ip
+   * <p>查询结果</p>
    */
-  AddressList: Array<string>
+  Result?: AIGWToolGroupToolListResult
   /**
-   * 是否启用插件
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Enabled: boolean
+  RequestId?: string
+}
+
+/**
+ * DescribeCloudNativeAPIGatewayLLMTokenUsageStatistics返回参数结构体
+ */
+export interface DescribeCloudNativeAPIGatewayLLMTokenUsageStatisticsResponse {
   /**
-   * 网关ID
+   * <p>请求结果</p>
    */
-  GatewayId: string
+  Result?: AIGWLLMTokenUsageStatisticsResult
   /**
-   * 访问控制类型：whiteList｜blackList
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  RestrictionType: string
+  RequestId?: string
+}
+
+/**
+ * DescribeCloudNativeAPIGateway返回参数结构体
+ */
+export interface DescribeCloudNativeAPIGatewayResponse {
   /**
-   * 路由或服务的id
+   * 获取云原生API网关基础信息响应结果。
    */
-  SourceId: string
+  Result?: DescribeCloudNativeAPIGatewayResult
   /**
-   * 访问控制插件绑定的资源类型：route|service
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  SourceType: string
+  RequestId?: string
+}
+
+/**
+ * AddCloudNativeAPIGatewayToolsToMCPToolGroup返回参数结构体
+ */
+export interface AddCloudNativeAPIGatewayToolsToMCPToolGroupResponse {
+  /**
+   * <p>添加结果</p>
+   */
+  Result?: boolean
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -85,6 +111,20 @@ export interface CustomGuardrailPolicyBinding {
    * <p>最近一次同步错误摘要</p>
    */
   SyncError?: string
+}
+
+/**
+ * DescribeCloudNativeAPIGatewayMCPToolGroup返回参数结构体
+ */
+export interface DescribeCloudNativeAPIGatewayMCPToolGroupResponse {
+  /**
+   * <p>MCP Tool Group的详情</p>
+   */
+  Result?: AIGWToolGroup
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -161,6 +201,20 @@ export interface CustomGuardrailBindableResource {
    * <p>不支持绑定的原因</p>
    */
   UnsupportedReason?: string
+}
+
+/**
+ * DescribeCloudNativeAPIGatewayLLMParamRewritesV2返回参数结构体
+ */
+export interface DescribeCloudNativeAPIGatewayLLMParamRewritesV2Response {
+  /**
+   * <p>查询结果。未配置或配置不可读时不返回该字段。资源上仍是旧结构时，本次响应会转换成有序规则，不会改写已保存的配置。</p>
+   */
+  Result?: AIGWLLMParamRewriteConfigV2
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -355,28 +409,6 @@ export interface AIGWRerankMaxDocumentsConfig {
 }
 
 /**
- * 数据库工具配置
- */
-export interface AIGWMCPToolDBConfig {
-  /**
-   * <p>参数化 SQL 模板</p>
-   */
-  SqlTemplate?: string
-  /**
-   * <p>执行器参数定义</p>
-   */
-  Params?: Array<AIGWMCPToolDBParam>
-  /**
-   * <p>从模板反解出的库名</p>
-   */
-  Database?: string
-  /**
-   * <p>从模板反解出的表名</p>
-   */
-  Table?: string
-}
-
-/**
  * Key/Value结构
  */
 export interface KeyValue {
@@ -467,6 +499,54 @@ export interface CNAPIGwAIServiceSourceList {
 }
 
 /**
+ * DescribeCloudNativeAPIGatewayCertificates请求参数结构体
+ */
+export interface DescribeCloudNativeAPIGatewayCertificatesRequest {
+  /**
+   * <p>网关ID</p>
+   */
+  GatewayId: string
+  /**
+   * <p>列表数量</p>
+   */
+  Limit?: number
+  /**
+   * <p>列表offset</p>
+   */
+  Offset?: number
+  /**
+   * <p>过滤条件，多个过滤条件之间是与的关系，支持BindDomain ，Name</p>
+   */
+  Filters?: Array<ListFilter>
+  /**
+   * <p>证书类型</p><p>枚举值：</p><ul><li>SVR： 服务证书</li><li>CA： CA证书</li></ul>
+   */
+  CertType?: string
+  /**
+   * <p>证书用途</p><p>枚举值：</p><ul><li>SERVER： 用作服务端证书</li><li>CLIENT： 用作客户端证书</li></ul>
+   */
+  CertUsage?: string
+}
+
+/**
+ * 删除云原生API网关响应结果。
+ */
+export interface DeleteCloudNativeAPIGatewayResult {
+  /**
+   * <p>云原生网关ID。</p>
+   */
+  GatewayId?: string
+  /**
+   * <p>云原生网关状态。</p>
+   */
+  Status?: string
+  /**
+   * <p>任务ID</p>
+   */
+  TaskId?: string
+}
+
+/**
  * AI 网关 ACL 授权主体（Consumer / ConsumerGroup 共用结构），用于响应中回显 Id + Name，减少前端多次查询调用
  */
 export interface AIGWACLSubject {
@@ -542,6 +622,46 @@ export interface CreateCloudNativeAPIGatewayMCPRouteRequest {
    * <p>route优先级</p>
    */
   Priority?: number
+}
+
+/**
+ * DescribeCloudNativeAPIGatewayMCPToolList请求参数结构体
+ */
+export interface DescribeCloudNativeAPIGatewayMCPToolListRequest {
+  /**
+   * <p>实例 id</p>
+   */
+  GatewayId: string
+  /**
+   * <p>MCP服务 id</p>
+   */
+  ServerId: string
+  /**
+   * <p>条数</p><p>取值范围：[1, 100]</p>
+   */
+  Limit: number
+  /**
+   * <p>开始位置</p><p>取值范围：[1, 100000]</p>
+   */
+  Offset: number
+  /**
+   * <p>过滤Tool类型（不传为不过滤）</p><p>枚举值：</p><ul><li>DB： 数据库表映射</li><li>HTTP： 其余</li></ul>
+   */
+  Type?: string
+}
+
+/**
+ * CreateCloudNativeAPIGateway返回参数结构体
+ */
+export interface CreateCloudNativeAPIGatewayResponse {
+  /**
+   * <p>创建云原生API网关实例响应结果。</p>
+   */
+  Result?: CreateCloudNativeAPIGatewayResult
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -680,6 +800,20 @@ export interface ModifyCloudNativeAPIGatewayLLMModelServiceRequest {
    * <p>内容长度限制配置</p>
    */
   LengthLimitConfig?: AIGWLengthLimitConfig
+}
+
+/**
+ * 分组列表
+ */
+export interface CNAPIGwConsumerGroupList {
+  /**
+   * 总数
+   */
+  TotalCount?: number
+  /**
+   * 消费者分组信息
+   */
+  ConsumerGroups?: Array<CNAPIGwConsumerGroup>
 }
 
 /**
@@ -1032,6 +1166,48 @@ export interface CreateCloudNativeAPIGatewayLLMModelAPIRequest {
 }
 
 /**
+ * DescribeCloudNativeAPIGatewayConsumerList请求参数结构体
+ */
+export interface DescribeCloudNativeAPIGatewayConsumerListRequest {
+  /**
+   * <p>网关实例id</p>
+   */
+  GatewayId: string
+  /**
+   * <p>页显示条数，最大20</p>
+   */
+  Limit: number
+  /**
+   * <p>起始位置</p>
+   */
+  Offset: number
+  /**
+   * <p>资源ID</p>
+   */
+  ResourceId?: string
+  /**
+   * <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+   */
+  ResourceType?: string
+  /**
+   * <p>仅查询指定同步源产生的消费者。</p>
+   */
+  SyncSourceId?: string
+  /**
+   * <p>仅查询不属于外部同步源的消费者；不能与 SyncSourceId 同时设置。</p>
+   */
+  WithoutSyncSource?: boolean
+  /**
+   * <p>消费者来源筛选：manual / sync（小写），与现有控制面校验一致。</p>
+   */
+  Origin?: string
+  /**
+   * <p>目录消费者状态筛选：active / disabled / soft_deleted（小写）。</p>
+   */
+  Status?: string
+}
+
+/**
  * DescribeAIGWCustomGuardrailCapabilities返回参数结构体
  */
 export interface DescribeAIGWCustomGuardrailCapabilitiesResponse {
@@ -1377,6 +1553,179 @@ export interface AIGWQuota {
 }
 
 /**
+ * DeleteCloudNativeAPIGatewayMCPToolGroup请求参数结构体
+ */
+export interface DeleteCloudNativeAPIGatewayMCPToolGroupRequest {
+  /**
+   * <p>网关实例ID</p>
+   */
+  GatewayId: string
+  /**
+   * <p>MCP Tool分组ID</p>
+   */
+  GroupId: string
+}
+
+/**
+ * AddCloudNativeAPIGatewayAuthResourceToConsumerGroup返回参数结构体
+ */
+export interface AddCloudNativeAPIGatewayAuthResourceToConsumerGroupResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * LLM 模型 API 列表
+ */
+export interface ListCloudNativeAPIGatewayLLMModelAPI {
+  /**
+   * 总数
+   */
+  TotalCount?: number
+  /**
+   * AI 网关模型 API 列表。
+   */
+  DataList?: Array<CloudNativeAPIGatewayLLMModelAPI>
+}
+
+/**
+ * 获取云原生API网关基础信息响应结果。
+ */
+export interface DescribeCloudNativeAPIGatewayResult {
+  /**
+   * <p>云原生API网关ID。</p>
+   */
+  GatewayId?: string
+  /**
+   * <p>云原生API网关状态。</p>
+   */
+  Status?: string
+  /**
+   * <p>云原生API网关名。</p>
+   */
+  Name?: string
+  /**
+   * <p>云原生API网关类型。</p>
+   */
+  Type?: string
+  /**
+   * <p>实例版本：</p><ul><li>2.4.1</li><li>2.5.1</li></ul>
+   */
+  GatewayVersion?: string
+  /**
+   * <p>云原生API网关节点信息。</p>
+   */
+  NodeConfig?: CloudNativeAPIGatewayNodeConfig
+  /**
+   * <p>云原生API网关vpc配置。</p>
+   */
+  VpcConfig?: CloudNativeAPIGatewayVpcConfig
+  /**
+   * <p>云原生API网关描述。</p>
+   */
+  Description?: string
+  /**
+   * <p>云原生API网关创建时间。</p>
+   */
+  CreateTime?: string
+  /**
+   * <p>实例的标签信息</p>
+   */
+  Tags?: Array<InstanceTagInfo>
+  /**
+   * <p>是否开启 cls 日志</p>
+   */
+  EnableCls?: boolean
+  /**
+   * <p>付费模式，0表示后付费，1预付费</p>
+   */
+  TradeType?: number
+  /**
+   * <p>实例版本，当前支持开发版、标准版、专业版【TRIAL、STANDARD、PROFESSIONAL】</p>
+   */
+  FeatureVersion?: string
+  /**
+   * <p>公网出流量带宽，[1,2048]Mbps</p>
+   */
+  InternetMaxBandwidthOut?: number
+  /**
+   * <p>自动续费标记，0表示默认状态(用户未设置，即初始状态)；<br>1表示自动续费，2表示明确不自动续费(用户设置)，若业务无续费概念或无需自动续费，需要设置为0</p>
+   */
+  AutoRenewFlag?: number
+  /**
+   * <p>到期时间，预付费时使用</p>
+   */
+  CurDeadline?: string
+  /**
+   * <p>隔离时间，实例隔离时使用</p>
+   */
+  IsolateTime?: string
+  /**
+   * <p>是否开启客户端公网。</p>
+   */
+  EnableInternet?: boolean
+  /**
+   * <p>实例实际的地域信息</p>
+   */
+  EngineRegion?: string
+  /**
+   * <p>Ingress class名称</p>
+   */
+  IngressClassName?: string
+  /**
+   * <p>公网计费方式。可选取值 BANDWIDTH | TRAFFIC ，表示按带宽和按流量计费。</p>
+   */
+  InternetPayMode?: string
+  /**
+   * <p>云原生API网关小版本号</p>
+   */
+  GatewayMinorVersion?: string
+  /**
+   * <p>实例监听的端口信息</p>
+   */
+  InstancePort?: InstancePort
+  /**
+   * <p>公网CLB默认类型</p>
+   */
+  LoadBalancerType?: string
+  /**
+   * <p>公网IP地址列表</p>
+   */
+  PublicIpAddresses?: Array<string>
+  /**
+   * <p>是否开启删除保护</p>
+   */
+  DeleteProtect?: boolean
+  /**
+   * <p>表示可以升级的版本号</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AvailableVersions?: Array<string>
+  /**
+   * <p>网关可以升级的版本号列表</p>
+   */
+  AvailableUpgradeVersions?: Array<string>
+  /**
+   * <p>是否提示可升级</p>
+   */
+  AvailableUpgrade?: boolean
+  /**
+   * <p>可回退的版本</p>
+   */
+  AvailableRollbackVersion?: string
+  /**
+   * <p>强制跳转HTTPS开关</p>
+   */
+  ForceHTTPSRedirect?: boolean
+  /**
+   * <p>内网IP地址列表</p>
+   */
+  PrivateIpAddresses?: Array<string>
+}
+
+/**
  * AI 网关日志脱敏配置
  */
 export interface AIGWLogDesensitizeConfig {
@@ -1438,6 +1787,32 @@ export interface DeleteCloudNativeAPIGatewayLLMModelServiceResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeCloudNativeAPIGatewayMCPToolGroupToolList请求参数结构体
+ */
+export interface DescribeCloudNativeAPIGatewayMCPToolGroupToolListRequest {
+  /**
+   * <p>网关实例ID</p>
+   */
+  GatewayId: string
+  /**
+   * <p>MCP Tool分组ID</p>
+   */
+  GroupId: string
+  /**
+   * <p>搜索的关键字</p>
+   */
+  Keyword?: string
+  /**
+   * <p>分页参数</p>
+   */
+  Limit?: number
+  /**
+   * <p>分页参数</p>
+   */
+  Offset?: number
 }
 
 /**
@@ -1799,6 +2174,28 @@ export interface DescribeCloudNativeAPIGatewayAIQuotaResponse {
 }
 
 /**
+ * CreateCloudNativeAPIGatewayLLMModelAPIBindModelService请求参数结构体
+ */
+export interface CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest {
+  /**
+   * <p>网关 id。</p>
+   */
+  GatewayId: string
+  /**
+   * <p>模型 API ID，全局唯一标识</p>
+   */
+  ModelAPIId: string
+  /**
+   * <p>关联的模型服务 ID，目前限制了一个模型 API 只能关联一个模型服务。</p>
+   */
+  ModelServiceId: string
+  /**
+   * <p>标准模型名称</p>
+   */
+  StandardModelName?: string
+}
+
+/**
  * RollbackCloudNativeAPIGatewayMCPToolVersion请求参数结构体
  */
 export interface RollbackCloudNativeAPIGatewayMCPToolVersionRequest {
@@ -1877,17 +2274,13 @@ export interface DeleteCloudNativeAPIGatewaySecretKeyResponse {
 }
 
 /**
- * AI网关创建模型服务单价响应结果
+ * AddAIGWConsumerAuthToResource返回参数结构体
  */
-export interface AIGWLLMModelPriceCreationResult {
+export interface AddAIGWConsumerAuthToResourceResponse {
   /**
-   * <p>创建模型单价配置是否成功</p><p>枚举值：</p><ul><li>true： 创建成功</li><li>false： 创建失败</li></ul>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Success?: boolean
-  /**
-   * <p>模型单价Id</p>
-   */
-  ModelPriceId?: string
+  RequestId?: string
 }
 
 /**
@@ -2529,6 +2922,32 @@ export interface DescribeAIGWCustomGuardrailHitsRequest {
 }
 
 /**
+ * AddCloudNativeAPIGatewayAuthResourceToConsumerGroup请求参数结构体
+ */
+export interface AddCloudNativeAPIGatewayAuthResourceToConsumerGroupRequest {
+  /**
+   * <p>资源类型</p>
+   */
+  ConsumerGroupId: string
+  /**
+   * <p>网关实例id</p>
+   */
+  GatewayId: string
+  /**
+   * <p>资源id, 最多10个</p>
+   */
+  ResourceIds: Array<string>
+  /**
+   * <p>资源类型：</p><ul><li>ModelAPI: 模型API</li></ul>
+   */
+  ResourceType: string
+  /**
+   * <p>模型可用范围，与 ResourceIds 一一对应，长度必须一致</p>
+   */
+  ModelScopes?: Array<AIGWModelScope>
+}
+
+/**
  * DescribeCNGWServicesWithRoutes请求参数结构体
  */
 export interface DescribeCNGWServicesWithRoutesRequest {
@@ -2548,6 +2967,20 @@ export interface DescribeCNGWServicesWithRoutesRequest {
    * <p>过滤条件，多个过滤条件之间是与的关系，支持 name,upstreamType</p>
    */
   Filters?: Array<ListFilter>
+}
+
+/**
+ * MCP Tool分组的Tool列表结果
+ */
+export interface AIGWToolGroupToolListResult {
+  /**
+   * <p>MCP Tool分组内的Tool列表</p>
+   */
+  DataList?: Array<AIGWGroupToolItem>
+  /**
+   * <p>MCP Tool分组内的Tool数量</p>
+   */
+  TotalCount?: number
 }
 
 /**
@@ -2642,6 +3075,44 @@ export interface DeleteCloudNativeAPIGatewayConsumerRequest {
    * <p>调用业务来源，可选 Legacy 或 CustomOrganization；省略或空串按 Legacy。Legacy 保持原行为，CustomOrganization 用于自定义组织架构。该字段不替代鉴权，不改变资源归属，不覆盖 RequestSource。来源保存在操作记录请求内容中。</p>
    */
   OperationSource?: string
+}
+
+/**
+ * 公网负载均衡配置
+ */
+export interface InternetConfig {
+  /**
+   * 公网地址版本，可选："IPV4" | "IPV6" 。不填默认 IPV4 。
+   */
+  InternetAddressVersion?: string
+  /**
+   * 公网付费类型，当前仅可选："BANDWIDTH"。不填默认为 "BANDWIDTH"
+   */
+  InternetPayMode?: string
+  /**
+   * 公网带宽。
+   */
+  InternetMaxBandwidthOut?: number
+  /**
+   * 负载均衡描述
+   */
+  Description?: string
+  /**
+   * 负载均衡的规格类型，支持clb.c2.medium、clb.c3.small、clb.c3.medium、clb.c4.small、clb.c4.medium、clb.c4.large、clb.c4.xlarge，不传为共享型。
+   */
+  SlaType?: string
+  /**
+   * 负载均衡是否多可用区
+   */
+  MultiZoneFlag?: boolean
+  /**
+   * 主可用区
+   */
+  MasterZoneId?: string
+  /**
+   * 备可用区
+   */
+  SlaveZoneId?: string
 }
 
 /**
@@ -2827,25 +3298,17 @@ export interface DescribeCloudNativeAPIGatewayMCPToolVersionListResponse {
 }
 
 /**
- * DescribeCloudNativeAPIGatewayMCPServerList请求参数结构体
+ * 分页查询返回的mcp tool version列表
  */
-export interface DescribeCloudNativeAPIGatewayMCPServerListRequest {
+export interface AIGWMCPToolVersionList {
   /**
-   * <p>实例 ID</p>
+   * <p>mcp. tool 版本详情</p>
    */
-  GatewayId: string
+  MCPToolVersions?: Array<AIGWMCPToolVersion>
   /**
-   * <p>分页大小</p>
+   * <p>总数</p>
    */
-  Limit: number
-  /**
-   * <p>分页偏移</p>
-   */
-  Offset: number
-  /**
-   * <p>密钥凭证ID</p>
-   */
-  SecretKeyId?: string
+  TotalCount?: number
 }
 
 /**
@@ -2945,6 +3408,20 @@ export interface BindCloudNativeAPIGatewaySecretKeyRequest {
 }
 
 /**
+ * DeleteCloudNativeAPIGatewayMCPToolGroup返回参数结构体
+ */
+export interface DeleteCloudNativeAPIGatewayMCPToolGroupResponse {
+  /**
+   * <p>删除结果</p>
+   */
+  Result?: boolean
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 模型服务二级路由配置
  */
 export interface AIGWLLMModelServiceSubRoute {
@@ -2990,6 +3467,20 @@ export interface AIGWForwardDesensitizeConfig {
    * <p>脱敏失败处理：Reject（拒绝请求）或 Skip（跳过脱敏并转发）</p>
    */
   OnFailure?: string
+}
+
+/**
+ * DescribeCloudNativeAPIGatewayLLMCacheOverview返回参数结构体
+ */
+export interface DescribeCloudNativeAPIGatewayLLMCacheOverviewResponse {
+  /**
+   * <p>AI缓存配置汇总信息</p>
+   */
+  Result?: AIGWLLMCacheConfigStatistics
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -3170,6 +3661,28 @@ export interface ModifyAIGWLLMModelAPIIPRestrictionResponse {
 }
 
 /**
+ * ModifyCloudNativeAPIGatewayLLMParamRewritesV2请求参数结构体
+ */
+export interface ModifyCloudNativeAPIGatewayLLMParamRewritesV2Request {
+  /**
+   * <p>网关Id</p>
+   */
+  GatewayId: string
+  /**
+   * <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>
+   */
+  ResourceType: string
+  /**
+   * <p>资源Id</p>
+   */
+  ResourceId: string
+  /**
+   * <p>参数改写配置</p>
+   */
+  Config: AIGWLLMParamRewriteConfigV2
+}
+
+/**
  * DeleteCloudNativeAPIGatewayLLMCache返回参数结构体
  */
 export interface DeleteCloudNativeAPIGatewayLLMCacheResponse {
@@ -3177,6 +3690,24 @@ export interface DeleteCloudNativeAPIGatewayLLMCacheResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 分时段计价未命中任何时段时使用的默认价格。
+ */
+export interface AIGWModelPriceDefaultPrice {
+  /**
+   * <p>模型输入单价</p>
+   */
+  InputPrice?: string
+  /**
+   * <p>模型缓存命中输入单价</p>
+   */
+  CachedInputPrice?: string
+  /**
+   * <p>模型输出单价</p>
+   */
+  OutputPrice?: string
 }
 
 /**
@@ -3206,6 +3737,24 @@ export interface DescribeAIGWCustomGuardrailPolicyListRequest {
 }
 
 /**
+ * RemoveCloudNativeAPIGatewayToolsFromMCPToolGroup请求参数结构体
+ */
+export interface RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupRequest {
+  /**
+   * <p>网关实例ID</p>
+   */
+  GatewayId: string
+  /**
+   * <p>MCP Tool分组的ID</p>
+   */
+  GroupId: string
+  /**
+   * <p>待移除的Tools的ID</p>
+   */
+  ToolIdList: Array<string>
+}
+
+/**
  * DescribeAIGWCustomGuardrailPolicy返回参数结构体
  */
 export interface DescribeAIGWCustomGuardrailPolicyResponse {
@@ -3217,6 +3766,24 @@ export interface DescribeAIGWCustomGuardrailPolicyResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * AddCloudNativeAPIGatewayToolsToMCPToolGroup请求参数结构体
+ */
+export interface AddCloudNativeAPIGatewayToolsToMCPToolGroupRequest {
+  /**
+   * <p>网关实例ID</p>
+   */
+  GatewayId: string
+  /**
+   * <p>MCP Tool分组ID</p>
+   */
+  GroupId: string
+  /**
+   * <p>待导入的MCP Tool的ID</p>
+   */
+  ToolIdList: Array<string>
 }
 
 /**
@@ -3375,6 +3942,20 @@ export interface AIGWLLMTokenUsageItem {
 }
 
 /**
+ * DescribeCloudNativeAPIGatewayConsumerGroupList返回参数结构体
+ */
+export interface DescribeCloudNativeAPIGatewayConsumerGroupListResponse {
+  /**
+   * <p>普通查询返回合并列表及总数，保持原字段结构。存量组保留 cg-*，部门用 UUID；部门 Status 映射为 Enable/Disable（soft_deleted 原样），BindCount 为直属成员数，缺失时间返回空字符串。SourceType 保持公共资源来源语义，实例内部门为 Private，SyncedVersion 为空。授权资源查询仍为原组列表。</p>
+   */
+  Result?: CNAPIGwConsumerGroupList
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 模型路由会话亲和配置
  */
 export interface AIGWRouteSessionAffinityConfig {
@@ -3394,6 +3975,16 @@ export interface AIGWRouteSessionAffinityConfig {
    * <p>请求头参数名</p>
    */
   HeaderName?: string
+}
+
+/**
+ * ModifyCloudNativeAPIGatewayCertificate返回参数结构体
+ */
+export interface ModifyCloudNativeAPIGatewayCertificateResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -3426,6 +4017,36 @@ export interface DescribeCloudNativeAPIGatewayIPRestrictionRequest {
    * 访问控制插件绑定的资源类型：route|service
    */
   SourceType: string
+}
+
+/**
+ * 有序参数改写动作
+ */
+export interface AIGWLLMParamRewriteAction {
+  /**
+   * <p>动作。取值：</p><ul><li>add：仅当目标不存在时写入</li><li>set：覆盖已有值，不存在则创建</li><li>remove：删除</li><li>rename：重命名<br>与旧接口相同。旧结构的 rename 仅响应 Body 支持，新路径写在 Value。有序规则的 rename 新路径写在 NewKey，不要传 Type 和 Value。</li></ul>
+   */
+  Operate?: string
+  /**
+   * <p>参数路径。最大 128 字符。未转义的点号表示分层，反斜杠加点表示键名里的点。不支持数组下标。旧结构中，请求 Body 最多 1 个未转义点号，响应 Body 最多 2 个。有序规则的路径最多 5 段。查询参数不能分层，只允许字母、数字、下划线和中划线。</p>
+   */
+  Key?: string
+  /**
+   * <p>参数类型。取值：</p><ul><li>string：字符串</li><li>number：数字</li><li>boolean：布尔</li><li>json：对象或数组</li><li>unset：仅 Legacy 为 true 的兼容动作使用<br>add 和 set 必填。remove 和 rename 不要传。查询参数只允许 string。</li></ul>
+   */
+  Type?: string
+  /**
+   * <p>参数值。按 JSON 书写，长度不超过 4096 字节。字符串、数字、布尔、对象或数组直接写 JSON 值。等于和不等于时必填；存在、不存在和删除时不要传。旧结构重命名时，该字段是新的参数路径字符串。有序规则重命名使用 NewKey，不要传本字段。</p>
+   */
+  Value?: string
+  /**
+   * <p>重命名后的参数路径。最大 128 字符。仅动作为 rename 时必填，不能与原路径相同，也不能互为父子路径。其他动作不要传。</p>
+   */
+  NewKey?: string
+  /**
+   * <p>是否来自旧结构。true 表示该配置或动作由旧结构转换而来，类型为 unset，可以按旧结构写回。不改变 add 和 set 的执行方式。false 表示调用方直接提交的有序规则。</p>
+   */
+  Legacy?: boolean
 }
 
 /**
@@ -3640,6 +4261,24 @@ export interface AIGWTagFilter {
 }
 
 /**
+ * DeleteCloudNativeAPIGatewayLLMModelAPIBindModelService请求参数结构体
+ */
+export interface DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest {
+  /**
+   * 网关 id。
+   */
+  GatewayId: string
+  /**
+   * 模型 API ID，全局唯一标识
+   */
+  ModelAPIId: string
+  /**
+   * 关联的模型服务 ID，目前限制了一个模型 API 只能关联一个模型服务。
+   */
+  ModelServiceId: string
+}
+
+/**
  * DescribeAIGWCustomGuardrailPolicy请求参数结构体
  */
 export interface DescribeAIGWCustomGuardrailPolicyRequest {
@@ -3654,17 +4293,25 @@ export interface DescribeAIGWCustomGuardrailPolicyRequest {
 }
 
 /**
- * 分页查询返回的mcp tool version列表
+ * DescribeCloudNativeAPIGatewayMCPServerList请求参数结构体
  */
-export interface AIGWMCPToolVersionList {
+export interface DescribeCloudNativeAPIGatewayMCPServerListRequest {
   /**
-   * <p>mcp. tool 版本详情</p>
+   * <p>实例 ID</p>
    */
-  MCPToolVersions?: Array<AIGWMCPToolVersion>
+  GatewayId: string
   /**
-   * <p>总数</p>
+   * <p>分页大小</p>
    */
-  TotalCount?: number
+  Limit: number
+  /**
+   * <p>分页偏移</p>
+   */
+  Offset: number
+  /**
+   * <p>密钥凭证ID</p>
+   */
+  SecretKeyId?: string
 }
 
 /**
@@ -3899,6 +4546,20 @@ export interface KongServicePreview {
 }
 
 /**
+ * UpdateCloudNativeAPIGatewayMCPTools返回参数结构体
+ */
+export interface UpdateCloudNativeAPIGatewayMCPToolsResponse {
+  /**
+   * <p>导入任务的ID</p>
+   */
+  Result?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 模型访问组列表
  */
 export interface AIGWMAGList {
@@ -3985,6 +4646,20 @@ export interface AIGWHeaderRule {
 }
 
 /**
+ * 引擎实例的标签信息
+ */
+export interface InstanceTagInfo {
+  /**
+   * 标签键
+   */
+  TagKey?: string
+  /**
+   * 标签值
+   */
+  TagValue?: string
+}
+
+/**
  * 模型单价固定计费项，共用顶层PriceUnit。
  */
 export interface AIGWLLMModelPriceBillingItem {
@@ -3999,13 +4674,27 @@ export interface AIGWLLMModelPriceBillingItem {
 }
 
 /**
- * DescribeCloudNativeAPIGatewayLLMCacheOverview返回参数结构体
+ * CreateCloudNativeAPIGatewayMCPToolGroup返回参数结构体
  */
-export interface DescribeCloudNativeAPIGatewayLLMCacheOverviewResponse {
+export interface CreateCloudNativeAPIGatewayMCPToolGroupResponse {
   /**
-   * <p>AI缓存配置汇总信息</p>
+   * <p>MCP Tool分组的创建结果</p>
    */
-  Result?: AIGWLLMCacheConfigStatistics
+  Result?: CNAPIGwCreateCommonResult
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * CreateCloudNativeAPIGatewayLLMModelAPIBindModelService返回参数结构体
+ */
+export interface CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse {
+  /**
+   * <p>是否成功</p>
+   */
+  Result?: boolean
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -4024,6 +4713,20 @@ export interface AIGWCustomHeaderCredentialConfig {
    * <p>Header值</p>
    */
   HeaderValue?: string
+}
+
+/**
+ * DescribeCloudNativeAPIGatewayCertificates返回参数结构体
+ */
+export interface DescribeCloudNativeAPIGatewayCertificatesResponse {
+  /**
+   * <p>无</p>
+   */
+  Result?: KongCertificatesList
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -4257,6 +4960,68 @@ export interface DescribeCloudNativeAPIGatewayConsumerResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 云原生网关证书预览信息
+ */
+export interface KongCertificatesPreview {
+  /**
+   * <p>绑定的域名</p>
+   */
+  BindDomains?: Array<string>
+  /**
+   * <p>ssl平台证书Id</p>
+   */
+  CertId?: string
+  /**
+   * <p>证书来源：native(kong自定义证书)<br>                    ssl(ssl平台证书)</p>
+   */
+  CertSource?: string
+  /**
+   * <p>证书上传时间</p>
+   */
+  CreateTime?: string
+  /**
+   * <p>证书pem格式</p>
+   */
+  Crt?: string
+  /**
+   * <p>证书过期时间</p>
+   */
+  ExpireTime?: string
+  /**
+   * <p>证书预览ID</p>
+   */
+  Id?: string
+  /**
+   * <p>证书签发时间</p>
+   */
+  IssueTime?: string
+  /**
+   * <p>证书私钥</p>
+   */
+  Key?: string
+  /**
+   * <p>证书名称</p>
+   */
+  Name?: string
+  /**
+   * <p>证书状态：expired(已过期)<br>                   active(生效中)</p>
+   */
+  Status?: string
+  /**
+   * <p>证书类型</p><p>枚举值：</p><ul><li>SVR： 服务证书</li><li>CA： CA证书</li></ul>
+   */
+  CertType?: string
+  /**
+   * <p>证书用途</p><p>枚举值：</p><ul><li>SERVER： 用作服务端证书</li><li>CLIENT： 用作客户端证书</li></ul><p>默认值：SERVER</p>
+   */
+  CertUsage?: string
+  /**
+   * <p>证书被引用的次数</p>
+   */
+  ReferCount?: number
 }
 
 /**
@@ -4500,6 +5265,52 @@ export interface AIGWMCPUpstreamInfoDetail {
 }
 
 /**
+ * MCP Tool分组信息
+ */
+export interface AIGWToolGroup {
+  /**
+   * <p>MCP Tool分组的冲突处理策略</p>
+   */
+  ConflictStrategy?: string
+  /**
+   * <p>MCP Tool分组的创建时间</p>
+   */
+  CreateTime?: string
+  /**
+   * <p>MCP Tool分组的描述</p>
+   */
+  Description?: string
+  /**
+   * <p>MCP Tool分组的展示名称</p>
+   */
+  DisplayName?: string
+  /**
+   * <p>MCP Tool分组ID</p>
+   */
+  GroupId?: string
+  /**
+   * <p>MCP Tool的访问端点</p>
+   */
+  MCPEndpoint?: string
+  /**
+   * <p>MCP Tool分组名称</p>
+   */
+  Name?: string
+  /**
+   * <p>MCP Tool分组的状态</p><p>枚举值：</p><ul><li>Online： 在线</li><li>Offline： 下线</li><li>Error： 健康检查失败</li></ul>
+   */
+  Status?: string
+  /**
+   * <p>MCP Tool分组的工具数量上限</p>
+   */
+  ToolCountLimit?: number
+  /**
+   * <p>MCP Tool分组的修改时间</p>
+   */
+  UpdateTime?: string
+}
+
+/**
  * 局部更新配置。只更新显式提供字段；未传字段保留。条件必填按合并后的完整策略校验，不会要求每次重传全部配置。
  */
 export interface CustomGuardrailAuthConfigPatch {
@@ -4564,21 +5375,36 @@ export interface CustomGuardrailFilterConfig {
 }
 
 /**
- * 分时段计价未命中任何时段时使用的默认价格。
+ * 局部更新配置。只更新显式提供字段；未传字段保留。条件必填按合并后的完整策略校验，不会要求每次重传全部配置。
  */
-export interface AIGWModelPriceDefaultPrice {
+export interface CustomGuardrailServiceConfigPatch {
   /**
-   * <p>模型输入单价</p>
+   * <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。审核服务地址来源，必须显式选择 service（已有服务）或 manual（手动 URL）；不得省略、为空或 null。service 时 ServiceId 必填，manual 时 Endpoint 必填，两种地址互斥。</p>
    */
-  InputPrice?: string
+  AddressMode?: string
   /**
-   * <p>模型缓存命中输入单价</p>
+   * <p>AddressMode=service 时必填。填写审核引擎对应的 Kong Service ID，不是被审核的模型 API、MCP Server 或 Agent API ID。按该服务的 protocol、host、port、path 拼出审核 URL；直接请求该 URL，不是经过该服务的网关 Route，也不会自动继承其 Route 插件或业务鉴权。manual 模式不得填写。</p><p>修改时省略本字段保留原值。</p>
    */
-  CachedInputPrice?: string
+  ServiceId?: string
   /**
-   * <p>模型输出单价</p>
+   * <p>AddressMode=manual 时必填，审核引擎接受 POST 的 HTTP/HTTPS 完整 URL，例如 https://audit.example.com/v2/audit；路径以实际引擎为准，不会自动补 /v2/audit。service 模式不得填写。请填写 URL 原文，不要粘贴 Markdown 链接。</p><p>修改时省略本字段保留原值。</p>
    */
-  OutputPrice?: string
+  Endpoint?: string
+  /**
+   * <p>是否校验审核引擎 HTTPS 证书，创建默认 true；仅影响审核 HTTP 调用，不是客户端访问网关的 TLS 设置。</p><p>修改时省略本字段保留原值。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SSLVerify?: boolean
+  /**
+   * <p>是否把原业务请求的完整 Query 字符串写入送审包，创建默认 false。开启可能把 Query 中的凭据或个人信息传给审核服务，须确认接收方可信；不是审核服务 URL 自身的 Query 开关。</p><p>修改时省略本字段保留原值。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  QueryPassthroughEnabled?: boolean
+  /**
+   * <p>允许额外写入送审包的原始 HTTP Header 名称，最多 64 项，每项最长 128 字节；名称不区分大小写，默认 []。内置保留 content-type、accept、mcp-protocol-version、a2a-version；Authorization、Cookie、API Key、MCP 会话标识和内部 Relay 等受限头不会因加入本列表而放行。审核服务自身的鉴权请使用 AuthConfig。</p><p>修改时省略本字段保留原值。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  HeaderAllowList?: Array<string>
 }
 
 /**
@@ -4633,6 +5459,20 @@ export interface CustomGuardrailResourceRef {
    * <p>上述类型的管控业务资源 ID，可从 DescribeAIGWCustomGuardrailBindableResources 获取；不是审核引擎 ServiceId，也不是 Kong RouteId。请原样使用接口返回 ID。</p>
    */
   ResourceId?: string
+}
+
+/**
+ * CreateCloudNativeAPIGatewayCertificate返回参数结构体
+ */
+export interface CreateCloudNativeAPIGatewayCertificateResponse {
+  /**
+   * <p>创建证书结果</p>
+   */
+  Result?: CertificateInfo
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -5009,6 +5849,26 @@ export interface DeleteCloudNativeAPIGatewayLLMModelPriceRequest {
 }
 
 /**
+ * RemoveAIGWConsumerAuthFromResource返回参数结构体
+ */
+export interface RemoveAIGWConsumerAuthFromResourceResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * AddAIGWAuthResourceToConsumer返回参数结构体
+ */
+export interface AddAIGWAuthResourceToConsumerResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 修改配额接口响应结构
  */
 export interface AIGWModifyAIQuotaResult {
@@ -5204,17 +6064,71 @@ export interface ModifyCloudNativeAPIGatewayMCPRouteRequest {
 }
 
 /**
- * DescribeCloudNativeAPIGatewayMCPToolsFromFile返回参数结构体
+ * DeleteCloudNativeAPIGatewayLLMModelAPIBindModelService返回参数结构体
  */
-export interface DescribeCloudNativeAPIGatewayMCPToolsFromFileResponse {
+export interface DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse {
   /**
-   * <p>解析结果</p>
+   * 是否成功
    */
-  Result?: CNAPIGwParseMCPToolsResult
+  Result?: boolean
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DeleteCloudNativeAPIGateway返回参数结构体
+ */
+export interface DeleteCloudNativeAPIGatewayResponse {
+  /**
+   * 删除云原生API网关实例响应结果。
+   */
+  Result?: DeleteCloudNativeAPIGatewayResult
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * CreateCloudNativeAPIGatewayCertificate请求参数结构体
+ */
+export interface CreateCloudNativeAPIGatewayCertificateRequest {
+  /**
+   * <p>ssl平台证书 Id</p>
+   */
+  CertId: string
+  /**
+   * <p>网关ID</p>
+   */
+  GatewayId: string
+  /**
+   * <p>绑定的域名</p>
+   */
+  BindDomains?: Array<string>
+  /**
+   * <p>证书名称</p>
+   */
+  Name?: string
+  /**
+   * <p>证书类型</p><p>枚举值：</p><ul><li>SVR：  服务证书</li><li>CA： CA证书</li></ul>
+   */
+  CertType?: string
+  /**
+   * <p>证书用途</p><p>枚举值：</p><ul><li>SERVER： 作为服务端证书</li><li>CLIENT： 作为客户端证书</li></ul><p>默认值：SERVER</p>
+   */
+  CertUsage?: string
+  /**
+   * <p>证书私钥（已废弃，请使用 CertId 通过SSL平台管理证书）</p>
+   * @deprecated
+   */
+  Key?: string
+  /**
+   * <p>证书PEM格式内容（已废弃，请使用 CertId 通过SSL平台管理证书）</p>
+   * @deprecated
+   */
+  Crt?: string
 }
 
 /**
@@ -5225,6 +6139,16 @@ export interface DescribeCloudNativeAPIGatewayAIServiceSourceListResponse {
    * <p>MCP Server 列表结果</p>
    */
   Result?: CNAPIGwAIServiceSourceList
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * ModifyCloudNativeAPIGateway返回参数结构体
+ */
+export interface ModifyCloudNativeAPIGatewayResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -5376,6 +6300,41 @@ export interface CustomGuardrailDecisionConfigInput {
 }
 
 /**
+ * 参数改写匹配条件
+ */
+export interface AIGWLLMParamRewriteCondition {
+  /**
+   * 位置。规则取值：
+- req-body：请求 Body
+- req-query：请求 Query
+- resp-body：响应 Body
+条件还可以取 req-header、resp-header。请求阶段只能使用请求侧位置，响应阶段只能使用响应侧位置。Header 键名不区分大小写。
+   */
+  Location?: string
+  /**
+   * 参数路径。最大 128 字符。未转义的点号表示分层，反斜杠加点表示键名里的点。不支持数组下标。旧结构中，请求 Body 最多 1 个未转义点号，响应 Body 最多 2 个。有序规则的路径最多 5 段。查询参数不能分层，只允许字母、数字、下划线和中划线。
+   */
+  Key?: string
+  /**
+   * 比较方式。取值：
+- eq：等于
+- ne：不等于
+- exists：字段存在
+- absent：字段不存在
+等于和不等于需要 Value。存在和不存在不要传 Value。
+   */
+  Operator?: string
+  /**
+   * 条件值类型。取值：string、number、boolean、json。等于和不等于未传时按 string 处理。
+   */
+  ValueType?: string
+  /**
+   * 参数值。按 JSON 书写，长度不超过 4096 字节。字符串、数字、布尔、对象或数组直接写 JSON 值。等于和不等于时必填；存在、不存在和删除时不要传。旧结构重命名时，该字段是新的参数路径字符串。有序规则重命名使用 NewKey，不要传本字段。
+   */
+  Value?: string
+}
+
+/**
  * CreateCloudNativeAPIGatewayLLMModelPrice返回参数结构体
  */
 export interface CreateCloudNativeAPIGatewayLLMModelPriceResponse {
@@ -5465,6 +6424,16 @@ export interface CreateCloudNativeAPIGatewayAIQuotaRequest {
    * <p>UserScope=Specified 时必填一个用户 ID。UserScope=Each 时省略或传空串。去除首尾 ASCII 空白后长度为 1～128 字节，区分大小写，仅支持英文字母、数字和字符 _、-、.、@。</p>
    */
   UserId?: string
+}
+
+/**
+ * UnbindCloudNativeAPIGatewaySecretKey返回参数结构体
+ */
+export interface UnbindCloudNativeAPIGatewaySecretKeyResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -5708,6 +6677,20 @@ export interface RollbackCloudNativeAPIGatewayMCPToolVersionResponse {
 }
 
 /**
+ * DescribeCloudNativeAPIGatewayCertificateDetails请求参数结构体
+ */
+export interface DescribeCloudNativeAPIGatewayCertificateDetailsRequest {
+  /**
+   * 网关ID
+   */
+  GatewayId: string
+  /**
+   * 证书Id
+   */
+  Id: string
+}
+
+/**
  * CheckCloudNativeAPIGatewayMCPToolVersionExist返回参数结构体
  */
 export interface CheckCloudNativeAPIGatewayMCPToolVersionExistResponse {
@@ -5831,6 +6814,36 @@ export interface AddCloudNativeAPIGatewayConsumerGroupAuthRequest {
 }
 
 /**
+ * ModifyCloudNativeAPIGatewayMCPToolGroup请求参数结构体
+ */
+export interface ModifyCloudNativeAPIGatewayMCPToolGroupRequest {
+  /**
+   * <p>网关实例ID</p>
+   */
+  GatewayId: string
+  /**
+   * <p>MCP Tool分组ID</p>
+   */
+  GroupId: string
+  /**
+   * <p>MCP Tool分组的命名冲突处理策略</p>
+   */
+  ConflictStrategy?: string
+  /**
+   * <p>MCP Tool分组的描述</p>
+   */
+  Description?: string
+  /**
+   * <p>MCP Tool分组的展示名称</p>
+   */
+  DisplayName?: string
+  /**
+   * <p>MCP Tool分组内的工具数量上限</p>
+   */
+  ToolCountLimit?: number
+}
+
+/**
  * 模型单价供应商出参
  */
 export interface AIGWLLMModelPriceProvider {
@@ -5845,6 +6858,24 @@ export interface AIGWLLMModelPriceProvider {
 }
 
 /**
+ * DescribeCloudNativeAPIGatewayLLMParamRewritesV2请求参数结构体
+ */
+export interface DescribeCloudNativeAPIGatewayLLMParamRewritesV2Request {
+  /**
+   * <p>网关实例 ID。可通过 DescribeCloudNativeAPIGateways 接口获取。</p>
+   */
+  GatewayId: string
+  /**
+   * <p>资源类型。取值：</p><ul><li>ModelAPI：模型 API</li><li>ModelService：模型服务</li></ul>
+   */
+  ResourceType: string
+  /**
+   * <p>资源 ID。模型 API 可通过 DescribeCloudNativeAPIGatewayLLMModelAPIs 接口获取，模型服务可通过 DescribeCloudNativeAPIGatewayLLMModelServices 接口获取。</p>
+   */
+  ResourceId: string
+}
+
+/**
  * CreateCloudNativeAPIGatewayMCPTool返回参数结构体
  */
 export interface CreateCloudNativeAPIGatewayMCPToolResponse {
@@ -5852,6 +6883,20 @@ export interface CreateCloudNativeAPIGatewayMCPToolResponse {
    * <p>创建结果</p>
    */
   Result?: CNAPIGwCreateCommonResult
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * ModifyCloudNativeAPIGatewayMCPToolGroup返回参数结构体
+ */
+export interface ModifyCloudNativeAPIGatewayMCPToolGroupResponse {
+  /**
+   * <p>修改结果</p>
+   */
+  Result?: boolean
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -5947,6 +6992,86 @@ export interface CompareCloudNativeAPIGatewayMCPToolVersionResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * ModifyCloudNativeAPIGatewayLLMParamRewritesV2返回参数结构体
+ */
+export interface ModifyCloudNativeAPIGatewayLLMParamRewritesV2Response {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * CreateCloudNativeAPIGateway请求参数结构体
+ */
+export interface CreateCloudNativeAPIGatewayRequest {
+  /**
+   * <p>云原生API网关名字, 最多支持60个字符。</p>
+   */
+  Name: string
+  /**
+   * <p>云原生API网关类型, 目前只支持kong。</p>
+   */
+  Type: string
+  /**
+   * <p>云原生API网关版本。参考值：</p><ul><li>2.4.1</li><li>2.5.1</li></ul>
+   */
+  GatewayVersion: string
+  /**
+   * <p>云原生API网关节点配置。</p>
+   */
+  NodeConfig: CloudNativeAPIGatewayNodeConfig
+  /**
+   * <p>云原生API网关vpc配置。</p>
+   */
+  VpcConfig: CloudNativeAPIGatewayVpcConfig
+  /**
+   * <p>云原生API网关描述信息, 最多支持120个字符。</p>
+   */
+  Description?: string
+  /**
+   * <p>标签列表</p>
+   */
+  Tags?: Array<InstanceTagInfo>
+  /**
+   * <p>是否开启 CLS 日志。默认值：fasle</p>
+   */
+  EnableCls?: boolean
+  /**
+   * <p>产品版本</p><p>枚举值：</p><ul><li>STANDARD： 标准版</li><li>PROFESSIONAL： 专业版</li></ul>
+   */
+  FeatureVersion?: string
+  /**
+   * <p>公网出流量带宽，[1,2048]Mbps</p>
+   */
+  InternetMaxBandwidthOut?: number
+  /**
+   * <p>实例实际的地域信息，默认值：ap-guangzhou</p>
+   */
+  EngineRegion?: string
+  /**
+   * <p>ingress Class名称</p>
+   */
+  IngressClassName?: string
+  /**
+   * <p>付费类型。参考值：<br>0：后付费（默认值）<br>1：预付费（接口暂不支持创建预付费实例）</p>
+   */
+  TradeType?: number
+  /**
+   * <p>公网相关配置</p>
+   */
+  InternetConfig?: InternetConfig
+  /**
+   * <p>关联的prometheus ID</p>
+   */
+  PromId?: string
+  /**
+   * <p>是否开启HTTP 80 端口访问</p>
+   */
+  EnableHttpPort?: boolean
 }
 
 /**
@@ -6083,6 +7208,44 @@ export interface DescribeAIGWCustomGuardrailCapabilitiesResult {
    * <p>控制面公布的能力限制/默认值，不是当前请求可修改的配置对象，也不是逐个 DP 实时读取值。窗口大小、并发审核数等未作为策略 API 入参开放。</p>
    */
   Limits?: CustomGuardrailCapabilityLimits
+}
+
+/**
+ * MCP Tool分组的Tool信息
+ */
+export interface AIGWGroupToolItem {
+  /**
+   * <p>MCP Tool所属的MCP Server的ID</p>
+   */
+  ServerId: string
+  /**
+   * <p>MCP Tool的ID</p>
+   */
+  ToolId: string
+  /**
+   * <p>MCP Tool在分组内的名称</p>
+   */
+  AliasName?: string
+  /**
+   * <p>MCP Tool在分组里的添加时间</p><p>参数格式：YYYY-MM-DD HH:mm:ss</p>
+   */
+  CreateTime?: string
+  /**
+   * <p>MCP Tool的描述</p>
+   */
+  Description?: string
+  /**
+   * <p>MCP Tool所属的MCP Server的名称</p>
+   */
+  ServerName?: string
+  /**
+   * <p>MCP Tool的状态</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li></ul>
+   */
+  Status?: string
+  /**
+   * <p>MCP Tool的名称</p>
+   */
+  ToolName?: string
 }
 
 /**
@@ -6402,21 +7565,17 @@ export interface CNAPIGwAIServiceSourceInfo {
 }
 
 /**
- * DescribeCloudNativeAPIGatewayLLMCacheList请求参数结构体
+ * DescribeCloudNativeAPIGatewayLLMModelService返回参数结构体
  */
-export interface DescribeCloudNativeAPIGatewayLLMCacheListRequest {
+export interface DescribeCloudNativeAPIGatewayLLMModelServiceResponse {
   /**
-   * <p>网关实例ID</p>
+   * <p>模型服务。</p>
    */
-  GatewayId: string
+  Result?: CloudNativeAPIGatewayLLMModelService
   /**
-   * <p>分页偏移量</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Offset?: number
-  /**
-   * <p>分页大小</p>
-   */
-  Limit?: number
+  RequestId?: string
 }
 
 /**
@@ -6456,6 +7615,48 @@ export interface DescribeAIGWCustomGuardrailHitsResponse {
 }
 
 /**
+ * ModifyCloudNativeAPIGatewayCertificate请求参数结构体
+ */
+export interface ModifyCloudNativeAPIGatewayCertificateRequest {
+  /**
+   * 网关实例ID，格式如 gateway-xxxxxxxx。可通过DescribeCloudNativeAPIGateways接口获取。
+   */
+  GatewayId: string
+  /**
+   * 证书ID，用于唯一标识一个证书。可通过DescribeCloudNativeAPIGatewayCertificates接口获取。
+   */
+  Id: string
+  /**
+   * SSL平台证书ID，当CertSource为ssl时必填。可在SSL证书管理控制台获取证书ID。
+   */
+  CertId?: string
+  /**
+   * 证书来源类型：
+- ssl：SSL平台证书（默认值），需同时提供CertId
+- native：自定义证书，需同时提供Key和Crt
+   */
+  CertSource?: string
+  /**
+   * 证书PEM格式的公钥内容，当CertSource为native时必填。需包含完整的证书链（含BEGIN CERTIFICATE和END CERTIFICATE标记）。
+   */
+  Crt?: string
+  /**
+   * 证书私钥内容，当CertSource为native时必填。需包含完整的私钥内容（含BEGIN PRIVATE KEY/END PRIVATE KEY或BEGIN RSA PRIVATE KEY/END RSA PRIVATE KEY标记）。
+   */
+  Key?: string
+  /**
+   * 绑定的域名列表（已废弃）。如需修改证书的绑定域名，请使用UpdateCloudNativeAPIGatewayCertificateInfo接口。
+   * @deprecated
+   */
+  BindDomains?: Array<string>
+  /**
+   * 证书名称（已废弃）。如需修改证书名称，请使用UpdateCloudNativeAPIGatewayCertificateInfo接口。
+   * @deprecated
+   */
+  Name?: string
+}
+
+/**
  * ModifyCloudNativeAPIGatewayMCPRoute返回参数结构体
  */
 export interface ModifyCloudNativeAPIGatewayMCPRouteResponse {
@@ -6491,6 +7692,32 @@ export interface DescribeCloudNativeAPIGatewayConsumerGroupRequest {
    * <p>消费者组ID</p>
    */
   ConsumerGroupId: string
+}
+
+/**
+ * 有序参数改写配置
+ */
+export interface AIGWLLMParamRewriteConfigV2 {
+  /**
+   * 规则格式。取值：v2。
+   */
+  Schema?: string
+  /**
+   * 是否启用参数改写。true 表示启用，false 表示停用。停用后已保存的规则不生效。
+   */
+  Enabled?: boolean
+  /**
+   * 是否来自旧结构。true 表示该配置或动作由旧结构转换而来，类型为 unset，可以按旧结构写回。不改变 add 和 set 的执行方式。false 表示调用方直接提交的有序规则。
+   */
+  Legacy?: boolean
+  /**
+   * 请求阶段规则列表。最多 32 条。规则位置只允许 req-body 或 req-query。
+   */
+  RequestRules?: Array<AIGWLLMParamRewriteRuleV2>
+  /**
+   * 响应阶段规则列表。最多 32 条。规则位置只允许 resp-body。非空数组按元素改写，空数组保持为空数组，空对象可以写入子字段。
+   */
+  ResponseRules?: Array<AIGWLLMParamRewriteRuleV2>
 }
 
 /**
@@ -6753,6 +7980,20 @@ export interface AIGWMCPServerACLResult {
    * <p>认证类型</p><p>枚举值：</p><ul><li>None： 无认证</li><li>ApiKey： API Key认证</li></ul>
    */
   AuthType?: string
+}
+
+/**
+ * RemoveCloudNativeAPIGatewayToolsFromMCPToolGroup返回参数结构体
+ */
+export interface RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupResponse {
+  /**
+   * <p>Tool移除结果</p>
+   */
+  Result?: boolean
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -7031,17 +8272,27 @@ export interface CreateCloudNativeAPIGatewayConsumerGroupResponse {
 }
 
 /**
- * UpdateCloudNativeAPIGatewayMCPTools返回参数结构体
+ * RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroup请求参数结构体
  */
-export interface UpdateCloudNativeAPIGatewayMCPToolsResponse {
+export interface RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupRequest {
   /**
-   * <p>导入任务的ID</p>
+   * 分组id
    */
-  Result?: string
+  ConsumerGroupId: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * 网关实例id
    */
-  RequestId?: string
+  GatewayId: string
+  /**
+   * 资源ID列表
+   */
+  ResourceIds: Array<string>
+  /**
+   * 资源类型
+
+- ModelAPI: 模型API
+   */
+  ResourceType: string
 }
 
 /**
@@ -7070,6 +8321,54 @@ export interface AIGWMCPRouteListResult {
    * <p>总数</p>
    */
   TotalCount?: number
+}
+
+/**
+ * AddAIGWConsumerAuthToResource请求参数结构体
+ */
+export interface AddAIGWConsumerAuthToResourceRequest {
+  /**
+   * <p>消费者ID列表</p>
+   */
+  ConsumerIds: Array<string>
+  /**
+   * <p>网关实例ID</p>
+   */
+  GatewayId: string
+  /**
+   * <p>资源ID</p>
+   */
+  ResourceId: string
+  /**
+   * <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+   */
+  ResourceType: string
+  /**
+   * <p>AI网关模型可用范围</p>
+   */
+  ModelScopes?: Array<AIGWModelScope>
+}
+
+/**
+ * RemoveAIGWConsumerAuthFromResource请求参数结构体
+ */
+export interface RemoveAIGWConsumerAuthFromResourceRequest {
+  /**
+   * <p>消费者ID列表</p>
+   */
+  ConsumerIds: Array<string>
+  /**
+   * <p>网关实例ID</p>
+   */
+  GatewayId: string
+  /**
+   * <p>资源ID</p>
+   */
+  ResourceId: string
+  /**
+   * <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+   */
+  ResourceType: string
 }
 
 /**
@@ -7256,17 +8555,33 @@ export interface DescribeCloudNativeAPIGatewayMCPToolVersionRequest {
 }
 
 /**
- * DescribeCloudNativeAPIGatewayMCPServer返回参数结构体
+ * DescribeAIGWCustomGuardrailBindableResources请求参数结构体
  */
-export interface DescribeCloudNativeAPIGatewayMCPServerResponse {
+export interface DescribeAIGWCustomGuardrailBindableResourcesRequest {
   /**
-   * <p>mcp server详情</p>
+   * <p>网关实例 ID</p>
    */
-  Result?: AIGWMCPServer
+  GatewayId: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>资源类型：model_api、mcp_server 或 agent_api</p>
    */
-  RequestId?: string
+  ResourceType: string
+  /**
+   * <p>当前策略 ID；用于排除自身占用</p>
+   */
+  PolicyId?: string
+  /**
+   * <p>按资源名称或路径模糊搜索</p>
+   */
+  Keyword?: string
+  /**
+   * <p>分页偏移量，最小 0</p>
+   */
+  Offset?: number
+  /**
+   * <p>单页数量，范围 1～100，默认 20</p>
+   */
+  Limit?: number
 }
 
 /**
@@ -7301,6 +8616,32 @@ export interface DescribeCloudNativeAPIGatewayLLMModelServicesRequest {
    * <p>搜索关键词，模糊匹配 name 和 description</p>
    */
   Keyword?: string
+}
+
+/**
+ * AddAIGWAuthResourceToConsumer请求参数结构体
+ */
+export interface AddAIGWAuthResourceToConsumerRequest {
+  /**
+   * <p>消费者ID</p>
+   */
+  ConsumerId: string
+  /**
+   * <p>网关实例ID</p>
+   */
+  GatewayId: string
+  /**
+   * <p>资源ID列表</p>
+   */
+  ResourceIds: Array<string>
+  /**
+   * <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPSever： MCP服务</li></ul>
+   */
+  ResourceType: string
+  /**
+   * <p>模型可用范围，与 ResourceIds 一一对应，长度必须一致</p>
+   */
+  ModelScopes?: Array<AIGWModelScope>
 }
 
 /**
@@ -7484,6 +8825,30 @@ export interface ModifyCloudNativeAPIGatewayAIQuotaRequest {
 }
 
 /**
+ * 证书信息
+ */
+export interface CertificateInfo {
+  /**
+   * 唯一id
+   */
+  Id?: string
+}
+
+/**
+ * DescribeCloudNativeAPIGatewayConsumerList返回参数结构体
+ */
+export interface DescribeCloudNativeAPIGatewayConsumerListResponse {
+  /**
+   * <p>消费者列表</p>
+   */
+  Result?: CNAPIGwConsumerList
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ModifyAIGWCustomGuardrailPolicy返回参数结构体
  */
 export interface ModifyAIGWCustomGuardrailPolicyResponse {
@@ -7574,17 +8939,33 @@ export interface AIGWMCPToolACLItem {
 }
 
 /**
- * DescribeCloudNativeAPIGatewayLLMTokenUsageStatistics返回参数结构体
+ * CreateOrModifyCloudNativeAPIGatewayIPRestriction请求参数结构体
  */
-export interface DescribeCloudNativeAPIGatewayLLMTokenUsageStatisticsResponse {
+export interface CreateOrModifyCloudNativeAPIGatewayIPRestrictionRequest {
   /**
-   * <p>请求结果</p>
+   * cidr｜ip
    */
-  Result?: AIGWLLMTokenUsageStatisticsResult
+  AddressList: Array<string>
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * 是否启用插件
    */
-  RequestId?: string
+  Enabled: boolean
+  /**
+   * 网关ID
+   */
+  GatewayId: string
+  /**
+   * 访问控制类型：whiteList｜blackList
+   */
+  RestrictionType: string
+  /**
+   * 路由或服务的id
+   */
+  SourceId: string
+  /**
+   * 访问控制插件绑定的资源类型：route|service
+   */
+  SourceType: string
 }
 
 /**
@@ -7675,6 +9056,37 @@ export interface AddCloudNativeAPIGatewayConsumerGroupAuthResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeCloudNativeAPIGateway请求参数结构体
+ */
+export interface DescribeCloudNativeAPIGatewayRequest {
+  /**
+   * 云原生API网关实例ID
+   */
+  GatewayId: string
+}
+
+/**
+ * kong证书列表
+ */
+export interface KongCertificatesList {
+  /**
+   * <p>证书列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CertificatesList?: Array<KongCertificatesPreview>
+  /**
+   * <p>证书列表总数</p>
+   */
+  Total?: number
+  /**
+   * <p>分页</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   * @deprecated
+   */
+  Pages?: number
 }
 
 /**
@@ -7998,6 +9410,36 @@ export interface AIGWAKSKCredentialConfig {
    * <p>SecretAccessKey</p>
    */
   SecretAccessKey?: string
+}
+
+/**
+ * ModifyCloudNativeAPIGateway请求参数结构体
+ */
+export interface ModifyCloudNativeAPIGatewayRequest {
+  /**
+   * 云原生API网关实例ID。
+   */
+  GatewayId: string
+  /**
+   * 是否开启实例删除保护,默认false
+   */
+  DeleteProtect?: boolean
+  /**
+   * 云原生API网关描述信息, 最多支持120个字符。
+   */
+  Description?: string
+  /**
+   * 是否开启 CLS 日志。暂时取值只能是 true，即只能从关闭状态变成开启状态。
+   */
+  EnableCls?: boolean
+  /**
+   * 公网计费模式。可选取值 BANDWIDTH | TRAFFIC ，表示按带宽和按流量计费。
+   */
+  InternetPayMode?: string
+  /**
+   * 云原生API网关名字, 最多支持60个字符。
+   */
+  Name?: string
 }
 
 /**
@@ -8416,6 +9858,34 @@ export interface CustomGuardrailDecisionConfigPatch {
 }
 
 /**
+ * 云原生API网关节点配置。
+ */
+export interface CloudNativeAPIGatewayNodeConfig {
+  /**
+   * <p>节点配置, 1c2g|2c4g|4c8g|8c16g。</p>
+   */
+  Specification: string
+  /**
+   * <p>节点数量，2-9。</p>
+   */
+  Number: number
+}
+
+/**
+ * AI网关创建模型服务单价响应结果
+ */
+export interface AIGWLLMModelPriceCreationResult {
+  /**
+   * <p>创建模型单价配置是否成功</p><p>枚举值：</p><ul><li>true： 创建成功</li><li>false： 创建失败</li></ul>
+   */
+  Success?: boolean
+  /**
+   * <p>模型单价Id</p>
+   */
+  ModelPriceId?: string
+}
+
+/**
  * AI 网关模型服务单次请求输入字符长度限制。只拒绝超限输入，不做截断。计量为整个请求 JSON 的 Unicode 字符数。
  */
 export interface AIGWLengthLimitConfig {
@@ -8430,21 +9900,17 @@ export interface AIGWLengthLimitConfig {
 }
 
 /**
- * DeleteCloudNativeAPIGatewayConsumerGroup请求参数结构体
+ * DescribeCloudNativeAPIGatewayConsumer请求参数结构体
  */
-export interface DeleteCloudNativeAPIGatewayConsumerGroupRequest {
+export interface DescribeCloudNativeAPIGatewayConsumerRequest {
   /**
-   * 网关实例id
+   * <p>网关实例id</p>
    */
   GatewayId: string
   /**
-   * 消费者组ID<p>CustomOrganization 时必须为当前网关自定义部门 UUID，保留系统节点、子部门、成员与授权/MCP 依赖检查。Legacy 原 cg-* 及已有 UUID 兼容行为不变。成功响应不新增 Result。</p>
+   * <p>消费者ID</p>
    */
-  ConsumerGroupId: string
-  /**
-   * <p>调用业务来源，可选 Legacy 或 CustomOrganization；省略或空串按 Legacy。Legacy 保持原行为，CustomOrganization 用于自定义组织架构。该字段不替代鉴权，不改变资源归属，不覆盖 RequestSource。来源保存在操作记录请求内容中。</p>
-   */
-  OperationSource?: string
+  ConsumerId: string
 }
 
 /**
@@ -8515,6 +9981,32 @@ export interface AIGWMCPServerParamRewriteRule {
 }
 
 /**
+ * 有序参数改写规则
+ */
+export interface AIGWLLMParamRewriteRuleV2 {
+  /**
+   * 规则 ID。
+   */
+  Id?: string
+  /**
+   * 位置。规则取值：
+- req-body：请求 Body
+- req-query：请求 Query
+- resp-body：响应 Body
+条件还可以取 req-header、resp-header。请求阶段只能使用请求侧位置，响应阶段只能使用响应侧位置。Header 键名不区分大小写。
+   */
+  Location?: string
+  /**
+   * 匹配条件列表。最多 5 条，全部满足才执行。条件按改写前的原始内容判断。
+   */
+  Conditions?: Array<AIGWLLMParamRewriteCondition>
+  /**
+   * 动作列表。按数组顺序执行，后一条可以看到前一条的写入结果。
+   */
+  Actions?: Array<AIGWLLMParamRewriteAction>
+}
+
+/**
  * ModifyCloudNativeAPIGatewayMCPServerAuth返回参数结构体
  */
 export interface ModifyCloudNativeAPIGatewayMCPServerAuthResponse {
@@ -8546,6 +10038,16 @@ export interface CreateAIGWMAGResponse {
    * <p>创建结果。包含成功标识与新建资源 ID。</p>
    */
   Result?: CNAPIGwCreateCommonResult
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DeleteCloudNativeAPIGatewayCertificate返回参数结构体
+ */
+export interface DeleteCloudNativeAPIGatewayCertificateResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -8757,33 +10259,17 @@ export interface AIGWModelPriceTimePeriodItem {
 }
 
 /**
- * DescribeAIGWCustomGuardrailBindableResources请求参数结构体
+ * DescribeCloudNativeAPIGatewayMCPServer返回参数结构体
  */
-export interface DescribeAIGWCustomGuardrailBindableResourcesRequest {
+export interface DescribeCloudNativeAPIGatewayMCPServerResponse {
   /**
-   * <p>网关实例 ID</p>
+   * <p>mcp server详情</p>
    */
-  GatewayId: string
+  Result?: AIGWMCPServer
   /**
-   * <p>资源类型：model_api、mcp_server 或 agent_api</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  ResourceType: string
-  /**
-   * <p>当前策略 ID；用于排除自身占用</p>
-   */
-  PolicyId?: string
-  /**
-   * <p>按资源名称或路径模糊搜索</p>
-   */
-  Keyword?: string
-  /**
-   * <p>分页偏移量，最小 0</p>
-   */
-  Offset?: number
-  /**
-   * <p>单页数量，范围 1～100，默认 20</p>
-   */
-  Limit?: number
+  RequestId?: string
 }
 
 /**
@@ -9109,6 +10595,16 @@ export interface CNAPIGwMCPToolImportTaskResult {
 }
 
 /**
+ * RemoveAIGWAuthResourceFromConsumer返回参数结构体
+ */
+export interface RemoveAIGWAuthResourceFromConsumerResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 模型名字重写规则
  */
 export interface AIGWModelRewriteRule {
@@ -9130,6 +10626,21 @@ export interface ModifyCloudNativeAPIGatewayLLMModelPriceResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 消费者列表
+ */
+export interface CNAPIGwConsumerList {
+  /**
+   * 总数
+   */
+  TotalCount?: number
+  /**
+   * 消费者列表
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Consumers?: Array<CNAPIGwConsumer>
 }
 
 /**
@@ -9163,6 +10674,28 @@ export interface CustomGuardrailServiceConfigInput {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   HeaderAllowList?: Array<string>
+}
+
+/**
+ * 实例监听端口信息
+ */
+export interface InstancePort {
+  /**
+   * 监听的 http 端口范围。
+   */
+  HttpPort?: string
+  /**
+   * 监听的 https 端口范围。
+   */
+  HttpsPort?: string
+  /**
+   * 监听的 tcp 端口范围。
+   */
+  TcpPort?: string
+  /**
+   * 监听的 udp 端口范围。
+   */
+  UdpPort?: string
 }
 
 /**
@@ -9203,6 +10736,24 @@ export interface ModifyCloudNativeAPIGatewayConsumerRequest {
    * <p>消费者描述。最长 200 字符。</p>
    */
   Description?: string
+}
+
+/**
+ * DescribeCloudNativeAPIGatewayConsumerGroupList请求参数结构体
+ */
+export interface DescribeCloudNativeAPIGatewayConsumerGroupListRequest {
+  /**
+   * <p>网关实例id</p>
+   */
+  GatewayId: string
+  /**
+   * <p>必填，每页条数范围 [1, 100]，作用于整个合并列表。</p>
+   */
+  Limit: number
+  /**
+   * <p>整个合并列表的起始位置，从 0 开始。</p>
+   */
+  Offset: number
 }
 
 /**
@@ -9279,29 +10830,25 @@ export interface AIGWMCPServerAuthResult {
 }
 
 /**
- * DescribeCloudNativeAPIGatewayMCPToolList请求参数结构体
+ * 数据库工具配置
  */
-export interface DescribeCloudNativeAPIGatewayMCPToolListRequest {
+export interface AIGWMCPToolDBConfig {
   /**
-   * <p>实例 id</p>
+   * <p>参数化 SQL 模板</p>
    */
-  GatewayId: string
+  SqlTemplate?: string
   /**
-   * <p>MCP服务 id</p>
+   * <p>执行器参数定义</p>
    */
-  ServerId: string
+  Params?: Array<AIGWMCPToolDBParam>
   /**
-   * <p>条数</p><p>取值范围：[1, 100]</p>
+   * <p>从模板反解出的库名</p>
    */
-  Limit: number
+  Database?: string
   /**
-   * <p>开始位置</p><p>取值范围：[1, 100000]</p>
+   * <p>从模板反解出的表名</p>
    */
-  Offset: number
-  /**
-   * <p>过滤Tool类型（不传为不过滤）</p><p>枚举值：</p><ul><li>DB： 数据库表映射</li><li>HTTP： 其余</li></ul>
-   */
-  Type?: string
+  Table?: string
 }
 
 /**
@@ -9359,6 +10906,20 @@ export interface CNAPIGwParseMCPToolsResult {
 }
 
 /**
+ * 云原生API网关vpc配置。
+ */
+export interface CloudNativeAPIGatewayVpcConfig {
+  /**
+   * 私有网络ID。
+   */
+  VpcId?: string
+  /**
+   * 子网ID。
+   */
+  SubnetId?: string
+}
+
+/**
  * DescribeAIGWMAGList返回参数结构体
  */
 export interface DescribeAIGWMAGListResponse {
@@ -9373,17 +10934,33 @@ export interface DescribeAIGWMAGListResponse {
 }
 
 /**
- * LLM 模型 API 列表
+ * CreateCloudNativeAPIGatewayMCPToolGroup请求参数结构体
  */
-export interface ListCloudNativeAPIGatewayLLMModelAPI {
+export interface CreateCloudNativeAPIGatewayMCPToolGroupRequest {
   /**
-   * 总数
+   * <p>MCP分组的展示名称</p>
    */
-  TotalCount?: number
+  DisplayName: string
   /**
-   * AI 网关模型 API 列表。
+   * <p>网关实例ID</p>
    */
-  DataList?: Array<CloudNativeAPIGatewayLLMModelAPI>
+  GatewayId: string
+  /**
+   * <p>MCP 分组名称</p>
+   */
+  Name: string
+  /**
+   * <p>Tool名称冲突处理策略</p><p>枚举值：</p><ul><li>AutoPrefix： 分组内已有的同名tool时自动增加MCP 名称作为前缀</li><li>Reject： 不允许存在同名的Tool</li></ul>
+   */
+  ConflictStrategy?: string
+  /**
+   * <p>MCP分组描述</p>
+   */
+  Description?: string
+  /**
+   * <p>MCP 分组内的允许的最大工具数量</p><p>取值范围：[1, 100]</p>
+   */
+  ToolCountLimit?: number
 }
 
 /**
@@ -9592,6 +11169,28 @@ export interface DescribeKongIpRestrictionResult {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   SourceType?: string
+}
+
+/**
+ * RemoveAIGWAuthResourceFromConsumer请求参数结构体
+ */
+export interface RemoveAIGWAuthResourceFromConsumerRequest {
+  /**
+   * <p>消费者ID</p>
+   */
+  ConsumerId: string
+  /**
+   * <p>网关实例ID</p>
+   */
+  GatewayId: string
+  /**
+   * <p>资源ID列表</p>
+   */
+  ResourceIds: Array<string>
+  /**
+   * <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+   */
+  ResourceType: string
 }
 
 /**
@@ -9820,36 +11419,17 @@ export interface AIGWLLMTokenUsageStatisticsResult {
 }
 
 /**
- * 局部更新配置。只更新显式提供字段；未传字段保留。条件必填按合并后的完整策略校验，不会要求每次重传全部配置。
+ * DeleteCloudNativeAPIGatewayCertificate请求参数结构体
  */
-export interface CustomGuardrailServiceConfigPatch {
+export interface DeleteCloudNativeAPIGatewayCertificateRequest {
   /**
-   * <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。审核服务地址来源，必须显式选择 service（已有服务）或 manual（手动 URL）；不得省略、为空或 null。service 时 ServiceId 必填，manual 时 Endpoint 必填，两种地址互斥。</p>
+   * 网关ID
    */
-  AddressMode?: string
+  GatewayId: string
   /**
-   * <p>AddressMode=service 时必填。填写审核引擎对应的 Kong Service ID，不是被审核的模型 API、MCP Server 或 Agent API ID。按该服务的 protocol、host、port、path 拼出审核 URL；直接请求该 URL，不是经过该服务的网关 Route，也不会自动继承其 Route 插件或业务鉴权。manual 模式不得填写。</p><p>修改时省略本字段保留原值。</p>
+   * 证书Id
    */
-  ServiceId?: string
-  /**
-   * <p>AddressMode=manual 时必填，审核引擎接受 POST 的 HTTP/HTTPS 完整 URL，例如 https://audit.example.com/v2/audit；路径以实际引擎为准，不会自动补 /v2/audit。service 模式不得填写。请填写 URL 原文，不要粘贴 Markdown 链接。</p><p>修改时省略本字段保留原值。</p>
-   */
-  Endpoint?: string
-  /**
-   * <p>是否校验审核引擎 HTTPS 证书，创建默认 true；仅影响审核 HTTP 调用，不是客户端访问网关的 TLS 设置。</p><p>修改时省略本字段保留原值。</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  SSLVerify?: boolean
-  /**
-   * <p>是否把原业务请求的完整 Query 字符串写入送审包，创建默认 false。开启可能把 Query 中的凭据或个人信息传给审核服务，须确认接收方可信；不是审核服务 URL 自身的 Query 开关。</p><p>修改时省略本字段保留原值。</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  QueryPassthroughEnabled?: boolean
-  /**
-   * <p>允许额外写入送审包的原始 HTTP Header 名称，最多 64 项，每项最长 128 字节；名称不区分大小写，默认 []。内置保留 content-type、accept、mcp-protocol-version、a2a-version；Authorization、Cookie、API Key、MCP 会话标识和内部 Relay 等受限头不会因加入本列表而放行。审核服务自身的鉴权请使用 AuthConfig。</p><p>修改时省略本字段保留原值。</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  HeaderAllowList?: Array<string>
+  Id: string
 }
 
 /**
@@ -10096,9 +11676,37 @@ export interface DeleteCloudNativeAPIGatewayLLMModelAPIResponse {
 }
 
 /**
- * UnbindCloudNativeAPIGatewaySecretKey返回参数结构体
+ * 云原生网关证书
  */
-export interface UnbindCloudNativeAPIGatewaySecretKeyResponse {
+export interface KongCertificate {
+  /**
+   * 证书预览信息
+   */
+  Cert?: KongCertificatesPreview
+}
+
+/**
+ * DeleteCloudNativeAPIGateway请求参数结构体
+ */
+export interface DeleteCloudNativeAPIGatewayRequest {
+  /**
+   * 云原生API网关实例ID。
+   */
+  GatewayId: string
+  /**
+   * 是否删除实例关联的 CLS 日志主题。
+   */
+  DeleteClsTopic?: boolean
+}
+
+/**
+ * DescribeCloudNativeAPIGatewayCertificateDetails返回参数结构体
+ */
+export interface DescribeCloudNativeAPIGatewayCertificateDetailsResponse {
+  /**
+   * 证书详情
+   */
+  Result?: KongCertificate
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -10122,6 +11730,20 @@ export interface AIGWLLMTokenUsageListResult {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   OrgAttributionIncomplete?: boolean
+}
+
+/**
+ * DescribeCloudNativeAPIGatewayMCPToolsFromFile返回参数结构体
+ */
+export interface DescribeCloudNativeAPIGatewayMCPToolsFromFileResponse {
+  /**
+   * <p>解析结果</p>
+   */
+  Result?: CNAPIGwParseMCPToolsResult
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -10198,17 +11820,35 @@ export interface ModifyCloudNativeAPIGatewayConsumerGroupResponse {
 }
 
 /**
- * DescribeCloudNativeAPIGatewayLLMModelService返回参数结构体
+ * DescribeCloudNativeAPIGatewayLLMCacheList请求参数结构体
  */
-export interface DescribeCloudNativeAPIGatewayLLMModelServiceResponse {
+export interface DescribeCloudNativeAPIGatewayLLMCacheListRequest {
   /**
-   * <p>模型服务。</p>
+   * <p>网关实例ID</p>
    */
-  Result?: CloudNativeAPIGatewayLLMModelService
+  GatewayId: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>分页偏移量</p>
    */
-  RequestId?: string
+  Offset?: number
+  /**
+   * <p>分页大小</p>
+   */
+  Limit?: number
+}
+
+/**
+ * DescribeCloudNativeAPIGatewayMCPToolGroup请求参数结构体
+ */
+export interface DescribeCloudNativeAPIGatewayMCPToolGroupRequest {
+  /**
+   * <p>网关实例ID</p>
+   */
+  GatewayId: string
+  /**
+   * <p>MCP Tool分组ID</p>
+   */
+  GroupId: string
 }
 
 /**
@@ -10251,6 +11891,16 @@ export interface AIGWMCPServerRequestRewriteConfig {
    * <p>头部重写规则</p>
    */
   Headers?: Array<AIGWMCPServerParamRewriteRule>
+}
+
+/**
+ * RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroup返回参数结构体
+ */
+export interface RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -10556,17 +12206,21 @@ export interface AIGWMAGDetail {
 }
 
 /**
- * DescribeCloudNativeAPIGatewayConsumer请求参数结构体
+ * DeleteCloudNativeAPIGatewayConsumerGroup请求参数结构体
  */
-export interface DescribeCloudNativeAPIGatewayConsumerRequest {
+export interface DeleteCloudNativeAPIGatewayConsumerGroupRequest {
   /**
-   * <p>网关实例id</p>
+   * 网关实例id
    */
   GatewayId: string
   /**
-   * <p>消费者ID</p>
+   * 消费者组ID<p>CustomOrganization 时必须为当前网关自定义部门 UUID，保留系统节点、子部门、成员与授权/MCP 依赖检查。Legacy 原 cg-* 及已有 UUID 兼容行为不变。成功响应不新增 Result。</p>
    */
-  ConsumerId: string
+  ConsumerGroupId: string
+  /**
+   * <p>调用业务来源，可选 Legacy 或 CustomOrganization；省略或空串按 Legacy。Legacy 保持原行为，CustomOrganization 用于自定义组织架构。该字段不替代鉴权，不改变资源归属，不覆盖 RequestSource。来源保存在操作记录请求内容中。</p>
+   */
+  OperationSource?: string
 }
 
 /**
@@ -10641,6 +12295,24 @@ export interface DescribeCloudNativeAPIGatewaySecretKeyValueResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 创建云原生API网关响应结果。
+ */
+export interface CreateCloudNativeAPIGatewayResult {
+  /**
+   * 云原生API网关ID。
+   */
+  GatewayId?: string
+  /**
+   * 云原生网关状态。
+   */
+  Status?: string
+  /**
+   * 任务ID
+   */
+  TaskId?: string
 }
 
 /**

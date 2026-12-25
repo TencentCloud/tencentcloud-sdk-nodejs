@@ -800,15 +800,19 @@ export interface DescribeCWPScanIpInfoResponse {
  */
 export interface ModifyCosAuditMonitorAccountRequest {
   /**
-   * 资源id
+   * <p>资源id</p>
    */
   ResourceId: string
   /**
-   * 需要监测的appid信息
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>需要监测的appid信息</p>
    */
   MonitorAppIdSet?: Array<number | bigint>
   /**
-   * 选择存储桶映射关系
+   * <p>选择存储桶映射关系</p>
    */
   BindBucket?: Array<CosBucketId>
 }
@@ -1500,6 +1504,10 @@ export interface DescribeCosAuditDictionaryListRequest {
    * <p>字典类型（RootCategory：一级分类，IdentifyRule:敏感识别数据项）</p>
    */
   DictType: string
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
   /**
    * <p>筛选条件</p>
    */
@@ -5215,7 +5223,12 @@ export interface HostInfo {
 /**
  * DescribeCosAuditPayInfo请求参数结构体
  */
-export type DescribeCosAuditPayInfoRequest = null
+export interface DescribeCosAuditPayInfoRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+}
 
 /**
  * ModifyNFSScanConf请求参数结构体
@@ -5266,11 +5279,15 @@ export interface DeleteImageVirusWhitelistRequest {
  */
 export interface DeleteCosPolicyRequest {
   /**
-   * 要删除的策略集合
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>要删除的策略集合</p>
    */
   PolicyIdSet?: Array<number | bigint>
   /**
-   * 是否删除所有
+   * <p>是否删除所有</p>
    */
   IsDeleteAll?: number
 }
@@ -5450,7 +5467,11 @@ export interface ScanEDRTaskAgainResponse {
  */
 export interface DescribeIpInvokeRecordRequest {
   /**
-   * 过滤条件
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>过滤条件</p>
    */
   Filter?: Filter
 }
@@ -8452,13 +8473,17 @@ export interface KafkaTopicItem {
  */
 export interface ModifyCosMarkInfoRequest {
   /**
-   * 需要修改的存储桶列表
+   * <p>需要修改的存储桶列表</p>
    */
   BucketNameSet: Array<CosBucketInfo>
   /**
-   * 备注信息
+   * <p>备注信息</p>
    */
   MarkInfo: string
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
 }
 
 /**
@@ -8898,7 +8923,11 @@ export interface CFGRiskTrendPoint {
  */
 export interface DescribeCosActionListRequest {
   /**
-   * 过滤器
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>过滤器</p>
    */
   Filter?: Filter
 }
@@ -10716,13 +10745,17 @@ export interface DescribeExposureTrendResponse {
  */
 export interface ModifyCosAuditBucketMonitorStatusRequest {
   /**
-   * 存储桶集合
+   * <p>存储桶集合</p>
    */
   BucketNameSet: Array<string>
   /**
-   * 0 关闭 1 开启
+   * <p>0 关闭 1 开启</p>
    */
   MonitorStatus: number
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
 }
 
 /**
@@ -13449,13 +13482,17 @@ export interface ModifyPayConfigResponse {
  */
 export interface ModifyPolicyStatusRequest {
   /**
-   * 策略id集合
+   * <p>策略id集合</p>
    */
   PolicyIdSet: Array<number | bigint>
   /**
-   * 状态值
+   * <p>状态值</p>
    */
   Status: number
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
 }
 
 /**
@@ -42734,17 +42771,21 @@ export interface VulWhitelist {
  */
 export interface ModifyAlarmRiskStatusRequest {
   /**
-   * 告警或者风险id
+   * <p>告警或者风险id</p>
    */
   AlarmRiskIdSet: Array<CosAlarmRiskIdInfo>
   /**
-   * 风险或告警状态  1 告警 2风险
+   * <p>风险或告警状态  1 告警 2风险</p>
    */
   AlarmRiskType: number
   /**
-   * 处置状态
+   * <p>处置状态</p>
    */
   HandleStatus: number
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
 }
 
 /**
@@ -44976,6 +45017,10 @@ export interface ModifyCosAuditObjectIdentifyStatusRequest {
    * <p>图片识别状态</p>
    */
   ImageIdentifyStatus: number
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
 }
 
 /**
@@ -46160,7 +46205,7 @@ export interface SyncDspmAssetsResponse {
  */
 export interface DescribeCosActionListResponse {
   /**
-   * 列表
+   * <p>列表</p>
    */
   Data?: Array<CosActionInfo>
   /**
@@ -47762,6 +47807,10 @@ export interface DescribeSandboxDLPAlertListResponse {
  * ModifyCosAuditObjectSampleRate请求参数结构体
  */
 export interface ModifyCosAuditObjectSampleRateRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
   /**
    * <p>存储桶资产id集合</p>
    */
@@ -50463,7 +50512,12 @@ export interface DeleteDspmCkafkaConfigResponse {
 /**
  * DescribeCosAuditAppIdList请求参数结构体
  */
-export type DescribeCosAuditAppIdListRequest = null
+export interface DescribeCosAuditAppIdListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+}
 
 /**
  * ModifyDspmIdentifyLevelItem返回参数结构体
@@ -52837,7 +52891,7 @@ export interface DescribeCSIPMalwareScanTaskDetailRequest {
  */
 export interface DescribeCosAuditAppIdListResponse {
   /**
-   * 已购买appid集合
+   * <p>已购买appid集合</p>
    */
   Data?: Array<number | bigint>
   /**
@@ -53885,9 +53939,13 @@ export interface ModifyClusterAuditLogStatusRequest {
  */
 export interface DeleteCosAkAssetRequest {
   /**
-   * 要删除的cos ak集合
+   * <p>要删除的cos ak集合</p>
    */
   CosAkSet: Array<CosAkSet>
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
 }
 
 /**
@@ -58708,7 +58766,7 @@ export interface ModifyCSIPLicenseUnBindsRequest {
  */
 export interface DescribeCosAuditPayInfoResponse {
   /**
-   * cos审计支付信息
+   * <p>cos审计支付信息</p>
    */
   CosAuditPayInfo?: CosAuditPayInfo
   /**

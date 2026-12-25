@@ -5303,7 +5303,7 @@ export class Client extends AbstractClient {
    * 获取审计支付信息
    */
   async DescribeCosAuditPayInfo(
-    req?: DescribeCosAuditPayInfoRequest,
+    req: DescribeCosAuditPayInfoRequest,
     cb?: (error: string, rep: DescribeCosAuditPayInfoResponse) => void
   ): Promise<DescribeCosAuditPayInfoResponse> {
     return this.request("DescribeCosAuditPayInfo", req, cb)
@@ -9679,7 +9679,7 @@ capi 层处理流程：
    * 查看该appid下已购买的appid集合
    */
   async DescribeCosAuditAppIdList(
-    req?: DescribeCosAuditAppIdListRequest,
+    req: DescribeCosAuditAppIdListRequest,
     cb?: (error: string, rep: DescribeCosAuditAppIdListResponse) => void
   ): Promise<DescribeCosAuditAppIdListResponse> {
     return this.request("DescribeCosAuditAppIdList", req, cb)

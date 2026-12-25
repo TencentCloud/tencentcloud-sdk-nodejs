@@ -205,6 +205,52 @@ export interface BindDatabaseResponse {
 }
 
 /**
+ * 项目已绑定的数据库
+ */
+export interface ProjectDatabase {
+  /**
+   * <p>绑定记录 ID，pgbind- 开头</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BindingId?: string
+  /**
+   * <p>库 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DatabaseId?: string
+  /**
+   * <p>数据库名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Name?: string
+  /**
+   * <p>展示名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DisplayName?: string
+  /**
+   * <p>库状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Status?: string
+  /**
+   * <p>存储是否已超限被设为只读</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  StorageOverLimit?: boolean
+  /**
+   * <p>环境变量前缀</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Alias?: string
+  /**
+   * <p>Data API 地址。没有时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DataApiUrl?: string
+}
+
+/**
  * 绑定自定义域名时的域名项
  */
 export interface CustomDomainInput {
@@ -224,6 +270,20 @@ export interface CustomDomainInput {
    * <p>是否不申请证书</p>
    */
   NoCertificate?: boolean
+}
+
+/**
+ * DescribePlatformMiddleware返回参数结构体
+ */
+export interface DescribePlatformMiddlewareResponse {
+  /**
+   * <p>中间件列表。</p>
+   */
+  Scripts?: Array<MiddlewareScript>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -959,6 +1019,34 @@ export interface AgentOverviewItem {
 }
 
 /**
+ * DeletePlatformMiddleware请求参数结构体
+ */
+export interface DeletePlatformMiddlewareRequest {
+  /**
+   * <p>工作空间ID。</p>
+   */
+  ZoneId: string
+}
+
+/**
+ * DeletePlatformMiddleware返回参数结构体
+ */
+export interface DeletePlatformMiddlewareResponse {
+  /**
+   * <p>工作空间ID。</p>
+   */
+  ZoneId?: string
+  /**
+   * <p>中间件生效状态。false为中间件已下线。</p>
+   */
+  Published?: boolean
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeKVKeys请求参数结构体
  */
 export interface DescribeKVKeysRequest {
@@ -1395,6 +1483,24 @@ export interface DeleteEventSubscriptionsResponse {
 }
 
 /**
+ * ModifyPlatformMiddleware请求参数结构体
+ */
+export interface ModifyPlatformMiddlewareRequest {
+  /**
+   * <p>工作空间ID。</p>
+   */
+  ZoneId: string
+  /**
+   * <p>上传的中间件文件名。</p>
+   */
+  FileName: string
+  /**
+   * <p>DescribePlatformMiddlewareToken 返回的 SourceKey。<br>调用此接口前请务必先使用上述接口查询COS临时秘钥后再将中间件内容传至平台COS桶。</p>
+   */
+  SourceKey: string
+}
+
+/**
  * CreateKVNamespace返回参数结构体
  */
 export interface CreateKVNamespaceResponse {
@@ -1782,6 +1888,20 @@ export interface FileVerification {
 }
 
 /**
+ * DescribePlatformMiddlewareToken请求参数结构体
+ */
+export interface DescribePlatformMiddlewareTokenRequest {
+  /**
+   * <p>工作空间ID。</p>
+   */
+  ZoneId: string
+  /**
+   * <p>中间件文件名。</p>
+   */
+  FileName: string
+}
+
+/**
  * CreateProject返回参数结构体
  */
 export interface CreateProjectResponse {
@@ -1927,6 +2047,16 @@ export interface ModifyEventSubscriptionsResponse {
 }
 
 /**
+ * DescribePlatformMiddleware请求参数结构体
+ */
+export interface DescribePlatformMiddlewareRequest {
+  /**
+   * <p>工作空间ID。</p>
+   */
+  ZoneId: string
+}
+
+/**
  * RevertDeployment返回参数结构体
  */
 export interface RevertDeploymentResponse {
@@ -2035,49 +2165,45 @@ export interface DescribeCloudFunctionMetricsResponse {
 }
 
 /**
- * 项目已绑定的数据库
+ * DescribePlatformMiddlewareToken返回参数结构体
  */
-export interface ProjectDatabase {
+export interface DescribePlatformMiddlewareTokenResponse {
   /**
-   * <p>绑定记录 ID，pgbind- 开头</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>腾讯云 COS 桶。</p>
    */
-  BindingId?: string
+  Bucket?: string
   /**
-   * <p>库 ID</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>腾讯云 COS 地域。</p>
    */
-  DatabaseId?: string
+  Region?: string
   /**
-   * <p>数据库名称</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>实际上传路径，调用ModifyPlatformMiddleware时传入。</p>
    */
-  Name?: string
+  SourceKey?: string
   /**
-   * <p>展示名</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>腾讯云 COS 桶临时密钥ID。</p>
    */
-  DisplayName?: string
+  TmpSecretId?: string
   /**
-   * <p>库状态</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>腾讯云 COS 桶临时密钥Key。</p>
    */
-  Status?: string
+  TmpSecretKey?: string
   /**
-   * <p>存储是否已超限被设为只读</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>腾讯云 COS Token。</p>
    */
-  StorageOverLimit?: boolean
+  SessionToken?: string
   /**
-   * <p>环境变量前缀</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>临时秘钥过期时间戳。</p><p>单位：秒</p>
    */
-  Alias?: string
+  ExpiredTime?: number
   /**
-   * <p>Data API 地址。没有时不返回</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>可上传最大文件大小。</p><p>单位：字节</p>
    */
-  DataApiUrl?: string
+  MaxFileSizeBytes?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -2094,6 +2220,36 @@ export interface CloudFunctionRequestCountPoint {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Value?: number
+}
+
+/**
+ * ModifyPlatformMiddleware返回参数结构体
+ */
+export interface ModifyPlatformMiddlewareResponse {
+  /**
+   * <p>工作空间ID。</p>
+   */
+  ZoneId?: string
+  /**
+   * <p>上传的中间件文件名。</p>
+   */
+  FileName?: string
+  /**
+   * <p>文件大小。</p>
+   */
+  FileSize?: number
+  /**
+   * <p>最后一次上传时间。</p>
+   */
+  ModifiedOn?: string
+  /**
+   * <p>平台中间件生效状态。</p><p>枚举值：</p><ul><li>true： 已生效</li><li>false： 未生效</li></ul>
+   */
+  Published?: boolean
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -2682,19 +2838,14 @@ export interface UnbindKVNamespaceFromProjectResponse {
 }
 
 /**
- * CreateZoneCustomDomain返回参数结构体
+ * DescribeCloudFunctionProjectRequestCount返回参数结构体
  */
-export interface CreateZoneCustomDomainResponse {
+export interface DescribeCloudFunctionProjectRequestCountResponse {
   /**
-   * <p>域名</p>
+   * <p>项目请求数聚合结果</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  Domain?: string
-  /**
-   * <p>域名配置 ID</p>
-注意：此字段可能返回 null，表示取不到有效值。
-   */
-  Id?: string
+  Data?: CloudFunctionProjectRequestCountData
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -3908,6 +4059,32 @@ export interface DescribeBlobStatsRequest {
 }
 
 /**
+ * 平台中间件
+ */
+export interface MiddlewareScript {
+  /**
+   * <p>工作空间ID。</p>
+   */
+  ZoneId?: string
+  /**
+   * <p>中间件文件名。</p>
+   */
+  FileName?: string
+  /**
+   * <p>中间件文件大小。</p>
+   */
+  FileSize?: number
+  /**
+   * <p>最后一次上传时间。</p>
+   */
+  ModifiedOn?: string
+  /**
+   * <p>中间件生效状态。</p>
+   */
+  Published?: boolean
+}
+
+/**
  * 按项目聚合云函数与 Agent 请求数响应体
  */
 export interface CloudFunctionProjectRequestCountData {
@@ -4311,14 +4488,19 @@ export interface UnbindDatabaseResponse {
 }
 
 /**
- * DescribeCloudFunctionProjectRequestCount返回参数结构体
+ * CreateZoneCustomDomain返回参数结构体
  */
-export interface DescribeCloudFunctionProjectRequestCountResponse {
+export interface CreateZoneCustomDomainResponse {
   /**
-   * <p>项目请求数聚合结果</p>
+   * <p>域名</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  Data?: CloudFunctionProjectRequestCountData
+  Domain?: string
+  /**
+   * <p>域名配置 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Id?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */

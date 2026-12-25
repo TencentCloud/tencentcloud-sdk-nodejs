@@ -272,6 +272,10 @@ export interface NotebookSetItem {
  */
 export interface DescribeBillingResourceGroupAttachedWorkspacesResponse {
   /**
+   * <p>工作空间列表</p>
+   */
+  Workspaces?: Array<ResourceGroupAttachedWorkspace>
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -827,6 +831,84 @@ export interface DescribeUploadedAggregatedMetricsFilesRequest {
 }
 
 /**
+ * 资源组运行中的任务信息
+ */
+export interface ResourceGroupRunningJobInfo {
+  /**
+   * <p>任务类型</p>
+   */
+  TaskType?: string
+  /**
+   * <p>任务 ID</p>
+   */
+  TaskId?: string
+  /**
+   * <p>任务名称</p>
+   */
+  TaskName?: string
+  /**
+   * <p>任务运行实例ID</p>
+   */
+  TaskInstanceId?: string
+  /**
+   * <p>占用资源的时长，单位秒</p>
+   */
+  RunningSeconds?: number
+  /**
+   * <p>资源配置信息</p>
+   */
+  TaskResourceInfos?: Array<TaskResourceInfo>
+  /**
+   * <p>用户UIN</p>
+   */
+  Uin?: string
+  /**
+   * <p>子账号UIN</p>
+   */
+  SubUin?: string
+  /**
+   * <p>子账号名称</p>
+   */
+  SubUinName?: string
+  /**
+   * <p>GPU平均利用率</p>
+   */
+  TaskGpuUtilizationAvg?: number
+  /**
+   * <p>GPU最大利用率</p>
+   */
+  TaskGpuUtilizationMax?: number
+  /**
+   * <p>资源组节点信息</p>
+   */
+  InstanceSet?: Array<ResourceInstanceInfo>
+  /**
+   * <p>任务创建时间</p>
+   */
+  CreateTime?: string
+  /**
+   * <p>运行的pod的名称</p>
+   */
+  PodNames?: Array<string>
+  /**
+   * <p>标签信息</p>
+   */
+  Tags?: Array<Tag>
+  /**
+   * <p>任务所在的工作空间信息</p>
+   */
+  WorkspaceBriefInfo?: WorkspaceBriefInfo
+  /**
+   * <p>源头任务ID</p>
+   */
+  OriginalTaskId?: string
+  /**
+   * <p>任务运行优先级 0-9（0 为最高），默认值为5</p>
+   */
+  Priority?: number
+}
+
+/**
  * DescribeEvaluationModelInfoList请求参数结构体
  */
 export interface DescribeEvaluationModelInfoListRequest {
@@ -980,6 +1062,64 @@ export interface UpdateMountLimitRequest {
    * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
    */
   TiProjectId?: string
+}
+
+/**
+ * 竞价类型节点购买参数
+ */
+export interface SpotPaidNode {
+  /**
+   * <p>计费类型, 竞价默认写SPOTPAID</p>
+   */
+  InstanceChargeType?: string
+  /**
+   * <p>实例所属可用区</p>
+   */
+  Placement?: Placement
+  /**
+   * <p>实例机型, S5.LARGE4</p>
+   */
+  InstanceType?: string
+  /**
+   * <p>实例系统盘配置信息</p>
+   */
+  SystemDisk?: SystemDisk
+  /**
+   * <p>实例数据盘配置信息</p>
+   */
+  DataDisks?: Array<DataDisk>
+  /**
+   * <p>私有网络相关信息配置</p>
+   */
+  VirtualPrivateCloud?: VirtualPrivateCloud
+  /**
+   * <p>网络带宽相关信息配置</p>
+   */
+  InternetAccessible?: InternetAccessible
+  /**
+   * <p>购买实例数量</p>
+   */
+  InstanceCount?: number
+  /**
+   * <p>实例计费参数</p>
+   */
+  InstanceMarketOptions?: InstanceMarketOptions
+  /**
+   * <p>高性能计算集群ID</p>
+   */
+  HpcClusterId?: string
+  /**
+   * <p>实例所属安全组</p>
+   */
+  SecurityGroupIds?: Array<string>
+  /**
+   * <p>是否自动续买</p>
+   */
+  AutoRenew?: boolean
+  /**
+   * <p>实例名称模板</p>
+   */
+  InstanceName?: string
 }
 
 /**
@@ -1302,6 +1442,69 @@ export interface CreatePresignedNotebookUrlResponse {
 }
 
 /**
+ * CVM实例信息与TI配置项信息
+ */
+export interface CVMInstanceWithSpec {
+  /**
+   * <p>CVM实例ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Id?: string
+  /**
+   * <p>CVM实例名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Name?: string
+  /**
+   * <p>配置项</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Spec?: Spec
+  /**
+   * <p>刊例价</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Price?: number
+  /**
+   * <p>无法纳管原因</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  RejectedReasons?: Array<string>
+  /**
+   * <p>相关安全组ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SecurityGroupIds?: Array<string>
+  /**
+   * <p>VPC相关信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  VirtualPrivateCloud?: VPCInfo
+  /**
+   * <p>系统盘信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SystemDisk?: SystemDisk
+  /**
+   * <p>数据盘信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DataDisks?: Array<DataDisk>
+  /**
+   * <p>节点的标签信息</p>
+   */
+  TagSet?: Array<Tag>
+  /**
+   * <p>本地盘信息</p>
+   */
+  LocalDiskTypeList?: Array<LocalDiskType>
+  /**
+   * <p>队列ID</p>
+   */
+  Quota?: number
+}
+
+/**
  * DescribeEvaluationCustomSpecList返回参数结构体
  */
 export interface DescribeEvaluationCustomSpecListResponse {
@@ -1374,6 +1577,36 @@ export interface DeleteExportResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 本地磁盘规格
+ */
+export interface LocalDiskType {
+  /**
+   * 本地磁盘类型。
+   */
+  Type?: string
+  /**
+   * 本地磁盘属性。
+   */
+  PartitionType?: string
+  /**
+   * 本地磁盘最小值。
+   */
+  MinSize?: number
+  /**
+   * 本地磁盘最大值。
+   */
+  MaxSize?: number
+  /**
+   * 购买时本地盘是否为必选。取值范围：<br><li>REQUIRED：表示必选</li><li>OPTIONAL：表示可选。</li>
+   */
+  RequiredLength?: string
+  /**
+   * 购买时本地盘是否为必选。取值范围：<br><li>REQUIRED：表示必选</li><li>OPTIONAL：表示可选。</li>
+   */
+  Required?: string
 }
 
 /**
@@ -1790,6 +2023,10 @@ export interface DescribeBillingResourceInstanceStatusStatisticRequest {
    * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
    */
   TiProjectId?: string
+  /**
+   * 是否用在现实历史节点
+   */
+  HistoryInstances?: boolean
 }
 
 /**
@@ -2307,6 +2544,54 @@ export interface ModifyBillingResourceGroupRequest {
    * <p>资源组标签列表</p>
    */
   TagSet?: Array<Tag>
+  /**
+   * <p>资源组调度策略</p>
+   */
+  ScheduleStrategy?: string
+  /**
+   * <p>是否限制GPU按比例申请资源</p>
+   */
+  GpuPackageEnabled?: boolean
+  /**
+   * <p>更多配置开启模块</p>
+   */
+  EnableModels?: Array<string>
+  /**
+   * <p>规格模版</p>
+   */
+  SpecTemps?: Array<SpecTemp>
+  /**
+   * <p>预设资源开关：枚举值： CLOSE,GPU.TEMPLATE</p>
+   */
+  PresetResourceSwitch?: string
+  /**
+   * <p>是否可修改预设资源</p>
+   */
+  IsCanModifyPreset?: boolean
+  /**
+   * <p>资源组负责人</p>
+   */
+  SupervisorUins?: Array<string>
+  /**
+   * <p>资源出借范围</p>
+   */
+  ResourceLendingScopes?: Array<string>
+  /**
+   * <p>源组回收策略，取值范围：unified-scheduling（统一调度）或 force-reclaim（强制回收）</p>
+   */
+  ReclaimPolicy?: string
+  /**
+   * <p>是否启用空间编辑, true-启用，false-禁用</p>
+   */
+  SpaceEditEnabled?: boolean
+  /**
+   * <p>调度策略模式</p><p>枚举值：</p><ul><li>form： 表单模式</li><li>json： JSON模式</li></ul>
+   */
+  ScheduleStrategyMode?: string
+  /**
+   * <p>表单模式调度策略参数</p>
+   */
+  ScheduleStrategyForm?: ScheduleStrategyForm
 }
 
 /**
@@ -2444,6 +2729,10 @@ export interface DeleteTrainingTaskResponse {
  * DescribeCVMSemiPrecheck返回参数结构体
  */
 export interface DescribeCVMSemiPrecheckResponse {
+  /**
+   * 预检结果
+   */
+  Result?: Array<PrecheckResult>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -2626,6 +2915,20 @@ export interface PodSSHInfo {
    * ssh访问命令
    */
   LoginCommand?: string
+}
+
+/**
+ * 资源组节点信息
+ */
+export interface ResourceInstanceInfo {
+  /**
+   * <p>资源组节点ID</p>
+   */
+  InstanceId?: string
+  /**
+   * <p>资源组节点名称</p>
+   */
+  InstanceName?: string
 }
 
 /**
@@ -3296,6 +3599,32 @@ export interface DescribeEvaluationComparisonModelListRequest {
 }
 
 /**
+ * 系统盘信息
+ */
+export interface SystemDisk {
+  /**
+   * 云硬盘大小
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DiskSize?: number
+  /**
+   * 云硬盘类型
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DiskType?: string
+  /**
+   * 云硬盘ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DiskId?: string
+  /**
+   * 所属的独享集群ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CdcId?: string
+}
+
+/**
  * 具身智能 Isaac Sim GUI 配置
  */
 export interface IsaacSimConfig {
@@ -3839,31 +4168,94 @@ export interface PerformanceEvaluation {
  */
 export interface CreateBillingPostpaidSWInstancesRequest {
   /**
+   * 资源组ID
+   */
+  ResourceGroupId: string
+  /**
    * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
    */
   TiProjectId?: string
+  /**
+   * 纳管的CVM节点列表
+   */
+  CVMInstanceIds?: Array<string>
+  /**
+   * 第三方节点
+   */
+  ExternalNodes?: Array<ExternalNode>
+  /**
+   * 竞价资源购买节点
+   */
+  SpotPaidNodes?: Array<SpotPaidNode>
 }
 
 /**
- * SubmitEvaluationScore返回参数结构体
+ * 预付费纳管节点VPC信息
  */
-export interface SubmitEvaluationScoreResponse {
+export interface VPCInfo {
   /**
-   * 任务id
+   * vpc id
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  TaskId?: string
+  VpcId?: string
   /**
-   * 总体的第几条
+   * subnet id
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  Index?: number
+  SubnetId?: string
   /**
-   * 打分
+   * 内网IP地址
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  Scores?: Array<number>
+  PrivateIpAddresses?: Array<string>
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * 是否作为VPC网关
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  RequestId?: string
+  AsVpcGateway?: boolean
+  /**
+   * ip v6地址数
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Ipv6AddressCount?: number
+}
+
+/**
+ * 第三方节点
+ */
+export interface ExternalNode {
+  /**
+   * <p>节点ip</p>
+   */
+  Ip: string
+  /**
+   * <p>ssh登录端口号</p>
+   */
+  Port: string
+  /**
+   * <p>ssh登录用户名</p>
+   */
+  User: string
+  /**
+   * <p>ssh登录用户密码</p>
+   */
+  Password: string
+  /**
+   * <p>kms加密秘钥ID</p>
+   */
+  KeyId: string
+  /**
+   * <p>节点名称</p>
+   */
+  Name?: string
+  /**
+   * <p>异构加速器类型，可选值NVIDIA、AMD、DCU、XPU、ZIXIAO等</p>
+   */
+  AcceleratorType?: string
+  /**
+   * <p>节点是否开启大页(目前仅服务内网版)</p><p>默认值：false</p>
+   */
+  EnableHugePages?: boolean
 }
 
 /**
@@ -4105,6 +4497,32 @@ export interface Probe {
 }
 
 /**
+ * 网络带宽相关信息配置
+ */
+export interface InternetAccessible {
+  /**
+   * <p>计费类型</p>
+   */
+  InternetChargeType?: string
+  /**
+   * <p>带宽</p>
+   */
+  InternetMaxBandwidthOut?: number
+  /**
+   * <p>是否已指定公网ip</p>
+   */
+  PublicIpAssigned?: boolean
+  /**
+   * <p>带宽包</p>
+   */
+  BandwidthPackageId?: string
+  /**
+   * <p>网络提供方</p>
+   */
+  InternetServiceProvider?: string
+}
+
+/**
  * 多模态对话内容,支持图片与文字信息
  */
 export interface MultiModalContent {
@@ -4134,6 +4552,52 @@ export interface CreateBaselineRequest {
    * <p>基线标准</p>
    */
   Baseline?: Baseline
+}
+
+/**
+ * 资源组中的任务简要信息
+ */
+export interface JobBrief {
+  /**
+   * <p>任务ID</p>
+   */
+  TaskId?: string
+  /**
+   * <p>任务名称</p>
+   */
+  TaskName?: string
+  /**
+   * <p>任务类型</p>
+   */
+  TaskType?: string
+  /**
+   * <p>任务状态</p>
+   */
+  TaskStatus?: string
+  /**
+   * <p>任务创建者子账号UIN</p>
+   */
+  SubUin?: string
+  /**
+   * <p>任务创建者子账号名称</p>
+   */
+  SubUinName?: string
+  /**
+   * <p>启动时间</p>
+   */
+  StartTime?: string
+  /**
+   * <p>任务占用的资源信息</p>
+   */
+  TaskResourceInfos?: Array<TaskResourceInfo>
+  /**
+   * <p>任务调度到的节点信息</p>
+   */
+  InstanceSet?: Array<ResourceInstanceInfo>
+  /**
+   * <p>任务启动的Pod名</p>
+   */
+  PodNames?: Array<string>
 }
 
 /**
@@ -4785,6 +5249,10 @@ export interface DescribeBillingPermissionResourceGroupsRequest {
    * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
    */
   TiProjectId?: string
+  /**
+   * <p>资源组id列表</p>
+   */
+  ResourceGroupIds?: Array<string>
 }
 
 /**
@@ -5342,6 +5810,10 @@ export interface Event {
  * CreateBillingInstanceSemiCheckTask返回参数结构体
  */
 export interface CreateBillingInstanceSemiCheckTaskResponse {
+  /**
+   * 任务id
+   */
+  TaskId?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -6363,9 +6835,27 @@ export interface ImageInfo {
 }
 
 /**
+ * cvm购买市场选项
+ */
+export interface InstanceMarketOptions {
+  /**
+   * 竞价市场选项
+   */
+  SpotOptions?: SpotOptions
+  /**
+   * 市场类型
+   */
+  MarketType?: string
+}
+
+/**
  * DescribeBillingPermissionResourceGroups返回参数结构体
  */
 export interface DescribeBillingPermissionResourceGroupsResponse {
+  /**
+   * <p>有权限的资源组</p>
+   */
+  ResourceGroups?: Array<PermissionResourceGroup>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -7249,6 +7739,28 @@ export interface CreateModelServiceAuthTokenResponse {
 }
 
 /**
+ * SubmitEvaluationScore返回参数结构体
+ */
+export interface SubmitEvaluationScoreResponse {
+  /**
+   * 任务id
+   */
+  TaskId?: string
+  /**
+   * 总体的第几条
+   */
+  Index?: number
+  /**
+   * 打分
+   */
+  Scores?: Array<number>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeAccessRules返回参数结构体
  */
 export interface DescribeAccessRulesResponse {
@@ -7356,6 +7868,10 @@ export interface CreateModelServiceResponse {
  * CreateBillingPostpaidSWInstances返回参数结构体
  */
 export interface CreateBillingPostpaidSWInstancesResponse {
+  /**
+   * 纳管失败的节点列表
+   */
+  FailedCVMInstances?: Array<FailedPostpaidSWInstance>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -8094,6 +8610,20 @@ export interface InferGatewayCallInfo {
 }
 
 /**
+ * 有权限的资源组
+ */
+export interface PermissionResourceGroup {
+  /**
+   * 资源组id
+   */
+  ResourceGroupId?: string
+  /**
+   * 是否开启空间内编辑
+   */
+  SpaceEditEnabled?: boolean
+}
+
+/**
  * DescribePublicAlgoVersionList请求参数结构体
  */
 export interface DescribePublicAlgoVersionListRequest {
@@ -8174,6 +8704,20 @@ export interface DescribeTrainingTaskPodUrlRequest {
    * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
    */
   TiProjectId?: string
+}
+
+/**
+ * CVM节点被拒绝纳管的原因
+ */
+export interface RejectedInfo {
+  /**
+   * CVM节点被拒绝纳管的原因类型
+   */
+  Code?: string
+  /**
+   * CVM节点被拒绝纳管的具体原因信息
+   */
+  Reason?: string
 }
 
 /**
@@ -8521,12 +9065,12 @@ EXCEPTION （异常）
 RELEASING （释放中）
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  InstanceStatus: string
+  InstanceStatus?: string
   /**
    * 此状态节点总数
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  Count: number
+  Count?: number
 }
 
 /**
@@ -8681,6 +9225,10 @@ export interface ResourceGroupJobInfo {
    * <p>子账号名称</p>
    */
   SubUinName?: string
+  /**
+   * <p>资源组节点信息</p>
+   */
+  InstanceSet?: Array<ResourceInstanceInfo>
   /**
    * <p>标签信息</p>
    */
@@ -8874,9 +9422,21 @@ export interface ImageSecret {
  */
 export interface DescribeCVMSemiPrecheckRequest {
   /**
+   * 需要检查的CVM节点ID
+   */
+  CVMInstanceIds: Array<string>
+  /**
    * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
    */
   TiProjectId?: string
+  /**
+   * 资源组ID
+   */
+  ResourceGroupId?: string
+  /**
+   * 计费类型，当前无用
+   */
+  ChargeType?: string
 }
 
 /**
@@ -9428,6 +9988,28 @@ export interface AggregatedMetric {
 }
 
 /**
+ * 集群机房信息
+ */
+export interface ClusterRoomInfo {
+  /**
+   * <p>集群id</p>
+   */
+  ClusterId?: string
+  /**
+   * <p>机房id</p>
+   */
+  RoomId?: string
+  /**
+   * <p>队列id</p>
+   */
+  QueueId?: string
+  /**
+   * <p>供给说明</p>
+   */
+  Supplier?: string
+}
+
+/**
  * DeleteEvaluationJudgeTemplate请求参数结构体
  */
 export interface DeleteEvaluationJudgeTemplateRequest {
@@ -9905,6 +10487,24 @@ export interface DatasetProgress {
 }
 
 /**
+ * CVM纳管前的预检查结果
+ */
+export interface PrecheckResult {
+  /**
+   * <p>CVM节点ID</p>
+   */
+  CVMInstanceId?: string
+  /**
+   * <p>是否能被纳管，为true时RejectedInfo为空，为false的时候需要展示RejectedInfo中的信息</p>
+   */
+  Valid?: boolean
+  /**
+   * <p>被拒绝纳管的原因</p>
+   */
+  RejectedInfo?: Array<RejectedInfo>
+}
+
+/**
  * DescribeAnnotatedTaskList请求参数结构体
  */
 export interface DescribeAnnotatedTaskListRequest {
@@ -9990,6 +10590,22 @@ export interface DescribePerformanceEvaluationReuseCandidatesRequest {
    * 分页大小
    */
   Limit?: number
+}
+
+/**
+ * 按量计费纳管失败的节点信息
+ */
+export interface FailedPostpaidSWInstance {
+  /**
+   * CVM节点ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CVMInstanceId?: string
+  /**
+   * 纳管失败原因
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FailedErrorMessage?: string
 }
 
 /**
@@ -10219,9 +10835,33 @@ export interface EvaluationMetricConfig {
  */
 export interface DescribeBillingResourceGroupRunningJobsRequest {
   /**
+   * <p>资源组id</p>
+   */
+  ResourceGroupId: string
+  /**
    * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
    */
   TiProjectId?: string
+  /**
+   * <p>过滤条件。ResourceInstanceId: 资源组节点ID，TaskType: 任务类型，TaskId: 任务 ID，TaskName: 任务名称，JobStatus: 任务状态</p>
+   */
+  Filters?: Array<Filter>
+  /**
+   * <p>偏移量</p>
+   */
+  Offset?: number
+  /**
+   * <p>数据条数</p>
+   */
+  Limit?: number
+  /**
+   * <p>排序方向，ASC|DESC</p>
+   */
+  Order?: string
+  /**
+   * <p>排序字段</p>
+   */
+  OrderField?: string
 }
 
 /**
@@ -10364,6 +11004,41 @@ export interface ModifyBillingResourceGroupEnableModelsResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 规格模版
+ */
+export interface SpecTemp {
+  /**
+   * 规格模版名称
+   */
+  Name: string
+  /**
+   * 默认取值1.0，范围0.0-10000.0，步长为0.1
+   */
+  Cpu: number
+  /**
+   * 单位G，默认取值1.00，范围0.25-1024000.00，步长为0.25
+   */
+  Memory: number
+  /**
+   * 规格模版id，新增可不传，修改必传
+   */
+  Id?: string
+  /**
+   * 卡型号
+   */
+  GpuType?: string
+  /**
+   * 默认取值0.0，范围0.0-1025，步长为0.1（取值在0-1之间时）和1（取值大于等于1时）
+   */
+  Gpu?: number
+  /**
+   * 规格模版是否资源充足
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Available?: boolean
 }
 
 /**
@@ -10667,10 +11342,68 @@ export interface Spec {
    */
   GpuType?: string
   /**
+   * <p>计费项pid</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Pid?: string
+  /**
    * <p>计费项CategoryId</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   CategoryId?: string
+  /**
+   * <p>CPU核数; 单位为1/1000核，比如100表示0.1核</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Cpu?: number
+  /**
+   * <p>内存；单位为1MB</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Memory?: number
+  /**
+   * <p>总卡数；单位为1/100卡，比如100代表1卡</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Gpu?: number
+  /**
+   * <p>显存；单位为1/100GB，比如100代表1GB</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  GpuMemory?: number
+  /**
+   * <p>cvm类型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CVMInstanceType?: string
+  /**
+   * <p>是否被配额限制</p>
+   */
+  QuotaAllowed?: boolean
+  /**
+   * <p>CVM机型实例族</p>
+   */
+  InstanceFamily?: string
+  /**
+   * <p>本地磁盘信息</p>
+   */
+  LocalDiskTypeList?: Array<LocalDiskType>
+  /**
+   * <p>规格对应的额度(非精确)</p>
+   */
+  Quota?: number
+  /**
+   * <p>支持的集群队列列表</p>
+   */
+  SupportedClusterList?: Array<ClusterRoomInfo>
+  /**
+   * <p>可供货的可用区列表</p>
+   */
+  AvailableZones?: Array<ZoneInfo>
+  /**
+   * <p>售罄原因</p>
+   */
+  SoldOutReason?: string
 }
 
 /**
@@ -10882,6 +11615,11 @@ export interface DescribeDatasetsRequest {
  */
 export interface DescribeBillingResourceGroupRunningJobsResponse {
   /**
+   * <p>资源组运行中的任务信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ResourceGroupRunningJobInfos?: Array<ResourceGroupRunningJobInfo>
+  /**
    * <p>资源组中调度的任务信息</p>
    */
   ResourceGroupJobInfos?: Array<ResourceGroupJobInfo>
@@ -10991,6 +11729,32 @@ export interface EvaluationModelSupplierBrief {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AdministratorList?: Array<UserBriefInfo>
+}
+
+/**
+ * 可用区信息
+ */
+export interface Placement {
+  /**
+   * <p>地域</p>
+   */
+  Zone?: string
+  /**
+   * <p>项目Id</p>
+   */
+  ProjectIdSet?: string
+  /**
+   * <p>主机Id</p>
+   */
+  HostIds?: Array<string>
+  /**
+   * <p>主机ip</p>
+   */
+  HostIp?: string
+  /**
+   * <p>项目Id</p>
+   */
+  ProjectId?: string
 }
 
 /**
@@ -11535,6 +12299,14 @@ export interface SubAccountInfo {
  */
 export interface DescribeAvailableSWInstancesResponse {
   /**
+   * CVM实例与TI配置项信息
+   */
+  Instances?: Array<CVMInstanceWithSpec>
+  /**
+   * 下一页分页的Marker
+   */
+  Marker?: string
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -11689,6 +12461,62 @@ export interface DeleteModelServiceAuthTokenRequest {
    * <p>token 值</p>
    */
   AuthTokenValue?: string
+}
+
+/**
+ * CVM节点数据盘
+ */
+export interface DataDisk {
+  /**
+   * 云硬盘容量
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DiskSize?: number
+  /**
+   * 云硬盘类型
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DiskType?: string
+  /**
+   * 云硬盘ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DiskId?: string
+  /**
+   * 是否在CVM实例删除时一并删掉
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DeleteWithInstance?: boolean
+  /**
+   * 磁盘快照ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SnapshotId?: string
+  /**
+   * 是否加密
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Encrypt?: boolean
+  /**
+   * 加密key的ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  KmsKeyId?: string
+  /**
+   * 云硬盘性能，单位：MB/s
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ThroughputPerformance?: number
+  /**
+   * 所属的独享集群ID
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CdcId?: string
+  /**
+   * 突发性能
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BurstPerformance?: boolean
 }
 
 /**
@@ -11929,6 +12757,24 @@ export interface DescribeDatasetMetricsFilesCredentialRequest {
    * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
    */
   TiProjectId?: string
+}
+
+/**
+ * 资源组关联的工作空间信息
+ */
+export interface ResourceGroupAttachedWorkspace {
+  /**
+   * <p>工作空间ID</p>
+   */
+  TiProjectId?: string
+  /**
+   * <p>工作空间名</p>
+   */
+  TiProjectName?: string
+  /**
+   * <p>资源组在当前工作空间下占用资源的任务列表</p>
+   */
+  RunningJobs?: Array<JobBrief>
 }
 
 /**
@@ -12238,6 +13084,20 @@ export interface StopTrainingTaskResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 可用区基础信息
+ */
+export interface ZoneInfo {
+  /**
+   * <p>可用区名</p>
+   */
+  Zone?: string
+  /**
+   * <p>可用区ID</p>
+   */
+  ZoneId?: number
 }
 
 /**
@@ -14408,6 +15268,26 @@ export interface DescribeAvailableSWInstancesRequest {
    * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
    */
   TiProjectId?: string
+  /**
+   * 资源组ID
+   */
+  ResourceGroupId?: string
+  /**
+   * 节点计费类型，可选值为PREPAID和POSTPAID_BY_HOUR，默认值为PREPAID
+   */
+  ChargeType?: string
+  /**
+   * 分页的Marker
+   */
+  Marker?: string
+  /**
+   * 过滤条件
+   */
+  Filters?: Array<Filter>
+  /**
+   * 标签过滤条件
+   */
+  TagFilters?: Array<TagFilter>
 }
 
 /**
@@ -15665,6 +16545,28 @@ export interface DescribeComparisonsOutputsResponse {
 }
 
 /**
+ * 表单模式调度策略参数
+ */
+export interface ScheduleStrategyForm {
+  /**
+   * <p>默认优先级 0-9</p>
+   */
+  DefaultPriority?: number
+  /**
+   * <p>排队策略</p>
+   */
+  QueuePolicy?: string
+  /**
+   * <p>是否禁用抢占</p>
+   */
+  DisablePreempt?: boolean
+  /**
+   * <p>可被抢占的任务类型</p>
+   */
+  PreemptiveTaskTypes?: Array<string>
+}
+
+/**
  * 数据集组
  */
 export interface DatasetGroup {
@@ -15841,6 +16743,32 @@ export interface DatasetGroup {
 }
 
 /**
+ * 私有网络相关信息配置
+ */
+export interface VirtualPrivateCloud {
+  /**
+   * <p>vpcid</p>
+   */
+  VpcId?: string
+  /**
+   * <p>子网id</p>
+   */
+  SubnetId?: string
+  /**
+   * <p>是否是VpcGateway</p>
+   */
+  AsVpcGateway?: boolean
+  /**
+   * <p>ip</p>
+   */
+  PrivateIpAddresses?: Array<string>
+  /**
+   * <p>0</p>
+   */
+  Ipv6AddressCount?: number
+}
+
+/**
  * 性能评测中模型的压测配置结论
  */
 export interface ModelPerfConfig {
@@ -15912,6 +16840,14 @@ export interface EnableTrainingTaskClsConfigResponse {
  * ReleaseBillingPostpaidSWInstances请求参数结构体
  */
 export interface ReleaseBillingPostpaidSWInstancesRequest {
+  /**
+   * 资源组ID
+   */
+  ResourceGroupId: string
+  /**
+   * 纳管节点列表
+   */
+  InstanceIds: Array<string>
   /**
    * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
    */
@@ -16698,6 +17634,20 @@ export interface CreateSubjectiveEvaluationRequest {
 }
 
 /**
+ * 竞价实例购买选项
+ */
+export interface SpotOptions {
+  /**
+   * 最高价格
+   */
+  MaxPrice?: string
+  /**
+   * 竞价类型
+   */
+  SpotInstanceType?: string
+}
+
+/**
  * DescribeEvaluationComparisonResults返回参数结构体
  */
 export interface DescribeEvaluationComparisonResultsResponse {
@@ -16876,9 +17826,21 @@ export interface ScoringInput {
  */
 export interface CreateBillingInstanceSemiCheckTaskRequest {
   /**
+   * 资源组id
+   */
+  ResourceGroupId: string
+  /**
    * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
    */
   TiProjectId?: string
+  /**
+   * 计费类型
+   */
+  ChargeType?: string
+  /**
+   * cvm实例id
+   */
+  CVMInstanceIds?: Array<string>
 }
 
 /**
@@ -17421,6 +18383,58 @@ export interface CreateBillingResourceGroupRequest {
    * <p>资源组标签列表<br>注意：此字段从腾讯云标签服务获取。</p>
    */
   TagSet?: Array<Tag>
+  /**
+   * <p>纳管资源组类型，可填空、NORMAL、SW</p>
+   */
+  SWType?: string
+  /**
+   * <p>调度策略</p>
+   */
+  ScheduleStrategy?: string
+  /**
+   * <p>是否限制GPU按比例申请资源</p>
+   */
+  GpuPackageEnabled?: boolean
+  /**
+   * <p>资源组负责人</p>
+   */
+  SupervisorUins?: Array<string>
+  /**
+   * <p>资源出借范围</p>
+   */
+  ResourceLendingScopes?: Array<string>
+  /**
+   * <p>是否热备资源组</p>
+   */
+  IsHotBackupResourceGroup?: boolean
+  /**
+   * <p>需要关联的工作空间ID列表</p>
+   */
+  AttachedWorkspaceIds?: Array<string>
+  /**
+   * <p>是否启用空间编辑, true-启用，false-禁用</p>
+   */
+  SpaceEditEnabled?: boolean
+  /**
+   * <p>第三方资源组关联的VpcId</p>
+   */
+  VpcId?: string
+  /**
+   * <p>第三方资源组关联的子网ID</p>
+   */
+  SubnetId?: string
+  /**
+   * <p>资源组节点来源类型</p><p>枚举值：</p><ul><li>TIDE： 潮汐</li><li>EXCLUSIVE： 独占</li></ul>
+   */
+  ResourceMode?: string
+  /**
+   * <p>调度策略模式：form=表单模式，json=JSON模式；不传默认 json</p><p>枚举值：</p><ul><li>form： 表单模式</li><li>json： JSON模式</li></ul>
+   */
+  ScheduleStrategyMode?: string
+  /**
+   * <p>表单模式调度策略参数</p>
+   */
+  ScheduleStrategyForm?: ScheduleStrategyForm
 }
 
 /**

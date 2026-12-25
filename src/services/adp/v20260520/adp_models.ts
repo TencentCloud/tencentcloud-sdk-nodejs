@@ -9549,14 +9549,14 @@ export interface ModelParams {
    */
   Temperature?: number
   /**
+   * <p>top_k</p>
+   */
+  TopK?: number
+  /**
    * <p>top_p</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TopP?: number
-  /**
-   * <p>top_k</p>
-   */
-  TopK?: number
 }
 
 /**

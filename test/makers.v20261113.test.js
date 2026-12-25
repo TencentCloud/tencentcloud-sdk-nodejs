@@ -108,6 +108,16 @@ it("makers.v20261113.DescribeKVKeys", async function () {
     }
 })
 
+it("makers.v20261113.DescribePlatformMiddlewareToken", async function () {
+    try {
+       const data = await client.DescribePlatformMiddlewareToken({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("makers.v20261113.DescribeAgentMetricsByZone", async function () {
     try {
        const data = await client.DescribeAgentMetricsByZone({})
@@ -378,6 +388,16 @@ it("makers.v20261113.DescribeZoneL7AnalysisData", async function () {
     }
 })
 
+it("makers.v20261113.DescribePlatformMiddleware", async function () {
+    try {
+       const data = await client.DescribePlatformMiddleware({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("makers.v20261113.DescribeEnvironments", async function () {
     try {
        const data = await client.DescribeEnvironments({})
@@ -391,6 +411,16 @@ it("makers.v20261113.DescribeEnvironments", async function () {
 it("makers.v20261113.BindDatabase", async function () {
     try {
        const data = await client.BindDatabase({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.ModifyPlatformMiddleware", async function () {
+    try {
+       const data = await client.ModifyPlatformMiddleware({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -461,6 +491,16 @@ it("makers.v20261113.ModifyEventSubscriptions", async function () {
 it("makers.v20261113.UnbindKVNamespaceFromProject", async function () {
     try {
        const data = await client.UnbindKVNamespaceFromProject({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DeletePlatformMiddleware", async function () {
+    try {
+       const data = await client.DeletePlatformMiddleware({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

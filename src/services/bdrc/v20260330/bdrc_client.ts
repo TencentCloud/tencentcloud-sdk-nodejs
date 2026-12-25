@@ -69,6 +69,7 @@ import {
   CreateSecurityGroupMappingRequest,
   ResourceProtectStat,
   ModifyCopyPairAttributeResponse,
+  DiskKmsInfo,
   DescribeBackupGroupsDeniedActionsResponse,
   DescribeVpcMappingsResponse,
   ProtectGroup,

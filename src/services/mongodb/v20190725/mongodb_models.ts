@@ -1640,6 +1640,10 @@ export interface InstanceUserInfo {
    * <p>自定义描述</p>
    */
   Description?: string
+  /**
+   * <p>账号状态：LOCKED、UNLOCKED</p>
+   */
+  AccountStatus?: string
 }
 
 /**
@@ -2908,6 +2912,10 @@ export interface UpdateInstanceUserRequest {
    * <p>用户描述（可选，为空则不修改描述）</p>
    */
   Description?: string
+  /**
+   * <p>账号状态：LOCKED、UNLOCKED</p>
+   */
+  AccountStatus?: string
 }
 
 /**

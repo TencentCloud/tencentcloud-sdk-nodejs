@@ -2957,11 +2957,11 @@ export interface StageInfoDetail {
    */
   Id?: number
   /**
-   * <p>开始时间</p>
+   * <p>结束时间</p>
    */
   EndTime?: string
   /**
-   * <p>结束时间</p>
+   * <p>开始时间</p>
    */
   StartTime?: string
 }

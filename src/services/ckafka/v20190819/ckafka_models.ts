@@ -7579,7 +7579,7 @@ export interface ModifyTopicAttributesRequest {
    */
   AclRuleName?: string
   /**
-   * <p>可选, 保留文件大小</p><p>取值范围：[1073741824, 1099511627776]</p><p>单位：Bytes</p><p>特殊值：-1表示无限制</p>
+   * <p>可选, 保留文件大小</p><p>取值范围：[1073741824, 1099511627776]</p><p>单位：Bytes</p>
    */
   RetentionBytes?: number
   /**

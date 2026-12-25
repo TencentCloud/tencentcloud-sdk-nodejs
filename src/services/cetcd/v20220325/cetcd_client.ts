@@ -26,6 +26,7 @@ import {
   ResizeEtcdInstanceResponse,
   RegionInstance,
   ModifyEtcdSnapshotPolicyRequest,
+  DeleteEtcdSnapshotRequest,
   TaskStepInfo,
   ModifyEtcdConfigurationResponse,
   DescribeEtcdCredentialsResponse,
@@ -35,21 +36,23 @@ import {
   EnableEtcdInstanceDeletionProtectionResponse,
   DescribeEtcdInstancesRequest,
   PrometheusCreationParam,
-  DescribeRPCMethodListResponse,
+  DeleteEtcdSnapshotPolicyRequest,
   CreateEtcdSnapshotResponse,
   EtcdSnapshot,
   ChargePrepaidConfig,
   Etcd,
   EnableEtcdInstanceDeletionProtectionRequest,
   EtcdAutoCompactionSettings,
+  UpgradeEtcdInstanceRequest,
   DescribeEtcdSnapshotPoliciesRequest,
   ModifyEtcdAttributeResponse,
   VersionInstance,
   EtcdSecuritySettings,
-  EtcdMonitorSettings,
+  DeleteEtcdSnapshotPolicyResponse,
   EtcdAdvancedSettings,
+  EtcdMonitorSettings,
   EtcdMember,
-  ModifyEtcdConfigurationRequest,
+  DescribeRPCMethodListResponse,
   DescribeEtcdAvailableVersionsResponse,
   DescribeEtcdCreatingProgressRequest,
   DescribeEtcdTasksRequest,
@@ -68,11 +71,12 @@ import {
   DescribeEtcdCreatingProgressResponse,
   InstanceConfig,
   EtcdCredential,
-  UpgradeEtcdInstanceRequest,
+  ModifyEtcdConfigurationRequest,
   EtcdSnapshotPolicy,
   DescribeEtcdQuotaRequest,
   CreateEtcdInstanceRequest,
   DescribeEtcdSnapshotsResponse,
+  DeleteEtcdSnapshotResponse,
   DescribeEtcdSnapshotsRequest,
   ModifyEtcdAttributeRequest,
   DeleteEtcdInstanceResponse,
@@ -92,23 +96,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 修改etcd实例配置
+   * 扩容etcd实例
    */
-  async ModifyEtcdConfiguration(
-    req: ModifyEtcdConfigurationRequest,
-    cb?: (error: string, rep: ModifyEtcdConfigurationResponse) => void
-  ): Promise<ModifyEtcdConfigurationResponse> {
-    return this.request("ModifyEtcdConfiguration", req, cb)
-  }
-
-  /**
-   * 查看etcd快照策略
-   */
-  async DescribeEtcdSnapshotPolicies(
-    req: DescribeEtcdSnapshotPoliciesRequest,
-    cb?: (error: string, rep: DescribeEtcdSnapshotPoliciesResponse) => void
-  ): Promise<DescribeEtcdSnapshotPoliciesResponse> {
-    return this.request("DescribeEtcdSnapshotPolicies", req, cb)
+  async ResizeEtcdInstance(
+    req: ResizeEtcdInstanceRequest,
+    cb?: (error: string, rep: ResizeEtcdInstanceResponse) => void
+  ): Promise<ResizeEtcdInstanceResponse> {
+    return this.request("ResizeEtcdInstance", req, cb)
   }
 
   /**
@@ -122,13 +116,133 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 扩容etcd实例
+   * 修改etcd实例属性
    */
-  async ResizeEtcdInstance(
-    req: ResizeEtcdInstanceRequest,
-    cb?: (error: string, rep: ResizeEtcdInstanceResponse) => void
-  ): Promise<ResizeEtcdInstanceResponse> {
-    return this.request("ResizeEtcdInstance", req, cb)
+  async ModifyEtcdAttribute(
+    req: ModifyEtcdAttributeRequest,
+    cb?: (error: string, rep: ModifyEtcdAttributeResponse) => void
+  ): Promise<ModifyEtcdAttributeResponse> {
+    return this.request("ModifyEtcdAttribute", req, cb)
+  }
+
+  /**
+   * 查看etcd集群创建进度
+   */
+  async DescribeEtcdCreatingProgress(
+    req: DescribeEtcdCreatingProgressRequest,
+    cb?: (error: string, rep: DescribeEtcdCreatingProgressResponse) => void
+  ): Promise<DescribeEtcdCreatingProgressResponse> {
+    return this.request("DescribeEtcdCreatingProgress", req, cb)
+  }
+
+  /**
+   * 创建etcd快照策略
+   */
+  async CreateEtcdSnapshotPolicy(
+    req: CreateEtcdSnapshotPolicyRequest,
+    cb?: (error: string, rep: CreateEtcdSnapshotPolicyResponse) => void
+  ): Promise<CreateEtcdSnapshotPolicyResponse> {
+    return this.request("CreateEtcdSnapshotPolicy", req, cb)
+  }
+
+  /**
+   * 查看etcd相关tasks
+   */
+  async DescribeEtcdTasks(
+    req: DescribeEtcdTasksRequest,
+    cb?: (error: string, rep: DescribeEtcdTasksResponse) => void
+  ): Promise<DescribeEtcdTasksResponse> {
+    return this.request("DescribeEtcdTasks", req, cb)
+  }
+
+  /**
+   * 启用etcd实例删除保护
+   */
+  async EnableEtcdInstanceDeletionProtection(
+    req: EnableEtcdInstanceDeletionProtectionRequest,
+    cb?: (error: string, rep: EnableEtcdInstanceDeletionProtectionResponse) => void
+  ): Promise<EnableEtcdInstanceDeletionProtectionResponse> {
+    return this.request("EnableEtcdInstanceDeletionProtection", req, cb)
+  }
+
+  /**
+   * 查看etcd支持地域
+   */
+  async DescribeEtcdRegions(
+    req?: DescribeEtcdRegionsRequest,
+    cb?: (error: string, rep: DescribeEtcdRegionsResponse) => void
+  ): Promise<DescribeEtcdRegionsResponse> {
+    return this.request("DescribeEtcdRegions", req, cb)
+  }
+
+  /**
+   * 查看etcd快照策略
+   */
+  async DescribeEtcdSnapshotPolicies(
+    req: DescribeEtcdSnapshotPoliciesRequest,
+    cb?: (error: string, rep: DescribeEtcdSnapshotPoliciesResponse) => void
+  ): Promise<DescribeEtcdSnapshotPoliciesResponse> {
+    return this.request("DescribeEtcdSnapshotPolicies", req, cb)
+  }
+
+  /**
+   * 查询etcd实例列表
+   */
+  async DescribeEtcdInstances(
+    req: DescribeEtcdInstancesRequest,
+    cb?: (error: string, rep: DescribeEtcdInstancesResponse) => void
+  ): Promise<DescribeEtcdInstancesResponse> {
+    return this.request("DescribeEtcdInstances", req, cb)
+  }
+
+  /**
+   * 修改etcd快照策略
+   */
+  async ModifyEtcdSnapshotPolicy(
+    req: ModifyEtcdSnapshotPolicyRequest,
+    cb?: (error: string, rep: ModifyEtcdSnapshotPolicyResponse) => void
+  ): Promise<ModifyEtcdSnapshotPolicyResponse> {
+    return this.request("ModifyEtcdSnapshotPolicy", req, cb)
+  }
+
+  /**
+   * 修改etcd实例配置
+   */
+  async ModifyEtcdConfiguration(
+    req: ModifyEtcdConfigurationRequest,
+    cb?: (error: string, rep: ModifyEtcdConfigurationResponse) => void
+  ): Promise<ModifyEtcdConfigurationResponse> {
+    return this.request("ModifyEtcdConfiguration", req, cb)
+  }
+
+  /**
+   * 关闭etcd实例删除保护
+   */
+  async DisableEtcdInstanceDeletionProtection(
+    req: DisableEtcdInstanceDeletionProtectionRequest,
+    cb?: (error: string, rep: DisableEtcdInstanceDeletionProtectionResponse) => void
+  ): Promise<DisableEtcdInstanceDeletionProtectionResponse> {
+    return this.request("DisableEtcdInstanceDeletionProtection", req, cb)
+  }
+
+  /**
+   * 获取etcd集群的gRPC方法列表
+   */
+  async DescribeRPCMethodList(
+    req: DescribeRPCMethodListRequest,
+    cb?: (error: string, rep: DescribeRPCMethodListResponse) => void
+  ): Promise<DescribeRPCMethodListResponse> {
+    return this.request("DescribeRPCMethodList", req, cb)
+  }
+
+  /**
+   * 删除etcd快照
+   */
+  async DeleteEtcdSnapshot(
+    req: DeleteEtcdSnapshotRequest,
+    cb?: (error: string, rep: DeleteEtcdSnapshotResponse) => void
+  ): Promise<DeleteEtcdSnapshotResponse> {
+    return this.request("DeleteEtcdSnapshot", req, cb)
   }
 
   /**
@@ -172,43 +286,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 修改etcd快照策略
+   * 删除etcd快照策略
    */
-  async ModifyEtcdSnapshotPolicy(
-    req: ModifyEtcdSnapshotPolicyRequest,
-    cb?: (error: string, rep: ModifyEtcdSnapshotPolicyResponse) => void
-  ): Promise<ModifyEtcdSnapshotPolicyResponse> {
-    return this.request("ModifyEtcdSnapshotPolicy", req, cb)
-  }
-
-  /**
-   * 启用etcd实例删除保护
-   */
-  async EnableEtcdInstanceDeletionProtection(
-    req: EnableEtcdInstanceDeletionProtectionRequest,
-    cb?: (error: string, rep: EnableEtcdInstanceDeletionProtectionResponse) => void
-  ): Promise<EnableEtcdInstanceDeletionProtectionResponse> {
-    return this.request("EnableEtcdInstanceDeletionProtection", req, cb)
-  }
-
-  /**
-   * 查询etcd实例列表
-   */
-  async DescribeEtcdInstances(
-    req: DescribeEtcdInstancesRequest,
-    cb?: (error: string, rep: DescribeEtcdInstancesResponse) => void
-  ): Promise<DescribeEtcdInstancesResponse> {
-    return this.request("DescribeEtcdInstances", req, cb)
-  }
-
-  /**
-   * 修改etcd实例属性
-   */
-  async ModifyEtcdAttribute(
-    req: ModifyEtcdAttributeRequest,
-    cb?: (error: string, rep: ModifyEtcdAttributeResponse) => void
-  ): Promise<ModifyEtcdAttributeResponse> {
-    return this.request("ModifyEtcdAttribute", req, cb)
+  async DeleteEtcdSnapshotPolicy(
+    req: DeleteEtcdSnapshotPolicyRequest,
+    cb?: (error: string, rep: DeleteEtcdSnapshotPolicyResponse) => void
+  ): Promise<DeleteEtcdSnapshotPolicyResponse> {
+    return this.request("DeleteEtcdSnapshotPolicy", req, cb)
   }
 
   /**
@@ -219,56 +303,6 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeEtcdAvailableVersionsResponse) => void
   ): Promise<DescribeEtcdAvailableVersionsResponse> {
     return this.request("DescribeEtcdAvailableVersions", req, cb)
-  }
-
-  /**
-   * 查看etcd集群创建进度
-   */
-  async DescribeEtcdCreatingProgress(
-    req: DescribeEtcdCreatingProgressRequest,
-    cb?: (error: string, rep: DescribeEtcdCreatingProgressResponse) => void
-  ): Promise<DescribeEtcdCreatingProgressResponse> {
-    return this.request("DescribeEtcdCreatingProgress", req, cb)
-  }
-
-  /**
-   * 创建etcd快照策略
-   */
-  async CreateEtcdSnapshotPolicy(
-    req: CreateEtcdSnapshotPolicyRequest,
-    cb?: (error: string, rep: CreateEtcdSnapshotPolicyResponse) => void
-  ): Promise<CreateEtcdSnapshotPolicyResponse> {
-    return this.request("CreateEtcdSnapshotPolicy", req, cb)
-  }
-
-  /**
-   * 关闭etcd实例删除保护
-   */
-  async DisableEtcdInstanceDeletionProtection(
-    req: DisableEtcdInstanceDeletionProtectionRequest,
-    cb?: (error: string, rep: DisableEtcdInstanceDeletionProtectionResponse) => void
-  ): Promise<DisableEtcdInstanceDeletionProtectionResponse> {
-    return this.request("DisableEtcdInstanceDeletionProtection", req, cb)
-  }
-
-  /**
-   * 获取etcd集群的gRPC方法列表
-   */
-  async DescribeRPCMethodList(
-    req: DescribeRPCMethodListRequest,
-    cb?: (error: string, rep: DescribeRPCMethodListResponse) => void
-  ): Promise<DescribeRPCMethodListResponse> {
-    return this.request("DescribeRPCMethodList", req, cb)
-  }
-
-  /**
-   * 查看etcd相关tasks
-   */
-  async DescribeEtcdTasks(
-    req: DescribeEtcdTasksRequest,
-    cb?: (error: string, rep: DescribeEtcdTasksResponse) => void
-  ): Promise<DescribeEtcdTasksResponse> {
-    return this.request("DescribeEtcdTasks", req, cb)
   }
 
   /**
@@ -289,15 +323,5 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeEtcdQuotaResponse) => void
   ): Promise<DescribeEtcdQuotaResponse> {
     return this.request("DescribeEtcdQuota", req, cb)
-  }
-
-  /**
-   * 查看etcd支持地域
-   */
-  async DescribeEtcdRegions(
-    req?: DescribeEtcdRegionsRequest,
-    cb?: (error: string, rep: DescribeEtcdRegionsResponse) => void
-  ): Promise<DescribeEtcdRegionsResponse> {
-    return this.request("DescribeEtcdRegions", req, cb)
   }
 }

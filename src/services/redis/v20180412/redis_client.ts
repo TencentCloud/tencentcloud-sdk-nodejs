@@ -212,6 +212,7 @@ import {
   ModifyConnectionConfigRequest,
   ManualBackupInstanceResponse,
   InstanceNode,
+  CloneCustomAccountPasswordConfig,
   ModifyInstanceBackupModeResponse,
   SwitchProxyResponse,
   ResetPasswordResponse,

@@ -330,15 +330,15 @@ export interface FilterModel {
  */
 export interface DiskModel {
   /**
-   * 云盘类型
+   * <p>云盘类型</p>
    */
   DiskType?: string
   /**
-   * 云盘大小（单位GB，范围 (0, 32000]）
+   * <p>云盘大小（单位GB，范围 (0, 32000]）</p>
    */
   DiskSize?: number
   /**
-   * 是否随实例删除（仅 DataDisks 元素能传）
+   * <p>是否随实例删除（仅 DataDisks 元素能传）</p>
    */
   DeleteWithInstance?: boolean
 }
@@ -1158,6 +1158,20 @@ export interface ModifyCopyPairAttributeResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 云盘 KMS 相关信息
+ */
+export interface DiskKmsInfo {
+  /**
+   * <p>生产端云盘ID</p>
+   */
+  SourceDiskId?: string
+  /**
+   * <p>目标端云盘使用的 KMS ID，只有生产端为加密盘时需要传，不传使用默认 KMS。</p>
+   */
+  TargetKmsKeyId?: string
 }
 
 /**
@@ -3668,85 +3682,93 @@ export interface DeleteSecurityGroupMappingRequest {
  */
 export interface CreateInstanceModel {
   /**
-   * 源CVM ID
+   * <p>源CVM ID</p>
    */
   SourceInstanceId: string
   /**
-   * 实例计费模式
+   * <p>实例计费模式</p>
    */
   InstanceChargeType: string
   /**
-   * 实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。
+   * <p>实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。</p>
    */
   Placement: Placement
   /**
-   * 镜像ID
+   * <p>镜像ID</p>
    */
   ImageId: string
   /**
-   * 指定系统盘规格
+   * <p>指定系统盘规格</p>
    */
   SystemDisk: DiskModel
   /**
-   * 预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。
+   * <p>预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。</p>
    */
   InstanceChargePrepaid?: InstanceChargePrepaid
   /**
-   * 实例类型
+   * <p>实例类型</p>
    */
   InstanceType?: string
   /**
-   * 指定数据盘规格列表
+   * <p>指定数据盘规格列表</p>
    */
   DataDisks?: Array<DiskModel>
   /**
-   * 私有网络相关信息配置
+   * <p>私有网络相关信息配置</p>
    */
   VirtualPrivateCloud?: VirtualPrivateCloud
   /**
-   * 公网带宽相关信息设置
+   * <p>公网带宽相关信息设置</p>
    */
   InternetAccessible?: InternetAccessible
   /**
-   * 实例显示名称。不传则新实例名为"未命名"。最大长度不能超60个字节。
+   * <p>实例显示名称。不传则新实例名为&quot;未命名&quot;。最大长度不能超60个字节。</p>
    */
   InstanceName?: string
   /**
-   * 实例登录设置
+   * <p>实例登录设置</p>
    */
   LoginSettings?: LoginSettings
   /**
-   * 增强服务配置
+   * <p>增强服务配置</p>
    */
   EnhancedService?: EnhancedService
   /**
-   * 竞价实例最高出价
+   * <p>竞价实例最高出价</p>
    */
   SpotPrice?: string
   /**
-   * 实例主机名
+   * <p>实例主机名</p>
    */
   HostName?: string
   /**
-   * 提供给实例使用的用户数据
+   * <p>提供给实例使用的用户数据</p>
    */
   UserData?: string
   /**
-   * 放置群组ID
+   * <p>放置群组ID</p>
    */
   DisasterRecoverGroupIds?: Array<string>
   /**
-   * 关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效
+   * <p>关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效</p>
    */
   StoppedMode?: string
   /**
-   * 容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效
+   * <p>容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效</p>
    */
   CopyPairId?: string
   /**
-   * 容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效
+   * <p>容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效</p>
    */
   RecoveryTime?: string
+  /**
+   * <p>创建复制对场景使用，目标端加密盘使用的 KMS ID 信息，只有生产端 CVM 包含加密盘时需要传。</p>
+   */
+  DiskKmsInfos?: Array<DiskKmsInfo>
+  /**
+   * <p>实例所属安全组。若不指定该参数，则绑定指定项目下的默认安全组，如默认安全组不存在则将自动创建。</p>
+   */
+  SecurityGroupIds?: Array<string>
 }
 
 /**
@@ -5239,21 +5261,25 @@ export type ReportAgentMetricsRequest = null
  */
 export interface InternetAccessible {
   /**
-   * 网络计费类型。取值范围：BANDWIDTH_PREPAID（预付费按带宽结算）、TRAFFIC_POSTPAID_BY_HOUR（流量按小时后付费）、BANDWIDTH_POSTPAID_BY_HOUR（带宽按小时后付费）、BANDWIDTH_PACKAGE（带宽包用户）。默认取值：非带宽包用户默认与子机付费类型保持一致。
+   * <p>网络计费类型。取值范围：BANDWIDTH_PREPAID（预付费按带宽结算）、TRAFFIC_POSTPAID_BY_HOUR（流量按小时后付费）、BANDWIDTH_POSTPAID_BY_HOUR（带宽按小时后付费）、BANDWIDTH_PACKAGE（带宽包用户）。默认取值：非带宽包用户默认与子机付费类型保持一致。</p>
    */
   InternetChargeType?: string
   /**
-   * 公网出带宽上限，单位：Mbps。默认值：0Mbps。不同机型带宽上限范围不一致，具体限制详见购买网络带宽。
+   * <p>公网出带宽上限，单位：Mbps。默认值：0Mbps。不同机型带宽上限范围不一致，具体限制详见购买网络带宽。</p>
    */
   InternetMaxBandwidthOut?: number
   /**
-   * 是否分配公网IP。取值范围：true（表示分配公网IP）/false（表示不分配公网IP）。当公网带宽大于0Mbps时，可自由选择开通与否，默认开通公网IP；当公网带宽为0，则不允许分配公网IP。该参数仅在 RunInstances 接口中作为入参使用。
+   * <p>是否分配公网IP。取值范围：true（表示分配公网IP）/false（表示不分配公网IP）。当公网带宽大于0Mbps时，可自由选择开通与否，默认开通公网IP；当公网带宽为0，则不允许分配公网IP。该参数仅在 RunInstances 接口中作为入参使用。</p>
    */
   PublicIpAssigned?: boolean
   /**
-   * 网络模式：移动:"CMCC"、电信:"CTCC"、联通:"CUCC"。
+   * <p>网络模式：常规BGP线路：&quot;BGP&quot;、移动:&quot;CMCC&quot;、电信:&quot;CTCC&quot;、联通:&quot;CUCC&quot;。</p><p>枚举值：</p><ul><li>BGP： 常规BGP线路</li><li>CMCC： 移动线路</li><li>CTCC： 电信线路</li><li>CUCC： 联通线路</li></ul>
    */
   InternetServiceProvider?: string
+  /**
+   * <p>带宽包 ID，计费类型为 BANDWIDTH_PACKAGE 时必传</p>
+   */
+  BandwidthPackageId?: string
 }
 
 /**

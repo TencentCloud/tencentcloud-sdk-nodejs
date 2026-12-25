@@ -150,6 +150,20 @@ export interface ModifyEtcdSnapshotPolicyRequest {
 }
 
 /**
+ * DeleteEtcdSnapshot请求参数结构体
+ */
+export interface DeleteEtcdSnapshotRequest {
+  /**
+   * <p>etcd实例id</p>
+   */
+  InstanceId: string
+  /**
+   * <p>快照名称</p>
+   */
+  SnapshotName: string
+}
+
+/**
  * 任务步骤信息
  */
 export interface TaskStepInfo {
@@ -293,17 +307,17 @@ export interface PrometheusCreationParam {
 }
 
 /**
- * DescribeRPCMethodList返回参数结构体
+ * DeleteEtcdSnapshotPolicy请求参数结构体
  */
-export interface DescribeRPCMethodListResponse {
+export interface DeleteEtcdSnapshotPolicyRequest {
   /**
-   * gRPC方法列表
+   * <p>etcd实例id</p>
    */
-  MethodList?: Array<RPCMethod>
+  InstanceId: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>快照策略名称</p>
    */
-  RequestId?: string
+  SnapshotPolicyName: string
 }
 
 /**
@@ -418,6 +432,20 @@ export interface EtcdAutoCompactionSettings {
 }
 
 /**
+ * UpgradeEtcdInstance请求参数结构体
+ */
+export interface UpgradeEtcdInstanceRequest {
+  /**
+   * 实例id
+   */
+  InstanceId: string
+  /**
+   * etcd版本
+   */
+  EtcdVersion: string
+}
+
+/**
  * DescribeEtcdSnapshotPolicies请求参数结构体
  */
 export interface DescribeEtcdSnapshotPoliciesRequest {
@@ -475,17 +503,13 @@ export interface EtcdSecuritySettings {
 }
 
 /**
- * etcd监控设置
+ * DeleteEtcdSnapshotPolicy返回参数结构体
  */
-export interface EtcdMonitorSettings {
+export interface DeleteEtcdSnapshotPolicyResponse {
   /**
-   * Prometheus创建参数
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  PrometheusCreationParam?: PrometheusCreationParam
-  /**
-   * Prometheus Id
-   */
-  ExistedPrometheusInstanceId?: string
+  RequestId?: string
 }
 
 /**
@@ -519,6 +543,20 @@ export interface EtcdAdvancedSettings {
 }
 
 /**
+ * etcd监控设置
+ */
+export interface EtcdMonitorSettings {
+  /**
+   * Prometheus创建参数
+   */
+  PrometheusCreationParam?: PrometheusCreationParam
+  /**
+   * Prometheus Id
+   */
+  ExistedPrometheusInstanceId?: string
+}
+
+/**
  * etcd集群成员信息
  */
 export interface EtcdMember {
@@ -541,35 +579,17 @@ export interface EtcdMember {
 }
 
 /**
- * ModifyEtcdConfiguration请求参数结构体
+ * DescribeRPCMethodList返回参数结构体
  */
-export interface ModifyEtcdConfigurationRequest {
+export interface DescribeRPCMethodListResponse {
   /**
-   * 实例id
+   * gRPC方法列表
    */
-  InstanceId: string
+  MethodList?: Array<RPCMethod>
   /**
-   * 自动压缩设置
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  AutoCompactionSettings?: EtcdAutoCompactionSettings
-  /**
-   * 监控设置
-   */
-  MonitorSettings?: EtcdMonitorSettings
-  /**
-   * 计费类型
-PREPAID：预付费
-POSTPAID_BY_HOUR：后付费
-   */
-  ChargeType?: string
-  /**
-   * 实例配置信息
-   */
-  InstanceConfig?: InstanceConfig
-  /**
-   * 预付费配置信息
-   */
-  PrepaidConfig?: ChargePrepaidConfig
+  RequestId?: string
 }
 
 /**
@@ -821,17 +841,35 @@ export interface EtcdCredential {
 }
 
 /**
- * UpgradeEtcdInstance请求参数结构体
+ * ModifyEtcdConfiguration请求参数结构体
  */
-export interface UpgradeEtcdInstanceRequest {
+export interface ModifyEtcdConfigurationRequest {
   /**
    * 实例id
    */
   InstanceId: string
   /**
-   * etcd版本
+   * 自动压缩设置
    */
-  EtcdVersion: string
+  AutoCompactionSettings?: EtcdAutoCompactionSettings
+  /**
+   * 监控设置
+   */
+  MonitorSettings?: EtcdMonitorSettings
+  /**
+   * 计费类型
+PREPAID：预付费
+POSTPAID_BY_HOUR：后付费
+   */
+  ChargeType?: string
+  /**
+   * 实例配置信息
+   */
+  InstanceConfig?: InstanceConfig
+  /**
+   * 预付费配置信息
+   */
+  PrepaidConfig?: ChargePrepaidConfig
 }
 
 /**
@@ -936,6 +974,16 @@ export interface DescribeEtcdSnapshotsResponse {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Snapshots: Array<EtcdSnapshot>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DeleteEtcdSnapshot返回参数结构体
+ */
+export interface DeleteEtcdSnapshotResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */

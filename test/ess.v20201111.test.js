@@ -1588,4 +1588,14 @@ it("ess.v20201111.DeleteExtendedServiceAuthInfos", async function () {
     }
 })
 
+it("ess.v20201111.ModifyFlowApproverPinCodes", async function () {
+    try {
+       const data = await client.ModifyFlowApproverPinCodes({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 })

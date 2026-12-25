@@ -3898,7 +3898,7 @@ export interface DescribeOperationTaskRequest {
  */
 export interface LoginSetting {
   /**
-   * <p>登录会话超时，10分钟，20分钟，30分钟，默认20分钟</p>
+   * <p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p><p>该字段准备废弃，推荐使用Timeout</p>
    */
   TimeOut: number
   /**
@@ -3921,6 +3921,10 @@ export interface LoginSetting {
    * <p>主机指纹校验开关</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
    */
   EnableDeviceFingerprintVerify?: number
+  /**
+   * <p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p>
+   */
+  Timeout?: number
 }
 
 /**

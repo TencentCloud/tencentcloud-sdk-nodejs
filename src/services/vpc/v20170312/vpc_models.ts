@@ -931,13 +931,16 @@ export interface DescribeServiceTemplateGroupsResponse {
 export interface DescribeVpcEndPointRequest {
   /**
    * 过滤条件。当前支持如下过滤条件：
-<li> end-point-service-id- String - （过滤条件）终端节点服务ID。可通过[DescribeVpcEndPointService](https://cloud.tencent.com/document/product/215/54678)接口获取。
+<li> end-point-service-id - String - （过滤条件）终端节点服务ID。可通过[DescribeVpcEndPointService](https://cloud.tencent.com/document/product/215/54678)接口获取。
 </li>
 <li>end-point-name - String - （过滤条件）终端节点实例名称。</li>
-<li> end-point-id- String - （过滤条件）终端节点实例ID。可通过[DescribeVpcEndPoint](https://cloud.tencent.com/document/product/215/54679) 
+<li> end-point-id - String - （过滤条件）终端节点实例ID。可通过[DescribeVpcEndPoint](https://cloud.tencent.com/document/product/215/54679) 
 接口获取。</li>
-<li> vpc-id- String - （过滤条件）VPC实例ID。可通过[DescribeVpcs](https://cloud.tencent.com/document/product/1108/43663)接口获取。
+<li> vpc-id - String - （过滤条件）VPC实例ID。可通过[DescribeVpcs](https://cloud.tencent.com/document/product/1108/43663)接口获取。
 </li>
+<li>termination-protection - String - 删除保护。取值: true; false。</li>
+<li>traffic-protection - String - 流量保护。取值: true; false。</li>
+
    */
   Filters?: Array<Filter>
   /**
@@ -2225,6 +2228,14 @@ export interface CreateVpcEndPointRequest {
    * 协议类型，支持 Ipv4，Ipv6，默认 Ipv4
    */
   IpAddressType?: string
+  /**
+   * 删除保护。
+   */
+  TerminationProtection?: boolean
+  /**
+   * 流量保护。
+   */
+  TrafficProtection?: boolean
 }
 
 /**
@@ -10104,6 +10115,14 @@ export interface EndPoint {
    * 标签键值对。
    */
   TagSet?: Array<Tag>
+  /**
+   * 删除保护。
+   */
+  TerminationProtection?: boolean
+  /**
+   * 流量保护。
+   */
+  TrafficProtection?: boolean
 }
 
 /**
@@ -16609,6 +16628,14 @@ export interface ModifyVpcEndPointAttributeRequest {
    * 协议类型，支持 Ipv4，Ipv6，默认 Ipv4。
    */
   IpAddressType?: string
+  /**
+   * 删除保护。
+   */
+  TerminationProtection?: boolean
+  /**
+   * 流量保护。
+   */
+  TrafficProtection?: boolean
 }
 
 /**
@@ -16743,6 +16770,10 @@ export interface DeleteVpcEndPointRequest {
    * 协议类型，支持 Ipv4，Ipv6，默认 Ipv4。
    */
   IpAddressType?: string
+  /**
+   * 忽略删除保护。
+   */
+  SkipTerminationProtection?: boolean
 }
 
 /**
@@ -17731,6 +17762,10 @@ export interface DeleteNetworkInterfaceRequest {
 
    */
   NetworkInterfaceId: string
+  /**
+   * 忽略删除保护。
+   */
+  SkipTerminationProtection?: boolean
 }
 
 /**
@@ -18990,6 +19025,10 @@ export interface DetachNetworkInterfaceRequest {
    * 用于保证请求幂等性的字符串。该字符串由客户生成，需保证不同请求之间唯一，最大值不超过64个ASCII字符。若不指定该参数，则无法保证请求的幂等性。
    */
   ClientToken?: string
+  /**
+   * 忽略删除保护。
+   */
+  SkipTerminationProtection?: boolean
 }
 
 /**

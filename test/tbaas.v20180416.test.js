@@ -48,9 +48,19 @@ it("tbaas.v20180416.QueryChainMakerDemoTransaction", async function () {
     }
 })
 
-it("tbaas.v20180416.ExportCrossRegionLocalConfigFile", async function () {
+it("tbaas.v20180416.QueryChainMakerBlockTransaction", async function () {
     try {
-       const data = await client.ExportCrossRegionLocalConfigFile({})
+       const data = await client.QueryChainMakerBlockTransaction({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tbaas.v20180416.InviteConsortiumMember", async function () {
+    try {
+       const data = await client.InviteConsortiumMember({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -178,9 +188,19 @@ it("tbaas.v20180416.GetInvokeTx", async function () {
     }
 })
 
-it("tbaas.v20180416.QueryChainMakerBlockTransaction", async function () {
+it("tbaas.v20180416.GetConsortiumMemberAuthData", async function () {
     try {
-       const data = await client.QueryChainMakerBlockTransaction({})
+       const data = await client.GetConsortiumMemberAuthData({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tbaas.v20180416.ExportCrossRegionLocalConfigFile", async function () {
+    try {
+       const data = await client.ExportCrossRegionLocalConfigFile({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

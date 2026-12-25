@@ -1298,6 +1298,24 @@ export interface ProbeConfiguration {
 }
 
 /**
+ * DescribeAsyncTask返回参数结构体
+ */
+export interface DescribeAsyncTaskResponse {
+  /**
+   * <p>任务状态。NOT_FOUND 表示未找到匹配任务，PROCESSING 表示处理中，SUCCEEDED 表示成功，FAILED 表示失败。失败时可查看 AsyncTask.Error。</p>
+   */
+  TaskStatus?: string
+  /**
+   * <p>匹配的异步任务信息。TaskStatus 为 NOT_FOUND 时不返回此字段。</p>
+   */
+  AsyncTask?: AsyncTask
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DeleteDeployment请求参数结构体
  */
 export interface DeleteDeploymentRequest {
@@ -1528,21 +1546,21 @@ export interface DescribeRegistryRecordVersionListRequest {
 }
 
 /**
- * WAA初始化脚本配置
+ * 变配异步任务详情
  */
-export interface InitScript {
+export interface AsyncTaskResizeDetails {
   /**
-   * <p>脚本内容类型。可选值为 powershell、python。未配置时默认为 powershell。使用 python 时，镜像需预装 Python 3。</p><p>枚举值：</p><ul><li>powershell： 脚本内容为powershell，不填写即为默认powershell</li><li>python： 脚本内容为python</li></ul>
+   * <p>是否保留进程内存。当前仅支持 false，恢复后需重新启动业务进程。</p>
    */
-  Type?: string
+  PreserveMemory?: boolean
   /**
-   * <p>UTF-8 编码的脚本正文，最大 32 KiB（32,768 字节），不能包含空字符（NUL）。启动实例时显式传入空字符串 &quot;&quot; 可禁用本次脚本。</p>
+   * <p>本次变配前的主容器规格。</p>
    */
-  Content?: string
+  SourceResources?: ResizeResources
   /**
-   * <p>脚本执行的超时时间，单位为秒。取值为 1 至 300 的整数，未配置时默认为 300 秒。</p><p>取值范围：[1, 300]</p><p>单位：秒</p>
+   * <p>本次变配请求指定的主容器目标规格。</p>
    */
-  TimeoutSeconds?: number
+  TargetResources?: ResizeResources
 }
 
 /**
@@ -1829,6 +1847,28 @@ export interface DescribeQuotaOverviewResponse {
 }
 
 /**
+ * ResizeSandboxInstance请求参数结构体
+ */
+export interface ResizeSandboxInstanceRequest {
+  /**
+   * <p>待变配的自定义沙箱实例 ID。</p>
+   */
+  InstanceId: string
+  /**
+   * <p>主容器的目标规格。需同时指定 CPU 和内存。</p>
+   */
+  Resources: ResizeResources
+  /**
+   * <p>是否保留进程内存。当前仅支持传入 false，运行中的实例会重启，进程内存不会保留。</p>
+   */
+  PreserveMemory: boolean
+  /**
+   * <p>用于保证请求幂等性的客户端令牌，区分大小写，最长 64 个字符。重试同一请求时请保持令牌和请求参数不变。</p>
+   */
+  ClientToken?: string
+}
+
+/**
  * UpdateSandboxTool返回参数结构体
  */
 export interface UpdateSandboxToolResponse {
@@ -2028,6 +2068,32 @@ export interface APIKeyInfo {
    * <p>API密钥最后使用时间</p><p>参数格式：遵循RFC3339规范的UTC时间格式，例如2025-09-12T09:05:00Z</p><p>密钥从未使用过时不返回该字段；使用时间异步聚合更新，存在分钟级延迟。</p>
    */
   LastUsedAt?: string
+}
+
+/**
+ * GetSkillPackageDownloadURL返回参数结构体
+ */
+export interface GetSkillPackageDownloadURLResponse {
+  /**
+   * <p>COS GET 预签名 URL；带 response-content-disposition；默认 TTL 5 分钟；bearer 凭证禁止持久化。</p>
+   */
+  DownloadURL?: string
+  /**
+   * <p>URL 过期时间。</p>
+   */
+  ExpireTime?: string
+  /**
+   * <p>服务端记录的 SHA-256；下载后应本地自检。</p>
+   */
+  SHA256?: string
+  /**
+   * <p>解析出的 Version ID（Stable Version）。</p>
+   */
+  ResolvedVersionId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -2904,6 +2970,42 @@ export interface PauseSandboxInstanceRequest {
 }
 
 /**
+ * RejectRegistryRecord请求参数结构体
+ */
+export interface RejectRegistryRecordRequest {
+  /**
+   * <p>父 Registry ID。</p>
+   */
+  RegistryId: string
+  /**
+   * <p>Record ID。</p>
+   */
+  RecordId: string
+  /**
+   * <p>Version ID。</p>
+   */
+  VersionId: string
+  /**
+   * <p>动作留言；非空。</p>
+   */
+  Comment: string
+}
+
+/**
+ * 异步任务错误信息
+ */
+export interface AsyncTaskError {
+  /**
+   * <p>任务失败的错误码。FailedOperation.ResizeRolledBack 表示变配失败，实例已回退至原规格。</p>
+   */
+  Code?: string
+  /**
+   * <p>任务失败的原因，可结合错误码判断是否需要检查实例状态后再重试。</p>
+   */
+  Message?: string
+}
+
+/**
  * COS 存储模板；BucketPathPattern 表达派生规则
  */
 export interface CosSpec {
@@ -3302,25 +3404,21 @@ export interface OSWorldConfiguration {
 }
 
 /**
- * RejectRegistryRecord请求参数结构体
+ * WAA初始化脚本配置
  */
-export interface RejectRegistryRecordRequest {
+export interface InitScript {
   /**
-   * <p>父 Registry ID。</p>
+   * <p>脚本内容类型。可选值为 powershell、python。未配置时默认为 powershell。使用 python 时，镜像需预装 Python 3。</p><p>枚举值：</p><ul><li>powershell： 脚本内容为powershell，不填写即为默认powershell</li><li>python： 脚本内容为python</li></ul>
    */
-  RegistryId: string
+  Type?: string
   /**
-   * <p>Record ID。</p>
+   * <p>UTF-8 编码的脚本正文，最大 32 KiB（32,768 字节），不能包含空字符（NUL）。启动实例时显式传入空字符串 &quot;&quot; 可禁用本次脚本。</p>
    */
-  RecordId: string
+  Content?: string
   /**
-   * <p>Version ID。</p>
+   * <p>脚本执行的超时时间，单位为秒。取值为 1 至 300 的整数，未配置时默认为 300 秒。</p><p>取值范围：[1, 300]</p><p>单位：秒</p>
    */
-  VersionId: string
-  /**
-   * <p>动作留言；非空。</p>
-   */
-  Comment: string
+  TimeoutSeconds?: number
 }
 
 /**
@@ -3408,6 +3506,22 @@ export interface DescribePreCacheImageCleanupPolicyListRequest {
 }
 
 /**
+ * 自定义沙箱实例需要调整的 CPU 和内存规格配置。
+- CPU 配置。例如 2 表示 2 核，2000m 表示 2000 毫核
+- 内存配置。例如 4Gi 或 4096Mi
+ */
+export interface ResizeResources {
+  /**
+   * <p>沙箱实例主容器的 CPU 规格。可按核或毫核指定，例如 2 和 2000m 均表示 2 核。</p>
+   */
+  CPU: string
+  /**
+   * <p>沙箱实例主容器的内存规格。使用 Gi 或 Mi 指定，例如 4Gi 和 4096Mi 均表示 4 GiB。</p>
+   */
+  Memory: string
+}
+
+/**
  * DescribeAPIKeyList请求参数结构体
  */
 export type DescribeAPIKeyListRequest = null
@@ -3423,29 +3537,13 @@ export interface DeleteRegistryRequest {
 }
 
 /**
- * GetSkillPackageDownloadURL返回参数结构体
+ * 异步任务详情
  */
-export interface GetSkillPackageDownloadURLResponse {
+export interface AsyncTaskDetails {
   /**
-   * <p>COS GET 预签名 URL；带 response-content-disposition；默认 TTL 5 分钟；bearer 凭证禁止持久化。</p>
+   * <p>沙箱实例变配任务详情，包含原规格、目标规格及是否保留内存。</p>
    */
-  DownloadURL?: string
-  /**
-   * <p>URL 过期时间。</p>
-   */
-  ExpireTime?: string
-  /**
-   * <p>服务端记录的 SHA-256；下载后应本地自检。</p>
-   */
-  SHA256?: string
-  /**
-   * <p>解析出的 Version ID（Stable Version）。</p>
-   */
-  ResolvedVersionId?: string
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
+  Resize?: AsyncTaskResizeDetails
 }
 
 /**
@@ -4279,6 +4377,40 @@ export interface UpdateVolumeRequest {
    * <p>volume 名称</p><p> 和 VolumeId 二选一</p>
    */
   VolumeName?: string
+}
+
+/**
+ * 异步任务
+ */
+export interface AsyncTask {
+  /**
+   * <p>异步任务 ID。变配任务的 ID 由 ResizeSandboxInstance 接口返回。</p>
+   */
+  TaskId?: string
+  /**
+   * <p>异步任务类型。SANDBOX_INSTANCE_RESIZE 表示沙箱实例变配。</p>
+   */
+  TaskType?: string
+  /**
+   * <p>任务关联的资源 ID。变配任务中为沙箱实例 ID。</p>
+   */
+  ResourceId?: string
+  /**
+   * <p>任务创建时间，采用 RFC 3339 格式，使用 UTC 时间。</p>
+   */
+  CreateTime?: string
+  /**
+   * <p>任务结束时间，采用 RFC 3339 格式，使用 UTC 时间。任务尚未结束时不返回。</p>
+   */
+  FinishTime?: string
+  /**
+   * <p>任务失败时返回的错误码和错误描述。</p>
+   */
+  Error?: AsyncTaskError
+  /**
+   * <p>与任务类型对应的执行详情。沙箱实例变配任务可查看 Resize 字段。</p>
+   */
+  Details?: AsyncTaskDetails
 }
 
 /**
@@ -5173,6 +5305,24 @@ export interface AppendEventRequest {
 }
 
 /**
+ * DescribeAsyncTask请求参数结构体
+ */
+export interface DescribeAsyncTaskRequest {
+  /**
+   * <p>异步任务 ID。查询变配结果时，传入 ResizeSandboxInstance 返回的 ResizeTaskId。未传入时须同时指定 TaskType 和 ResourceId。</p>
+   */
+  TaskId?: string
+  /**
+   * <p>异步任务类型。沙箱实例变配使用 SANDBOX_INSTANCE_RESIZE。按实例查询时须同时指定 ResourceId。</p>
+   */
+  TaskType?: string
+  /**
+   * <p>任务关联的资源 ID。查询沙箱实例变配任务时填写实例 ID，并指定 TaskType。未指定 TaskId 时返回该实例最近一次变配任务。</p>
+   */
+  ResourceId?: string
+}
+
+/**
  * 配额组资源信息
  */
 export interface QuotaGroupOverview {
@@ -5605,6 +5755,20 @@ export interface EnvVar {
    * 环境变量值
    */
   Value?: string
+}
+
+/**
+ * ResizeSandboxInstance返回参数结构体
+ */
+export interface ResizeSandboxInstanceResponse {
+  /**
+   * <p>变配任务 ID。返回该 ID 表示请求已受理。将其作为 TaskId 传给 DescribeAsyncTask 可查询执行结果。</p>
+   */
+  ResizeTaskId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**

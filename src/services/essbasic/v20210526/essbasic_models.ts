@@ -1358,17 +1358,17 @@ export interface ChannelDeleteRoleUsersRequest {
 }
 
 /**
- * ChannelCreateUserRoles返回参数结构体
+ * 签署方PinCode
  */
-export interface ChannelCreateUserRolesResponse {
+export interface ApproverPinCode {
   /**
-   * 绑定失败的用户角色列表
+   * <p>签署方的参与角色 ID，为 32 位字符串</p>
    */
-  FailedCreateRoleData?: Array<FailedCreateRoleData>
+  RecipientId: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <h2>PinCode计算规则</h2>  <p>当使用 PIN 码授权签进行身份验证时，需要按以下规则生成 <code>PinCode</code>。</p>  <h3 id="计算公式">计算公式</h3>  <pre><code class="language-text">PinCode = HMAC_SHA256(SHA256(PIN 码)，合同名称) </code></pre>  <p>示例： PinCode = HMAC_SHA256(SHA256("v0ZIwH8lRDLsWRHJWJT7PR05FoXdl4S2")，"给张三的入职合同")</p>  <table> <thead> <tr> <th>参数</th> <th>说明</th> </tr> </thead>  <tbody> <tr> <td><strong>PIN 码</strong></td> <td>企业员工、他方(合作方)企业、个人授权的 PIN 码</td> </tr>  <tr> <td><strong>合同名称</strong></td> <td>签署流程名称，即FlowName，<font color="#FF0000">需去除合同名称前后空格后再进行计算</font></td> </tr>   </tbody> </table>
    */
-  RequestId?: string
+  PinCode: string
 }
 
 /**
@@ -2376,15 +2376,15 @@ export interface CreateRequestWithEncryptionResponse {
  */
 export interface SignUrl {
   /**
-   * 跳转至电子签名小程序签署的链接地址。 适用于客户端APP及小程序直接唤起电子签名小程序。
+   * <p>跳转至电子签名小程序签署的链接地址。 适用于客户端APP及小程序直接唤起电子签名小程序。</p>
    */
   AppSignUrl?: string
   /**
-   * 签署链接有效时间，格式类似"2022-08-05 15:55:01"
+   * <p>签署链接有效时间，格式类似&quot;2022-08-05 15:55:01&quot;</p>
    */
   EffectiveTime?: string
   /**
-   * 跳转至电子签名小程序签署的链接地址，格式类似于https://essurl.cn/xxx。 打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。
+   * <p>跳转至电子签名小程序签署的链接地址，格式类似于https://res.ess.tencent.cn/cdn/xxxx。 打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。</p>
    */
   HttpSignUrl?: string
 }
@@ -2833,6 +2833,20 @@ export interface CreateChannelFlowEvidenceReportRequest {
 }
 
 /**
+ * ModifyFlowApproverPinCodes返回参数结构体
+ */
+export interface ModifyFlowApproverPinCodesResponse {
+  /**
+   * <p>逐合同更新结果（顺序与请求一致）；同一合同下各签署方独立成败，允许部分成功</p>
+   */
+  FlowResults?: Array<FlowPinUpdateResult>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 用户计费使用情况详情
  */
 export interface ChannelBillUsageDetail {
@@ -3142,6 +3156,24 @@ export interface ChannelVerifyPdfResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 签署方PinCode更新结果
+ */
+export interface ApproverPinUpdateResult {
+  /**
+   * <p>签署方的参与角色 ID，为 32 位字符串</p>
+   */
+  RecipientId?: string
+  /**
+   * <p>是否成功</p>
+   */
+  Success?: boolean
+  /**
+   * <p>失败原因，仅在更新失败时返回</p>
+   */
+  FailReason?: string
 }
 
 /**
@@ -4773,6 +4805,25 @@ export interface ChannelDeleteRoleUsersResponse {
 }
 
 /**
+ * 合同签署方PInCode更新结果
+同一合同下各签署方独立成败，允许部分成功
+ */
+export interface FlowPinUpdateResult {
+  /**
+   * <p>合同ID</p>
+   */
+  FlowId?: string
+  /**
+   * <p>此合同下签署人PinCode更新汇总结果状态</p><p>枚举值：</p><ul><li>0： 全部成功</li><li>1： 部分成功 </li><li>2： 全部失败</li></ul>
+   */
+  ResultStatus?: number
+  /**
+   * <p>此合同下所有签署人PinCode更新的具体结果</p>
+   */
+  ApproverResults?: Array<ApproverPinUpdateResult>
+}
+
+/**
  * SyncProxyOrganizationOperators请求参数结构体
  */
 export interface SyncProxyOrganizationOperatorsRequest {
@@ -6387,19 +6438,17 @@ export interface CreateModifyAdminAuthorizationUrlRequest {
 }
 
 /**
- * 此结构体 (UploadFile) 用于描述多文件上传的文件信息。
+ * CreateModifyAdminAuthorizationUrl返回参数结构体
  */
-export interface UploadFile {
+export interface CreateModifyAdminAuthorizationUrlResponse {
   /**
-   * Base64编码后的文件内容
+   * 变更企业超管授权书链接。没有有效期限制。注意：此链接仅能由当时认证企业的认证人使用。
    */
-  FileBody: string
+  Url?: string
   /**
-   * 文件的名字。
-文件名的最大长度应不超过200个字符，并且文件名的后缀必须反映其文件类型。
-例如，PDF文件应以“.pdf”结尾，如“XXX.pdf”，而Word文件应以“.doc”或“.docx”结尾，如“XXX.doc”或“XXX.docx”。
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  FileName?: string
+  RequestId?: string
 }
 
 /**
@@ -7667,6 +7716,22 @@ export interface ChannelDeleteSealPoliciesResponse {
 }
 
 /**
+ * 此结构体 (UploadFile) 用于描述多文件上传的文件信息。
+ */
+export interface UploadFile {
+  /**
+   * Base64编码后的文件内容
+   */
+  FileBody: string
+  /**
+   * 文件的名字。
+文件名的最大长度应不超过200个字符，并且文件名的后缀必须反映其文件类型。
+例如，PDF文件应以“.pdf”结尾，如“XXX.pdf”，而Word文件应以“.doc”或“.docx”结尾，如“XXX.doc”或“XXX.docx”。
+   */
+  FileName?: string
+}
+
+/**
  * ChannelCreateWebThemeConfig返回参数结构体
  */
 export interface ChannelCreateWebThemeConfigResponse {
@@ -8749,13 +8814,13 @@ export interface ChannelDescribeEmployeesResponse {
 }
 
 /**
- * CreateModifyAdminAuthorizationUrl返回参数结构体
+ * ChannelCreateUserRoles返回参数结构体
  */
-export interface CreateModifyAdminAuthorizationUrlResponse {
+export interface ChannelCreateUserRolesResponse {
   /**
-   * 变更企业超管授权书链接。没有有效期限制。注意：此链接仅能由当时认证企业的认证人使用。
+   * 绑定失败的用户角色列表
    */
-  Url?: string
+  FailedCreateRoleData?: Array<FailedCreateRoleData>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -8784,6 +8849,20 @@ export interface ChannelCreateReleaseFlowResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * ModifyFlowApproverPinCodes请求参数结构体
+ */
+export interface ModifyFlowApproverPinCodesRequest {
+  /**
+   * <p>应用相关信息。 此接口Agent.ProxyOrganizationOpenId、Agent. ProxyOperator.OpenId、Agent.AppId 必填。</p>
+   */
+  Agent: Agent
+  /**
+   * <p>待更新的合同及其签署方PIN码，单次最多100个合同（合同组请传子合同id）</p>
+   */
+  FlowPinCodes: Array<FlowApproverPinCodeInfo>
 }
 
 /**
@@ -8965,6 +9044,20 @@ export interface ChannelCreateFlowApproversRequest {
    * 合同流程组的组ID, 在合同流程组场景下，生成合同流程组的签署链接时需要赋值
    */
   FlowGroupId?: string
+}
+
+/**
+ * 合同中多个签署方PinCode信息
+ */
+export interface FlowApproverPinCodeInfo {
+  /**
+   * <p>合同ID</p>
+   */
+  FlowId: string
+  /**
+   * <p>签署方PinCode信息</p>
+   */
+  ApproverPinCodes: Array<ApproverPinCode>
 }
 
 /**

@@ -71,6 +71,7 @@ import {
   DeleteVolumeTemplateRequest,
   DeleteAPIKeyRequest,
   ProbeConfiguration,
+  DescribeAsyncTaskResponse,
   DeleteDeploymentRequest,
   GetSkillPackageUploadURLRequest,
   UpdateSandboxToolRequest,
@@ -82,7 +83,7 @@ import {
   CreatePreCacheImageCleanupPolicyResponse,
   DescribePreCacheImageListRequest,
   DescribeRegistryRecordVersionListRequest,
-  InitScript,
+  AsyncTaskResizeDetails,
   CreateDeploymentRequest,
   Storage,
   UpdateVolumeResponse,
@@ -99,6 +100,7 @@ import {
   CreateSandboxSnapshotResponse,
   DescribeGPUResourceGroupsResponse,
   DescribeQuotaOverviewResponse,
+  ResizeSandboxInstanceRequest,
   UpdateSandboxToolResponse,
   InlineDataInfo,
   DescribeRegistryRecordRequest,
@@ -107,6 +109,7 @@ import {
   SandboxTool,
   DescribeVolumeListResponse,
   APIKeyInfo,
+  GetSkillPackageDownloadURLResponse,
   DescribeSandboxToolListRequest,
   StorageSource,
   DeleteSandboxToolRequest,
@@ -142,6 +145,8 @@ import {
   DescribeVolumeListRequest,
   EventItem,
   PauseSandboxInstanceRequest,
+  RejectRegistryRecordRequest,
+  AsyncTaskError,
   CosSpec,
   DescribeRegistryRecordListResponse,
   CloudAuditLog,
@@ -161,12 +166,13 @@ import {
   DeleteAPIKeyResponse,
   DescribeRegistryListRequest,
   OSWorldConfiguration,
-  RejectRegistryRecordRequest,
+  InitScript,
   CustomConfigurationDetail,
   DescribePreCacheImageCleanupPolicyListRequest,
+  ResizeResources,
   DescribeAPIKeyListRequest,
   DeleteRegistryRequest,
-  GetSkillPackageDownloadURLResponse,
+  AsyncTaskDetails,
   DeleteVolumeTemplateResponse,
   DeleteVolumeRequest,
   PreCacheImage,
@@ -207,6 +213,7 @@ import {
   SandboxInstance,
   Capabilities,
   UpdateVolumeRequest,
+  AsyncTask,
   StorageMount,
   CreateVolumeResponse,
   ComputerConfiguration,
@@ -240,6 +247,7 @@ import {
   ScalingConfiguration,
   CreateSandboxSnapshotRequest,
   AppendEventRequest,
+  DescribeAsyncTaskRequest,
   QuotaGroupOverview,
   DeleteSessionResponse,
   VolumeTemplate,
@@ -261,6 +269,7 @@ import {
   MetadataVar,
   CloudMCPSourceInput,
   EnvVar,
+  ResizeSandboxInstanceResponse,
   EventActionsInfo,
 } from "./ags_models"
 
@@ -322,6 +331,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: UpdateSandboxInstanceResponse) => void
   ): Promise<UpdateSandboxInstanceResponse> {
     return this.request("UpdateSandboxInstance", req, cb)
+  }
+
+  /**
+   * 查询当前地域可售 GPU 规格与当前租户可购买额度。GPUType、CPU、Memory、GPUNum 必须同时提供或同时省略；精确过滤时按四项匹配。不返回底层机型、资源池或计费标签。总显存为单台全部 GPU 的显存之和。
+   */
+  async DescribeGPUResourceSpecs(
+    req: DescribeGPUResourceSpecsRequest,
+    cb?: (error: string, rep: DescribeGPUResourceSpecsResponse) => void
+  ): Promise<DescribeGPUResourceSpecsResponse> {
+    return this.request("DescribeGPUResourceSpecs", req, cb)
   }
 
   /**
@@ -407,13 +426,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查询当前地域可售 GPU 规格与当前租户可购买额度。GPUType、CPU、Memory、GPUNum 必须同时提供或同时省略；精确过滤时按四项匹配。不返回底层机型、资源池或计费标签。总显存为单台全部 GPU 的显存之和。
+   * 通用异步任务查询接口，用于查询指定异步任务的相关信息
    */
-  async DescribeGPUResourceSpecs(
-    req: DescribeGPUResourceSpecsRequest,
-    cb?: (error: string, rep: DescribeGPUResourceSpecsResponse) => void
-  ): Promise<DescribeGPUResourceSpecsResponse> {
-    return this.request("DescribeGPUResourceSpecs", req, cb)
+  async DescribeAsyncTask(
+    req: DescribeAsyncTaskRequest,
+    cb?: (error: string, rep: DescribeAsyncTaskResponse) => void
+  ): Promise<DescribeAsyncTaskResponse> {
+    return this.request("DescribeAsyncTask", req, cb)
   }
 
   /**
@@ -804,13 +823,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 更新 Registry Record。两种互斥模式：①Record 更新模式：不提交任何 Source / CustomDescriptors，可通过 Description、LabelMutations 修改元数据与 Label（至少提交一项）；②Version 创建模式：提交且仅提交一种与现有 DescriptorType 匹配的内容输入，可选 VersionName / ChangeLog / SupportedHarnessVersions / Metadata，禁止 Description / LabelMutations，服务端创建下一个 Revision。PLUGIN 使用 FileSource.Type=FILE 上传原始文件；FileSource.Type=VERSION 可为 Skill 或 Plugin 复用同一 Record 下未删除且 READY 的文件版本，填写 SourceVersionId，不复制来源版本的 Metadata 或 SupportedHarnessVersions。Metadata 以 Name/Value 字符串数组传输，所有层级 key 必须小写；两项版本属性省略时分别为空对象和空列表，不继承上一版本。取代原 ChangeRegistryRecordStableVersion / RollbackRegistryRecordVersion / Create*RegistryRecordVersion。
+   * 沙箱实例资源升降配
    */
-  async UpdateRegistryRecord(
-    req: UpdateRegistryRecordRequest,
-    cb?: (error: string, rep: UpdateRegistryRecordResponse) => void
-  ): Promise<UpdateRegistryRecordResponse> {
-    return this.request("UpdateRegistryRecord", req, cb)
+  async ResizeSandboxInstance(
+    req: ResizeSandboxInstanceRequest,
+    cb?: (error: string, rep: ResizeSandboxInstanceResponse) => void
+  ): Promise<ResizeSandboxInstanceResponse> {
+    return this.request("ResizeSandboxInstance", req, cb)
   }
 
   /**
@@ -853,6 +872,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CreateSessionResponse) => void
   ): Promise<CreateSessionResponse> {
     return this.request("CreateSession", req, cb)
+  }
+
+  /**
+   * 更新 Registry Record。两种互斥模式：①Record 更新模式：不提交任何 Source / CustomDescriptors，可通过 Description、LabelMutations 修改元数据与 Label（至少提交一项）；②Version 创建模式：提交且仅提交一种与现有 DescriptorType 匹配的内容输入，可选 VersionName / ChangeLog / SupportedHarnessVersions / Metadata，禁止 Description / LabelMutations，服务端创建下一个 Revision。PLUGIN 使用 FileSource.Type=FILE 上传原始文件；FileSource.Type=VERSION 可为 Skill 或 Plugin 复用同一 Record 下未删除且 READY 的文件版本，填写 SourceVersionId，不复制来源版本的 Metadata 或 SupportedHarnessVersions。Metadata 以 Name/Value 字符串数组传输，所有层级 key 必须小写；两项版本属性省略时分别为空对象和空列表，不继承上一版本。取代原 ChangeRegistryRecordStableVersion / RollbackRegistryRecordVersion / Create*RegistryRecordVersion。
+   */
+  async UpdateRegistryRecord(
+    req: UpdateRegistryRecordRequest,
+    cb?: (error: string, rep: UpdateRegistryRecordResponse) => void
+  ): Promise<UpdateRegistryRecordResponse> {
+    return this.request("UpdateRegistryRecord", req, cb)
   }
 
   /**

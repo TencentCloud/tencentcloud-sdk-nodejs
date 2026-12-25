@@ -3851,6 +3851,18 @@ export interface CloneInstancesRequest {
    * <p>指实例类型</p><p>枚举值：</p><ul><li>local： 通用 I 型</li><li>localv2： 通用 II 型</li></ul><p>不传则默认和原实例类型保持一致</p>
    */
   ProductVersion?: string
+  /**
+   * <p>是否同步自定义账号和权限</p><p>默认值：false</p>
+   */
+  CloneCustomAccounts?: boolean
+  /**
+   * <p>密码模式：inherit（继承源密码）或 reset（统一重置）</p><p>枚举值：</p><ul><li>inherit： 继承源密码</li><li>reset： 统一重置</li></ul>
+   */
+  CustomAccountPasswordMode?: string
+  /**
+   * <p>逐账号密码配置</p>
+   */
+  CustomAccountPasswordConfigs?: Array<CloneCustomAccountPasswordConfig>
 }
 
 /**
@@ -4719,6 +4731,20 @@ export interface InstanceNode {
    * 节点详细信息。
    */
   InstanceClusterNode?: Array<InstanceClusterNode>
+}
+
+/**
+ * 克隆实例接口选择克隆账号配置
+ */
+export interface CloneCustomAccountPasswordConfig {
+  /**
+   * <p>自定义账号名称</p>
+   */
+  AccountName: string
+  /**
+   * <p>自定义账号密码</p>
+   */
+  AccountPassword?: string
 }
 
 /**

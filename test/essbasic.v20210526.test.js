@@ -1008,4 +1008,14 @@ it("essbasic.v20210526.ChannelCreateUserAutoSignEnableUrl", async function () {
     }
 })
 
+it("essbasic.v20210526.ModifyFlowApproverPinCodes", async function () {
+    try {
+       const data = await client.ModifyFlowApproverPinCodes({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 })

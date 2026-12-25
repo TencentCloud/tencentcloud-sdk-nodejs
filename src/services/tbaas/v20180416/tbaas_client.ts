@@ -24,6 +24,7 @@ import {
   GetBlockTransactionListForUserResponse,
   ApplyChainMakerBatchUserCertResponse,
   ApplyUserCertRequest,
+  SrvInvokeRequest,
   GetTransactionDetailForUserResponse,
   InvokeChainMakerDemoContractRequest,
   ApplyUserCertResponse,
@@ -31,6 +32,8 @@ import {
   InvokeFabricChaincodeResponse,
   SignCertCsr,
   DownloadUserCertResponse,
+  InviteConsortiumMemberResponse,
+  AuthData,
   InvokeResponse,
   QueryFabricChaincodeResponse,
   GetTransactionDetailForUserRequest,
@@ -50,13 +53,14 @@ import {
   ExportCrossRegionLocalConfigFileResponse,
   PeerSet,
   ChainMakerTransactionResult,
+  GetConsortiumMemberAuthDataRequest,
   GetLatestTransactionListRequest,
   DescribeFabricBlockResponse,
   QueryChainMakerDemoContractRequest,
   QueryChainMakerDemoTransactionResponse,
   ApplyChainMakerBatchUserCertRequest,
   QueryChainMakerDemoTransactionRequest,
-  SrvInvokeRequest,
+  InvokeRequest,
   InviteConsortiumMemberJoinFabricChannelRequest,
   InviteExternalMemberJoinFabricChannelResponse,
   DescribeFabricTransactionRequest,
@@ -68,10 +72,11 @@ import {
   QueryFabricChaincodeRequest,
   AllocateGrouptoMemberResponse,
   InvokeFabricChaincodeRequest,
-  InvokeRequest,
+  GetConsortiumMemberAuthDataResponse,
   GetInvokeTxResponse,
   QueryChainMakerContractResponse,
   InviteConsortiumMemberJoinFabricChannelResponse,
+  InviteConsortiumMemberRequest,
   InvokeChainMakerContractRequest,
   QueryChainMakerContractRequest,
   QueryChainMakerTransactionRequest,
@@ -124,13 +129,23 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 导出跨域互联本地配置文件
+   * 查询长安链指定高度区块的交易
    */
-  async ExportCrossRegionLocalConfigFile(
-    req: ExportCrossRegionLocalConfigFileRequest,
-    cb?: (error: string, rep: ExportCrossRegionLocalConfigFileResponse) => void
-  ): Promise<ExportCrossRegionLocalConfigFileResponse> {
-    return this.request("ExportCrossRegionLocalConfigFile", req, cb)
+  async QueryChainMakerBlockTransaction(
+    req: QueryChainMakerBlockTransactionRequest,
+    cb?: (error: string, rep: QueryChainMakerBlockTransactionResponse) => void
+  ): Promise<QueryChainMakerBlockTransactionResponse> {
+    return this.request("QueryChainMakerBlockTransaction", req, cb)
+  }
+
+  /**
+   * 邀请成员加入联盟
+   */
+  async InviteConsortiumMember(
+    req: InviteConsortiumMemberRequest,
+    cb?: (error: string, rep: InviteConsortiumMemberResponse) => void
+  ): Promise<InviteConsortiumMemberResponse> {
+    return this.request("InviteConsortiumMember", req, cb)
   }
 
   /**
@@ -254,13 +269,23 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查询长安链指定高度区块的交易
+   * 获取成员认证信息
    */
-  async QueryChainMakerBlockTransaction(
-    req: QueryChainMakerBlockTransactionRequest,
-    cb?: (error: string, rep: QueryChainMakerBlockTransactionResponse) => void
-  ): Promise<QueryChainMakerBlockTransactionResponse> {
-    return this.request("QueryChainMakerBlockTransaction", req, cb)
+  async GetConsortiumMemberAuthData(
+    req: GetConsortiumMemberAuthDataRequest,
+    cb?: (error: string, rep: GetConsortiumMemberAuthDataResponse) => void
+  ): Promise<GetConsortiumMemberAuthDataResponse> {
+    return this.request("GetConsortiumMemberAuthData", req, cb)
+  }
+
+  /**
+   * 导出跨域互联本地配置文件
+   */
+  async ExportCrossRegionLocalConfigFile(
+    req: ExportCrossRegionLocalConfigFileRequest,
+    cb?: (error: string, rep: ExportCrossRegionLocalConfigFileResponse) => void
+  ): Promise<ExportCrossRegionLocalConfigFileResponse> {
+    return this.request("ExportCrossRegionLocalConfigFile", req, cb)
   }
 
   /**

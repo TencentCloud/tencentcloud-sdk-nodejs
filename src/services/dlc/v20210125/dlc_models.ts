@@ -21197,6 +21197,30 @@ export interface CreateApiKeyResponse {
    */
   SubAccountUin?: string
   /**
+   * <p>负载类型编号</p>
+   */
+  WorkloadId?: string
+  /**
+   * <p>apikey 过期时间</p>
+   */
+  ExpiresAt?: number
+  /**
+   * <p>通道类型</p>
+   */
+  TunnelUrl?: string
+  /**
+   * <p>Lab 上 SSH 服务的主机公钥</p>
+   */
+  HostKey?: string
+  /**
+   * <p>用户名称</p>
+   */
+  User?: string
+  /**
+   * <p>访问地址</p>
+   */
+  DashboardUrl?: string
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -32821,4 +32845,12 @@ export interface CreateApiKeyRequest {
    * <p>绑定的推理服务ID（可选，为空表示创建后不绑定任何服务）</p>
    */
   ServiceId?: string
+  /**
+   * <p>负载类型编号</p>
+   */
+  WorkloadId?: string
+  /**
+   * <p>lab 公钥</p>
+   */
+  PublicKey?: string
 }

@@ -27,7 +27,9 @@ import {
   CloudFunctionProjectRequestCountItem,
   DescribeProjectDatabasesRequest,
   BindDatabaseResponse,
+  ProjectDatabase,
   CustomDomainInput,
+  DescribePlatformMiddlewareResponse,
   DescribeZoneL7AnalysisDataResponse,
   BindKVNamespaceToProjectRequest,
   DescribeTimingFunctionAnalysisDataResponse,
@@ -53,6 +55,8 @@ import {
   DeleteKVNamespaceResponse,
   DescribeEnvironmentsRequest,
   AgentOverviewItem,
+  DeletePlatformMiddlewareRequest,
+  DeletePlatformMiddlewareResponse,
   DescribeKVKeysRequest,
   DescribeCosTempTokenRequest,
   CreateProjectRequest,
@@ -68,6 +72,7 @@ import {
   L7AnalysisDataItem,
   AgentMetricPoint,
   DeleteEventSubscriptionsResponse,
+  ModifyPlatformMiddlewareRequest,
   CreateKVNamespaceResponse,
   DescribeDatabaseQuotaRequest,
   CloudFunctionStatusCodePoint,
@@ -88,6 +93,7 @@ import {
   BlobTimeSeriesItem,
   CloudFunctionMetricsScope,
   FileVerification,
+  DescribePlatformMiddlewareTokenRequest,
   CreateProjectResponse,
   TimingDetail,
   CreateKVNamespaceRequest,
@@ -96,13 +102,15 @@ import {
   DatabaseTable,
   CloudFunctionMemDurationPoint,
   ModifyEventSubscriptionsResponse,
+  DescribePlatformMiddlewareRequest,
   RevertDeploymentResponse,
   CreateEnvironmentRequest,
   CreateTenantTokenResponse,
   DescribeDatabaseDetailRequest,
   DescribeCloudFunctionMetricsResponse,
-  ProjectDatabase,
+  DescribePlatformMiddlewareTokenResponse,
   CloudFunctionRequestCountPoint,
+  ModifyPlatformMiddlewareResponse,
   DescribeDeploymentsRequest,
   Environment,
   AgentZoneProjectMetric,
@@ -128,7 +136,7 @@ import {
   DeleteEnvironmentRequest,
   EnvironmentEnvVar,
   UnbindKVNamespaceFromProjectResponse,
-  CreateZoneCustomDomainResponse,
+  DescribeCloudFunctionProjectRequestCountResponse,
   ModifyZoneCustomDomainEnvRequest,
   DescribeTimingL7StatusCategoryDataResponse,
   ZoneDomain,
@@ -174,6 +182,7 @@ import {
   DescribeKVKeysResponse,
   DatabaseFilter,
   DescribeBlobStatsRequest,
+  MiddlewareScript,
   CloudFunctionProjectRequestCountData,
   RevealDatabaseCredentialResponse,
   DescribeTimingFunctionRequestCountDataRequest,
@@ -187,7 +196,7 @@ import {
   DescribeTimingL7StatusCategoryDataRequest,
   ModifyEnvironmentResponse,
   UnbindDatabaseResponse,
-  DescribeCloudFunctionProjectRequestCountResponse,
+  CreateZoneCustomDomainResponse,
   EnvVar,
   DeploymentFilter,
   CreateEventSubscriptionsRequest,
@@ -291,6 +300,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeKVKeysResponse) => void
   ): Promise<DescribeKVKeysResponse> {
     return this.request("DescribeKVKeys", req, cb)
+  }
+
+  /**
+   * 查询平台中间件上传Token。
+   */
+  async DescribePlatformMiddlewareToken(
+    req: DescribePlatformMiddlewareTokenRequest,
+    cb?: (error: string, rep: DescribePlatformMiddlewareTokenResponse) => void
+  ): Promise<DescribePlatformMiddlewareTokenResponse> {
+    return this.request("DescribePlatformMiddlewareToken", req, cb)
   }
 
   /**
@@ -564,6 +583,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 查询平台请求中间件。
+   */
+  async DescribePlatformMiddleware(
+    req: DescribePlatformMiddlewareRequest,
+    cb?: (error: string, rep: DescribePlatformMiddlewareResponse) => void
+  ): Promise<DescribePlatformMiddlewareResponse> {
+    return this.request("DescribePlatformMiddleware", req, cb)
+  }
+
+  /**
    * 查询项目下的环境，含内置 Production、Preview 和自定义环境。
    */
   async DescribeEnvironments(
@@ -581,6 +610,23 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: BindDatabaseResponse) => void
   ): Promise<BindDatabaseResponse> {
     return this.request("BindDatabase", req, cb)
+  }
+
+  /**
+     * 修改平台请求中间件。
+此接口无法直接上传文件或上传代码内容，正确步骤如下：
+
+1. 先使用DescribePlatformMiddlewareToken查询腾讯云COS临时秘钥
+2. 使用第一步的临时秘钥将中间件内容传至平台COS桶。
+3. 调用此接口传入DescribePlatformMiddlewareToken返回的SourceKey和FileName。
+
+否则此接口会报错。
+     */
+  async ModifyPlatformMiddleware(
+    req: ModifyPlatformMiddlewareRequest,
+    cb?: (error: string, rep: ModifyPlatformMiddlewareResponse) => void
+  ): Promise<ModifyPlatformMiddlewareResponse> {
+    return this.request("ModifyPlatformMiddleware", req, cb)
   }
 
   /**
@@ -651,6 +697,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: UnbindKVNamespaceFromProjectResponse) => void
   ): Promise<UnbindKVNamespaceFromProjectResponse> {
     return this.request("UnbindKVNamespaceFromProject", req, cb)
+  }
+
+  /**
+   * 删除平台请求中间件
+   */
+  async DeletePlatformMiddleware(
+    req: DeletePlatformMiddlewareRequest,
+    cb?: (error: string, rep: DeletePlatformMiddlewareResponse) => void
+  ): Promise<DeletePlatformMiddlewareResponse> {
+    return this.request("DeletePlatformMiddleware", req, cb)
   }
 
   /**

@@ -4578,31 +4578,31 @@ export interface ModifyDBInstanceNameResponse {
  */
 export interface AddressInfo {
   /**
-   * 地址的资源id标识。
+   * <p>地址的资源id标识。</p>
    */
   ResourceId?: string
   /**
-   * 地址所在的vpc。
+   * <p>地址所在的vpc。</p>
    */
   UniqVpcId?: string
   /**
-   * 地址所在的子网。
+   * <p>地址所在的子网。</p>
    */
   UniqSubnetId?: string
   /**
-   * 地址的vip。
+   * <p>地址的vip。</p>
    */
   Vip?: string
   /**
-   * 地址的端口。
+   * <p>地址的端口。</p>
    */
   VPort?: number
   /**
-   * 外网地址域名。
+   * <p>外网地址域名。</p>
    */
   WanDomain?: string
   /**
-   * 外网地址端口。
+   * <p>外网地址端口。</p>
    */
   WanPort?: number
 }
@@ -5621,23 +5621,23 @@ export interface DescribeBackupConfigRequest {
  */
 export interface RoVipInfo {
   /**
-   * 只读vip状态
+   * <p>只读vip状态</p>
    */
   RoVipStatus?: number
   /**
-   * 只读vip的子网
+   * <p>只读vip的子网</p>
    */
   RoSubnetId?: number
   /**
-   * 只读vip的私有网络
+   * <p>只读vip的私有网络</p>
    */
   RoVpcId?: number
   /**
-   * 只读vip的端口号
+   * <p>只读vip的端口号</p>
    */
   RoVport?: number
   /**
-   * 只读vip
+   * <p>只读vip</p>
    */
   RoVip?: string
 }
@@ -7887,99 +7887,99 @@ export interface DescribeAuditRulesResponse {
  */
 export interface RoInstanceInfo {
   /**
-   * RO组对应的主实例的ID
+   * <p>RO组对应的主实例的ID</p>
    */
   MasterInstanceId?: string
   /**
-   * RO实例在RO组内的状态，可能的值：online-在线，offline-下线
+   * <p>RO实例在RO组内的状态，可能的值：online-在线，offline-下线</p>
    */
   RoStatus?: string
   /**
-   * RO实例在RO组内上一次下线的时间
+   * <p>RO实例在RO组内上一次下线的时间</p>
    */
   OfflineTime?: string
   /**
-   * RO实例在RO组内的权重
+   * <p>RO实例在RO组内的权重</p>
    */
   Weight?: number
   /**
-   * RO实例所在区域名称，如ap-shanghai
+   * <p>RO实例所在区域名称，如ap-shanghai</p>
    */
   Region?: string
   /**
-   * RO可用区的正式名称，如 ap-shanghai-2
+   * <p>RO可用区的正式名称，如 ap-shanghai-2</p>
    */
   Zone?: string
   /**
-   * RO实例ID，格式如：cdbro-c1nl9rpv
+   * <p>RO实例ID，格式如：cdbro-c1nl9rpv</p>
    */
   InstanceId?: string
   /**
-   * RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中
+   * <p>RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中</p>
    */
   Status?: number
   /**
-   * 实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例
+   * <p>实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例</p>
    */
   InstanceType?: number
   /**
-   * RO实例名称
+   * <p>RO实例名称</p>
    */
   InstanceName?: string
   /**
-   * 按量计费状态，可能的取值：1-正常，2-欠费
+   * <p>按量计费状态，可能的取值：1-正常，2-欠费</p>
    */
   HourFeeStatus?: number
   /**
-   * RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中
+   * <p>RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中</p>
    */
   TaskStatus?: number
   /**
-   * RO实例内存大小，单位：MB
+   * <p>RO实例内存大小，单位：MB</p>
    */
   Memory?: number
   /**
-   * RO实例硬盘大小，单位：GB
+   * <p>RO实例硬盘大小，单位：GB</p>
    */
   Volume?: number
   /**
-   * 每次查询数量
+   * <p>每次查询数量</p>
    */
   Qps?: number
   /**
-   * RO实例的内网IP地址
+   * <p>RO实例的内网IP地址</p>
    */
   Vip?: string
   /**
-   * RO实例访问端口
+   * <p>RO实例访问端口</p>
    */
   Vport?: number
   /**
-   * RO实例所在私有网络ID
+   * <p>RO实例所在私有网络ID</p>
    */
   VpcId?: number
   /**
-   * RO实例所在私有网络子网ID
+   * <p>RO实例所在私有网络子网ID</p>
    */
   SubnetId?: number
   /**
-   * RO实例规格描述，目前可取值 CUSTOM
+   * <p>RO实例规格描述，目前可取值 CUSTOM</p>
    */
   DeviceType?: string
   /**
-   * RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0
+   * <p>RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0</p>
    */
   EngineVersion?: string
   /**
-   * RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00
+   * <p>RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00</p>
    */
   DeadlineTime?: string
   /**
-   * RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结
+   * <p>RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结</p>
    */
   PayType?: number
   /**
-   * RO延迟复制状态。
+   * <p>RO延迟复制状态。</p>
    */
   ReplicationStatus?: string
 }

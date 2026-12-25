@@ -68,6 +68,16 @@ it("ags.v20250920.UpdateSandboxInstance", async function () {
     }
 })
 
+it("ags.v20250920.DescribeGPUResourceSpecs", async function () {
+    try {
+       const data = await client.DescribeGPUResourceSpecs({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("ags.v20250920.ModifyDeployment", async function () {
     try {
        const data = await client.ModifyDeployment({})
@@ -148,9 +158,9 @@ it("ags.v20250920.CreateAPIKey", async function () {
     }
 })
 
-it("ags.v20250920.DescribeGPUResourceSpecs", async function () {
+it("ags.v20250920.DescribeAsyncTask", async function () {
     try {
-       const data = await client.DescribeGPUResourceSpecs({})
+       const data = await client.DescribeAsyncTask({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -538,9 +548,9 @@ it("ags.v20250920.DescribeEvents", async function () {
     }
 })
 
-it("ags.v20250920.UpdateRegistryRecord", async function () {
+it("ags.v20250920.ResizeSandboxInstance", async function () {
     try {
-       const data = await client.UpdateRegistryRecord({})
+       const data = await client.ResizeSandboxInstance({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -581,6 +591,16 @@ it("ags.v20250920.DeleteGPUResourceGroup", async function () {
 it("ags.v20250920.CreateSession", async function () {
     try {
        const data = await client.CreateSession({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("ags.v20250920.UpdateRegistryRecord", async function () {
+    try {
+       const data = await client.UpdateRegistryRecord({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

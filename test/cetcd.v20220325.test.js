@@ -18,19 +18,9 @@ const client = new tencentcloud.cetcd.v20220325.Client({
 })
 describe("cetcd.v20220325.test.js", function () {
 
-it("cetcd.v20220325.ModifyEtcdConfiguration", async function () {
+it("cetcd.v20220325.ResizeEtcdInstance", async function () {
     try {
-       const data = await client.ModifyEtcdConfiguration({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("cetcd.v20220325.DescribeEtcdSnapshotPolicies", async function () {
-    try {
-       const data = await client.DescribeEtcdSnapshotPolicies({})
+       const data = await client.ResizeEtcdInstance({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -48,9 +38,129 @@ it("cetcd.v20220325.UpgradeEtcdInstance", async function () {
     }
 })
 
-it("cetcd.v20220325.ResizeEtcdInstance", async function () {
+it("cetcd.v20220325.ModifyEtcdAttribute", async function () {
     try {
-       const data = await client.ResizeEtcdInstance({})
+       const data = await client.ModifyEtcdAttribute({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cetcd.v20220325.DescribeEtcdCreatingProgress", async function () {
+    try {
+       const data = await client.DescribeEtcdCreatingProgress({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cetcd.v20220325.CreateEtcdSnapshotPolicy", async function () {
+    try {
+       const data = await client.CreateEtcdSnapshotPolicy({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cetcd.v20220325.DescribeEtcdTasks", async function () {
+    try {
+       const data = await client.DescribeEtcdTasks({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cetcd.v20220325.EnableEtcdInstanceDeletionProtection", async function () {
+    try {
+       const data = await client.EnableEtcdInstanceDeletionProtection({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cetcd.v20220325.DescribeEtcdRegions", async function () {
+    try {
+       const data = await client.DescribeEtcdRegions({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cetcd.v20220325.DescribeEtcdSnapshotPolicies", async function () {
+    try {
+       const data = await client.DescribeEtcdSnapshotPolicies({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cetcd.v20220325.DescribeEtcdInstances", async function () {
+    try {
+       const data = await client.DescribeEtcdInstances({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cetcd.v20220325.ModifyEtcdSnapshotPolicy", async function () {
+    try {
+       const data = await client.ModifyEtcdSnapshotPolicy({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cetcd.v20220325.ModifyEtcdConfiguration", async function () {
+    try {
+       const data = await client.ModifyEtcdConfiguration({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cetcd.v20220325.DisableEtcdInstanceDeletionProtection", async function () {
+    try {
+       const data = await client.DisableEtcdInstanceDeletionProtection({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cetcd.v20220325.DescribeRPCMethodList", async function () {
+    try {
+       const data = await client.DescribeRPCMethodList({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cetcd.v20220325.DeleteEtcdSnapshot", async function () {
+    try {
+       const data = await client.DeleteEtcdSnapshot({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -98,39 +208,9 @@ it("cetcd.v20220325.DeleteEtcdInstance", async function () {
     }
 })
 
-it("cetcd.v20220325.ModifyEtcdSnapshotPolicy", async function () {
+it("cetcd.v20220325.DeleteEtcdSnapshotPolicy", async function () {
     try {
-       const data = await client.ModifyEtcdSnapshotPolicy({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("cetcd.v20220325.EnableEtcdInstanceDeletionProtection", async function () {
-    try {
-       const data = await client.EnableEtcdInstanceDeletionProtection({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("cetcd.v20220325.DescribeEtcdInstances", async function () {
-    try {
-       const data = await client.DescribeEtcdInstances({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("cetcd.v20220325.ModifyEtcdAttribute", async function () {
-    try {
-       const data = await client.ModifyEtcdAttribute({})
+       const data = await client.DeleteEtcdSnapshotPolicy({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -141,56 +221,6 @@ it("cetcd.v20220325.ModifyEtcdAttribute", async function () {
 it("cetcd.v20220325.DescribeEtcdAvailableVersions", async function () {
     try {
        const data = await client.DescribeEtcdAvailableVersions({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("cetcd.v20220325.DescribeEtcdCreatingProgress", async function () {
-    try {
-       const data = await client.DescribeEtcdCreatingProgress({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("cetcd.v20220325.CreateEtcdSnapshotPolicy", async function () {
-    try {
-       const data = await client.CreateEtcdSnapshotPolicy({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("cetcd.v20220325.DisableEtcdInstanceDeletionProtection", async function () {
-    try {
-       const data = await client.DisableEtcdInstanceDeletionProtection({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("cetcd.v20220325.DescribeRPCMethodList", async function () {
-    try {
-       const data = await client.DescribeRPCMethodList({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("cetcd.v20220325.DescribeEtcdTasks", async function () {
-    try {
-       const data = await client.DescribeEtcdTasks({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -211,16 +241,6 @@ it("cetcd.v20220325.CreateEtcdInstance", async function () {
 it("cetcd.v20220325.DescribeEtcdQuota", async function () {
     try {
        const data = await client.DescribeEtcdQuota({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("cetcd.v20220325.DescribeEtcdRegions", async function () {
-    try {
-       const data = await client.DescribeEtcdRegions({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

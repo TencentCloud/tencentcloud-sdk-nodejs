@@ -1763,6 +1763,28 @@ export interface CreateAuthDomainRequest {
 }
 
 /**
+ * DescribeBillingInfo请求参数结构体
+ */
+export interface DescribeBillingInfoRequest {
+  /**
+   * <p>环境ID</p>
+   */
+  EnvId?: string
+  /**
+   * <p>环境列表，当环境列表不为空时，查询的环境以该参数为准</p>
+   */
+  EnvIds?: Array<string>
+  /**
+   * <p>每页条数（用于拉取列表时分页）</p>
+   */
+  Limit?: number
+  /**
+   * <p>偏移</p>
+   */
+  Offset?: number
+}
+
+/**
  * CreateHostingDomain返回参数结构体
  */
 export interface CreateHostingDomainResponse {
@@ -1849,9 +1871,17 @@ export interface CreateFunctionRequest {
    */
   Environment?: FunctionEnvironment
   /**
+   * <p>单实例多并发配置。只支持Web函数。</p>
+   */
+  InstanceConcurrencyConfig?: InstanceConcurrencyConfig
+  /**
    * <p>函数初始化超时时间，默认 65s，镜像部署函数默认 90s。</p>
    */
   InitTimeout?: number
+  /**
+   * <p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>
+   */
+  ProtocolParams?: ProtocolParams
   /**
    * <p>代码来源，支持ZipFile, Cos, Demo 其中之一</p>
    */
@@ -1865,9 +1895,17 @@ export interface CreateFunctionRequest {
    */
   Layers?: Array<FunctionLayer>
   /**
+   * <p>死信队列参数</p>
+   */
+  DeadLetterConfig?: DeadLetterConfig
+  /**
    * <p>公网访问配置</p>
    */
   PublicNetConfig?: FunctionPublicNetConfig
+  /**
+   * <p>文件系统配置参数，用于云函数挂载文件系统</p>
+   */
+  CfsConfig?: CfsConfig
   /**
    * <p>是否开启异步属性，TRUE 为开启，FALSE为关闭</p>
    */
@@ -1888,6 +1926,10 @@ export interface CreateFunctionRequest {
    * <p>是否开启Dns缓存能力。只支持EVENT函数。默认为FALSE，TRUE 为开启，FALSE为关闭</p>
    */
   DnsCache?: string
+  /**
+   * <p>内网访问配置</p>
+   */
+  IntranetConfig?: IntranetConfigIn
   /**
    * <p>EipConfig固定ip配置</p>
    */
@@ -2502,13 +2544,33 @@ export interface GetFunctionResponse {
    */
   L5Enable?: string
   /**
+   * <p>关联的 Layer（注意：文档字段名为 Layers）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Layers?: Array<LayerVersionInfo>
+  /**
+   * <p>死信队列</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DeadLetterConfig?: DeadLetterConfig
+  /**
    * <p>函数创建时间</p>
    */
   AddTime?: string
   /**
+   * <p>公网访问配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PublicNetConfig?: PublicNetConfig
+  /**
    * <p>对应scf.GetFunction接口的OnsEnable，是否启用 Ons (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>
    */
   OnsEnable?: string
+  /**
+   * <p>对应scf.GetFunction接口的CfsConfig，文件系统配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CfsConfig?: CfsConfig
   /**
    * <p>计费状态 (&quot;Available&quot; 等)</p>
    */
@@ -2534,6 +2596,29 @@ export interface GetFunctionResponse {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ImageConfig?: AgentRuntimeCodeImageConfig
+  /**
+   * <p>HTTP 协议类型（如 &quot;WebSockets&quot;）</p>
+   */
+  ProtocolType?: string
+  /**
+   * <p>协议参数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ProtocolParams?: ProtocolParams
+  /**
+   * <p>单实例并发</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  InstanceConcurrencyConfig?: InstanceConcurrencyConfig
+  /**
+   * <p>是否开启 DNS 缓存 (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>
+   */
+  DnsCache?: string
+  /**
+   * <p>内网访问配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  IntranetConfig?: IntranetConfigOut
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -2776,6 +2861,20 @@ export interface VerificationConfig {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   CloudFunction?: SMSCloudFunctionConfig
+}
+
+/**
+ * 索引的key值
+ */
+export interface Indexkey {
+  /**
+   * 键名
+   */
+  Name?: string
+  /**
+   * 方向：specify 1 for ascending or -1 for descending
+   */
+  Direction?: string
 }
 
 /**
@@ -3024,6 +3123,27 @@ export interface DescribeHTTPServiceCachePurgeTaskRequest {
 }
 
 /**
+ * 同[DeadLetterConfig](https://document.capi.woa.com/document/product/583/17244#DeadLetterConfig)
+ */
+export interface DeadLetterConfig {
+  /**
+   * <p>类型（如 cos、cmq）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Type?: string
+  /**
+   * <p>资源名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Name?: string
+  /**
+   * <p>过滤类型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FilterType?: string
+}
+
+/**
  * CreateCustomLoginKey返回参数结构体
  */
 export interface CreateCustomLoginKeyResponse {
@@ -3151,21 +3271,27 @@ export interface VPCInfo {
 }
 
 /**
- * DownloadFunction请求参数结构体
+ * 云函数内网访问配置
  */
-export interface DownloadFunctionRequest {
+export interface IntranetConfigIn {
   /**
-   * <p>函数的名称</p>
+   * <p>ENABLE 开启固定内网 IP，DISABLE 关闭</p>
    */
-  FunctionName: string
+  IpFixed?: string
+}
+
+/**
+ * DescribeHostingDomainTask返回参数结构体
+ */
+export interface DescribeHostingDomainTaskResponse {
   /**
-   * <p>环境ID</p>
+   * todo/doing/done/error
    */
-  EnvId: string
+  Status?: string
   /**
-   * <p>函数的版本</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Qualifier?: string
+  RequestId?: string
 }
 
 /**
@@ -4466,25 +4592,14 @@ export interface DescribeCreateMySQLResultRequest {
 }
 
 /**
- * DescribeBillingInfo请求参数结构体
+ * 同[CfsConfig](https://document.capi.woa.com/document/product/583/17244#CfsConfig)
  */
-export interface DescribeBillingInfoRequest {
+export interface CfsConfig {
   /**
-   * <p>环境ID</p>
+   * <p>文件系统配置列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  EnvId?: string
-  /**
-   * <p>环境列表，当环境列表不为空时，查询的环境以该参数为准</p>
-   */
-  EnvIds?: Array<string>
-  /**
-   * <p>每页条数（用于拉取列表时分页）</p>
-   */
-  Limit?: number
-  /**
-   * <p>偏移</p>
-   */
-  Offset?: number
+  CfsInsList?: Array<CfsIns>
 }
 
 /**
@@ -4589,6 +4704,24 @@ export interface ModifyResourcePermissionRequest {
    * 自定义安全规则配置，当Permission为 `CUSTOM`时必传。JSON字符串格式的规则表达式。配置参考：[云函数安全规则](https://docs.cloudbase.net/cloud-function/security-rules)、[云存储安全规则](https://docs.cloudbase.net/storage/security-rules)、[文档型数据库安全规则](https://docs.cloudbase.net/database/security-rules)。
    */
   SecurityRule?: string
+}
+
+/**
+ * 动态并发配置
+
+同[MixNodeConfig](https://document.capi.woa.com/document/product/583/17244#MixNodeConfig)
+ */
+export interface MixNodeConfig {
+  /**
+   * <p>GPU机型名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NodeSpec?: string
+  /**
+   * <p>并发个数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Num?: number
 }
 
 /**
@@ -4787,6 +4920,11 @@ export interface PlatformPkgCreditsUsage {
    */
   ReportValue?: number
 }
+
+/**
+ * 同[EipConfigOut](https://document.capi.woa.com/document/product/583/17244#EipConfigOut)
+ */
+export type EipConfig = null
 
 /**
  * DescribeCreateMySQLResult返回参数结构体
@@ -5372,6 +5510,40 @@ export interface DestroyMySQLResult {
 }
 
 /**
+ * 同[InstanceConcurrencyConfig](https://document.capi.woa.com/document/product/583/17244#InstanceConcurrencyConfig)
+ */
+export interface InstanceConcurrencyConfig {
+  /**
+   * <p>是否开启智能动态并发</p>
+   */
+  DynamicEnabled?: string
+  /**
+   * <p>单实例并发数最大值</p>
+   */
+  MaxConcurrency?: number
+  /**
+   * <p>安全隔离开关</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  InstanceIsolationEnabled?: string
+  /**
+   * <p>基于会话：Session-Based ， 或者基于请求：Request-Based，二选一</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Type?: string
+  /**
+   * <p>动态并发参数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MixNodeConfig?: Array<MixNodeConfig>
+  /**
+   * <p>会话配置参数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SessionConfig?: SessionConfig
+}
+
+/**
  * ModifySafeRule返回参数结构体
  */
 export interface ModifySafeRuleResponse {
@@ -5379,6 +5551,42 @@ export interface ModifySafeRuleResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 同[CfsInsInfo](https://document.capi.woa.com/document/product/583/17244#CfsInsInfo)
+ */
+export interface CfsIns {
+  /**
+   * <p>文件系统ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CfsId?: string
+  /**
+   * <p>mount id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MountInsId?: string
+  /**
+   * <p>本地mount路径</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LocalMountDir?: string
+  /**
+   * <p>远程mount地址</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  RemoteMountDir?: string
+  /**
+   * <p>用户id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UserId?: string
+  /**
+   * <p>用户组id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  UserGroupId?: string
 }
 
 /**
@@ -6418,6 +6626,24 @@ export interface DropIndex {
 }
 
 /**
+ * session 源配置
+ */
+export interface SessionSourceInfo {
+  /**
+   * <p>session 来源</p><p>枚举值：</p><ul><li>HEADER： 请求头</li><li>COOKIE： 请求cookie</li><li>QUERY_STRING： 请求query</li></ul>
+   */
+  SessionSource?: string
+  /**
+   * <p>session 名称，以字母开头，非首字母可包含数字、字母、下划线、中划线，长度5-40个字符</p>
+   */
+  SessionName?: string
+  /**
+   * <p>session 对应的路径信息</p>
+   */
+  SessionPath?: string
+}
+
+/**
  * AllocateEnv返回参数结构体
  */
 export interface AllocateEnvResponse {
@@ -6436,17 +6662,54 @@ export interface AllocateEnvResponse {
 }
 
 /**
- * 索引的key值
+ * 同[LayerVersionInfo](https://document.capi.woa.com/document/product/583/17244#LayerVersionInfo)
  */
-export interface Indexkey {
+export interface LayerVersionInfo {
   /**
-   * 键名
+   * <p>适用的运行时列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  Name?: string
+  CompatibleRuntimes?: Array<string>
   /**
-   * 方向：specify 1 for ascending or -1 for descending
+   * <p>创建时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
    */
-  Direction?: string
+  AddTime?: string
+  /**
+   * <p>版本描述</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Description?: string
+  /**
+   * <p>许可证信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LicenseInfo?: string
+  /**
+   * <p>版本号（整数）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LayerVersion?: number
+  /**
+   * <p>层名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LayerName?: string
+  /**
+   * <p>状态（如 &quot;Active&quot;）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Status?: string
+  /**
+   * <p>Stamp 字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Stamp?: string
+  /**
+   * <p>标签列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Tags?: Array<Tag>
 }
 
 /**
@@ -6988,6 +7251,16 @@ export interface CreateEnvResponse {
 }
 
 /**
+ * 同[WSParams](https://document.capi.woa.com/document/product/583/17244#WSParams)
+ */
+export interface WSParams {
+  /**
+   * <p>空闲超时时间, 单位秒，默认15s。可配置范围1~1800s。</p>
+   */
+  IdleTimeOut?: number
+}
+
+/**
  * 三方认证出参映射。如果您的对接方不标准，则可以使用这个参数。默认情况下，该参数可以为空。比如：microsoft, github,google,apple 接入，这些参数为空，但是国内的腾讯，新浪等则需要配置该参数。原因主要是：腾讯等公司在实现oauth时，未能完全遵循oauth标准。
  */
 export interface ProviderResponseParametersMap {
@@ -7111,6 +7384,10 @@ export interface UpdateFunctionConfigurationRequest {
    */
   PublicNetConfig?: FunctionPublicNetConfig
   /**
+   * <p>单实例多并发配置。只支持Web函数。</p>
+   */
+  InstanceConcurrencyConfig?: InstanceConcurrencyConfig
+  /**
    * <p>函数运行环境，创建时指定，目前不支持修改。</p>
    */
   Runtime?: string
@@ -7143,17 +7420,41 @@ export interface UpdateFunctionConfigurationRequest {
    */
   Layers?: Array<FunctionLayer>
   /**
+   * <p>函数关联的死信队列信息</p>
+   */
+  DeadLetterConfig?: DeadLetterConfig
+  /**
+   * <p>文件系统配置入参，用于云函数绑定CFS文件系统</p>
+   */
+  CfsConfig?: CfsConfig
+  /**
    * <p>函数初始化执行超时时间</p>
    */
   InitTimeout?: number
+  /**
+   * <p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>
+   */
+  ProtocolParams?: ProtocolParams
   /**
    * <p>是否开启Dns缓存能力。只支持EVENT函数。</p><p>默认值：FALSE</p>
    */
   DnsCache?: string
   /**
+   * <p>内网访问配置</p>
+   */
+  IntranetConfig?: IntranetConfigIn
+  /**
    * <p>忽略系统日志上报</p>
    */
   IgnoreSysLog?: string
+  /**
+   * <p>session源配置</p>
+   */
+  SessionSourceConfig?: Array<SessionSourceInfo>
+  /**
+   * <p>请求类型</p><p>枚举值：</p><ul><li>Session-Based： 基于会话</li><li>Request-Based： 基于请求</li></ul>
+   */
+  RequestType?: string
 }
 
 /**
@@ -7399,6 +7700,49 @@ export interface DescribeCreditsUsageDetailResponse {
 }
 
 /**
+ * 会话参数
+
+同[SessionConfig](https://document.capi.woa.com/document/product/583/17244#SessionConfig)
+ */
+export interface SessionConfig {
+  /**
+   * <p>session 来源，三选一：&#39;HEADER&#39;, &#39;COOKIE&#39;, &#39;QUERY_STRING&#39;</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SessionSource?: string
+  /**
+   * <p>session 名称，以字母开头，非首字母可包含数字、字母、下划线、中划线，长度5-40个字符</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SessionName?: string
+  /**
+   * <p>最大并发会话数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MaximumConcurrencySessionPerInstance?: number
+  /**
+   * <p>生命周期</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MaximumTTLInSeconds?: number
+  /**
+   * <p>空闲时长</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MaximumIdleTimeInSeconds?: number
+  /**
+   * <p>session 对应的路径信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SessionPath?: string
+  /**
+   * <p>自动销毁 FATAL、自动暂停PAUSE， 只有启动安全隔离的时候才会有</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  IdleTimeoutStrategy?: string
+}
+
+/**
  * ListPGUserMigrations返回参数结构体
  */
 export interface ListPGUserMigrationsResponse {
@@ -7566,6 +7910,22 @@ export interface DeleteAuthDomainResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 云函数公网访问配置
+ */
+export interface PublicNetConfig {
+  /**
+   * 是否开启公网访问能力取值['DISABLE','ENABLE']
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PublicNetStatus?: string
+  /**
+   * Eip配置
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EipConfig?: EipConfig
 }
 
 /**
@@ -8242,6 +8602,10 @@ export interface CreateAIModelRequest {
  */
 export interface DescribeEnvInfoResponse {
   /**
+   * <p>环境资源详情</p>
+   */
+  EnvInfo?: EnvInfoInner
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -8460,17 +8824,21 @@ export interface VerifyHTTPServiceRouteCheckItem {
 }
 
 /**
- * DescribeHostingDomainTask返回参数结构体
+ * DownloadFunction请求参数结构体
  */
-export interface DescribeHostingDomainTaskResponse {
+export interface DownloadFunctionRequest {
   /**
-   * todo/doing/done/error
+   * <p>函数的名称</p>
    */
-  Status?: string
+  FunctionName: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>环境ID</p>
    */
-  RequestId?: string
+  EnvId: string
+  /**
+   * <p>函数的版本</p>
+   */
+  Qualifier?: string
 }
 
 /**
@@ -9355,6 +9723,24 @@ export interface CloudAppVersionItem {
 }
 
 /**
+ * CreateHostingDomain请求参数结构体
+ */
+export interface CreateHostingDomainRequest {
+  /**
+   * 环境ID
+   */
+  EnvId: string
+  /**
+   * 域名
+   */
+  Domain: string
+  /**
+   * 证书ID
+   */
+  CertId: string
+}
+
+/**
  * DescribeCloudAppList返回参数结构体
  */
 export interface DescribeCloudAppListResponse {
@@ -9370,6 +9756,16 @@ export interface DescribeCloudAppListResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 同(ProtocolParams)[https://document.capi.woa.com/document/product/583/17244#ProtocolParams]
+ */
+export interface ProtocolParams {
+  /**
+   * <p>协议参数（HTTP 函数）</p>
+   */
+  WSParams?: WSParams
 }
 
 /**
@@ -9687,21 +10083,13 @@ export interface UpgradePGInstanceToDedicatedRequest {
 }
 
 /**
- * CreateHostingDomain请求参数结构体
+ * EnvInfo，环境详细信息（公司内部版）
  */
-export interface CreateHostingDomainRequest {
+export interface EnvInfoInner {
   /**
-   * 环境ID
+   * <p>当前周期结束时间</p>
    */
-  EnvId: string
-  /**
-   * 域名
-   */
-  Domain: string
-  /**
-   * 证书ID
-   */
-  CertId: string
+  CircleEndTime?: string
 }
 
 /**
@@ -11229,6 +11617,20 @@ export interface IndexAccesses {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Since?: string
+}
+
+/**
+ * 内网配置
+ */
+export interface IntranetConfigOut {
+  /**
+   * <p>是否固定内网 IP</p>
+   */
+  IpFixed?: string
+  /**
+   * <p>若已启用固定内网IP，则该字段返回使用的IP列表</p>
+   */
+  IpAddress?: Array<string>
 }
 
 /**

@@ -213,46 +213,14 @@ export interface ListEventBusesResponse {
 }
 
 /**
- * CreateTarget请求参数结构体
+ * 描述如何数据转换
+
  */
-export interface CreateTargetRequest {
+export interface Transform {
   /**
-   * 事件集ID
+   * 描述如何数据转换
    */
-  EventBusId: string
-  /**
-   * 目标类型;取值范围:scf(云函数)/cls(日志服务)/amp(消息推送)/ckafka(消息推送)/es(大数据elastic-search)
-   */
-  Type: string
-  /**
-   * 目标描述;scf类型示例:
-{"ResourceDescription":"qcs::scf:ap-guangzhou:uin/2252646423:namespace/default/function/john-test-0326/$LATEST"};
-cls类型示例:
-{"ResourceDescription":"qcs::cls:ap-guangzhou:uin/12323442323:topic/7103f705-6c38-4b64-ac9d-428af0f2e732"}
-ckafka类型示例:
-{"ResourceDescription":"qcs::ckafka:ap-guangzhou:uin/1500000688:ckafkaId/uin/1500000688/ckafka-018q1nwj","CkafkaTargetParams":{"TopicName":"alert","RetryPolicy":{"RetryInterval":60,"MaxRetryAttempts":360}}}
-amp类型-邮件/短信示例:
-{"ResourceDescription":"qcs::eb-amp:ap-guangzhou:uin/100012505002:","AMPParams":{"NotificationTemplateId":10181,"Lang":"cn","NoticeReceivers":[{"UserType":"User","UserIds":["9424525"],"TimeWindow":{"From":"09:30:00","To":"23:30:00"},"Channels":["Email","SMS"]}]}}
-es类型示例:
-{"ResourceDescription":"qcs::es:ap-guangzhou:uin/1500000688:instance/es-7cplmhsd","ESTargetParams":{"EsVersion":"7.14.2","UserName":"elastic","Password":"xxxxx","NetMode":"privateLink","IndexPrefix":"auto-test","IndexSuffixMode":"default","RotationInterval":"none","IndexTemplateType":"","OutputMode":"default"}}
-   */
-  TargetDescription: TargetDescription
-  /**
-   * 事件规则ID
-   */
-  RuleId: string
-  /**
-   * 批量投递最长等待时间
-   */
-  BatchTimeout?: number
-  /**
-   * 批量投递最大事件条数
-   */
-  BatchEventCount?: number
-  /**
-   * 开启批量投递使能
-   */
-  EnableBatchDelivery?: boolean
+  OutputStructs: Array<OutputStructParam>
 }
 
 /**
@@ -951,6 +919,17 @@ export interface ListConnectionsResponse {
 export type ListPlatformProductsRequest = null
 
 /**
+ * 发送事件接口返回体
+ */
+export interface PutEventsRespEventList {
+  /**
+   * eventId
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Id?: string
+}
+
+/**
  * PublishEvent请求参数结构体
  */
 export interface PublishEventRequest {
@@ -965,14 +944,46 @@ export interface PublishEventRequest {
 }
 
 /**
- * 描述如何数据转换
-
+ * CreateTarget请求参数结构体
  */
-export interface Transform {
+export interface CreateTargetRequest {
   /**
-   * 描述如何数据转换
+   * 事件集ID
    */
-  OutputStructs: Array<OutputStructParam>
+  EventBusId: string
+  /**
+   * 目标类型;取值范围:scf(云函数)/cls(日志服务)/amp(消息推送)/ckafka(消息推送)/es(大数据elastic-search)
+   */
+  Type: string
+  /**
+   * 目标描述;scf类型示例:
+{"ResourceDescription":"qcs::scf:ap-guangzhou:uin/2252646423:namespace/default/function/john-test-0326/$LATEST"};
+cls类型示例:
+{"ResourceDescription":"qcs::cls:ap-guangzhou:uin/12323442323:topic/7103f705-6c38-4b64-ac9d-428af0f2e732"}
+ckafka类型示例:
+{"ResourceDescription":"qcs::ckafka:ap-guangzhou:uin/1500000688:ckafkaId/uin/1500000688/ckafka-018q1nwj","CkafkaTargetParams":{"TopicName":"alert","RetryPolicy":{"RetryInterval":60,"MaxRetryAttempts":360}}}
+amp类型-邮件/短信示例:
+{"ResourceDescription":"qcs::eb-amp:ap-guangzhou:uin/100012505002:","AMPParams":{"NotificationTemplateId":10181,"Lang":"cn","NoticeReceivers":[{"UserType":"User","UserIds":["9424525"],"TimeWindow":{"From":"09:30:00","To":"23:30:00"},"Channels":["Email","SMS"]}]}}
+es类型示例:
+{"ResourceDescription":"qcs::es:ap-guangzhou:uin/1500000688:instance/es-7cplmhsd","ESTargetParams":{"EsVersion":"7.14.2","UserName":"elastic","Password":"xxxxx","NetMode":"privateLink","IndexPrefix":"auto-test","IndexSuffixMode":"default","RotationInterval":"none","IndexTemplateType":"","OutputMode":"default"}}
+   */
+  TargetDescription: TargetDescription
+  /**
+   * 事件规则ID
+   */
+  RuleId: string
+  /**
+   * 批量投递最长等待时间
+   */
+  BatchTimeout?: number
+  /**
+   * 批量投递最大事件条数
+   */
+  BatchEventCount?: number
+  /**
+   * 开启批量投递使能
+   */
+  EnableBatchDelivery?: boolean
 }
 
 /**
@@ -1334,6 +1345,10 @@ export interface GetPlatformEventTemplateRequest {
  * PutEvents返回参数结构体
  */
 export interface PutEventsResponse {
+  /**
+   * <p>eventList</p>
+   */
+  EventList?: Array<PutEventsRespEventList>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -1867,11 +1882,11 @@ export interface ConnectionBrief {
  */
 export interface PutEventsRequest {
   /**
-   * 事件列表
+   * <p>事件列表</p>
    */
   EventList: Array<Event>
   /**
-   * 事件集ID
+   * <p>事件集ID</p>
    */
   EventBusId: string
 }

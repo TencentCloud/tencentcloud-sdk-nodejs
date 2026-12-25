@@ -38,6 +38,16 @@ it("cngw.v20230418.DescribeCloudNativeAPIGatewayAIQuota", async function () {
     }
 })
 
+it("cngw.v20230418.DescribeAIGWLLMModelAPIIPRestriction", async function () {
+    try {
+       const data = await client.DescribeAIGWLLMModelAPIIPRestriction({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cngw.v20230418.DeleteCloudNativeAPIGatewayLLMCache", async function () {
     try {
        const data = await client.DeleteCloudNativeAPIGatewayLLMCache({})
@@ -108,6 +118,16 @@ it("cngw.v20230418.CheckCloudNativeAPIGatewayMCPToolVersionExist", async functio
     }
 })
 
+it("cngw.v20230418.CreateCloudNativeAPIGatewayCertificate", async function () {
+    try {
+       const data = await client.CreateCloudNativeAPIGatewayCertificate({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cngw.v20230418.ModifyCloudNativeAPIGatewayMCPServerStatus", async function () {
     try {
        const data = await client.ModifyCloudNativeAPIGatewayMCPServerStatus({})
@@ -141,6 +161,16 @@ it("cngw.v20230418.DescribeCloudNativeAPIGatewayLLMModelService", async function
 it("cngw.v20230418.DescribeCloudNativeAPIGatewayLLMTokenUsageStatistics", async function () {
     try {
        const data = await client.DescribeCloudNativeAPIGatewayLLMTokenUsageStatistics({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cngw.v20230418.CreateCloudNativeAPIGatewayMCPToolGroup", async function () {
+    try {
+       const data = await client.CreateCloudNativeAPIGatewayMCPToolGroup({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -208,6 +238,16 @@ it("cngw.v20230418.UpdateCloudNativeAPIGatewayMCPTools", async function () {
     }
 })
 
+it("cngw.v20230418.AddCloudNativeAPIGatewayAuthResourceToConsumerGroup", async function () {
+    try {
+       const data = await client.AddCloudNativeAPIGatewayAuthResourceToConsumerGroup({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cngw.v20230418.DescribeAIGWLLMModelBillingCatalogs", async function () {
     try {
        const data = await client.DescribeAIGWLLMModelBillingCatalogs({})
@@ -218,9 +258,9 @@ it("cngw.v20230418.DescribeAIGWLLMModelBillingCatalogs", async function () {
     }
 })
 
-it("cngw.v20230418.ModifyCloudNativeAPIGatewayAIQuota", async function () {
+it("cngw.v20230418.DeleteCloudNativeAPIGatewayCertificate", async function () {
     try {
-       const data = await client.ModifyCloudNativeAPIGatewayAIQuota({})
+       const data = await client.DeleteCloudNativeAPIGatewayCertificate({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -251,6 +291,16 @@ it("cngw.v20230418.BindCloudNativeAPIGatewaySecretKey", async function () {
 it("cngw.v20230418.DeleteCloudNativeAPIGatewayMCPRoute", async function () {
     try {
        const data = await client.DeleteCloudNativeAPIGatewayMCPRoute({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cngw.v20230418.DescribeCloudNativeAPIGatewayConsumerList", async function () {
+    try {
+       const data = await client.DescribeCloudNativeAPIGatewayConsumerList({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -298,9 +348,39 @@ it("cngw.v20230418.ModifyAIGWMAG", async function () {
     }
 })
 
+it("cngw.v20230418.DescribeCloudNativeAPIGatewayLLMParamRewritesV2", async function () {
+    try {
+       const data = await client.DescribeCloudNativeAPIGatewayLLMParamRewritesV2({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cngw.v20230418.DescribeCloudNativeAPIGatewayConsumerGroup", async function () {
     try {
        const data = await client.DescribeCloudNativeAPIGatewayConsumerGroup({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cngw.v20230418.DeleteCloudNativeAPIGatewayLLMModelAPIBindModelService", async function () {
+    try {
+       const data = await client.DeleteCloudNativeAPIGatewayLLMModelAPIBindModelService({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cngw.v20230418.DescribeCloudNativeAPIGatewayMCPToolACLList", async function () {
+    try {
+       const data = await client.DescribeCloudNativeAPIGatewayMCPToolACLList({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -358,6 +438,16 @@ it("cngw.v20230418.DescribeCloudNativeAPIGatewayLLMModelAPIs", async function ()
     }
 })
 
+it("cngw.v20230418.ModifyCloudNativeAPIGatewayCertificate", async function () {
+    try {
+       const data = await client.ModifyCloudNativeAPIGatewayCertificate({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cngw.v20230418.DescribeCloudNativeAPIGatewayMCPRouteList", async function () {
     try {
        const data = await client.DescribeCloudNativeAPIGatewayMCPRouteList({})
@@ -381,6 +471,16 @@ it("cngw.v20230418.CreateAIGWLLMAutoRouteRecommendation", async function () {
 it("cngw.v20230418.ModifyCloudNativeAPIGatewayMCPServer", async function () {
     try {
        const data = await client.ModifyCloudNativeAPIGatewayMCPServer({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cngw.v20230418.CreateCloudNativeAPIGatewayLLMModelAPIBindModelService", async function () {
+    try {
+       const data = await client.CreateCloudNativeAPIGatewayLLMModelAPIBindModelService({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -418,9 +518,19 @@ it("cngw.v20230418.ModifyCloudNativeAPIGatewayAIServiceSource", async function (
     }
 })
 
-it("cngw.v20230418.CreateCloudNativeAPIGatewayMCPTool", async function () {
+it("cngw.v20230418.CreateCloudNativeAPIGateway", async function () {
     try {
-       const data = await client.CreateCloudNativeAPIGatewayMCPTool({})
+       const data = await client.CreateCloudNativeAPIGateway({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cngw.v20230418.DeleteCloudNativeAPIGatewayMCPToolGroup", async function () {
+    try {
+       const data = await client.DeleteCloudNativeAPIGatewayMCPToolGroup({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -431,6 +541,16 @@ it("cngw.v20230418.CreateCloudNativeAPIGatewayMCPTool", async function () {
 it("cngw.v20230418.DescribeCloudNativeAPIGatewayIPRestriction", async function () {
     try {
        const data = await client.DescribeCloudNativeAPIGatewayIPRestriction({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cngw.v20230418.DescribeCloudNativeAPIGatewayMCPToolGroupToolList", async function () {
+    try {
+       const data = await client.DescribeCloudNativeAPIGatewayMCPToolGroupToolList({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -518,6 +638,16 @@ it("cngw.v20230418.DescribeCloudNativeAPIGatewayAIServiceSourceList", async func
     }
 })
 
+it("cngw.v20230418.ModifyCloudNativeAPIGatewayAIQuota", async function () {
+    try {
+       const data = await client.ModifyCloudNativeAPIGatewayAIQuota({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cngw.v20230418.DeleteCloudNativeAPIGatewayMCPToolVersion", async function () {
     try {
        const data = await client.DeleteCloudNativeAPIGatewayMCPToolVersion({})
@@ -558,6 +688,16 @@ it("cngw.v20230418.CreateCloudNativeAPIGatewaySecretKey", async function () {
     }
 })
 
+it("cngw.v20230418.RemoveCloudNativeAPIGatewayToolsFromMCPToolGroup", async function () {
+    try {
+       const data = await client.RemoveCloudNativeAPIGatewayToolsFromMCPToolGroup({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cngw.v20230418.CreateCloudNativeAPIGatewayAIServiceSource", async function () {
     try {
        const data = await client.CreateCloudNativeAPIGatewayAIServiceSource({})
@@ -581,6 +721,16 @@ it("cngw.v20230418.DescribeCloudNativeAPIGatewayMCPToolVersion", async function 
 it("cngw.v20230418.CreateCloudNativeAPIGatewayLLMModelAPI", async function () {
     try {
        const data = await client.CreateCloudNativeAPIGatewayLLMModelAPI({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cngw.v20230418.DescribeCloudNativeAPIGatewayCertificates", async function () {
+    try {
+       const data = await client.DescribeCloudNativeAPIGatewayCertificates({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -708,6 +858,16 @@ it("cngw.v20230418.DescribeAIGWConsumerGroupAIQuotaAllocation", async function (
     }
 })
 
+it("cngw.v20230418.DescribeCloudNativeAPIGatewayMCPToolGroup", async function () {
+    try {
+       const data = await client.DescribeCloudNativeAPIGatewayMCPToolGroup({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cngw.v20230418.AddCloudNativeAPIGatewayConsumerInGroup", async function () {
     try {
        const data = await client.AddCloudNativeAPIGatewayConsumerInGroup({})
@@ -728,6 +888,16 @@ it("cngw.v20230418.ModifyCloudNativeAPIGatewayMCPTool", async function () {
     }
 })
 
+it("cngw.v20230418.DeleteCloudNativeAPIGateway", async function () {
+    try {
+       const data = await client.DeleteCloudNativeAPIGateway({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cngw.v20230418.DescribeCloudNativeAPIGatewaySecretKeyValue", async function () {
     try {
        const data = await client.DescribeCloudNativeAPIGatewaySecretKeyValue({})
@@ -741,6 +911,16 @@ it("cngw.v20230418.DescribeCloudNativeAPIGatewaySecretKeyValue", async function 
 it("cngw.v20230418.ModifyCloudNativeAPIGatewaySecretKey", async function () {
     try {
        const data = await client.ModifyCloudNativeAPIGatewaySecretKey({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cngw.v20230418.ModifyCloudNativeAPIGatewayLLMParamRewritesV2", async function () {
+    try {
+       const data = await client.ModifyCloudNativeAPIGatewayLLMParamRewritesV2({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -771,6 +951,16 @@ it("cngw.v20230418.DeleteCloudNativeAPIGatewayLLMModelService", async function (
 it("cngw.v20230418.DescribeCloudNativeAPIGatewaySecretKey", async function () {
     try {
        const data = await client.DescribeCloudNativeAPIGatewaySecretKey({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cngw.v20230418.ModifyCloudNativeAPIGatewayLLMModelService", async function () {
+    try {
+       const data = await client.ModifyCloudNativeAPIGatewayLLMModelService({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -828,6 +1018,16 @@ it("cngw.v20230418.CompareCloudNativeAPIGatewayMCPToolVersion", async function (
     }
 })
 
+it("cngw.v20230418.AddAIGWConsumerAuthToResource", async function () {
+    try {
+       const data = await client.AddAIGWConsumerAuthToResource({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cngw.v20230418.ModifyCloudNativeAPIGatewayMCPServerACL", async function () {
     try {
        const data = await client.ModifyCloudNativeAPIGatewayMCPServerACL({})
@@ -868,9 +1068,29 @@ it("cngw.v20230418.DeleteCloudNativeAPIGatewayMCPTool", async function () {
     }
 })
 
+it("cngw.v20230418.DescribeCloudNativeAPIGatewayConsumerGroupList", async function () {
+    try {
+       const data = await client.DescribeCloudNativeAPIGatewayConsumerGroupList({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cngw.v20230418.DescribeAIGWConsumerGroupAIQuotaList", async function () {
     try {
        const data = await client.DescribeAIGWConsumerGroupAIQuotaList({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cngw.v20230418.RemoveAIGWConsumerAuthFromResource", async function () {
+    try {
+       const data = await client.RemoveAIGWConsumerAuthFromResource({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -918,9 +1138,9 @@ it("cngw.v20230418.DescribeCloudNativeAPIGatewaySecretKeyList", async function (
     }
 })
 
-it("cngw.v20230418.CreateCloudNativeAPIGatewayAIQuota", async function () {
+it("cngw.v20230418.DescribeCloudNativeAPIGateway", async function () {
     try {
-       const data = await client.CreateCloudNativeAPIGatewayAIQuota({})
+       const data = await client.DescribeCloudNativeAPIGateway({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -958,6 +1178,16 @@ it("cngw.v20230418.DescribeCNGWServicesWithRoutes", async function () {
     }
 })
 
+it("cngw.v20230418.DescribeCloudNativeAPIGatewayMCPToolsFromFile", async function () {
+    try {
+       const data = await client.DescribeCloudNativeAPIGatewayMCPToolsFromFile({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cngw.v20230418.DeleteAIGWMAG", async function () {
     try {
        const data = await client.DeleteAIGWMAG({})
@@ -978,6 +1208,16 @@ it("cngw.v20230418.CreateOrModifyCloudNativeAPIGatewayIPRestriction", async func
     }
 })
 
+it("cngw.v20230418.RemoveAIGWAuthResourceFromConsumer", async function () {
+    try {
+       const data = await client.RemoveAIGWAuthResourceFromConsumer({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cngw.v20230418.DescribeCloudNativeAPIGatewayLLMCacheOverview", async function () {
     try {
        const data = await client.DescribeCloudNativeAPIGatewayLLMCacheOverview({})
@@ -988,9 +1228,19 @@ it("cngw.v20230418.DescribeCloudNativeAPIGatewayLLMCacheOverview", async functio
     }
 })
 
-it("cngw.v20230418.ModifyCloudNativeAPIGatewayLLMModelService", async function () {
+it("cngw.v20230418.RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroup", async function () {
     try {
-       const data = await client.ModifyCloudNativeAPIGatewayLLMModelService({})
+       const data = await client.RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroup({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cngw.v20230418.AddAIGWAuthResourceToConsumer", async function () {
+    try {
+       const data = await client.AddAIGWAuthResourceToConsumer({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1008,9 +1258,39 @@ it("cngw.v20230418.ModifyAIGWCustomGuardrailPolicy", async function () {
     }
 })
 
-it("cngw.v20230418.DescribeCloudNativeAPIGatewayMCPToolACLList", async function () {
+it("cngw.v20230418.ModifyCloudNativeAPIGatewayMCPToolGroup", async function () {
     try {
-       const data = await client.DescribeCloudNativeAPIGatewayMCPToolACLList({})
+       const data = await client.ModifyCloudNativeAPIGatewayMCPToolGroup({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cngw.v20230418.AddCloudNativeAPIGatewayToolsToMCPToolGroup", async function () {
+    try {
+       const data = await client.AddCloudNativeAPIGatewayToolsToMCPToolGroup({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cngw.v20230418.CreateCloudNativeAPIGatewayMCPTool", async function () {
+    try {
+       const data = await client.CreateCloudNativeAPIGatewayMCPTool({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cngw.v20230418.ModifyCloudNativeAPIGateway", async function () {
+    try {
+       const data = await client.ModifyCloudNativeAPIGateway({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1078,9 +1358,9 @@ it("cngw.v20230418.AddCloudNativeAPIGatewayConsumerGroupAuth", async function ()
     }
 })
 
-it("cngw.v20230418.DescribeAIGWLLMModelAPIIPRestriction", async function () {
+it("cngw.v20230418.CreateCloudNativeAPIGatewayAIQuota", async function () {
     try {
-       const data = await client.DescribeAIGWLLMModelAPIIPRestriction({})
+       const data = await client.CreateCloudNativeAPIGatewayAIQuota({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1088,9 +1368,9 @@ it("cngw.v20230418.DescribeAIGWLLMModelAPIIPRestriction", async function () {
     }
 })
 
-it("cngw.v20230418.DescribeCloudNativeAPIGatewayMCPToolsFromFile", async function () {
+it("cngw.v20230418.DescribeCloudNativeAPIGatewayCertificateDetails", async function () {
     try {
-       const data = await client.DescribeCloudNativeAPIGatewayMCPToolsFromFile({})
+       const data = await client.DescribeCloudNativeAPIGatewayCertificateDetails({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
