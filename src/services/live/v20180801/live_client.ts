@@ -1732,7 +1732,7 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 调用该接口，用于创建数字人直播间。
+   * 调用该接口，用于创建实时编辑。
    */
   async CreateAvatarEditingLive(
     req: CreateAvatarEditingLiveRequest,
@@ -1893,7 +1893,7 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
   }
 
   /**
-   * 调用该接口，查询数字人直播间信息列表。
+   * 调用该接口，查询实时编辑视频流状态。
    */
   async DescribeAvatarEditingLive(
     req: DescribeAvatarEditingLiveRequest,
@@ -2955,7 +2955,7 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
   }
 
   /**
-   * 调用该接口，用于停止数字人直播间。
+   * 调用该接口，用于停止实时编辑。
    */
   async StopAvatarEditingLive(
     req: StopAvatarEditingLiveRequest,
@@ -3057,7 +3057,7 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
   }
 
   /**
-   * 调用该接口，用于临时驱动数字人播报。
+   * 调用该接口，用于切换实时编辑场景。
    */
   async SwitchAvatarEditingScene(
     req: SwitchAvatarEditingSceneRequest,

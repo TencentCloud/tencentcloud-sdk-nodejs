@@ -197,6 +197,7 @@ import {
   DescribeTopicMetricConfigsResponse,
   DeleteDashboardSubscribeRequest,
   DescribeResourceGraphTkeClusterStatusRequest,
+  SampleRuleInfo,
   KafkaConsumerContent,
   DeleteAlarmNoticeResponse,
   DeleteAlarmShieldRequest,

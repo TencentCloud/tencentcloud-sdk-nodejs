@@ -22,22 +22,28 @@ import {
   DescribeDBCustomDisasterRecoverGroupQuotaRequest,
   DescribeDBCustomClusterDetailResponse,
   DestroyDBCustomClusterRequest,
+  ModifyDBCustomClusterAddonRequest,
   TaskResourceStatus,
+  DescribeDBCustomClusterAddonsRequest,
   DescribeDBCustomClusterResourcesRequest,
+  DBCustomAddonSpec,
   ModifyInstanceNameRequest,
   DescribeDBCustomClusterNodeConfigResponse,
   DescribeInstancesResponse,
   DeleteDBCustomDisasterRecoverGroupsResponse,
-  SystemDisk,
+  ModifyDBCustomClusterAddonResponse,
   ResizeDBCustomNodeDiskResponse,
   StartDBCustomNodesResponse,
   DBCustomNodeTypeInfo,
   ModifyInstanceNameResponse,
+  DBCustomAddon,
   DescribeDBCustomClusterNodeConfigRequest,
   DescribeDBCustomDisasterRecoverGroupQuotaResponse,
   StopDBCustomNodesResponse,
+  DBCustomClusterAddon,
   ModifyDBCustomNodeAttributesResponse,
   CreateDBCustomClusterResponse,
+  ModifyDBCustomDisasterRecoverGroupTagsRequest,
   DescribeDBCustomImagesRequest,
   ZoneInfo,
   Tag,
@@ -59,6 +65,7 @@ import {
   DescribeDBCustomNodeTypesResponse,
   AddNodesToDBCustomClusterRequest,
   DescribeHostListResponse,
+  DescribeDBCustomClusterAddonsResponse,
   DescribeDBCustomRegionsRequest,
   ModifyDBCustomClusterTagsRequest,
   DescribeDBCustomTaskStatusResponse,
@@ -78,7 +85,7 @@ import {
   CheckRoleAuthorizedRequest,
   ModifyDBCustomNodesDisasterRecoverGroupRequest,
   CreateDBCustomNodesRequest,
-  RebootDBCustomNodesRequest,
+  DescribeDBCustomClusterAddonConfigResponse,
   DescribeDBCustomImagesResponse,
   ModifyDBCustomNodeTagsResponse,
   InstanceExpand,
@@ -102,6 +109,7 @@ import {
   DescribeDBCustomDisasterRecoverGroupsResponse,
   RemoveNodesFromDBCustomClusterRequest,
   DescribeDBCustomClustersResponse,
+  AddDBCustomClusterContainerSubnetsResponse,
   DeleteDBCustomNodesDisasterRecoverGroupRequest,
   CheckRoleAuthorizedResponse,
   DescribeInstancesRequest,
@@ -117,13 +125,16 @@ import {
   ModifyDBCustomNodeTypeResponse,
   ResetDBCustomNodeRequest,
   RenewDBCustomNodeResponse,
+  SystemDisk,
   DBCustomClusterNode,
   StartDBCustomNodesRequest,
+  DescribeDBCustomAddonsRequest,
   DescribeDBCustomNodeSecurityGroupsResponse,
   DestroyDBCustomNodeResponse,
   DescribeDBCustomTaskStatusRequest,
   ModifyDBCustomClusterAttributesResponse,
   DeleteDBCustomDisasterRecoverGroupsRequest,
+  DescribeDBCustomAddonsResponse,
   ApiServerNetwork,
   RegionInfo,
   DescribeDBCustomZonesResponse,
@@ -135,18 +146,20 @@ import {
   DescribeDBCustomClusterNodesResponse,
   DescribeInstanceDetailRequest,
   ModifyDBCustomNodeAttributesRequest,
-  ModifyDBCustomDisasterRecoverGroupTagsRequest,
+  AddDBCustomClusterContainerSubnetsRequest,
   DescribeDBCustomClusterKubeconfigResponse,
   ContainerNetwork,
   DescribeHostListRequest,
   DescribeDBCustomNodesRequest,
   DisasterRecoverGroup,
   DBCustomCluster,
+  DescribeDBCustomClusterAddonConfigRequest,
   DeviceInfo,
   ModifyDBCustomNodeSecurityGroupsRequest,
   PolicyRule,
   InstanceDetail,
   ResetDBCustomNodeResponse,
+  RebootDBCustomNodesRequest,
 } from "./dbdc_models"
 
 /**
@@ -269,6 +282,26 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 该接口（AddDBCustomClusterContainerSubnets）用于增加 DB Custom 集群的容器子网。
+   */
+  async AddDBCustomClusterContainerSubnets(
+    req: AddDBCustomClusterContainerSubnetsRequest,
+    cb?: (error: string, rep: AddDBCustomClusterContainerSubnetsResponse) => void
+  ): Promise<AddDBCustomClusterContainerSubnetsResponse> {
+    return this.request("AddDBCustomClusterContainerSubnets", req, cb)
+  }
+
+  /**
+   * 该接口（ModifyDBCustomClusterAddon）用于修改 DB Custom 集群中组件的配置。包括：开启/关闭集群中的某个组件，或者修改组件的运行配置。
+   */
+  async ModifyDBCustomClusterAddon(
+    req: ModifyDBCustomClusterAddonRequest,
+    cb?: (error: string, rep: ModifyDBCustomClusterAddonResponse) => void
+  ): Promise<ModifyDBCustomClusterAddonResponse> {
+    return this.request("ModifyDBCustomClusterAddon", req, cb)
+  }
+
+  /**
    * 该接口（DescribeDBCustomImages）用于查询 DB Custom 可用的操作系统镜像列表。
    */
   async DescribeDBCustomImages(
@@ -316,6 +349,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeDBCustomRegionsResponse) => void
   ): Promise<DescribeDBCustomRegionsResponse> {
     return this.request("DescribeDBCustomRegions", req, cb)
+  }
+
+  /**
+   * 该接口（DescribeDBCustomClusterAddonConfig）用于查询 DB Custom 集群中组件的配置。
+   */
+  async DescribeDBCustomClusterAddonConfig(
+    req: DescribeDBCustomClusterAddonConfigRequest,
+    cb?: (error: string, rep: DescribeDBCustomClusterAddonConfigResponse) => void
+  ): Promise<DescribeDBCustomClusterAddonConfigResponse> {
+    return this.request("DescribeDBCustomClusterAddonConfig", req, cb)
   }
 
   /**
@@ -459,6 +502,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 该接口（DescribeDBCustomAddons）用于查询 DB Custom 支持的组件列表。
+   */
+  async DescribeDBCustomAddons(
+    req?: DescribeDBCustomAddonsRequest,
+    cb?: (error: string, rep: DescribeDBCustomAddonsResponse) => void
+  ): Promise<DescribeDBCustomAddonsResponse> {
+    return this.request("DescribeDBCustomAddons", req, cb)
+  }
+
+  /**
    * 该接口（RemoveNodesFromDBCustomCluster）用于从 DB Custom 集群移出节点。
    */
   async RemoveNodesFromDBCustomCluster(
@@ -567,6 +620,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeDBCustomClusterNodeResourcesResponse) => void
   ): Promise<DescribeDBCustomClusterNodeResourcesResponse> {
     return this.request("DescribeDBCustomClusterNodeResources", req, cb)
+  }
+
+  /**
+   * 该接口（DescribeDBCustomClusterAddons）用于查询 DB Custom 集群的组件列表
+   */
+  async DescribeDBCustomClusterAddons(
+    req: DescribeDBCustomClusterAddonsRequest,
+    cb?: (error: string, rep: DescribeDBCustomClusterAddonsResponse) => void
+  ): Promise<DescribeDBCustomClusterAddonsResponse> {
+    return this.request("DescribeDBCustomClusterAddons", req, cb)
   }
 
   /**

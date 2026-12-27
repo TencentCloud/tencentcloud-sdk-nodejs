@@ -4254,7 +4254,7 @@ export interface ModifyClusterExtraArgsTaskStateResponse {
  */
 export interface DescribeClusterKubeconfigResponse {
   /**
-   * 子账户kubeconfig文件，可用于直接访问集群kube-apiserver（入参IsExtranet为false，返回内网访问的kubeconfig，没开内网的情况下server会是一个默认域名；入参IsExtranet为true，返回外网的kubeconfig，没开外网的情况下server会是一个默认域名。默认域名默认不可达，需要自行处理）
+   * <p>子账户kubeconfig文件，可用于直接访问集群kube-apiserver（入参IsExtranet为false，返回内网访问的kubeconfig，没开内网的情况下server会是一个默认域名；入参IsExtranet为true，返回外网的kubeconfig，没开外网的情况下server会是一个默认域名。默认域名默认不可达，需要自行处理）</p>
    */
   Kubeconfig?: string
   /**
@@ -13452,11 +13452,11 @@ export interface ModifyClusterTagsRequest {
  */
 export interface DescribeClusterKubeconfigRequest {
   /**
-   * 集群ID
+   * <p>集群ID</p>
    */
   ClusterId: string
   /**
-   * 默认false 获取内网，是否获取外网访问的kubeconfig
+   * <p>默认false 获取内网，是否获取外网访问的kubeconfig</p>
    */
   IsExtranet?: boolean
 }

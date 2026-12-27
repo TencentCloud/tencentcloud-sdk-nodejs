@@ -339,6 +339,7 @@ import {
   AccessKeyRisk,
   DescribeCWPSummaryRequest,
   DescribeCWPMachineSystemsRequest,
+  CLSConfigDetailV2,
   DBAssetVO,
   DescribeCheckConnectivityHostListRequest,
   ExposeTrendItem,

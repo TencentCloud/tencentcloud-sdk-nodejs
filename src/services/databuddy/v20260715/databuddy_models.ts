@@ -9537,6 +9537,26 @@ export interface CreateExperimentRsp {
 }
 
 /**
+ * 分析智能体模型策略增量，V1 / V2 共用。
+ */
+export interface AnalysisAgentModelPolicyPatch {
+  /**
+   * 必填：ListAgentModels 编辑视图返回的 PolicyRevision，初始为 0。
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ExpectedRevision: string
+  /**
+   * 未传保留原默认（若本次禁用它则改为 Auto）；空串或 Auto 模型 ID 表示显式选择 Auto。
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DefaultModelId: string
+  /**
+   * 只提交有变动的模型；未提交的模型配置不变。
+   */
+  Changes: Array<AnalysisAgentModelChange>
+}
+
+/**
  * ListCatalogNames返回参数结构体
  */
 export interface ListCatalogNamesResponse {
@@ -10365,6 +10385,10 @@ export interface UpdateAnalysisSpaceRequest {
    * <p>分析报告偏好（可选）：TRACEABLE=分析溯源，PRESENTATION=汇报与分享；未传表示不修改。</p>
    */
   ReportStyle?: string
+  /**
+   * <p>未传不修改模型策略。提交时须携带版本及至少一项变更。</p>
+   */
+  ModelPolicyPatch?: AnalysisAgentModelPolicyPatch
 }
 
 /**
@@ -11043,6 +11067,26 @@ export interface MonitorMetricItem {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TimeoutThreshold?: string
+}
+
+/**
+ * 分析智能体单个真实模型的变更。ModelId 去掉 custom-local: 前缀后不得重复。
+ */
+export interface AnalysisAgentModelChange {
+  /**
+   * 当前编辑者目录中的完整模型 ID，不能是 Auto。
+   */
+  ModelId: string
+  /**
+   * 未传保留原状态；允许禁用全部真实模型。
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Enabled: boolean
+  /**
+   * 未传保留原覆盖；空串清除覆盖；非空须为模型支持的强度档位。
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DefaultEffort: string
 }
 
 /**
@@ -13541,6 +13585,11 @@ export interface UpdateAnalysisSpaceRsp {
    * 已更新的分析空间唯一标识，与请求中的 AnalysisSpaceId 一致。
    */
   AnalysisSpaceId?: string
+  /**
+   * 仅提交模型策略时返回更新后的版本。
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  PolicyRevision?: string
 }
 
 /**

@@ -7405,6 +7405,28 @@ export interface DescribeCWPMachineSystemsRequest {
 }
 
 /**
+ * CLS 接入配置详情
+ */
+export interface CLSConfigDetailV2 {
+  /**
+   * <p>账号 AppId</p>
+   */
+  AppId?: string
+  /**
+   * <p>CLS 账号 UIN</p>
+   */
+  Uin?: string
+  /**
+   * <p>地域</p>
+   */
+  Region?: string
+  /**
+   * <p>成员 ID</p>
+   */
+  MemberId?: string
+}
+
+/**
  * db资产输出字段
  */
 export interface DBAssetVO {
@@ -8293,6 +8315,22 @@ export interface DescribeDspmAccessTopologyAccountsResponse {
  * DescribeLogAnalysisCLSDelivery返回参数结构体
  */
 export interface DescribeLogAnalysisCLSDeliveryResponse {
+  /**
+   * <p>多账号场景下数据来源成员AppId列表</p>
+   */
+  SourceAppIds?: Array<number | bigint>
+  /**
+   * <p>CLS接入配置</p>
+   */
+  CLSConfig?: CLSConfigDetailV2
+  /**
+   * <p>按日志分类聚合的投递配置</p>
+   */
+  DeliveryCategories?: Array<LogAnalysisDeliveryCategory>
+  /**
+   * <p>投递配置总数</p>
+   */
+  TotalCount?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */

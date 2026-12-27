@@ -1887,7 +1887,7 @@ export interface CreateFunctionRequest {
    */
   CodeSource?: string
   /**
-   * <p>函数的私有网络配置</p>
+   * <p>函数的私有网络配置</p><p>云函数绑定 VPC 会消耗 HAVIP，每个私有网络、子网与安全组组合消耗 1 个 HAVIP，每个账号默认允许创建 10 个 HAVIP，即可绑定 10 个 VPC。详见 <a href="https://cloud.tencent.com/document/product/215/36691">HAVIP 概述</a> 与 <a href="https://cloud.tencent.com/document/product/215/36692">HAVIP 限制说明</a>。</p>
    */
   VpcConfig?: FunctionVpcConfig
   /**
@@ -7376,7 +7376,7 @@ export interface UpdateFunctionConfigurationRequest {
    */
   Environment?: FunctionEnvironment
   /**
-   * <p>函数的私有网络配置</p>
+   * <p>函数的私有网络配置</p><p>云函数绑定 VPC 会消耗 HAVIP，每个私有网络、子网与安全组组合消耗 1 个 HAVIP，每个账号默认允许创建 10 个 HAVIP，即可绑定 10 个 VPC。详见 <a href="https://cloud.tencent.com/document/product/215/36691">HAVIP 概述</a> 与 <a href="https://cloud.tencent.com/document/product/215/36692">HAVIP 限制说明</a>。</p>
    */
   VpcConfig?: FunctionVpcConfig
   /**

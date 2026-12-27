@@ -1,4 +1,4 @@
-# Release 4.1.372
+# Release 4.1.373
 
 ## 腾讯云智能体开发平台(adp) 版本：2026-05-20
 
@@ -1325,6 +1325,23 @@
 
 ## 文件存储(cfs) 版本：2019-07-19
 
+### 第 65 次发布
+
+发布时间：2026-12-28 01:19:53
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [ScaleUpFileSystem](https://cloud.tencent.com/document/api/582/90456)
+
+	* 新增入参：TargetCacheSize
+
+	* 新增出参：TargetCacheSize
+
+
 ### 第 64 次发布
 
 发布时间：2026-12-22 01:19:16
@@ -1482,6 +1499,21 @@
 
 
 ## 消息队列 CKafka 版(ckafka) 版本：2019-08-19
+
+### 第 156 次发布
+
+发布时间：2026-12-28 01:22:31
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeConnectResources](https://cloud.tencent.com/document/api/597/77797)
+
+	* 新增入参：SelfBuilt
+
 
 ### 第 155 次发布
 
@@ -1812,6 +1844,29 @@
 
 
 ## 日志服务(cls) 版本：2020-10-16
+
+### 第 192 次发布
+
+发布时间：2026-12-28 01:25:15
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增数据结构：
+
+* [SampleRuleInfo](https://cloud.tencent.com/document/api/614/56471#SampleRuleInfo)
+
+修改数据结构：
+
+* [ContainerStdoutInfo](https://cloud.tencent.com/document/api/614/56471#ContainerStdoutInfo)
+
+	* 新增成员：ContainerSource
+
+* [ExtractRuleInfo](https://cloud.tencent.com/document/api/614/56471#ExtractRuleInfo)
+
+	* 新增成员：SampleRate, SampleRules
+
 
 ### 第 191 次发布
 
@@ -2275,6 +2330,25 @@
 
 
 ## 云安全中心(csip) 版本：2022-11-21
+
+### 第 133 次发布
+
+发布时间：2026-12-28 01:29:34
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeLogAnalysisCLSDelivery](https://cloud.tencent.com/document/api/664/142730)
+
+	* 新增出参：SourceAppIds, CLSConfig, DeliveryCategories, TotalCount
+
+
+新增数据结构：
+
+* [CLSConfigDetailV2](https://cloud.tencent.com/document/api/664/90825#CLSConfigDetailV2)
 
 ### 第 132 次发布
 
@@ -2923,6 +2997,33 @@
 
 ## 大数据智能体工作台DataBuddy(databuddy) 版本：2026-07-15
 
+### 第 35 次发布
+
+发布时间：2026-12-28 01:43:47
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [UpdateAnalysisSpace](https://cloud.tencent.com/document/api/1835/141504)
+
+	* 新增入参：ModelPolicyPatch
+
+
+新增数据结构：
+
+* [AnalysisAgentModelChange](https://cloud.tencent.com/document/api/1835/138006#AnalysisAgentModelChange)
+* [AnalysisAgentModelPolicyPatch](https://cloud.tencent.com/document/api/1835/138006#AnalysisAgentModelPolicyPatch)
+
+修改数据结构：
+
+* [UpdateAnalysisSpaceRsp](https://cloud.tencent.com/document/api/1835/138006#UpdateAnalysisSpaceRsp)
+
+	* 新增成员：PolicyRevision
+
+
 ### 第 34 次发布
 
 发布时间：2026-12-24 01:48:18
@@ -3460,6 +3561,42 @@
 
 
 ## 云数据库独享集群(dbdc) 版本：2020-10-29
+
+### 第 20 次发布
+
+发布时间：2026-12-28 01:46:19
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [AddDBCustomClusterContainerSubnets](https://cloud.tencent.com/document/api/1322/142891)
+* [DescribeDBCustomAddons](https://cloud.tencent.com/document/api/1322/142896)
+* [DescribeDBCustomClusterAddonConfig](https://cloud.tencent.com/document/api/1322/142895)
+* [DescribeDBCustomClusterAddons](https://cloud.tencent.com/document/api/1322/142894)
+* [ModifyDBCustomClusterAddon](https://cloud.tencent.com/document/api/1322/142893)
+
+修改接口：
+
+* [CreateDBCustomCluster](https://cloud.tencent.com/document/api/1322/132930)
+
+	* 新增入参：Addons
+
+
+新增数据结构：
+
+* [DBCustomAddon](https://cloud.tencent.com/document/api/1322/74754#DBCustomAddon)
+* [DBCustomAddonSpec](https://cloud.tencent.com/document/api/1322/74754#DBCustomAddonSpec)
+* [DBCustomClusterAddon](https://cloud.tencent.com/document/api/1322/74754#DBCustomClusterAddon)
+
+修改数据结构：
+
+* [DBCustomNode](https://cloud.tencent.com/document/api/1322/74754#DBCustomNode)
+
+	* 新增成员：ImageType
+
 
 ### 第 19 次发布
 
@@ -5411,6 +5548,24 @@
 
 ## 媒体处理(mps) 版本：2019-06-12
 
+### 第 267 次发布
+
+发布时间：2026-12-28 02:20:36
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+新增接口：
+
+* [QueryHunyuan3DTask](https://cloud.tencent.com/document/api/862/142899)
+* [SubmitHunyuan3DTask](https://cloud.tencent.com/document/api/862/142898)
+
+新增数据结构：
+
+* [File3D](https://cloud.tencent.com/document/api/862/37615#File3D)
+* [ViewImage](https://cloud.tencent.com/document/api/862/37615#ViewImage)
+
 ### 第 266 次发布
 
 发布时间：2026-12-22 02:19:04
@@ -5470,7 +5625,7 @@
 
 修改接口：
 
-* [SubmitHunyuan3DTask](https://cloud.tencent.com/document/api/#/#)
+* [SubmitHunyuan3DTask](https://cloud.tencent.com/document/api/862/142898)
 
 	* 新增入参：FaceStrictMode, SeamLess, TexRes, TexFmt, BakeLighting, AoStrength, AddRma, Footnote
 
@@ -5508,7 +5663,7 @@
 
 	* 新增入参：TaskNotifyConfig
 
-* [SubmitHunyuan3DTask](https://cloud.tencent.com/document/api/#/#)
+* [SubmitHunyuan3DTask](https://cloud.tencent.com/document/api/862/142898)
 
 	* 新增入参：ModelVersion
 
@@ -5974,6 +6129,28 @@
 
 ## 云数据库 PostgreSQL(postgres) 版本：2017-03-12
 
+### 第 81 次发布
+
+发布时间：2026-12-28 02:27:04
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [CreateParameterTemplate](https://cloud.tencent.com/document/api/409/84071)
+
+	* 新增入参：SourceTemplateId, SourceInstanceId, ParamList
+
+
+修改数据结构：
+
+* [ParamInfo](https://cloud.tencent.com/document/api/409/16778#ParamInfo)
+
+	* 新增成员：SupportFunc, IsFunc, FuncPattern, Func, FuncPatternArgs
+
+
 ### 第 80 次发布
 
 发布时间：2026-12-23 02:30:13
@@ -6298,6 +6475,32 @@
 
 
 ## 云数据库 SQL Server(sqlserver) 版本：2018-03-28
+
+### 第 82 次发布
+
+发布时间：2026-12-28 02:32:57
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeDBInstancesAttribute](https://cloud.tencent.com/document/api/238/90299)
+
+	* 新增出参：PasswordPolicyStatus
+
+
+修改数据结构：
+
+* [DBInstance](https://cloud.tencent.com/document/api/238/19976#DBInstance)
+
+	* 新增成员：PasswordPolicyStatus
+
+* [SSLConfig](https://cloud.tencent.com/document/api/238/19976#SSLConfig)
+
+	* 新增成员：CertificateSource, CertificateName, SubjectAltName, CertBeginTime
+
 
 ### 第 81 次发布
 
@@ -9071,6 +9274,21 @@
 
 
 ## 数据开发治理平台 WeData(wedata) 版本：2021-08-20
+
+### 第 215 次发布
+
+发布时间：2026-12-28 03:07:37
+
+本次发布包含了以下内容：
+
+改善已有的文档。
+
+修改接口：
+
+* [DescribeDataSourceList](https://cloud.tencent.com/document/api/1267/80897)
+
+	* 新增入参：ProjectId
+
 
 ### 第 214 次发布
 

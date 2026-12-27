@@ -90,13 +90,17 @@ export interface CreateMigrationTaskRequest {
  */
 export interface ScaleUpFileSystemResponse {
   /**
-   * 文件系统Id
+   * <p>文件系统Id</p>
    */
   FileSystemId?: string
   /**
-   * 扩容的目标容量（单位GiB）
+   * <p>扩容的目标容量（单位GiB）</p>
    */
   TargetCapacity?: number
+  /**
+   * <p>缓存空间扩容的目标容量，单位 GiB。仅 StorageType=TVOL 时生效，其余类型传入将被忽略。步长 40960 GiB（40TiB）。不传表示仅扩容容量空间、缓存空间保持不变</p><p>单位：GIB</p>
+   */
+  TargetCacheSize?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -526,13 +530,17 @@ export interface ModifyFileSystemAutoScaleUpRuleRequest {
  */
 export interface ScaleUpFileSystemRequest {
   /**
-   * 文件系统ID，通过查询文件系统列表获取；[DescribeCfsFileSystems](https://cloud.tencent.com/document/product/582/38170)
+   * <p>文件系统ID，通过查询文件系统列表获取；<a href="https://cloud.tencent.com/document/product/582/38170">DescribeCfsFileSystems</a></p>
    */
   FileSystemId: string
   /**
-   * 扩容的目标容量（单位GiB）
+   * <p>扩容的目标容量（单位GiB）</p>
    */
   TargetCapacity: number
+  /**
+   * <p>缓存空间扩容的目标容量，单位 GiB。仅 StorageType=TVOL 时生效，其余类型传入将被忽略。步长 40960 GiB（40TiB）。不传表示仅扩容容量空间、缓存空间保持不变</p><p>单位：GiB</p>
+   */
+  TargetCacheSize?: number
 }
 
 /**

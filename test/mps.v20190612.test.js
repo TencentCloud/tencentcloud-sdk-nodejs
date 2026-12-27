@@ -918,6 +918,16 @@ it("mps.v20190612.DeleteQualityControlTemplate", async function () {
     }
 })
 
+it("mps.v20190612.SubmitHunyuan3DTask", async function () {
+    try {
+       const data = await client.SubmitHunyuan3DTask({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("mps.v20190612.ModifyDocToVideoTaskStatus", async function () {
     try {
        const data = await client.ModifyDocToVideoTaskStatus({})
@@ -2081,6 +2091,16 @@ it("mps.v20190612.TextTranslation", async function () {
 it("mps.v20190612.ActivateStreamPackage", async function () {
     try {
        const data = await client.ActivateStreamPackage({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("mps.v20190612.QueryHunyuan3DTask", async function () {
+    try {
+       const data = await client.QueryHunyuan3DTask({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

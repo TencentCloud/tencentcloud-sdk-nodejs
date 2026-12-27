@@ -128,6 +128,26 @@ it("dbdc.v20201029.CreateDBCustomNodes", async function () {
     }
 })
 
+it("dbdc.v20201029.AddDBCustomClusterContainerSubnets", async function () {
+    try {
+       const data = await client.AddDBCustomClusterContainerSubnets({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("dbdc.v20201029.ModifyDBCustomClusterAddon", async function () {
+    try {
+       const data = await client.ModifyDBCustomClusterAddon({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("dbdc.v20201029.DescribeDBCustomImages", async function () {
     try {
        const data = await client.DescribeDBCustomImages({})
@@ -171,6 +191,16 @@ it("dbdc.v20201029.StopDBCustomNodes", async function () {
 it("dbdc.v20201029.DescribeDBCustomRegions", async function () {
     try {
        const data = await client.DescribeDBCustomRegions({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("dbdc.v20201029.DescribeDBCustomClusterAddonConfig", async function () {
+    try {
+       const data = await client.DescribeDBCustomClusterAddonConfig({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -318,6 +348,16 @@ it("dbdc.v20201029.RebootDBCustomNodes", async function () {
     }
 })
 
+it("dbdc.v20201029.DescribeDBCustomAddons", async function () {
+    try {
+       const data = await client.DescribeDBCustomAddons({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("dbdc.v20201029.RemoveNodesFromDBCustomCluster", async function () {
     try {
        const data = await client.RemoveNodesFromDBCustomCluster({})
@@ -421,6 +461,16 @@ it("dbdc.v20201029.DescribeDBCustomZones", async function () {
 it("dbdc.v20201029.DescribeDBCustomClusterNodeResources", async function () {
     try {
        const data = await client.DescribeDBCustomClusterNodeResources({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("dbdc.v20201029.DescribeDBCustomClusterAddons", async function () {
+    try {
+       const data = await client.DescribeDBCustomClusterAddons({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

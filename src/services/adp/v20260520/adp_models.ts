@@ -318,34 +318,34 @@ export interface AppModelConfig {
  */
 export interface Plugin {
   /**
-   * 插件配置
+   * <p>插件配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Config?: PluginConfig
   /**
-   * 创建时间，unix时间戳
+   * <p>创建时间，unix时间戳</p>
    */
   CreateTime?: string
   /**
-   * 插件运营管理信息
+   * <p>插件运营管理信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Operation?: PluginOperation
   /**
-   * 插件id
+   * <p>插件id</p>
    */
   PluginId?: string
   /**
-   * 插件版本号
+   * <p>插件版本号</p>
    */
   PluginVersion?: number
   /**
-   * 插件基础信息
+   * <p>插件基础信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Profile?: PluginProfile
   /**
-   * 插件统计信息
+   * <p>插件统计信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Statistics?: PluginStatistics
@@ -354,16 +354,16 @@ export interface Plugin {
    */
   Status?: number
   /**
-   * 工具列表
+   * <p>工具列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ToolList?: Array<Tool>
   /**
-   * 更新时间，Unix时间戳
+   * <p>更新时间，Unix时间戳</p>
    */
   UpdateTime?: string
   /**
-   * 用户维度的插件状态信息
+   * <p>用户维度的插件状态信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   UserState?: PluginUserState
@@ -7650,15 +7650,15 @@ export interface NodeRunLog {
  */
 export interface DescribeSkillDetailRequest {
   /**
-   * skillID
+   * <p>skillID</p>
    */
   SkillId: string
   /**
-   * 空间ID
+   * <p>空间ID</p>
    */
   SpaceId: string
   /**
-   * 版本过滤条件(多个Filter之间为AND关系,同一Filter的多个Values为OR关系): - Perspective: 视角枚举,字符串单值,Values 长度必须为 1,多值视为非法;仅作用于详情返回的 version_list 裁剪,不决定接口本身可见性;不传默认 USER (USER=使用者视角,version_list 仅返回已上线版本 / EDITOR=编辑者视角,version_list 返回全部存活版本 / ALL=全量视角,同 EDITOR)
+   * <p>版本过滤条件(多个Filter之间为AND关系,同一Filter的多个Values为OR关系): - Perspective: 视角枚举,字符串单值,Values 长度必须为 1,多值视为非法;仅作用于详情返回的 version_list 裁剪,不决定接口本身可见性;不传默认 USER (USER=使用者视角,version_list 仅返回已上线版本 / EDITOR=编辑者视角,version_list 返回全部存活版本 / ALL=全量视角,同 EDITOR)</p>
    */
   VersionFilterList?: Array<Filter>
 }
@@ -11305,7 +11305,7 @@ export interface DescribeConflictQARequest {
  */
 export interface DescribeSkillDetailResponse {
   /**
-   * skill详情
+   * <p>skill详情</p>
    */
   SkillDetail?: SkillDetail
   /**

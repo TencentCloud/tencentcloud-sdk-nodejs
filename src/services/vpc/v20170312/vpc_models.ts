@@ -5300,7 +5300,7 @@ export interface ClearRouteTableSelectionPoliciesRequest {
  */
 export interface CreateTrafficPackagesResponse {
   /**
-   * 创建的流量包ID列表。
+   * <p>创建的流量包ID列表。</p>
    */
   TrafficPackageSet?: Array<string>
   /**
@@ -7205,43 +7205,43 @@ export interface CreateCustomerGatewayResponse {
  */
 export interface TrafficPackage {
   /**
-   * 流量包唯一ID
+   * <p>流量包唯一ID</p>
    */
   TrafficPackageId?: string
   /**
-   * 流量包名称
+   * <p>流量包名称</p>
    */
   TrafficPackageName?: string
   /**
-   * 流量包总量，单位GB
+   * <p>流量包总量，单位GB</p>
    */
   TotalAmount?: number
   /**
-   * 流量包剩余量，单位GB
+   * <p>流量包剩余量，单位GB</p>
    */
   RemainingAmount?: number
   /**
-   * 流量包状态，可能的值有: AVAILABLE-可用状态， EXPIRED-已过期， EXHAUSTED-已用完， REFUNDED-已退还， DELETED-已删除
+   * <p>流量包状态，可能的值有: AVAILABLE-可用状态， EXPIRED-已过期， EXHAUSTED-已用完， REFUNDED-已退还， DELETED-已删除</p>
    */
   Status?: string
   /**
-   * 流量包创建时间
+   * <p>流量包创建时间</p>
    */
   CreatedTime?: string
   /**
-   * 流量包截止时间
+   * <p>流量包截止时间</p>
    */
   Deadline?: string
   /**
-   * 已使用的流量，单位GB
+   * <p>已使用的流量，单位GB</p>
    */
   UsedAmount?: number
   /**
-   * 流量包标签
+   * <p>流量包标签</p>
    */
   TagSet?: Array<Tag>
   /**
-   * 区分闲时流量包与全时流量包
+   * <p>区分闲时流量包与全时流量包</p>
    */
   DeductType?: string
 }
@@ -15262,30 +15262,15 @@ export interface ModifyPrivateNatGatewayTranslationAclRuleRequest {
  */
 export interface CreateTrafficPackagesRequest {
   /**
-   * 流量包规格。可选值:
-<li>10: 10GB流量，有效期一个月</li>
-<li>50: 50GB流量，有效期一个月</li>
-<li>512: 512GB流量，有效期一个月</li>
-<li>1024: 1TB流量，有效期一个月</li>
-<li>5120: 5TB流量，有效期一个月</li>
-<li>51200: 50TB流量，有效期一个月</li>
-<li>60: 60GB流量，有效期半年</li>
-<li>300: 300GB流量，有效期半年</li>
-<li>3072: 3TB流量，有效期半年</li>
-<li>6144: 6TB流量，有效期半年</li>
-<li>30720: 30TB流量，有效期半年</li>
-<li>61440: 60TB流量，有效期半年</li>
-<li>307200: 300TB流量，有效期半年</li>
+   * <p>流量包规格。可选值:</p><li>10: 10GB流量，有效期一个月</li><li>50: 50GB流量，有效期一个月</li><li>512: 512GB流量，有效期一个月</li><li>1024: 1TB流量，有效期一个月</li><li>5120: 5TB流量，有效期一个月</li><li>51200: 50TB流量，有效期一个月</li><li>60: 60GB流量，有效期半年</li><li>300: 300GB流量，有效期半年</li><li>3072: 3TB流量，有效期半年</li><li>6144: 6TB流量，有效期半年</li><li>30720: 30TB流量，有效期半年</li><li>61440: 60TB流量，有效期半年</li><li>307200: 300TB流量，有效期半年</li>
    */
   TrafficAmount: number
   /**
-   * 流量包数量，可选范围 1~20。
+   * <p>流量包数量，可选范围 1~20。</p>
    */
   TrafficPackageCount?: number
   /**
-   * 抵扣类型，默认为 FULL_TIME，可选值: 
-<li>FULL_TIME: 全时流量包</li>
-<li>IDLE_TIME: 闲时流量包</li>
+   * <p>抵扣类型，默认为 FULL_TIME，可选值: </p><li>FULL_TIME: 全时流量包</li><li>IDLE_TIME: 闲时流量包</li>
    */
   DeductType?: string
 }

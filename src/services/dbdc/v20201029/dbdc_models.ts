@@ -106,6 +106,28 @@ export interface DestroyDBCustomClusterRequest {
 }
 
 /**
+ * ModifyDBCustomClusterAddon请求参数结构体
+ */
+export interface ModifyDBCustomClusterAddonRequest {
+  /**
+   * <p>集群 ID</p>
+   */
+  ClusterId: string
+  /**
+   * <p>组件名称</p>
+   */
+  AddonName: string
+  /**
+   * <p>启用或禁用组件功能</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 禁用</li></ul>
+   */
+  Enabled?: boolean
+  /**
+   * <p>组件配置</p><p>需要填写完整的 Json 文本，如果需要清空规则，则直接传 &quot;{}&quot;。</p>
+   */
+  AddonConfig?: string
+}
+
+/**
  * DB Custom 资源任务状态信息。
  */
 export interface TaskResourceStatus {
@@ -120,6 +142,16 @@ export interface TaskResourceStatus {
 }
 
 /**
+ * DescribeDBCustomClusterAddons请求参数结构体
+ */
+export interface DescribeDBCustomClusterAddonsRequest {
+  /**
+   * <p>集群 ID</p>
+   */
+  ClusterId: string
+}
+
+/**
  * DescribeDBCustomClusterResources请求参数结构体
  */
 export interface DescribeDBCustomClusterResourcesRequest {
@@ -127,6 +159,20 @@ export interface DescribeDBCustomClusterResourcesRequest {
    * <p>集群ID</p>
    */
   ClusterId: string
+}
+
+/**
+ * 创建 DB Custom 集群时的组件配置参数
+ */
+export interface DBCustomAddonSpec {
+  /**
+   * <p>组件名称</p>
+   */
+  AddonName: string
+  /**
+   * <p>启用状态</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 不启用</li></ul>
+   */
+  Enabled: boolean
 }
 
 /**
@@ -191,21 +237,17 @@ export interface DeleteDBCustomDisasterRecoverGroupsResponse {
 }
 
 /**
- * DB Custom 节点系统盘信息。
+ * ModifyDBCustomClusterAddon返回参数结构体
  */
-export interface SystemDisk {
+export interface ModifyDBCustomClusterAddonResponse {
   /**
-   * <p>磁盘类型</p><p>枚举值：</p><ul><li>CLOUD_HSSD： 增强型云硬盘</li></ul>
+   * <p>任务 ID</p>
    */
-  DiskType: string
+  TaskId?: number
   /**
-   * <p>磁盘大小</p><p>单位：GiB</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  DiskSize: number
-  /**
-   * <p>磁盘ID</p>
-   */
-  DiskId?: string
+  RequestId?: string
 }
 
 /**
@@ -287,6 +329,32 @@ export interface ModifyInstanceNameResponse {
 }
 
 /**
+ * DB Custom 组件信息。
+ */
+export interface DBCustomAddon {
+  /**
+   * <p>组件名称</p>
+   */
+  AddonName?: string
+  /**
+   * <p>组件展示名称</p>
+   */
+  DisplayName?: string
+  /**
+   * <p>组件版本</p>
+   */
+  Version?: string
+  /**
+   * <p>组件描述</p>
+   */
+  Description?: string
+  /**
+   * <p>是否默认启用</p><p>枚举值：</p><ul><li>true： 默认启用</li><li>false： 默认不启用</li></ul>
+   */
+  DefaultEnabled?: boolean
+}
+
+/**
  * DescribeDBCustomClusterNodeConfig请求参数结构体
  */
 export interface DescribeDBCustomClusterNodeConfigRequest {
@@ -338,6 +406,36 @@ export interface StopDBCustomNodesResponse {
 }
 
 /**
+ * DB Custom 集群的组件信息
+ */
+export interface DBCustomClusterAddon {
+  /**
+   * <p>组件名称</p>
+   */
+  AddonName?: string
+  /**
+   * <p>展示名称</p>
+   */
+  DisplayName?: string
+  /**
+   * <p>组件版本</p>
+   */
+  Version?: string
+  /**
+   * <p>组件描述</p>
+   */
+  Description?: string
+  /**
+   * <p>启用状态</p><p>枚举值：</p><ul><li>true： 已启用</li><li>false： 未启用</li></ul>
+   */
+  Enabled?: boolean
+  /**
+   * <p>下发状态</p><p>枚举值：</p><ul><li>true： 已下发至集群</li><li>false： 还未下发至集群</li></ul>
+   */
+  Applied?: boolean
+}
+
+/**
  * ModifyDBCustomNodeAttributes返回参数结构体
  */
 export interface ModifyDBCustomNodeAttributesResponse {
@@ -368,6 +466,24 @@ export interface CreateDBCustomClusterResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * ModifyDBCustomDisasterRecoverGroupTags请求参数结构体
+ */
+export interface ModifyDBCustomDisasterRecoverGroupTagsRequest {
+  /**
+   * <p>置放群组ID</p>
+   */
+  DisasterRecoverGroupId: string
+  /**
+   * <p>为 DB Custom 置放群组绑定的标签信息</p><p>入参限制：参考标签侧的限制</p><p>如果置放群组未关联输入的标签键，则增加关联；若已关联，则将该置放群组关联的键对应的标签值修改为输入值。本接口中 AddTags 和 DeleteTagKeys 二者必须存在其一，且二者不能包含相同的标签键。</p>
+   */
+  AddTags?: Array<Tag>
+  /**
+   * <p>需要解关联的标签Key</p><p>本接口中 AddTags 和 DeleteTagKeys 二者必须存在其一，且二者不能包含相同的标签键。</p>
+   */
+  DeleteTagKeys?: Array<string>
 }
 
 /**
@@ -475,6 +591,10 @@ export interface CreateDBCustomClusterRequest {
    * <p>集群标签</p>
    */
   Tags?: Array<Tag>
+  /**
+   * <p>组件配置</p>
+   */
+  Addons?: Array<DBCustomAddonSpec>
   /**
    * <p>客户端Token</p>
    */
@@ -836,6 +956,21 @@ export interface DescribeHostListResponse {
    * 主机详情
    */
   Hosts: Array<HostDetail>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DescribeDBCustomClusterAddons返回参数结构体
+ */
+export interface DescribeDBCustomClusterAddonsResponse {
+  /**
+   * <p>组件列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AddonSet?: Array<DBCustomClusterAddon>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -1504,17 +1639,33 @@ export interface CreateDBCustomNodesRequest {
 }
 
 /**
- * RebootDBCustomNodes请求参数结构体
+ * DescribeDBCustomClusterAddonConfig返回参数结构体
  */
-export interface RebootDBCustomNodesRequest {
+export interface DescribeDBCustomClusterAddonConfigResponse {
   /**
-   * <p>节点 ID 列表</p><p>入参限制：最多支持 100 个</p>
+   * <p>组件名称</p>
    */
-  NodeIds: Array<string>
+  AddonName?: string
   /**
-   * <p>关机类型</p><p>枚举值：</p><ul><li>SOFT： 软关机</li><li>HARD： 硬关机</li><li>SOFT_FIRST： 优先软关机，失败再执行硬关机</li></ul><p>默认值：SOFT</p>
+   * <p>组件配置</p>
    */
-  StopType?: string
+  AddonConfig?: string
+  /**
+   * <p>组件版本号</p>
+   */
+  Version?: string
+  /**
+   * <p>组件启用状态</p><p>枚举值：</p><ul><li>true： 已启用</li><li>false： 未启用</li></ul>
+   */
+  Enabled?: boolean
+  /**
+   * <p>配置下发状态</p><p>枚举值：</p><ul><li>true： 已下发</li><li>false： 下发中</li></ul>
+   */
+  Applied?: boolean
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -2076,6 +2227,20 @@ export interface DescribeDBCustomClustersResponse {
 }
 
 /**
+ * AddDBCustomClusterContainerSubnets返回参数结构体
+ */
+export interface AddDBCustomClusterContainerSubnetsResponse {
+  /**
+   * <p>本次添加容器子网的任务ID</p>
+   */
+  TaskId?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DeleteDBCustomNodesDisasterRecoverGroup请求参数结构体
  */
 export interface DeleteDBCustomNodesDisasterRecoverGroupRequest {
@@ -2328,6 +2493,10 @@ export interface DBCustomNode {
    */
   ImageId?: string
   /**
+   * <p>镜像类型</p><p>枚举值：</p><ul><li>PUBLIC_IMAGE： 公共镜像</li><li>PRIVATE_IMAGE： 私有镜像</li></ul>
+   */
+  ImageType?: string
+  /**
    * <p>节点SSH Endpoint 所属的VPC ID</p>
    */
   VpcId?: string
@@ -2469,6 +2638,24 @@ export interface RenewDBCustomNodeResponse {
 }
 
 /**
+ * DB Custom 节点系统盘信息。
+ */
+export interface SystemDisk {
+  /**
+   * <p>磁盘类型</p><p>枚举值：</p><ul><li>CLOUD_HSSD： 增强型云硬盘</li></ul>
+   */
+  DiskType: string
+  /**
+   * <p>磁盘大小</p><p>单位：GiB</p>
+   */
+  DiskSize: number
+  /**
+   * <p>磁盘ID</p>
+   */
+  DiskId?: string
+}
+
+/**
  * DB Custom 集群节点信息。
  */
 export interface DBCustomClusterNode {
@@ -2532,6 +2719,11 @@ export interface StartDBCustomNodesRequest {
 }
 
 /**
+ * DescribeDBCustomAddons请求参数结构体
+ */
+export type DescribeDBCustomAddonsRequest = null
+
+/**
  * DescribeDBCustomNodeSecurityGroups返回参数结构体
  */
 export interface DescribeDBCustomNodeSecurityGroupsResponse {
@@ -2588,6 +2780,21 @@ export interface DeleteDBCustomDisasterRecoverGroupsRequest {
    * <p>置放群组ID</p><p>入参限制：数量上限为10。若置放群组内有节点，需要先移除。</p>
    */
   DisasterRecoverGroupIds: Array<string>
+}
+
+/**
+ * DescribeDBCustomAddons返回参数结构体
+ */
+export interface DescribeDBCustomAddonsResponse {
+  /**
+   * <p>DB Custom 支持的组件列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  AddonSet?: Array<DBCustomAddon>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -2791,21 +2998,17 @@ export interface ModifyDBCustomNodeAttributesRequest {
 }
 
 /**
- * ModifyDBCustomDisasterRecoverGroupTags请求参数结构体
+ * AddDBCustomClusterContainerSubnets请求参数结构体
  */
-export interface ModifyDBCustomDisasterRecoverGroupTagsRequest {
+export interface AddDBCustomClusterContainerSubnetsRequest {
   /**
-   * <p>置放群组ID</p>
+   * <p>集群ID</p><p>参数格式：dbcc-vduu0jih</p>
    */
-  DisasterRecoverGroupId: string
+  ClusterId: string
   /**
-   * <p>为 DB Custom 置放群组绑定的标签信息</p><p>入参限制：参考标签侧的限制</p><p>如果置放群组未关联输入的标签键，则增加关联；若已关联，则将该置放群组关联的键对应的标签值修改为输入值。本接口中 AddTags 和 DeleteTagKeys 二者必须存在其一，且二者不能包含相同的标签键。</p>
+   * <p>集群容器子网</p><p>参数格式：subnet-clk8il4i</p>
    */
-  AddTags?: Array<Tag>
-  /**
-   * <p>需要解关联的标签Key</p><p>本接口中 AddTags 和 DeleteTagKeys 二者必须存在其一，且二者不能包含相同的标签键。</p>
-   */
-  DeleteTagKeys?: Array<string>
+  SubnetIds?: Array<string>
 }
 
 /**
@@ -2987,6 +3190,20 @@ export interface DBCustomCluster {
 }
 
 /**
+ * DescribeDBCustomClusterAddonConfig请求参数结构体
+ */
+export interface DescribeDBCustomClusterAddonConfigRequest {
+  /**
+   * <p>集群 ID</p>
+   */
+  ClusterId: string
+  /**
+   * <p>组件名称</p>
+   */
+  AddonName: string
+}
+
+/**
  * 设备信息
  */
 export interface DeviceInfo {
@@ -3139,4 +3356,18 @@ export interface ResetDBCustomNodeResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * RebootDBCustomNodes请求参数结构体
+ */
+export interface RebootDBCustomNodesRequest {
+  /**
+   * <p>节点 ID 列表</p><p>入参限制：最多支持 100 个</p>
+   */
+  NodeIds: Array<string>
+  /**
+   * <p>关机类型</p><p>枚举值：</p><ul><li>SOFT： 软关机</li><li>HARD： 硬关机</li><li>SOFT_FIRST： 优先软关机，失败再执行硬关机</li></ul><p>默认值：SOFT</p>
+   */
+  StopType?: string
 }

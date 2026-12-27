@@ -186,6 +186,7 @@ import {
   RawImageWatermarkInput,
   ImageEraseObjectConfig,
   CloneViralAIGC,
+  ViewImage,
   DescribeImageSpriteTemplatesRequest,
   AIDubbingTaskOutput,
   FissionTaskInfo,
@@ -371,6 +372,7 @@ import {
   DescribeMDPMPSUserInfoRequest,
   SSAIChannelInfo,
   Speakers,
+  WorkflowTrigger,
   CreateAgentRecordTaskRequest,
   DescribeBlindWatermarkTemplatesRequest,
   PureSubtitleTransResultOutput,
@@ -483,6 +485,7 @@ import {
   ProcessImageResponse,
   DescribeRTSPPullSourceAddress,
   DescribeStreamPackageLinearAssemblyChannelAlertsResponse,
+  QueryHunyuan3DTaskRequest,
   DashManifestInfo,
   VideoDramaCosInfo,
   DescribeOutputRTSPPullSettings,
@@ -556,7 +559,7 @@ import {
   AnimatedGraphicsTemplate,
   CreateInput,
   CreateOutputRTMPSettings,
-  WorkflowTrigger,
+  SubmitHunyuan3DTaskRequest,
   HLSPullSourceAddress,
   DescribeStreamPackageSourceLocationRequest,
   QueryProjectRequest,
@@ -790,6 +793,7 @@ import {
   CreateSubtitleEmbedTemplateResponse,
   ImageTaskInfo,
   CreateStreamPackageSourceLocationResponse,
+  QueryHunyuan3DTaskResponse,
   DeleteSmartSubtitleTemplateRequest,
   DescribeStreamPackageLinearAssemblyProgramSchedulesRequest,
   CreateAIAnalysisTemplateResponse,
@@ -897,6 +901,7 @@ import {
   UserDefineFaceReviewTemplateInfoForUpdate,
   DescribeInputRTMPSettings,
   CreateProcessImageTemplateResponse,
+  File3D,
   CloneViralPersona,
   AigcVideoReferenceAudioInfo,
   DeleteProcessImageTemplateResponse,
@@ -1115,6 +1120,7 @@ import {
   CreateStreamPackageLinearAssemblyProgramResponse,
   ModifyDocToVideoTaskStatusRequest,
   PoliticalAsrReviewTemplateInfo,
+  SubmitHunyuan3DTaskResponse,
   DeleteProcessImageTemplateRequest,
   SmartSubtitlesTaskInput,
   CreateAnimatedGraphicsTemplateResponse,
@@ -2111,6 +2117,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DeleteQualityControlTemplateResponse) => void
   ): Promise<DeleteQualityControlTemplateResponse> {
     return this.request("DeleteQualityControlTemplate", req, cb)
+  }
+
+  /**
+   * 提交混元 3D 任务。支持 ModelVersion=3.1 / 3.6 / 3.6-flash，并按输入维度（Prompt / ImageUrl / MultiViewImages）与 GenerateType 路由到 8 类下游模型。任务异步执行，成功后返回 TaskId，请调用 QueryHunyuan3DTask 轮询结果。参数合法性主要由下游模型校验，网关仅校验 GenerateType 枚举与请求格式；不适用的参数可能被忽略或导致下游返回错误。
+   */
+  async SubmitHunyuan3DTask(
+    req: SubmitHunyuan3DTaskRequest,
+    cb?: (error: string, rep: SubmitHunyuan3DTaskResponse) => void
+  ): Promise<SubmitHunyuan3DTaskResponse> {
+    return this.request("SubmitHunyuan3DTask", req, cb)
   }
 
   /**
@@ -3329,6 +3345,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: ActivateStreamPackageResponse) => void
   ): Promise<ActivateStreamPackageResponse> {
     return this.request("ActivateStreamPackage", req, cb)
+  }
+
+  /**
+   * 查询混元 3D 任务结果。传入 SubmitHunyuan3DTask 返回的 TaskId 轮询任务状态：WAIT（排队或等待）、RUN（执行中）、DONE（成功，ResultFile3Ds 有值）、FAIL（失败，ErrorCode / ErrorMessage 有值）。任务执行失败走平铺 ErrorCode / ErrorMessage；接口调用本身的错误（如 TaskId 不存在）走 Response.Error 错误信封。
+   */
+  async QueryHunyuan3DTask(
+    req: QueryHunyuan3DTaskRequest,
+    cb?: (error: string, rep: QueryHunyuan3DTaskResponse) => void
+  ): Promise<QueryHunyuan3DTaskResponse> {
+    return this.request("QueryHunyuan3DTask", req, cb)
   }
 
   /**

@@ -516,35 +516,48 @@ export interface ProductSpec {
  */
 export interface SSLConfig {
   /**
-   * SSL加密状态，
-enable-已开启
-disable-未开启
-enable_doing-开启中
-disable_doing-关闭中
-renew_doing-更新中
-wait_doing-等待维护时间内执行
+   * <p>SSL加密状态，<br>enable-已开启<br>disable-未开启<br>enable_doing-开启中<br>disable_doing-关闭中<br>renew_doing-更新中<br>wait_doing-等待维护时间内执行</p>
    */
   Encryption?: string
   /**
-   * SSL证书有效期，时间格式 YYYY-MM-DD HH:MM:SS
+   * <p>SSL证书有效期，时间格式 YYYY-MM-DD HH:MM:SS</p>
    */
   SSLValidityPeriod?: string
   /**
-   * SSL证书有效性，0-无效，1-有效
+   * <p>SSL证书有效性，0-无效，1-有效</p>
    */
   SSLValidity?: number
   /**
-   * 是否是KMS的CMK证书
+   * <p>是否是KMS的CMK证书</p>
    */
   IsKMS?: number
   /**
-   * KMS中购买的用户主密钥ID（CMK）
+   * <p>KMS中购买的用户主密钥ID（CMK）</p>
    */
   CMKId?: string
   /**
-   * CMK所属的地域，不同地域的CMK数据不互通
+   * <p>CMK所属的地域，不同地域的CMK数据不互通</p>
    */
   CMKRegion?: string
+  /**
+   * <p>SSL证书来源（云端/自定义）</p>
+   */
+  CertificateSource?: string
+  /**
+   * <p>自定义SSL证书ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CertificateName?: string
+  /**
+   * <p>自定义SSL证书中携带的SAN信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  SubjectAltName?: Array<string>
+  /**
+   * <p>自定义SSL证书生效日期</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CertBeginTime?: string
 }
 
 /**
@@ -3976,6 +3989,10 @@ export interface DBInstance {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ThroughputPerformance?: number
+  /**
+   * <p>是否开启强密码策略</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 开启中</li><li>2： 已开启</li><li>3： 开启失败</li></ul>
+   */
+  PasswordPolicyStatus?: number
 }
 
 /**
@@ -4099,78 +4116,82 @@ export interface CreateBasicDBInstancesRequest {
  */
 export interface DescribeDBInstancesAttributeResponse {
   /**
-   * 实例ID
+   * <p>实例ID</p>
    */
   InstanceId?: string
   /**
-   * 定期备份状态 enable-开启，disable-关闭
+   * <p>定期备份状态 enable-开启，disable-关闭</p>
    */
   RegularBackupEnable?: string
   /**
-   * 定期备份保留天数 [90 - 3650]天
+   * <p>定期备份保留天数 [90 - 3650]天</p>
    */
   RegularBackupSaveDays?: number
   /**
-   * 定期备份策略 years-每年，quarters-每季度，months-每月
+   * <p>定期备份策略 years-每年，quarters-每季度，months-每月</p>
    */
   RegularBackupStrategy?: string
   /**
-   * 定期备份保留个数
+   * <p>定期备份保留个数</p>
    */
   RegularBackupCounts?: number
   /**
-   * 定期备份开始日期，格式-YYYY-MM-DD 默认当前日期
+   * <p>定期备份开始日期，格式-YYYY-MM-DD 默认当前日期</p>
    */
   RegularBackupStartTime?: string
   /**
-   * 阻塞进程阈值，单位毫秒
+   * <p>阻塞进程阈值，单位毫秒</p>
    */
   BlockedThreshold?: number
   /**
-   * 慢SQL、阻塞、死锁扩展事件文件保留时长
+   * <p>慢SQL、阻塞、死锁扩展事件文件保留时长</p>
    */
   EventSaveDays?: number
   /**
-   * TDE透明数据加密配置
+   * <p>TDE透明数据加密配置</p>
    */
   TDEConfig?: TDEConfigAttribute
   /**
-   * SSL加密
+   * <p>SSL加密</p>
    */
   SSLConfig?: SSLConfig
   /**
-   * 双节点备机只读信息
+   * <p>双节点备机只读信息</p>
    */
   DrReadableInfo?: DrReadableInfo
   /**
-   * 等待回收的IP列表
+   * <p>等待回收的IP列表</p>
    */
   OldVipList?: Array<OldVip>
   /**
-   * 操作日志采集状态，enable-采集中，disable-不可用，renew_doing-配置开启或关闭中
+   * <p>操作日志采集状态，enable-采集中，disable-不可用，renew_doing-配置开启或关闭中</p>
    */
   XEventStatus?: string
   /**
-   * 多节点备机只读信息
+   * <p>多节点备机只读信息</p>
    */
   MultiDrReadableInfo?: Array<DrReadableInfo>
   /**
-   * 是否开启磁盘加密，1-开启，0-未开启
+   * <p>是否开启磁盘加密，1-开启，0-未开启</p>
    */
   IsDiskEncryptFlag?: number
   /**
-   * 是否安全限制部分功能，0-没有限制，1-有限制。限制的功能有：修改可用区、迁移变配、DTS数据迁移等
+   * <p>是否安全限制部分功能，0-没有限制，1-有限制。限制的功能有：修改可用区、迁移变配、DTS数据迁移等</p>
    */
   IsSafetyLimited?: number
   /**
-   * 是否支持创建SA权限账号，0-不支持，1-支持
+   * <p>是否支持创建SA权限账号，0-不支持，1-支持</p>
    */
   IsSupportSA?: number
   /**
-   * 慢SQL阈值，单位毫秒
+   * <p>慢SQL阈值，单位毫秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   SlowLogThreshold?: number
+  /**
+   * <p>密码复杂度增强状态</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 开启中</li><li>2： 已开启</li><li>3： 开启失败</li></ul>
+   */
+  PasswordPolicyStatus?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -4881,7 +4902,7 @@ export interface DeleteDBInstanceResponse {
  */
 export interface DescribeDBInstancesAttributeRequest {
   /**
-   * 实例ID
+   * <p>实例ID</p>
    */
   InstanceId: string
 }

@@ -924,11 +924,11 @@ export interface QuotaInfo {
  */
 export interface DescribeApiKeyListResponse {
   /**
-   * API 密钥列表。
+   * <p>API 密钥列表。</p>
    */
   ApiKeySet?: Array<ApiKeyDetail>
   /**
-   * 符合条件的 API 密钥总数。
+   * <p>符合条件的 API 密钥总数。</p>
    */
   TotalCount?: number
   /**
@@ -1926,23 +1926,23 @@ export interface ModifyTokenPlanApiKeyResponse {
  */
 export interface DescribeApiKeyListRequest {
   /**
-   * 平台类型。当前支持填值：maas
+   * <p>平台类型。当前支持填值：maas</p>
    */
   Platform?: string
   /**
-   * 返回数量，默认为 20，最大值为 100。
+   * <p>返回数量，默认为 20，最大值为 100。</p>
    */
   Limit?: number
   /**
-   * 偏移量，默认为 0。
+   * <p>偏移量，默认为 0。</p>
    */
   Offset?: number
   /**
-   * 过滤条件列表。支持的过滤字段：apikeyId（API 密钥 ID）、apiKeyName（名称）、platform（平台类型）、status（状态）、bindType（绑定类型）。
+   * <p>过滤条件列表。支持的过滤字段：apikeyId（API 密钥 ID）、apiKeyName（名称）、platform（平台类型）、status（状态）、bindType（绑定类型）。</p>
    */
   Filters?: Array<RequestFilter>
   /**
-   * 排序条件列表。支持的排序字段：apiKeyName
+   * <p>排序条件列表。支持的排序字段：apiKeyName</p>
    */
   Sorts?: Array<RequestSort>
 }
@@ -2242,15 +2242,15 @@ export interface DescribeTokenPlanPersonalPackageRequest {
  */
 export interface DescribeApiKeyRequest {
   /**
-   * 平台类型。当前支持填值：maas
+   * <p>平台类型。当前支持填值：maas</p>
    */
   Platform: string
   /**
-   * API 密钥 ID，与 ApiKey 至少需传入其一，优先使用 ApiKeyId。
+   * <p>API 密钥 ID，与 ApiKey 至少需传入其一，优先使用 ApiKeyId。</p>
    */
   ApiKeyId?: string
   /**
-   * API 密钥明文，与 ApiKeyId 至少需传入其一。
+   * <p>API 密钥明文，与 ApiKeyId 至少需传入其一。</p>
    */
   ApiKey?: string
 }
@@ -2888,75 +2888,75 @@ export interface ModelCapability {
  */
 export interface DescribeApiKeyResponse {
   /**
-   * API 密钥 ID。
+   * <p>API 密钥 ID。</p>
    */
   ApiKeyId?: string
   /**
-   * 名称。
+   * <p>名称。</p>
    */
   Name?: string
   /**
-   * API 密钥值（明文）。
+   * <p>API 密钥值（明文）。</p>
    */
   ApiKey?: string
   /**
-   * 备注。
+   * <p>备注。</p>
    */
   Remark?: string
   /**
-   * 平台类型。枚举：maas
+   * <p>平台类型。枚举：maas</p>
    */
   Platform?: string
   /**
-   * 主账号。
+   * <p>主账号。</p>
    */
   Uin?: string
   /**
-   * 子账号。
+   * <p>子账号。</p>
    */
   SubUin?: string
   /**
-   * 状态。取值：enable（启用）、disable（禁用）。
+   * <p>状态。取值：enable（启用）、disable（禁用）。</p>
    */
   Status?: string
   /**
-   * 绑定类型。取值：all（全部模型和接入点）、model_all_endpoint_custom（全部模型+自定义接入点）、model_custom_endpoint_all（自定义模型+全部接入点）、model_custom_endpoint_custom（自定义模型+自定义接入点）。
+   * <p>绑定类型。取值：all（全部模型和接入点）、model_all_endpoint_custom（全部模型+自定义接入点）、model_custom_endpoint_all（自定义模型+全部接入点）、model_custom_endpoint_custom（自定义模型+自定义接入点）。</p>
    */
   BindType?: string
   /**
-   * 创建时间。格式：YYYY-MM-DD HH:mm:ss。
+   * <p>创建时间。格式：YYYY-MM-DD HH:mm:ss。</p>
    */
   CreateTime?: string
   /**
-   * 更新时间。格式：YYYY-MM-DD HH:mm:ss。
+   * <p>更新时间。格式：YYYY-MM-DD HH:mm:ss。</p>
    */
   UpdateTime?: string
   /**
-   * 应用 ID。
+   * <p>应用 ID。</p>
    */
   AppId?: string
   /**
-   * 是否可编辑。true 表示可编辑，false 表示不可编辑。
+   * <p>是否可编辑。true 表示可编辑，false 表示不可编辑。</p>
    */
   Editable?: boolean
   /**
-   * 绑定资源列表，区分 endpoint 和 model 类型。
+   * <p>绑定资源列表，区分 endpoint 和 model 类型。</p>
    */
   BindingItems?: Array<BindingItem>
   /**
-   * IP 白名单列表。支持 IPv4和 CIDR 格式。空数组表示不限制 IP。
+   * <p>IP 白名单列表。支持 IPv4和 CIDR 格式。空数组表示不限制 IP。</p>
    */
   IpWhitelist?: Array<string>
   /**
-   * 当Platform为maas时该字段为空
+   * <p>当Platform为maas时该字段为空</p>
    */
   Creator?: string
   /**
-   * Token 限额多维度信息。未配置限额时不返回该字段。
+   * <p>Token 限额多维度信息。未配置限额时不返回该字段。</p>
    */
   QuotaSet?: Array<QuotaInfo>
   /**
-   * Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽
+   * <p>Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽</p>
    */
   QuotaStatus?: string
   /**
