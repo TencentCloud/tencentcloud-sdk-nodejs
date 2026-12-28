@@ -2338,6 +2338,16 @@ it("cwp.v20180228.EditTags", async function () {
     }
 })
 
+it("cwp.v20180228.ModifyRaspAutoOpenConfig", async function () {
+    try {
+       const data = await client.ModifyRaspAutoOpenConfig({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cwp.v20180228.DescribeRaspRules", async function () {
     try {
        const data = await client.DescribeRaspRules({})
@@ -3141,6 +3151,16 @@ it("cwp.v20180228.ModifyWebHookRule", async function () {
 it("cwp.v20180228.DescribeVulDefencePluginExceptionCount", async function () {
     try {
        const data = await client.DescribeVulDefencePluginExceptionCount({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cwp.v20180228.DescribeRaspAutoOpenConfig", async function () {
+    try {
+       const data = await client.DescribeRaspAutoOpenConfig({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

@@ -138,6 +138,16 @@ it("makers.v20261113.CreateDeployment", async function () {
     }
 })
 
+it("makers.v20261113.ModifyDomainHttpConfig", async function () {
+    try {
+       const data = await client.ModifyDomainHttpConfig({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("makers.v20261113.DeleteProjectCustomDomains", async function () {
     try {
        const data = await client.DeleteProjectCustomDomains({})

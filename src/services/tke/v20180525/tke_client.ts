@@ -251,6 +251,7 @@ import {
   EksCiRegionInfo,
   DescribeEdgeClusterInstancesRequest,
   DeleteGlobalMaintenanceWindowAndExclusionRequest,
+  SyncClusterSecurityGroupVpcCIDRsRequest,
   DisableClusterAuditRequest,
   SyncPrometheusTempRequest,
   DeleteBackupStorageLocationResponse,
@@ -321,6 +322,7 @@ import {
   ModifyExternalNodePoolResponse,
   DescribePrometheusAlertPolicyRequest,
   DeleteClusterAsGroupsResponse,
+  SyncClusterSecurityGroupVpcCIDRsResponse,
   ModifyClusterRuntimeConfigRequest,
   UpgradePlan,
   DescribeUserPermissionsRequest,
@@ -3091,6 +3093,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeRIUtilizationDetailResponse) => void
   ): Promise<DescribeRIUtilizationDetailResponse> {
     return this.request("DescribeRIUtilizationDetail", req, cb)
+  }
+
+  /**
+   * 修改独占CLB绑定的自定义安全组
+   */
+  async SyncClusterSecurityGroupVpcCIDRs(
+    req: SyncClusterSecurityGroupVpcCIDRsRequest,
+    cb?: (error: string, rep: SyncClusterSecurityGroupVpcCIDRsResponse) => void
+  ): Promise<SyncClusterSecurityGroupVpcCIDRsResponse> {
+    return this.request("SyncClusterSecurityGroupVpcCIDRs", req, cb)
   }
 
   /**

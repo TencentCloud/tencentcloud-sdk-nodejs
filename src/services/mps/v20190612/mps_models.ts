@@ -891,13 +891,25 @@ export interface AiAnalysisTaskReelOutput {
    */
   VideoPath?: string
   /**
+   * <p>解说视频FileId。</p>
+   */
+  VideoFileId?: string
+  /**
    * <p>解说视频路径列表。</p><p><strong>注意</strong>：</p><ol><li>当返回一个文件时，<code>VideoPath</code>返回一个文件路径，<code>VideoPaths</code>也会填充同样路径的一个元素。</li><li>当返回多个文件时，<code>VideoPath</code>返回为空字符串，<code>VideoPaths</code>返回多文件路径列表。</li></ol>
    */
   VideoPaths?: Array<string>
   /**
+   * <p>解说视频FileId列表。</p><p><strong>注意</strong>：</p><ol><li>当返回一个文件时，<code>VideoFileId</code>返回一个文件FileId，<code>VideoFileIds</code>也会填充同样FileId的一个元素。</li><li>当返回多个文件时，<code>VideoFileId</code>返回为空字符串，<code>VideoFileIds</code>返回多文件FileId列表。</li></ol>
+   */
+  VideoFileIds?: Array<string>
+  /**
    * <p>脚本文件路径</p>
    */
   ScriptPath?: string
+  /**
+   * <p>脚本文件FileId。</p>
+   */
+  ScriptFileId?: string
   /**
    * <p>多个脚本文件路径</p>
    */
@@ -3087,6 +3099,10 @@ export interface MediaTranscodeItem {
    */
   OutputStorage?: TaskOutputStorage
   /**
+   * <p>vod结果Fileld</p>
+   */
+  FileId?: string
+  /**
    * <p>转码后的视频文件路径。</p>
    */
   Path?: string
@@ -3296,7 +3312,7 @@ export interface ModifyProcessImageTemplateRequest {
  */
 export interface TaskOutputStorage {
   /**
-   * <p>媒体处理输出对象存储位置的类型，支持：</p><li>COS：COS存储</li><li>AWS-S3：AWS 存储，只适用于AWS任务，且要求同区域</li><li> VOD：点播专业版 </li>
+   * <p>媒体处理输出对象存储位置的类型，支持：</p><li>COS：COS存储</li><li>AWS-S3：AWS 存储，只适用于AWS任务，且要求同区域</li><li> VOD：点播存储 </li>
    */
   Type: string
   /**
@@ -3310,7 +3326,7 @@ export interface TaskOutputStorage {
    */
   S3OutputStorage?: S3OutputStorage
   /**
-   * <p>当 Type 为 VOD 时有效，则该项为必填，表示媒体处理 点播专业版 输出位置。</p>
+   * <p>当 Type 为 VOD 时有效，则该项为必填，表示媒体处理点播存储输出位置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   VODOutputStorage?: VODOutputStorage
@@ -4466,6 +4482,10 @@ export interface SubtitleTransResultItem {
    * <p>字幕文件FileId。</p>
    */
   SubtitleFileId?: string
+  /**
+   * <p>翻译字幕压制视频FileId</p>
+   */
+  SubtitleEmbedFileId?: string
 }
 
 /**
@@ -21489,6 +21509,10 @@ export interface VODOutputStorage {
    * <p>任务输出是否使用VOD标准版。<br>注意：不填表示使用VOD专业版。</p><p>枚举值：</p><ul><li>0： 不使用VOD标准版</li><li>1： 使用VOD标准版</li></ul>
    */
   VodBasic?: number
+  /**
+   * <p>vod区域。<br>注意：对vod区域没有特殊要求的可以不填</p>
+   */
+  AccessRegion?: string
 }
 
 /**
@@ -28285,6 +28309,10 @@ export interface SubtitleResult {
    * <p>字幕文件FileId。</p>
    */
   SubtitleFileId?: string
+  /**
+   * <p>字幕压制视频FileId。</p>
+   */
+  SubtitleEmbedFileId?: string
 }
 
 /**

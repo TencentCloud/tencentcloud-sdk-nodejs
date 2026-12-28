@@ -126,18 +126,9 @@ export interface CrossRegionStatus {
 }
 
 /**
- * StartMigrationCheck返回参数结构体
+ * ModifyDBInstancePasswordPolicy请求参数结构体
  */
-export interface StartMigrationCheckResponse {
-  /**
-   * 迁移检查流程发起后，返回的流程id
-   */
-  FlowId: number
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
-}
+export type ModifyDBInstancePasswordPolicyRequest = null
 
 /**
  * DescribeBackupStatistical返回参数结构体
@@ -494,21 +485,53 @@ export interface InstanceTask {
 }
 
 /**
- * 包括地域的产品规格配置
+ * 账号登录事件按账号聚合（分页后 ≤ PageSize 行）
  */
-export interface ProductSpec {
+export interface LoginEventPerLogin {
   /**
-   * 地域ID
+   * <p>账号名</p>
    */
-  RegionId?: number
+  LoginName?: string
   /**
-   * 可用区ID
+   * <p>登录失败次数</p>
    */
-  ZoneId?: number
+  LoginFailedCount?: number
   /**
-   * 配置信息
+   * <p>登录成功次数</p>
    */
-  Info?: Array<SpecInfo>
+  LoginSuccessCount?: number
+  /**
+   * <p>登录总次数</p>
+   */
+  LoginCount?: number
+  /**
+   * <p>登出次数</p>
+   */
+  LogoutCount?: number
+  /**
+   * <p>独立来源 IP 数</p>
+   */
+  DistinctIpCount?: number
+  /**
+   * <p>独立主机名数</p>
+   */
+  DistinctHostCount?: number
+  /**
+   * <p>登录失败率（固定 2 位小数）</p>
+   */
+  LoginFailedPercentage?: number
+  /**
+   * <p>登录成功率（固定 2 位小数）</p>
+   */
+  LoginSuccessPercentage?: number
+  /**
+   * <p>最后一次登录成功时间（UTC，YYYY-MM-DD HH:mm:ss.fff），无成功登录返回空字符串</p>
+   */
+  LastLoginSuccessTimeUtc?: string
+  /**
+   * <p>最后一次登录成功时间（北京时间，YYYY-MM-DD HH:mm:ss.fff），无成功登录返回空字符串</p>
+   */
+  LastLoginSuccessTimeLocal?: string
 }
 
 /**
@@ -568,6 +591,20 @@ export interface DescribeFlowStatusRequest {
    * 流程ID
    */
   FlowId: number
+}
+
+/**
+ * StartMigrationCheck返回参数结构体
+ */
+export interface StartMigrationCheckResponse {
+  /**
+   * 迁移检查流程发起后，返回的流程id
+   */
+  FlowId: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -1345,6 +1382,28 @@ export interface InterInstance {
 }
 
 /**
+ * DescribeLoginEventHistory返回参数结构体
+ */
+export interface DescribeLoginEventHistoryResponse {
+  /**
+   * 实例ID
+   */
+  InstanceId?: string
+  /**
+   * 查询窗口内符合条件的总记录数（用于前端分页）
+   */
+  TotalCount?: number
+  /**
+   * 当前页明细列表（≤ PageSize 行）
+   */
+  EventHistorySet?: Array<LoginEventRecord>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ModifyDBName返回参数结构体
  */
 export interface ModifyDBNameResponse {
@@ -1494,6 +1553,24 @@ export interface RunMigrationResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 包括地域的产品规格配置
+ */
+export interface ProductSpec {
+  /**
+   * 地域ID
+   */
+  RegionId?: number
+  /**
+   * 可用区ID
+   */
+  ZoneId?: number
+  /**
+   * 配置信息
+   */
+  Info?: Array<SpecInfo>
 }
 
 /**
@@ -1664,6 +1741,52 @@ export interface DescribeReadOnlyGroupDetailsResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 账号登录事件单条明细
+ */
+export interface LoginEventRecord {
+  /**
+   * <p>账号名</p>
+   */
+  LoginName?: string
+  /**
+   * <p>事件代码：LGIS-登录成功 / LGIF-登录失败 / LGO-登出</p>
+   */
+  ActionId?: string
+  /**
+   * <p>事件代码的可读描述，如 LOGIN SUCCEEDED / LOGIN FAILED / LOGOUT</p>
+   */
+  ActionIdDesc?: string
+  /**
+   * <p>事件发生时间（UTC，格式 YYYY-MM-DD HH:mm:ss.fff）</p>
+   */
+  EventTimeUtc?: string
+  /**
+   * <p>事件发生时间（北京时间，格式 YYYY-MM-DD HH:mm:ss.fff）</p>
+   */
+  EventTimeLocal?: string
+  /**
+   * <p>SQL Server 会话 ID</p>
+   */
+  SessionId?: number
+  /**
+   * <p>客户端主机名（SQL Server 2014 版本可能为空）</p>
+   */
+  HostName?: string
+  /**
+   * <p>客户端来源 IP</p>
+   */
+  ClientIp?: string
+  /**
+   * <p>客户端应用名（SQL Server 2014 版本可能为空）</p>
+   */
+  ApplicationName?: string
+  /**
+   * <p>是否成功：1-成功，0-失败</p>
+   */
+  Succeeded?: number
 }
 
 /**
@@ -2455,6 +2578,24 @@ export interface DescribeBackupUploadSizeRequest {
 }
 
 /**
+ * ModifyLoginStatus请求参数结构体
+ */
+export interface ModifyLoginStatusRequest {
+  /**
+   * <p>实例ID</p>
+   */
+  InstanceId: string
+  /**
+   * <p>账号名列表，批量操作</p>
+   */
+  AccountSet: Array<string>
+  /**
+   * <p>操作类型：disable / enable</p><p>枚举值：</p><ul><li>禁用： disable </li><li>启用： enable</li></ul>
+   */
+  LoginStatus: string
+}
+
+/**
  * StartInstanceXEvent返回参数结构体
  */
 export interface StartInstanceXEventResponse {
@@ -3184,6 +3325,38 @@ export interface ReadOnlyGroup {
    * 部署RO副本模式，0-默认不升级主实例，1-强制升级主实例完成RO部署
    */
   ReadOnlyGroupForcedUpgrade?: number
+}
+
+/**
+ * QueryMigrationCheckProcess返回参数结构体
+ */
+export interface QueryMigrationCheckProcessResponse {
+  /**
+   * 总步骤数量
+   */
+  TotalStep: number
+  /**
+   * 当前步骤编号，从1开始
+   */
+  CurrentStep: number
+  /**
+   * 所有步骤详情
+   */
+  StepDetails: Array<StepDetail>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * ModifyLoginStatus返回参数结构体
+ */
+export interface ModifyLoginStatusResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -4010,105 +4183,17 @@ export interface DescribeBackupCommandResponse {
 }
 
 /**
- * CreateBasicDBInstances请求参数结构体
+ * DescribeUploadBackupInfo请求参数结构体
  */
-export interface CreateBasicDBInstancesRequest {
+export interface DescribeUploadBackupInfoRequest {
   /**
-   * <p>实例可用区，类似ap-guangzhou-1（广州一区）；实例可售卖区域可以通过接口DescribeZones获取</p>
+   * 导入目标实例ID
    */
-  Zone: string
+  InstanceId: string
   /**
-   * <p>实例的CPU核心数</p>
+   * 备份导入任务ID，由CreateBackupMigration接口返回
    */
-  Cpu: number
-  /**
-   * <p>实例内存大小，单位GB</p>
-   */
-  Memory: number
-  /**
-   * <p>实例磁盘大小，单位GB</p>
-   */
-  Storage: number
-  /**
-   * <p>VPC子网ID，形如subnet-bdoe83fa</p>
-   */
-  SubnetId: string
-  /**
-   * <p>VPC网络ID，形如vpc-dsp338hz</p>
-   */
-  VpcId: string
-  /**
-   * <p>购买实例的宿主机类型，CLOUD_PREMIUM-虚拟机高性能云硬盘，CLOUD_SSD-虚拟机SSD云硬盘,CLOUD_HSSD-虚拟机增强型SSD云硬盘，CLOUD_BSSD-虚拟机通用型SSD云盘</p>
-   */
-  MachineType: string
-  /**
-   * <p>付费模式，取值支持 PREPAID（预付费），POSTPAID（后付费）。</p>
-   */
-  InstanceChargeType?: string
-  /**
-   * <p>项目ID</p>
-   */
-  ProjectId?: number
-  /**
-   * <p>本次购买几个实例，默认值为1。取值不超过10</p>
-   */
-  GoodsNum?: number
-  /**
-   * <p>sqlserver版本，目前所有支持的版本有：2008R2 (SQL Server 2008 R2 Enterprise)，2012SP3 (SQL Server 2012 Enterprise)，201202 (SQL Server 2012 Standard)，2014SP2 (SQL Server 2014 Enterprise)，201402 (SQL Server 2014 Standard)，2016SP1 (SQL Server 2016 Enterprise)，201602 (SQL Server 2016 Standard)，2017 (SQL Server 2017 Enterprise)，201702 (SQL Server 2017 Standard)，2019 (SQL Server 2019 Enterprise)，201902 (SQL Server 2019 Standard)。每个地域支持售卖的版本不同，可通过DescribeProductConfig接口来拉取每个地域可售卖的版本信息。不填，默认为版本2008R2。</p>
-   */
-  DBVersion?: string
-  /**
-   * <p>购买实例周期，默认取值为1，表示一个月。取值不超过48</p>
-   */
-  Period?: number
-  /**
-   * <p>安全组列表，填写形如sg-xxx的安全组ID</p>
-   */
-  SecurityGroupList?: Array<string>
-  /**
-   * <p>自动续费标志：0-正常续费  1-自动续费，默认为1自动续费。只在购买预付费实例时有效。</p>
-   */
-  AutoRenewFlag?: number
-  /**
-   * <p>是否自动使用代金券；1 - 是，0 - 否，默认不使用</p>
-   */
-  AutoVoucher?: number
-  /**
-   * <p>代金券ID数组，目前单个订单只能使用一张</p>
-   */
-  VoucherIds?: Array<string>
-  /**
-   * <p>可维护时间窗配置，以周为单位，表示周几允许维护，1-7分别代表周一到周末</p>
-   */
-  Weekly?: Array<number | bigint>
-  /**
-   * <p>可维护时间窗配置，每天可维护的开始时间</p>
-   */
-  StartTime?: string
-  /**
-   * <p>可维护时间窗配置，持续时间，单位：小时</p>
-   */
-  Span?: number
-  /**
-   * <p>新建实例绑定的标签集合</p>
-   */
-  ResourceTags?: Array<ResourceTag>
-  /**
-   * <p>系统字符集排序规则，默认：Chinese_PRC_CI_AS</p>
-   */
-  Collation?: string
-  /**
-   * <p>系统时区，默认：China Standard Time</p>
-   */
-  TimeZone?: string
-  /**
-   * <p>磁盘加密标识，0-不加密，1-加密</p>
-   */
-  DiskEncryptFlag?: number
-  /**
-   * <p>额外磁盘 IO 吞吐量，仅 CLOUD_HSSD 支持</p><p>取值范围：[0, 650]</p><p>单位：MB/s</p>
-   */
-  ThroughputPerformance?: number
+  BackupMigrationId: string
 }
 
 /**
@@ -4353,21 +4438,9 @@ export interface OpenInterCommunicationRequest {
 }
 
 /**
- * QueryMigrationCheckProcess返回参数结构体
+ * ModifyDBInstanceSecurityGroups返回参数结构体
  */
-export interface QueryMigrationCheckProcessResponse {
-  /**
-   * 总步骤数量
-   */
-  TotalStep: number
-  /**
-   * 当前步骤编号，从1开始
-   */
-  CurrentStep: number
-  /**
-   * 所有步骤详情
-   */
-  StepDetails: Array<StepDetail>
+export interface ModifyDBInstanceSecurityGroupsResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -4852,17 +4925,105 @@ export interface LogInstance {
 }
 
 /**
- * DescribeUploadBackupInfo请求参数结构体
+ * CreateBasicDBInstances请求参数结构体
  */
-export interface DescribeUploadBackupInfoRequest {
+export interface CreateBasicDBInstancesRequest {
   /**
-   * 导入目标实例ID
+   * <p>实例可用区，类似ap-guangzhou-1（广州一区）；实例可售卖区域可以通过接口DescribeZones获取</p>
    */
-  InstanceId: string
+  Zone: string
   /**
-   * 备份导入任务ID，由CreateBackupMigration接口返回
+   * <p>实例的CPU核心数</p>
    */
-  BackupMigrationId: string
+  Cpu: number
+  /**
+   * <p>实例内存大小，单位GB</p>
+   */
+  Memory: number
+  /**
+   * <p>实例磁盘大小，单位GB</p>
+   */
+  Storage: number
+  /**
+   * <p>VPC子网ID，形如subnet-bdoe83fa</p>
+   */
+  SubnetId: string
+  /**
+   * <p>VPC网络ID，形如vpc-dsp338hz</p>
+   */
+  VpcId: string
+  /**
+   * <p>购买实例的宿主机类型，CLOUD_PREMIUM-虚拟机高性能云硬盘，CLOUD_SSD-虚拟机SSD云硬盘,CLOUD_HSSD-虚拟机增强型SSD云硬盘，CLOUD_BSSD-虚拟机通用型SSD云盘</p>
+   */
+  MachineType: string
+  /**
+   * <p>付费模式，取值支持 PREPAID（预付费），POSTPAID（后付费）。</p>
+   */
+  InstanceChargeType?: string
+  /**
+   * <p>项目ID</p>
+   */
+  ProjectId?: number
+  /**
+   * <p>本次购买几个实例，默认值为1。取值不超过10</p>
+   */
+  GoodsNum?: number
+  /**
+   * <p>sqlserver版本，目前所有支持的版本有：2008R2 (SQL Server 2008 R2 Enterprise)，2012SP3 (SQL Server 2012 Enterprise)，201202 (SQL Server 2012 Standard)，2014SP2 (SQL Server 2014 Enterprise)，201402 (SQL Server 2014 Standard)，2016SP1 (SQL Server 2016 Enterprise)，201602 (SQL Server 2016 Standard)，2017 (SQL Server 2017 Enterprise)，201702 (SQL Server 2017 Standard)，2019 (SQL Server 2019 Enterprise)，201902 (SQL Server 2019 Standard)。每个地域支持售卖的版本不同，可通过DescribeProductConfig接口来拉取每个地域可售卖的版本信息。不填，默认为版本2008R2。</p>
+   */
+  DBVersion?: string
+  /**
+   * <p>购买实例周期，默认取值为1，表示一个月。取值不超过48</p>
+   */
+  Period?: number
+  /**
+   * <p>安全组列表，填写形如sg-xxx的安全组ID</p>
+   */
+  SecurityGroupList?: Array<string>
+  /**
+   * <p>自动续费标志：0-正常续费  1-自动续费，默认为1自动续费。只在购买预付费实例时有效。</p>
+   */
+  AutoRenewFlag?: number
+  /**
+   * <p>是否自动使用代金券；1 - 是，0 - 否，默认不使用</p>
+   */
+  AutoVoucher?: number
+  /**
+   * <p>代金券ID数组，目前单个订单只能使用一张</p>
+   */
+  VoucherIds?: Array<string>
+  /**
+   * <p>可维护时间窗配置，以周为单位，表示周几允许维护，1-7分别代表周一到周末</p>
+   */
+  Weekly?: Array<number | bigint>
+  /**
+   * <p>可维护时间窗配置，每天可维护的开始时间</p>
+   */
+  StartTime?: string
+  /**
+   * <p>可维护时间窗配置，持续时间，单位：小时</p>
+   */
+  Span?: number
+  /**
+   * <p>新建实例绑定的标签集合</p>
+   */
+  ResourceTags?: Array<ResourceTag>
+  /**
+   * <p>系统字符集排序规则，默认：Chinese_PRC_CI_AS</p>
+   */
+  Collation?: string
+  /**
+   * <p>系统时区，默认：China Standard Time</p>
+   */
+  TimeZone?: string
+  /**
+   * <p>磁盘加密标识，0-不加密，1-加密</p>
+   */
+  DiskEncryptFlag?: number
+  /**
+   * <p>额外磁盘 IO 吞吐量，仅 CLOUD_HSSD 支持</p><p>取值范围：[0, 650]</p><p>单位：MB/s</p>
+   */
+  ThroughputPerformance?: number
 }
 
 /**
@@ -5304,25 +5465,17 @@ export interface ModifyOpenWanIpResponse {
 }
 
 /**
- * DescribeBackupCommand请求参数结构体
+ * PauseDBInstance返回参数结构体
  */
-export interface DescribeBackupCommandRequest {
+export interface PauseDBInstanceResponse {
   /**
-   * 备份文件类型，FULL-全量备份，FULL_LOG-全量备份需要日志增量，FULL_DIFF-全量备份需要差异增量，LOG-日志备份，DIFF-差异备份
+   * <p>任务id</p>
    */
-  BackupFileType: string
+  FlowId?: number
   /**
-   * 数据库名称
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  DataBaseName: string
-  /**
-   * 是否需要恢复，NO-不需要，YES-需要
-   */
-  IsRecovery: string
-  /**
-   * 备份文件保存的路径；如果不填则默认在D:\\
-   */
-  LocalPath?: string
+  RequestId?: string
 }
 
 /**
@@ -5391,6 +5544,62 @@ export interface CreateAccountRequest {
    * 数据库实例账户信息
    */
   Accounts: Array<AccountCreateInfo>
+}
+
+/**
+ * ModifyDBInstancePasswordPolicy返回参数结构体
+ */
+export interface ModifyDBInstancePasswordPolicyResponse {
+  /**
+   * <p>流程id</p>
+   */
+  FlowId?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * 账号登录事件整体概览（通常 1 行，不受分页影响）
+ */
+export interface LoginEventOverall {
+  /**
+   * <p>账号名，ALL 表示全部账号聚合</p>
+   */
+  LoginName?: string
+  /**
+   * <p>登录失败次数（LGIF）</p>
+   */
+  LoginFailedCount?: number
+  /**
+   * <p>登录成功次数（LGIS）</p>
+   */
+  LoginSuccessCount?: number
+  /**
+   * <p>登录总次数（LGIF + LGIS）</p>
+   */
+  LoginCount?: number
+  /**
+   * <p>登出次数（LGO）</p>
+   */
+  LogoutCount?: number
+  /**
+   * <p>登录失败率（固定 2 位小数，如 12.34）</p>
+   */
+  LoginFailedPercentage?: number
+  /**
+   * <p>登录成功率（固定 2 位小数，如 87.66）</p>
+   */
+  LoginSuccessPercentage?: number
+  /**
+   * <p>独立来源 IP 数</p>
+   */
+  DistinctIpCount?: number
+  /**
+   * <p>独立主机名数</p>
+   */
+  DistinctHostCount?: number
 }
 
 /**
@@ -5915,6 +6124,44 @@ export interface CompleteExpansionResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeLoginEventStatistics请求参数结构体
+ */
+export interface DescribeLoginEventStatisticsRequest {
+  /**
+   * 实例ID，形如 mssql-xxxxxxxx
+   */
+  InstanceId: string
+  /**
+   * 账号名精确匹配；空=全部账号
+   */
+  LoginName?: string
+  /**
+   * 开始时间（北京时间，格式 YYYY-MM-DD HH:mm:ss）；空=最近 7 天
+   */
+  StartTime?: string
+  /**
+   * 结束时间（北京时间，格式 YYYY-MM-DD HH:mm:ss）；空=当前时间
+   */
+  EndTime?: string
+  /**
+   * PerLoginEventSet 分页页码，取值 [1, 100]，默认 1
+   */
+  PageIndex?: number
+  /**
+   * PerLoginEventSet 每页大小，取值 [1, 200]，默认 20
+   */
+  PageSize?: number
+  /**
+   * PerLoginEventSet 排序列，当前仅支持 LoginName，默认 LoginName
+   */
+  SortColumn?: string
+  /**
+   * PerLoginEventSet 排序方向（asc-升序，desc-降序），默认 asc
+   */
+  SortDirection?: string
 }
 
 /**
@@ -8529,6 +8776,48 @@ export interface DeleteMigrationRequest {
 }
 
 /**
+ * DescribeLoginEventHistory请求参数结构体
+ */
+export interface DescribeLoginEventHistoryRequest {
+  /**
+   * 实例ID，形如 mssql-xxxxxxxx
+   */
+  InstanceId: string
+  /**
+   * 账号名精确匹配；空=全部账号
+   */
+  LoginName?: string
+  /**
+   * 事件代码过滤：LGIS-登录成功 / LGIF-登录失败 / LGO-登出；空=全部
+   */
+  ActionId?: string
+  /**
+   * 开始时间（北京时间，格式 YYYY-MM-DD HH:mm:ss）
+   */
+  StartTime?: string
+  /**
+   * 结束时间（北京时间，格式 YYYY-MM-DD HH:mm:ss），与 StartTime 跨度需 < 14 天
+   */
+  EndTime?: string
+  /**
+   * 页码，取值 [1, 100]，默认 1
+   */
+  PageIndex?: number
+  /**
+   * 每页大小，取值 [1, 200]，默认 20
+   */
+  PageSize?: number
+  /**
+   * 排序列，当前仅支持 EventTimeLocal，默认 EventTimeLocal
+   */
+  SortColumn?: string
+  /**
+   * 排序方向（asc-升序，desc-降序），默认 desc
+   */
+  SortDirection?: string
+}
+
+/**
  * ModifyDBInstanceSecurityGroups请求参数结构体
  */
 export interface ModifyDBInstanceSecurityGroupsRequest {
@@ -8593,16 +8882,6 @@ export interface StartIncrementalMigrationResponse {
    * 流程ID
    */
   FlowId: number
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
-}
-
-/**
- * ModifyDBInstanceSecurityGroups返回参数结构体
- */
-export interface ModifyDBInstanceSecurityGroupsResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -9059,6 +9338,32 @@ export interface BalanceReadOnlyGroupRequest {
 }
 
 /**
+ * DescribeLoginEventStatistics返回参数结构体
+ */
+export interface DescribeLoginEventStatisticsResponse {
+  /**
+   * 实例ID
+   */
+  InstanceId?: string
+  /**
+   * PerLoginEventSet 符合条件的总行数（用于前端分页）
+   */
+  TotalCount?: number
+  /**
+   * 整体概览结果集（通常 1 行，不受分页影响）
+   */
+  OverallEventSet?: Array<LoginEventOverall>
+  /**
+   * 账号维度聚合结果集（当前页 ≤ PageSize 行）
+   */
+  PerLoginEventSet?: Array<LoginEventPerLogin>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ModifyInstanceParam返回参数结构体
  */
 export interface ModifyInstanceParamResponse {
@@ -9361,17 +9666,25 @@ export interface Filter {
 }
 
 /**
- * PauseDBInstance返回参数结构体
+ * DescribeBackupCommand请求参数结构体
  */
-export interface PauseDBInstanceResponse {
+export interface DescribeBackupCommandRequest {
   /**
-   * <p>任务id</p>
+   * 备份文件类型，FULL-全量备份，FULL_LOG-全量备份需要日志增量，FULL_DIFF-全量备份需要差异增量，LOG-日志备份，DIFF-差异备份
    */
-  FlowId?: number
+  BackupFileType: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * 数据库名称
    */
-  RequestId?: string
+  DataBaseName: string
+  /**
+   * 是否需要恢复，NO-不需要，YES-需要
+   */
+  IsRecovery: string
+  /**
+   * 备份文件保存的路径；如果不填则默认在D:\\
+   */
+  LocalPath?: string
 }
 
 /**

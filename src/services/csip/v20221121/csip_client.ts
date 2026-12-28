@@ -23,7 +23,9 @@ import {
   DescribeSandboxACLAlertListRequest,
   ExposeRiskItem,
   DescribeUserCSPMInfoListRequest,
+  DeleteDspmIdentifyCategoryResponse,
   DescribeLoginWhiteHostListRequest,
+  RuleContentMemShellScan,
   AbTestUserItem,
   DescribeRiskItemListResponse,
   SkillScanAlertItem,
@@ -32,7 +34,9 @@ import {
   CreateAccessKeySyncTaskRequest,
   DescribeLicenseStatusResponse,
   DescribeUserSecurityLakeInfoListRequest,
+  CreatePublicAssetsExportJobResponse,
   DescribeCosBucketBillingInfoResponse,
+  LocalImageScanSubTaskInfo,
   DescribeExposeRulesRequest,
   CreateImageVulSummaryListExportJobResponse,
   OrganizationUserInfo,
@@ -42,26 +46,31 @@ import {
   DescribeCWPMachineProcessResponse,
   DescribeDspmRiskStrategyResponse,
   LogHighLightItem,
+  DescribeUserImageScanInfoListRequest,
   DeleteImageSensitiveWhitelistRequest,
   DescribeCWPScanIpInfoResponse,
   ModifyCosAuditMonitorAccountRequest,
   CreateImageRegistryConnectivityTaskResponse,
   CreateDspmAssetsExportJobResponse,
+  CreateLocalImageSensitiveFileListExportJobRequest,
   DescribeRiskCenterCFGViewCFGRiskListRequest,
   DescribeCSIPRiskStatisticsResponse,
   ModifyShareUserCSPMResponse,
   ModifyEdrAlertStatusRequest,
   DescribeMachineClearHistoryResponse,
+  LocalImageSensitiveFile,
   DescribeAIAgentCredentialLocationListRequest,
   NotifySetting,
   DescribeCosBucketBillingInfoRequest,
   DescribeTCRInstanceListResponse,
+  LocalImageAssetDetail,
   StopEDRScanTaskRequest,
   ModifyCSIPRaspLicenseUnBindsRequest,
   DescribeDspmRiskTendencyRequest,
   AddNewBindRoleUserRequest,
   ModifyDspmAssetLogDeliverySwitchResponse,
   ExportEDRRulesResponse,
+  DescribeImageSensitiveFileListResponse,
   ModifyAgentRunPolicyRequest,
   DescribeDspmAssetsRequest,
   BatchModifyImageSensitiveWhitelistRequest,
@@ -79,6 +88,7 @@ import {
   DescribeLogAnalysisAccessOrganizationResponse,
   ClusterCustomParameters,
   DeleteWebhookPoliciesRequest,
+  AddLoginWhiteListsResponse,
   DescribeNotifySettingAkRequest,
   VPRExplainDimensionItem,
   DeleteImageRegistryScanTaskRequest,
@@ -91,6 +101,7 @@ import {
   DescribeSkillScanPayInfoResponse,
   DescribeBaselineOverviewRequest,
   DescribeLogAnalysisStoreRegionRequest,
+  CreateLocalImageComponentListExportJobResponse,
   DescribeVulViewVulRiskListRequest,
   DescribeAgentRunModePolicyRequest,
   DescribeRiskRulesRequest,
@@ -99,6 +110,7 @@ import {
   ModifyOrganizationAccountStatusResponse,
   DescribeBucketInvokeIpListResponse,
   CreateVulFixRetryTaskRequest,
+  CreateLocalImageAssociatedContainerListExportJobResponse,
   DescribeDbAssetInfoRequest,
   ImageVirusWhitelist,
   DescribeCosIpInvokeLogRequest,
@@ -122,7 +134,11 @@ import {
   SuperNodeWithAppIdItem,
   DescribeExposeAssetCategoryResponse,
   DescribeAssetRiskDetailRequest,
+  CreateImageSensitiveFileWhitelistResponse,
+  InstallKeySandboxSkillResponse,
   CreateImageRegistryListExportJobRequest,
+  BatchModifyLocalImageTimedScanTaskConfigResponse,
+  DescribeLocalImageAssetDetailResponse,
   ModifyCSIPLicenseBindsResponse,
   BehaviorSummary,
   ModifyLogAnalysisStoreRegionResponse,
@@ -133,9 +149,11 @@ import {
   ModifyNFSScanHostResponse,
   DeleteDspmRestoreLogListRequest,
   CreateImageSensitiveWhitelistResponse,
+  RevertDspmAssetAccountResponse,
   CreateDspmPersonalIdentifyResponse,
   CreateImageSensitiveWhitelistRequest,
   DescribeCWPOrderListResponse,
+  DeleteLocalImageVulWhitelistRequest,
   DescribeLogAnalysisAccessSyncListResponse,
   DescribeVulRiskRelateHostRequest,
   LogAnalysisStorageLanguageEntry,
@@ -151,12 +169,12 @@ import {
   DescribeIpInvokeRecordResponse,
   ModifyNetAttackSettingRequest,
   Place,
+  CreateImageComponentListExportJobRequest,
   ModifyRiskScanCronConfigResponse,
   DescribeImageAssetDetailResponse,
   ModifyDspmAssetLogDeliverySwitchRequest,
   DescribePortScanTaskCountResponse,
-  DeleteImageRegistryTimedScanTaskConfigRequest,
-  CreateRiskCenterScanTaskRequest,
+  DescribeImageExportJobListResponse,
   BaselinePolicyBrief,
   ContainerAutoScaleConfig,
   ModifyEDRRuleStatusResponse,
@@ -177,17 +195,21 @@ import {
   DescribeAssetInfoRequest,
   AIAgentMachineInfo,
   TaskCenterWeakPwdRiskInputParam,
+  DescribeRiskScanCronConfigRequest,
   DescribeVulScanTaskListResponse,
   DescribeSecurityScoreRuleResponse,
   PortDetectInfo,
   ModifyImageRegistryTimedScanTaskConfigRequest,
   DescribeModifyMachinesLoginTypeTasksRequest,
   ModifyDspmAssetAccountPrivilegesResponse,
+  CreateLocalImageScanTaskRequest,
   AssetBaselineRisk,
   DeleteDspmIdentifyComplianceCategoryRelationRequest,
   CICDToken,
+  CreateLocalImageAssociatedClusterListExportJobRequest,
   DescribeAssetTreeResponse,
-  ModifyBaselineSyncConfRequest,
+  BatchModifyImageBuildRiskWhitelistResponse,
+  CreateLocalImageVulSummaryListExportJobRequest,
   CreateSandboxLLMAuditRuleRequest,
   EdrAlertCategoryCount,
   DescribeEdrAlertThreatTagsResponse,
@@ -198,6 +220,7 @@ import {
   DescribeAssetLastSyncTimeResponse,
   CreateAssetViewRisksExportJobResponse,
   DescribePublicCloudAssetsRequest,
+  DescribePostPayStatusResponse,
   DescribeAccessKeyAssetResponse,
   DescribeLogAnalysisAccessSyncTaskRequest,
   DescribeSubnetAssetsResponse,
@@ -209,8 +232,10 @@ import {
   ModifyDspmRestoreLogTaskRequest,
   DescribeAccessKeyRiskRequest,
   PublicIpDomainListKey,
+  CreateLocalImageAssociatedSuperNodeListExportJobRequest,
   DspmAssetDatabaseInfo,
   DescribeEdrAlertCountForAssetRequest,
+  DspmAssetAccount,
   CreateDspmAssetAccessTopologyExportJobResponse,
   DescribeCosSourceIpResponse,
   RiskRuleParamOption,
@@ -224,14 +249,17 @@ import {
   DescribeCosAlarmTrendDataRequest,
   ModifyDspmWhitelistStrategyRequest,
   ContainerWebServiceItem,
+  CreateLocalImageSyncTaskRequest,
   AssetInstanceTypeMap,
   HostVulOverview,
   DescribeDspmIdentifyIdListRequest,
   DescribeCVMAssetInfoResponse,
   ModifyDspmIdentifyCategoryResponse,
+  ModifyShareQuotaModuleResult,
   CreateDspmIdentifyLevelGroupResponse,
   DspmSensitiveScanTaskConfig,
   EdrContainerAlertCountItem,
+  DescribeLocalImageTimedScanTaskPreviewRequest,
   ModifyImageVulWhitelistResponse,
   SourceIPVpcInfo,
   DspmRiskStrategy,
@@ -239,13 +267,15 @@ import {
   DescribeHostVulRiskEventListResponse,
   CreateDspmAuditFilterStrategyRequest,
   UserCSPMInfo,
+  PostPayResourceInfo,
   DescribeAssetTagsResponse,
   UninstallKeySandboxSkillResponse,
-  DescribeVulScanTaskDetailResponse,
+  DeleteImageBuildRiskWhitelistRequest,
   DeleteLoginWhiteCustomEDRResponse,
   HostInfo,
+  DescribeImageBuildRiskWhitelistResponse,
   DescribeCosAuditPayInfoRequest,
-  ModifyNFSScanConfRequest,
+  DeleteLocalImageVirusWhitelistRequest,
   DeleteImageVirusWhitelistRequest,
   DeleteCosPolicyRequest,
   DescribeCosAkAssetRequest,
@@ -257,12 +287,14 @@ import {
   DeleteDspmIdentifyComplianceGroupResponse,
   DescribeComplianceRiskListResponse,
   ScanEDRTaskAgainResponse,
+  DescribeLocalImageBuildRiskWhitelistRequest,
   DescribeIpInvokeRecordRequest,
   AssetTagTreeNode,
   TrafficSandboxDLPRuleContentItem,
   FieldStyle,
   CreateCloudFunctionExportJobRequest,
   ModifyOrganizationAccountStatusRequest,
+  DescribeLocalImageAssociatedSuperNodeListResponse,
   ModifyBruteAttackConfigEDRRequest,
   DescribeAIScheduleStatsResponse,
   AIAgentAgentInfo,
@@ -273,25 +305,30 @@ import {
   ExportTasksRequest,
   DescribeUebaRuleRequest,
   DescribeDspmAssetFieldSamplesResponse,
+  ModifyShareQuotaRequest,
   AssetItem,
+  CreateLocalImageVulWhitelistRequest,
   AssetComponent,
   CustomAgentRunModePolicy,
   DescribeSkillScanTaskListRequest,
   DescribeClbListenerListResponse,
   DescribeSandboxDLPRuleListResponse,
+  DescribeLocalImageLastSyncTimeResponse,
   DescribeNatRulesRequest,
   DescribeLighthouseFirewallRulesRequest,
+  DescribeLocalImageAssociatedContainerListResponse,
+  MachineCoreModule,
   SCFNamespaceInfo,
   ClusterServiceListItem,
   ModifyAIScheduleRequest,
   UserConfSyncStatus,
   CreateClusterContainerListExportJobResponse,
   DescribeComplianceRiskListRequest,
-  UpdateAccessKeyRemarkRequest,
+  ModifyImageCICDAccessTokenResponse,
   DescribeImageRegistryTimedScanTaskConfigRequest,
   DescribeVulRiskRelateHostResponse,
   AddDspmAssetManagerRequest,
-  DescribeImageVulListRequest,
+  BatchModifyImageSensitiveFileWhitelistRequest,
   RouteInfo,
   DescribeImageRegistryScanTaskListResponse,
   DspmUinUser,
@@ -305,6 +342,7 @@ import {
   DescribeCallRecordResponse,
   DescribeIaCFileListRequest,
   CosAkSet,
+  LocalImageListItem,
   DescribeDspmIdentifyComplianceGroupDetailRequest,
   AIAgentSkillInfo,
   ClusterNodeListItem,
@@ -325,19 +363,23 @@ import {
   TaskInfo,
   KeySandboxCredential,
   DeleteDomainAndIpRequest,
+  CreateAssetProcessExportJobResponse,
   ModifyDspmApplyingIdentifyComplianceGroupRequest,
   DescribeHostVulScanStatusRequest,
   DescribeComplianceStandardTermTreeResponse,
   ImageScanAssetTarget,
   TaskIdListKey,
   DeleteIaCAccessTokenResponse,
+  ImageCICDAccessToken,
+  StopLocalImageScanTaskRequest,
   CFGRiskClassifyTrendItem,
   DescribeCheckConnectivityHostListResponse,
   VulFixItem,
-  InstallKeySandboxSkillResponse,
+  DescribeBaselineSystemCategoryListRequest,
   ModifyNFSScanConfResponse,
   AccessKeyRisk,
   DescribeCWPSummaryRequest,
+  DescribeLocalImageTimedScanTaskConfigResponse,
   DescribeCWPMachineSystemsRequest,
   CLSConfigDetailV2,
   DBAssetVO,
@@ -351,7 +393,10 @@ import {
   ModifyLogAnalysisCLSDeliveryDetailRequest,
   DescribeRiskCenterAssetViewWeakPasswordRiskListRequest,
   CancelEdrAlertIgnoreRequest,
+  VulComponentSummary,
+  CreateLocalImageVulListExportJobRequest,
   DescribeCWPMachinePlanTasksResponse,
+  ImageSensitiveFileWhitelist,
   DescribeClusterPodListResponse,
   ModifyLoginWhiteRecordResponse,
   DescribeSecurityGroupPolicyResponse,
@@ -378,17 +423,18 @@ import {
   DescribeModifyMachinesLoginTypeTasksResponse,
   BaselineSyncConf,
   DescribeDspmAssetAccountsRequest,
-  DeleteDspmIdentifyCategoryRequest,
+  DeleteDspmIdentifyComplianceCategoryRelationResponse,
   KafkaTopicItem,
   ModifyCosMarkInfoRequest,
   DescribeAIAgentHostListRequest,
   DescribeAIAnalysisSMTPResponse,
   DeleteWebhookReceiversResponse,
   CreateDspmIdentifyRuleRequest,
-  DeleteDspmIdentifyCategoryResponse,
+  DeleteLocalImageVulWhitelistResponse,
   LoginWhiteCombinedInfo,
   DescribeDspmAssetAccountsResponse,
-  CreatePublicAssetsExportJobResponse,
+  DescribeLocalImageSensitiveFileListResponse,
+  DescribeLocalImageAssociatedClusterListRequest,
   ModifyNotifyAssetConfigRequest,
   DescribeCWPMachineUsersRequest,
   DeleteCSIPMalwareScanTaskRequest,
@@ -398,6 +444,7 @@ import {
   ImageVulWhitelist,
   DescribeEdrAlertListResponse,
   RiskTrendItem,
+  DescribeHostImageListRequest,
   ModifyDspmCkafkaStopRequest,
   ModifyDspmAssetAccountResponse,
   CFGRiskTrendPoint,
@@ -409,13 +456,15 @@ import {
   CreateDspmIdentifyComplianceGroupRequest,
   ModifyDspmIdentifyRuleResponse,
   CreateHostVulExportJobResponse,
+  ModifyLocalImageVulWhitelistRequest,
   CosAlarmTrendInfo,
-  RevertDspmAssetAccountResponse,
+  DescribePostPayStatusRequest,
   ModifyDspmPersonalIdentifyResponse,
   SandboxHostStat,
   ModifySecurityScoreRuleRequest,
   DescribeDspmRiskTendencyResponse,
   DescribeRiskCenterRiskTrendAnalysisResponse,
+  DescribeImageCICDAccessTokenListRequest,
   ModifyBaselineUserOtherConfRequest,
   ModifyLogAnalysisSplunkDeliveryConfigRequest,
   DescribeAccessKeyAlarmDetailResponse,
@@ -426,29 +475,35 @@ import {
   DescribeAIAnalysisHistoryResponse,
   ModifyAILinkSettingResponse,
   TrafficSandboxACLRuleContentItem,
+  DescribeLocalImageBuildRiskListRequest,
   ModifyEdrAlertPermanentIgnoreResponse,
   ModifyDspmIdentifyInfoRequest,
   DescribeBanStatusRequest,
   ModifySandboxAutoHookSwitchRequest,
   DescribeAIAgentAssetListRequest,
-  NewAlertKey,
+  DescribeImageBuildRiskDetailResponse,
   DescribeAssetFilterViewsRequest,
+  LocalImageBuildRisk,
   CreateScanStatisticExportJobResponse,
   AccessAIAnalysisSMTPResponse,
   DescribeHighBaseLineRiskListRequest,
   DescribeBaselinePolicyListRequest,
   CreateCFGRisksExportJobResponse,
   AddVulWhitelistResponse,
+  TrendDataPoint,
   FieldConfig,
   MachineWebLocation,
+  BatchModifyImageSensitiveFileWhitelistResponse,
   BatchModifyImageVirusWhitelistResponse,
   DescribeCustomRiskRulesResponse,
+  DescribeImageSensitiveFileDetailRequest,
+  DescribeUserNetScanInfoListRequest,
   DescribeCosRiskScanTaskResponse,
-  DescribeBaselineSystemCategoryListRequest,
+  DescribeLocalImageAssetDetailRequest,
   DescribeVulFixTaskDetailRequest,
   ImageAssetInfo,
   DescribeEdrAlertCountForContainerRequest,
-  CreateDynamicAssetsExportJobRequest,
+  DescribeRiskItemListRequest,
   ImageAssociatedContainer,
   DescribeDspmSessionListRequest,
   DeleteSandboxLLMAuditRuleResponse,
@@ -456,7 +511,7 @@ import {
   DspmIdentifyCategoryItem,
   DescribeSandboxDLPRuleListRequest,
   DescribeRiskCenterAssetViewVULRiskListResponse,
-  OsName,
+  ModifyImageCICDAccessTokenRequest,
   ModifyRiskCenterRiskStatusRequest,
   DescribeAccessKeyWhiteListResponse,
   DescribeLoginTypeGlobalConfResponse,
@@ -467,6 +522,7 @@ import {
   DescribeCosRiskActionListRequest,
   DescribeLogAnalysisAccessSyncTaskResponse,
   DescribeDspmAuditFilterStrategyResponse,
+  ModifyLocalImageVirusWhitelistResponse,
   DeleteVulWhitelistRequest,
   ScoreRuleItem,
   DescribeAbnormalCallRecordRequest,
@@ -482,16 +538,19 @@ import {
   DspmIdentifyAssetStatistic,
   LogDeliveryCkafkaConfig,
   DescribeClusterSuperNodeInfoResponse,
+  DescribeClusterDefendQuotaInfoResponse,
   DescribeComplianceOverviewResponse,
   DescribeClusterServiceListRequest,
-  DescribeBaselineSyncConfRequest,
+  DescribePodContainerListRequest,
   DescribeSkillScanPayInfoRequest,
   DescribeAgentRunPolicyResponse,
   ModifyAssetTagResponse,
   AccessKeyAlarmCount,
+  DescribeLocalImageSensitiveFileDetailRequest,
   ContainerMountItem,
   RiskCenterStatusKey,
   TaskAssetObject,
+  BatchModifyLocalImageSensitiveFileWhitelistRequest,
   IaCFile,
   DescribeVulFixSnapshotPreCheckRequest,
   DescribeCosAccessPermissionsRequest,
@@ -508,9 +567,10 @@ import {
   DspmAssetCount,
   CFGViewCFGRisk,
   DescribeCWPMachinesResponse,
-  ModifyAssetTagsByAssetInfoResponse,
+  BatchModifyImageBuildRiskWhitelistRequest,
   ModifyLogAnalysisCLSDeliveryConfigResponse,
   CreateIaCFileExportJobRequest,
+  CreateClusterListExportJobResponse,
   LicenseBindFilter,
   SensitiveDetail,
   CreateDspmIdentifyComplianceGroupCopyResponse,
@@ -524,6 +584,7 @@ import {
   CreateVulReScanResponse,
   ScanBaselineRiskListResponse,
   CreateDspmApplyOrderRequest,
+  DescribeScanStatisticRequest,
   CreateAssetComponentListExportJobRequest,
   DescribeDspmAssetDatabaseListResponse,
   TrafficSandboxLLMAuditRuleRef,
@@ -534,16 +595,21 @@ import {
   DescribeVULListResponse,
   ImageRegistryDetectionHostParam,
   ModifyExposureTagResponse,
+  ModifyLocalImageBuildRiskWhitelistRequest,
   DeleteDspmExportTaskRequest,
   AIAgentAsset,
   DspmSecurityAnalyseStatusCount,
-  DescribeSCFAliasListResponse,
+  CreateBaselineFixRecordExportJobResponse,
   ProductAccessStatus,
+  DeleteImageCICDAccessTokenResponse,
+  NewAlertKey,
   OperateRiskRequest,
   DescribeDspmRiskStrategyRequest,
+  ModifyCSIPRaspLicenseUnBindsResponse,
   UninstallClusterAgentRequest,
   ModifySandboxFileRuleResponse,
   CreateAIScheduleResponse,
+  DeleteLocalImageTimedScanTaskConfigRequest,
   CreateVulScanManualResponse,
   ModifyNotifySettingAlertRequest,
   StandardModeConfig,
@@ -557,6 +623,7 @@ import {
   DescribeDspmIdentifyRuleTestResultResponse,
   InstallKeySandboxSkillRequest,
   VPRRatingStage,
+  DescribeLocalImageVirusListRequest,
   DescribeRiskRuleParamsRequest,
   CreateSandboxFileRuleRequest,
   RegionInfo,
@@ -564,8 +631,9 @@ import {
   DescribeRiskTrendDataRequest,
   DeleteVulWhitelistResponse,
   CosRiskViewInfo,
-  DescribeCWPExposePathRequest,
+  CreateImageBuildRiskListExportJobResponse,
   ModifyRiskCenterScanTaskRequest,
+  DescribeLocalImageAssetComponentRelatedImageListResponse,
   DescribeCosAssetRequest,
   DescribeImageVulWhitelistRequest,
   WebhookPolicy,
@@ -581,6 +649,7 @@ import {
   DspmAssetAccessTopologyItem,
   Filters,
   DescribeDspmIdentifyCategoryListRequest,
+  CreateLocalImageSyncTaskResponse,
   HostVulScanStatus,
   ExposeRuleItem,
   ClusterWithAppIdItem,
@@ -589,9 +658,10 @@ import {
   ModifyNotifyMemberRequest,
   ModifyPayConfigResponse,
   ModifyPolicyStatusRequest,
+  DescribeLocalImageAssociatedAssetCountRequest,
   DescribeDspmSupportedAssetTypeRequest,
   DescribeBaselineFixRecordListResponse,
-  DescribeLoginWhiteCustomListEDRResponse,
+  DescribeLocalImageVulSummaryListResponse,
   ClusterContainerListItem,
   TaskAdvanceCFG,
   KBUpdateMachineItem,
@@ -609,11 +679,13 @@ import {
   DescribeDspmIdentifyComplianceGroupDetailResponse,
   CreateVulFixedExportJobRequest,
   DeleteDspmPersonalIdentifyRequest,
+  CreateImageRegistryTimedScanTaskConfigRequest,
   DescribeSkillScanAlertDetailRequest,
   DescribeDspmSyncAssetsStatusRequest,
   DspmApplyOrder,
   DescribeBaselineUserOtherConfResponse,
   DspmApproverOrder,
+  DescribeLocalImageTimedScanTaskPreviewResponse,
   CategoryNode,
   ModifyDspmAssetAccountRequest,
   DescribeAssetOverviewResponse,
@@ -628,6 +700,7 @@ import {
   DescribeHostVulRiskListRequest,
   DescribeLastScanTaskInfoRequest,
   DescribeClusterDetailRequest,
+  DescribeLocalImageSensitiveFileListRequest,
   ContainerPortItem,
   MachineExtraInfo,
   DescribeBucketInvokeIpListRequest,
@@ -644,16 +717,20 @@ import {
   ModifyAgentRunModePolicyRequest,
   DescribeAIScheduleListRequest,
   VulVendorProduct,
-  VulFixTaskInfo,
+  DescribeLocalImageAssociatedClusterListResponse,
   EDRRuleTagItem,
+  DescribeLocalImageAssetOverviewRequest,
+  DescribeMandatoryVulSetResponse,
   DiskPartitionInfo,
   DescribeRegistryOverviewRequest,
   DescribeEdrAlertSummaryRequest,
   ModifyDspmIdentifyComplianceGroupResponse,
   DescribeExposureAutoTagRulesRequest,
   DescribeClusterNamespaceListResponse,
+  CreateLocalImageVulListExportJobResponse,
   DescribeAIAgentCredentialListRequest,
   DescribeImageSensitiveInfoListRequest,
+  DescribeRiskCenterAssetViewVULRiskListRequest,
   ImageAssociatedHostAsset,
   DescribeImageLayerVulListResponse,
   TrafficSandboxACLAlertInfo,
@@ -676,12 +753,16 @@ import {
   DescribeGatewayAssetsResponse,
   DescribeDspmApproveOrderListRequest,
   StopCSIPManualMalwareScanResponse,
+  DescribeLocalImageVulListRequest,
+  CreateLocalImageVulSummaryListExportJobResponse,
   CreateImageRegistryScanTaskRequest,
+  DescribeImageSensitiveFileWhitelistRequest,
   SkillScanRuleHit,
   ModifyImageVirusWhitelistRequest,
   CreateCloudFunctionExportJobResponse,
   VerifyDspmAssetLoginCodeResponse,
   DeleteLoginWhiteLearnEDRRequest,
+  StopLocalImageScanTaskResponse,
   DescribeAccessKeyAlarmRequest,
   CosAssetInfo,
   DescribeCosRiskEvidenceRequest,
@@ -704,8 +785,10 @@ import {
   DescribeEDRScanTaskDetailResponse,
   DescribeCWPScanIpInfoRequest,
   CreateExposureAutoTagRuleRequest,
+  DescribeLocalImageVulWhitelistResponse,
   StopCSIPManualMalwareScanRequest,
   DescribeRiskCenterServerRiskListResponse,
+  BatchModifyLocalImageBuildRiskWhitelistResponse,
   DescribeCSCPayInfoResponse,
   TrafficSandboxDLPUserRuleInfo,
   TrafficSandboxAssetScope,
@@ -718,17 +801,21 @@ import {
   CosAssetSyncTaskInfo,
   CreateDspmRiskExportJobResponse,
   DescribeUebaBehaviorSummaryResponse,
+  DescribeImageAssociatedSuperNodeListRequest,
   DescribeDspmAccessTopologySummaryResponse,
   CreateRiskDetailExportJobResponse,
   InstallClusterAgentResponse,
-  ModifyCosMarkInfoResponse,
+  DescribeImageBuildRiskListResponse,
+  ModifyImageBuildRiskWhitelistResponse,
   DescribeImageRegistryConnectivityTaskResultResponse,
   DescribeCustomAssetTagCountResponse,
+  CreateIaCFileReScanTaskResponse,
   DspmPersonUser,
+  ModifyAssetTagsByAssetInfoResponse,
   ModifyEDRRuleResponse,
   ModifyAgentConfigSettingResponse,
   DescribeRiskBucketListRequest,
-  IpAssetListVO,
+  DeleteLocalImageSensitiveFileWhitelistResponse,
   HostAutoScaleConfig,
   CreateBaselineFixRecordExportJobRequest,
   ExportClientSettingHostListResponse,
@@ -740,6 +827,7 @@ import {
   DescribeOrganizationAutoShareConfigRequest,
   DeleteClusterRequest,
   DescribeBaselineSubTaskListResponse,
+  DescribeLocalImageAssociatedSuperNodeListRequest,
   CreateDspmIdentifyComplianceGroupResponse,
   HitRules,
   DescribeNetScanQuotaInfoResponse,
@@ -754,10 +842,11 @@ import {
   CreateHighBaseLineRisksExportJobResponse,
   ModifyAssetFilterViewRequest,
   DescribeEDRScanTaskDetailRequest,
-  ClbTargetItem,
+  CreateScanStatisticExportJobRequest,
   DescribeBaselineItemRiskListRequest,
   TagCount,
   DescribeSkillScanResultRequest,
+  ImageSensitiveFile,
   GateWayAsset,
   CreateVulFixTaskResponse,
   DescribeImageSensitiveInfoListResponse,
@@ -781,19 +870,23 @@ import {
   DescribeRiskCenterScanPlansResponse,
   DescribeCosAccessPermissionResponse,
   CreateCFGRiskPDFReportExportJobRequest,
+  UserImageScanInfo,
   ModifyDspmIdentifyInfoResponse,
+  CreateImageBuildRiskWhitelistRequest,
   ModifyDspmIdentifyComplianceGroupRequest,
   DescribeBaselineSyncConfResponse,
   DescribeDspmIdentifyIdListResponse,
   AIRecommendAction,
   VulScanTask,
+  CreateLocalImageBuildRiskWhitelistResponse,
   DescribeScanReportListRequest,
   DescribeAccessKeyAssetRequest,
   ModifySkillScanAlertStatusResponse,
+  CreateLocalImageAssociatedHostListExportJobResponse,
   AddImageRegistryResponse,
   ModifyEdrAlertStatusResponse,
   DescribeDspmIdentifyComplianceCategoryRuleListRequest,
-  DspmAssetAccount,
+  CreateAssetBaselineRiskExportJobRequest,
   DeleteAIScheduleRequest,
   SendDspmCkafkaTestResponse,
   ConnectivityDetectConfig,
@@ -809,7 +902,7 @@ import {
   DescribeClusterPodAssetsResponse,
   HostVulComponent,
   DescribeSecurityScoreRuleRequest,
-  DescribeRiskScanCronConfigRequest,
+  DescribeLocalImageAssetComponentListResponse,
   CreateExposureAutoTagRuleResponse,
   EDRScanRecordItem,
   ModifyBaselineIgnorePolicyResponse,
@@ -841,12 +934,15 @@ import {
   DescribeVulFixSnapshotPreCheckResponse,
   DescribeVulFixTaskDetailResponse,
   DeleteImageRegistryTimedScanTaskConfigResponse,
-  CreateClusterListExportJobResponse,
+  ImageSensitiveFileCategoryItem,
+  CreateLocalImageSensitiveFileWhitelistRequest,
   CFGRiskStatisticsItem,
   UpdateAccessKeyAlarmStatusRequest,
   DescribeUserCSPMInfoListResponse,
   DescribeClusterSummaryRequest,
+  DescribeUserNetScanInfoListResponse,
   RiskCallRecord,
+  DescribeProcessDaemonHostRequest,
   ModifyAgentConfigSettingRequest,
   ModifyBruteAttackRulesRequest,
   MachinePort,
@@ -854,9 +950,11 @@ import {
   ModifyDspmAuditFilterStrategyRequest,
   Filter,
   ModifyVulWhitelistSwitchRequest,
-  ModifyCSIPRaspLicenseUnBindsResponse,
+  DeleteLocalImageScanTaskResponse,
   DescribeDspmUserCkafkaInstanceListResponse,
   AssetCluster,
+  ModifyImageSensitiveFileWhitelistRequest,
+  DescribeLocalImageVirusListResponse,
   ExportTask,
   CheckIsUltimateVersionResponse,
   CsipRunModePolicyMachine,
@@ -872,7 +970,7 @@ import {
   CategoryItem,
   ScanTaskRecordItem,
   DspmAddIdentifyLevelItem,
-  CreateBaselineFixRecordExportJobResponse,
+  DescribeSubnetAssetsRequest,
   DspmIdentifyComplianceCategoryRelation,
   KeyValueInt,
   DescribeRegistryRegionListResponse,
@@ -890,6 +988,7 @@ import {
   DescribeProcessDaemonHostResponse,
   ModifySandboxDLPRuleStatusRequest,
   ModifyDspmIdentifyComplianceGroupStatusResponse,
+  ModifyLocalImageSensitiveFileWhitelistResponse,
   DescribeCWPMachineWebServicesResponse,
   TrafficSandboxACLRuleInfo,
   DescribeAssetProcessListRequest,
@@ -898,12 +997,15 @@ import {
   VulFixSnapshotPreCheckItem,
   DescribeDspmAssetAccountPresetPrivilegesRequest,
   ModifyDspmIdentifyCategoryRequest,
+  BatchModifyLocalImageBuildRiskWhitelistRequest,
   DescribeCWPMachineUsersResponse,
+  ModifyOrganizationAutoShareConfigResponse,
   DescribeVdbAndPocInfoRequest,
   CosRoleAccessInfo,
   DescribeAbTestUserResponse,
   DspmIdentifyCategoryRuleRelateDetailItem,
   ModifyImageSensitiveWhitelistRequest,
+  DescribeImageBuildRiskWhitelistRequest,
   DescribeUserSecurityLakeInfoListResponse,
   DescribeDspmSyncUsersStatusResponse,
   DescribeSearchBugInfoRequest,
@@ -914,7 +1016,7 @@ import {
   VulSpreadTrend,
   CreateBaselineAggregatedItemExportJobResponse,
   ModifyExposureAutoTagRuleRequest,
-  ModifyUebaRuleSwitchResponse,
+  ModifyShareQuotaResponse,
   AssetFilterConfig,
   DescribeCFGRiskClassifyTrendRequest,
   DescribeHostVulOverviewRequest,
@@ -925,9 +1027,11 @@ import {
   DescribeBaselineIgnorePolicyListRequest,
   CosRiskBucketInfo,
   LogValueInfo,
+  DescribeLogAnalysisSearchRequest,
   DescribeDspmAccessTopologyIpsRequest,
   DescribeDspmAssetLoginCredentialRequest,
   DescribeCLSLogListV3Request,
+  LocalTimedScanTaskPreviewInfo,
   CreateExposuresExportJobRequest,
   DescribeDspmIdentifyRuleListRequest,
   DescribeExposeRiskStatisticsResponse,
@@ -946,7 +1050,10 @@ import {
   DescribeDspmAssetAccountRecycledPrivilegesResponse,
   DescribeAIAgentCredentialListResponse,
   Location,
+  CreateLocalImageVirusWhitelistResponse,
+  DescribeRiskCenterScanPlansRequest,
   DescribeSecurityGroupBindCVMsResponse,
+  DescribeSkillScanUsageStatResponse,
   ModifyBaselinePolicyResponse,
   DescribeDspmCkafkaTopicListResponse,
   DescribeCWPMachineSystemPkgsResponse,
@@ -1003,10 +1110,12 @@ import {
   DescribeCustomRiskRulesRequest,
   DescribeNotifySettingAlertResponse,
   CosPermissionInfo,
+  DeleteLocalImageSensitiveFileWhitelistRequest,
   DomainInfo,
   DescribeMalwareTimingScanSettingResponse,
   VulFixRecommendItem,
   Tag,
+  CreateImageSensitiveFileListExportJobResponse,
   DescribeCSIPMalwareScanTaskDetailResponse,
   DescribeCWPMachineCoreModulesResponse,
   DescribeDspmAuditFilterStrategy,
@@ -1014,7 +1123,9 @@ import {
   DescribeDspmAssetSecurityAnalyseStatusResponse,
   DeleteBaselineIgnorePolicyRequest,
   LogAnalysisSplunkConfig,
+  CreateLocalImageVirusListExportJobResponse,
   ModifySandboxFileRuleRequest,
+  ImageBuildRiskWhitelist,
   ImageIDWithAppIdItem,
   ModifyDisableShareSecurityLakeRequest,
   DescribeDspmLogTypeConfigListResponse,
@@ -1035,7 +1146,7 @@ import {
   ModifyBaselineUserOtherConfResponse,
   RuleContentFileOperation,
   ModifyWebhookPolicyStatusRequest,
-  DownloadDspmExportLogResponse,
+  DescribeLocalImageAssetComponentRelatedImageListRequest,
   DescribeSourceIPDetailResponse,
   CreateBaselineMainTaskExportJobResponse,
   DescribeBaselineAggregatedPolicyListRequest,
@@ -1046,8 +1157,10 @@ import {
   DescribeHostVulRiskEventListRequest,
   DescribeNotifyAgentOfflineDurationRequest,
   CreateVulRisksExportJobRequest,
-  CreateAssetProcessExportJobResponse,
-  ProjectInfo,
+  DescribeHostImageListResponse,
+  CreateLocalImageSensitiveFileWhitelistResponse,
+  ModifyCosAuditObjectSampleRateRequest,
+  ImageSensitiveFileMatchDetail,
   RiskCenterScanPlanItem,
   DescribeClusterContainerDetailRequest,
   DescribeSecurityRiskTrendResponse,
@@ -1065,7 +1178,8 @@ import {
   ModifyBanModeResponse,
   DescribeSandboxLLMAuditRuleListRequest,
   ModifyLoginWhiteLearnEDRRequest,
-  DescribeDspmAssetAccountIdentifyRequest,
+  DeleteLocalImageVirusWhitelistResponse,
+  DescribeImageAssociatedSuperNodeListResponse,
   CreateDspmAuditFilterStrategyResponse,
   RiskRuleInfo,
   DeleteMachineClearHistoryResponse,
@@ -1083,6 +1197,7 @@ import {
   MachineApp,
   DescribeClusterNodeListRequest,
   DbAssetInfo,
+  DescribeLocalImageBuildRiskWhitelistResponse,
   DescribeAIScheduleStatsRequest,
   DescribeTaskPredictCostQuotaRequest,
   DescribeVulHostRelateComponentResponse,
@@ -1111,7 +1226,7 @@ import {
   AssetTypeStatisticsInfo,
   CreateScanTaskResponse,
   DescribeRiskCenterVULViewVULRiskListRequest,
-  ModifyOrganizationAutoShareConfigResponse,
+  CreateLocalImageScanTaskResponse,
   DisableAIScheduleResponse,
   DescribeExposeRisksResponse,
   DimensionTrendData,
@@ -1131,7 +1246,7 @@ import {
   DescribeVulScanTaskDetailRequest,
   ModifyIaCTokenPeriodRequest,
   LogAnalysisPayItem,
-  DescribeLogAnalysisCategoryTreeResponse,
+  DescribeCspmShardConfigRequest,
   DescribeDspmRiskRequest,
   EDRRule,
   ModifySandboxLLMAuditRuleStatusResponse,
@@ -1143,15 +1258,18 @@ import {
   DeleteSandboxFileRuleResponse,
   CheckCWPExposePathPermissionResponse,
   CreateRiskDetailExportJobRequest,
+  DeleteLocalImageScanTaskRequest,
   DescribeClusterPodDetailRequest,
+  ModifyLocalImageBuildRiskWhitelistResponse,
   UninstallKeySandboxSkillRequest,
   DescribeDspmPersonalIdentifyListRequest,
+  CreateLocalImageVulWhitelistResponse,
   EDRScanTaskHostItem,
   VulScanTaskDetail,
   DescribeDspmIdentifyDistributionStatisticsRequest,
   DescribeImageLayerVulListRequest,
   DescribeDbAssetsRequest,
-  AddLoginWhiteListsResponse,
+  DescribeLocalImageAssetListResponse,
   LogContextInfo,
   AddLoginWhiteListsRequest,
   ModifyProtectionSettingResponse,
@@ -1164,11 +1282,13 @@ import {
   NetworkCardInfo,
   CloudFromCnt,
   BatchModifyImageRegistryTimedScanTaskConfigResponse,
+  DescribeEdrAlertMultiAttackStagesResponse,
   DescribeCWPMachineWebAppsRequest,
   DspmDbAccountPrivilege,
   NetScanVulRiskItem,
   UserItem,
   ClbListenerListInfo,
+  ModifyBaselineSyncConfRequest,
   AccessKeyUser,
   ProductSupport,
   ScanBaselineItemListResponse,
@@ -1176,11 +1296,13 @@ import {
   DescribeSCFFunctionListResponse,
   WebhookCustomField,
   DescribeDspmAccessTopologySummaryRequest,
+  CreateLocalImageAssociatedContainerListExportJobRequest,
   DescribeAIAgentOverviewResponse,
   CreateCosPolicyResponse,
   ExposeAssetTypeItem,
   DescribeNotifySettingAkResponse,
   DescribeDbAssetsResponse,
+  LocalAssetComponent,
   ScanBaselineAssetItemListRequest,
   LogSearchResult,
   CsipRiskCenterStatistics,
@@ -1197,10 +1319,12 @@ import {
   ImageVirusWhitelistDetail,
   DescribePortDetectListResponse,
   TrafficSandboxDLPRuleInfo,
+  CreateLocalImageAssetListExportJobResponse,
   KeyValue,
   ModifyAssetCoreAttributeRequest,
   OperateRiskRulePolicyRequest,
   DescribeExposureAutoTagAttributeRequest,
+  NICAsset,
   DescribeCheckViewRisksResponse,
   ScanCSIPTaskAgainRequest,
   DescribeEdrExportJobDownloadURLRequest,
@@ -1211,7 +1335,7 @@ import {
   ModifyDspmPersonalIdentifyRequest,
   LogRuleKeyValueInfo,
   DspmAssetIdentifyTaskStatus,
-  ModifyDspmApproveStatusRequest,
+  DescribeLocalImageAssetOverviewResponse,
   BaselineAggregatedCategory,
   DeleteDspmRiskStrategyResponse,
   DescribeMachineClearHistoryRequest,
@@ -1232,17 +1356,20 @@ import {
   DescribeKeySandboxCredentialRequest,
   ModifyLogAnalysisDeliverySwitchResponse,
   DspmApproverStep,
+  CreateLocalImageTimedScanTaskConfigRequest,
   DeleteSandboxFileRuleRequest,
   CreateImageRegistryConnectivityTaskRequest,
-  MachineCoreModule,
+  DescribeLocalImageSensitiveFileWhitelistResponse,
   CreateAssetTagResponse,
   TrafficSandboxLLMAuditRuleInfo,
   ModifyRuleItem,
   ModifyExposureAutoTagRuleResponse,
   DescribeLogAnalysisKafkaRoutersResponse,
+  DescribeSCFAliasListResponse,
   DescribeCloudFunctionListRequest,
   DescribeKeySandboxCredentialListResponse,
   DescribeNFSScanHostResponse,
+  DescribeSkillScanUsageStatRequest,
   AttributeOptionSet,
   DeleteDspmApplyOrderRequest,
   SubUserInfo,
@@ -1274,43 +1401,50 @@ import {
   DescribeBanModeRequest,
   DescribeDspmIdentifyInfoRequest,
   DescribeUserCallRecordResponse,
+  DescribeLocalImageSensitiveFileWhitelistRequest,
   DescribeDspmIdentifyInfoListRequest,
   ClbListenerRuleItem,
   ModifyCosAuditBucketMonitorStatusResponse,
   DescribeVulRiskRelateComponentRequest,
   DspmDictionary,
   CosDictionary,
+  CommandSandboxFileRule,
   DescribeWebhookPolicyListResponse,
+  CreateLocalImageAssociatedHostListExportJobRequest,
   LoginWhitePlaceInput,
   ModifyRiskRuleParamsResponse,
-  DescribeMandatoryVulSetResponse,
+  DescribeLogAnalysisAccessConfigRequest,
   DescribeBaselinePolicyItemListRequest,
   VulHostBriefInfo,
   DescribeCosAlarmListResponse,
   ModifyCosAuditObjectSampleRateResponse,
   DescribeDspmAssetTableListRequest,
   ModifyAssetTagsRequest,
+  ModifyDspmApplyingIdentifyComplianceGroupResponse,
   CreateDspmIdentifyComplianceRuleRelationRequest,
   LogDeliveryType,
   MachineJar,
   DescribePolicyHitDataRequest,
   DescribeSandboxDLPSystemRuleListRequest,
+  DescribeLocalImageVulWhitelistRequest,
   RuleContentK8sAPI,
   LevelOption,
   CSIPMalwareScanUuidDetailItem,
   DescribeCosAccessPermissionRequest,
   DescribeEdrAlertSummaryResponse,
+  LocalImageVirus,
   StopBaselineScanTaskRequest,
   CreateDspmAccessExportJobResponse,
   DescribeAssetTagAttributesRequest,
   DspmIpCount,
+  DescribeLocalImageScanTaskListRequest,
   DescribeClusterPodDetailResponse,
   DescribeCSPMPayInfoResponse,
   UserAKInfo,
   MachineWebApp,
   MachineDetail,
   DescribeCWPMachineInitServicesResponse,
-  DescribeProcessDaemonHostRequest,
+  DescribeCWPExposePathRequest,
   DescribeLogAnalysisPayInfoRequest,
   ModifyNetAttackSettingResponse,
   AttackStageCount,
@@ -1321,6 +1455,7 @@ import {
   HighBaseLineRiskItem,
   StartOrModifyPreventUninstallResponse,
   DescribeProcessDaemonGlobalConfResponse,
+  DescribeClusterDefendQuotaInfoRequest,
   CreateEdrAlertExportJobRequest,
   RaspLicenseList,
   BaselineCategory,
@@ -1328,7 +1463,6 @@ import {
   DescribeDspmIdentifyLevelGroupListRequest,
   CreateHostVulExportJobRequest,
   DescribeAssetTagsRequest,
-  DescribeSubnetAssetsRequest,
   DescribeBaselinePolicyListResponse,
   ModifyRaspLicenseBindsResponse,
   DescribeEDRScanRecordListResponse,
@@ -1346,6 +1480,7 @@ import {
   DescribeDspmDictionaryListResponse,
   DescribeAgentRunPolicyRequest,
   DescribeIaCFileListResponse,
+  CreateLocalImageBuildRiskListExportJobResponse,
   DescribeBaselineAggregatedPolicyListResponse,
   DescribeAccessKeyWhiteListRequest,
   DescribeLoginTypeGlobalConfRequest,
@@ -1377,13 +1512,14 @@ import {
   AssetViewVULRiskData,
   DescribeAssetFilterViewsResponse,
   ModifyMachinesLoginTypeTask,
-  NICAsset,
+  ModifyLocalImageVirusWhitelistRequest,
   ModifyLoginWhiteRecordRequest,
   DescribeAccessKeyRiskDetailResponse,
   DescribeAIAnalysisFileDownloadURLRequest,
   DspmIdentifyComplianceItem,
   DescribeOrganizationInfoResponse,
   DescribeMultiCloudAssetCountResponse,
+  CreateLocalImageComponentListExportJobRequest,
   DescribeAISchedulePlanListResponse,
   BruteAttackRule,
   DescribeCWPMachineDatabasesRequest,
@@ -1422,10 +1558,13 @@ import {
   LogSearchInfos,
   DescribeCWPMachineWebFramesRequest,
   CreateAssetViewRisksExportJobRequest,
+  LocalImageAssetInfo,
   DescribeSandboxFileRuleListRequest,
+  CreateImageSensitiveFileWhitelistRequest,
   DescribeWebhookReceiverListResponse,
   DescribeDspmUserCkafkaInstanceListRequest,
   DescribeDspmAssetAccessTopologyRequest,
+  ClusterDefendQuotaGroup,
   DescribeLogAnalysisSplunkDeliveryRequest,
   ModifyBaselinePolicyEnableResponse,
   ContainerProcessItem,
@@ -1441,22 +1580,26 @@ import {
   DescribeAssetRiskDetailResponse,
   ModifyDspmIdentifyComplianceRuleLevelInfoRequest,
   HostKBRisk,
+  ModifyLocalImageVulWhitelistResponse,
+  DescribeImageVulListRequest,
   AiSchedulePlanInfo,
   DescribeDspmIdentifyCategoryListResponse,
   UebaRule,
   CosPolicyInfo,
   DescribeAccessKeyRiskDetailRequest,
+  DescribeLocalImageAssociatedHostListRequest,
   AddImageRegistryRequest,
   DescribeEdrExcludeNetworkSegmentsRequest,
   DeleteSandboxACLRuleResponse,
   DescribeCosIpInvokeLogResponse,
   DeleteDspmShareUserDataRequest,
-  QuaraTypeDictItem,
+  DescribeLocalImageScanSubTaskListRequest,
   DescribeImageAssetDetailRequest,
   CreatePodServiceListExportJobRequest,
   DescribeImageRegistryListRequest,
   CreatePodServiceListExportJobResponse,
   BaselinePolicySystemCategoryConf,
+  DescribeShareQuotaInfoResponse,
   ModifyDspmIdentifyRuleStatusRequest,
   CkafkaInstance,
   CreateComplianceRiskExportJobRequest,
@@ -1485,6 +1628,7 @@ import {
   CreateDspmAssetAccessTopologyExportJobRequest,
   EDRFilter,
   DescribeCosObjectScanTaskResponse,
+  DescribeVulScanTaskDetailResponse,
   DescribeCSIPMalwareScanTaskProgressResponse,
   PublicAssetInfo,
   DescribeDspmIdentifyComplianceGroupListResponse,
@@ -1493,8 +1637,10 @@ import {
   AssetViewVULRisk,
   LoginWhiteItem,
   CreateScanTaskRequest,
+  LocalImageLayer,
   DescribeAIAgentHostListResponse,
   AutoShareModule,
+  DescribeLocalImageAssociatedAssetCountResponse,
   RuleStatisticsItem,
   BehaviorInfo,
   DspmAssetSecurityAnalyseStatus,
@@ -1512,6 +1658,7 @@ import {
   DescribeDomainAssetsRequest,
   BatchModifyImageSensitiveWhitelistResponse,
   DescribeNICAssetsRequest,
+  DescribeSandboxLLMAuditSystemRuleListRequest,
   DescribeDspmAssetFieldListResponse,
   ModifyWebhookPolicyRequest,
   DescribeImageAssociatedContainerListResponse,
@@ -1520,7 +1667,7 @@ import {
   ModifyImageRegistryTimedScanTaskConfigResponse,
   DescribeAccessKeyUserListRequest,
   UpdateAlertStatusListResponse,
-  TrendDataPoint,
+  ModifyNFSScanConfRequest,
   DescribeIpInvokeRecordDetailResponse,
   CosAccessInfo,
   DescribeRiskRuleDetailRequest,
@@ -1538,6 +1685,7 @@ import {
   DeleteDspmIdentifyComplianceRuleRelationRequest,
   RiskRuleAccountParams,
   LogItem,
+  DownloadDspmExportLogResponse,
   TrafficSandboxLLMAuditSystemRuleItem,
   CreateDspmWhitelistStrategyRequest,
   TrafficSandboxDLPTrafficRuleItem,
@@ -1558,11 +1706,13 @@ import {
   DescribePublicIpAssetsRequest,
   DescribeImageLayerListRequest,
   DescribeVulLabelListRequest,
+  LocalImageScanTaskInfo,
   DescribeDspmSyncAssetsStatusResponse,
   DuplicateHosts,
   DescribeImageVirusListRequest,
   AIAnalysisSession,
   DeleteDspmRestoreLogListResponse,
+  DeleteImageSensitiveFileWhitelistRequest,
   CreateHostImageListExportJobResponse,
   DescribeLogAnalysisCLSDeliveryRequest,
   DspmAssetInstance,
@@ -1573,11 +1723,14 @@ import {
   ModifyExposureAutoTagRuleStatusRequest,
   SkillHostStat,
   DescribeUserInfoResponse,
+  DescribeLocalImageSensitiveFileDetailResponse,
   Tags,
-  DescribeAssetComponentListRequest,
-  ModifyShareUserAKRequest,
-  DescribeLogAnalysisAccessConfigRequest,
+  DescribeLocalImageLayerListResponse,
+  DeleteLocalImageTimedScanTaskConfigResponse,
+  CreateLocalImageAssociatedClusterListExportJobResponse,
+  DescribeLocalImageLastSyncTimeRequest,
   DescribeAbTestUserRequest,
+  CreateImageBuildRiskListExportJobRequest,
   ProtectionConfigItem,
   DescribeCosRiskActionListResponse,
   DescribeAccessKeyRiskResponse,
@@ -1587,6 +1740,7 @@ import {
   CreateAccessKeyCheckTaskRequest,
   DspmFrequency,
   ExportCSIPMalwareScanTaskDetailResponse,
+  DescribeLocalImageTimedScanTaskConfigRequest,
   ClusterNamespaceListItem,
   DescribeBruteAttackConfigEDRResponse,
   DescribeAgentSecurityConfigResponse,
@@ -1597,6 +1751,8 @@ import {
   ModifyDspmRestoreLogTaskResponse,
   DescribeClusterContainerAppListResponse,
   ConditionMatch,
+  DescribeLocalImageBuildRiskListResponse,
+  VulFixTaskInfo,
   ComplianceCheckItemsOverview,
   ModifyProtectionSetting,
   DeleteIaCFileRequest,
@@ -1610,15 +1766,17 @@ import {
   DescribeExposureAutoTagAttributeResponse,
   DspmIdentifyRuleStructuredTestItem,
   MachineDatabase,
-  CreateImageComponentListExportJobRequest,
+  DeleteLocalImageBuildRiskWhitelistResponse,
   DeleteAssetFilterViewRequest,
   DescribeScanTaskRecordListRequest,
   DescribePreventUninstallGlobalConfResponse,
   DescribeRiskCenterServerRiskListRequest,
   ImageSensitiveWhitelist,
   DescribeCWPMachineWebLocationsRequest,
+  ProjectInfo,
   ModifyEnableShareSecurityLakeRequest,
   TrafficSandboxACLDstRule,
+  LocalImageVul,
   DeleteSandboxLLMAuditRuleRequest,
   DescribeKBDetailRequest,
   ModifyNotifyAssetConfigResponse,
@@ -1650,7 +1808,7 @@ import {
   DetectTypeCount,
   DescribeVulRiskRelateComponentResponse,
   CosIdentifyCategoryDetail,
-  VulComponentSummary,
+  DescribeLoginWhiteCustomListEDRResponse,
   DeleteDspmAuditFilterStrategyResponse,
   DeleteDspmPersonalIdentifyResponse,
   LogAnalysisDeliveryRuleGroup,
@@ -1663,18 +1821,20 @@ import {
   KBDetail,
   DescribeDspmSessionListResponse,
   VulWhitelist,
+  QuaraTypeDictItem,
   ModifyAlarmRiskStatusRequest,
   DescribeCWPMachineCoreModulesRequest,
   DescribeCosObjectScanTaskRequest,
   ModifyPayConfigRequest,
   DescribeCWPMachinePlanTasksRequest,
+  CreateLocalImageVirusListExportJobRequest,
   ModifySandboxACLRuleResponse,
   TableField,
-  DeleteAssetTagResponse,
   AgentRunModePolicy,
   RoleInfo,
   DescribeBaselineCategoryItemListRequest,
   ModifyWebhookReceiverResponse,
+  DescribeDspmAssetAccountIdentifyRequest,
   DescribeDspmWhitelistStrategyResponse,
   CreatedTaskItem,
   DescribeDspmSupportedAssetTypeResponse,
@@ -1697,6 +1857,7 @@ import {
   ModifyEdrAlertIsolationResponse,
   DspmIdentifyCategoryDetail,
   AccessKeyAlarm,
+  CreateLocalImageVirusWhitelistRequest,
   CreateVulScanManualRequest,
   DescribeAIAnalysisFileDownloadURLResponse,
   DescribeVulFixedListRequest,
@@ -1705,37 +1866,48 @@ import {
   DescribeMachineLoginTypeResponse,
   AssetRiskItem,
   DeleteDspmAssetAccountRequest,
+  CreateLocalImageAssetComponentListExportJobRequest,
+  DescribeShareQuotaInfoRequest,
   UninstallClusterAgentResponse,
   ModifyVulScanPeriodicResponse,
+  DeleteLocalImageBuildRiskWhitelistRequest,
   SecurityGroupPolicyItem,
   DescribeDspmAccessTopologyAssetsRequest,
   DescribeExposeRiskStatisticsRequest,
   LogAnalysisDeliveryConfig,
+  ModifyLocalImageTimedScanTaskConfigRequest,
   RiskDetailItem,
-  CreateAssetBaselineRiskExportJobRequest,
+  DescribeLocalImageAssociatedContainerListRequest,
   DescribePublicIpAssetsResponse,
   EnableAIScheduleRequest,
+  ImageAssociatedSuperNode,
   DescribeEDRRuleListResponse,
+  ModifyLocalImageTimedScanTaskConfigResponse,
   ModifyDspmAccessRecordResponse,
   DescribeDspmIdentifyRuleDetailRequest,
+  DescribeNotifySettingRequest,
   DescribeAssetViewVulRiskListRequest,
   DescribeDynamicAssetsRequest,
   DescribeVulFixTaskListRequest,
   DescribeNotifyAssetConfigRequest,
+  ModifyImageRegistryResponse,
   StopPreventUninstallResponse,
   CredStat,
   ModifyDspmIdentifyLevelGroupRequest,
-  ModifyDspmApplyingIdentifyComplianceGroupResponse,
+  CreateLocalImageSensitiveFileListExportJobResponse,
   DescribeDspmExportTaskRequest,
   DescribeVulScanTaskListRequest,
   DescribeCosBucketRiskRequest,
+  SkippedAppInfo,
+  DescribeUserImageScanInfoListResponse,
   DescribeKeySandboxCredentialListRequest,
   DescribeDspmAssetsResponse,
   DescribeDspmAccessTopologyAccountsRequest,
   DescribeClusterSuperNodeInfoRequest,
   BruteAttackConfigRuleEDR,
+  BatchModifyLocalImageVirusWhitelistRequest,
   DescribeDspmIdentifyComplianceGroupListRequest,
-  DescribeRiskCenterScanPlansRequest,
+  CreateImageBuildRiskWhitelistResponse,
   CloudAssetInfo,
   DescribeAIAgentSkillListResponse,
   TaskCenterCFGRiskInputParam,
@@ -1745,6 +1917,7 @@ import {
   DescribeSubUserInfoResponse,
   DescribeLogAnalysisCategoryTreeRequest,
   ModifyAgentRunModePolicyResponse,
+  DescribeLocalImageVulSummaryListRequest,
   DescribeDomainAssetsResponse,
   DescribeNICAssetsResponse,
   DeleteDspmRiskStrategyRequest,
@@ -1752,7 +1925,9 @@ import {
   DeleteExposureAutoTagRuleRequest,
   DescribeDspmCkafkaRouteListResponse,
   LogSearchErrors,
+  DescribeLocalImageScanTaskListResponse,
   ContainerComponentItem,
+  DescribeLocalImageVirusWhitelistRequest,
   DescribeImageRegistryScanTaskListRequest,
   SendDspmCkafkaTestRequest,
   ModifyDspmIdentifyRuleStatusResponse,
@@ -1763,6 +1938,8 @@ import {
   DeleteRiskScanTaskResponse,
   DescribeClusterAssetListRequest,
   TagItem,
+  ClbTargetItem,
+  UpdateAccessKeyRemarkRequest,
   DescribeCSIPLicenseBindScheduleResponse,
   BaselineRiskLevelStatistic,
   DescribeRiskBucketListResponse,
@@ -1780,12 +1957,15 @@ import {
   CreateCosAssetSyncTaskResponse,
   BaselineClusterAsset,
   ModifyBaselineUserWeakPasswordConfResponse,
+  DescribeImageSensitiveFileDetailResponse,
   ModifyLogAnalysisStoreRegionRequest,
   AssetStatisticsInfo,
+  BatchModifyLocalImageTimedScanTaskConfigRequest,
   CreateImageComponentListExportJobResponse,
   ModifyWebhookPolicyStatusResponse,
   CWPOrderList,
-  CommandSandboxFileRule,
+  BatchModifyLocalImageVulWhitelistResponse,
+  ImageSensitiveFileDetail,
   DescribeVulFixRecommendListRequest,
   DspmSupportedAssetType,
   DescribeLogAnalysisKafkaDeliveryResponse,
@@ -1809,6 +1989,7 @@ import {
   DescribeNFSScanConfResponse,
   ModifyNotifySettingAkResponse,
   MachineTag,
+  ShareQuotaModuleInfo,
   DescribeDspmDictionaryListRequest,
   CheckViewRiskItem,
   DescribeNetAttackSettingResponse,
@@ -1824,6 +2005,7 @@ import {
   DescribeExposePathRequest,
   ModifyBaselineIgnorePolicyRequest,
   RetryDspmExportLogResponse,
+  ModifyDspmApproveStatusRequest,
   ImageSensitiveInfo,
   DescribeDspmAssetIdentifyInfoListResponse,
   DescribeSandboxACLRuleListRequest,
@@ -1837,6 +2019,7 @@ import {
   CreateImageRegistryListExportJobResponse,
   DescribeBaselineMainTaskItemListResponse,
   IPIntelInfo,
+  ModifyImageBuildRiskWhitelistRequest,
   ProviderNode,
   ImageRegistryInfo,
   DescribeCWPMachineOsListResponse,
@@ -1853,13 +2036,17 @@ import {
   DescribeCLSRegionsRequest,
   OrganizationUserLogAccess,
   DeleteLoginWhiteListResponse,
+  LocalImageSensitiveFileDetail,
   RepositoryImageVO,
   UpdateClusterOwnerResponse,
+  ModifyLocalImageSensitiveFileWhitelistRequest,
   DeleteDomainAndIpResponse,
+  LocalImageVulSummary,
   DescribeSandboxDLPAlertListResponse,
-  ModifyCosAuditObjectSampleRateRequest,
+  DescribeEDRRuleListRequest,
   DataSearchBug,
   TrafficSandboxDLPFileSizeRange,
+  ShareQuotaAppInfo,
   DescribeScanStatisticResponse,
   DescribeExposuresRequest,
   DeleteCosAkAssetResponse,
@@ -1875,7 +2062,7 @@ import {
   ModifyLoginWhiteLearnEDRResponse,
   TrafficSandboxDLPURLRuleItem,
   DescribeEdrAlertCountForAssetResponse,
-  ModifyImageRegistryResponse,
+  CreateImageSensitiveFileListExportJobRequest,
   DescribeAIAnalysisHistoryRequest,
   ModifyAssetCoreAttributeResponse,
   CreateDspmAssetsExportJobRequest,
@@ -1898,6 +2085,7 @@ import {
   ImageRegistryTypeCountItem,
   DescribeCosRoleAccessPermissionsResponse,
   DescribeEDRScanRecordListRequest,
+  BatchModifyLocalImageSensitiveFileWhitelistResponse,
   DescribeOrganizationUserInfoRequest,
   ModifyDspmAssetAccountPrivilegesRequest,
   DescribeLoginTypeHostResponse,
@@ -1924,26 +2112,32 @@ import {
   RiskCronConfig,
   UebaCustomRule,
   DspmIdentifyCount,
-  DescribeMandatoryVulSetRequest,
+  DescribeImageRegistryScanSubTaskListResponse,
   CreateIaCAccessTokenResponse,
   DspmAssetTypeCount,
   DeleteWebhookReceiversRequest,
   ModifySandboxAlertStatusResponse,
   DescribeLoginTypeHostRequest,
   DescribeDspmApproveHistoryRequest,
-  DescribeClusterAssetListResponse,
+  DescribeImageBuildRiskDetailRequest,
   DescribeDspmAssetFieldSamplesRequest,
   DescribeAIScheduleTaskListRequest,
+  DeleteImageBuildRiskWhitelistResponse,
+  ImageBuildRisk,
   DspmPersonApplyHistoryItem,
   CreateDspmRiskStrategyRequest,
   DescribeIaCFileReportRequest,
-  DescribeRiskRuleParamsResponse,
+  DeleteAssetTagResponse,
   DescribeAIScheduleTaskListResponse,
   ModifyLogAnalysisCLSDeliveryDetailResponse,
+  DescribeLogAnalysisSearchResponse,
   ModifyVulWhitelistConfigRequest,
+  DescribeLocalImageAssociatedHostListResponse,
+  DescribeLocalImageComponentListRequest,
   LicenseStatusItem,
-  RuleContentMemShellScan,
+  ModifyCosMarkInfoResponse,
   DescribeLogAnalysisKafkaTopicsRequest,
+  DescribeImageSensitiveFileCategoryListRequest,
   TestWebhookReceiverResponse,
   ModifyDspmAssetDataScanTaskResponse,
   DescribeMachineGeneralResponse,
@@ -1951,12 +2145,15 @@ import {
   WebhookNotifyItem,
   DescribeVdbAndPocInfoResponse,
   MachineProcess,
+  IpAssetListVO,
   TrafficSandboxEffectScope,
   DescribeBaselineMainTaskItemListRequest,
   DescribeSandboxLLMAuditAlertListResponse,
+  CreateLocalImageBuildRiskWhitelistRequest,
   ModifyLoginWhiteCustomEDRRequest,
   DescribeNotifySettingAlertRequest,
   DescribeDspmLogListRequest,
+  LocalImageTimedScanTaskInfo,
   DescribeImageRegistryTimedScanTaskPreviewRequest,
   DescribeEdrMalwareFileResponse,
   DescribeDspmAccessRecordResponse,
@@ -1965,10 +2162,12 @@ import {
   DeleteDspmCkafkaConfigResponse,
   DescribeCosAuditAppIdListRequest,
   ModifyDspmIdentifyLevelItemResponse,
-  DescribeImageExportJobListResponse,
+  CreateRiskCenterScanTaskRequest,
   OrderDetail,
+  ImageBuildRiskDetail,
   CreateImageVirusWhitelistResponse,
   DeleteLoginWhiteLearnEDRResponse,
+  DescribeLocalImageLayerListRequest,
   MachineSystem,
   CreateCosObjectScanTaskRequest,
   ScanBaselinePolicyListResponse,
@@ -1978,6 +2177,7 @@ import {
   DeleteDspmApplyOrderResponse,
   DescribeRiskLoginDetectConfigEDRRequest,
   RevertDspmAssetAccountRequest,
+  CreateLocalImageTimedScanTaskConfigResponse,
   DescribeDspmAssetIdentifyInfoListRequest,
   CreateImageRegistryScanTaskResponse,
   DescribeAILinkSettingRequest,
@@ -1994,10 +2194,12 @@ import {
   ModifyEDRRuleRequest,
   DescribeRiskCenterWebsiteRiskListRequest,
   DescribeDspmStatisticsRequest,
+  CreateImageAssociatedSuperNodeListExportJobResponse,
   DescribeCFWAssetStatisticsResponse,
   DescribeSCFFunctionListRequest,
   DescribeKBUpdatableMachineListRequest,
   DescribeCosIdentifyFileListResponse,
+  DescribeImageBuildRiskListRequest,
   DspmIdentifyCategoryRuleRelateItem,
   ImageRegistryNamespaceInfo,
   NatDnatRuleItem,
@@ -2021,23 +2223,26 @@ import {
   NotPassItemStatistic,
   DescribeNFSScanConfRequest,
   DspmDbAsset,
-  DescribeRiskItemListRequest,
+  CreateDynamicAssetsExportJobRequest,
   DescribeAssetOverviewRequest,
   DescribeAssetInfoResponse,
   ModifyBruteAttackConfigEDRResponse,
+  CreateImageAssociatedSuperNodeListExportJobRequest,
   CreateImageVulListExportJobResponse,
   DescribeTagRuleAssetsRequest,
-  DescribePodContainerListRequest,
+  DescribeBaselineSyncConfRequest,
   DescribeCWPMachineInitServicesRequest,
+  ClusterDefendQuotaPool,
   ModifyUebaRuleSwitchRequest,
   DescribeLogAnalysisStorageLanguageRequest,
   DescribeAssetBaselineRiskListResponse,
-  DescribeCspmShardConfigRequest,
-  DescribeScanStatisticRequest,
+  DescribeLogAnalysisCategoryTreeResponse,
+  BatchModifyLocalImageVulWhitelistRequest,
   DescribeCFGRiskReportStatisticsRequest,
   ModifyNotifySettingAlertResponse,
   SyncImageRegistryRequest,
   BaselineSubTask,
+  DescribeLocalImageAssetListRequest,
   StopVulScanTaskRequest,
   DescribeClbTargetsRequest,
   RegistryConnDetectResult,
@@ -2058,6 +2263,7 @@ import {
   CVMAssetVO,
   VULBaseInfo,
   DescribeCSPMPayInfoRequest,
+  CreateLocalImageAssetComponentRelatedImageListExportJobRequest,
   ModifyEDRRulesActionRequest,
   CreateImageAssetListExportJobResponse,
   NatSnatRuleItem,
@@ -2070,11 +2276,15 @@ import {
   ModifyLogAnalysisSplunkDeliveryConfigResponse,
   DescribeBaselineSystemCategoryListResponse,
   ProtectionDetail,
+  UserNetScanInfo,
   DescribeImageLayerListResponse,
-  CreateIaCFileReScanTaskResponse,
+  ModifyUebaRuleSwitchResponse,
+  DescribeLocalImageAssetComponentListRequest,
   ModifyDspmAssetSecurityAnalysisSwitchRequest,
+  ImageRegistryTimedScanTaskInfo,
   ModifyClusterAuditLogStatusRequest,
   DeleteCosAkAssetRequest,
+  DescribeImageSensitiveFileListRequest,
   DescribeNotifyAssetConfigResponse,
   VerifyDspmAssetLoginCodeRequest,
   DescribeIaCFileReportResponse,
@@ -2082,6 +2292,7 @@ import {
   CreateComplianceRiskExportJobResponse,
   DescribeDefaultSecurityScoreRuleRequest,
   DescribeDspmPersonApplyHistoryResponse,
+  DescribeDspmApplyOrderListRequest,
   DescribeAssetProcessListResponse,
   CreateAIScheduleRequest,
   StandardTerm,
@@ -2089,6 +2300,7 @@ import {
   DimensionItem,
   ComplianceStandardOverview,
   StopVulScanTaskResponse,
+  OsName,
   MiniTagItem,
   DescribeScanTaskRecordListResponse,
   DescribeLogAnalysisKafkaInstancesRequest,
@@ -2098,7 +2310,9 @@ import {
   DescribeEdrAlertMultiAttackStagesRequest,
   MachinePlanTask,
   ModifyProtectionSettingRequest,
+  BatchModifyLocalImageVirusWhitelistResponse,
   ModifySandboxFileRuleStatusResponse,
+  DeleteImageCICDAccessTokenRequest,
   DeleteCosPolicyResponse,
   SkillScanEngineResult,
   SyncAccessConfig,
@@ -2122,6 +2336,7 @@ import {
   ModifyAILinkSettingRequest,
   ModifyShareUserDspmResponse,
   CosBucketId,
+  LocalImageAssociatedAssetCount,
   DescribeNotifySettingResponse,
   CreateDspmExportTaskResponse,
   DescribeDspmAssetIdsRequest,
@@ -2135,8 +2350,9 @@ import {
   CreateDspmIdentifyLevelGroupRequest,
   CreateVulRisksExportJobResponse,
   TrafficRuleState,
+  CreateImageCICDAccessTokenResponse,
   DescribePortDetectListRequest,
-  DescribeEdrAlertMultiAttackStagesResponse,
+  CreateLocalImageAssetComponentRelatedImageListExportJobResponse,
   CopyBaselinePolicyResponse,
   ModifyBruteAttackBanStatusRequest,
   DescribeClusterAssetSyncTaskStatusRequest,
@@ -2158,13 +2374,13 @@ import {
   ScanTaskInfoList,
   ModifyDspmAssetDataScanTaskStatusResponse,
   ScanBaselineRiskListRequest,
-  DescribeRiskCenterAssetViewVULRiskListRequest,
+  DeleteImageRegistryTimedScanTaskConfigRequest,
   DescribeSourceIPDetailRequest,
   DescribeImageAssociatedHostListResponse,
   DspmScheduleConfig,
   BaselineMainTask,
   DeleteDspmBackupLogListRequest,
-  CreateImageRegistryTimedScanTaskConfigRequest,
+  CreateLocalImageAssetListExportJobRequest,
   DescribeImageRegistryAssetOverviewResponse,
   DescribeCVMAssetsRequest,
   VulAffectedComponent,
@@ -2186,18 +2402,21 @@ import {
   DescribeClusterNodeListResponse,
   DescribeBaselineUserWeakPasswordConfRequest,
   DescribeCosRiskEvidenceResponse,
+  DeleteImageSensitiveFileWhitelistResponse,
   DescribeNotifyAgentOfflineDurationResponse,
   CreateImageVirusListExportJobRequest,
   DescribeExposeRisksRequest,
   ExportTasksResponse,
   DescribeVoucherEligibilityRequest,
+  CreateImageCICDAccessTokenRequest,
   DescribeDbAssetInfoResponse,
   BugInfoDetail,
   DescribeAIScheduleTaskDetailRequest,
   CosInvokeIpVpcInfo,
   CreateCFGRisksExportJobRequest,
   ClbListenerItem,
-  DescribeSandboxLLMAuditSystemRuleListRequest,
+  DescribeLocalImageVulListResponse,
+  CreateLocalImageBuildRiskListExportJobRequest,
   VipConfigItem,
   ModifyLogAnalysisAccessConfigRequest,
   VulFixTaskDetailItem,
@@ -2211,7 +2430,7 @@ import {
   DescribeCloudAssetsResponse,
   DescribeImageAssociatedAssetCountRequest,
   StopRiskCenterTaskRequest,
-  DescribeImageRegistryScanSubTaskListResponse,
+  DescribeMandatoryVulSetRequest,
   CreateImageAssociatedContainerListExportJobRequest,
   DescribeSkillScanResultResponse,
   DspmDbAssetId,
@@ -2222,6 +2441,7 @@ import {
   DescribeCosAkInvokeIpListRequest,
   DescribeCosBucketRiskResponse,
   DescribeVoucherEligibilityResponse,
+  ModifyShareQuotaModule,
   DescribeDspmResourceResponse,
   DescribeCosRoleAccessPermissionsRequest,
   DeleteEDRScanTaskRequest,
@@ -2234,7 +2454,7 @@ import {
   DescribeDspmIdentifyComplianceCategoryRuleListResponse,
   DescribeRiskDetailListRequest,
   DescribeUebaUserSummaryRequest,
-  DescribeNotifySettingRequest,
+  CreateLocalImageAssociatedSuperNodeListExportJobResponse,
   DescribeClusterContainerListRequest,
   ModifyEdrLogCollectPathRequest,
   AiScheduleTriggerInfo,
@@ -2249,6 +2469,7 @@ import {
   DescribeLoginWhiteCombinedListResponse,
   DescribeCosInvokeUaResponse,
   StartOrModifyPreventUninstallRequest,
+  DescribeClusterAssetListResponse,
   DescribeListenerListResponse,
   HostBriefInfo,
   VulFixedItem,
@@ -2259,6 +2480,7 @@ import {
   DescribeCWPExposePathResponse,
   LogSearchTopics,
   ModifyVulWhitelistSwitchResponse,
+  CreateLocalImageAssetComponentListExportJobResponse,
   CreateCosRiskScanTaskRequest,
   Element,
   DescribeAIAnalysisRobotInfoRequest,
@@ -2266,7 +2488,7 @@ import {
   ModifyImageVirusWhitelistResponse,
   DescribeSandboxDLPSystemRuleListResponse,
   DescribeDspmAssetTableListResponse,
-  DescribeEDRRuleListRequest,
+  DescribeImageSensitiveFileWhitelistResponse,
   DescribeCWPLicenseBindScheduleResponse,
   DspmIdentifyIdItem,
   CreateDspmIdentifyCategoryRequest,
@@ -2274,13 +2496,16 @@ import {
   DescribeClusterContainerComponentListRequest,
   InstallSandboxPluginRequest,
   DescribeVulScanPeriodicResponse,
+  ImageAssociatedCluster,
   DescribeAgentRunModeRequest,
   DescribeRiskCenterVULViewVULRiskListResponse,
   DspmAccessRecord,
   CheckIsUltimateVersionRequest,
   AddVulWhitelistRequest,
   ModifyRiskScanCronConfigRequest,
+  DescribeAssetComponentListRequest,
   DescribeCosAssetSyncTaskRequest,
+  ModifyShareUserAKRequest,
   AIScheduleUserIdentity,
   DescribeCosAlarmTrendDataResponse,
   CreateClusterNodeListExportJobRequest,
@@ -2292,19 +2517,22 @@ import {
   CreateSandboxACLRuleRequest,
   CreatePodContainerListExportJobRequest,
   DeleteCSIPMalwareScanTaskResponse,
+  ModifyImageSensitiveFileWhitelistResponse,
   DescribeCWPMachineAppsResponse,
   ServerRiskSuggestion,
   DescribeAssetSyncTaskStatusRequest,
-  ImageRegistryTimedScanTaskInfo,
+  DescribeImageCICDAccessTokenListResponse,
   DescribeImageRegistryListResponse,
-  DescribeDspmApplyOrderListRequest,
+  DescribeLocalImageScanSubTaskListResponse,
   CallRecord,
+  DescribeImageSensitiveFileCategoryListResponse,
   UebaUserSummary,
   CreateAssetTagRequest,
   MachineUser,
   DescribeClusterContainerAppListRequest,
+  DescribeRiskRuleParamsResponse,
   ModifyCspmShardConfigRequest,
-  CreateScanStatisticExportJobRequest,
+  ClusterDefendQuotaShareApp,
   BaselineUserOtherConf,
   LogAnalysisProductCategory,
   DescribeVulFixedHostDetailResponse,
@@ -2322,7 +2550,7 @@ import {
   DisableAIScheduleRequest,
   DescribeClusterBaselineRiskPolicyListResponse,
   DescribeLastScanTaskInfoResponse,
-  DeleteDspmIdentifyComplianceCategoryRelationResponse,
+  DeleteDspmIdentifyCategoryRequest,
   DescribeCSIPRiskStatisticsRequest,
   ModifyAssetFilterViewResponse,
   CreateSandboxDLPRuleRequest,
@@ -2332,6 +2560,8 @@ import {
   LoginWhitePlace,
   ModifySecurityScoreRuleResponse,
   DescribeIaCFileOverviewRequest,
+  DescribeLocalImageVirusWhitelistResponse,
+  DescribeLocalImageComponentListResponse,
   CreateAssetComponentRelatedImageListExportJobRequest,
   DescribeCFWAssetStatisticsRequest,
   DescribeAccessKeyUserListResponse,
@@ -2428,6 +2658,26 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 查询本地镜像层信息列表
+   */
+  async DescribeLocalImageLayerList(
+    req: DescribeLocalImageLayerListRequest,
+    cb?: (error: string, rep: DescribeLocalImageLayerListResponse) => void
+  ): Promise<DescribeLocalImageLayerListResponse> {
+    return this.request("DescribeLocalImageLayerList", req, cb)
+  }
+
+  /**
+   * 查看告警列表
+   */
+  async DescribeCosAlarmList(
+    req: DescribeCosAlarmListRequest,
+    cb?: (error: string, rep: DescribeCosAlarmListResponse) => void
+  ): Promise<DescribeCosAlarmListResponse> {
+    return this.request("DescribeCosAlarmList", req, cb)
+  }
+
+  /**
    * 获取爆破阻断模式
    */
   async DescribeBanMode(
@@ -2465,6 +2715,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: ModifyLogAnalysisStorageLanguageResponse) => void
   ): Promise<ModifyLogAnalysisStorageLanguageResponse> {
     return this.request("ModifyLogAnalysisStorageLanguage", req, cb)
+  }
+
+  /**
+   * 批量设置主机 AI Agent 的沙箱 hook 自动注入开关，控制策略是否下发启用 hook 的配置。
+   */
+  async ModifySandboxAutoHookSwitch(
+    req: ModifySandboxAutoHookSwitchRequest,
+    cb?: (error: string, rep: ModifySandboxAutoHookSwitchResponse) => void
+  ): Promise<ModifySandboxAutoHookSwitchResponse> {
+    return this.request("ModifySandboxAutoHookSwitch", req, cb)
   }
 
   /**
@@ -2628,6 +2888,26 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 编辑sdl共享账号
+   */
+  async ModifyEnableShareSecurityLake(
+    req: ModifyEnableShareSecurityLakeRequest,
+    cb?: (error: string, rep: ModifyEnableShareSecurityLakeResponse) => void
+  ): Promise<ModifyEnableShareSecurityLakeResponse> {
+    return this.request("ModifyEnableShareSecurityLake", req, cb)
+  }
+
+  /**
+   * 批量修改容器镜像构建指令风险白名单
+   */
+  async BatchModifyImageBuildRiskWhitelist(
+    req: BatchModifyImageBuildRiskWhitelistRequest,
+    cb?: (error: string, rep: BatchModifyImageBuildRiskWhitelistResponse) => void
+  ): Promise<BatchModifyImageBuildRiskWhitelistResponse> {
+    return this.request("BatchModifyImageBuildRiskWhitelist", req, cb)
+  }
+
+  /**
    * 查询 CSC 异常登录自定义白名单列表。多账号场景按 MemberId 解析出全部成员 AppId 后一次聚合查询。按 ModifyTime DESC 分页返回，出参切片字段恒为 [] 不会为 null。
    */
   async DescribeLoginWhiteCustomListEDR(
@@ -2728,6 +3008,26 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 删除本地镜像敏感文件白名单
+   */
+  async DeleteLocalImageSensitiveFileWhitelist(
+    req: DeleteLocalImageSensitiveFileWhitelistRequest,
+    cb?: (error: string, rep: DeleteLocalImageSensitiveFileWhitelistResponse) => void
+  ): Promise<DeleteLocalImageSensitiveFileWhitelistResponse> {
+    return this.request("DeleteLocalImageSensitiveFileWhitelist", req, cb)
+  }
+
+  /**
+   * 查询本地镜像资产总览
+   */
+  async DescribeLocalImageAssetOverview(
+    req: DescribeLocalImageAssetOverviewRequest,
+    cb?: (error: string, rep: DescribeLocalImageAssetOverviewResponse) => void
+  ): Promise<DescribeLocalImageAssetOverviewResponse> {
+    return this.request("DescribeLocalImageAssetOverview", req, cb)
+  }
+
+  /**
    * 获取扫描任务列表
    */
   async DescribeScanTaskList(
@@ -2788,6 +3088,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 创建本地镜像扫描任务
+   */
+  async CreateLocalImageScanTask(
+    req: CreateLocalImageScanTaskRequest,
+    cb?: (error: string, rep: CreateLocalImageScanTaskResponse) => void
+  ): Promise<CreateLocalImageScanTaskResponse> {
+    return this.request("CreateLocalImageScanTask", req, cb)
+  }
+
+  /**
    * 资产最近同步时间
    */
   async DescribeAssetLastSyncTime(
@@ -2808,6 +3118,26 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 创建本地镜像扫描任务配置
+   */
+  async CreateLocalImageTimedScanTaskConfig(
+    req: CreateLocalImageTimedScanTaskConfigRequest,
+    cb?: (error: string, rep: CreateLocalImageTimedScanTaskConfigResponse) => void
+  ): Promise<CreateLocalImageTimedScanTaskConfigResponse> {
+    return this.request("CreateLocalImageTimedScanTaskConfig", req, cb)
+  }
+
+  /**
+   * 批量启用或禁用命令沙箱文件访问规则
+   */
+  async ModifySandboxFileRuleStatus(
+    req: ModifySandboxFileRuleStatusRequest,
+    cb?: (error: string, rep: ModifySandboxFileRuleStatusResponse) => void
+  ): Promise<ModifySandboxFileRuleStatusResponse> {
+    return this.request("ModifySandboxFileRuleStatus", req, cb)
+  }
+
+  /**
    * 创建漏洞风险导出任务
    */
   async CreateVulRisksExportJob(
@@ -2815,6 +3145,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CreateVulRisksExportJobResponse) => void
   ): Promise<CreateVulRisksExportJobResponse> {
     return this.request("CreateVulRisksExportJob", req, cb)
+  }
+
+  /**
+   * 查询镜像敏感文件详情
+   */
+  async DescribeImageSensitiveFileDetail(
+    req: DescribeImageSensitiveFileDetailRequest,
+    cb?: (error: string, rep: DescribeImageSensitiveFileDetailResponse) => void
+  ): Promise<DescribeImageSensitiveFileDetailResponse> {
+    return this.request("DescribeImageSensitiveFileDetail", req, cb)
   }
 
   /**
@@ -2858,6 +3198,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 停止指定的基线扫描主任务，仅对处于 INIT / SUBTASK_CREATING / SCANNING 状态的任务生效。
+   */
+  async StopBaselineScanTask(
+    req: StopBaselineScanTaskRequest,
+    cb?: (error: string, rep: StopBaselineScanTaskResponse) => void
+  ): Promise<StopBaselineScanTaskResponse> {
+    return this.request("StopBaselineScanTask", req, cb)
+  }
+
+  /**
    * 查询当前用户在指定地域下的 SCF（云函数）命名空间列表。
    */
   async DescribeSCFNamespaceList(
@@ -2865,6 +3215,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeSCFNamespaceListResponse) => void
   ): Promise<DescribeSCFNamespaceListResponse> {
     return this.request("DescribeSCFNamespaceList", req, cb)
+  }
+
+  /**
+   * 查询本地镜像木马病毒列表
+   */
+  async DescribeLocalImageVirusList(
+    req: DescribeLocalImageVirusListRequest,
+    cb?: (error: string, rep: DescribeLocalImageVirusListResponse) => void
+  ): Promise<DescribeLocalImageVirusListResponse> {
+    return this.request("DescribeLocalImageVirusList", req, cb)
   }
 
   /**
@@ -2968,13 +3328,23 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查询某个已修复漏洞在指定主机上的修复详情，包含漏洞基本信息、修复主机信息以及关联组件&路径的详细列表（组件名称、命中版本、关联路径、修复命令）。
+   * 查询本地镜像构建指令风险列表
    */
-  async DescribeVulFixedHostDetail(
-    req: DescribeVulFixedHostDetailRequest,
-    cb?: (error: string, rep: DescribeVulFixedHostDetailResponse) => void
-  ): Promise<DescribeVulFixedHostDetailResponse> {
-    return this.request("DescribeVulFixedHostDetail", req, cb)
+  async DescribeLocalImageBuildRiskList(
+    req: DescribeLocalImageBuildRiskListRequest,
+    cb?: (error: string, rep: DescribeLocalImageBuildRiskListResponse) => void
+  ): Promise<DescribeLocalImageBuildRiskListResponse> {
+    return this.request("DescribeLocalImageBuildRiskList", req, cb)
+  }
+
+  /**
+   * 批量修改本地镜像敏感文件白名单
+   */
+  async BatchModifyLocalImageSensitiveFileWhitelist(
+    req: BatchModifyLocalImageSensitiveFileWhitelistRequest,
+    cb?: (error: string, rep: BatchModifyLocalImageSensitiveFileWhitelistResponse) => void
+  ): Promise<BatchModifyLocalImageSensitiveFileWhitelistResponse> {
+    return this.request("BatchModifyLocalImageSensitiveFileWhitelist", req, cb)
   }
 
   /**
@@ -3138,13 +3508,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 公网资产
+   * 创建本地镜像漏洞概览列表导出任务
    */
-  async DescribePublicCloudAssets(
-    req: DescribePublicCloudAssetsRequest,
-    cb?: (error: string, rep: DescribePublicCloudAssetsResponse) => void
-  ): Promise<DescribePublicCloudAssetsResponse> {
-    return this.request("DescribePublicCloudAssets", req, cb)
+  async CreateLocalImageVulSummaryListExportJob(
+    req: CreateLocalImageVulSummaryListExportJobRequest,
+    cb?: (error: string, rep: CreateLocalImageVulSummaryListExportJobResponse) => void
+  ): Promise<CreateLocalImageVulSummaryListExportJobResponse> {
+    return this.request("CreateLocalImageVulSummaryListExportJob", req, cb)
   }
 
   /**
@@ -3300,6 +3670,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 查询本地镜像漏洞白名单
+   */
+  async DescribeLocalImageVulWhitelist(
+    req: DescribeLocalImageVulWhitelistRequest,
+    cb?: (error: string, rep: DescribeLocalImageVulWhitelistResponse) => void
+  ): Promise<DescribeLocalImageVulWhitelistResponse> {
+    return this.request("DescribeLocalImageVulWhitelist", req, cb)
+  }
+
+  /**
    * 修改EDR策略开关状态
    */
   async ModifyEDRRuleStatus(
@@ -3400,13 +3780,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 修改Dspm资产数据扫描任务状态
+   * 查询用户行为分析策略列表
    */
-  async ModifyDspmAssetDataScanTaskStatus(
-    req: ModifyDspmAssetDataScanTaskStatusRequest,
-    cb?: (error: string, rep: ModifyDspmAssetDataScanTaskStatusResponse) => void
-  ): Promise<ModifyDspmAssetDataScanTaskStatusResponse> {
-    return this.request("ModifyDspmAssetDataScanTaskStatus", req, cb)
+  async DescribeUebaRule(
+    req: DescribeUebaRuleRequest,
+    cb?: (error: string, rep: DescribeUebaRuleResponse) => void
+  ): Promise<DescribeUebaRuleResponse> {
+    return this.request("DescribeUebaRule", req, cb)
   }
 
   /**
@@ -3430,13 +3810,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查询Dspm访客申请记录
+   * 删除镜像扫描CICD访问token
    */
-  async DescribeDspmPersonApplyHistory(
-    req: DescribeDspmPersonApplyHistoryRequest,
-    cb?: (error: string, rep: DescribeDspmPersonApplyHistoryResponse) => void
-  ): Promise<DescribeDspmPersonApplyHistoryResponse> {
-    return this.request("DescribeDspmPersonApplyHistory", req, cb)
+  async DeleteImageCICDAccessToken(
+    req: DeleteImageCICDAccessTokenRequest,
+    cb?: (error: string, rep: DeleteImageCICDAccessTokenResponse) => void
+  ): Promise<DeleteImageCICDAccessTokenResponse> {
+    return this.request("DeleteImageCICDAccessToken", req, cb)
   }
 
   /**
@@ -3447,6 +3827,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: BatchModifyImageVulWhitelistResponse) => void
   ): Promise<BatchModifyImageVulWhitelistResponse> {
     return this.request("BatchModifyImageVulWhitelist", req, cb)
+  }
+
+  /**
+   * 删除本地镜像木马白名单
+   */
+  async DeleteLocalImageVirusWhitelist(
+    req: DeleteLocalImageVirusWhitelistRequest,
+    cb?: (error: string, rep: DeleteLocalImageVirusWhitelistResponse) => void
+  ): Promise<DeleteLocalImageVirusWhitelistResponse> {
+    return this.request("DeleteLocalImageVirusWhitelist", req, cb)
   }
 
   /**
@@ -3500,6 +3890,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 查询腾讯云nat网关实例对应的NAT策略
+   */
+  async DescribeNatRules(
+    req: DescribeNatRulesRequest,
+    cb?: (error: string, rep: DescribeNatRulesResponse) => void
+  ): Promise<DescribeNatRulesResponse> {
+    return this.request("DescribeNatRules", req, cb)
+  }
+
+  /**
    * 查询dspm数据识别分级组列表
    */
   async DescribeDspmIdentifyLevelGroupList(
@@ -3520,13 +3920,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 编辑dspm监测账号
+   * 查询本地镜像资产详情
    */
-  async ModifyShareUserDspm(
-    req: ModifyShareUserDspmRequest,
-    cb?: (error: string, rep: ModifyShareUserDspmResponse) => void
-  ): Promise<ModifyShareUserDspmResponse> {
-    return this.request("ModifyShareUserDspm", req, cb)
+  async DescribeLocalImageAssetDetail(
+    req: DescribeLocalImageAssetDetailRequest,
+    cb?: (error: string, rep: DescribeLocalImageAssetDetailResponse) => void
+  ): Promise<DescribeLocalImageAssetDetailResponse> {
+    return this.request("DescribeLocalImageAssetDetail", req, cb)
   }
 
   /**
@@ -3640,6 +4040,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 删除本地镜像扫描任务
+   */
+  async DeleteLocalImageScanTask(
+    req: DeleteLocalImageScanTaskRequest,
+    cb?: (error: string, rep: DeleteLocalImageScanTaskResponse) => void
+  ): Promise<DeleteLocalImageScanTaskResponse> {
+    return this.request("DeleteLocalImageScanTask", req, cb)
+  }
+
+  /**
    * 添加镜像仓库信息
    */
   async AddImageRegistry(
@@ -3647,6 +4057,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: AddImageRegistryResponse) => void
   ): Promise<AddImageRegistryResponse> {
     return this.request("AddImageRegistry", req, cb)
+  }
+
+  /**
+   * 批量修改本地镜像漏洞白名单
+   */
+  async BatchModifyLocalImageVulWhitelist(
+    req: BatchModifyLocalImageVulWhitelistRequest,
+    cb?: (error: string, rep: BatchModifyLocalImageVulWhitelistResponse) => void
+  ): Promise<BatchModifyLocalImageVulWhitelistResponse> {
+    return this.request("BatchModifyLocalImageVulWhitelist", req, cb)
   }
 
   /**
@@ -3720,6 +4140,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 修改异常登录检测设置，按AppId全量覆盖保存配置
+   */
+  async ModifyRiskLoginDetectConfigEDR(
+    req: ModifyRiskLoginDetectConfigEDRRequest,
+    cb?: (error: string, rep: ModifyRiskLoginDetectConfigEDRResponse) => void
+  ): Promise<ModifyRiskLoginDetectConfigEDRResponse> {
+    return this.request("ModifyRiskLoginDetectConfigEDR", req, cb)
+  }
+
+  /**
    * 创建资产基线风险导出任务
    */
   async CreateAssetBaselineRiskExportJob(
@@ -3782,13 +4212,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 获取已购Dspm订单信息
+   * 查看对象存储访问权限列表
    */
-  async DescribeDspmPayInfo(
-    req: DescribeDspmPayInfoRequest,
-    cb?: (error: string, rep: DescribeDspmPayInfoResponse) => void
-  ): Promise<DescribeDspmPayInfoResponse> {
-    return this.request("DescribeDspmPayInfo", req, cb)
+  async DescribeCosAccessPermissions(
+    req: DescribeCosAccessPermissionsRequest,
+    cb?: (error: string, rep: DescribeCosAccessPermissionsResponse) => void
+  ): Promise<DescribeCosAccessPermissionsResponse> {
+    return this.request("DescribeCosAccessPermissions", req, cb)
   }
 
   /**
@@ -3799,6 +4229,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeTCRInstanceListResponse) => void
   ): Promise<DescribeTCRInstanceListResponse> {
     return this.request("DescribeTCRInstanceList", req, cb)
+  }
+
+  /**
+   * 查询本地镜像资产中组件列表
+   */
+  async DescribeLocalImageAssetComponentList(
+    req: DescribeLocalImageAssetComponentListRequest,
+    cb?: (error: string, rep: DescribeLocalImageAssetComponentListResponse) => void
+  ): Promise<DescribeLocalImageAssetComponentListResponse> {
+    return this.request("DescribeLocalImageAssetComponentList", req, cb)
   }
 
   /**
@@ -3819,6 +4259,35 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: ModifyDspmAssetLogDeliverySwitchResponse) => void
   ): Promise<ModifyDspmAssetLogDeliverySwitchResponse> {
     return this.request("ModifyDspmAssetLogDeliverySwitch", req, cb)
+  }
+
+  /**
+   * 查询本地镜像敏感文件白名单
+   */
+  async DescribeLocalImageSensitiveFileWhitelist(
+    req: DescribeLocalImageSensitiveFileWhitelistRequest,
+    cb?: (error: string, rep: DescribeLocalImageSensitiveFileWhitelistResponse) => void
+  ): Promise<DescribeLocalImageSensitiveFileWhitelistResponse> {
+    return this.request("DescribeLocalImageSensitiveFileWhitelist", req, cb)
+  }
+
+  /**
+     * 查询当前账号各计费模块的共享配额信息，用于「编辑共享配额」弹窗回显。
+
+返回各模块当前已共享的账号列表、可共享给所选账号的账号集合、所选账号的账号信息，以及单账号场景下该账号不能共享的原因。配额数值（总量、已用量）请调用 DescribeCSCPayInfo 查询。
+
+补充说明：
+1. 仅管理员或委派管理员可调用，普通成员调用返回参数错误；
+2. 目标账号集合取公共参数 MemberId 转换后的集团成员账号（未传 MemberId 时退化为当前登录账号自身），用于计算各模块可共享账号集合，需在组织成员范围内；
+3. 可共享账号已排除操作者自身、已自行购买该模块配额的账号、已被其他账号共享该模块配额的账号；
+4. 操作者无有效订单的模块，HasOrder 返回 false，该模块不可共享（前端置灰），且不计算可共享账号集合；
+5. 目标账号为单个成员时，NonShareableReason 返回该账号不能共享到对应模块的原因（NO_ORDER/SELF/SELF_BOUGHT/SHARED_BY_OTHER），可共享时为空字符串；目标账号为多个成员时不返回逐账号原因，该字段为空字符串。
+     */
+  async DescribeShareQuotaInfo(
+    req: DescribeShareQuotaInfoRequest,
+    cb?: (error: string, rep: DescribeShareQuotaInfoResponse) => void
+  ): Promise<DescribeShareQuotaInfoResponse> {
+    return this.request("DescribeShareQuotaInfo", req, cb)
   }
 
   /**
@@ -3882,6 +4351,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 创建镜像敏感文件列表导出任务
+   */
+  async CreateImageSensitiveFileListExportJob(
+    req: CreateImageSensitiveFileListExportJobRequest,
+    cb?: (error: string, rep: CreateImageSensitiveFileListExportJobResponse) => void
+  ): Promise<CreateImageSensitiveFileListExportJobResponse> {
+    return this.request("CreateImageSensitiveFileListExportJob", req, cb)
+  }
+
+  /**
    * 获取防卸载全局配置
    */
   async DescribePreventUninstallGlobalConf(
@@ -3932,23 +4411,23 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 编辑sdl共享账号
+   * 公网资产
    */
-  async ModifyEnableShareSecurityLake(
-    req: ModifyEnableShareSecurityLakeRequest,
-    cb?: (error: string, rep: ModifyEnableShareSecurityLakeResponse) => void
-  ): Promise<ModifyEnableShareSecurityLakeResponse> {
-    return this.request("ModifyEnableShareSecurityLake", req, cb)
+  async DescribePublicCloudAssets(
+    req: DescribePublicCloudAssetsRequest,
+    cb?: (error: string, rep: DescribePublicCloudAssetsResponse) => void
+  ): Promise<DescribePublicCloudAssetsResponse> {
+    return this.request("DescribePublicCloudAssets", req, cb)
   }
 
   /**
-   * 查询腾讯云指定CLB实例对应的监听器列表
+   * 主机资产指纹-内核模块列表
    */
-  async DescribeClbListenerList(
-    req: DescribeClbListenerListRequest,
-    cb?: (error: string, rep: DescribeClbListenerListResponse) => void
-  ): Promise<DescribeClbListenerListResponse> {
-    return this.request("DescribeClbListenerList", req, cb)
+  async DescribeCWPMachineCoreModules(
+    req: DescribeCWPMachineCoreModulesRequest,
+    cb?: (error: string, rep: DescribeCWPMachineCoreModulesResponse) => void
+  ): Promise<DescribeCWPMachineCoreModulesResponse> {
+    return this.request("DescribeCWPMachineCoreModules", req, cb)
   }
 
   /**
@@ -3992,13 +4471,23 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 主机资产指纹-内核模块列表
+   * 查询腾讯云指定CLB实例对应的监听器列表
    */
-  async DescribeCWPMachineCoreModules(
-    req: DescribeCWPMachineCoreModulesRequest,
-    cb?: (error: string, rep: DescribeCWPMachineCoreModulesResponse) => void
-  ): Promise<DescribeCWPMachineCoreModulesResponse> {
-    return this.request("DescribeCWPMachineCoreModules", req, cb)
+  async DescribeClbListenerList(
+    req: DescribeClbListenerListRequest,
+    cb?: (error: string, rep: DescribeClbListenerListResponse) => void
+  ): Promise<DescribeClbListenerListResponse> {
+    return this.request("DescribeClbListenerList", req, cb)
+  }
+
+  /**
+   * 创建本地镜像木马病毒列表导出任务
+   */
+  async CreateLocalImageVirusListExportJob(
+    req: CreateLocalImageVirusListExportJobRequest,
+    cb?: (error: string, rep: CreateLocalImageVirusListExportJobResponse) => void
+  ): Promise<CreateLocalImageVirusListExportJobResponse> {
+    return this.request("CreateLocalImageVirusListExportJob", req, cb)
   }
 
   /**
@@ -4009,6 +4498,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CreateDspmWhitelistStrategyResponse) => void
   ): Promise<CreateDspmWhitelistStrategyResponse> {
     return this.request("CreateDspmWhitelistStrategy", req, cb)
+  }
+
+  /**
+   * 创建本地镜像关联主机资产列表导出任务
+   */
+  async CreateLocalImageAssociatedHostListExportJob(
+    req: CreateLocalImageAssociatedHostListExportJobRequest,
+    cb?: (error: string, rep: CreateLocalImageAssociatedHostListExportJobResponse) => void
+  ): Promise<CreateLocalImageAssociatedHostListExportJobResponse> {
+    return this.request("CreateLocalImageAssociatedHostListExportJob", req, cb)
   }
 
   /**
@@ -4052,6 +4551,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 查询本地镜像关联容器资产
+   */
+  async DescribeLocalImageAssociatedContainerList(
+    req: DescribeLocalImageAssociatedContainerListRequest,
+    cb?: (error: string, rep: DescribeLocalImageAssociatedContainerListResponse) => void
+  ): Promise<DescribeLocalImageAssociatedContainerListResponse> {
+    return this.request("DescribeLocalImageAssociatedContainerList", req, cb)
+  }
+
+  /**
    * 资产视角下云资源配置风险列表
    */
   async DescribeAssetRiskList(
@@ -4059,6 +4568,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeAssetRiskListResponse) => void
   ): Promise<DescribeAssetRiskListResponse> {
     return this.request("DescribeAssetRiskList", req, cb)
+  }
+
+  /**
+   * 查询镜像仓库组件关联的镜像列表
+   */
+  async DescribeAssetComponentRelatedImageList(
+    req: DescribeAssetComponentRelatedImageListRequest,
+    cb?: (error: string, rep: DescribeAssetComponentRelatedImageListResponse) => void
+  ): Promise<DescribeAssetComponentRelatedImageListResponse> {
+    return this.request("DescribeAssetComponentRelatedImageList", req, cb)
   }
 
   /**
@@ -4162,6 +4681,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 获取已购Dspm订单信息
+   */
+  async DescribeDspmPayInfo(
+    req: DescribeDspmPayInfoRequest,
+    cb?: (error: string, rep: DescribeDspmPayInfoResponse) => void
+  ): Promise<DescribeDspmPayInfoResponse> {
+    return this.request("DescribeDspmPayInfo", req, cb)
+  }
+
+  /**
    * 更新CSPM自动配额管理者共享开关
    */
   async ModifyCspmShardConfig(
@@ -4252,13 +4781,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 停止指定的基线扫描主任务，仅对处于 INIT / SUBTASK_CREATING / SCANNING 状态的任务生效。
+   * 删除本地镜像定时扫描任务配置
    */
-  async StopBaselineScanTask(
-    req: StopBaselineScanTaskRequest,
-    cb?: (error: string, rep: StopBaselineScanTaskResponse) => void
-  ): Promise<StopBaselineScanTaskResponse> {
-    return this.request("StopBaselineScanTask", req, cb)
+  async DeleteLocalImageTimedScanTaskConfig(
+    req: DeleteLocalImageTimedScanTaskConfigRequest,
+    cb?: (error: string, rep: DeleteLocalImageTimedScanTaskConfigResponse) => void
+  ): Promise<DeleteLocalImageTimedScanTaskConfigResponse> {
+    return this.request("DeleteLocalImageTimedScanTaskConfig", req, cb)
   }
 
   /**
@@ -4321,6 +4850,26 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeSecurityScoreRuleResponse) => void
   ): Promise<DescribeSecurityScoreRuleResponse> {
     return this.request("DescribeSecurityScoreRule", req, cb)
+  }
+
+  /**
+   * 编辑dspm监测账号
+   */
+  async ModifyShareUserDspm(
+    req: ModifyShareUserDspmRequest,
+    cb?: (error: string, rep: ModifyShareUserDspmResponse) => void
+  ): Promise<ModifyShareUserDspmResponse> {
+    return this.request("ModifyShareUserDspm", req, cb)
+  }
+
+  /**
+   * 查看cos资产列表
+   */
+  async DescribeCosAsset(
+    req: DescribeCosAssetRequest,
+    cb?: (error: string, rep: DescribeCosAssetResponse) => void
+  ): Promise<DescribeCosAssetResponse> {
+    return this.request("DescribeCosAsset", req, cb)
   }
 
   /**
@@ -4516,13 +5065,22 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 修改已有的 ACL 用户规则。未传字段保持原值，支持部分字段更新
-   */
-  async ModifySandboxACLRule(
-    req: ModifySandboxACLRuleRequest,
-    cb?: (error: string, rep: ModifySandboxACLRuleResponse) => void
-  ): Promise<ModifySandboxACLRuleResponse> {
-    return this.request("ModifySandboxACLRule", req, cb)
+     * 查询集团成员账号的网络风险扫描配额信息，用于多账号配额列表展示。
+
+返回各账号的配额来源（自行购买或被共享）、所属订单的配额和本周期已使用量，以及账号信息。
+
+补充说明：
+1. 目标账号取公共参数 MemberId 转换后的集团成员账号，未传 MemberId 时为当前登录账号自身；重复的成员会去重，结果按 AppID 升序返回；
+2. 账号自行购买了网络风险扫描（包含正式、隔离、试用中的订单）时按自行购买返回；未自行购买但被其他账号共享时按被共享返回；两者都没有时配额字段为 0；
+3. 网络风险扫描配额按订单统一计算，不按账号拆分：NetScanNum、UsedCount 均为账号所属订单的值，被共享账号返回共享来源订单的值，同一订单下的账号返回相同数值；
+4. 试用订单的试用配额同样通过 NetScanNum 返回，订单剩余可扫描次数 = NetScanNum - UsedCount；
+5. 账号信息获取失败时 Uin、NickName、Role、Department 返回空字符串、CloudType 返回 0，配额信息仍正常返回。
+     */
+  async DescribeUserNetScanInfoList(
+    req: DescribeUserNetScanInfoListRequest,
+    cb?: (error: string, rep: DescribeUserNetScanInfoListResponse) => void
+  ): Promise<DescribeUserNetScanInfoListResponse> {
+    return this.request("DescribeUserNetScanInfoList", req, cb)
   }
 
   /**
@@ -4536,13 +5094,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 获取资产视角的漏洞风险列表
+   * 创建本地镜像组件列表导出任务
    */
-  async DescribeAssetViewVulRiskList(
-    req: DescribeAssetViewVulRiskListRequest,
-    cb?: (error: string, rep: DescribeAssetViewVulRiskListResponse) => void
-  ): Promise<DescribeAssetViewVulRiskListResponse> {
-    return this.request("DescribeAssetViewVulRiskList", req, cb)
+  async CreateLocalImageComponentListExportJob(
+    req: CreateLocalImageComponentListExportJobRequest,
+    cb?: (error: string, rep: CreateLocalImageComponentListExportJobResponse) => void
+  ): Promise<CreateLocalImageComponentListExportJobResponse> {
+    return this.request("CreateLocalImageComponentListExportJob", req, cb)
   }
 
   /**
@@ -4553,6 +5111,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CreateAssetProcessExportJobResponse) => void
   ): Promise<CreateAssetProcessExportJobResponse> {
     return this.request("CreateAssetProcessExportJob", req, cb)
+  }
+
+  /**
+   * 查询本地镜像关联集群信息
+   */
+  async DescribeLocalImageAssociatedClusterList(
+    req: DescribeLocalImageAssociatedClusterListRequest,
+    cb?: (error: string, rep: DescribeLocalImageAssociatedClusterListResponse) => void
+  ): Promise<DescribeLocalImageAssociatedClusterListResponse> {
+    return this.request("DescribeLocalImageAssociatedClusterList", req, cb)
   }
 
   /**
@@ -4786,13 +5354,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查询集群安装命令
+   * 访问密钥告警记录详情
    */
-  async DescribeClusterInstallCommand(
-    req: DescribeClusterInstallCommandRequest,
-    cb?: (error: string, rep: DescribeClusterInstallCommandResponse) => void
-  ): Promise<DescribeClusterInstallCommandResponse> {
-    return this.request("DescribeClusterInstallCommand", req, cb)
+  async DescribeAccessKeyAlarmDetail(
+    req: DescribeAccessKeyAlarmDetailRequest,
+    cb?: (error: string, rep: DescribeAccessKeyAlarmDetailResponse) => void
+  ): Promise<DescribeAccessKeyAlarmDetailResponse> {
+    return this.request("DescribeAccessKeyAlarmDetail", req, cb)
   }
 
   /**
@@ -4853,6 +5421,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeDspmIdentifyComplianceGroupListResponse) => void
   ): Promise<DescribeDspmIdentifyComplianceGroupListResponse> {
     return this.request("DescribeDspmIdentifyComplianceGroupList", req, cb)
+  }
+
+  /**
+   * 修改Dspm审批单状态
+   */
+  async ModifyDspmApproveStatus(
+    req: ModifyDspmApproveStatusRequest,
+    cb?: (error: string, rep: ModifyDspmApproveStatusResponse) => void
+  ): Promise<ModifyDspmApproveStatusResponse> {
+    return this.request("ModifyDspmApproveStatus", req, cb)
   }
 
   /**
@@ -5011,13 +5589,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 批量设置主机 AI Agent 的沙箱 hook 自动注入开关，控制策略是否下发启用 hook 的配置。
+   * 修改Dspm资产数据扫描任务状态
    */
-  async ModifySandboxAutoHookSwitch(
-    req: ModifySandboxAutoHookSwitchRequest,
-    cb?: (error: string, rep: ModifySandboxAutoHookSwitchResponse) => void
-  ): Promise<ModifySandboxAutoHookSwitchResponse> {
-    return this.request("ModifySandboxAutoHookSwitch", req, cb)
+  async ModifyDspmAssetDataScanTaskStatus(
+    req: ModifyDspmAssetDataScanTaskStatusRequest,
+    cb?: (error: string, rep: ModifyDspmAssetDataScanTaskStatusResponse) => void
+  ): Promise<ModifyDspmAssetDataScanTaskStatusResponse> {
+    return this.request("ModifyDspmAssetDataScanTaskStatus", req, cb)
   }
 
   /**
@@ -5201,6 +5779,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 创建本地镜像漏洞列表导出任务
+   */
+  async CreateLocalImageVulListExportJob(
+    req: CreateLocalImageVulListExportJobRequest,
+    cb?: (error: string, rep: CreateLocalImageVulListExportJobResponse) => void
+  ): Promise<CreateLocalImageVulListExportJobResponse> {
+    return this.request("CreateLocalImageVulListExportJob", req, cb)
+  }
+
+  /**
    * 获取漏洞主机关联组件
    */
   async DescribeVulHostRelateComponent(
@@ -5361,6 +5949,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 查询本地镜像列表，返回镜像基础信息和关联容器/主机统计。ClusterCaMD5 为空时查全量镜像（不富化风险信息），不为空时按集群过滤并富化扫描状态+漏洞/木马/敏感信息计数+扫描时间。Filter 支持 4 类过滤：Host / ImageId / ImageName / HasRunningContainer。排序字段白名单：CreateTime / ContainerCount / HostCount / ImageName。
+   */
+  async DescribeHostImageList(
+    req: DescribeHostImageListRequest,
+    cb?: (error: string, rep: DescribeHostImageListResponse) => void
+  ): Promise<DescribeHostImageListResponse> {
+    return this.request("DescribeHostImageList", req, cb)
+  }
+
+  /**
    * 删除已删除的cos ak资产
    */
   async DeleteCosAkAsset(
@@ -5391,6 +5989,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 查询本地镜像关联资产数
+   */
+  async DescribeLocalImageAssociatedAssetCount(
+    req: DescribeLocalImageAssociatedAssetCountRequest,
+    cb?: (error: string, rep: DescribeLocalImageAssociatedAssetCountResponse) => void
+  ): Promise<DescribeLocalImageAssociatedAssetCountResponse> {
+    return this.request("DescribeLocalImageAssociatedAssetCount", req, cb)
+  }
+
+  /**
    * 触发将流量沙箱插件安装到指定范围内的 AI Agent 资产。通过 BelongAssetType 区分主机/容器维度，通过 EffectScope 指定安装目标（INCLUDE=仅安装到指定资产，EXCLUDE=全部资产减去指定资产）。接口仅触发下发动作，不等待完成
    */
   async InstallSandboxPlugin(
@@ -5401,13 +6009,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 查看cos资产列表
+   * 删除容器镜像敏感文件白名单
    */
-  async DescribeCosAsset(
-    req: DescribeCosAssetRequest,
-    cb?: (error: string, rep: DescribeCosAssetResponse) => void
-  ): Promise<DescribeCosAssetResponse> {
-    return this.request("DescribeCosAsset", req, cb)
+  async DeleteImageSensitiveFileWhitelist(
+    req: DeleteImageSensitiveFileWhitelistRequest,
+    cb?: (error: string, rep: DeleteImageSensitiveFileWhitelistResponse) => void
+  ): Promise<DeleteImageSensitiveFileWhitelistResponse> {
+    return this.request("DeleteImageSensitiveFileWhitelist", req, cb)
   }
 
   /**
@@ -5438,6 +6046,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeCosAssetSyncTaskResponse) => void
   ): Promise<DescribeCosAssetSyncTaskResponse> {
     return this.request("DescribeCosAssetSyncTask", req, cb)
+  }
+
+  /**
+   * 修改容器镜像敏感文件白名单
+   */
+  async ModifyImageSensitiveFileWhitelist(
+    req: ModifyImageSensitiveFileWhitelistRequest,
+    cb?: (error: string, rep: ModifyImageSensitiveFileWhitelistResponse) => void
+  ): Promise<ModifyImageSensitiveFileWhitelistResponse> {
+    return this.request("ModifyImageSensitiveFileWhitelist", req, cb)
   }
 
   /**
@@ -5729,6 +6347,16 @@ capi 层处理流程：
   }
 
   /**
+   * 创建本地镜像构建指令风险列表导出任务
+   */
+  async CreateLocalImageBuildRiskListExportJob(
+    req: CreateLocalImageBuildRiskListExportJobRequest,
+    cb?: (error: string, rep: CreateLocalImageBuildRiskListExportJobResponse) => void
+  ): Promise<CreateLocalImageBuildRiskListExportJobResponse> {
+    return this.request("CreateLocalImageBuildRiskListExportJob", req, cb)
+  }
+
+  /**
    * 获取主机kb风险列表
    */
   async DescribeHostKBRiskList(
@@ -5746,6 +6374,16 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeDspmAssetTableListResponse) => void
   ): Promise<DescribeDspmAssetTableListResponse> {
     return this.request("DescribeDspmAssetTableList", req, cb)
+  }
+
+  /**
+   * 查询本地镜像敏感文件详情
+   */
+  async DescribeLocalImageSensitiveFileDetail(
+    req: DescribeLocalImageSensitiveFileDetailRequest,
+    cb?: (error: string, rep: DescribeLocalImageSensitiveFileDetailResponse) => void
+  ): Promise<DescribeLocalImageSensitiveFileDetailResponse> {
+    return this.request("DescribeLocalImageSensitiveFileDetail", req, cb)
   }
 
   /**
@@ -5917,6 +6555,16 @@ capi 层处理流程：
   }
 
   /**
+   * 查询本地镜像扫描子任务信息
+   */
+  async DescribeLocalImageScanSubTaskList(
+    req: DescribeLocalImageScanSubTaskListRequest,
+    cb?: (error: string, rep: DescribeLocalImageScanSubTaskListResponse) => void
+  ): Promise<DescribeLocalImageScanSubTaskListResponse> {
+    return this.request("DescribeLocalImageScanSubTaskList", req, cb)
+  }
+
+  /**
    * 修改容器镜像漏洞白名单
    */
   async ModifyImageVulWhitelist(
@@ -5927,13 +6575,16 @@ capi 层处理流程：
   }
 
   /**
-   * 修改集团账号状态
+   * 创建本地镜像组件关联镜像列表导出任务
    */
-  async ModifyOrganizationAccountStatus(
-    req: ModifyOrganizationAccountStatusRequest,
-    cb?: (error: string, rep: ModifyOrganizationAccountStatusResponse) => void
-  ): Promise<ModifyOrganizationAccountStatusResponse> {
-    return this.request("ModifyOrganizationAccountStatus", req, cb)
+  async CreateLocalImageAssetComponentRelatedImageListExportJob(
+    req: CreateLocalImageAssetComponentRelatedImageListExportJobRequest,
+    cb?: (
+      error: string,
+      rep: CreateLocalImageAssetComponentRelatedImageListExportJobResponse
+    ) => void
+  ): Promise<CreateLocalImageAssetComponentRelatedImageListExportJobResponse> {
+    return this.request("CreateLocalImageAssetComponentRelatedImageListExportJob", req, cb)
   }
 
   /**
@@ -5954,6 +6605,16 @@ capi 层处理流程：
     cb?: (error: string, rep: ModifyDspmLogDeliveryTypeResponse) => void
   ): Promise<ModifyDspmLogDeliveryTypeResponse> {
     return this.request("ModifyDspmLogDeliveryType", req, cb)
+  }
+
+  /**
+   * 创建本地镜像关联容器资产导出任务
+   */
+  async CreateLocalImageAssociatedContainerListExportJob(
+    req: CreateLocalImageAssociatedContainerListExportJobRequest,
+    cb?: (error: string, rep: CreateLocalImageAssociatedContainerListExportJobResponse) => void
+  ): Promise<CreateLocalImageAssociatedContainerListExportJobResponse> {
+    return this.request("CreateLocalImageAssociatedContainerListExportJob", req, cb)
   }
 
   /**
@@ -6057,13 +6718,13 @@ capi 层处理流程：
   }
 
   /**
-   * 查看ak资产列表信息
+   * 访问密钥告警记录AI分析结果详情
    */
-  async DescribeCosAkAsset(
-    req: DescribeCosAkAssetRequest,
-    cb?: (error: string, rep: DescribeCosAkAssetResponse) => void
-  ): Promise<DescribeCosAkAssetResponse> {
-    return this.request("DescribeCosAkAsset", req, cb)
+  async DescribeAKAnalysisDetail(
+    req: DescribeAKAnalysisDetailRequest,
+    cb?: (error: string, rep: DescribeAKAnalysisDetailResponse) => void
+  ): Promise<DescribeAKAnalysisDetailResponse> {
+    return this.request("DescribeAKAnalysisDetail", req, cb)
   }
 
   /**
@@ -6077,13 +6738,13 @@ capi 层处理流程：
   }
 
   /**
-   * 修改异常登录检测设置，按AppId全量覆盖保存配置
+   * 批量修改本地镜像构建指令风险白名单
    */
-  async ModifyRiskLoginDetectConfigEDR(
-    req: ModifyRiskLoginDetectConfigEDRRequest,
-    cb?: (error: string, rep: ModifyRiskLoginDetectConfigEDRResponse) => void
-  ): Promise<ModifyRiskLoginDetectConfigEDRResponse> {
-    return this.request("ModifyRiskLoginDetectConfigEDR", req, cb)
+  async BatchModifyLocalImageBuildRiskWhitelist(
+    req: BatchModifyLocalImageBuildRiskWhitelistRequest,
+    cb?: (error: string, rep: BatchModifyLocalImageBuildRiskWhitelistResponse) => void
+  ): Promise<BatchModifyLocalImageBuildRiskWhitelistResponse> {
+    return this.request("BatchModifyLocalImageBuildRiskWhitelist", req, cb)
   }
 
   /**
@@ -6277,6 +6938,16 @@ capi 层处理流程：
   }
 
   /**
+   * 修改集团账号状态
+   */
+  async ModifyOrganizationAccountStatus(
+    req: ModifyOrganizationAccountStatusRequest,
+    cb?: (error: string, rep: ModifyOrganizationAccountStatusResponse) => void
+  ): Promise<ModifyOrganizationAccountStatusResponse> {
+    return this.request("ModifyOrganizationAccountStatus", req, cb)
+  }
+
+  /**
    * 修改机器清理配置
    */
   async ModifyMachineAutoClearConfig(
@@ -6314,6 +6985,16 @@ capi 层处理流程：
     cb?: (error: string, rep: DeleteSandboxDLPRuleResponse) => void
   ): Promise<DeleteSandboxDLPRuleResponse> {
     return this.request("DeleteSandboxDLPRule", req, cb)
+  }
+
+  /**
+   * 查询镜像构建指令风险列表
+   */
+  async DescribeImageBuildRiskList(
+    req: DescribeImageBuildRiskListRequest,
+    cb?: (error: string, rep: DescribeImageBuildRiskListResponse) => void
+  ): Promise<DescribeImageBuildRiskListResponse> {
+    return this.request("DescribeImageBuildRiskList", req, cb)
   }
 
   /**
@@ -6404,6 +7085,16 @@ capi 层处理流程：
     cb?: (error: string, rep: ModifyEDRRuleResponse) => void
   ): Promise<ModifyEDRRuleResponse> {
     return this.request("ModifyEDRRule", req, cb)
+  }
+
+  /**
+   * 修改本地镜像敏感文件白名单
+   */
+  async ModifyLocalImageSensitiveFileWhitelist(
+    req: ModifyLocalImageSensitiveFileWhitelistRequest,
+    cb?: (error: string, rep: ModifyLocalImageSensitiveFileWhitelistResponse) => void
+  ): Promise<ModifyLocalImageSensitiveFileWhitelistResponse> {
+    return this.request("ModifyLocalImageSensitiveFileWhitelist", req, cb)
   }
 
   /**
@@ -6577,6 +7268,16 @@ capi 层处理流程：
   }
 
   /**
+   * 查询容器镜像构建指令风险白名单
+   */
+  async DescribeImageBuildRiskWhitelist(
+    req: DescribeImageBuildRiskWhitelistRequest,
+    cb?: (error: string, rep: DescribeImageBuildRiskWhitelistResponse) => void
+  ): Promise<DescribeImageBuildRiskWhitelistResponse> {
+    return this.request("DescribeImageBuildRiskWhitelist", req, cb)
+  }
+
+  /**
    * 删除dspm数据识别分级组
    */
   async DeleteDspmIdentifyLevelGroup(
@@ -6664,6 +7365,16 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeExposureAutoTagRulesResponse) => void
   ): Promise<DescribeExposureAutoTagRulesResponse> {
     return this.request("DescribeExposureAutoTagRules", req, cb)
+  }
+
+  /**
+   * 查询本地镜像关联主机资产列表
+   */
+  async DescribeLocalImageAssociatedHostList(
+    req: DescribeLocalImageAssociatedHostListRequest,
+    cb?: (error: string, rep: DescribeLocalImageAssociatedHostListResponse) => void
+  ): Promise<DescribeLocalImageAssociatedHostListResponse> {
+    return this.request("DescribeLocalImageAssociatedHostList", req, cb)
   }
 
   /**
@@ -6897,6 +7608,16 @@ capi 层处理流程：
   }
 
   /**
+   * 批量修改容器镜像敏感文件白名单
+   */
+  async BatchModifyImageSensitiveFileWhitelist(
+    req: BatchModifyImageSensitiveFileWhitelistRequest,
+    cb?: (error: string, rep: BatchModifyImageSensitiveFileWhitelistResponse) => void
+  ): Promise<BatchModifyImageSensitiveFileWhitelistResponse> {
+    return this.request("BatchModifyImageSensitiveFileWhitelist", req, cb)
+  }
+
+  /**
    * 云边界风险待治理风险
    */
   async DescribeExposeRiskStatistics(
@@ -6917,6 +7638,16 @@ capi 层处理流程：
   }
 
   /**
+   * 修改本地镜像构建指令风险白名单
+   */
+  async ModifyLocalImageBuildRiskWhitelist(
+    req: ModifyLocalImageBuildRiskWhitelistRequest,
+    cb?: (error: string, rep: ModifyLocalImageBuildRiskWhitelistResponse) => void
+  ): Promise<ModifyLocalImageBuildRiskWhitelistResponse> {
+    return this.request("ModifyLocalImageBuildRiskWhitelist", req, cb)
+  }
+
+  /**
    * 查询镜像关联主机资产列表
    */
   async DescribeImageAssociatedHostList(
@@ -6927,13 +7658,23 @@ capi 层处理流程：
   }
 
   /**
-   * 查看告警列表
+   * 修改本地镜像木马白名单
    */
-  async DescribeCosAlarmList(
-    req: DescribeCosAlarmListRequest,
-    cb?: (error: string, rep: DescribeCosAlarmListResponse) => void
-  ): Promise<DescribeCosAlarmListResponse> {
-    return this.request("DescribeCosAlarmList", req, cb)
+  async ModifyLocalImageVirusWhitelist(
+    req: ModifyLocalImageVirusWhitelistRequest,
+    cb?: (error: string, rep: ModifyLocalImageVirusWhitelistResponse) => void
+  ): Promise<ModifyLocalImageVirusWhitelistResponse> {
+    return this.request("ModifyLocalImageVirusWhitelist", req, cb)
+  }
+
+  /**
+   * 创建命令沙箱文件访问规则
+   */
+  async DeleteSandboxFileRule(
+    req: DeleteSandboxFileRuleRequest,
+    cb?: (error: string, rep: DeleteSandboxFileRuleResponse) => void
+  ): Promise<DeleteSandboxFileRuleResponse> {
+    return this.request("DeleteSandboxFileRule", req, cb)
   }
 
   /**
@@ -7006,6 +7747,16 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeLogAnalysisCLSDeliveryResponse) => void
   ): Promise<DescribeLogAnalysisCLSDeliveryResponse> {
     return this.request("DescribeLogAnalysisCLSDelivery", req, cb)
+  }
+
+  /**
+   * 创建本地镜像关联超级节点导出任务
+   */
+  async CreateLocalImageAssociatedSuperNodeListExportJob(
+    req: CreateLocalImageAssociatedSuperNodeListExportJobRequest,
+    cb?: (error: string, rep: CreateLocalImageAssociatedSuperNodeListExportJobResponse) => void
+  ): Promise<CreateLocalImageAssociatedSuperNodeListExportJobResponse> {
+    return this.request("CreateLocalImageAssociatedSuperNodeListExportJob", req, cb)
   }
 
   /**
@@ -7086,6 +7837,16 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeNetAttackSettingResponse) => void
   ): Promise<DescribeNetAttackSettingResponse> {
     return this.request("DescribeNetAttackSetting", req, cb)
+  }
+
+  /**
+   * 根据用户输入的 KB 内部 ID 查询单个 Windows KB 补丁的详情信息，返回 KB 基本信息、发布时间、是否需要重启，以及该 KB 关联的漏洞列表。
+   */
+  async DescribeKBDetail(
+    req: DescribeKBDetailRequest,
+    cb?: (error: string, rep: DescribeKBDetailResponse) => void
+  ): Promise<DescribeKBDetailResponse> {
+    return this.request("DescribeKBDetail", req, cb)
   }
 
   /**
@@ -7189,6 +7950,16 @@ capi 层处理流程：
   }
 
   /**
+   * 日志分析检索接口v3
+   */
+  async DescribeLogAnalysisSearch(
+    req: DescribeLogAnalysisSearchRequest,
+    cb?: (error: string, rep: DescribeLogAnalysisSearchResponse) => void
+  ): Promise<DescribeLogAnalysisSearchResponse> {
+    return this.request("DescribeLogAnalysisSearch", req, cb)
+  }
+
+  /**
    * 判断用户是否灰度用户
    */
   async DescribeAbTestUser(
@@ -7206,6 +7977,26 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeUserCallRecordResponse) => void
   ): Promise<DescribeUserCallRecordResponse> {
     return this.request("DescribeUserCallRecord", req, cb)
+  }
+
+  /**
+   * 查询镜像关联超级节点
+   */
+  async DescribeImageAssociatedSuperNodeList(
+    req: DescribeImageAssociatedSuperNodeListRequest,
+    cb?: (error: string, rep: DescribeImageAssociatedSuperNodeListResponse) => void
+  ): Promise<DescribeImageAssociatedSuperNodeListResponse> {
+    return this.request("DescribeImageAssociatedSuperNodeList", req, cb)
+  }
+
+  /**
+   * 创建容器镜像敏感文件白名单
+   */
+  async CreateImageSensitiveFileWhitelist(
+    req: CreateImageSensitiveFileWhitelistRequest,
+    cb?: (error: string, rep: CreateImageSensitiveFileWhitelistResponse) => void
+  ): Promise<CreateImageSensitiveFileWhitelistResponse> {
+    return this.request("CreateImageSensitiveFileWhitelist", req, cb)
   }
 
   /**
@@ -7280,6 +8071,16 @@ capi 层处理流程：
   }
 
   /**
+   * 查询本地镜像定时扫描任务预览
+   */
+  async DescribeLocalImageTimedScanTaskPreview(
+    req: DescribeLocalImageTimedScanTaskPreviewRequest,
+    cb?: (error: string, rep: DescribeLocalImageTimedScanTaskPreviewResponse) => void
+  ): Promise<DescribeLocalImageTimedScanTaskPreviewResponse> {
+    return this.request("DescribeLocalImageTimedScanTaskPreview", req, cb)
+  }
+
+  /**
    * 创建镜像关联主机资产列表导出任务
    */
   async CreateImageAssociatedHostListExportJob(
@@ -7300,6 +8101,25 @@ capi 层处理流程：
   }
 
   /**
+     * 查询集群防护额度信息，用于开启容器防护前展示各账号可用的主机旗舰版授权与容器防护核数。
+
+按额度来源分组返回：共用同一主机旗舰版授权池与同一容器防护核数池的账号归为一组，每组返回两类额度的订单账号、购买量、用量、剩余量及共享账号列表。
+
+补充说明：
+1. 账号自身有有效订单时使用自身订单额度，否则使用共享给该账号的订单额度；主机旗舰版授权与容器防护核数分别共享，同一账号的两类额度可能来自不同订单账号；
+2. 用量为订单账号与全部共享账号的合计，与开启集群防护时的额度校验口径一致；
+3. 两类额度均无有效订单的账号各自单独成组，HasOrder 返回 false；
+4. AppIDList 中存在当前账号无权访问的账号时，返回 InvalidParameter 错误；
+5. 两类额度分别回显订单弹性扩容是否开启（ElasticEnabled），与计费方式无关（主机取自动扩容总开关，容器取容器弹性扩容开关），true 仅表示订单已开启该开关，超额部分是否可继续使用及是否按量计费还取决于订单状态、到期时间与后付费资源开通情况，由开启防护的额度校验与计费链路判定。
+     */
+  async DescribeClusterDefendQuotaInfo(
+    req: DescribeClusterDefendQuotaInfoRequest,
+    cb?: (error: string, rep: DescribeClusterDefendQuotaInfoResponse) => void
+  ): Promise<DescribeClusterDefendQuotaInfoResponse> {
+    return this.request("DescribeClusterDefendQuotaInfo", req, cb)
+  }
+
+  /**
    * 创建漏洞重新扫描
    */
   async CreateVulReScan(
@@ -7307,6 +8127,16 @@ capi 层处理流程：
     cb?: (error: string, rep: CreateVulReScanResponse) => void
   ): Promise<CreateVulReScanResponse> {
     return this.request("CreateVulReScan", req, cb)
+  }
+
+  /**
+   * 查询本地镜像关联超级节点
+   */
+  async DescribeLocalImageAssociatedSuperNodeList(
+    req: DescribeLocalImageAssociatedSuperNodeListRequest,
+    cb?: (error: string, rep: DescribeLocalImageAssociatedSuperNodeListResponse) => void
+  ): Promise<DescribeLocalImageAssociatedSuperNodeListResponse> {
+    return this.request("DescribeLocalImageAssociatedSuperNodeList", req, cb)
   }
 
   /**
@@ -7330,13 +8160,23 @@ capi 层处理流程：
   }
 
   /**
-   * 查询腾讯云指定CLB实例对应的七层转发规则列表
+   * 停止本地镜像扫描任务
    */
-  async DescribeClbListenerRules(
-    req: DescribeClbListenerRulesRequest,
-    cb?: (error: string, rep: DescribeClbListenerRulesResponse) => void
-  ): Promise<DescribeClbListenerRulesResponse> {
-    return this.request("DescribeClbListenerRules", req, cb)
+  async StopLocalImageScanTask(
+    req: StopLocalImageScanTaskRequest,
+    cb?: (error: string, rep: StopLocalImageScanTaskResponse) => void
+  ): Promise<StopLocalImageScanTaskResponse> {
+    return this.request("StopLocalImageScanTask", req, cb)
+  }
+
+  /**
+   * 创建镜像扫描CICD访问Token
+   */
+  async CreateImageCICDAccessToken(
+    req: CreateImageCICDAccessTokenRequest,
+    cb?: (error: string, rep: CreateImageCICDAccessTokenResponse) => void
+  ): Promise<CreateImageCICDAccessTokenResponse> {
+    return this.request("CreateImageCICDAccessToken", req, cb)
   }
 
   /**
@@ -7590,6 +8430,16 @@ capi 层处理流程：
   }
 
   /**
+   * 创建本地镜像关联集群信息导出任务
+   */
+  async CreateLocalImageAssociatedClusterListExportJob(
+    req: CreateLocalImageAssociatedClusterListExportJobRequest,
+    cb?: (error: string, rep: CreateLocalImageAssociatedClusterListExportJobResponse) => void
+  ): Promise<CreateLocalImageAssociatedClusterListExportJobResponse> {
+    return this.request("CreateLocalImageAssociatedClusterListExportJob", req, cb)
+  }
+
+  /**
    * 获取扫描结果统计信息
    */
   async DescribeCFGRiskStatistics(
@@ -7630,23 +8480,23 @@ capi 层处理流程：
   }
 
   /**
-   * 资产列表
+   * 获取资产视角的漏洞风险列表
    */
-  async DescribeOtherCloudAssets(
-    req: DescribeOtherCloudAssetsRequest,
-    cb?: (error: string, rep: DescribeOtherCloudAssetsResponse) => void
-  ): Promise<DescribeOtherCloudAssetsResponse> {
-    return this.request("DescribeOtherCloudAssets", req, cb)
+  async DescribeAssetViewVulRiskList(
+    req: DescribeAssetViewVulRiskListRequest,
+    cb?: (error: string, rep: DescribeAssetViewVulRiskListResponse) => void
+  ): Promise<DescribeAssetViewVulRiskListResponse> {
+    return this.request("DescribeAssetViewVulRiskList", req, cb)
   }
 
   /**
-   * 查询clb监听器列表
+   * 查询腾讯云指定CLB实例对应的七层转发规则列表
    */
-  async DescribeListenerList(
-    req: DescribeListenerListRequest,
-    cb?: (error: string, rep: DescribeListenerListResponse) => void
-  ): Promise<DescribeListenerListResponse> {
-    return this.request("DescribeListenerList", req, cb)
+  async DescribeClbListenerRules(
+    req: DescribeClbListenerRulesRequest,
+    cb?: (error: string, rep: DescribeClbListenerRulesResponse) => void
+  ): Promise<DescribeClbListenerRulesResponse> {
+    return this.request("DescribeClbListenerRules", req, cb)
   }
 
   /**
@@ -7710,6 +8560,16 @@ capi 层处理流程：
   }
 
   /**
+   * 查询镜像构建指令风险详情
+   */
+  async DescribeImageBuildRiskDetail(
+    req: DescribeImageBuildRiskDetailRequest,
+    cb?: (error: string, rep: DescribeImageBuildRiskDetailResponse) => void
+  ): Promise<DescribeImageBuildRiskDetailResponse> {
+    return this.request("DescribeImageBuildRiskDetail", req, cb)
+  }
+
+  /**
    * 获取风险服务列表
    */
   async DescribeRiskCenterServerRiskList(
@@ -7717,6 +8577,16 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeRiskCenterServerRiskListResponse) => void
   ): Promise<DescribeRiskCenterServerRiskListResponse> {
     return this.request("DescribeRiskCenterServerRiskList", req, cb)
+  }
+
+  /**
+   * 查询镜像敏感文件分类列表
+   */
+  async DescribeImageSensitiveFileCategoryList(
+    req: DescribeImageSensitiveFileCategoryListRequest,
+    cb?: (error: string, rep: DescribeImageSensitiveFileCategoryListResponse) => void
+  ): Promise<DescribeImageSensitiveFileCategoryListResponse> {
+    return this.request("DescribeImageSensitiveFileCategoryList", req, cb)
   }
 
   /**
@@ -7790,13 +8660,13 @@ capi 层处理流程：
   }
 
   /**
-   * 获取网关列表
+   * 创建镜像构建指令风险导出任务
    */
-  async DescribeGatewayAssets(
-    req: DescribeGatewayAssetsRequest,
-    cb?: (error: string, rep: DescribeGatewayAssetsResponse) => void
-  ): Promise<DescribeGatewayAssetsResponse> {
-    return this.request("DescribeGatewayAssets", req, cb)
+  async CreateImageBuildRiskListExportJob(
+    req: CreateImageBuildRiskListExportJobRequest,
+    cb?: (error: string, rep: CreateImageBuildRiskListExportJobResponse) => void
+  ): Promise<CreateImageBuildRiskListExportJobResponse> {
+    return this.request("CreateImageBuildRiskListExportJob", req, cb)
   }
 
   /**
@@ -7939,6 +8809,60 @@ capi 层处理流程：
     cb?: (error: string, rep: CheckCWPExposePathPermissionResponse) => void
   ): Promise<CheckCWPExposePathPermissionResponse> {
     return this.request("CheckCWPExposePathPermission", req, cb)
+  }
+
+  /**
+     * 查询集团成员账号的容器镜像扫描配额信息，用于多账号配额列表展示。
+
+返回各账号的配额来源（自行购买或被共享）、所属订单的配额和已使用量，以及账号信息。
+
+补充说明：
+1. 目标账号取公共参数 MemberId 转换后的集团成员账号，未传 MemberId 时为当前登录账号自身；重复的成员会去重，结果按 AppID 升序返回；
+2. 账号自行购买了容器镜像扫描（包含正式、隔离、试用中的订单）时按自行购买返回；未自行购买但被其他账号共享时按被共享返回；两者都没有时配额字段为 0；
+3. 容器镜像扫描配额按订单统一计算，不按账号拆分：ImageScanNum、UsedCount 均为账号所属订单的值，被共享账号返回共享来源订单的值，同一订单下的账号返回相同数值；
+4. 订单剩余可扫描次数 = ImageScanNum - UsedCount，试用中的订单与正式订单口径相同；
+5. TrialStatus 表示账号所属订单是否试用中：0 非试用（正式、隔离订单或无订单）、1 试用中；试用订单与正式订单的配额字段口径相同，前端据此区分试用中的账号；
+6. 账号信息获取失败时 Uin、NickName、Role、Department 返回空字符串、CloudType 返回 0，配额信息仍正常返回。
+     */
+  async DescribeUserImageScanInfoList(
+    req: DescribeUserImageScanInfoListRequest,
+    cb?: (error: string, rep: DescribeUserImageScanInfoListResponse) => void
+  ): Promise<DescribeUserImageScanInfoListResponse> {
+    return this.request("DescribeUserImageScanInfoList", req, cb)
+  }
+
+  /**
+   * 查询镜像扫描CICD访问token列表
+   */
+  async DescribeImageCICDAccessTokenList(
+    req: DescribeImageCICDAccessTokenListRequest,
+    cb?: (error: string, rep: DescribeImageCICDAccessTokenListResponse) => void
+  ): Promise<DescribeImageCICDAccessTokenListResponse> {
+    return this.request("DescribeImageCICDAccessTokenList", req, cb)
+  }
+
+  /**
+     * 修改当前账号各计费模块的共享账号列表，用于「编辑共享配额」弹窗提交。
+
+按模块全量替换共享账号集合：传入某个模块最终的共享账号列表，不在列表中的账号将取消共享；传入空数组表示关闭该模块的共享。
+
+补充说明：
+1. 仅管理员或委派管理员可调用，普通成员调用返回参数错误；
+2. 共享账号需在组织成员范围内且可由订单账号管理，不要求在本次 MemberId 所选列表中，重复账号自动去重，同一模块不可重复传入；
+3. 不可管理账号及冲突账号自动剔除且不阻断请求，剔除原因如下：
+SELF：共享账号包含操作者自身
+NOT_MANAGED：该账号不在当前订单账号的可管理范围内
+SELF_BOUGHT：该账号已自行购买本模块配额
+SHARED_BY_OTHER：该账号已被其他账号共享本模块配额
+4. 各模块独立处理，单个模块失败不影响其他模块，可通过 ModuleResults 的 Status 与 Msg 判断各模块结果；
+5. 传入的账号被全部剔除时仍执行全量替换（共享列表会被置空），ModuleResults 对应项 Msg 返回 all shared appids skipped；
+6. 仅支持上述统一共享模块。请求包含 COS_AUDIT 或其他不支持的模块时整体返回参数错误，不写入任何模块；COS 审计共享请通过 ModifyCosAuditMonitorAccount 接口维护。
+     */
+  async ModifyShareQuota(
+    req: ModifyShareQuotaRequest,
+    cb?: (error: string, rep: ModifyShareQuotaResponse) => void
+  ): Promise<ModifyShareQuotaResponse> {
+    return this.request("ModifyShareQuota", req, cb)
   }
 
   /**
@@ -8164,13 +9088,13 @@ capi 层处理流程：
   }
 
   /**
-   * 查询用户行为分析策略列表
+   * 获取策略列表信息
    */
-  async DescribeUebaRule(
-    req: DescribeUebaRuleRequest,
-    cb?: (error: string, rep: DescribeUebaRuleResponse) => void
-  ): Promise<DescribeUebaRuleResponse> {
-    return this.request("DescribeUebaRule", req, cb)
+  async DescribeCosPolicy(
+    req: DescribeCosPolicyRequest,
+    cb?: (error: string, rep: DescribeCosPolicyResponse) => void
+  ): Promise<DescribeCosPolicyResponse> {
+    return this.request("DescribeCosPolicy", req, cb)
   }
 
   /**
@@ -8184,13 +9108,13 @@ capi 层处理流程：
   }
 
   /**
-   * 查询腾讯云nat网关实例对应的NAT策略
+   * 创建本地镜像资产列表导出任务
    */
-  async DescribeNatRules(
-    req: DescribeNatRulesRequest,
-    cb?: (error: string, rep: DescribeNatRulesResponse) => void
-  ): Promise<DescribeNatRulesResponse> {
-    return this.request("DescribeNatRules", req, cb)
+  async CreateLocalImageAssetListExportJob(
+    req: CreateLocalImageAssetListExportJobRequest,
+    cb?: (error: string, rep: CreateLocalImageAssetListExportJobResponse) => void
+  ): Promise<CreateLocalImageAssetListExportJobResponse> {
+    return this.request("CreateLocalImageAssetListExportJob", req, cb)
   }
 
   /**
@@ -8323,13 +9247,13 @@ capi 层处理流程：
   }
 
   /**
-   * 访问密钥告警记录AI分析结果详情
+   * 查看ak资产列表信息
    */
-  async DescribeAKAnalysisDetail(
-    req: DescribeAKAnalysisDetailRequest,
-    cb?: (error: string, rep: DescribeAKAnalysisDetailResponse) => void
-  ): Promise<DescribeAKAnalysisDetailResponse> {
-    return this.request("DescribeAKAnalysisDetail", req, cb)
+  async DescribeCosAkAsset(
+    req: DescribeCosAkAssetRequest,
+    cb?: (error: string, rep: DescribeCosAkAssetResponse) => void
+  ): Promise<DescribeCosAkAssetResponse> {
+    return this.request("DescribeCosAkAsset", req, cb)
   }
 
   /**
@@ -8463,13 +9387,13 @@ capi 层处理流程：
   }
 
   /**
-   * 修改通知资产范围配置
+   * 创建本地镜像构建指令风险白名单
    */
-  async ModifyNotifyAssetConfig(
-    req: ModifyNotifyAssetConfigRequest,
-    cb?: (error: string, rep: ModifyNotifyAssetConfigResponse) => void
-  ): Promise<ModifyNotifyAssetConfigResponse> {
-    return this.request("ModifyNotifyAssetConfig", req, cb)
+  async CreateLocalImageBuildRiskWhitelist(
+    req: CreateLocalImageBuildRiskWhitelistRequest,
+    cb?: (error: string, rep: CreateLocalImageBuildRiskWhitelistResponse) => void
+  ): Promise<CreateLocalImageBuildRiskWhitelistResponse> {
+    return this.request("CreateLocalImageBuildRiskWhitelist", req, cb)
   }
 
   /**
@@ -8523,6 +9447,16 @@ capi 层处理流程：
   }
 
   /**
+   * 查看本地镜像定时扫描任务配置
+   */
+  async DescribeLocalImageTimedScanTaskConfig(
+    req: DescribeLocalImageTimedScanTaskConfigRequest,
+    cb?: (error: string, rep: DescribeLocalImageTimedScanTaskConfigResponse) => void
+  ): Promise<DescribeLocalImageTimedScanTaskConfigResponse> {
+    return this.request("DescribeLocalImageTimedScanTaskConfig", req, cb)
+  }
+
+  /**
    * 云边界自动打标-删除规则
    */
   async DeleteExposureAutoTagRule(
@@ -8560,6 +9494,36 @@ capi 层处理流程：
     cb?: (error: string, rep: CreateVulScanManualResponse) => void
   ): Promise<CreateVulScanManualResponse> {
     return this.request("CreateVulScanManual", req, cb)
+  }
+
+  /**
+   * 批量修改本地镜像定时扫描任务配置
+   */
+  async BatchModifyLocalImageTimedScanTaskConfig(
+    req: BatchModifyLocalImageTimedScanTaskConfigRequest,
+    cb?: (error: string, rep: BatchModifyLocalImageTimedScanTaskConfigResponse) => void
+  ): Promise<BatchModifyLocalImageTimedScanTaskConfigResponse> {
+    return this.request("BatchModifyLocalImageTimedScanTaskConfig", req, cb)
+  }
+
+  /**
+   * 查询某个已修复漏洞在指定主机上的修复详情，包含漏洞基本信息、修复主机信息以及关联组件&路径的详细列表（组件名称、命中版本、关联路径、修复命令）。
+   */
+  async DescribeVulFixedHostDetail(
+    req: DescribeVulFixedHostDetailRequest,
+    cb?: (error: string, rep: DescribeVulFixedHostDetailResponse) => void
+  ): Promise<DescribeVulFixedHostDetailResponse> {
+    return this.request("DescribeVulFixedHostDetail", req, cb)
+  }
+
+  /**
+   * 创建本地镜像敏感文件白名单
+   */
+  async CreateLocalImageSensitiveFileWhitelist(
+    req: CreateLocalImageSensitiveFileWhitelistRequest,
+    cb?: (error: string, rep: CreateLocalImageSensitiveFileWhitelistResponse) => void
+  ): Promise<CreateLocalImageSensitiveFileWhitelistResponse> {
+    return this.request("CreateLocalImageSensitiveFileWhitelist", req, cb)
   }
 
   /**
@@ -8673,6 +9637,16 @@ capi 层处理流程：
   }
 
   /**
+   * 创建本地镜像漏洞白名单
+   */
+  async CreateLocalImageVulWhitelist(
+    req: CreateLocalImageVulWhitelistRequest,
+    cb?: (error: string, rep: CreateLocalImageVulWhitelistResponse) => void
+  ): Promise<CreateLocalImageVulWhitelistResponse> {
+    return this.request("CreateLocalImageVulWhitelist", req, cb)
+  }
+
+  /**
    * 修改Dspm审计过滤策略
    */
   async ModifyDspmAuditFilterStrategy(
@@ -8783,6 +9757,16 @@ capi 层处理流程：
   }
 
   /**
+   * 修改镜像扫描CICD访问Token
+   */
+  async ModifyImageCICDAccessToken(
+    req: ModifyImageCICDAccessTokenRequest,
+    cb?: (error: string, rep: ModifyImageCICDAccessTokenResponse) => void
+  ): Promise<ModifyImageCICDAccessTokenResponse> {
+    return this.request("ModifyImageCICDAccessToken", req, cb)
+  }
+
+  /**
    * 查询CLB后端服务列表
    */
   async DescribeClbTargets(
@@ -8863,6 +9847,16 @@ capi 层处理流程：
   }
 
   /**
+   * 批量修改本地镜像木马白名单
+   */
+  async BatchModifyLocalImageVirusWhitelist(
+    req: BatchModifyLocalImageVirusWhitelistRequest,
+    cb?: (error: string, rep: BatchModifyLocalImageVirusWhitelistResponse) => void
+  ): Promise<BatchModifyLocalImageVirusWhitelistResponse> {
+    return this.request("BatchModifyLocalImageVirusWhitelist", req, cb)
+  }
+
+  /**
    * CSIP 手动扫描任务删除接口
    */
   async DeleteCSIPMalwareScanTask(
@@ -8903,6 +9897,16 @@ capi 层处理流程：
   }
 
   /**
+   * 创建容器镜像构建指令风险白名单
+   */
+  async CreateImageBuildRiskWhitelist(
+    req: CreateImageBuildRiskWhitelistRequest,
+    cb?: (error: string, rep: CreateImageBuildRiskWhitelistResponse) => void
+  ): Promise<CreateImageBuildRiskWhitelistResponse> {
+    return this.request("CreateImageBuildRiskWhitelist", req, cb)
+  }
+
+  /**
    * 查询Dspm资产id列表
    */
   async DescribeDspmAssetIds(
@@ -8940,6 +9944,16 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeRiskBucketListResponse) => void
   ): Promise<DescribeRiskBucketListResponse> {
     return this.request("DescribeRiskBucketList", req, cb)
+  }
+
+  /**
+   * 对象存储异常检测调用记录信息
+   */
+  async DescribeIpInvokeRecord(
+    req: DescribeIpInvokeRecordRequest,
+    cb?: (error: string, rep: DescribeIpInvokeRecordResponse) => void
+  ): Promise<DescribeIpInvokeRecordResponse> {
+    return this.request("DescribeIpInvokeRecord", req, cb)
   }
 
   /**
@@ -9033,6 +10047,16 @@ capi 层处理流程：
   }
 
   /**
+   * 查询本地镜像最后同步时间
+   */
+  async DescribeLocalImageLastSyncTime(
+    req: DescribeLocalImageLastSyncTimeRequest,
+    cb?: (error: string, rep: DescribeLocalImageLastSyncTimeResponse) => void
+  ): Promise<DescribeLocalImageLastSyncTimeResponse> {
+    return this.request("DescribeLocalImageLastSyncTime", req, cb)
+  }
+
+  /**
    * 发起AK资产同步任务
    */
   async CreateAccessKeySyncTask(
@@ -9103,6 +10127,16 @@ capi 层处理流程：
   }
 
   /**
+   * 查询Dspm访客申请记录
+   */
+  async DescribeDspmPersonApplyHistory(
+    req: DescribeDspmPersonApplyHistoryRequest,
+    cb?: (error: string, rep: DescribeDspmPersonApplyHistoryResponse) => void
+  ): Promise<DescribeDspmPersonApplyHistoryResponse> {
+    return this.request("DescribeDspmPersonApplyHistory", req, cb)
+  }
+
+  /**
    * 自定义风险规则配置列表
    */
   async DescribeCustomRiskRules(
@@ -9120,6 +10154,16 @@ capi 层处理流程：
     cb?: (error: string, rep: StopEDRScanTaskResponse) => void
   ): Promise<StopEDRScanTaskResponse> {
     return this.request("StopEDRScanTask", req, cb)
+  }
+
+  /**
+   * 查询本地镜像资产列表
+   */
+  async DescribeLocalImageAssetList(
+    req: DescribeLocalImageAssetListRequest,
+    cb?: (error: string, rep: DescribeLocalImageAssetListResponse) => void
+  ): Promise<DescribeLocalImageAssetListResponse> {
+    return this.request("DescribeLocalImageAssetList", req, cb)
   }
 
   /**
@@ -9150,6 +10194,16 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeVulFixRecommendListResponse) => void
   ): Promise<DescribeVulFixRecommendListResponse> {
     return this.request("DescribeVulFixRecommendList", req, cb)
+  }
+
+  /**
+   * 查询本地镜像漏洞概览列表
+   */
+  async DescribeLocalImageVulSummaryList(
+    req: DescribeLocalImageVulSummaryListRequest,
+    cb?: (error: string, rep: DescribeLocalImageVulSummaryListResponse) => void
+  ): Promise<DescribeLocalImageVulSummaryListResponse> {
+    return this.request("DescribeLocalImageVulSummaryList", req, cb)
   }
 
   /**
@@ -9213,6 +10267,16 @@ capi 层处理流程：
   }
 
   /**
+   * 修改通知资产范围配置
+   */
+  async ModifyNotifyAssetConfig(
+    req: ModifyNotifyAssetConfigRequest,
+    cb?: (error: string, rep: ModifyNotifyAssetConfigResponse) => void
+  ): Promise<ModifyNotifyAssetConfigResponse> {
+    return this.request("ModifyNotifyAssetConfig", req, cb)
+  }
+
+  /**
    * 查询扫描任务记录列表
    */
   async DescribeScanTaskRecordList(
@@ -9253,23 +10317,33 @@ capi 层处理流程：
   }
 
   /**
-   * 修改dspm数据识别模板状态
+   * 查询本地镜像扫描任务列表
    */
-  async ModifyDspmIdentifyComplianceGroupStatus(
-    req: ModifyDspmIdentifyComplianceGroupStatusRequest,
-    cb?: (error: string, rep: ModifyDspmIdentifyComplianceGroupStatusResponse) => void
-  ): Promise<ModifyDspmIdentifyComplianceGroupStatusResponse> {
-    return this.request("ModifyDspmIdentifyComplianceGroupStatus", req, cb)
+  async DescribeLocalImageScanTaskList(
+    req: DescribeLocalImageScanTaskListRequest,
+    cb?: (error: string, rep: DescribeLocalImageScanTaskListResponse) => void
+  ): Promise<DescribeLocalImageScanTaskListResponse> {
+    return this.request("DescribeLocalImageScanTaskList", req, cb)
   }
 
   /**
-   * 访问密钥告警记录详情
+   * 重保防护授权包绑定
    */
-  async DescribeAccessKeyAlarmDetail(
-    req: DescribeAccessKeyAlarmDetailRequest,
-    cb?: (error: string, rep: DescribeAccessKeyAlarmDetailResponse) => void
-  ): Promise<DescribeAccessKeyAlarmDetailResponse> {
-    return this.request("DescribeAccessKeyAlarmDetail", req, cb)
+  async ModifyRaspLicenseBinds(
+    req: ModifyRaspLicenseBindsRequest,
+    cb?: (error: string, rep: ModifyRaspLicenseBindsResponse) => void
+  ): Promise<ModifyRaspLicenseBindsResponse> {
+    return this.request("ModifyRaspLicenseBinds", req, cb)
+  }
+
+  /**
+   * 查询集群安装命令
+   */
+  async DescribeClusterInstallCommand(
+    req: DescribeClusterInstallCommandRequest,
+    cb?: (error: string, rep: DescribeClusterInstallCommandResponse) => void
+  ): Promise<DescribeClusterInstallCommandResponse> {
+    return this.request("DescribeClusterInstallCommand", req, cb)
   }
 
   /**
@@ -9283,6 +10357,16 @@ capi 层处理流程：
   }
 
   /**
+   * 资产列表
+   */
+  async DescribeOtherCloudAssets(
+    req: DescribeOtherCloudAssetsRequest,
+    cb?: (error: string, rep: DescribeOtherCloudAssetsResponse) => void
+  ): Promise<DescribeOtherCloudAssetsResponse> {
+    return this.request("DescribeOtherCloudAssets", req, cb)
+  }
+
+  /**
    * 主机资产指纹-Web应用列表
    */
   async DescribeCWPMachineWebServices(
@@ -9290,6 +10374,26 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeCWPMachineWebServicesResponse) => void
   ): Promise<DescribeCWPMachineWebServicesResponse> {
     return this.request("DescribeCWPMachineWebServices", req, cb)
+  }
+
+  /**
+   * 修改本地镜像漏洞白名单
+   */
+  async ModifyLocalImageVulWhitelist(
+    req: ModifyLocalImageVulWhitelistRequest,
+    cb?: (error: string, rep: ModifyLocalImageVulWhitelistResponse) => void
+  ): Promise<ModifyLocalImageVulWhitelistResponse> {
+    return this.request("ModifyLocalImageVulWhitelist", req, cb)
+  }
+
+  /**
+   * 修改已有的 ACL 用户规则。未传字段保持原值，支持部分字段更新
+   */
+  async ModifySandboxACLRule(
+    req: ModifySandboxACLRuleRequest,
+    cb?: (error: string, rep: ModifySandboxACLRuleResponse) => void
+  ): Promise<ModifySandboxACLRuleResponse> {
+    return this.request("ModifySandboxACLRule", req, cb)
   }
 
   /**
@@ -9303,13 +10407,13 @@ capi 层处理流程：
   }
 
   /**
-   * 查询日志分析的整体权益信息
+   * 查询clb监听器列表
    */
-  async DescribeLogAnalysisPayInfo(
-    req: DescribeLogAnalysisPayInfoRequest,
-    cb?: (error: string, rep: DescribeLogAnalysisPayInfoResponse) => void
-  ): Promise<DescribeLogAnalysisPayInfoResponse> {
-    return this.request("DescribeLogAnalysisPayInfo", req, cb)
+  async DescribeListenerList(
+    req: DescribeListenerListRequest,
+    cb?: (error: string, rep: DescribeListenerListResponse) => void
+  ): Promise<DescribeListenerListResponse> {
+    return this.request("DescribeListenerList", req, cb)
   }
 
   /**
@@ -9355,13 +10459,23 @@ capi 层处理流程：
   }
 
   /**
-   * 创建命令沙箱文件访问规则
+   * 获取系统内置基线分类树（父分类 → 子分类 → 内置检测项 ID 列表），用于策略编辑页选择基线检测项。
    */
-  async DeleteSandboxFileRule(
-    req: DeleteSandboxFileRuleRequest,
-    cb?: (error: string, rep: DeleteSandboxFileRuleResponse) => void
-  ): Promise<DeleteSandboxFileRuleResponse> {
-    return this.request("DeleteSandboxFileRule", req, cb)
+  async DescribeBaselineSystemCategoryList(
+    req?: DescribeBaselineSystemCategoryListRequest,
+    cb?: (error: string, rep: DescribeBaselineSystemCategoryListResponse) => void
+  ): Promise<DescribeBaselineSystemCategoryListResponse> {
+    return this.request("DescribeBaselineSystemCategoryList", req, cb)
+  }
+
+  /**
+   * 修改本地镜像定时扫描任务配置
+   */
+  async ModifyLocalImageTimedScanTaskConfig(
+    req: ModifyLocalImageTimedScanTaskConfigRequest,
+    cb?: (error: string, rep: ModifyLocalImageTimedScanTaskConfigResponse) => void
+  ): Promise<ModifyLocalImageTimedScanTaskConfigResponse> {
+    return this.request("ModifyLocalImageTimedScanTaskConfig", req, cb)
   }
 
   /**
@@ -9385,6 +10499,16 @@ capi 层处理流程：
   }
 
   /**
+   * 查询镜像敏感文件列表
+   */
+  async DescribeImageSensitiveFileList(
+    req: DescribeImageSensitiveFileListRequest,
+    cb?: (error: string, rep: DescribeImageSensitiveFileListResponse) => void
+  ): Promise<DescribeImageSensitiveFileListResponse> {
+    return this.request("DescribeImageSensitiveFileList", req, cb)
+  }
+
+  /**
    * 查询镜像木马病毒列表
    */
   async DescribeImageVirusList(
@@ -9395,13 +10519,13 @@ capi 层处理流程：
   }
 
   /**
-   * 重保防护授权包绑定
+   * 查询本地镜像构建指令风险白名单
    */
-  async ModifyRaspLicenseBinds(
-    req: ModifyRaspLicenseBindsRequest,
-    cb?: (error: string, rep: ModifyRaspLicenseBindsResponse) => void
-  ): Promise<ModifyRaspLicenseBindsResponse> {
-    return this.request("ModifyRaspLicenseBinds", req, cb)
+  async DescribeLocalImageBuildRiskWhitelist(
+    req: DescribeLocalImageBuildRiskWhitelistRequest,
+    cb?: (error: string, rep: DescribeLocalImageBuildRiskWhitelistResponse) => void
+  ): Promise<DescribeLocalImageBuildRiskWhitelistResponse> {
+    return this.request("DescribeLocalImageBuildRiskWhitelist", req, cb)
   }
 
   /**
@@ -9437,13 +10561,23 @@ capi 层处理流程：
   }
 
   /**
-   * 删除备份日志
+   * 创建本地镜像资产中组件列表导出任务
    */
-  async DeleteDspmBackupLogList(
-    req: DeleteDspmBackupLogListRequest,
-    cb?: (error: string, rep: DeleteDspmBackupLogListResponse) => void
-  ): Promise<DeleteDspmBackupLogListResponse> {
-    return this.request("DeleteDspmBackupLogList", req, cb)
+  async CreateLocalImageAssetComponentListExportJob(
+    req: CreateLocalImageAssetComponentListExportJobRequest,
+    cb?: (error: string, rep: CreateLocalImageAssetComponentListExportJobResponse) => void
+  ): Promise<CreateLocalImageAssetComponentListExportJobResponse> {
+    return this.request("CreateLocalImageAssetComponentListExportJob", req, cb)
+  }
+
+  /**
+   * 查询本地镜像木马白名单
+   */
+  async DescribeLocalImageVirusWhitelist(
+    req: DescribeLocalImageVirusWhitelistRequest,
+    cb?: (error: string, rep: DescribeLocalImageVirusWhitelistResponse) => void
+  ): Promise<DescribeLocalImageVirusWhitelistResponse> {
+    return this.request("DescribeLocalImageVirusWhitelist", req, cb)
   }
 
   /**
@@ -9537,6 +10671,16 @@ capi 层处理流程：
   }
 
   /**
+   * 查询本地镜像组件列表
+   */
+  async DescribeLocalImageComponentList(
+    req: DescribeLocalImageComponentListRequest,
+    cb?: (error: string, rep: DescribeLocalImageComponentListResponse) => void
+  ): Promise<DescribeLocalImageComponentListResponse> {
+    return this.request("DescribeLocalImageComponentList", req, cb)
+  }
+
+  /**
    * 主机资产指纹-系统安装包列表
    */
   async DescribeCWPMachineSystemPkgs(
@@ -9554,6 +10698,16 @@ capi 层处理流程：
     cb?: (error: string, rep: ModifyDspmBackupSettingResponse) => void
   ): Promise<ModifyDspmBackupSettingResponse> {
     return this.request("ModifyDspmBackupSetting", req, cb)
+  }
+
+  /**
+   * 创建本地镜像同步任务
+   */
+  async CreateLocalImageSyncTask(
+    req: CreateLocalImageSyncTaskRequest,
+    cb?: (error: string, rep: CreateLocalImageSyncTaskResponse) => void
+  ): Promise<CreateLocalImageSyncTaskResponse> {
+    return this.request("CreateLocalImageSyncTask", req, cb)
   }
 
   /**
@@ -9597,6 +10751,16 @@ capi 层处理流程：
   }
 
   /**
+   * 修改dspm数据识别模板状态
+   */
+  async ModifyDspmIdentifyComplianceGroupStatus(
+    req: ModifyDspmIdentifyComplianceGroupStatusRequest,
+    cb?: (error: string, rep: ModifyDspmIdentifyComplianceGroupStatusResponse) => void
+  ): Promise<ModifyDspmIdentifyComplianceGroupStatusResponse> {
+    return this.request("ModifyDspmIdentifyComplianceGroupStatus", req, cb)
+  }
+
+  /**
    * 云资源配置检测合规概览
    */
   async DescribeComplianceOverview(
@@ -9634,6 +10798,16 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeNFSScanHostResponse) => void
   ): Promise<DescribeNFSScanHostResponse> {
     return this.request("DescribeNFSScanHost", req, cb)
+  }
+
+  /**
+   * 查询本地镜像敏感文件列表
+   */
+  async DescribeLocalImageSensitiveFileList(
+    req: DescribeLocalImageSensitiveFileListRequest,
+    cb?: (error: string, rep: DescribeLocalImageSensitiveFileListResponse) => void
+  ): Promise<DescribeLocalImageSensitiveFileListResponse> {
+    return this.request("DescribeLocalImageSensitiveFileList", req, cb)
   }
 
   /**
@@ -9687,13 +10861,13 @@ capi 层处理流程：
   }
 
   /**
-   * 查看对象存储访问权限列表
+   * 获取扫描主任务列表，用于“任务记录”页展示一键扫描 / 周期扫描 / 分散扫描的历史记录及结果。
    */
-  async DescribeCosAccessPermissions(
-    req: DescribeCosAccessPermissionsRequest,
-    cb?: (error: string, rep: DescribeCosAccessPermissionsResponse) => void
-  ): Promise<DescribeCosAccessPermissionsResponse> {
-    return this.request("DescribeCosAccessPermissions", req, cb)
+  async DescribeBaselineMainTaskList(
+    req: DescribeBaselineMainTaskListRequest,
+    cb?: (error: string, rep: DescribeBaselineMainTaskListResponse) => void
+  ): Promise<DescribeBaselineMainTaskListResponse> {
+    return this.request("DescribeBaselineMainTaskList", req, cb)
   }
 
   /**
@@ -9707,13 +10881,13 @@ capi 层处理流程：
   }
 
   /**
-   * 获取扫描主任务列表，用于“任务记录”页展示一键扫描 / 周期扫描 / 分散扫描的历史记录及结果。
+   * 删除备份日志
    */
-  async DescribeBaselineMainTaskList(
-    req: DescribeBaselineMainTaskListRequest,
-    cb?: (error: string, rep: DescribeBaselineMainTaskListResponse) => void
-  ): Promise<DescribeBaselineMainTaskListResponse> {
-    return this.request("DescribeBaselineMainTaskList", req, cb)
+  async DeleteDspmBackupLogList(
+    req: DeleteDspmBackupLogListRequest,
+    cb?: (error: string, rep: DeleteDspmBackupLogListResponse) => void
+  ): Promise<DeleteDspmBackupLogListResponse> {
+    return this.request("DeleteDspmBackupLogList", req, cb)
   }
 
   /**
@@ -9767,13 +10941,13 @@ capi 层处理流程：
   }
 
   /**
-   * 查询镜像仓库组件关联的镜像列表
+   * 创建本地镜像木马白名单
    */
-  async DescribeAssetComponentRelatedImageList(
-    req: DescribeAssetComponentRelatedImageListRequest,
-    cb?: (error: string, rep: DescribeAssetComponentRelatedImageListResponse) => void
-  ): Promise<DescribeAssetComponentRelatedImageListResponse> {
-    return this.request("DescribeAssetComponentRelatedImageList", req, cb)
+  async CreateLocalImageVirusWhitelist(
+    req: CreateLocalImageVirusWhitelistRequest,
+    cb?: (error: string, rep: CreateLocalImageVirusWhitelistResponse) => void
+  ): Promise<CreateLocalImageVirusWhitelistResponse> {
+    return this.request("CreateLocalImageVirusWhitelist", req, cb)
   }
 
   /**
@@ -9814,6 +10988,16 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeVulFixSnapshotPreCheckResponse) => void
   ): Promise<DescribeVulFixSnapshotPreCheckResponse> {
     return this.request("DescribeVulFixSnapshotPreCheck", req, cb)
+  }
+
+  /**
+   * 统计指定时间段内 Skill 扫描任务的用量总和，返回总消耗次数、预付费消耗次数与后付费消耗次数。默认统计本月数据，可通过 StartTime / EndTime 指定时间范围。
+   */
+  async DescribeSkillScanUsageStat(
+    req: DescribeSkillScanUsageStatRequest,
+    cb?: (error: string, rep: DescribeSkillScanUsageStatResponse) => void
+  ): Promise<DescribeSkillScanUsageStatResponse> {
+    return this.request("DescribeSkillScanUsageStat", req, cb)
   }
 
   /**
@@ -9867,13 +11051,13 @@ capi 层处理流程：
   }
 
   /**
-   * 获取策略列表信息
+   * 创建本地镜像敏感文件列表导出任务
    */
-  async DescribeCosPolicy(
-    req: DescribeCosPolicyRequest,
-    cb?: (error: string, rep: DescribeCosPolicyResponse) => void
-  ): Promise<DescribeCosPolicyResponse> {
-    return this.request("DescribeCosPolicy", req, cb)
+  async CreateLocalImageSensitiveFileListExportJob(
+    req: CreateLocalImageSensitiveFileListExportJobRequest,
+    cb?: (error: string, rep: CreateLocalImageSensitiveFileListExportJobResponse) => void
+  ): Promise<CreateLocalImageSensitiveFileListExportJobResponse> {
+    return this.request("CreateLocalImageSensitiveFileListExportJob", req, cb)
   }
 
   /**
@@ -9987,13 +11171,25 @@ capi 层处理流程：
   }
 
   /**
-   * 批量启用或禁用命令沙箱文件访问规则
+   * 查询本地镜像漏洞列表
    */
-  async ModifySandboxFileRuleStatus(
-    req: ModifySandboxFileRuleStatusRequest,
-    cb?: (error: string, rep: ModifySandboxFileRuleStatusResponse) => void
-  ): Promise<ModifySandboxFileRuleStatusResponse> {
-    return this.request("ModifySandboxFileRuleStatus", req, cb)
+  async DescribeLocalImageVulList(
+    req: DescribeLocalImageVulListRequest,
+    cb?: (error: string, rep: DescribeLocalImageVulListResponse) => void
+  ): Promise<DescribeLocalImageVulListResponse> {
+    return this.request("DescribeLocalImageVulList", req, cb)
+  }
+
+  /**
+     * 批量查询当前账号各后付费模块的资源状态。仅查询当前账号，不使用成员选择器，也不查询预付费额度、业务开关或用量。
+
+每个模块返回最新的正常或隔离资源，已销毁的资源视为未开通。请求中的重复模块自动去重，返回顺序与首次出现的顺序一致。
+     */
+  async DescribePostPayStatus(
+    req: DescribePostPayStatusRequest,
+    cb?: (error: string, rep: DescribePostPayStatusResponse) => void
+  ): Promise<DescribePostPayStatusResponse> {
+    return this.request("DescribePostPayStatus", req, cb)
   }
 
   /**
@@ -10004,6 +11200,16 @@ capi 层处理流程：
     cb?: (error: string, rep: DeleteEDRRulesResponse) => void
   ): Promise<DeleteEDRRulesResponse> {
     return this.request("DeleteEDRRules", req, cb)
+  }
+
+  /**
+   * 查询容器镜像敏感文件白名单
+   */
+  async DescribeImageSensitiveFileWhitelist(
+    req: DescribeImageSensitiveFileWhitelistRequest,
+    cb?: (error: string, rep: DescribeImageSensitiveFileWhitelistResponse) => void
+  ): Promise<DescribeImageSensitiveFileWhitelistResponse> {
+    return this.request("DescribeImageSensitiveFileWhitelist", req, cb)
   }
 
   /**
@@ -10259,23 +11465,13 @@ capi 层处理流程：
   }
 
   /**
-   * 根据用户输入的 KB 内部 ID 查询单个 Windows KB 补丁的详情信息，返回 KB 基本信息、发布时间、是否需要重启，以及该 KB 关联的漏洞列表。
+   * 获取网关列表
    */
-  async DescribeKBDetail(
-    req: DescribeKBDetailRequest,
-    cb?: (error: string, rep: DescribeKBDetailResponse) => void
-  ): Promise<DescribeKBDetailResponse> {
-    return this.request("DescribeKBDetail", req, cb)
-  }
-
-  /**
-   * 获取系统内置基线分类树（父分类 → 子分类 → 内置检测项 ID 列表），用于策略编辑页选择基线检测项。
-   */
-  async DescribeBaselineSystemCategoryList(
-    req?: DescribeBaselineSystemCategoryListRequest,
-    cb?: (error: string, rep: DescribeBaselineSystemCategoryListResponse) => void
-  ): Promise<DescribeBaselineSystemCategoryListResponse> {
-    return this.request("DescribeBaselineSystemCategoryList", req, cb)
+  async DescribeGatewayAssets(
+    req: DescribeGatewayAssetsRequest,
+    cb?: (error: string, rep: DescribeGatewayAssetsResponse) => void
+  ): Promise<DescribeGatewayAssetsResponse> {
+    return this.request("DescribeGatewayAssets", req, cb)
   }
 
   /**
@@ -10396,6 +11592,16 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeDspmSyncUsersStatusResponse) => void
   ): Promise<DescribeDspmSyncUsersStatusResponse> {
     return this.request("DescribeDspmSyncUsersStatus", req, cb)
+  }
+
+  /**
+   * 创建镜像关联超级节点导出任务
+   */
+  async CreateImageAssociatedSuperNodeListExportJob(
+    req: CreateImageAssociatedSuperNodeListExportJobRequest,
+    cb?: (error: string, rep: CreateImageAssociatedSuperNodeListExportJobResponse) => void
+  ): Promise<CreateImageAssociatedSuperNodeListExportJobResponse> {
+    return this.request("CreateImageAssociatedSuperNodeListExportJob", req, cb)
   }
 
   /**
@@ -10539,13 +11745,13 @@ capi 层处理流程：
   }
 
   /**
-   * 对象存储异常检测调用记录信息
+   * 删除容器镜像构建指令风险白名单
    */
-  async DescribeIpInvokeRecord(
-    req: DescribeIpInvokeRecordRequest,
-    cb?: (error: string, rep: DescribeIpInvokeRecordResponse) => void
-  ): Promise<DescribeIpInvokeRecordResponse> {
-    return this.request("DescribeIpInvokeRecord", req, cb)
+  async DeleteImageBuildRiskWhitelist(
+    req: DeleteImageBuildRiskWhitelistRequest,
+    cb?: (error: string, rep: DeleteImageBuildRiskWhitelistResponse) => void
+  ): Promise<DeleteImageBuildRiskWhitelistResponse> {
+    return this.request("DeleteImageBuildRiskWhitelist", req, cb)
   }
 
   /**
@@ -10569,13 +11775,13 @@ capi 层处理流程：
   }
 
   /**
-   * 修改Dspm审批单状态
+   * 查询日志分析的整体权益信息
    */
-  async ModifyDspmApproveStatus(
-    req: ModifyDspmApproveStatusRequest,
-    cb?: (error: string, rep: ModifyDspmApproveStatusResponse) => void
-  ): Promise<ModifyDspmApproveStatusResponse> {
-    return this.request("ModifyDspmApproveStatus", req, cb)
+  async DescribeLogAnalysisPayInfo(
+    req: DescribeLogAnalysisPayInfoRequest,
+    cb?: (error: string, rep: DescribeLogAnalysisPayInfoResponse) => void
+  ): Promise<DescribeLogAnalysisPayInfoResponse> {
+    return this.request("DescribeLogAnalysisPayInfo", req, cb)
   }
 
   /**
@@ -10589,6 +11795,16 @@ capi 层处理流程：
   }
 
   /**
+   * 查询本地镜像组件关联镜像列表
+   */
+  async DescribeLocalImageAssetComponentRelatedImageList(
+    req: DescribeLocalImageAssetComponentRelatedImageListRequest,
+    cb?: (error: string, rep: DescribeLocalImageAssetComponentRelatedImageListResponse) => void
+  ): Promise<DescribeLocalImageAssetComponentRelatedImageListResponse> {
+    return this.request("DescribeLocalImageAssetComponentRelatedImageList", req, cb)
+  }
+
+  /**
    * 云函数列表
    */
   async DescribeCloudFunctionList(
@@ -10596,6 +11812,16 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeCloudFunctionListResponse) => void
   ): Promise<DescribeCloudFunctionListResponse> {
     return this.request("DescribeCloudFunctionList", req, cb)
+  }
+
+  /**
+   * 删除本地镜像构建指令风险白名单
+   */
+  async DeleteLocalImageBuildRiskWhitelist(
+    req: DeleteLocalImageBuildRiskWhitelistRequest,
+    cb?: (error: string, rep: DeleteLocalImageBuildRiskWhitelistResponse) => void
+  ): Promise<DeleteLocalImageBuildRiskWhitelistResponse> {
+    return this.request("DeleteLocalImageBuildRiskWhitelist", req, cb)
   }
 
   /**
@@ -10636,6 +11862,16 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeLogAnalysisKafkaDeliveryResponse) => void
   ): Promise<DescribeLogAnalysisKafkaDeliveryResponse> {
     return this.request("DescribeLogAnalysisKafkaDelivery", req, cb)
+  }
+
+  /**
+   * 修改容器镜像构建指令风险白名单
+   */
+  async ModifyImageBuildRiskWhitelist(
+    req: ModifyImageBuildRiskWhitelistRequest,
+    cb?: (error: string, rep: ModifyImageBuildRiskWhitelistResponse) => void
+  ): Promise<ModifyImageBuildRiskWhitelistResponse> {
+    return this.request("ModifyImageBuildRiskWhitelist", req, cb)
   }
 
   /**
@@ -10718,6 +11954,16 @@ capi 层处理流程：
     cb?: (error: string, rep: DescribeDspmAssetAccountRecycledPrivilegesResponse) => void
   ): Promise<DescribeDspmAssetAccountRecycledPrivilegesResponse> {
     return this.request("DescribeDspmAssetAccountRecycledPrivileges", req, cb)
+  }
+
+  /**
+   * 删除本地镜像漏洞白名单
+   */
+  async DeleteLocalImageVulWhitelist(
+    req: DeleteLocalImageVulWhitelistRequest,
+    cb?: (error: string, rep: DeleteLocalImageVulWhitelistResponse) => void
+  ): Promise<DeleteLocalImageVulWhitelistResponse> {
+    return this.request("DeleteLocalImageVulWhitelist", req, cb)
   }
 
   /**

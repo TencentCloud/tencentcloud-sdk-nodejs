@@ -4956,6 +4956,16 @@ export interface DeleteGlobalMaintenanceWindowAndExclusionRequest {
 }
 
 /**
+ * SyncClusterSecurityGroupVpcCIDRs请求参数结构体
+ */
+export interface SyncClusterSecurityGroupVpcCIDRsRequest {
+  /**
+   * <p>集群ID</p>
+   */
+  ClusterId: string
+}
+
+/**
  * DisableClusterAudit请求参数结构体
  */
 export interface DisableClusterAuditRequest {
@@ -6398,6 +6408,16 @@ export interface DescribePrometheusAlertPolicyRequest {
  * DeleteClusterAsGroups返回参数结构体
  */
 export interface DeleteClusterAsGroupsResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * SyncClusterSecurityGroupVpcCIDRs返回参数结构体
+ */
+export interface SyncClusterSecurityGroupVpcCIDRsResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -8935,25 +8955,25 @@ export interface DescribePrometheusGlobalNotificationRequest {
  */
 export interface ClusterPublicLB {
   /**
-   * 是否开启公网访问LB
+   * <p>是否开启公网访问LB</p>
    */
   Enabled: boolean
   /**
-   * 允许访问的来源CIDR列表
+   * <p>允许访问的来源CIDR列表</p>
    */
   AllowFromCidrs?: Array<string>
   /**
-   * 安全策略放通单个IP或CIDR(例如: "192.168.1.0/24",默认为拒绝所有)
-   */
-  SecurityPolicies?: Array<string>
-  /**
-   * 外网访问相关的扩展参数，格式为json
+   * <p>外网访问相关的扩展参数，格式为json</p>
    */
   ExtraParam?: string
   /**
-   * 新内外网功能，需要传递安全组
+   * <p>新内外网功能，需要传递安全组</p>
    */
   SecurityGroup?: string
+  /**
+   * <p>安全策略放通单个IP或CIDR(例如: &quot;192.168.1.0/24&quot;,默认为拒绝所有)</p>
+   */
+  SecurityPolicies?: Array<string>
 }
 
 /**
@@ -13522,11 +13542,11 @@ export interface CreateClusterEndpointVipRequest {
  */
 export interface ClusterInternalLB {
   /**
-   * 是否开启内网访问LB
+   * <p>是否开启内网访问LB</p>
    */
   Enabled: boolean
   /**
-   * 内网访问LB关联的子网Id
+   * <p>内网访问LB关联的子网Id</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   SubnetId?: string

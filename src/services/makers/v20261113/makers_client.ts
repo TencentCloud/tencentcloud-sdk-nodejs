@@ -62,6 +62,7 @@ import {
   CreateProjectRequest,
   TenantTokenData,
   DescribeDeploymentLogResponse,
+  ModifyDomainHttpConfigRequest,
   ProjectDeployment,
   CosCredentials,
   CloudFunctionMetricsSeries,
@@ -140,6 +141,7 @@ import {
   ModifyZoneCustomDomainEnvRequest,
   DescribeTimingL7StatusCategoryDataResponse,
   ZoneDomain,
+  ModifyDomainHttpConfigResponse,
   ExecuteDatabaseStatementResponse,
   CloudFunctionErrorRatePoint,
   CancelDeploymentResponse,
@@ -330,6 +332,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CreateDeploymentResponse) => void
   ): Promise<CreateDeploymentResponse> {
     return this.request("CreateDeployment", req, cb)
+  }
+
+  /**
+   * 修改域名的 HTTP 配置，包括 IPv6、HTTP/2、OCSP 装订、强制 HTTPS 跳转与 HSTS。未传的配置项保持原值。
+   */
+  async ModifyDomainHttpConfig(
+    req: ModifyDomainHttpConfigRequest,
+    cb?: (error: string, rep: ModifyDomainHttpConfigResponse) => void
+  ): Promise<ModifyDomainHttpConfigResponse> {
+    return this.request("ModifyDomainHttpConfig", req, cb)
   }
 
   /**

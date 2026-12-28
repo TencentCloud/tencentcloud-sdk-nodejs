@@ -1186,6 +1186,10 @@ export interface AssessDeviceRiskPremiumRsp {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Environment?: Environment
+  /**
+   * <p>额外信息</p>
+   */
+  ExtraInfo?: Array<Cust>
 }
 
 /**
@@ -1812,6 +1816,10 @@ export interface AssessDeviceRiskRsp {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Environment?: Environment
+  /**
+   * <p>额外信息</p>
+   */
+  ExtraInfo?: Array<Cust>
 }
 
 /**

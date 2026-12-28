@@ -1302,69 +1302,73 @@ export interface DescribeBackUpTablesResponse {
  */
 export interface InstanceNode {
   /**
-   * IP地址
+   * <p>IP地址</p>
    */
   Ip?: string
   /**
-   * 机型，如 S1
+   * <p>机型，如 S1</p>
    */
   Spec?: string
   /**
-   * cpu核数
+   * <p>cpu核数</p>
    */
   Core?: number
   /**
-   * 内存大小
+   * <p>内存大小</p>
    */
   Memory?: number
   /**
-   * 磁盘类型
+   * <p>磁盘类型</p>
    */
   DiskType?: string
   /**
-   * 磁盘大小
+   * <p>磁盘大小</p>
    */
   DiskSize?: number
   /**
-   * 所属clickhouse cluster名称
+   * <p>所属clickhouse cluster名称</p>
    */
   Cluster?: string
   /**
-   * 节点所属的分组信息
+   * <p>节点所属的分组信息</p>
    */
   NodeGroups?: Array<GroupInfo>
   /**
-   * VPC IP
+   * <p>VPC IP</p>
    */
   Rip?: string
   /**
-   * ture的时候表示该节点上部署了chPROXY进程
+   * <p>ture的时候表示该节点上部署了chPROXY进程</p>
    */
   IsCHProxy?: boolean
   /**
-   * 节点状态
+   * <p>节点状态</p>
    */
   Status?: string
   /**
-   * 节点uuid
+   * <p>节点uuid</p>
    */
   UUID?: string
   /**
-   * 区
+   * <p>区</p>
    */
   Zone?: string
   /**
-   * 去描述
+   * <p>去描述</p>
    */
   ZoneDesc?: string
   /**
-   * 真实资源id
+   * <p>真实资源id</p>
    */
   RealResourceId?: string
   /**
-   * 子网信息
+   * <p>子网信息</p>
    */
   SubnetId?: string
+  /**
+   * <p>私有链接的直连ip</p>
+   */
+  DirectIP?: string
 }
 
 /**

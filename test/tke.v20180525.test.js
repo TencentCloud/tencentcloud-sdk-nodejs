@@ -2318,6 +2318,16 @@ it("tke.v20180525.DescribeRIUtilizationDetail", async function () {
     }
 })
 
+it("tke.v20180525.SyncClusterSecurityGroupVpcCIDRs", async function () {
+    try {
+       const data = await client.SyncClusterSecurityGroupVpcCIDRs({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tke.v20180525.DescribeClusterKubeconfig", async function () {
     try {
        const data = await client.DescribeClusterKubeconfig({})

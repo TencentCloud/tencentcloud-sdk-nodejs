@@ -126,6 +126,7 @@ import {
   JobFlowResource,
   DescribeHBaseTableRequestMetricResponse,
   DescribeJobFlowResponse,
+  ExistingPVCVolume,
   Toleration,
   DescribeEmrOverviewMetricsRequest,
   ClusterSetting,

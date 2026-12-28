@@ -500,11 +500,11 @@ export interface CompressionParameters {
  */
 export interface DescribeConfigGroupVersionDetailResponse {
   /**
-   * 版本信息。
+   * <p>版本信息。</p>
    */
   ConfigGroupVersionInfo?: ConfigGroupVersionInfo
   /**
-   * 版本文件的内容。以 JSON 格式返回。
+   * <p>版本文件的内容，仅当版本文件大小不超过 10 MB 时返回；超过 10 MB 时本参数为空，请通过出参 ContentDownloadUrl 返回的下载链接获取。以 JSON 格式返回，详情可参考 <a href="https://cloud.tencent.com/document/product/1552/125342">配置组语法说明</a>。</p>
    */
   Content?: string
   /**
@@ -3409,7 +3409,7 @@ export interface ConfigGroupVersionInfo {
    */
   SourceVersion?: string
   /**
-   * <p>版本归属的配置组类型。</p><p>枚举值：</p><ul><li>l7_acceleration： 七层加速配置组</li><li>edge_functions： 边缘函数配置组</li><li>web_security： Web 防护配置组</li></ul>
+   * <p>版本归属的配置组类型。</p><p>枚举值：</p><ul><li>l7_acceleration： 七层加速配置组</li><li>edge_functions： 原边缘函数触发规则配置组，已废弃，现使用 edge_function_triggers。</li><li>web_security： Web 防护配置组</li><li>edge_function_lists： 边缘函数代码配置组</li><li>edge_function_triggers： 边缘函数触发规则配置组</li></ul>
    */
   GroupType?: string
   /**
@@ -4788,11 +4788,11 @@ export interface RateLimitTemplate {
  */
 export interface ConfigGroupWorkModeInfo {
   /**
-   * 配置组类型，可选项如下：<li>l7_acceleration: 七层加速配置组；</li><li>edge_functions: 边缘函数配置组。</li><li>web_security: Web 防护配置组。</li>
+   * <p>配置组类型。</p><p>枚举值：</p><ul><li>l7_acceleration： 七层加速配置组</li><li>edge_functions： 原边缘函数触发规则配置组，已废弃，请使用 edge_function_triggers。</li><li>web_security： Web 防护配置组</li><li>edge_function_lists： 边缘函数代码配置组</li><li>edge_function_triggers： 边缘函数触发规则配置组</li></ul>
    */
   ConfigGroupType: string
   /**
-   * 工作模式，可选项如下：<li>immediate_effect: 即时生效模式；</li><li>version_control: 版本管理模式。</li>
+   * <p>工作模式，可选项如下：<li>immediate_effect: 即时生效模式；</li><li>version_control: 版本管理模式。</li></p>
    */
   WorkMode: string
 }
@@ -5053,6 +5053,40 @@ export interface ModifySecurityAPIServiceResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeInferenceServiceInstances请求参数结构体
+ */
+export interface DescribeInferenceServiceInstancesRequest {
+  /**
+   * <p>站点 ID。</p>
+   */
+  ZoneId: string
+  /**
+   * <p>推理服务 ID。</p>
+   */
+  ServiceId: string
+  /**
+   * <p>过滤条件，多个条件为且关系，Filters.Values 的上限为 20。不填写该参数时，返回当前推理服务下符合其他查询条件的所有实例。</p><p>入参限制：<br>Filter.Name：过滤条件名称。当前支持以下取值：</p><ul><li>Status：按状态过滤。</li></ul>
+   */
+  Filters?: Array<Filter>
+  /**
+   * <p>排序字段。</p><p>枚举值：</p><ul><li>CreateTime： 实例创建时间。</li></ul><p>默认值：CreateTime</p>
+   */
+  SortBy?: string
+  /**
+   * <p>排序方式。</p><p>枚举值：</p><ul><li>Asc： 升序方式；</li><li>Desc： 降序方式。</li></ul><p>默认值：Desc。</p>
+   */
+  SortOrder?: string
+  /**
+   * <p>分页查询偏移量。</p><p>默认值：0。</p>
+   */
+  Offset?: number
+  /**
+   * <p>分页查询限制数目。</p><p>默认值：20。</p><p>最大值：1000。</p>
+   */
+  Limit?: number
 }
 
 /**
@@ -7248,11 +7282,11 @@ export type DummyParseZoneFullConfigRequest = null
  */
 export interface DescribeConfigGroupVersionDetailRequest {
   /**
-   * 站点 ID。
+   * <p>站点 ID。</p>
    */
   ZoneId: string
   /**
-   * 版本 ID。
+   * <p>版本 ID。VersionId 在创建版本接口（CreateConfigGroupVersion）的出参中会返回。也可通过查询配置组版本列表接口（DescribeConfigGroupVersions）获取。</p>
    */
   VersionId: string
 }
@@ -10054,9 +10088,9 @@ export interface CreateConfigGroupVersionRequest {
    */
   GroupId: string
   /**
-   * <p>待导入的配置内容。要求采用 JSON 格式，按照 UTF-8 方式进行编码。配置文件内容可参考下方示例和 <a href="https://cloud.tencent.com/document/product/1552/125342">配置组语法说明</a>。</p>
+   * <p>待提交的版本配置内容。要求采用 JSON 格式，按照 UTF-8 方式进行编码。配置文件内容可参考下方示例和 <a href="https://cloud.tencent.com/document/product/1552/125342">配置组语法说明</a>。注意：当 InputType 为 Content（或不传）时本参数必填，且配置内容大小不能超过 10 MB；当 InputType 为 UploadId 时本参数不能传入。</p>
    */
-  Content: string
+  Content?: string
   /**
    * <p>版本描述，可输入最大长度为 50 个字符，可以通过本字段填写该版本的使用场景等。</p>
    */
@@ -10691,6 +10725,24 @@ export interface ModifyWebSecurityTemplateRequest {
 特别说明：当入参某个子模块结构时，请确保携带所有需要保留的规则内容，未传入规则内容视为删除。
    */
   SecurityPolicy?: SecurityPolicy
+}
+
+/**
+ * 推理服务的实例信息。
+ */
+export interface InferenceServiceInstance {
+  /**
+   * <p>实例 ID。</p>
+   */
+  InstanceId?: string
+  /**
+   * <p>实例状态。</p><p>枚举值：</p><ul><li>Pending： 等待中；</li><li>Running： 运行中；</li><li>Succeeded： 成功结束；</li><li>Failed： 失败结束；</li><li>Unknown： 未知状态。</li></ul>
+   */
+  Status?: string
+  /**
+   * <p>创建时间。</p>
+   */
+  CreateTime?: string
 }
 
 /**
@@ -14897,6 +14949,24 @@ export interface DestroyPlanResponse {
 }
 
 /**
+ * DescribeInferenceServiceInstances返回参数结构体
+ */
+export interface DescribeInferenceServiceInstancesResponse {
+  /**
+   * <p>符合当前查询条件的实例总数。</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>推理服务的实例列表。</p>
+   */
+  Instances?: Array<InferenceServiceInstance>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateSecurityAPIResource请求参数结构体
  */
 export interface CreateSecurityAPIResourceRequest {
@@ -16225,11 +16295,11 @@ export interface DescribeContentIdentifiersRequest {
  */
 export interface ExportZoneConfigRequest {
   /**
-   * 站点 ID。
+   * <p>站点 ID。</p>
    */
   ZoneId: string
   /**
-   * 导出配置项的类型列表，不填表示导出所有类型的配置，当前支持的取值有：<li>L7AccelerationConfig：表示导出七层加速配置，对应控制台「站点加速-全局加速配置」和「站点加速-规则引擎」。</li><li>WebSecurity：表示导出 Web 防护配置。</li><li> AccelerationDomain：表示导出加速域名配置，对应控制台「域名服务-域名管理」和「域名服务-共享 CNAME 管理」。</li><li> Origin：表示导出源站配置，对应控制台「源站配置-源站组」和「源站配置-负载均衡」。</li> 需注意：后续支持导出的类型会随着迭代增加，导出所有类型时需要注意导出文件大小，建议使用时指定需要导出的配置类型，以便控制请求响应包负载大小。
+   * <p>导出配置项的类型列表，不填表示导出所有类型的配置，当前支持的取值有：<li>L7AccelerationConfig：表示导出七层加速配置，对应控制台「站点加速-全局加速配置」和「站点加速-规则引擎」。</li><li>WebSecurity：表示导出 Web 防护配置。</li><li>AccelerationDomain：表示导出加速域名配置，对应控制台「域名服务-域名管理」和「域名服务-共享 CNAME 管理」。</li><li>Origin：表示导出源站配置，对应控制台「源站配置-源站组」和「源站配置-负载均衡」。</li> 需注意：后续支持导出的类型会随着迭代增加，导出所有类型时需要注意导出文件大小，建议使用时指定需要导出的配置类型，以便控制请求响应包负载大小。</p>
    */
   Types?: Array<string>
 }
@@ -17018,9 +17088,9 @@ export interface ImportZoneConfigRequest {
    */
   ZoneId: string
   /**
-   * <p>待导入的配置内容。要求采用 JSON 格式，按照 UTF-8 方式进行编码。配置内容可通过站点配置导出接口（ExportZoneConfig）获取。您可以单独导入「站点加速-全局加速配置」或「站点加速-规则引擎」，传入对应的字段即可，详情可以参考下方示例。<br>注意：ExportZoneConfig 导出的 AccelerationDomain（加速域名配置）、Origin（源站配置）暂不支持通过本接口导入，若 Content 中包含上述配置内容，将导致导入失败。</p>
+   * <p>待导入的配置内容，适用于快速导入的场景。要求采用 JSON 格式，按照 UTF-8 方式进行编码。配置内容可通过站点配置导出接口（ExportZoneConfig）获取。您可以单独导入「站点加速-全局加速配置」、「站点加速-规则引擎」或「站点加速-规则引擎-站点级自定义变量」，传入对应的字段即可，详情可以参考下方示例。注意：ExportZoneConfig 导出的 AccelerationDomain（加速域名配置）、Origin（源站配置）暂不支持通过本接口导入，若 Content 中包含上述配置内容，将导致导入失败。「站点加速-规则引擎-站点级自定义变量」对应字段 ZoneCustomVariables。Content 中未包含该字段时，将清空站点上已有的站点级自定义变量；该字段已传入，且 CustomVariables、CustomVariableOperations 均为空列表时，同样清空。版本管理发布或回滚到未包含该字段的版本时，也会清空站点级自定义变量，效果与回滚到当时未配置该项的版本一致。若 Content 已包含该字段，但上述两个子字段未同时给出，将导致导入失败。<br>注意：InputType 为 Content（或不传）时本参数必填，且不能超过 10 MB；为 UploadId 时不能传入</p>
    */
-  Content: string
+  Content?: string
 }
 
 /**
@@ -19217,7 +19287,7 @@ export interface InferenceHardwareConfigForModify {
  */
 export interface ExportZoneConfigResponse {
   /**
-   * 导出的配置的具体内容。以 JSON 格式返回，按照 UTF-8 方式进行编码。配置内容可参考下方示例。
+   * <p>导出的配置内容，仅当导出配置文件大小不超过 10 MB 时返回；超过 10 MB 时本参数为空，请通过出参 ContentDownloadUrl 返回的下载链接获取。以 JSON 格式返回，按照 UTF-8 方式进行编码，配置内容可参考下方示例。</p>
    */
   Content?: string
   /**

@@ -4459,13 +4459,13 @@ export interface SwitchAvatarEditingSceneRequest {
    */
   Prompt?: string
   /**
-   * <p>编辑所需要的源图片</p>
+   * <p>编辑场景时的素材</p>
    */
-  ImageUrls?: Array<string>
+  Images?: Array<string>
   /**
    * <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
    */
-  Enhance?: string
+  Enhance?: boolean
 }
 
 /**
@@ -15961,9 +15961,9 @@ export interface CreateAvatarEditingLiveRequest {
    */
   Model?: string
   /**
-   * <p>编辑所需要的源图片</p>
+   * <p>编辑场景的原素材</p>
    */
-  ImageUrls?: Array<string>
+  Images?: Array<string>
   /**
    * <p>想编辑的内容提示词</p>
    */
@@ -15971,7 +15971,7 @@ export interface CreateAvatarEditingLiveRequest {
   /**
    * <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
    */
-  Enhance?: string
+  Enhance?: boolean
 }
 
 /**

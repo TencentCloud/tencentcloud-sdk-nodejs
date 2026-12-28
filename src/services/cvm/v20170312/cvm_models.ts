@@ -394,9 +394,13 @@ export interface AssociateSecurityGroupsRequest {
  */
 export interface TerminateResourcePoolPacksRequest {
   /**
-   * 实例资源池ID列表，支持批量销毁。形如：rpp-6rk3550n。每次请求的实例的上限为100。
+   * <p>实例资源池ID列表，支持批量销毁。形如：rpp-6rk3550n。每次请求的实例的上限为100。</p><p>入参限制：入参DedicatedResourcePackIds和PhysicalMachineIds至少指定其中一个</p>
    */
-  DedicatedResourcePackIds: Array<string>
+  DedicatedResourcePackIds?: Array<string>
+  /**
+   * <p>专有预扣资源实例所在的物理机ID列表，每次请求的实例的上限为50。</p><p>参数格式：pm-6prezzv7</p><p>入参限制：入参DedicatedResourcePackIds和PhysicalMachineIds至少指定其中一个</p>
+   */
+  PhysicalMachineIds?: Array<string>
 }
 
 /**
@@ -677,7 +681,7 @@ export interface DeleteLaunchTemplateRequest {
  */
 export interface PurchaseResourcePoolPacksResponse {
   /**
-   * 创建的实例资源池ID列表。形如：rpp-39kj2fsb。
+   * <p>创建的实例资源池ID列表。形如：rpp-39kj2fsb。</p>
    */
   DedicatedResourcePackIdSet?: Array<string>
   /**
@@ -984,73 +988,73 @@ export interface DescribeImageFromFamilyRequest {
  */
 export interface ResourcePoolPack {
   /**
-   * 实例资源池ID。形如：rpp-rn99mzt2。
+   * <p>实例资源池ID。形如：rpp-rn99mzt2。</p>
    */
   DedicatedResourcePackId?: string
   /**
-   * 实例资源池的名称。
+   * <p>实例资源池的名称。</p>
    */
   DedicatedResourcePackName?: string
   /**
-   * 实例资源池预扣包所在可用区。形如：ap-guangzhou-6。
-返回项：<a href="https://cloud.tencent.com/document/product/213/6091">可用区列表</a>
+   * <p>实例资源池预扣包所在可用区。形如：ap-guangzhou-6。<br>返回项：<a href="https://cloud.tencent.com/document/product/213/6091">可用区列表</a></p>
    */
   Zone?: string
   /**
-   * 实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。
+   * <p>实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。</p>
    */
   InstanceType?: string
   /**
-   * 实例资源池预扣包的实例类型。形如：SA9。
+   * <p>实例资源池预扣包的实例类型。形如：SA9。</p>
    */
   InstanceFamily?: string
   /**
-   * 实例资源池类型。
-返回项：EXCLUSIVE (独享) | SHARED (共享)。
+   * <p>实例资源池类型。<br>返回项：EXCLUSIVE (独享) | SHARED (共享)。</p>
    */
   ResourcePoolPackType?: string
   /**
-   * 实例资源池状态。
-返回项：CREATING (创建中) | ACTIVE (运行中) | FAILED (创建失败) | RETIRED (已过期)。
+   * <p>实例资源池状态。<br>返回项：CREATING (创建中) | ACTIVE (运行中) | FAILED (创建失败) | RETIRED (已过期)。</p>
    */
   Status?: string
   /**
-   * 实例资源池总容量。
+   * <p>实例资源池总容量。</p>
    */
   TotalCapacity?: ResourceCount
   /**
-   * 实例资源池剩余容量。
+   * <p>实例资源池剩余容量。</p>
    */
   AvailableCapacity?: ResourceCount
   /**
-   * 底层物理机IP（已加密）。
+   * <p>底层物理机IP（已加密）。</p>
    */
   HostIp?: string
   /**
-   * 机架ID（已加密）。
+   * <p>机架ID（已加密）。</p>
    */
   RackId?: string
   /**
-   * 交换机ID（已加密）。
+   * <p>交换机ID（已加密）。</p>
    */
   SwitchId?: string
   /**
-   * 自动放置开关状态。开启则在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。关闭则在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。
+   * <p>自动放置开关状态。开启则在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。关闭则在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。</p>
    */
   AutoPlacement?: boolean
   /**
-   * 自动续费标识。
-返回项：NOTIFY_AND_AUTO_RENEW (通知且自动续费) | NOTIFY_AND_MANUAL_RENEW (通知不自动续费) | DISABLE_NOTIFY_AND_MANUAL_RENEW (不通知不自动续费)。
+   * <p>自动续费标识。<br>返回项：NOTIFY_AND_AUTO_RENEW (通知且自动续费) | NOTIFY_AND_MANUAL_RENEW (通知不自动续费) | DISABLE_NOTIFY_AND_MANUAL_RENEW (不通知不自动续费)。</p>
    */
   RenewFlag?: string
   /**
-   * 实例资源池预扣包创建时间。按照`ISO8601`标准表示，并且使用`UTC`时间。格式为：`YYYY-MM-DDThh:mm:ssZ`。
+   * <p>实例资源池预扣包创建时间。按照<code>ISO8601</code>标准表示，并且使用<code>UTC</code>时间。格式为：<code>YYYY-MM-DDThh:mm:ssZ</code>。</p>
    */
   StartTime?: string
   /**
-   * 实例资源池到期时间。按照`ISO8601`标准表示，并且使用`UTC`时间。格式为：`YYYY-MM-DDThh:mm:ssZ`。
+   * <p>实例资源池到期时间。按照<code>ISO8601</code>标准表示，并且使用<code>UTC</code>时间。格式为：<code>YYYY-MM-DDThh:mm:ssZ</code>。</p>
    */
   EndTime?: string
+  /**
+   * <p>专有预扣资源实例的物理机ID。</p><p>参数格式：pm-6prezzv7。</p>
+   */
+  PhysicalMachineId?: string
 }
 
 /**
@@ -1285,49 +1289,39 @@ export interface LaunchTemplateVersionInfo {
  */
 export interface PurchaseResourcePoolPacksRequest {
   /**
-   * 实例资源池预扣包所在可用区。形如：ap-guangzhou-6。可通过[DescribeZones](https://cloud.tencent.com/document/product/213/15707)接口获取可用区列表。
+   * <p>实例资源池预扣包所在可用区。形如：ap-guangzhou-6。可通过<a href="https://cloud.tencent.com/document/product/213/15707">DescribeZones</a>接口获取可用区列表。</p>
    */
   Zone: string
   /**
-   * 实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。
+   * <p>实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。</p>
    */
   InstanceType: string
   /**
-   * 实例资源池预扣包的数量。1个数量代表1个半整机/整机资源池。取值范围：1-100。
+   * <p>实例资源池预扣包的数量。1个数量代表1个半整机/整机资源池。取值范围：1-100。</p>
    */
   InstanceCount: number
   /**
-   * 实例资源池预扣包的时长，单位：月。取值范围：1-60。
+   * <p>实例资源池预扣包的时长，单位：月。取值范围：1-60。</p>
    */
   Period: number
   /**
-   * 实例资源池类型。取值范围：
-<li>EXCLUSIVE：独享（默认值）</li>
-<li>SHARED：共享</li>
-注意：第一期仅支持EXCLUSIVE类型。
+   * <p>实例资源池类型。取值范围：</p><li>EXCLUSIVE：独享（默认值）</li><li>SHARED：共享</li>注意：第一期仅支持EXCLUSIVE类型。
    */
   ResourcePoolPackType?: string
   /**
-   * 自动放置开关，默认开启（true）。
-<li>开启：在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。</li>
-<li>关闭：在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。</li>
+   * <p>自动放置开关，默认开启（true）。</p><li>开启：在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。</li><li>关闭：在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。</li>
    */
   AutoPlacement?: boolean
   /**
-   * 实例资源池的名称。长度限制：1-60个字符，支持中文、英文、数字、连接线"-"、下划线"_"。
+   * <p>实例资源池的名称。长度限制：1-60个字符，支持中文、英文、数字、连接线&quot;-&quot;、下划线&quot;_&quot;。</p>
    */
   DedicatedResourcePoolPackName?: string
   /**
-   * 自动续费标识。取值范围：
-<li>NOTIFY_AND_AUTO_RENEW：通知过期且自动续费</li>
-<li>NOTIFY_AND_MANUAL_RENEW：通知过期不自动续费（默认值）</li>
-<li>DISABLE_NOTIFY_AND_MANUAL_RENEW：不通知过期不自动续费</li>
+   * <p>自动续费标识。取值范围：</p><li>NOTIFY_AND_AUTO_RENEW：通知过期且自动续费</li><li>NOTIFY_AND_MANUAL_RENEW：通知过期不自动续费（默认值）</li><li>DISABLE_NOTIFY_AND_MANUAL_RENEW：不通知过期不自动续费</li>
    */
   RenewFlag?: string
   /**
-   * 试运行，用于校验请求参数是否正确。默认为false。
-<li>true：发送检查请求，不会创建实例资源池。检查项包括是否填写了必需参数，请求格式，业务限制等。如果检查不通过，则返回对应错误码；如果检查通过，则返回RequestId。</li>
-<li>false（默认值）：发送正常请求，通过检查后直接创建实例资源池。</li>
+   * <p>试运行，用于校验请求参数是否正确。默认为false。</p><li>true：发送检查请求，不会创建实例资源池。检查项包括是否填写了必需参数，请求格式，业务限制等。如果检查不通过，则返回对应错误码；如果检查通过，则返回RequestId。</li><li>false（默认值）：发送正常请求，通过检查后直接创建实例资源池。</li>
    */
   DryRun?: boolean
 }

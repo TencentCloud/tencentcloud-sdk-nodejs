@@ -872,7 +872,7 @@ export interface InstallSoftwareRequest {
   /**
    * <p>组件版本号，例如presto-0.161，可根据InstallSoftWareInfo查看当前集群可安装的组件</p>
    */
-  SoftInfo: Array<string>
+  SoftInfo?: Array<string>
   /**
    * <p>如果需要购买CDB，如果是包年包月集群，是否为这个cdb自动续费，默认AUTO_RENEW,如不自动续费新增的CDB，则填入NOT_AUTO_RENEW</p>
    */
@@ -925,6 +925,22 @@ export interface InstallSoftwareRequest {
    * <p>自定义metadb信息</p>
    */
   MetaDBGroupInfo?: Array<CustomMetaDBInfo>
+  /**
+   * <p>应开启日志采集的组件全集</p>
+   */
+  LogCollectionServices?: Array<string>
+  /**
+   * <p>应开启指标采集的组件全集</p>
+   */
+  MetricsCollectionServices?: Array<string>
+  /**
+   * <p>prometheus实例ID</p>
+   */
+  PrometheusInstanceId?: string
+  /**
+   * <p>日志存储store ID</p>
+   */
+  LogStoreID?: string
 }
 
 /**
@@ -3125,6 +3141,20 @@ JobFlowFinish，流程任务已完成。
 }
 
 /**
+ * 已有PVC存储卷
+ */
+export interface ExistingPVCVolume {
+  /**
+   * <p>k8s存储名</p>
+   */
+  VolumeName: string
+  /**
+   * <p>pvc名</p>
+   */
+  PVCName: string
+}
+
+/**
  * Tolerations
  */
 export interface Toleration {
@@ -3878,6 +3908,10 @@ export interface PersistentVolume {
    * <p>cos 存储卷</p>
    */
   COSVolumes?: Array<COSVolume>
+  /**
+   * <p>已存在的存储卷</p>
+   */
+  ExistingPVCVolumes?: Array<ExistingPVCVolume>
   /**
    * <p>存储卷名称（yaml 提交的没有存储卷的类型）</p>
    */
@@ -8399,6 +8433,14 @@ export interface DynamicInstanceGroup {
    * <p>Ray启动前指令</p>
    */
   RayStartParams?: string
+  /**
+   * <p>gpu算力</p>
+   */
+  PodGpuCore?: number
+  /**
+   * <p>显存</p>
+   */
+  PodGpuMemory?: number
 }
 
 /**
@@ -9019,6 +9061,7 @@ export interface ImageInfoV2 {
   Tag?: string
   /**
    * <p>用户名</p>
+   * @deprecated
    */
   Username?: string
   /**
@@ -9652,6 +9695,10 @@ export interface DynamicInstanceForm {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   COSVolumes?: Array<COSVolume>
+  /**
+   * <p>已存在的存储卷</p>
+   */
+  ExistingPVCVolumes?: Array<ExistingPVCVolume>
   /**
    * <p>挂载卷列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
@@ -12479,6 +12526,10 @@ export interface ModifyDynamicInstanceForm {
    */
   COSVolumes?: Array<COSVolume>
   /**
+   * <p>已存在的存储卷</p>
+   */
+  ExistingPVCVolumes?: Array<ExistingPVCVolume>
+  /**
    * <p>挂载卷列表</p>
    */
   VolumeMounts?: Array<VolumeMount>
@@ -12928,6 +12979,18 @@ export interface DynamicInstanceGroupSpec {
    * <p>RayStart启动参数</p>
    */
   RayStartParams?: string
+  /**
+   * <p>gpu算力</p>
+   */
+  GpuCore?: number
+  /**
+   * <p>显存</p>
+   */
+  GpuMemory?: number
+  /**
+   * <p>类型</p>
+   */
+  GpuShareScheme?: string
 }
 
 /**

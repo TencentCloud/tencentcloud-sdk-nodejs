@@ -411,6 +411,14 @@ export interface CreateInstancesRequest {
    * <p>实例存储类型，可选值：PHYSICAL_LOCAL_SSD：物理机本地ssd硬盘 CLOUD_PREMIUM：高性能云硬盘 CLOUD_SSD：ssd云硬盘 CLOUD_HSSD：增强型ssd云硬盘</p>
    */
   StorageType?: string
+  /**
+   * <p>自定义参数模板 ID（长度 0~64）</p>
+   */
+  TemplateId?: string
+  /**
+   * <p>此次请求是否只执行预检</p>
+   */
+  DryRun?: boolean
 }
 
 /**

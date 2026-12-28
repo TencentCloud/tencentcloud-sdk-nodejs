@@ -2239,6 +2239,10 @@ export interface AigcAudioReferenceAudioInfo {
    * <p>音频文件 URL，需要外网可访问。当 Type 取值为 Url 时，本参数有效。</p>
    */
   Url?: string
+  /**
+   * <p>参考类型。</p><p>枚举值：</p><ul><li>reference： 参考音乐控制音乐生成。</li><li>vocal： 参考音色控制音乐生成。</li><li>melody： 参考旋律控制音乐生成。</li></ul>
+   */
+  ReferenceType?: string
 }
 
 /**
@@ -6366,6 +6370,10 @@ export interface AigcAudioTaskInput {
    * <p>参考音频信息</p>
    */
   AudioInfos?: Array<AigcAudioReferenceAudioInfo>
+  /**
+   * <p>参考图片信息。</p>
+   */
+  ImageInfos?: Array<AigcAudioReferenceImageInfo>
   /**
    * <p>参考视频信息</p>
    */
@@ -11065,6 +11073,10 @@ export interface CreateAigcAudioTaskRequest {
    */
   VideoInfos?: Array<AigcAudioReferenceVideoInfo>
   /**
+   * <p>参考图片信息</p>
+   */
+  ImageInfos?: Array<AigcAudioReferenceImageInfo>
+  /**
    * <p>传入参考音频信息。</p><p>比如传入音频生成音乐时需要传入。</p>
    */
   AudioInfos?: Array<AigcAudioReferenceAudioInfo>
@@ -11238,41 +11250,36 @@ export interface RebuildMediaTaskInput {
 }
 
 /**
- * TextToSpeechSync请求参数结构体
+ * 图片处理模板， 最多支持三次操作。例如：裁剪-缩略-裁剪。
  */
-export interface TextToSpeechSyncRequest {
+export interface ImageProcessingTemplate {
   /**
-   * <p>合成文本，语音合成时必填，文本长度不超过2000字节</p>
+   * 图片处理模板唯一标识。
    */
-  Text: string
+  Definition?: number
   /**
-   * <p>音色Id，指定音色合成时填写，支持系统音色和设计、克隆音色。</p>
+   * 模板类型，取值范围：
+<li>Preset：系统预置模板；</li>
+<li>Custom：用户自定义模板。</li>
    */
-  VoiceId: string
+  Type?: string
   /**
-   * <p>模型系列，区分大小写，默认 MiniMax。</p><p>枚举值：</p><ul><li>MiniMax</li><li>ElevenLabs</li></ul>
+   * 图片处理模板名称。
    */
-  ModelName?: string
+  Name?: string
   /**
-   * <p>模型版本，不填时使用该模型系列的默认版本。</p><p>各模型支持版本：</p><ul><li><p>MiniMax：minimax-speech-2.8-hd（默认）、minimax-speech-2.8-turbo、minimax-speech-2.6-hd、minimax-speech-2.6-turbo、minimax-speech-02-hd、minimax-speech-02-turbo</p></li><li><p>ElevenLabs：custom-model-ll-v3（默认）、custom-model-ll-mlv2、custom-model-ll-fv2.5、custom-model-ll-fv2、custom-model-ll-v4、custom-model-ll-v4tb</p></li></ul>
+   * 模板描述信息。
    */
-  ModelVersion?: string
+  Comment?: string
   /**
-   * <p>点播应用 ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</p>
+   * 图片处理操作数组，操作将以数组顺序执行。
+<li>长度限制：3。</li>
    */
-  SubAppId?: string
+  Operations?: Array<ImageOperation>
   /**
-   * <p>语言增强，如 "zh" "en" "auto"，默认 "auto"</p>
+   * 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
    */
-  LanguageBoost?: string
-  /**
-   * <p>输出相关参数</p><p>可以指定输出形式等。默认输出音频URL。</p>
-   */
-  Output?: TextToSpeechSyncOutputOption
-  /**
-   * <p><strong>ExtParam</strong> 是 JSON 字符串字段，用于指定各模型的高级合成参数。字段名中的 . 表示嵌套对象，如 req_params.audio_params.speech_rate，需按层级组成本地 JSON 对象后整体转义传入。未列出的字段不生效。</p><hr><h3 id="MiniMax">MiniMax</h3><ul><li>model（string）：合成模型，可选 minimax-speech-2.8-hd、minimax-speech-2.8-turbo、minimax-speech-2.6-hd、minimax-speech-2.6-turbo、minimax-speech-02-hd、minimax-speech-02-turbo，默认 minimax-speech-2.8-hd</li><li>voice_setting.speed（float）：语速，取值范围 [0.5, 2.0]，默认 1.0</li><li>voice_setting.vol（float）：音量，取值范围 (0, 10]，默认 1.0</li><li>voice_setting.pitch（integer）：音调，取值范围 [-12, 12]，默认 0</li><li>voice_setting.emotion（string）：情绪，可选 happy、sad、angry、fearful、disgusted、surprised、calm、fluent、whisper</li><li>audio_setting.format（string）：音频格式，可选 mp3、wav，默认 wav</li><li>audio_setting.sample_rate（integer）：采样率，可选 8000、16000、22050、24000、32000、44100，默认 16000</li><li>audio_setting.duration（float）：目标时长，单位秒</li><li>audio_setting.cut_silence（boolean）：是否裁剪静音段</li></ul><hr><h3 id="ElevenLabs">ElevenLabs</h3><ul><li>language_code（string）：语言代码（ISO 639-1），用于强制语种与文本归一化</li><li>previous_text（string）：上一段文本（衔接上下文）</li><li>next_text（string）：下一段文本</li><li>seed（integer）：确定性采样种子，范围 [0, 4294967295]</li><li>apply_text_normalization（string）：文本规范化，可选 auto、on、off</li><li>apply_language_text_normalization（boolean）：是否启用语种相关的文本规范化</li><li>voice_settings.stability（float）：稳定性，默认 0.5</li><li>voice_settings.similarity_boost（float）：音色相似度，默认 0.75</li><li>voice_settings.style（float）：风格夸张度，默认 0</li><li>voice_settings.use_speaker_boost（boolean）：是否增强音色相似度，默认 true</li><li>voice_settings.speed（float）：语速，取值范围 [0.5, 2.0]，默认 1.0</li><li>audio_setting.format（string）：音频格式，可选 mp3、opus、alaw、pcm</li><li>audio_setting.sample_rate（integer）：采样率，需与 format 匹配</li><li>audio_setting.bitrate（integer）：比特率，需与 format、sample_rate 匹配</li></ul><hr>
-   */
-  ExtParam?: string
+  CreateTime?: string
 }
 
 /**
@@ -18271,36 +18278,21 @@ export interface AiRecognitionTaskOcrFullTextSegmentTextItem {
 }
 
 /**
- * 图片处理模板， 最多支持三次操作。例如：裁剪-缩略-裁剪。
+ * 用于AIGC音频生成的参考图片素材。
  */
-export interface ImageProcessingTemplate {
+export interface AigcAudioReferenceImageInfo {
   /**
-   * 图片处理模板唯一标识。
-   */
-  Definition?: number
-  /**
-   * 模板类型，取值范围：
-<li>Preset：系统预置模板；</li>
-<li>Custom：用户自定义模板。</li>
+   * <p>输入的视频文件类型。取值有： <li>File：点播媒体文件；</li> <li>Url：可访问的 Url；</li></p>
    */
   Type?: string
   /**
-   * 图片处理模板名称。
+   * <p>视频文件的媒体文件 ID，即该文件在云点播上的全局唯一标识符，在上传成功后由云点播后台分配。可以在 <a href="/document/product/266/7830">视频上传完成事件通知</a> 或 <a href="https://console.cloud.tencent.com/vod/media">云点播控制台</a> 获取该字段。当 Type 取值为 File 时，本参数有效。</p>
    */
-  Name?: string
+  FileId?: string
   /**
-   * 模板描述信息。
+   * <p>参考图片URL，需要外网可访问。当 Type 取值为 Url 时，本参数有效。</p>
    */
-  Comment?: string
-  /**
-   * 图片处理操作数组，操作将以数组顺序执行。
-<li>长度限制：3。</li>
-   */
-  Operations?: Array<ImageOperation>
-  /**
-   * 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
-   */
-  CreateTime?: string
+  Url?: string
 }
 
 /**
@@ -25122,6 +25114,44 @@ export interface ReviewAudioVideoTask {
 }
 
 /**
+ * TextToSpeechSync请求参数结构体
+ */
+export interface TextToSpeechSyncRequest {
+  /**
+   * <p>合成文本，语音合成时必填，文本长度不超过2000字节</p>
+   */
+  Text: string
+  /**
+   * <p>音色Id，指定音色合成时填写，支持系统音色和设计、克隆音色。</p>
+   */
+  VoiceId: string
+  /**
+   * <p>模型系列，区分大小写，默认 MiniMax。</p><p>枚举值：</p><ul><li>MiniMax</li><li>ElevenLabs</li></ul>
+   */
+  ModelName?: string
+  /**
+   * <p>模型版本，不填时使用该模型系列的默认版本。</p><p>各模型支持版本：</p><ul><li><p>MiniMax：minimax-speech-2.8-hd（默认）、minimax-speech-2.8-turbo、minimax-speech-2.6-hd、minimax-speech-2.6-turbo、minimax-speech-02-hd、minimax-speech-02-turbo</p></li><li><p>ElevenLabs：custom-model-ll-v3（默认）、custom-model-ll-mlv2、custom-model-ll-fv2.5、custom-model-ll-fv2、custom-model-ll-v4、custom-model-ll-v4tb</p></li></ul>
+   */
+  ModelVersion?: string
+  /**
+   * <p>点播应用 ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</p>
+   */
+  SubAppId?: string
+  /**
+   * <p>语言增强，如 "zh" "en" "auto"，默认 "auto"</p>
+   */
+  LanguageBoost?: string
+  /**
+   * <p>输出相关参数</p><p>可以指定输出形式等。默认输出音频URL。</p>
+   */
+  Output?: TextToSpeechSyncOutputOption
+  /**
+   * <p><strong>ExtParam</strong> 是 JSON 字符串字段，用于指定各模型的高级合成参数。字段名中的 . 表示嵌套对象，如 req_params.audio_params.speech_rate，需按层级组成本地 JSON 对象后整体转义传入。未列出的字段不生效。</p><hr><h3 id="MiniMax">MiniMax</h3><ul><li>model（string）：合成模型，可选 minimax-speech-2.8-hd、minimax-speech-2.8-turbo、minimax-speech-2.6-hd、minimax-speech-2.6-turbo、minimax-speech-02-hd、minimax-speech-02-turbo，默认 minimax-speech-2.8-hd</li><li>voice_setting.speed（float）：语速，取值范围 [0.5, 2.0]，默认 1.0</li><li>voice_setting.vol（float）：音量，取值范围 (0, 10]，默认 1.0</li><li>voice_setting.pitch（integer）：音调，取值范围 [-12, 12]，默认 0</li><li>voice_setting.emotion（string）：情绪，可选 happy、sad、angry、fearful、disgusted、surprised、calm、fluent、whisper</li><li>audio_setting.format（string）：音频格式，可选 mp3、wav，默认 wav</li><li>audio_setting.sample_rate（integer）：采样率，可选 8000、16000、22050、24000、32000、44100，默认 16000</li><li>audio_setting.duration（float）：目标时长，单位秒</li><li>audio_setting.cut_silence（boolean）：是否裁剪静音段</li></ul><hr><h3 id="ElevenLabs">ElevenLabs</h3><ul><li>language_code（string）：语言代码（ISO 639-1），用于强制语种与文本归一化</li><li>previous_text（string）：上一段文本（衔接上下文）</li><li>next_text（string）：下一段文本</li><li>seed（integer）：确定性采样种子，范围 [0, 4294967295]</li><li>apply_text_normalization（string）：文本规范化，可选 auto、on、off</li><li>apply_language_text_normalization（boolean）：是否启用语种相关的文本规范化</li><li>voice_settings.stability（float）：稳定性，默认 0.5</li><li>voice_settings.similarity_boost（float）：音色相似度，默认 0.75</li><li>voice_settings.style（float）：风格夸张度，默认 0</li><li>voice_settings.use_speaker_boost（boolean）：是否增强音色相似度，默认 true</li><li>voice_settings.speed（float）：语速，取值范围 [0.5, 2.0]，默认 1.0</li><li>audio_setting.format（string）：音频格式，可选 mp3、opus、alaw、pcm</li><li>audio_setting.sample_rate（integer）：采样率，需与 format 匹配</li><li>audio_setting.bitrate（integer）：比特率，需与 format、sample_rate 匹配</li></ul><hr>
+   */
+  ExtParam?: string
+}
+
+/**
  * DescribeSnapshotByTimeOffsetTemplates返回参数结构体
  */
 export interface DescribeSnapshotByTimeOffsetTemplatesResponse {
@@ -27713,7 +27743,7 @@ export interface ExtractCopyRightWatermarkTaskOutput {
 }
 
 /**
- * 用于AIGC视频生成的参考视频素材。
+ * 用于AIGC音频生成的参考视频素材。
  */
 export interface AigcAudioReferenceVideoInfo {
   /**

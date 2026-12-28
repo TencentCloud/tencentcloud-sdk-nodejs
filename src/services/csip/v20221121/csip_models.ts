@@ -94,6 +94,16 @@ export interface DescribeUserCSPMInfoListRequest {
 }
 
 /**
+ * DeleteDspmIdentifyCategory返回参数结构体
+ */
+export interface DeleteDspmIdentifyCategoryResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeLoginWhiteHostList请求参数结构体
  */
 export interface DescribeLoginWhiteHostListRequest {
@@ -117,6 +127,36 @@ export interface DescribeLoginWhiteHostListRequest {
    * <p>过滤条件 IpOrAlias - String - 是否必填：否 - 主机ip或别名筛选</p>
    */
   Filters?: Array<AssetFilters>
+}
+
+/**
+ * 内存马扫描放行规则内容：5 个匹配字段的正则（空表示不限制该字段），字段间按 LogicalSymbol 组合；至少填写一个
+ */
+export interface RuleContentMemShellScan {
+  /**
+   * <p>内存马扫描规则匹配字段逻辑符</p><p>枚举值：</p><ul><li>0： 表示and，已填写的正则全部命中</li><li>1： 表示or，已填写的正则任一命中</li></ul>
+   */
+  LogicalSymbol: number
+  /**
+   * <p>类名匹配正则</p>
+   */
+  ClassNameRegexp?: string
+  /**
+   * <p>父类名匹配正则</p>
+   */
+  SuperClassNameRegexp?: string
+  /**
+   * <p>继承的接口匹配正则</p>
+   */
+  InterfacesRegexp?: string
+  /**
+   * <p>注释匹配正则</p>
+   */
+  AnnotationsRegexp?: string
+  /**
+   * <p>所属类加载器</p>
+   */
+  LoaderClassNameRegexp?: string
 }
 
 /**
@@ -476,6 +516,20 @@ export interface DescribeUserSecurityLakeInfoListRequest {
 }
 
 /**
+ * CreatePublicAssetsExportJob返回参数结构体
+ */
+export interface CreatePublicAssetsExportJobResponse {
+  /**
+   * 导出任务ID
+   */
+  JobId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeCosBucketBillingInfo返回参数结构体
  */
 export interface DescribeCosBucketBillingInfoResponse {
@@ -491,6 +545,60 @@ export interface DescribeCosBucketBillingInfoResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 本地镜像扫描子任务信息
+ */
+export interface LocalImageScanSubTaskInfo {
+  /**
+   * <p>任务子id</p>
+   */
+  SubTaskId?: number
+  /**
+   * <p>镜像id</p>
+   */
+  ImageId?: string
+  /**
+   * <p>镜像名</p>
+   */
+  ImageName?: string
+  /**
+   * <p>任务状态</p><p>枚举值：</p><ul><li>FINISHED： 扫描完成</li><li>SCANNING： 扫描中</li><li>CANCELLED： 已取消</li><li>SCAN_EXCEPTION： 扫描异常</li></ul>
+   */
+  ScanStatus?: string
+  /**
+   * <p>失败原因</p>
+   */
+  FailedReason?: string
+  /**
+   * <p>解决方案</p>
+   */
+  Solution?: string
+  /**
+   * <p>定时任务所属账号名</p>
+   */
+  OwnerAccountName?: string
+  /**
+   * <p>定时任务所属账号uin</p>
+   */
+  OwnerUin?: string
+  /**
+   * <p>定时任务所属账号appid</p>
+   */
+  OwnerAppId?: number
+  /**
+   * <p>是否最新镜像</p>
+   */
+  IsLatestImage?: boolean
+  /**
+   * <p>镜像地址</p>
+   */
+  ImageRepoAddress?: string
+  /**
+   * <p>镜像tag</p>
+   */
+  ImageTag?: string
 }
 
 /**
@@ -728,6 +836,16 @@ export interface LogHighLightItem {
 }
 
 /**
+ * DescribeUserImageScanInfoList请求参数结构体
+ */
+export interface DescribeUserImageScanInfoListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+}
+
+/**
  * DeleteImageSensitiveWhitelist请求参数结构体
  */
 export interface DeleteImageSensitiveWhitelistRequest {
@@ -846,6 +964,28 @@ export interface CreateDspmAssetsExportJobResponse {
 }
 
 /**
+ * CreateLocalImageSensitiveFileListExportJob请求参数结构体
+ */
+export interface CreateLocalImageSensitiveFileListExportJobRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+  /**
+   * <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+   */
+  Save?: number
+  /**
+   * <p>导出文件名</p>
+   */
+  ExportName?: string
+}
+
+/**
  * DescribeRiskCenterCFGViewCFGRiskList请求参数结构体
  */
 export interface DescribeRiskCenterCFGViewCFGRiskListRequest {
@@ -925,6 +1065,52 @@ export interface DescribeMachineClearHistoryResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 本地镜像敏感文件信息
+ */
+export interface LocalImageSensitiveFile {
+  /**
+   * <p>镜像Id</p>
+   */
+  Id?: number
+  /**
+   * <p>类别</p>
+   */
+  Category?: Array<string>
+  /**
+   * <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+   */
+  Level?: string
+  /**
+   * <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  FirstFoundTime?: string
+  /**
+   * <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  LatestFoundTime?: string
+  /**
+   * <p>文件路径</p>
+   */
+  FilePath?: string
+  /**
+   * <p>文件名</p>
+   */
+  FileName?: string
+  /**
+   * <p>影响本地镜像数</p>
+   */
+  AffectedLocalImageCount?: number
+  /**
+   * <p>风险文件md5</p>
+   */
+  FileMd5?: string
+  /**
+   * <p>风险文件聚合id</p>
+   */
+  SecretFileAggId?: string
 }
 
 /**
@@ -1020,6 +1206,116 @@ export interface DescribeTCRInstanceListResponse {
 }
 
 /**
+ * 本地镜像资产详情
+ */
+export interface LocalImageAssetDetail {
+  /**
+   * <p>镜像摘要</p>
+   */
+  ImageDigest?: string
+  /**
+   * <p>仓库地址</p>
+   */
+  ImageRepoAddress?: string
+  /**
+   * <p>镜像名</p>
+   */
+  ImageName?: string
+  /**
+   * <p>镜像tag</p>
+   */
+  ImageTag?: string
+  /**
+   * <p>最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  LatestScanTime?: string
+  /**
+   * <p>扫描状态</p><p>枚举值：</p><ul><li>0： 初始状态</li><li>1： 已下发</li><li>2： 扫描中</li><li>3： 扫描完成</li><li>4： 扫描超时</li><li>5： 扫描失败</li></ul>
+   */
+  ScanStatus?: number
+  /**
+   * <p>漏洞数</p>
+   */
+  VulCnt?: number
+  /**
+   * <p>木马数</p>
+   */
+  VirusCnt?: number
+  /**
+   * <p>镜像大小</p>
+   */
+  ImageSize?: number
+  /**
+   * <p>镜像id</p>
+   */
+  ImageId?: string
+  /**
+   * <p>镜像创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  ImageCreateTime?: string
+  /**
+   * <p>id</p>
+   */
+  Id?: string
+  /**
+   * <p>镜像所属账号名</p>
+   */
+  OwnerAccountName?: string
+  /**
+   * <p>镜像所属账号uin</p>
+   */
+  OwnerUin?: string
+  /**
+   * <p>镜像所属账号appid</p>
+   */
+  OwnerAppId?: number
+  /**
+   * <p>低风险漏洞数</p>
+   */
+  LowLevelVulCnt?: number
+  /**
+   * <p>中风险漏洞数</p>
+   */
+  MediumLevelVulCnt?: number
+  /**
+   * <p>高风险漏洞数</p>
+   */
+  HighLevelVulCnt?: number
+  /**
+   * <p>严重风险漏洞数</p>
+   */
+  CriticalLevelVulCnt?: number
+  /**
+   * <p>低危木马数</p>
+   */
+  LowLevelVirusCnt?: number
+  /**
+   * <p>中危木马数</p>
+   */
+  MediumLevelVirusCnt?: number
+  /**
+   * <p>高危木马数</p>
+   */
+  HighLevelVirusCnt?: number
+  /**
+   * <p>严重木马数</p>
+   */
+  CriticalLevelVirusCnt?: number
+  /**
+   * <p>应急漏洞数</p>
+   */
+  EmergencyVulCnt?: number
+  /**
+   * <p>敏感文件数</p>
+   */
+  SecretFileCnt?: number
+  /**
+   * <p>构建风险数</p>
+   */
+  BuildRiskCnt?: number
+}
+
+/**
  * StopEDRScanTask请求参数结构体
  */
 export interface StopEDRScanTaskRequest {
@@ -1088,6 +1384,24 @@ export interface ExportEDRRulesResponse {
    * <p>任务ID,需要到接口 <a href="https://cloud.tencent.com/document/product/296/52508" target="_blank">异步导出任务</a>获取DownloadUrl下载地址</p>
    */
   TaskId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DescribeImageSensitiveFileList返回参数结构体
+ */
+export interface DescribeImageSensitiveFileListResponse {
+  /**
+   * <p>总数</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>敏感文件列表</p>
+   */
+  SensitiveFileList?: Array<ImageSensitiveFile>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -1390,6 +1704,20 @@ export interface DeleteWebhookPoliciesRequest {
 }
 
 /**
+ * AddLoginWhiteLists返回参数结构体
+ */
+export interface AddLoginWhiteListsResponse {
+  /**
+   * <p>重复添加的提示列表</p>
+   */
+  DuplicateHosts?: Array<DuplicateHosts>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeNotifySettingAk请求参数结构体
  */
 export type DescribeNotifySettingAkRequest = null
@@ -1669,6 +1997,20 @@ export interface DescribeLogAnalysisStoreRegionRequest {
 }
 
 /**
+ * CreateLocalImageComponentListExportJob返回参数结构体
+ */
+export interface CreateLocalImageComponentListExportJobResponse {
+  /**
+   * <p>导出任务ID</p>
+   */
+  JobID?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeVulViewVulRiskList请求参数结构体
  */
 export interface DescribeVulViewVulRiskListRequest {
@@ -1846,6 +2188,20 @@ export interface CreateVulFixRetryTaskRequest {
    * 集团账号的成员id
    */
   MemberId?: Array<string>
+}
+
+/**
+ * CreateLocalImageAssociatedContainerListExportJob返回参数结构体
+ */
+export interface CreateLocalImageAssociatedContainerListExportJobResponse {
+  /**
+   * <p>导出任务ID</p>
+   */
+  JobID?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -2343,6 +2699,26 @@ export interface DescribeAssetRiskDetailRequest {
 }
 
 /**
+ * CreateImageSensitiveFileWhitelist返回参数结构体
+ */
+export interface CreateImageSensitiveFileWhitelistResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * InstallKeySandboxSkill返回参数结构体
+ */
+export interface InstallKeySandboxSkillResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateImageRegistryListExportJob请求参数结构体
  */
 export interface CreateImageRegistryListExportJobRequest {
@@ -2362,6 +2738,30 @@ export interface CreateImageRegistryListExportJobRequest {
    * <p>导出文件名</p>
    */
   ExportName?: string
+}
+
+/**
+ * BatchModifyLocalImageTimedScanTaskConfig返回参数结构体
+ */
+export interface BatchModifyLocalImageTimedScanTaskConfigResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DescribeLocalImageAssetDetail返回参数结构体
+ */
+export interface DescribeLocalImageAssetDetailResponse {
+  /**
+   * <p>镜像详情</p>
+   */
+  Detail?: LocalImageAssetDetail
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -2548,6 +2948,16 @@ export interface CreateImageSensitiveWhitelistResponse {
 }
 
 /**
+ * RevertDspmAssetAccount返回参数结构体
+ */
+export interface RevertDspmAssetAccountResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateDspmPersonalIdentify返回参数结构体
  */
 export interface CreateDspmPersonalIdentifyResponse {
@@ -2612,6 +3022,20 @@ export interface DescribeCWPOrderListResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DeleteLocalImageVulWhitelist请求参数结构体
+ */
+export interface DeleteLocalImageVulWhitelistRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>漏洞白名单id</p>
+   */
+  RuleId?: Array<number | bigint>
 }
 
 /**
@@ -2917,6 +3341,32 @@ export interface Place {
 }
 
 /**
+ * CreateImageComponentListExportJob请求参数结构体
+ */
+export interface CreateImageComponentListExportJobRequest {
+  /**
+   * <p>镜像id</p>
+   */
+  Id: string
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+  /**
+   * <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+   */
+  Save?: number
+  /**
+   * <p>导出文件名</p>
+   */
+  ExportName?: string
+}
+
+/**
  * ModifyRiskScanCronConfig返回参数结构体
  */
 export interface ModifyRiskScanCronConfigResponse {
@@ -2977,75 +3427,21 @@ export interface DescribePortScanTaskCountResponse {
 }
 
 /**
- * DeleteImageRegistryTimedScanTaskConfig请求参数结构体
+ * DescribeImageExportJobList返回参数结构体
  */
-export interface DeleteImageRegistryTimedScanTaskConfigRequest {
+export interface DescribeImageExportJobListResponse {
   /**
-   * <p>集团账号的成员id</p>
+   * <p>总数</p>
    */
-  MemberId?: Array<string>
+  TotalCount?: number
   /**
-   * <p>定时任务id</p>
+   * <p>任务列表</p>
    */
-  Ids?: Array<number | bigint>
-}
-
-/**
- * CreateRiskCenterScanTask请求参数结构体
- */
-export interface CreateRiskCenterScanTaskRequest {
+  JobList?: Array<ImageRegistryExportJobInfo>
   /**
-   * 任务名称
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  TaskName: string
-  /**
-   * 0-全扫，1-指定资产扫，2-排除资产扫，3-手动填写扫；1和2则Assets字段必填，3则SelfDefiningAssets必填
-   */
-  ScanAssetType: number
-  /**
-   * 扫描项目；port/poc/weakpass/webcontent/configrisk/exposedserver
-   */
-  ScanItem: Array<string>
-  /**
-   * 0-周期任务,1-立即扫描,2-定时扫描,3-自定义；0,2,3则ScanPlanContent必填
-   */
-  ScanPlanType: number
-  /**
-   * 集团账号的成员id
-   */
-  MemberId?: Array<string>
-  /**
-   * 扫描资产信息列表
-   */
-  Assets?: Array<TaskAssetObject>
-  /**
-   * 扫描计划详情
-   */
-  ScanPlanContent?: string
-  /**
-   * ip/域名/url数组
-   */
-  SelfDefiningAssets?: Array<string>
-  /**
-   * 请求发起源，vss表示漏洞扫描服务，云安全中心的用户请填充csip，默认csip
-   */
-  ScanFrom?: string
-  /**
-   * 高级配置
-   */
-  TaskAdvanceCFG?: TaskAdvanceCFG
-  /**
-   * 体检模式，0-标准模式，1-快速模式，2-高级模式，默认标准模式
-   */
-  TaskMode?: number
-  /**
-   * 资产标签
-   */
-  Tags?: AssetTag
-  /**
-   * 任务完成回调webhook地址
-   */
-  FinishWebHook?: string
+  RequestId?: string
 }
 
 /**
@@ -3615,6 +4011,11 @@ export interface TaskCenterWeakPwdRiskInputParam {
 }
 
 /**
+ * DescribeRiskScanCronConfig请求参数结构体
+ */
+export type DescribeRiskScanCronConfigRequest = null
+
+/**
  * DescribeVulScanTaskList返回参数结构体
  */
 export interface DescribeVulScanTaskListResponse {
@@ -3739,6 +4140,36 @@ export interface ModifyDspmAssetAccountPrivilegesResponse {
 }
 
 /**
+ * CreateLocalImageScanTask请求参数结构体
+ */
+export interface CreateLocalImageScanTaskRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>扫描类型</p><p>枚举值：</p><ul><li>VUL： 漏洞</li><li>VIRUS： 木马</li><li>RISK： 敏感信息</li></ul>
+   */
+  ScanType?: Array<string>
+  /**
+   * <p>超时时间，单位秒</p>
+   */
+  Timeout?: number
+  /**
+   * <p>任务名</p>
+   */
+  Name?: string
+  /**
+   * <p>扫描目标镜像过滤配置</p>
+   */
+  Target?: ImageScanAssetTarget
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: ImageScanRegistryFilter
+}
+
+/**
  * 资产基线风险
  */
 export interface AssetBaselineRisk {
@@ -3825,6 +4256,32 @@ export interface CICDToken {
 }
 
 /**
+ * CreateLocalImageAssociatedClusterListExportJob请求参数结构体
+ */
+export interface CreateLocalImageAssociatedClusterListExportJobRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>镜像id</p>
+   */
+  Id?: number
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+  /**
+   * <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+   */
+  Save?: number
+  /**
+   * <p>导出文件名</p>
+   */
+  ExportName?: string
+}
+
+/**
  * DescribeAssetTree返回参数结构体
  */
 export interface DescribeAssetTreeResponse {
@@ -3839,17 +4296,35 @@ export interface DescribeAssetTreeResponse {
 }
 
 /**
- * ModifyBaselineSyncConf请求参数结构体
+ * BatchModifyImageBuildRiskWhitelist返回参数结构体
  */
-export interface ModifyBaselineSyncConfRequest {
+export interface BatchModifyImageBuildRiskWhitelistResponse {
   /**
-   * <p>待更新的基线同步配置。</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  SyncConf: BaselineSyncConf
+  RequestId?: string
+}
+
+/**
+ * CreateLocalImageVulSummaryListExportJob请求参数结构体
+ */
+export interface CreateLocalImageVulSummaryListExportJobRequest {
   /**
-   * 集团账号场景下的成员账号 Appid 列表。非集团账号或仅查询当前账号时传空。
+   * <p>集团账号的成员id</p>
    */
   MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+  /**
+   * <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+   */
+  Save?: number
+  /**
+   * <p>导出文件名</p>
+   */
+  ExportName?: string
 }
 
 /**
@@ -4055,6 +4530,20 @@ export interface DescribePublicCloudAssetsRequest {
 }
 
 /**
+ * DescribePostPayStatus返回参数结构体
+ */
+export interface DescribePostPayStatusResponse {
+  /**
+   * 后付费资源信息。每个去重后的请求模块返回一项，顺序与请求一致；未开通的模块也返回。
+   */
+  Data?: Array<PostPayResourceInfo>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeAccessKeyAsset返回参数结构体
  */
 export interface DescribeAccessKeyAssetResponse {
@@ -4257,6 +4746,32 @@ export interface PublicIpDomainListKey {
 }
 
 /**
+ * CreateLocalImageAssociatedSuperNodeListExportJob请求参数结构体
+ */
+export interface CreateLocalImageAssociatedSuperNodeListExportJobRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>镜像id</p>
+   */
+  Id?: number
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+  /**
+   * <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+   */
+  Save?: number
+  /**
+   * <p>导出文件名</p>
+   */
+  ExportName?: string
+}
+
+/**
  * dspm资产数据库信息
  */
 export interface DspmAssetDatabaseInfo {
@@ -4318,6 +4833,80 @@ export interface DescribeEdrAlertCountForAssetRequest {
    * <p>返回内容模式，可选，不传等价于 FULL</p><p>枚举值：</p><ul><li>FULL： 返回 TotalCount 与四个大类计数，全局模式另含 InstancesCount</li><li>TOTAL_ONLY： 只有 InstanceId 与 TotalCount 有值，其余计数字段恒为 0</li></ul>
    */
   ResponseMode?: string
+}
+
+/**
+ * 资产账号信息
+ */
+export interface DspmAssetAccount {
+  /**
+   * 账号名
+   */
+  Account?: string
+  /**
+   * 主机地址
+   */
+  Host?: string
+  /**
+   * 账号类型。 0-未定义 1-服务账号 2-个人账号 3-临时账号
+   */
+  AccountType?: number
+  /**
+   * 所属对象。uin或个人id
+   */
+  Subject?: string
+  /**
+   * 权限信息
+   */
+  Privilege?: DspmDbAccountPrivilege
+  /**
+   * 状态。 0-不活跃 1-活跃 2-已删除
+   */
+  Status?: number
+  /**
+   * 账号创建时间。
+   */
+  CreateTime?: string
+  /**
+   * 访问权限生效时间。
+   */
+  ValidateFrom?: string
+  /**
+   * 访问权限失效时间。
+   */
+  ValidateTo?: string
+  /**
+   * 备注
+   */
+  Remark?: string
+  /**
+   * 资产id
+   */
+  AssetId?: string
+  /**
+   * 是否新账号
+   */
+  IsNewAccount?: number
+  /**
+   * 身份类型。非身份账号为null。0-未定义 2-长期身份 3-临时身份
+   */
+  IdentifyType?: number
+  /**
+   * 所属云账号uin用户。
+   */
+  OwnerUin?: DspmUinUser
+  /**
+   * 所属个人用户信息。
+   */
+  Person?: DspmPersonUser
+  /**
+   * 风险统计信息
+   */
+  RiskCount?: DspmRiskCount
+  /**
+   * 预设权限。
+   */
+  PresetPrivilege?: DspmDbAccountPrivilege
 }
 
 /**
@@ -4692,6 +5281,32 @@ export interface ContainerWebServiceItem {
 }
 
 /**
+ * CreateLocalImageSyncTask请求参数结构体
+ */
+export interface CreateLocalImageSyncTaskRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>同步模式</p><p>枚举值：</p><ul><li>CLUSTER： 按集群同步</li><li>ALL： 全量同步</li></ul>
+   */
+  SyncMode?: string
+  /**
+   * <p>需要同步的集群CaMd5</p>
+   */
+  ClusterCaMd5?: Array<string>
+  /**
+   * <p>排除同步的集群CaMd5</p>
+   */
+  ExcludeClusterCaMd5?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+}
+
+/**
  * 资产类型和实例类型的映射
  */
 export interface AssetInstanceTypeMap {
@@ -4818,6 +5433,42 @@ export interface ModifyDspmIdentifyCategoryResponse {
 }
 
 /**
+ * 单模块处理结果
+ */
+export interface ModifyShareQuotaModuleResult {
+  /**
+   * 计费模块
+枚举值：
+AKSK：云API异常监测
+DNS：DNS威胁监测
+SDL：日志分析
+DSPM：数据安全态势管理
+CSPM：云安全态势管理
+CWP：主机安全
+IMAGE_SCAN：容器镜像扫描
+CONTAINER：容器安全
+NET_SCAN：网络漏洞扫描
+   */
+  Module?: string
+  /**
+   * 该模块是否写入成功。true 表示成功，false 表示失败，失败原因见 Msg。
+   */
+  Status?: boolean
+  /**
+   * 模块级结果说明。写入成功为 success；传入账号被全部剔除时为 all shared appids skipped；失败时为失败原因（如 no active order）。
+   */
+  Msg?: string
+  /**
+   * 该模块实际写入共享的账号 AppID 列表（已剔除冲突账号）。最多为组织成员数，不支持重复；模块失败时为空数组。
+   */
+  SuccessAppIDList?: Array<number | bigint>
+  /**
+   * 该模块被剔除的账号及原因列表。最多为组织成员数；无剔除时为空数组。
+   */
+  SkippedAppIDList?: Array<SkippedAppInfo>
+}
+
+/**
  * CreateDspmIdentifyLevelGroup返回参数结构体
  */
 export interface CreateDspmIdentifyLevelGroupResponse {
@@ -4865,6 +5516,28 @@ export interface EdrContainerAlertCountItem {
    * <p>该集群/容器的告警总条数</p>
    */
   TotalCount?: number
+}
+
+/**
+ * DescribeLocalImageTimedScanTaskPreview请求参数结构体
+ */
+export interface DescribeLocalImageTimedScanTaskPreviewRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+  /**
+   * <p>定时任务配置Id</p>
+   */
+  TaskId?: number
+  /**
+   * <p>预览类型</p>
+   */
+  TargetType?: string
 }
 
 /**
@@ -5095,6 +5768,43 @@ export interface UserCSPMInfo {
 }
 
 /**
+ * 后付费资源信息
+ */
+export interface PostPayResourceInfo {
+  /**
+   * 后付费模块
+枚举值：
+COS_AUDIT_POST：对象存储异常检测后付费
+SKILL_SCAN_POST：Skill 安全检测后付费
+CONTAINER_POST：容器安全弹性扩容后付费
+CWP_POST：主机安全弹性扩容后付费
+   */
+  Module?: string
+  /**
+   * 后付费资源状态
+枚举值：
+NOT_OPENED：未开通
+NORMAL：正常
+ISOLATED：隔离
+   */
+  Status?: string
+  /**
+   * 后付费资源 ID。未开通时为空字符串。
+   */
+  ResourceId?: string
+  /**
+   * 资源开始时间。无资源或开始时间为空时返回 1970-01-01T00:00:00Z。
+参数格式：YYYY-MM-DDTHH:mm:ssZ（ISO8601格式）
+   */
+  BeginTime?: string
+  /**
+   * 该资源当前已开通的计费项，正常与隔离状态均返回；未开通时为空数组。
+后付费购买不限制计费项，是否生效取决于是否包含与预付费配置对应的预期项，可据此判断是否需要变配。
+   */
+  InquireKeys?: Array<string>
+}
+
+/**
  * DescribeAssetTags返回参数结构体
  */
 export interface DescribeAssetTagsResponse {
@@ -5127,65 +5837,17 @@ export interface UninstallKeySandboxSkillResponse {
 }
 
 /**
- * DescribeVulScanTaskDetail返回参数结构体
+ * DeleteImageBuildRiskWhitelist请求参数结构体
  */
-export interface DescribeVulScanTaskDetailResponse {
+export interface DeleteImageBuildRiskWhitelistRequest {
   /**
-   * <p>任务详情列表</p>
+   * <p>集团账号的成员id</p>
    */
-  List?: Array<VulScanTaskDetail>
+  MemberId?: Array<string>
   /**
-   * <p>总数</p>
+   * <p>敏感信息白名单id</p>
    */
-  Total?: number
-  /**
-   * <p>漏洞数量</p>
-   */
-  Vuls?: number
-  /**
-   * <p>扫描数量</p>
-   */
-  Scanned?: number
-  /**
-   * <p>风险数量</p>
-   */
-  Risk?: number
-  /**
-   * <p>失败数量</p>
-   */
-  Failed?: number
-  /**
-   * <p>扫描进度（0-100）</p>
-   */
-  Progress?: number
-  /**
-   * <p>任务pdf报告地址</p>
-   */
-  TaskPdf?: string
-  /**
-   * <p>任务excel报告地址</p>
-   */
-  TaskExcel?: string
-  /**
-   * <p>任务开始时间，格式：2006-01-02T15:04:05+08:00</p>
-   */
-  StartTime?: string
-  /**
-   * <p>任务结束时间，格式：2006-01-02T15:04:05+08:00</p>
-   */
-  EndTime?: string
-  /**
-   * <p>漏洞ID</p>
-   */
-  VulId?: Array<number | bigint>
-  /**
-   * <p>KB编号</p>
-   */
-  KbNo?: Array<string>
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
+  RuleId?: Array<number | bigint>
 }
 
 /**
@@ -5221,6 +5883,24 @@ export interface HostInfo {
 }
 
 /**
+ * DescribeImageBuildRiskWhitelist返回参数结构体
+ */
+export interface DescribeImageBuildRiskWhitelistResponse {
+  /**
+   * <p>总数</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>构建风险白名单列表</p>
+   */
+  WhiteList?: Array<ImageBuildRiskWhitelist>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeCosAuditPayInfo请求参数结构体
  */
 export interface DescribeCosAuditPayInfoRequest {
@@ -5231,33 +5911,17 @@ export interface DescribeCosAuditPayInfoRequest {
 }
 
 /**
- * ModifyNFSScanConf请求参数结构体
+ * DeleteLocalImageVirusWhitelist请求参数结构体
  */
-export interface ModifyNFSScanConfRequest {
-  /**
-   * <p>是否开启NFS扫描 0 否 1 是 9未设置,和0一样是未开启</p>
-   */
-  Enable: number
-  /**
-   * <p>开启范围 0 自选主机 1 全部主机</p>
-   */
-  Scope: number
+export interface DeleteLocalImageVirusWhitelistRequest {
   /**
    * <p>集团账号的成员id</p>
    */
   MemberId?: Array<string>
   /**
-   * <p>记录ID，新增时为0</p>
+   * <p>木马白名单id</p>
    */
-  Id?: number
-  /**
-   * <p>正选quuid配置列表</p>
-   */
-  IncludeQuuid?: Array<string>
-  /**
-   * <p>反选quuid配置列表</p>
-   */
-  ExcludeQuuid?: Array<string>
+  RuleId?: Array<number | bigint>
 }
 
 /**
@@ -5463,6 +6127,20 @@ export interface ScanEDRTaskAgainResponse {
 }
 
 /**
+ * DescribeLocalImageBuildRiskWhitelist请求参数结构体
+ */
+export interface DescribeLocalImageBuildRiskWhitelistRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+}
+
+/**
  * DescribeIpInvokeRecord请求参数结构体
  */
 export interface DescribeIpInvokeRecordRequest {
@@ -5578,6 +6256,24 @@ export interface ModifyOrganizationAccountStatusRequest {
    * 集团账号的成员id
    */
   MemberId?: Array<string>
+}
+
+/**
+ * DescribeLocalImageAssociatedSuperNodeList返回参数结构体
+ */
+export interface DescribeLocalImageAssociatedSuperNodeListResponse {
+  /**
+   * <p>超级节点列表</p>
+   */
+  NodeList?: Array<ImageAssociatedSuperNode>
+  /**
+   * <p>总数</p>
+   */
+  TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -5781,6 +6477,20 @@ export interface DescribeDspmAssetFieldSamplesResponse {
 }
 
 /**
+ * ModifyShareQuota请求参数结构体
+ */
+export interface ModifyShareQuotaRequest {
+  /**
+   * 各计费模块的共享账号编辑项。至少需传入一项，同一模块不可重复传入。
+   */
+  ModuleList: Array<ModifyShareQuotaModule>
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+}
+
+/**
  * 资产信息
  */
 export interface AssetItem {
@@ -5912,6 +6622,36 @@ export interface AssetItem {
    * <p>资产类型图标</p>
    */
   AssetTypeIconURL?: string
+}
+
+/**
+ * CreateLocalImageVulWhitelist请求参数结构体
+ */
+export interface CreateLocalImageVulWhitelistRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>漏洞id</p>
+   */
+  PocId?: Array<string>
+  /**
+   * <p>生效镜像id</p>
+   */
+  ImageIds?: Array<string>
+  /**
+   * <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+   */
+  Scope?: number
+  /**
+   * <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+   */
+  Status?: number
+  /**
+   * <p>备注</p>
+   */
+  Remark?: string
 }
 
 /**
@@ -6069,6 +6809,24 @@ export interface DescribeSandboxDLPRuleListResponse {
 }
 
 /**
+ * DescribeLocalImageLastSyncTime返回参数结构体
+ */
+export interface DescribeLocalImageLastSyncTimeResponse {
+  /**
+   * <p>最后同步时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  LastSyncTime?: string
+  /**
+   * <p>是否同步中</p>
+   */
+  IsSyncing?: boolean
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeNatRules请求参数结构体
  */
 export interface DescribeNatRulesRequest {
@@ -6094,6 +6852,78 @@ export interface DescribeLighthouseFirewallRulesRequest {
    * <p>集团账号的成员id</p>
    */
   MemberId?: Array<string>
+}
+
+/**
+ * DescribeLocalImageAssociatedContainerList返回参数结构体
+ */
+export interface DescribeLocalImageAssociatedContainerListResponse {
+  /**
+   * <p>镜像关联容器信息</p>
+   */
+  ContainerList?: Array<ImageAssociatedContainer>
+  /**
+   * <p>总数</p>
+   */
+  TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * 主机资产指纹-内核模块
+ */
+export interface MachineCoreModule {
+  /**
+   * <p>描述</p>
+   */
+  Desc?: string
+  /**
+   * <p>首次采集时间（Unix时间戳）</p>
+   */
+  FirstTime?: number
+  /**
+   * <p>内核模块ID</p>
+   */
+  Id?: string
+  /**
+   * <p>是否新增</p>
+   */
+  IsNew?: number
+  /**
+   * <p>主机基本信息</p>
+   */
+  MachineInfo?: MachineBaseInfo
+  /**
+   * <p>依赖模块数</p>
+   */
+  ModuleCount?: number
+  /**
+   * <p>名称</p>
+   */
+  Name?: string
+  /**
+   * <p>路径</p>
+   */
+  Path?: string
+  /**
+   * <p>被依赖进程数</p>
+   */
+  ProcessCount?: number
+  /**
+   * <p>大小</p>
+   */
+  Size?: number
+  /**
+   * <p>数据更新时间（Unix时间戳）</p>
+   */
+  UpdateTime?: number
+  /**
+   * <p>版本</p>
+   */
+  Version?: string
 }
 
 /**
@@ -6277,33 +7107,13 @@ export interface DescribeComplianceRiskListRequest {
 }
 
 /**
- * UpdateAccessKeyRemark请求参数结构体
+ * ModifyImageCICDAccessToken返回参数结构体
  */
-export interface UpdateAccessKeyRemarkRequest {
+export interface ModifyImageCICDAccessTokenResponse {
   /**
-   * 备注
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Remark: string
-  /**
-   * 集团账号的成员id
-   */
-  MemberId?: Array<string>
-  /**
-   * 源IP 名称
-   */
-  SourceIPList?: Array<string>
-  /**
-   * ak名称
-   */
-  AccessKeyList?: Array<string>
-  /**
-   * 源IP的ID
-   */
-  SourceIPIDList?: Array<number | bigint>
-  /**
-   * AK的ID
-   */
-  AccessKeyIDList?: Array<number | bigint>
+  RequestId?: string
 }
 
 /**
@@ -6353,17 +7163,21 @@ export interface AddDspmAssetManagerRequest {
 }
 
 /**
- * DescribeImageVulList请求参数结构体
+ * BatchModifyImageSensitiveFileWhitelist请求参数结构体
  */
-export interface DescribeImageVulListRequest {
+export interface BatchModifyImageSensitiveFileWhitelistRequest {
+  /**
+   * <p>敏感信息白名单id</p>
+   */
+  RuleId: Array<number | bigint>
   /**
    * <p>集团账号的成员id</p>
    */
   MemberId?: Array<string>
   /**
-   * <p>筛选项</p>
+   * <p>白名单状态</p>
    */
-  Filter?: Filter
+  Status?: number
 }
 
 /**
@@ -6610,6 +7424,48 @@ export interface CosAkSet {
    * ak名称集合
    */
   AkNameSet?: Array<string>
+}
+
+/**
+ * 本地镜像列表项
+ */
+export interface LocalImageListItem {
+  /**
+   * <p>所属账号 appid。</p>
+   */
+  AppID?: number
+  /**
+   * <p>镜像 ID。</p>
+   */
+  ImageId?: string
+  /**
+   * <p>镜像名。</p>
+   */
+  ImageName?: string
+  /**
+   * <p>镜像版本（tag），从 image_name 按 : 解析取最后一段。</p>
+   */
+  ImageVersion?: string
+  /**
+   * <p>关联容器数。</p>
+   */
+  ContainerCount?: number
+  /**
+   * <p>关联主机数。</p>
+   */
+  HostCount?: number
+  /**
+   * <p>最近同步时间</p>
+   */
+  UpdateTime?: string
+  /**
+   * <p>所属账号昵称。</p>
+   */
+  NickName?: string
+  /**
+   * <p>镜像大小</p><p>单位：字节</p>
+   */
+  ImageSize?: number
 }
 
 /**
@@ -7101,6 +7957,20 @@ export interface DeleteDomainAndIpRequest {
 }
 
 /**
+ * CreateAssetProcessExportJob返回参数结构体
+ */
+export interface CreateAssetProcessExportJobResponse {
+  /**
+   * 导出任务ID
+   */
+  JobId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ModifyDspmApplyingIdentifyComplianceGroup请求参数结构体
  */
 export interface ModifyDspmApplyingIdentifyComplianceGroupRequest {
@@ -7197,6 +8067,102 @@ export interface DeleteIaCAccessTokenResponse {
 }
 
 /**
+ * 容器镜像cicd访问token
+ */
+export interface ImageCICDAccessToken {
+  /**
+   * <p>CI/CD Token Id</p>
+   */
+  Id?: number
+  /**
+   * <p>CI/CD名称</p>
+   */
+  Name?: string
+  /**
+   * <p>脱敏后的CI/CD Token</p>
+   */
+  Token?: string
+  /**
+   * <p>扫描结果存储时长</p><p>单位：天</p>
+   */
+  Period?: number
+  /**
+   * <p>已扫描镜像数</p>
+   */
+  ImageCnt?: number
+  /**
+   * <p>已扫描文件数</p>
+   */
+  IaCFileCnt?: number
+  /**
+   * <p>所属账号名</p>
+   */
+  OwnerAccountName?: string
+  /**
+   * <p>所属账号uin</p>
+   */
+  OwnerUin?: string
+  /**
+   * <p>所属账号appid</p>
+   */
+  OwnerAppId?: number
+  /**
+   * <p>最近扫描状态</p><p>枚举值：</p><ul><li>NOT_SCANNED： 未扫描</li><li>SCANNING： 扫描中</li><li>SCAN_EXCEPTION： 扫描异常</li><li>FINISHED： 已扫描</li></ul>
+   */
+  LastScanStatus?: string
+  /**
+   * <p>CICD最后扫描状态</p>
+   */
+  LastCICDScanStatus?: string
+  /**
+   * <p>CICD最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  LastCICDScanTime?: string
+  /**
+   * <p>CICD最后扫描失败原因</p>
+   */
+  CICDScanFailReason?: string
+  /**
+   * <p>CICD最后扫描失败解决方案</p>
+   */
+  CICDScanSolution?: string
+  /**
+   * <p>IaC最后扫描状态</p>
+   */
+  LastIaCScanStatus?: string
+  /**
+   * <p>IaC最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  LastIaCScanTime?: string
+  /**
+   * <p>IaC最后扫描失败原因</p>
+   */
+  IaCScanFailReason?: string
+  /**
+   * <p>IaC最后扫描失败解决方案</p>
+   */
+  IaCScanSolution?: string
+}
+
+/**
+ * StopLocalImageScanTask请求参数结构体
+ */
+export interface StopLocalImageScanTaskRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>镜像id</p>
+   */
+  ImageId?: Array<string>
+  /**
+   * <p>扫描任务id</p>
+   */
+  TaskId?: number
+}
+
+/**
  * 云资源配置检查单个处置分类趋势
  */
 export interface CFGRiskClassifyTrendItem {
@@ -7252,14 +8218,9 @@ export interface VulFixItem {
 }
 
 /**
- * InstallKeySandboxSkill返回参数结构体
+ * DescribeBaselineSystemCategoryList请求参数结构体
  */
-export interface InstallKeySandboxSkillResponse {
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
-}
+export type DescribeBaselineSystemCategoryListRequest = null
 
 /**
  * ModifyNFSScanConf返回参数结构体
@@ -7384,6 +8345,24 @@ export interface DescribeCWPSummaryRequest {
    * <p>集团账号的成员id</p>
    */
   MemberId?: Array<string>
+}
+
+/**
+ * DescribeLocalImageTimedScanTaskConfig返回参数结构体
+ */
+export interface DescribeLocalImageTimedScanTaskConfigResponse {
+  /**
+   * <p>总数</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>定时任务列表</p>
+   */
+  TaskInfo?: Array<LocalImageTimedScanTaskInfo>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -7838,6 +8817,42 @@ export interface CancelEdrAlertIgnoreRequest {
 }
 
 /**
+ * 主机漏洞组件概要
+ */
+export interface VulComponentSummary {
+  /**
+   * <p>组件名称</p>
+   */
+  Name: string
+  /**
+   * <p>关联主机数</p>
+   */
+  RelateHostCount?: number
+}
+
+/**
+ * CreateLocalImageVulListExportJob请求参数结构体
+ */
+export interface CreateLocalImageVulListExportJobRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+  /**
+   * <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+   */
+  Save?: number
+  /**
+   * <p>导出文件名</p>
+   */
+  ExportName?: string
+}
+
+/**
  * DescribeCWPMachinePlanTasks返回参数结构体
  */
 export interface DescribeCWPMachinePlanTasksResponse {
@@ -7853,6 +8868,56 @@ export interface DescribeCWPMachinePlanTasksResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 容器镜像敏感文件白名单
+ */
+export interface ImageSensitiveFileWhitelist {
+  /**
+   * <p>敏感信息白名单id</p>
+   */
+  RuleId?: number
+  /**
+   * <p>白名单所属账号名</p>
+   */
+  OwnerAccountName?: string
+  /**
+   * <p>白名单所属账号uin</p>
+   */
+  OwnerUin?: string
+  /**
+   * <p>白名单所属账号appid</p>
+   */
+  OwnerAppId?: number
+  /**
+   * <p>白名单范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+   */
+  Scope?: number
+  /**
+   * <p>白名单生效镜像id</p>
+   */
+  ImageIds?: Array<number | bigint>
+  /**
+   * <p>文件Md5</p>
+   */
+  Md5?: string
+  /**
+   * <p>备注</p>
+   */
+  Remark?: string
+  /**
+   * <p>生效状态</p><p>枚举值：</p><ul><li>0： 白名单失效</li><li>1： 白名单生效</li></ul>
+   */
+  Status?: number
+  /**
+   * <p>敏感信息白名单名</p>
+   */
+  Name?: string
+  /**
+   * <p>更新时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  UpdateTime?: string
 }
 
 /**
@@ -8475,21 +9540,13 @@ export interface DescribeDspmAssetAccountsRequest {
 }
 
 /**
- * DeleteDspmIdentifyCategory请求参数结构体
+ * DeleteDspmIdentifyComplianceCategoryRelation返回参数结构体
  */
-export interface DeleteDspmIdentifyCategoryRequest {
+export interface DeleteDspmIdentifyComplianceCategoryRelationResponse {
   /**
-   * <p>分类ID集合</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Ids: Array<number | bigint>
-  /**
-   * <p>集团账号的成员id</p>
-   */
-  MemberId?: Array<string>
-  /**
-   * <p>操作来源：空/dspm=数据库风险监测入口，cos=对象存储风险监测入口</p>
-   */
-  OperationSource?: string
+  RequestId?: string
 }
 
 /**
@@ -8609,9 +9666,9 @@ export interface CreateDspmIdentifyRuleRequest {
 }
 
 /**
- * DeleteDspmIdentifyCategory返回参数结构体
+ * DeleteLocalImageVulWhitelist返回参数结构体
  */
-export interface DeleteDspmIdentifyCategoryResponse {
+export interface DeleteLocalImageVulWhitelistResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -8703,17 +9760,39 @@ export interface DescribeDspmAssetAccountsResponse {
 }
 
 /**
- * CreatePublicAssetsExportJob返回参数结构体
+ * DescribeLocalImageSensitiveFileList返回参数结构体
  */
-export interface CreatePublicAssetsExportJobResponse {
+export interface DescribeLocalImageSensitiveFileListResponse {
   /**
-   * 导出任务ID
+   * <p>总数</p>
    */
-  JobId?: string
+  TotalCount?: number
+  /**
+   * <p>敏感文件列表</p>
+   */
+  SensitiveFileList?: Array<LocalImageSensitiveFile>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeLocalImageAssociatedClusterList请求参数结构体
+ */
+export interface DescribeLocalImageAssociatedClusterListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>镜像id</p>
+   */
+  Id?: number
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
 }
 
 /**
@@ -8916,6 +9995,24 @@ export interface RiskTrendItem {
    * 风险数量
    */
   Count?: number
+}
+
+/**
+ * DescribeHostImageList请求参数结构体
+ */
+export interface DescribeHostImageListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>集群 CA 证书 MD5（32 位十六进制）。为空表示查全量镜像（不富化风险信息）；不为空时按集群过滤并富化扫描状态+漏洞/木马/敏感信息计数+扫描时间。入参限制：长度必须等于 32 个字符</p>
+   */
+  ClusterCaMD5?: string
+  /**
+   * <p>通用 ListFilter 结构（含 Filters 数组 + ListFindOption 分页）。支持的过滤字段：Host / ImageId / ImageName / HasRunningContainer。排序字段：CreateTime / ContainerCount / HostCount / ImageName，默认 id</p>
+   */
+  Filter?: Filter
 }
 
 /**
@@ -9185,6 +10282,40 @@ export interface CreateHostVulExportJobResponse {
 }
 
 /**
+ * ModifyLocalImageVulWhitelist请求参数结构体
+ */
+export interface ModifyLocalImageVulWhitelistRequest {
+  /**
+   * <p>漏洞白名单id</p>
+   */
+  RuleId: number
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>漏洞id</p>
+   */
+  PocId?: string
+  /**
+   * <p>镜像id</p>
+   */
+  ImageIds?: Array<string>
+  /**
+   * <p>生效范围</p>
+   */
+  Scope?: number
+  /**
+   * <p>白名单状态</p>
+   */
+  Status?: number
+  /**
+   * <p>备注</p>
+   */
+  Remark?: string
+}
+
+/**
  * cos每日告警/风险信息
  */
 export interface CosAlarmTrendInfo {
@@ -9203,13 +10334,18 @@ export interface CosAlarmTrendInfo {
 }
 
 /**
- * RevertDspmAssetAccount返回参数结构体
+ * DescribePostPayStatus请求参数结构体
  */
-export interface RevertDspmAssetAccountResponse {
+export interface DescribePostPayStatusRequest {
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * 后付费模块列表。单次请求支持 1～100 项，重复项自动去重。
+枚举值：
+COS_AUDIT_POST：对象存储异常检测后付费
+SKILL_SCAN_POST：Skill 安全检测后付费
+CONTAINER_POST：容器安全弹性扩容后付费
+CWP_POST：主机安全弹性扩容后付费
    */
-  RequestId?: string
+  ModuleList: Array<string>
 }
 
 /**
@@ -9288,6 +10424,20 @@ export interface DescribeRiskCenterRiskTrendAnalysisResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeImageCICDAccessTokenList请求参数结构体
+ */
+export interface DescribeImageCICDAccessTokenListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
 }
 
 /**
@@ -9452,6 +10602,20 @@ export interface TrafficSandboxACLRuleContentItem {
 }
 
 /**
+ * DescribeLocalImageBuildRiskList请求参数结构体
+ */
+export interface DescribeLocalImageBuildRiskListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+}
+
+/**
  * ModifyEdrAlertPermanentIgnore返回参数结构体
  */
 export interface ModifyEdrAlertPermanentIgnoreResponse {
@@ -9522,41 +10686,17 @@ export interface DescribeAIAgentAssetListRequest {
 }
 
 /**
- * 该结构体用来传入告警的key，以更新告警的status
+ * DescribeImageBuildRiskDetail返回参数结构体
  */
-export interface NewAlertKey {
+export interface DescribeImageBuildRiskDetailResponse {
   /**
-   * 需要更改的用户appid
+   * <p>构建风险详情</p>
    */
-  AppId: string
+  Detail?: ImageBuildRiskDetail
   /**
-   * 告警类别
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Type: string
-  /**
-   * 告警子类别
-   */
-  SubType: string
-  /**
-   * 告警来源
-   */
-  Source: string
-  /**
-   * 告警名称
-   */
-  Name: string
-  /**
-   * 告警key
-   */
-  Key: string
-  /**
-   * 时间
-   */
-  Date: string
-  /**
-   * 状态
-   */
-  Status?: number
+  RequestId?: string
 }
 
 /**
@@ -9567,6 +10707,64 @@ export interface DescribeAssetFilterViewsRequest {
    * <p>集团账号的成员id</p>
    */
   MemberId?: Array<string>
+}
+
+/**
+ * 本地镜像构建指令风险
+ */
+export interface LocalImageBuildRisk {
+  /**
+   * <p>镜像Id</p>
+   */
+  Id?: number
+  /**
+   * <p>规则Id</p>
+   */
+  RuleId?: number
+  /**
+   * <p>规则名</p>
+   */
+  RuleName?: string
+  /**
+   * <p>规则描述</p>
+   */
+  Description?: string
+  /**
+   * <p>指令内容</p>
+   */
+  Instruction?: string
+  /**
+   * <p>镜像id</p>
+   */
+  ImageId?: number
+  /**
+   * <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+   */
+  Level?: string
+  /**
+   * <p>影响本地镜像数</p>
+   */
+  AffectedLocalImageCount?: number
+  /**
+   * <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  FirstFoundTime?: string
+  /**
+   * <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  LatestFoundTime?: string
+  /**
+   * <p>所属账号名</p>
+   */
+  OwnerAccountName?: string
+  /**
+   * <p>所属账号appid</p>
+   */
+  OwnerAppId?: number
+  /**
+   * <p>所属账号uin</p>
+   */
+  OwnerUin?: string
 }
 
 /**
@@ -9682,6 +10880,21 @@ export interface AddVulWhitelistResponse {
 }
 
 /**
+ * 趋势数据点
+ */
+export interface TrendDataPoint {
+  /**
+   * 日期
+参数格式：YYYY-MM-DD
+   */
+  Date?: string
+  /**
+   * 风险数量，无数据时为0
+   */
+  RiskCount?: number
+}
+
+/**
  * 资产详情字段配置
  */
 export interface FieldConfig {
@@ -9778,6 +10991,16 @@ export interface MachineWebLocation {
 }
 
 /**
+ * BatchModifyImageSensitiveFileWhitelist返回参数结构体
+ */
+export interface BatchModifyImageSensitiveFileWhitelistResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * BatchModifyImageVirusWhitelist返回参数结构体
  */
 export interface BatchModifyImageVirusWhitelistResponse {
@@ -9834,6 +11057,30 @@ export interface DescribeCustomRiskRulesResponse {
 }
 
 /**
+ * DescribeImageSensitiveFileDetail请求参数结构体
+ */
+export interface DescribeImageSensitiveFileDetailRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>敏感文件id</p>
+   */
+  SecretFileAggId?: string
+}
+
+/**
+ * DescribeUserNetScanInfoList请求参数结构体
+ */
+export interface DescribeUserNetScanInfoListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+}
+
+/**
  * DescribeCosRiskScanTask返回参数结构体
  */
 export interface DescribeCosRiskScanTaskResponse {
@@ -9848,9 +11095,18 @@ export interface DescribeCosRiskScanTaskResponse {
 }
 
 /**
- * DescribeBaselineSystemCategoryList请求参数结构体
+ * DescribeLocalImageAssetDetail请求参数结构体
  */
-export type DescribeBaselineSystemCategoryListRequest = null
+export interface DescribeLocalImageAssetDetailRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>id</p>
+   */
+  Id?: string
+}
 
 /**
  * DescribeVulFixTaskDetail请求参数结构体
@@ -10119,41 +11375,17 @@ export interface DescribeEdrAlertCountForContainerRequest {
 }
 
 /**
- * CreateDynamicAssetsExportJob请求参数结构体
+ * DescribeRiskItemList请求参数结构体
  */
-export interface CreateDynamicAssetsExportJobRequest {
+export interface DescribeRiskItemListRequest {
   /**
-   * 云厂商
-   */
-  Provider: string
-  /**
-   * 资产类型
-   */
-  AssetType: string
-  /**
-   * <p>集团账号的成员id</p>
+   * 集团账号的成员id
    */
   MemberId?: Array<string>
   /**
-   * 过滤内容
+   * 过滤器
    */
-  Filters?: Array<Filters>
-  /**
-   * 分页大小
-   */
-  Limit?: number
-  /**
-   * 偏移量
-   */
-  Offset?: number
-  /**
-   * 排序类型
-   */
-  Order?: string
-  /**
-   * 排序字段
-   */
-  By?: string
+  Filter?: Filter
 }
 
 /**
@@ -10405,17 +11637,21 @@ export interface DescribeRiskCenterAssetViewVULRiskListResponse {
 }
 
 /**
- * 操作系统信息
+ * ModifyImageCICDAccessToken请求参数结构体
  */
-export interface OsName {
+export interface ModifyImageCICDAccessTokenRequest {
   /**
-   * <p>操作系统类型ID</p>
+   * <p>集团账号的成员id</p>
    */
-  MachineOSType?: number
+  MemberId?: Array<string>
   /**
-   * <p>操作系统名称</p>
+   * <p>镜像仓库id</p>
    */
-  Name?: string
+  Id?: number
+  /**
+   * <p>扫描结果存储时长</p>
+   */
+  Period?: number
 }
 
 /**
@@ -10644,6 +11880,16 @@ export interface DescribeDspmAuditFilterStrategyResponse {
    * <p>策略总数</p>
    */
   TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * ModifyLocalImageVirusWhitelist返回参数结构体
+ */
+export interface ModifyLocalImageVirusWhitelistResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -11110,6 +12356,20 @@ export interface DescribeClusterSuperNodeInfoResponse {
 }
 
 /**
+ * DescribeClusterDefendQuotaInfo返回参数结构体
+ */
+export interface DescribeClusterDefendQuotaInfoResponse {
+  /**
+   * 集群防护额度分组列表，按请求账号首次出现的顺序返回，最多与请求账号数相同。
+   */
+  GroupList?: Array<ClusterDefendQuotaGroup>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeComplianceOverview返回参数结构体
  */
 export interface DescribeComplianceOverviewResponse {
@@ -11155,13 +12415,21 @@ export interface DescribeClusterServiceListRequest {
 }
 
 /**
- * DescribeBaselineSyncConf请求参数结构体
+ * DescribePodContainerList请求参数结构体
  */
-export interface DescribeBaselineSyncConfRequest {
+export interface DescribePodContainerListRequest {
   /**
-   * 集团账号场景下的成员账号 Appid 列表。非集团账号或仅查询当前账号时传空。
+   * <p>集团账号的成员id</p>
    */
   MemberId?: Array<string>
+  /**
+   * <p>Pod唯一标识ID</p>
+   */
+  PodUniqueID?: string
+  /**
+   * <p>通用过滤条件列表。支持的过滤字段：<br>ContainerId：容器ID，精确匹配。<br>ContainerName：容器名称，模糊匹配。<br>RunStatus：容器运行状态，精确匹配。取值：RUNNING、PAUSED、STOPPED、CREATED、DESTROYED、RESTARTING、REMOVING、DEAD、UNKNOWN。<br>ImageId：镜像ID，精确匹配。<br>ImageName：镜像名称，模糊匹配。<br>IsolateStatus：隔离状态，精确匹配。取值：NORMAL（未隔离）、ISOLATED（已隔离）、ISOLATING（隔离中）、ISOLATE_FAILED（隔离失败）、RESTORING（解除隔离中）、RESTORE_FAILED（解除隔离失败）。<br>NodeUniqueId：所属节点唯一ID，精确匹配（NodeAssetId 为等价别名）。<br>UUID：主机UUID，精确匹配。<br>NodeId：所属节点实例ID，精确匹配。<br>NodeType：节点类型，精确匹配。取值：SUPER、MASTER、WORKER。</p>
+   */
+  Filter?: Filter
 }
 
 /**
@@ -11249,6 +12517,20 @@ export interface AccessKeyAlarmCount {
    * AK最后使用时间，从未使用过则返回“-”
    */
   LastAccessTime?: string
+}
+
+/**
+ * DescribeLocalImageSensitiveFileDetail请求参数结构体
+ */
+export interface DescribeLocalImageSensitiveFileDetailRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>敏感文件id</p>
+   */
+  SecretFileAggId?: string
 }
 
 /**
@@ -11347,6 +12629,24 @@ export interface TaskAssetObject {
    * 多云资产唯一id
    */
   Arn?: string
+}
+
+/**
+ * BatchModifyLocalImageSensitiveFileWhitelist请求参数结构体
+ */
+export interface BatchModifyLocalImageSensitiveFileWhitelistRequest {
+  /**
+   * <p>敏感信息白名单id</p>
+   */
+  RuleId: Array<number | bigint>
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>白名单状态</p>
+   */
+  Status?: number
 }
 
 /**
@@ -11826,21 +13126,21 @@ export interface DescribeCWPMachinesResponse {
 }
 
 /**
- * ModifyAssetTagsByAssetInfo返回参数结构体
+ * BatchModifyImageBuildRiskWhitelist请求参数结构体
  */
-export interface ModifyAssetTagsByAssetInfoResponse {
+export interface BatchModifyImageBuildRiskWhitelistRequest {
   /**
-   * <p>状态码</p>
+   * <p>敏感信息白名单id</p>
    */
-  Code?: string
+  RuleId: Array<number | bigint>
   /**
-   * <p>信息</p>
+   * <p>集团账号的成员id</p>
    */
-  Message?: string
+  MemberId?: Array<string>
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>白名单状态</p>
    */
-  RequestId?: string
+  Status?: number
 }
 
 /**
@@ -11865,6 +13165,20 @@ export interface CreateIaCFileExportJobRequest {
    * 集团账号的成员id
    */
   MemberId?: Array<string>
+}
+
+/**
+ * CreateClusterListExportJob返回参数结构体
+ */
+export interface CreateClusterListExportJobResponse {
+  /**
+   * <p>任务id</p>
+   */
+  JobId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -12089,6 +13403,20 @@ export interface CreateDspmApplyOrderRequest {
    * 被授权者。子账号授权时，传目标uin，为空时默认使用当前uin；访客授权时传访客身份id。
    */
   Subject?: string
+}
+
+/**
+ * DescribeScanStatistic请求参数结构体
+ */
+export interface DescribeScanStatisticRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * 体检任务id
+   */
+  TaskLogId?: string
 }
 
 /**
@@ -12348,6 +13676,36 @@ export interface ModifyExposureTagResponse {
 }
 
 /**
+ * ModifyLocalImageBuildRiskWhitelist请求参数结构体
+ */
+export interface ModifyLocalImageBuildRiskWhitelistRequest {
+  /**
+   * <p>木马白名单id</p>
+   */
+  RuleId: number
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>白名单生效范围</p>
+   */
+  Scope?: number
+  /**
+   * <p>备注</p>
+   */
+  Remark?: string
+  /**
+   * <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+   */
+  Status?: number
+  /**
+   * <p>白名单名称</p>
+   */
+  Name?: string
+}
+
+/**
  * DeleteDspmExportTask请求参数结构体
  */
 export interface DeleteDspmExportTaskRequest {
@@ -12454,17 +13812,13 @@ export interface DspmSecurityAnalyseStatusCount {
 }
 
 /**
- * DescribeSCFAliasList返回参数结构体
+ * CreateBaselineFixRecordExportJob返回参数结构体
  */
-export interface DescribeSCFAliasListResponse {
+export interface CreateBaselineFixRecordExportJobResponse {
   /**
-   * SCF 函数别名列表
+   * <p>导出任务ID，异步导出任务唯一标识，用于查询任务状态与获取下载链接。</p>
    */
-  List?: Array<SCFAliasInfo>
-  /**
-   * 别名总数
-   */
-  TotalCount?: number
+  JobId?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -12486,6 +13840,54 @@ export interface ProductAccessStatus {
 1：已配置
    */
   IsConfig?: number
+}
+
+/**
+ * DeleteImageCICDAccessToken返回参数结构体
+ */
+export interface DeleteImageCICDAccessTokenResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * 该结构体用来传入告警的key，以更新告警的status
+ */
+export interface NewAlertKey {
+  /**
+   * 需要更改的用户appid
+   */
+  AppId: string
+  /**
+   * 告警类别
+   */
+  Type: string
+  /**
+   * 告警子类别
+   */
+  SubType: string
+  /**
+   * 告警来源
+   */
+  Source: string
+  /**
+   * 告警名称
+   */
+  Name: string
+  /**
+   * 告警key
+   */
+  Key: string
+  /**
+   * 时间
+   */
+  Date: string
+  /**
+   * 状态
+   */
+  Status?: number
 }
 
 /**
@@ -12529,6 +13931,32 @@ export interface DescribeDspmRiskStrategyRequest {
 }
 
 /**
+ * ModifyCSIPRaspLicenseUnBinds返回参数结构体
+ */
+export interface ModifyCSIPRaspLicenseUnBindsResponse {
+  /**
+   * <p>总数</p>
+   */
+  Total?: number
+  /**
+   * <p>成功数</p>
+   */
+  SuccessNum?: number
+  /**
+   * <p>失败数</p>
+   */
+  FailedNum?: number
+  /**
+   * <p>失败明细</p>
+   */
+  FailedList?: Array<LicenseUnbindFailedItem>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * UninstallClusterAgent请求参数结构体
  */
 export interface UninstallClusterAgentRequest {
@@ -12568,6 +13996,20 @@ export interface CreateAIScheduleResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DeleteLocalImageTimedScanTaskConfig请求参数结构体
+ */
+export interface DeleteLocalImageTimedScanTaskConfigRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>定时任务id</p>
+   */
+  Ids?: Array<number | bigint>
 }
 
 /**
@@ -12779,6 +14221,20 @@ export interface VPRRatingStage {
 }
 
 /**
+ * DescribeLocalImageVirusList请求参数结构体
+ */
+export interface DescribeLocalImageVirusListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+}
+
+/**
  * DescribeRiskRuleParams请求参数结构体
  */
 export interface DescribeRiskRuleParamsRequest {
@@ -12913,33 +14369,17 @@ export interface CosRiskViewInfo {
 }
 
 /**
- * DescribeCWPExposePath请求参数结构体
+ * CreateImageBuildRiskListExportJob返回参数结构体
  */
-export interface DescribeCWPExposePathRequest {
+export interface CreateImageBuildRiskListExportJobResponse {
   /**
-   * <p>主机资产ID</p>
+   * <p>导出任务ID</p>
    */
-  AssetID: string
+  JobID?: string
   /**
-   * <p>资产归属用户AppID</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  AssetAppID: number
-  /**
-   * <p>集团账号的成员id</p>
-   */
-  MemberId?: Array<string>
-  /**
-   * <p>资产IP</p>
-   */
-  Ip?: string
-  /**
-   * <p>资产域名</p>
-   */
-  Domain?: string
-  /**
-   * <p>端口或端口范围</p>
-   */
-  Port?: string
+  RequestId?: string
 }
 
 /**
@@ -12994,6 +14434,24 @@ export interface ModifyRiskCenterScanTaskRequest {
    * 任务完成回调webhook地址
    */
   FinishWebHook?: string
+}
+
+/**
+ * DescribeLocalImageAssetComponentRelatedImageList返回参数结构体
+ */
+export interface DescribeLocalImageAssetComponentRelatedImageListResponse {
+  /**
+   * <p>总数</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>包含组件的镜像信息</p>
+   */
+  ImageList?: Array<LocalImageAssetInfo>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -13359,6 +14817,16 @@ export interface DescribeDspmIdentifyCategoryListRequest {
 }
 
 /**
+ * CreateLocalImageSyncTask返回参数结构体
+ */
+export interface CreateLocalImageSyncTaskResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 主机漏洞扫描状态
  */
 export interface HostVulScanStatus {
@@ -13534,6 +15002,24 @@ export interface ModifyPolicyStatusRequest {
 }
 
 /**
+ * DescribeLocalImageAssociatedAssetCount请求参数结构体
+ */
+export interface DescribeLocalImageAssociatedAssetCountRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>镜像id</p>
+   */
+  Id?: Array<number | bigint>
+  /**
+   * <p>预览数据镜像Id</p>
+   */
+  PreviewId?: Array<number | bigint>
+}
+
+/**
  * DescribeDspmSupportedAssetType请求参数结构体
  */
 export interface DescribeDspmSupportedAssetTypeRequest {
@@ -13562,17 +15048,17 @@ export interface DescribeBaselineFixRecordListResponse {
 }
 
 /**
- * DescribeLoginWhiteCustomListEDR返回参数结构体
+ * DescribeLocalImageVulSummaryList返回参数结构体
  */
-export interface DescribeLoginWhiteCustomListEDRResponse {
+export interface DescribeLocalImageVulSummaryListResponse {
   /**
-   * <p>符合筛选条件的规则总数</p>
+   * <p>总数</p>
    */
   TotalCount?: number
   /**
-   * <p>自定义白名单规则列表（Type 恒为 Custom），为空时返回 []</p>
+   * <p>漏洞概览列表</p>
    */
-  List?: Array<LoginWhiteItem>
+  ImageVulSummaryList?: Array<LocalImageVulSummary>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -14148,6 +15634,44 @@ export interface DeleteDspmPersonalIdentifyRequest {
 }
 
 /**
+ * CreateImageRegistryTimedScanTaskConfig请求参数结构体
+ */
+export interface CreateImageRegistryTimedScanTaskConfigRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>任务名</p>
+   */
+  Name?: string
+  /**
+   * <p>是否启用</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 不启用</li></ul>
+   */
+  Enable?: boolean
+  /**
+   * <p>扫描类别</p><p>枚举值：</p><ul><li>VUL： 漏洞</li><li>VIRUS： 木马</li><li>RISK： 敏感信息</li></ul>
+   */
+  ScanType?: Array<string>
+  /**
+   * <p>定时任务调度配置</p>
+   */
+  Schedule?: ImageScanScheduleConfig
+  /**
+   * <p>扫描目标镜像过滤配置</p>
+   */
+  Target?: ImageScanAssetTarget
+  /**
+   * <p>镜像过滤配置</p>
+   */
+  Filter?: ImageScanRegistryFilter
+  /**
+   * <p>CreateImageRegistryTimedScanTaskConfig</p>
+   */
+  Timeout?: number
+}
+
+/**
  * DescribeSkillScanAlertDetail请求参数结构体
  */
 export interface DescribeSkillScanAlertDetailRequest {
@@ -14314,6 +15838,28 @@ export interface DspmApproverOrder {
    * 对应申请单创建时间。
    */
   CreateTime?: string
+}
+
+/**
+ * DescribeLocalImageTimedScanTaskPreview返回参数结构体
+ */
+export interface DescribeLocalImageTimedScanTaskPreviewResponse {
+  /**
+   * <p>总数</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>预览镜像列表</p>
+   */
+  Images?: Array<LocalTimedScanTaskPreviewInfo>
+  /**
+   * <p>预览数据更新时间</p>
+   */
+  PreviewUpdatedAt?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -14675,6 +16221,20 @@ export interface DescribeClusterDetailRequest {
    * <p>集群ca证书md5值，集群的唯一标识</p>
    */
   ClusterCaMD5?: string
+}
+
+/**
+ * DescribeLocalImageSensitiveFileList请求参数结构体
+ */
+export interface DescribeLocalImageSensitiveFileListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
 }
 
 /**
@@ -15173,80 +16733,21 @@ export interface VulVendorProduct {
 }
 
 /**
- * 漏洞修复任务概要信息
+ * DescribeLocalImageAssociatedClusterList返回参数结构体
  */
-export interface VulFixTaskInfo {
+export interface DescribeLocalImageAssociatedClusterListResponse {
   /**
-   * 修复任务主键ID
+   * <p>本地镜像关联集群信息</p>
    */
-  Id?: number
+  ClusterList?: Array<ImageAssociatedCluster>
   /**
-   * 任务ID
+   * <p>总数</p>
    */
-  TaskId?: number
+  TotalCount?: number
   /**
-   * 修复状态
-枚举值：
-0：初始化
-1：修复中
-2：修复成功
-3：部分修复失败
-4：全部修复失败
-5：停止修复
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  FixStatus?: number
-  /**
-   * 修复资产总数
-   */
-  AssetCount?: number
-  /**
-   * 修复成功数
-   */
-  SuccessCount?: number
-  /**
-   * 修复失败数
-   */
-  FailCount?: number
-  /**
-   * 修复中数量
-   */
-  FixingCount?: number
-  /**
-   * 排队中数量（等待下发或等待快照创建）
-   */
-  QueueCount?: number
-  /**
-   * 修复进度百分比
-取值范围：[0, 100]
-补充说明：计算方式为(SuccessCount+FailCount)/AssetCount×100
-   */
-  Progress?: number
-  /**
-   * 修复成功的漏洞数
-   */
-  SuccessVulCount?: number
-  /**
-   * 修复失败的漏洞数
-   */
-  FailVulCount?: number
-  /**
-   * 修复的漏洞名称列表
-   */
-  VulNames?: Array<string>
-  /**
-   * 修复启动时间
-参数格式：YYYY-MM-DDTHH:mm:ssZ（ISO8601格式）
-   */
-  StartTime?: string
-  /**
-   * 修复结束时间
-参数格式：YYYY-MM-DDTHH:mm:ssZ（ISO8601格式）
-   */
-  EndTime?: string
-  /**
-   * 漏洞维度修复状态列表，每个漏洞的修复状态详情
-   */
-  VulFixStatusList?: Array<VulFixStatusItem>
+  RequestId?: string
 }
 
 /**
@@ -15281,6 +16782,34 @@ export interface EDRRuleTagItem {
    * <p>标签颜色</p>
    */
   Color?: string
+}
+
+/**
+ * DescribeLocalImageAssetOverview请求参数结构体
+ */
+export interface DescribeLocalImageAssetOverviewRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+}
+
+/**
+ * DescribeMandatoryVulSet返回参数结构体
+ */
+export interface DescribeMandatoryVulSetResponse {
+  /**
+   * 漏洞总数
+   */
+  Total?: number
+  /**
+   * 漏洞列表
+   */
+  Data?: Array<VulInfoListItem>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -15392,6 +16921,20 @@ export interface DescribeClusterNamespaceListResponse {
 }
 
 /**
+ * CreateLocalImageVulListExportJob返回参数结构体
+ */
+export interface CreateLocalImageVulListExportJobResponse {
+  /**
+   * <p>导出任务ID</p>
+   */
+  JobID?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeAIAgentCredentialList请求参数结构体
  */
 export interface DescribeAIAgentCredentialListRequest {
@@ -15421,6 +16964,24 @@ export interface DescribeImageSensitiveInfoListRequest {
    * <p>筛选项</p>
    */
   Filter?: Filter
+}
+
+/**
+ * DescribeRiskCenterAssetViewVULRiskList请求参数结构体
+ */
+export interface DescribeRiskCenterAssetViewVULRiskListRequest {
+  /**
+   * 集团账号的成员id
+   */
+  MemberId?: Array<string>
+  /**
+   * 过滤内容
+   */
+  Filter?: Filter
+  /**
+   * 资产标签
+   */
+  Tags?: Array<AssetTag>
 }
 
 /**
@@ -15988,6 +17549,34 @@ export interface StopCSIPManualMalwareScanResponse {
 }
 
 /**
+ * DescribeLocalImageVulList请求参数结构体
+ */
+export interface DescribeLocalImageVulListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+}
+
+/**
+ * CreateLocalImageVulSummaryListExportJob返回参数结构体
+ */
+export interface CreateLocalImageVulSummaryListExportJobResponse {
+  /**
+   * <p>导出任务ID</p>
+   */
+  JobID?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateImageRegistryScanTask请求参数结构体
  */
 export interface CreateImageRegistryScanTaskRequest {
@@ -16015,6 +17604,20 @@ export interface CreateImageRegistryScanTaskRequest {
    * <p>镜像过滤配置</p>
    */
   Filter?: ImageScanRegistryFilter
+}
+
+/**
+ * DescribeImageSensitiveFileWhitelist请求参数结构体
+ */
+export interface DescribeImageSensitiveFileWhitelistRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
 }
 
 /**
@@ -16138,6 +17741,16 @@ export interface DeleteLoginWhiteLearnEDRRequest {
    * <p>全选条件下的筛选条件</p>
    */
   Filters?: Array<EDRFilter>
+}
+
+/**
+ * StopLocalImageScanTask返回参数结构体
+ */
+export interface StopLocalImageScanTaskResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -16772,6 +18385,24 @@ export interface CreateExposureAutoTagRuleRequest {
 }
 
 /**
+ * DescribeLocalImageVulWhitelist返回参数结构体
+ */
+export interface DescribeLocalImageVulWhitelistResponse {
+  /**
+   * <p>总数</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>漏洞白名单列表</p>
+   */
+  WhiteList?: Array<ImageVulWhitelist>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * StopCSIPManualMalwareScan请求参数结构体
  */
 export interface StopCSIPManualMalwareScanRequest {
@@ -16801,6 +18432,16 @@ export interface DescribeRiskCenterServerRiskListResponse {
    * 资产类型枚举
    */
   InstanceTypeLists?: Array<FilterDataObject>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * BatchModifyLocalImageBuildRiskWhitelist返回参数结构体
+ */
+export interface BatchModifyLocalImageBuildRiskWhitelistResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -17179,6 +18820,24 @@ Key为AbnormalBehavior异常行为。
 }
 
 /**
+ * DescribeImageAssociatedSuperNodeList请求参数结构体
+ */
+export interface DescribeImageAssociatedSuperNodeListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>镜像id</p>
+   */
+  Id?: number
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+}
+
+/**
  * DescribeDspmAccessTopologySummary返回参数结构体
  */
 export interface DescribeDspmAccessTopologySummaryResponse {
@@ -17249,9 +18908,27 @@ export interface InstallClusterAgentResponse {
 }
 
 /**
- * ModifyCosMarkInfo返回参数结构体
+ * DescribeImageBuildRiskList返回参数结构体
  */
-export interface ModifyCosMarkInfoResponse {
+export interface DescribeImageBuildRiskListResponse {
+  /**
+   * <p>总数</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>构建风险列表</p>
+   */
+  BuildRiskList?: Array<ImageBuildRisk>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * ModifyImageBuildRiskWhitelist返回参数结构体
+ */
+export interface ModifyImageBuildRiskWhitelistResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -17291,6 +18968,16 @@ export interface DescribeCustomAssetTagCountResponse {
 }
 
 /**
+ * CreateIaCFileReScanTask返回参数结构体
+ */
+export interface CreateIaCFileReScanTaskResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 个人用户信息
  */
 export interface DspmPersonUser {
@@ -17306,6 +18993,24 @@ export interface DspmPersonUser {
    * 手机号
    */
   Phone?: string
+}
+
+/**
+ * ModifyAssetTagsByAssetInfo返回参数结构体
+ */
+export interface ModifyAssetTagsByAssetInfoResponse {
+  /**
+   * <p>状态码</p>
+   */
+  Code?: string
+  /**
+   * <p>信息</p>
+   */
+  Message?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -17347,149 +19052,13 @@ export interface DescribeRiskBucketListRequest {
 }
 
 /**
- * ip列表
+ * DeleteLocalImageSensitiveFileWhitelist返回参数结构体
  */
-export interface IpAssetListVO {
+export interface DeleteLocalImageSensitiveFileWhitelistResponse {
   /**
-   * 资产id
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  AssetId?: string
-  /**
-   * 资产name
-   */
-  AssetName?: string
-  /**
-   * 资产类型
-   */
-  AssetType?: string
-  /**
-   * 地域
-   */
-  Region?: string
-  /**
-   * 云防状态
-   */
-  CFWStatus?: number
-  /**
-   * 资产创建时间
-   */
-  AssetCreateTime?: string
-  /**
-   * 公网IP
-   */
-  PublicIp?: string
-  /**
-   * 公网ip类型
-   */
-  PublicIpType?: number
-  /**
-   * vpc
-   */
-  VpcId?: string
-  /**
-   * vpc名
-   */
-  VpcName?: string
-  /**
-   * appid
-   */
-  AppId?: number
-  /**
-   * 用户uin
-   */
-  Uin?: string
-  /**
-   * 名称
-   */
-  NickName?: string
-  /**
-   * 核心
-   */
-  IsCore?: number
-  /**
-   * 云上
-   */
-  IsCloud?: number
-  /**
-   * 网络攻击
-   */
-  Attack?: number
-  /**
-   * 网络访问
-   */
-  Access?: number
-  /**
-   * 网络拦截
-   */
-  Intercept?: number
-  /**
-   * 入向带宽
-   */
-  InBandwidth?: string
-  /**
-   * 出向带宽
-   */
-  OutBandwidth?: string
-  /**
-   * 入向流量
-   */
-  InFlow?: string
-  /**
-   * 出向流量
-   */
-  OutFlow?: string
-  /**
-   * 最近扫描时间
-   */
-  LastScanTime?: string
-  /**
-   * 端口风险
-   */
-  PortRisk?: number
-  /**
-   * 漏洞风险
-   */
-  VulnerabilityRisk?: number
-  /**
-   * 配置风险
-   */
-  ConfigurationRisk?: number
-  /**
-   * 扫描任务
-   */
-  ScanTask?: number
-  /**
-   * 弱口令
-   */
-  WeakPassword?: number
-  /**
-   * 内容风险
-   */
-  WebContentRisk?: number
-  /**
-   * 标签
-   */
-  Tag?: Array<Tag>
-  /**
-   * eip主键
-   */
-  AddressId?: string
-  /**
-   * MemberId信息
-   */
-  MemberId?: string
-  /**
-   * 风险服务暴露
-   */
-  RiskExposure?: number
-  /**
-   * 是否新资产 1新
-   */
-  IsNewAsset?: number
-  /**
-   * 资产认证状态，0-待认证，1-认证成功，2-认证中，3+-认证失败
-   */
-  VerifyStatus?: number
+  RequestId?: string
 }
 
 /**
@@ -17711,6 +19280,24 @@ export interface DescribeBaselineSubTaskListResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeLocalImageAssociatedSuperNodeList请求参数结构体
+ */
+export interface DescribeLocalImageAssociatedSuperNodeListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>镜像id</p>
+   */
+  Id?: number
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
 }
 
 /**
@@ -17947,29 +19534,37 @@ export interface DescribeEDRScanTaskDetailRequest {
 }
 
 /**
- * CLB后端服务
+ * CreateScanStatisticExportJob请求参数结构体
  */
-export interface ClbTargetItem {
+export interface CreateScanStatisticExportJobRequest {
   /**
-   * <p>实例ID</p>
+   * <p>集团账号的成员id</p>
    */
-  InstanceID?: string
+  MemberId?: Array<string>
   /**
-   * <p>实例名称</p>
+   * 过滤内容
    */
-  InstanceName?: string
+  Filter?: Filter
   /**
-   * <p>内网IP地址</p>
+   * 分页大小
    */
-  PrivateIpAddresses?: string
+  Limit?: number
   /**
-   * <p>网卡ID</p>
+   * 偏移量
    */
-  EniID?: string
+  Offset?: number
   /**
-   * <p>端口</p>
+   * 排序类型
    */
-  Port?: number
+  Order?: string
+  /**
+   * 排序字段
+   */
+  By?: string
+  /**
+   * 体检任务id
+   */
+  TaskLogId?: string
 }
 
 /**
@@ -18052,6 +19647,60 @@ export interface DescribeSkillScanResultRequest {
    * <p>报告签名地址有效期<br>单位：小时<br>默认值：8760（1年）<br>补充说明：对返回的 ReportURL 生效</p>
    */
   ReportURLExpireHours?: number
+}
+
+/**
+ * 镜像敏感文件信息
+ */
+export interface ImageSensitiveFile {
+  /**
+   * <p>镜像Id</p>
+   */
+  Id?: number
+  /**
+   * <p>镜像层Id</p>
+   */
+  LayerId?: string
+  /**
+   * <p>类别</p>
+   */
+  Category?: Array<string>
+  /**
+   * <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+   */
+  Level?: string
+  /**
+   * <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  FirstFoundTime?: string
+  /**
+   * <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  LatestFoundTime?: string
+  /**
+   * <p>文件路径</p>
+   */
+  FilePath?: string
+  /**
+   * <p>文件名</p>
+   */
+  FileName?: string
+  /**
+   * <p>影响仓库镜像数</p>
+   */
+  AffectedRegistryImageCount?: number
+  /**
+   * <p>影响CICD镜像数</p>
+   */
+  AffectedCICDImageCount?: number
+  /**
+   * <p>风险文件md5</p>
+   */
+  FileMd5?: string
+  /**
+   * <p>风险文件聚合id</p>
+   */
+  SecretFileAggId?: string
 }
 
 /**
@@ -18762,6 +20411,88 @@ export interface CreateCFGRiskPDFReportExportJobRequest {
 }
 
 /**
+ * 账号的容器镜像扫描配额信息
+ */
+export interface UserImageScanInfo {
+  /**
+   * 账号 AppID。
+   */
+  AppID?: number
+  /**
+   * 账号 UIN。账号不在集团成员中时为空字符串。
+   */
+  Uin?: string
+  /**
+   * 账号昵称。账号不在集团成员中时为空字符串。
+   */
+  NickName?: string
+  /**
+   * 所属订单的容器镜像扫描配额，单位：次。正式订单为购买量，试用订单为试用发放量。无配额时为 0。
+   */
+  ImageScanNum?: number
+  /**
+   * 所属订单在当前计费周期内已使用的配额，单位：次。按计费周期重置。无配额时为 0。
+   */
+  UsedCount?: number
+  /**
+   * 所属订单是否为试用订单
+枚举值：
+0：非试用（正式、隔离订单或无订单）
+1：试用中
+试用订单与正式订单的配额字段口径相同，前端据此区分试用中的账号。
+   */
+  TrialStatus?: number
+  /**
+   * 是否被其他账号共享容器镜像扫描配额
+枚举值：
+1：被共享
+2：未被共享
+账号已自行购买时恒为 2。
+   */
+  IsShared?: number
+  /**
+   * 是否自行购买容器镜像扫描配额（包含正式、隔离、试用中的订单）
+枚举值：
+1：自行购买
+2：未自行购买
+   */
+  IsSelfBuy?: number
+  /**
+   * 配额所属订单的账号 AppID。自行购买时为账号自身，被共享时为共享来源账号，无配额时为 0。
+   */
+  ShareFromAppID?: number
+  /**
+   * ShareFromAppID 对应账号的昵称。无配额或该账号不在集团成员中时为空字符串。
+   */
+  ShareFromNickName?: string
+  /**
+   * 账号在集团中的角色
+枚举值：
+admin：管理员
+delegatedAdmin：委派管理员
+member：普通成员
+账号不在集团成员中时为空字符串。
+   */
+  Role?: string
+  /**
+   * 账号所属部门名称。未设置部门时为空字符串。
+   */
+  Department?: string
+  /**
+   * 账号所属云类型
+枚举值：
+0：腾讯云
+1：亚马逊云
+2：微软云
+3：谷歌云
+4：阿里云
+5：华为云
+6：腾讯私有云
+   */
+  CloudType?: number
+}
+
+/**
  * ModifyDspmIdentifyInfo返回参数结构体
  */
 export interface ModifyDspmIdentifyInfoResponse {
@@ -18769,6 +20500,32 @@ export interface ModifyDspmIdentifyInfoResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * CreateImageBuildRiskWhitelist请求参数结构体
+ */
+export interface CreateImageBuildRiskWhitelistRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>构建风险规则id</p>
+   */
+  BuildRuleIds?: Array<number | bigint>
+  /**
+   * <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+   */
+  Scope?: number
+  /**
+   * <p>备注</p>
+   */
+  Remark?: string
+  /**
+   * <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+   */
+  Status?: number
 }
 
 /**
@@ -18918,6 +20675,16 @@ export interface VulScanTask {
 }
 
 /**
+ * CreateLocalImageBuildRiskWhitelist返回参数结构体
+ */
+export interface CreateLocalImageBuildRiskWhitelistResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeScanReportList请求参数结构体
  */
 export interface DescribeScanReportListRequest {
@@ -18953,6 +20720,20 @@ export interface ModifySkillScanAlertStatusResponse {
    * 成功修改的告警数量
    */
   SuccessCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * CreateLocalImageAssociatedHostListExportJob返回参数结构体
+ */
+export interface CreateLocalImageAssociatedHostListExportJobResponse {
+  /**
+   * <p>导出任务ID</p>
+   */
+  JobID?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -19010,77 +20791,33 @@ export interface DescribeDspmIdentifyComplianceCategoryRuleListRequest {
 }
 
 /**
- * 资产账号信息
+ * CreateAssetBaselineRiskExportJob请求参数结构体
  */
-export interface DspmAssetAccount {
+export interface CreateAssetBaselineRiskExportJobRequest {
   /**
-   * 账号名
+   * <p>资产唯一标识（UUID），与 AssetType 组合定位具体资产。</p>
    */
-  Account?: string
+  AssetUniqueID: string
   /**
-   * 主机地址
+   * <p>资产类型。取值：HOST（主机）、CLUSTER（集群）。</p>
    */
-  Host?: string
+  AssetType: string
   /**
-   * 账号类型。 0-未定义 1-服务账号 2-个人账号 3-临时账号
+   * <p>资产所属appid</p>
    */
-  AccountType?: number
+  AssetAppID: number
   /**
-   * 所属对象。uin或个人id
+   * <p>导出任务名字</p>
    */
-  Subject?: string
+  Name: string
   /**
-   * 权限信息
+   * <p>集团账号的成员id</p>
    */
-  Privilege?: DspmDbAccountPrivilege
+  MemberId?: Array<string>
   /**
-   * 状态。 0-不活跃 1-活跃 2-已删除
+   * <p>通用过滤条件。支持字段：ItemName（检测项名称，模糊）、PolicyName（所属基线名称，模糊）、InstanceName（主机名称，模糊）、InstanceID（实例ID，精准）、IP（IP 地址，模糊）。不同 Name 之间为且关系，同一 Name 下多个 Values 为或关系。</p>
    */
-  Status?: number
-  /**
-   * 账号创建时间。
-   */
-  CreateTime?: string
-  /**
-   * 访问权限生效时间。
-   */
-  ValidateFrom?: string
-  /**
-   * 访问权限失效时间。
-   */
-  ValidateTo?: string
-  /**
-   * 备注
-   */
-  Remark?: string
-  /**
-   * 资产id
-   */
-  AssetId?: string
-  /**
-   * 是否新账号
-   */
-  IsNewAccount?: number
-  /**
-   * 身份类型。非身份账号为null。0-未定义 2-长期身份 3-临时身份
-   */
-  IdentifyType?: number
-  /**
-   * 所属云账号uin用户。
-   */
-  OwnerUin?: DspmUinUser
-  /**
-   * 所属个人用户信息。
-   */
-  Person?: DspmPersonUser
-  /**
-   * 风险统计信息
-   */
-  RiskCount?: DspmRiskCount
-  /**
-   * 预设权限。
-   */
-  PresetPrivilege?: DspmDbAccountPrivilege
+  Filters?: Array<Filters>
 }
 
 /**
@@ -19878,9 +21615,22 @@ export interface DescribeSecurityScoreRuleRequest {
 }
 
 /**
- * DescribeRiskScanCronConfig请求参数结构体
+ * DescribeLocalImageAssetComponentList返回参数结构体
  */
-export type DescribeRiskScanCronConfigRequest = null
+export interface DescribeLocalImageAssetComponentListResponse {
+  /**
+   * <p>总数</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>资产组件信息列表</p>
+   */
+  ComponentList?: Array<LocalAssetComponent>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
 
 /**
  * CreateExposureAutoTagRule返回参数结构体
@@ -20842,17 +22592,43 @@ export interface DeleteImageRegistryTimedScanTaskConfigResponse {
 }
 
 /**
- * CreateClusterListExportJob返回参数结构体
+ * 镜像敏感文件分类信息
  */
-export interface CreateClusterListExportJobResponse {
+export interface ImageSensitiveFileCategoryItem {
   /**
-   * <p>任务id</p>
+   * <p>镜像敏感文件中文分类</p>
    */
-  JobId?: string
+  Category?: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>镜像敏感文件英文分类</p>
    */
-  RequestId?: string
+  CategoryEn?: string
+}
+
+/**
+ * CreateLocalImageSensitiveFileWhitelist请求参数结构体
+ */
+export interface CreateLocalImageSensitiveFileWhitelistRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>敏感文件聚合Id</p>
+   */
+  SecretFileAggIds?: Array<string>
+  /**
+   * <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+   */
+  Scope?: number
+  /**
+   * <p>备注</p>
+   */
+  Remark?: string
+  /**
+   * <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+   */
+  Status?: number
 }
 
 /**
@@ -20952,6 +22728,24 @@ export interface DescribeClusterSummaryRequest {
 }
 
 /**
+ * DescribeUserNetScanInfoList返回参数结构体
+ */
+export interface DescribeUserNetScanInfoListResponse {
+  /**
+   * 各账号的网络风险扫描配额信息列表，按 AppID 升序返回，最多为组织成员数。
+   */
+  List?: Array<UserNetScanInfo>
+  /**
+   * 列表中的账号总数。
+   */
+  Count?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 风险调用记录详情
  */
 export interface RiskCallRecord {
@@ -20979,6 +22773,36 @@ export interface RiskCallRecord {
    * 调用次数
    */
   CallCount?: number
+}
+
+/**
+ * DescribeProcessDaemonHost请求参数结构体
+ */
+export interface DescribeProcessDaemonHostRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>Name - string - 是否必填：否 - 主机名 InstanceId - string - 是否必填：否 - 实例ID PublicIp - string - 是否必填：否 - 公网IP PrivateIp - string - 是否必填：否 - 私网IP</p>
+   */
+  Filters?: Array<EDRFilter>
+  /**
+   * <p>限制条数,默认10,最大100</p>
+   */
+  Limit?: number
+  /**
+   * <p>偏移量,默认0</p>
+   */
+  Offset?: number
+  /**
+   * <p>排序方式: [ASC:升序|DESC:降序]</p>
+   */
+  Order?: string
+  /**
+   * <p>可选排序列: [Id]</p>
+   */
+  By?: string
 }
 
 /**
@@ -21224,25 +23048,9 @@ export interface ModifyVulWhitelistSwitchRequest {
 }
 
 /**
- * ModifyCSIPRaspLicenseUnBinds返回参数结构体
+ * DeleteLocalImageScanTask返回参数结构体
  */
-export interface ModifyCSIPRaspLicenseUnBindsResponse {
-  /**
-   * <p>总数</p>
-   */
-  Total?: number
-  /**
-   * <p>成功数</p>
-   */
-  SuccessNum?: number
-  /**
-   * <p>失败数</p>
-   */
-  FailedNum?: number
-  /**
-   * <p>失败明细</p>
-   */
-  FailedList?: Array<LicenseUnbindFailedItem>
+export interface DeleteLocalImageScanTaskResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -21399,6 +23207,54 @@ export interface AssetCluster {
    * 云资产类型：0：腾讯云，1：aws，2：azure
    */
   CloudType?: number
+}
+
+/**
+ * ModifyImageSensitiveFileWhitelist请求参数结构体
+ */
+export interface ModifyImageSensitiveFileWhitelistRequest {
+  /**
+   * <p>木马白名单id</p>
+   */
+  RuleId: number
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>白名单生效范围</p>
+   */
+  Scope?: number
+  /**
+   * <p>备注</p>
+   */
+  Remark?: string
+  /**
+   * <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+   */
+  Status?: number
+  /**
+   * <p>白名单名称</p>
+   */
+  Name?: string
+}
+
+/**
+ * DescribeLocalImageVirusList返回参数结构体
+ */
+export interface DescribeLocalImageVirusListResponse {
+  /**
+   * <p>总数</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>木马列表</p>
+   */
+  VirusList?: Array<LocalImageVirus>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -21741,17 +23597,17 @@ export interface DspmAddIdentifyLevelItem {
 }
 
 /**
- * CreateBaselineFixRecordExportJob返回参数结构体
+ * DescribeSubnetAssets请求参数结构体
  */
-export interface CreateBaselineFixRecordExportJobResponse {
+export interface DescribeSubnetAssetsRequest {
   /**
-   * <p>导出任务ID，异步导出任务唯一标识，用于查询任务状态与获取下载链接。</p>
+   * 集团账号的成员id
    */
-  JobId?: string
+  MemberId?: Array<string>
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * 过滤参数
    */
-  RequestId?: string
+  Filter?: Filter
 }
 
 /**
@@ -22190,6 +24046,16 @@ export interface ModifyDspmIdentifyComplianceGroupStatusResponse {
 }
 
 /**
+ * ModifyLocalImageSensitiveFileWhitelist返回参数结构体
+ */
+export interface ModifyLocalImageSensitiveFileWhitelistResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeCWPMachineWebServices返回参数结构体
  */
 export interface DescribeCWPMachineWebServicesResponse {
@@ -22444,6 +24310,24 @@ export interface ModifyDspmIdentifyCategoryRequest {
 }
 
 /**
+ * BatchModifyLocalImageBuildRiskWhitelist请求参数结构体
+ */
+export interface BatchModifyLocalImageBuildRiskWhitelistRequest {
+  /**
+   * <p>敏感信息白名单id</p>
+   */
+  RuleId: Array<number | bigint>
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>白名单状态</p>
+   */
+  Status?: number
+}
+
+/**
  * DescribeCWPMachineUsers返回参数结构体
  */
 export interface DescribeCWPMachineUsersResponse {
@@ -22455,6 +24339,24 @@ export interface DescribeCWPMachineUsersResponse {
    * <p>总数</p>
    */
   Total?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * ModifyOrganizationAutoShareConfig返回参数结构体
+ */
+export interface ModifyOrganizationAutoShareConfigResponse {
+  /**
+   * <p>请求处理结果。取值：0（配置已保存）。</p>
+   */
+  Result?: number
+  /**
+   * <p>保存结果说明。保存成功时为 success。</p>
+   */
+  Msg?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -22568,6 +24470,20 @@ export interface ModifyImageSensitiveWhitelistRequest {
    * <p>备注</p>
    */
   Remark?: string
+}
+
+/**
+ * DescribeImageBuildRiskWhitelist请求参数结构体
+ */
+export interface DescribeImageBuildRiskWhitelistRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
 }
 
 /**
@@ -22783,17 +24699,21 @@ export interface ModifyExposureAutoTagRuleRequest {
 }
 
 /**
- * ModifyUebaRuleSwitch返回参数结构体
+ * ModifyShareQuota返回参数结构体
  */
-export interface ModifyUebaRuleSwitchResponse {
+export interface ModifyShareQuotaResponse {
   /**
-   * 0成功，1失败
+   * 请求处理结果。取值：0（请求已被正常处理，含部分账号被剔除或部分模块写入失败），明细见 ModuleResults。
    */
-  Code?: number
+  Result?: number
   /**
-   * 返回信息
+   * 请求级结果说明。全部模块写入成功时为 success；任一模块失败时为 partial failure: <模块名列表>，模块级明细见 ModuleResults。
    */
   Msg?: string
+  /**
+   * 各模块处理结果列表，顺序与请求 ModuleList 一致，最多 8 个。
+   */
+  ModuleResults?: Array<ModifyShareQuotaModuleResult>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -23070,6 +24990,76 @@ export interface LogValueInfo {
 }
 
 /**
+ * DescribeLogAnalysisSearch请求参数结构体
+ */
+export interface DescribeLogAnalysisSearchRequest {
+  /**
+   * <p>开始时间</p>
+   */
+  From: number
+  /**
+   * <p>结束时间</p>
+   */
+  To: number
+  /**
+   * <p>查询条件</p>
+   */
+  Query: string
+  /**
+   * <p>语法</p>
+   */
+  SyntaxRule: number
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>主题</p>
+   */
+  Topics?: Array<LogContextInfo>
+  /**
+   * <p>排序</p>
+   */
+  Sort?: string
+  /**
+   * <p>limit</p>
+   */
+  Limit?: number
+  /**
+   * <p>offset</p>
+   */
+  Offset?: number
+  /**
+   * <p>采样</p>
+   */
+  SamplingRate?: number
+  /**
+   * <p>是否高亮</p>
+   */
+  HighLight?: boolean
+  /**
+   * <p>是否采用新分析</p>
+   */
+  UseNewAnalysis?: boolean
+  /**
+   * <p>查询优化</p>
+   */
+  QueryOptimize?: number
+  /**
+   * <p>主题id</p>
+   */
+  TopicId?: string
+  /**
+   * <p>上下文信息</p>
+   */
+  Context?: string
+  /**
+   * <p>查询类型</p>
+   */
+  SubQueryTypes?: Array<string>
+}
+
+/**
  * DescribeDspmAccessTopologyIps请求参数结构体
  */
 export interface DescribeDspmAccessTopologyIpsRequest {
@@ -23169,6 +25159,48 @@ export interface DescribeCLSLogListV3Request {
    * <p>查询类型</p>
    */
   SubQueryTypes?: Array<string>
+}
+
+/**
+ * 本地镜像定时任务预览镜像信息
+ */
+export interface LocalTimedScanTaskPreviewInfo {
+  /**
+   * <p>预览数据id</p>
+   */
+  Id?: number
+  /**
+   * <p>镜像id</p>
+   */
+  ImageId?: string
+  /**
+   * <p>镜像名</p>
+   */
+  ImageName?: string
+  /**
+   * <p>定时任务所属账号名</p>
+   */
+  OwnerAccountName?: string
+  /**
+   * <p>定时任务所属账号uin</p>
+   */
+  OwnerUin?: string
+  /**
+   * <p>定时任务所属账号appid</p>
+   */
+  OwnerAppId?: number
+  /**
+   * <p>是否最新镜像</p>
+   */
+  IsLatestImage?: boolean
+  /**
+   * <p>镜像地址</p>
+   */
+  ImageRepoAddress?: string
+  /**
+   * <p>镜像tag</p>
+   */
+  ImageTag?: string
 }
 
 /**
@@ -23629,6 +25661,46 @@ export interface Location {
 }
 
 /**
+ * CreateLocalImageVirusWhitelist返回参数结构体
+ */
+export interface CreateLocalImageVirusWhitelistResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DescribeRiskCenterScanPlans请求参数结构体
+ */
+export interface DescribeRiskCenterScanPlansRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * 排序类型
+   */
+  Order?: string
+  /**
+   * 排序字段
+   */
+  By?: string
+  /**
+   * 过滤内容
+   */
+  Filters?: Array<Filters>
+  /**
+   * 分页大小
+   */
+  Limit?: number
+  /**
+   * 偏移量
+   */
+  Offset?: number
+}
+
+/**
  * DescribeSecurityGroupBindCVMs返回参数结构体
  */
 export interface DescribeSecurityGroupBindCVMsResponse {
@@ -23640,6 +25712,28 @@ export interface DescribeSecurityGroupBindCVMsResponse {
    * <p>返回的实例ID数量，即 InstanceIDs 的元素个数<br>取值范围：[0, 2000]</p>
    */
   TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DescribeSkillScanUsageStat返回参数结构体
+ */
+export interface DescribeSkillScanUsageStatResponse {
+  /**
+   * 总消耗次数总和
+   */
+  DeductCount?: number
+  /**
+   * 预付费消耗次数总和
+   */
+  PrepaidCount?: number
+  /**
+   * 后付费消耗次数总和
+   */
+  PostpaidCount?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -25151,6 +27245,20 @@ export interface CosPermissionInfo {
 }
 
 /**
+ * DeleteLocalImageSensitiveFileWhitelist请求参数结构体
+ */
+export interface DeleteLocalImageSensitiveFileWhitelistRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>敏感信息白名单id</p>
+   */
+  RuleId?: Array<number | bigint>
+}
+
+/**
  * 反查域名信息
  */
 export interface DomainInfo {
@@ -25361,6 +27469,20 @@ export interface Tag {
    * 标签值。
    */
   Value: string
+}
+
+/**
+ * CreateImageSensitiveFileListExportJob返回参数结构体
+ */
+export interface CreateImageSensitiveFileListExportJobResponse {
+  /**
+   * <p>导出任务ID</p>
+   */
+  JobID?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -25598,6 +27720,20 @@ export interface LogAnalysisSplunkConfig {
 }
 
 /**
+ * CreateLocalImageVirusListExportJob返回参数结构体
+ */
+export interface CreateLocalImageVirusListExportJobResponse {
+  /**
+   * <p>导出任务ID</p>
+   */
+  JobID?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ModifySandboxFileRule请求参数结构体
  */
 export interface ModifySandboxFileRuleRequest {
@@ -25613,6 +27749,56 @@ export interface ModifySandboxFileRuleRequest {
    * <p>规则内容</p>
    */
   RuleContent?: CommandSandboxFileRuleBase
+}
+
+/**
+ * 容器镜像构建指令风险白名单
+ */
+export interface ImageBuildRiskWhitelist {
+  /**
+   * <p>敏感信息白名单id</p>
+   */
+  RuleId?: number
+  /**
+   * <p>风险规则id</p>
+   */
+  BuildRuleId?: number
+  /**
+   * <p>风险规则名</p>
+   */
+  RuleName?: string
+  /**
+   * <p>构建风险白名单名</p>
+   */
+  Name?: string
+  /**
+   * <p>白名单所属账号名</p>
+   */
+  OwnerAccountName?: string
+  /**
+   * <p>白名单所属账号uin</p>
+   */
+  OwnerUin?: string
+  /**
+   * <p>白名单所属账号appid</p>
+   */
+  OwnerAppId?: number
+  /**
+   * <p>备注</p>
+   */
+  Remark?: string
+  /**
+   * <p>白名单范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+   */
+  Scope?: number
+  /**
+   * <p>生效状态</p><p>枚举值：</p><ul><li>0： 白名单失效</li><li>1： 白名单生效</li></ul>
+   */
+  Status?: number
+  /**
+   * <p>更新时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  UpdateTime?: string
 }
 
 /**
@@ -26186,17 +28372,21 @@ OFF：禁用
 }
 
 /**
- * DownloadDspmExportLog返回参数结构体
+ * DescribeLocalImageAssetComponentRelatedImageList请求参数结构体
  */
-export interface DownloadDspmExportLogResponse {
+export interface DescribeLocalImageAssetComponentRelatedImageListRequest {
   /**
-   * <p>下载URL</p>
+   * <p>集团账号的成员id</p>
    */
-  Url?: string
+  MemberId?: Array<string>
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>组件id</p>
    */
-  RequestId?: string
+  Id?: string
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
 }
 
 /**
@@ -26399,13 +28589,17 @@ export interface CreateVulRisksExportJobRequest {
 }
 
 /**
- * CreateAssetProcessExportJob返回参数结构体
+ * DescribeHostImageList返回参数结构体
  */
-export interface CreateAssetProcessExportJobResponse {
+export interface DescribeHostImageListResponse {
   /**
-   * 导出任务ID
+   * <p>镜像总数（filter 后）。</p>
    */
-  JobId?: string
+  TotalCount?: number
+  /**
+   * <p>镜像列表。</p>
+   */
+  List?: Array<LocalImageListItem>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -26413,17 +28607,81 @@ export interface CreateAssetProcessExportJobResponse {
 }
 
 /**
- * 主机所属项目
+ * CreateLocalImageSensitiveFileWhitelist返回参数结构体
  */
-export interface ProjectInfo {
+export interface CreateLocalImageSensitiveFileWhitelistResponse {
   /**
-   * <p>项目名</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  ProjectName?: string
+  RequestId?: string
+}
+
+/**
+ * ModifyCosAuditObjectSampleRate请求参数结构体
+ */
+export interface ModifyCosAuditObjectSampleRateRequest {
   /**
-   * <p>项目id</p>
+   * <p>集团账号的成员id</p>
    */
-  ProjectId?: number
+  MemberId?: Array<string>
+  /**
+   * <p>存储桶资产id集合</p>
+   */
+  BucketIdSet?: Array<number | bigint>
+  /**
+   * <p>采样率集合</p>
+   */
+  SampleRateSet?: Array<number>
+  /**
+   * <p>appid；传 DefaultSampleRate 时必填；只修改已有桶时可选</p>
+   */
+  TargetAppId?: number
+  /**
+   * <p>传入时修改 TargetAppId 的新增桶默认值； 不传时不修改默认值</p><p>取值范围：[0.001, 1]</p>
+   */
+  DefaultSampleRate?: number
+}
+
+/**
+ * 镜像敏感文件信息命中详情
+ */
+export interface ImageSensitiveFileMatchDetail {
+  /**
+   * <p>风险起始所在行号</p>
+   */
+  StartLine?: number
+  /**
+   * <p>风险结束所在行号</p>
+   */
+  EndLine?: number
+  /**
+   * <p>脱敏后的风险信息</p>
+   */
+  MatchData?: string
+  /**
+   * <p>命中规则id</p>
+   */
+  RuleId?: string
+  /**
+   * <p>命中规则名</p>
+   */
+  RuleName?: string
+  /**
+   * <p>命中规则分类</p>
+   */
+  Category?: string
+  /**
+   * <p>规则描述信息</p>
+   */
+  Description?: string
+  /**
+   * <p>风险修复建议</p>
+   */
+  FixSuggestion?: string
+  /**
+   * <p>风险级别</p><p>枚举值：</p><ul><li>LOW： 低风险</li><li>MEDIUM： 中分线</li><li>HIGH： 高风险</li><li>CRITICAL： 严重风险</li></ul>
+   */
+  Level?: string
 }
 
 /**
@@ -26877,21 +29135,31 @@ export interface ModifyLoginWhiteLearnEDRRequest {
 }
 
 /**
- * DescribeDspmAssetAccountIdentify请求参数结构体
+ * DeleteLocalImageVirusWhitelist返回参数结构体
  */
-export interface DescribeDspmAssetAccountIdentifyRequest {
+export interface DeleteLocalImageVirusWhitelistResponse {
   /**
-   * 集团账号的成员id
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  MemberId?: Array<string>
+  RequestId?: string
+}
+
+/**
+ * DescribeImageAssociatedSuperNodeList返回参数结构体
+ */
+export interface DescribeImageAssociatedSuperNodeListResponse {
   /**
-   * 资产id
+   * <p>超级节点列表</p>
    */
-  AssetId?: string
+  NodeList?: Array<ImageAssociatedSuperNode>
   /**
-   * 筛选项
+   * <p>总数</p>
    */
-  Filter?: Filter
+  TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -27543,6 +29811,24 @@ export interface DbAssetInfo {
    * tag信息
    */
   Tag?: Array<Tag>
+}
+
+/**
+ * DescribeLocalImageBuildRiskWhitelist返回参数结构体
+ */
+export interface DescribeLocalImageBuildRiskWhitelistResponse {
+  /**
+   * <p>总数</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>构建风险白名单列表</p>
+   */
+  WhiteList?: Array<ImageBuildRiskWhitelist>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -28239,17 +30525,9 @@ export interface DescribeRiskCenterVULViewVULRiskListRequest {
 }
 
 /**
- * ModifyOrganizationAutoShareConfig返回参数结构体
+ * CreateLocalImageScanTask返回参数结构体
  */
-export interface ModifyOrganizationAutoShareConfigResponse {
-  /**
-   * <p>请求处理结果。取值：0（配置已保存）。</p>
-   */
-  Result?: number
-  /**
-   * <p>保存结果说明。保存成功时为 success。</p>
-   */
-  Msg?: string
+export interface CreateLocalImageScanTaskResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -28689,18 +30967,9 @@ export interface LogAnalysisPayItem {
 }
 
 /**
- * DescribeLogAnalysisCategoryTree返回参数结构体
+ * DescribeCspmShardConfig请求参数结构体
  */
-export interface DescribeLogAnalysisCategoryTreeResponse {
-  /**
-   * 日志类型
-   */
-  CategoryList?: Array<LogAnalysisProductCategory>
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
-}
+export type DescribeCspmShardConfigRequest = null
 
 /**
  * DescribeDspmRisk请求参数结构体
@@ -29117,6 +31386,20 @@ export interface CreateRiskDetailExportJobRequest {
 }
 
 /**
+ * DeleteLocalImageScanTask请求参数结构体
+ */
+export interface DeleteLocalImageScanTaskRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>扫描任务id</p>
+   */
+  TaskId?: Array<number | bigint>
+}
+
+/**
  * DescribeClusterPodDetail请求参数结构体
  */
 export interface DescribeClusterPodDetailRequest {
@@ -29128,6 +31411,16 @@ export interface DescribeClusterPodDetailRequest {
    * <p>集团账号的成员id</p>
    */
   MemberId?: Array<string>
+}
+
+/**
+ * ModifyLocalImageBuildRiskWhitelist返回参数结构体
+ */
+export interface ModifyLocalImageBuildRiskWhitelistResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -29153,6 +31446,16 @@ export interface DescribeDspmPersonalIdentifyListRequest {
    * 筛选项
    */
   Filter?: Filter
+}
+
+/**
+ * CreateLocalImageVulWhitelist返回参数结构体
+ */
+export interface CreateLocalImageVulWhitelistResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -29339,13 +31642,17 @@ export interface DescribeDbAssetsRequest {
 }
 
 /**
- * AddLoginWhiteLists返回参数结构体
+ * DescribeLocalImageAssetList返回参数结构体
  */
-export interface AddLoginWhiteListsResponse {
+export interface DescribeLocalImageAssetListResponse {
   /**
-   * <p>重复添加的提示列表</p>
+   * <p>总数</p>
    */
-  DuplicateHosts?: Array<DuplicateHosts>
+  TotalCount?: number
+  /**
+   * <p>镜像信息</p>
+   */
+  ImageList?: Array<LocalImageAssetInfo>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -29574,6 +31881,20 @@ export interface CloudFromCnt {
  * BatchModifyImageRegistryTimedScanTaskConfig返回参数结构体
  */
 export interface BatchModifyImageRegistryTimedScanTaskConfigResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DescribeEdrAlertMultiAttackStages返回参数结构体
+ */
+export interface DescribeEdrAlertMultiAttackStagesResponse {
+  /**
+   * <p>多攻击阶段详情</p>
+   */
+  List?: Array<MultiAttackStageItem>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -29819,6 +32140,20 @@ export interface ClbListenerListInfo {
 }
 
 /**
+ * ModifyBaselineSyncConf请求参数结构体
+ */
+export interface ModifyBaselineSyncConfRequest {
+  /**
+   * <p>待更新的基线同步配置。</p>
+   */
+  SyncConf: BaselineSyncConf
+  /**
+   * 集团账号场景下的成员账号 Appid 列表。非集团账号或仅查询当前账号时传空。
+   */
+  MemberId?: Array<string>
+}
+
+/**
  * 访问密钥账号信息
  */
 export interface AccessKeyUser {
@@ -30005,6 +32340,32 @@ export interface DescribeDspmAccessTopologySummaryRequest {
 }
 
 /**
+ * CreateLocalImageAssociatedContainerListExportJob请求参数结构体
+ */
+export interface CreateLocalImageAssociatedContainerListExportJobRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>镜像id</p>
+   */
+  Id?: number
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+  /**
+   * <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+   */
+  Save?: number
+  /**
+   * <p>导出文件名</p>
+   */
+  ExportName?: string
+}
+
+/**
  * DescribeAIAgentOverview返回参数结构体
  */
 export interface DescribeAIAgentOverviewResponse {
@@ -30128,6 +32489,52 @@ export interface DescribeDbAssetsResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 资产中组件信息
+ */
+export interface LocalAssetComponent {
+  /**
+   * <p>组件名</p>
+   */
+  Name?: string
+  /**
+   * <p>组件版本</p>
+   */
+  Version?: string
+  /**
+   * <p>组件类型</p>
+   */
+  Type?: string
+  /**
+   * <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  FirstFoundTime?: string
+  /**
+   * <p>最后发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  LatestFoundTime?: string
+  /**
+   * <p>组件id</p>
+   */
+  Id?: string
+  /**
+   * <p>组件所属账号名</p>
+   */
+  OwnerAccountName?: string
+  /**
+   * <p>组件所属账号appid</p>
+   */
+  OwnerAppId?: number
+  /**
+   * <p>组件所属账号uin</p>
+   */
+  OwnerUin?: string
+  /**
+   * <p>影响本地镜像数</p>
+   */
+  AffectedLocalImageCount?: number
 }
 
 /**
@@ -30575,6 +32982,20 @@ MONITOR：告警
 }
 
 /**
+ * CreateLocalImageAssetListExportJob返回参数结构体
+ */
+export interface CreateLocalImageAssetListExportJobResponse {
+  /**
+   * <p>导出任务ID</p>
+   */
+  JobID?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * KeyValue对
  */
 export interface KeyValue {
@@ -30640,6 +33061,112 @@ export interface DescribeExposureAutoTagAttributeRequest {
    * <p>集团账号的成员id</p>
    */
   MemberId?: Array<string>
+}
+
+/**
+ * 网卡资产
+ */
+export interface NICAsset {
+  /**
+   * appid
+   */
+  AppId?: string
+  /**
+   * uin
+   */
+  Uin?: string
+  /**
+   * 资产ID
+   */
+  AssetId?: string
+  /**
+   * 资产名
+   */
+  AssetName?: string
+  /**
+   * 资产类型
+   */
+  AssetType?: string
+  /**
+   * 私有ip
+   */
+  PrivateIp?: string
+  /**
+   * 公网ip
+   */
+  PublicIp?: string
+  /**
+   * 区域
+   */
+  Region?: string
+  /**
+   * 私有网络id
+   */
+  VpcId?: string
+  /**
+   * 私有网络名
+   */
+  VpcName?: string
+  /**
+   * 标签
+   */
+  Tag?: Array<Tag>
+  /**
+   * 出向峰值带宽
+   */
+  OutboundPeakBandwidth?: string
+  /**
+   * 入向峰值带宽
+   */
+  InboundPeakBandwidth?: string
+  /**
+   * 出站累计流量
+   */
+  OutboundCumulativeFlow?: string
+  /**
+   * 入站累计流量
+   */
+  InboundCumulativeFlow?: string
+  /**
+   * 网络攻击
+   */
+  NetworkAttack?: number
+  /**
+   * 暴露端口
+   */
+  ExposedPort?: number
+  /**
+   * 暴露漏洞
+   */
+  ExposedVUL?: number
+  /**
+   * 配置风险
+   */
+  ConfigureRisk?: number
+  /**
+   * 创建时间
+   */
+  CreateTime?: string
+  /**
+   * 任务数
+   */
+  ScanTask?: number
+  /**
+   * 最后扫描时间
+   */
+  LastScanTime?: string
+  /**
+   * 昵称
+   */
+  Nick?: string
+  /**
+   * 是否核心
+   */
+  IsCore?: number
+  /**
+   * 是否新资产 1新
+   */
+  IsNewAsset?: number
 }
 
 /**
@@ -30831,21 +33358,65 @@ export interface DspmAssetIdentifyTaskStatus {
 }
 
 /**
- * ModifyDspmApproveStatus请求参数结构体
+ * DescribeLocalImageAssetOverview返回参数结构体
  */
-export interface ModifyDspmApproveStatusRequest {
+export interface DescribeLocalImageAssetOverviewResponse {
   /**
-   * 申请单id
+   * <p>镜像总数</p>
    */
-  OrderId: string
+  ImageCnt?: number
   /**
-   * 状态。1-通过 2-拒绝
+   * <p>已扫描镜像数</p>
    */
-  Status: number
+  ImageScannedCnt?: number
   /**
-   * 审批信息
+   * <p>组件数</p>
    */
-  Comment?: string
+  ComponentCnt?: number
+  /**
+   * <p>漏洞数</p>
+   */
+  VulCnt?: number
+  /**
+   * <p>木马数</p>
+   */
+  VirusCnt?: number
+  /**
+   * <p>定时扫描配置数</p>
+   */
+  TimedScanTaskConfigCnt?: number
+  /**
+   * <p>总配额</p>
+   */
+  TotalQuota?: number
+  /**
+   * <p>已使用配额</p>
+   */
+  UsedQuota?: number
+  /**
+   * <p>剩余配额</p>
+   */
+  RemainingQuota?: number
+  /**
+   * <p>试用配额</p>
+   */
+  TrialQuota?: number
+  /**
+   * <p>有风险的镜像数</p>
+   */
+  RiskImageCnt?: number
+  /**
+   * <p>敏感文件数</p>
+   */
+  SecretFileCnt?: number
+  /**
+   * <p>构建风险数</p>
+   */
+  BuildRiskCnt?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -31255,6 +33826,44 @@ export interface DspmApproverStep {
 }
 
 /**
+ * CreateLocalImageTimedScanTaskConfig请求参数结构体
+ */
+export interface CreateLocalImageTimedScanTaskConfigRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>任务名</p>
+   */
+  Name?: string
+  /**
+   * <p>是否启用</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 不启用</li></ul>
+   */
+  Enable?: boolean
+  /**
+   * <p>扫描类别</p><p>枚举值：</p><ul><li>VUL： 漏洞</li><li>VIRUS： 木马</li><li>RISK： 敏感信息</li></ul>
+   */
+  ScanType?: Array<string>
+  /**
+   * <p>定时任务调度配置</p>
+   */
+  Schedule?: ImageScanScheduleConfig
+  /**
+   * <p>扫描目标镜像过滤配置</p>
+   */
+  Target?: ImageScanAssetTarget
+  /**
+   * <p>镜像过滤配置</p>
+   */
+  Filter?: ImageScanRegistryFilter
+  /**
+   * <p>CreateImageRegistryTimedScanTaskConfig</p>
+   */
+  Timeout?: number
+}
+
+/**
  * DeleteSandboxFileRule请求参数结构体
  */
 export interface DeleteSandboxFileRuleRequest {
@@ -31319,57 +33928,21 @@ export interface CreateImageRegistryConnectivityTaskRequest {
 }
 
 /**
- * 主机资产指纹-内核模块
+ * DescribeLocalImageSensitiveFileWhitelist返回参数结构体
  */
-export interface MachineCoreModule {
+export interface DescribeLocalImageSensitiveFileWhitelistResponse {
   /**
-   * <p>描述</p>
+   * <p>总数</p>
    */
-  Desc?: string
+  TotalCount?: number
   /**
-   * <p>首次采集时间（Unix时间戳）</p>
+   * <p>敏感信息白名单列表</p>
    */
-  FirstTime?: number
+  WhiteList?: Array<ImageSensitiveFileWhitelist>
   /**
-   * <p>内核模块ID</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Id?: string
-  /**
-   * <p>是否新增</p>
-   */
-  IsNew?: number
-  /**
-   * <p>主机基本信息</p>
-   */
-  MachineInfo?: MachineBaseInfo
-  /**
-   * <p>依赖模块数</p>
-   */
-  ModuleCount?: number
-  /**
-   * <p>名称</p>
-   */
-  Name?: string
-  /**
-   * <p>路径</p>
-   */
-  Path?: string
-  /**
-   * <p>被依赖进程数</p>
-   */
-  ProcessCount?: number
-  /**
-   * <p>大小</p>
-   */
-  Size?: number
-  /**
-   * <p>数据更新时间（Unix时间戳）</p>
-   */
-  UpdateTime?: number
-  /**
-   * <p>版本</p>
-   */
-  Version?: string
+  RequestId?: string
 }
 
 /**
@@ -31530,6 +34103,24 @@ export interface DescribeLogAnalysisKafkaRoutersResponse {
 }
 
 /**
+ * DescribeSCFAliasList返回参数结构体
+ */
+export interface DescribeSCFAliasListResponse {
+  /**
+   * SCF 函数别名列表
+   */
+  List?: Array<SCFAliasInfo>
+  /**
+   * 别名总数
+   */
+  TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeCloudFunctionList请求参数结构体
  */
 export interface DescribeCloudFunctionListRequest {
@@ -31593,6 +34184,26 @@ export interface DescribeNFSScanHostResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeSkillScanUsageStat请求参数结构体
+ */
+export interface DescribeSkillScanUsageStatRequest {
+  /**
+   * 开始时间，统计上传时间不早于该时刻的任务
+参数格式：YYYY-MM-DD HH:mm:ss
+最大长度：128 字符
+建议与 EndTime 同时传入；未传入时默认统计本月数据
+   */
+  StartTime?: string
+  /**
+   * 结束时间，统计上传时间不晚于该时刻的任务
+参数格式：YYYY-MM-DD HH:mm:ss
+最大长度：128 字符
+建议与 StartTime 同时传入；未传入时默认统计本月数据
+   */
+  EndTime?: string
 }
 
 /**
@@ -32429,6 +35040,20 @@ export interface DescribeUserCallRecordResponse {
 }
 
 /**
+ * DescribeLocalImageSensitiveFileWhitelist请求参数结构体
+ */
+export interface DescribeLocalImageSensitiveFileWhitelistRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+}
+
+/**
  * DescribeDspmIdentifyInfoList请求参数结构体
  */
 export interface DescribeDspmIdentifyInfoListRequest {
@@ -32525,6 +35150,28 @@ export interface CosDictionary {
 }
 
 /**
+ * 命令沙箱文件访问规则基础信息
+ */
+export interface CommandSandboxFileRule {
+  /**
+   * <p>规则 ID</p>
+   */
+  RuleID?: number
+  /**
+   * <p>规则来源类型</p><p>枚举值：</p><ul><li>SYSTEM ： 系统预置规则</li><li>CUSTOM： 自定义规则</li></ul>
+   */
+  RuleType?: string
+  /**
+   * <p>规则更新时间</p>
+   */
+  UpdateTime?: string
+  /**
+   * <p>规则内容</p>
+   */
+  RuleContent?: CommandSandboxFileRuleBase
+}
+
+/**
  * DescribeWebhookPolicyList返回参数结构体
  */
 export interface DescribeWebhookPolicyListResponse {
@@ -32540,6 +35187,32 @@ export interface DescribeWebhookPolicyListResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * CreateLocalImageAssociatedHostListExportJob请求参数结构体
+ */
+export interface CreateLocalImageAssociatedHostListExportJobRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>镜像id</p>
+   */
+  Id?: number
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+  /**
+   * <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+   */
+  Save?: number
+  /**
+   * <p>导出文件名</p>
+   */
+  ExportName?: string
 }
 
 /**
@@ -32575,21 +35248,13 @@ export interface ModifyRiskRuleParamsResponse {
 }
 
 /**
- * DescribeMandatoryVulSet返回参数结构体
+ * DescribeLogAnalysisAccessConfig请求参数结构体
  */
-export interface DescribeMandatoryVulSetResponse {
+export interface DescribeLogAnalysisAccessConfigRequest {
   /**
-   * 漏洞总数
+   * <p>集团账号的成员id</p>
    */
-  Total?: number
-  /**
-   * 漏洞列表
-   */
-  Data?: Array<VulInfoListItem>
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
+  MemberId?: Array<string>
 }
 
 /**
@@ -32773,6 +35438,16 @@ export interface ModifyAssetTagsRequest {
 }
 
 /**
+ * ModifyDspmApplyingIdentifyComplianceGroup返回参数结构体
+ */
+export interface ModifyDspmApplyingIdentifyComplianceGroupResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateDspmIdentifyComplianceRuleRelation请求参数结构体
  */
 export interface CreateDspmIdentifyComplianceRuleRelationRequest {
@@ -32894,6 +35569,20 @@ export interface DescribeSandboxDLPSystemRuleListRequest {
 RuleName：按规则名称模糊搜索
    */
   Filters?: Array<Filters>
+}
+
+/**
+ * DescribeLocalImageVulWhitelist请求参数结构体
+ */
+export interface DescribeLocalImageVulWhitelistRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
 }
 
 /**
@@ -33063,6 +35752,96 @@ export interface DescribeEdrAlertSummaryResponse {
 }
 
 /**
+ * 镜像病毒信息
+ */
+export interface LocalImageVirus {
+  /**
+   * <p>木马路径</p>
+   */
+  Path?: string
+  /**
+   * <p>风险级别</p>
+   */
+  RiskLevel?: string
+  /**
+   * <p>类别</p>
+   */
+  Category?: string
+  /**
+   * <p>木马名</p>
+   */
+  VirusName?: string
+  /**
+   * <p>木马Tag</p>
+   */
+  Tags?: string
+  /**
+   * <p>文件类型</p>
+   */
+  FileType?: string
+  /**
+   * <p>文件名</p>
+   */
+  FileName?: string
+  /**
+   * <p>文件md5</p>
+   */
+  FileMd5?: string
+  /**
+   * <p>文件大小</p>
+   */
+  FileSize?: number
+  /**
+   * <p>首次检测时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  FirstDetectedTime?: string
+  /**
+   * <p>最后检测时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  LatestDetectedTime?: string
+  /**
+   * <p>镜像id</p>
+   */
+  ImageId?: string
+  /**
+   * <p>所属账号名</p>
+   */
+  OwnerAccountName?: string
+  /**
+   * <p>所属账号uin</p>
+   */
+  OwnerUin?: string
+  /**
+   * <p>所属账号appid</p>
+   */
+  OwnerAppId?: number
+  /**
+   * <p>检出平台</p>
+   */
+  CheckPlatform?: string
+  /**
+   * <p>木马记录id</p>
+   */
+  Id?: number
+  /**
+   * <p>木马处置建议</p>
+   */
+  Suggestion?: string
+  /**
+   * <p>木马描述</p>
+   */
+  Description?: string
+  /**
+   * <p>木马类型</p>
+   */
+  VirusType?: string
+  /**
+   * <p>影响本地镜像数</p>
+   */
+  AffectedLocalImageCount?: number
+}
+
+/**
  * StopBaselineScanTask请求参数结构体
  */
 export interface StopBaselineScanTaskRequest {
@@ -33116,6 +35895,20 @@ export interface DspmIpCount {
    * 内网Ip个数
    */
   PrivateIpCount?: number
+}
+
+/**
+ * DescribeLocalImageScanTaskList请求参数结构体
+ */
+export interface DescribeLocalImageScanTaskListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
 }
 
 /**
@@ -33674,33 +36467,33 @@ export interface DescribeCWPMachineInitServicesResponse {
 }
 
 /**
- * DescribeProcessDaemonHost请求参数结构体
+ * DescribeCWPExposePath请求参数结构体
  */
-export interface DescribeProcessDaemonHostRequest {
+export interface DescribeCWPExposePathRequest {
+  /**
+   * <p>主机资产ID</p>
+   */
+  AssetID: string
+  /**
+   * <p>资产归属用户AppID</p>
+   */
+  AssetAppID: number
   /**
    * <p>集团账号的成员id</p>
    */
   MemberId?: Array<string>
   /**
-   * <p>Name - string - 是否必填：否 - 主机名 InstanceId - string - 是否必填：否 - 实例ID PublicIp - string - 是否必填：否 - 公网IP PrivateIp - string - 是否必填：否 - 私网IP</p>
+   * <p>资产IP</p>
    */
-  Filters?: Array<EDRFilter>
+  Ip?: string
   /**
-   * <p>限制条数,默认10,最大100</p>
+   * <p>资产域名</p>
    */
-  Limit?: number
+  Domain?: string
   /**
-   * <p>偏移量,默认0</p>
+   * <p>端口或端口范围</p>
    */
-  Offset?: number
-  /**
-   * <p>排序方式: [ASC:升序|DESC:降序]</p>
-   */
-  Order?: string
-  /**
-   * <p>可选排序列: [Id]</p>
-   */
-  By?: string
+  Port?: string
 }
 
 /**
@@ -34000,6 +36793,20 @@ export interface DescribeProcessDaemonGlobalConfResponse {
 }
 
 /**
+ * DescribeClusterDefendQuotaInfo请求参数结构体
+ */
+export interface DescribeClusterDefendQuotaInfoRequest {
+  /**
+   * 待开启防护集群所属账号 AppID 列表。最多为当前账号可访问的成员账号数，重复值自动去重，不能包含 0，必须在当前账号可访问的成员范围内；不传时取 MemberId 对应的成员账号（未传 MemberId 时为当前登录账号）。可通过 DescribeClusterListV2 接口返回项中的 AppID 字段获取。
+   */
+  AppIDList?: Array<number | bigint>
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+}
+
+/**
  * CreateEdrAlertExportJob请求参数结构体
  */
 export interface CreateEdrAlertExportJobRequest {
@@ -34250,20 +37057,6 @@ export interface DescribeAssetTagsRequest {
 }
 
 /**
- * DescribeSubnetAssets请求参数结构体
- */
-export interface DescribeSubnetAssetsRequest {
-  /**
-   * 集团账号的成员id
-   */
-  MemberId?: Array<string>
-  /**
-   * 过滤参数
-   */
-  Filter?: Filter
-}
-
-/**
  * DescribeBaselinePolicyList返回参数结构体
  */
 export interface DescribeBaselinePolicyListResponse {
@@ -34472,7 +37265,7 @@ export interface CreateVulFixTaskRequest {
    */
   SaveDays?: number
   /**
-   * <p>不打快照的实例ID</p>
+   * <p>不保留快照的实例ID</p>
    */
   SkipSnapshotInstanceIds?: Array<string>
 }
@@ -34671,6 +37464,20 @@ export interface DescribeIaCFileListResponse {
    * <p>总数</p>
    */
   TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * CreateLocalImageBuildRiskListExportJob返回参数结构体
+ */
+export interface CreateLocalImageBuildRiskListExportJobResponse {
+  /**
+   * <p>导出任务ID</p>
+   */
+  JobID?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -35049,11 +37856,11 @@ export interface DescribeRiskRuleDetailResponse {
  */
 export interface ModifyRiskLoginDetectConfigEDRRequest {
   /**
-   * <p>海外IP登录开关：0-关 1-开</p>
+   * <p>境外IP登录开关：0-关 1-开</p>
    */
   OverseasIPEnable: number
   /**
-   * <p>海外IP登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+   * <p>境外IP登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
    */
   OverseasIPLevel: number
   /**
@@ -35591,109 +38398,41 @@ export interface ModifyMachinesLoginTypeTask {
 }
 
 /**
- * 网卡资产
+ * ModifyLocalImageVirusWhitelist请求参数结构体
  */
-export interface NICAsset {
+export interface ModifyLocalImageVirusWhitelistRequest {
   /**
-   * appid
+   * <p>木马白名单id</p>
    */
-  AppId?: string
+  RuleId: number
   /**
-   * uin
+   * <p>集团账号的成员id</p>
    */
-  Uin?: string
+  MemberId?: Array<string>
   /**
-   * 资产ID
+   * <p>木马白名单md5</p>
    */
-  AssetId?: string
+  Md5List?: Array<string>
   /**
-   * 资产名
+   * <p>白名单生效范围</p>
    */
-  AssetName?: string
+  Scope?: number
   /**
-   * 资产类型
+   * <p>生效白名单的镜像id列表</p>
    */
-  AssetType?: string
+  ImageIds?: Array<string>
   /**
-   * 私有ip
+   * <p>备注</p>
    */
-  PrivateIp?: string
+  Remark?: string
   /**
-   * 公网ip
+   * <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
    */
-  PublicIp?: string
+  Status?: number
   /**
-   * 区域
+   * <p>白名单名称</p>
    */
-  Region?: string
-  /**
-   * 私有网络id
-   */
-  VpcId?: string
-  /**
-   * 私有网络名
-   */
-  VpcName?: string
-  /**
-   * 标签
-   */
-  Tag?: Array<Tag>
-  /**
-   * 出向峰值带宽
-   */
-  OutboundPeakBandwidth?: string
-  /**
-   * 入向峰值带宽
-   */
-  InboundPeakBandwidth?: string
-  /**
-   * 出站累计流量
-   */
-  OutboundCumulativeFlow?: string
-  /**
-   * 入站累计流量
-   */
-  InboundCumulativeFlow?: string
-  /**
-   * 网络攻击
-   */
-  NetworkAttack?: number
-  /**
-   * 暴露端口
-   */
-  ExposedPort?: number
-  /**
-   * 暴露漏洞
-   */
-  ExposedVUL?: number
-  /**
-   * 配置风险
-   */
-  ConfigureRisk?: number
-  /**
-   * 创建时间
-   */
-  CreateTime?: string
-  /**
-   * 任务数
-   */
-  ScanTask?: number
-  /**
-   * 最后扫描时间
-   */
-  LastScanTime?: string
-  /**
-   * 昵称
-   */
-  Nick?: string
-  /**
-   * 是否核心
-   */
-  IsCore?: number
-  /**
-   * 是否新资产 1新
-   */
-  IsNewAsset?: number
+  Name?: string
 }
 
 /**
@@ -35858,6 +38597,32 @@ export interface DescribeMultiCloudAssetCountResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * CreateLocalImageComponentListExportJob请求参数结构体
+ */
+export interface CreateLocalImageComponentListExportJobRequest {
+  /**
+   * <p>镜像id</p>
+   */
+  Id: string
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+  /**
+   * <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+   */
+  Save?: number
+  /**
+   * <p>导出文件名</p>
+   */
+  ExportName?: string
 }
 
 /**
@@ -36682,6 +39447,152 @@ export interface CreateAssetViewRisksExportJobRequest {
 }
 
 /**
+ * 本地镜像资产信息
+ */
+export interface LocalImageAssetInfo {
+  /**
+   * <p>id</p>
+   */
+  Id?: string
+  /**
+   * <p>所属账号appid</p>
+   */
+  OwnerAppId?: number
+  /**
+   * <p>所属账号名</p>
+   */
+  OwnerAccountName?: string
+  /**
+   * <p>所属账号uin</p>
+   */
+  OwnerUin?: string
+  /**
+   * <p>镜像id</p>
+   */
+  ImageId?: string
+  /**
+   * <p>镜像名</p>
+   */
+  ImageName?: string
+  /**
+   * <p>镜像大小</p>
+   */
+  ImageSize?: number
+  /**
+   * <p>是否是最新镜像</p>
+   */
+  IsLatestImage?: boolean
+  /**
+   * <p>漏洞数</p>
+   */
+  VulCnt?: number
+  /**
+   * <p>木马数</p>
+   */
+  VirusCnt?: number
+  /**
+   * <p>镜像仓库地址</p>
+   */
+  ImageRepoAddress?: string
+  /**
+   * <p>镜像摘要</p>
+   */
+  ImageDigest?: string
+  /**
+   * <p>镜像tag</p>
+   */
+  ImageTag?: string
+  /**
+   * <p>最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  LatestScanTime?: string
+  /**
+   * <p>扫描状态</p><p>枚举值：</p><ul><li>INIT： 未扫描</li><li>SCANNING： 扫描中</li><li>FINISH： 扫描成功</li><li>TIMEOUT： 扫描超时</li><li>FAILED： 扫描失败</li><li>STOPPING： 终止中</li><li>CANCELLED： 扫描已取消</li><li>CREATING： 扫描任务创建中</li><li>LICENSE_NOT_ENOUGH： 授权不足</li></ul>
+   */
+  ScanStatus?: string
+  /**
+   * <p>镜像创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  ImageCreateTime?: string
+  /**
+   * <p>低风险漏洞数</p>
+   */
+  LowLevelVulCnt?: number
+  /**
+   * <p>中风险漏洞数</p>
+   */
+  MediumLevelVulCnt?: number
+  /**
+   * <p>高风险漏洞数</p>
+   */
+  HighLevelVulCnt?: number
+  /**
+   * <p>严重风险漏洞数</p>
+   */
+  CriticalLevelVulCnt?: number
+  /**
+   * <p>低危木马数</p>
+   */
+  LowLevelVirusCnt?: number
+  /**
+   * <p>中危木马数</p>
+   */
+  MediumLevelVirusCnt?: number
+  /**
+   * <p>高危木马数</p>
+   */
+  HighLevelVirusCnt?: number
+  /**
+   * <p>严重木马数</p>
+   */
+  CriticalLevelVirusCnt?: number
+  /**
+   * <p>应急漏洞数</p>
+   */
+  EmergencyVulCnt?: number
+  /**
+   * <p>风险数</p>
+   */
+  RiskCnt?: number
+  /**
+   * <p>扫描失败原因</p>
+   */
+  ScanFailReason?: string
+  /**
+   * <p>扫描失败解决方案</p>
+   */
+  ScanSolution?: string
+  /**
+   * <p>最近扫描任务Id</p>
+   */
+  ScanTaskId?: number
+  /**
+   * <p>敏感文件数</p>
+   */
+  SecretFileCnt?: number
+  /**
+   * <p>构建风险数</p>
+   */
+  BuildRiskCnt?: number
+  /**
+   * <p>高危敏感文件数</p>
+   */
+  HighLevelSecretFileCnt?: number
+  /**
+   * <p>严重敏感文件数</p>
+   */
+  CriticalLevelSecretFileCnt?: number
+  /**
+   * <p>高危构建风险数</p>
+   */
+  HighLevelBuildRiskCnt?: number
+  /**
+   * <p>严重构建风险数</p>
+   */
+  CriticalLevelBuildRiskCnt?: number
+}
+
+/**
  * DescribeSandboxFileRuleList请求参数结构体
  */
 export interface DescribeSandboxFileRuleListRequest {
@@ -36693,6 +39604,32 @@ export interface DescribeSandboxFileRuleListRequest {
    * <p>过滤条件</p>
    */
   Filter?: Filter
+}
+
+/**
+ * CreateImageSensitiveFileWhitelist请求参数结构体
+ */
+export interface CreateImageSensitiveFileWhitelistRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>敏感文件聚合Id</p>
+   */
+  SecretFileAggIds?: Array<string>
+  /**
+   * <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+   */
+  Scope?: number
+  /**
+   * <p>备注</p>
+   */
+  Remark?: string
+  /**
+   * <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+   */
+  Status?: number
 }
 
 /**
@@ -36775,6 +39712,24 @@ Filter:{
 
    */
   Filter?: Filter
+}
+
+/**
+ * 集群防护额度分组。组内账号共用同一主机旗舰版授权池与同一容器防护核数池。
+ */
+export interface ClusterDefendQuotaGroup {
+  /**
+   * 本组账号 AppID 列表，为请求账号中属于本组的账号。最多与请求账号数相同，不重复，顺序与请求一致。
+   */
+  AppIDList?: Array<number | bigint>
+  /**
+   * 主机旗舰版授权额度池。
+   */
+  HostLicense?: ClusterDefendQuotaPool
+  /**
+   * 容器防护核数额度池。
+   */
+  ContainerCore?: ClusterDefendQuotaPool
 }
 
 /**
@@ -37164,6 +40119,30 @@ export interface HostKBRisk {
 }
 
 /**
+ * ModifyLocalImageVulWhitelist返回参数结构体
+ */
+export interface ModifyLocalImageVulWhitelistResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DescribeImageVulList请求参数结构体
+ */
+export interface DescribeImageVulListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+}
+
+/**
  * 未来触发计划条目
  */
 export interface AiSchedulePlanInfo {
@@ -37376,6 +40355,24 @@ export interface DescribeAccessKeyRiskDetailRequest {
 }
 
 /**
+ * DescribeLocalImageAssociatedHostList请求参数结构体
+ */
+export interface DescribeLocalImageAssociatedHostListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>镜像id</p>
+   */
+  Id?: number
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+}
+
+/**
  * AddImageRegistry请求参数结构体
  */
 export interface AddImageRegistryRequest {
@@ -37490,25 +40487,21 @@ export interface DeleteDspmShareUserDataRequest {
 }
 
 /**
- * 自定义隔离模式的告警类型字典条目（灰度规则系统下发）
+ * DescribeLocalImageScanSubTaskList请求参数结构体
  */
-export interface QuaraTypeDictItem {
+export interface DescribeLocalImageScanSubTaskListRequest {
   /**
-   * <p>告警类型标识，与 QuaraTypes 取值一致</p>
+   * <p>集团账号的成员id</p>
    */
-  Code?: string
+  MemberId?: Array<string>
   /**
-   * <p>展示类型名</p>
+   * <p>筛选项</p>
    */
-  Name?: string
+  Filter?: Filter
   /**
-   * <p>是否推荐隔离</p>
+   * <p>扫描任务id</p>
    */
-  Recommend?: boolean
-  /**
-   * <p>描述和建议</p>
-   */
-  Desc?: string
+  TaskId?: number
 }
 
 /**
@@ -37595,6 +40588,24 @@ export interface BaselinePolicySystemCategoryConf {
    * <p>子分类配置列表，AllSelect=false 时按此明细生效。</p>
    */
   SubCategoryConfList: Array<BaselinePolicySubCategoryConf>
+}
+
+/**
+ * DescribeShareQuotaInfo返回参数结构体
+ */
+export interface DescribeShareQuotaInfoResponse {
+  /**
+   * 统一共享计费模块的共享信息列表，按模块枚举值升序返回，共 8 个，不包含 COS 审计。COS 审计共享请通过 ModifyCosAuditMonitorAccount 接口维护。
+   */
+  List?: Array<ShareQuotaModuleInfo>
+  /**
+   * 目标账号集合的账号信息列表，顺序与 MemberId 转换后的 AppID 列表排序去重后的顺序一致，最多为组织成员数。
+   */
+  AppInfoList?: Array<ShareQuotaAppInfo>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -37886,11 +40897,11 @@ export interface DescribeTaskLogURLRequest {
  */
 export interface DescribeRiskLoginDetectConfigEDRResponse {
   /**
-   * <p>海外IP登录开关：0-关 1-开</p>
+   * <p>境外IP登录开关：0-关 1-开</p>
    */
   OverseasIPEnable?: number
   /**
-   * <p>海外IP登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+   * <p>境外IP登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
    */
   OverseasIPLevel?: number
   /**
@@ -38262,6 +41273,68 @@ export interface DescribeCosObjectScanTaskResponse {
    * <p>appid维度任务列表</p>
    */
   MemberTaskIdSet?: Array<CosAssetSyncTaskInfo>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DescribeVulScanTaskDetail返回参数结构体
+ */
+export interface DescribeVulScanTaskDetailResponse {
+  /**
+   * <p>任务详情列表</p>
+   */
+  List?: Array<VulScanTaskDetail>
+  /**
+   * <p>总数</p>
+   */
+  Total?: number
+  /**
+   * <p>漏洞数量</p>
+   */
+  Vuls?: number
+  /**
+   * <p>扫描数量</p>
+   */
+  Scanned?: number
+  /**
+   * <p>风险数量</p>
+   */
+  Risk?: number
+  /**
+   * <p>失败数量</p>
+   */
+  Failed?: number
+  /**
+   * <p>扫描进度（0-100）</p>
+   */
+  Progress?: number
+  /**
+   * <p>任务pdf报告地址</p>
+   */
+  TaskPdf?: string
+  /**
+   * <p>任务excel报告地址</p>
+   */
+  TaskExcel?: string
+  /**
+   * <p>任务开始时间，格式：2006-01-02T15:04:05+08:00</p>
+   */
+  StartTime?: string
+  /**
+   * <p>任务结束时间，格式：2006-01-02T15:04:05+08:00</p>
+   */
+  EndTime?: string
+  /**
+   * <p>漏洞ID</p>
+   */
+  VulId?: Array<number | bigint>
+  /**
+   * <p>KB编号</p>
+   */
+  KbNo?: Array<string>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -38778,6 +41851,32 @@ export interface CreateScanTaskRequest {
 }
 
 /**
+ * 镜像层信息
+ */
+export interface LocalImageLayer {
+  /**
+   * <p>镜像层序号</p>
+   */
+  LayerIndex?: number
+  /**
+   * <p>镜像层id</p>
+   */
+  LayerId?: string
+  /**
+   * <p>镜像层命令行</p>
+   */
+  LayerCmd?: string
+  /**
+   * <p>镜像层大小</p>
+   */
+  Size?: number
+  /**
+   * <p>镜像层创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  LayerCreateTime?: string
+}
+
+/**
  * DescribeAIAgentHostList返回参数结构体
  */
 export interface DescribeAIAgentHostListResponse {
@@ -38817,6 +41916,20 @@ NET_SCAN：网络漏洞扫描
    * 该模块是否已在保存的配置中开启。true 表示已开启自动共享，false 表示未开启。
    */
   Enabled?: boolean
+}
+
+/**
+ * DescribeLocalImageAssociatedAssetCount返回参数结构体
+ */
+export interface DescribeLocalImageAssociatedAssetCountResponse {
+  /**
+   * <p>镜像关联资产统计数</p>
+   */
+  ImageCountList?: Array<LocalImageAssociatedAssetCount>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -39277,6 +42390,11 @@ export interface DescribeNICAssetsRequest {
 }
 
 /**
+ * DescribeSandboxLLMAuditSystemRuleList请求参数结构体
+ */
+export type DescribeSandboxLLMAuditSystemRuleListRequest = null
+
+/**
  * DescribeDspmAssetFieldList返回参数结构体
  */
 export interface DescribeDspmAssetFieldListResponse {
@@ -39453,18 +42571,33 @@ export interface UpdateAlertStatusListResponse {
 }
 
 /**
- * 趋势数据点
+ * ModifyNFSScanConf请求参数结构体
  */
-export interface TrendDataPoint {
+export interface ModifyNFSScanConfRequest {
   /**
-   * 日期
-参数格式：YYYY-MM-DD
+   * <p>是否开启NFS扫描 0 否 1 是 9未设置,和0一样是未开启</p>
    */
-  Date?: string
+  Enable: number
   /**
-   * 风险数量，无数据时为0
+   * <p>开启范围 0 自选主机 1 全部主机</p>
    */
-  RiskCount?: number
+  Scope: number
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>记录ID，新增时为0</p>
+   */
+  Id?: number
+  /**
+   * <p>正选quuid配置列表</p>
+   */
+  IncludeQuuid?: Array<string>
+  /**
+   * <p>反选quuid配置列表</p>
+   */
+  ExcludeQuuid?: Array<string>
 }
 
 /**
@@ -39903,6 +43036,20 @@ export interface LogItem {
    * <p>值</p>
    */
   Value?: string
+}
+
+/**
+ * DownloadDspmExportLog返回参数结构体
+ */
+export interface DownloadDspmExportLogResponse {
+  /**
+   * <p>下载URL</p>
+   */
+  Url?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -40368,6 +43515,108 @@ export interface DescribeImageLayerListRequest {
 export type DescribeVulLabelListRequest = null
 
 /**
+ * 本地镜像扫描任务信息
+ */
+export interface LocalImageScanTaskInfo {
+  /**
+   * <p>任务id</p>
+   */
+  Id?: number
+  /**
+   * <p>定时扫描任务id</p>
+   */
+  TimedScanConfigId?: number
+  /**
+   * <p>自动匹配模式</p><p>枚举值：</p><ul><li>BY_CLUSTER： 按集群选择</li><li>LATEST_VERSION： 仅扫描最新版本镜像</li><li>LOCAL_IMAGE： 本地镜像</li></ul>
+   */
+  AutoMatchMode?: Array<string>
+  /**
+   * <p>扫描资产模式</p><p>枚举值：</p><ul><li>ALL： 全部</li><li>MANUAL： 手动选择</li><li>AUTO_MATCH： 自动匹配</li></ul>
+   */
+  ScopeMode?: string
+  /**
+   * <p>任务触发类型</p><p>枚举值：</p><ul><li>TIMED： 定时任务</li><li>MANUAL： 手动触发</li></ul>
+   */
+  TriggerType?: string
+  /**
+   * <p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+   */
+  ScanType?: Array<string>
+  /**
+   * <p>扫描的镜像id</p>
+   */
+  ImageIds?: Array<number | bigint>
+  /**
+   * <p>任务状态</p><p>枚举值：</p><ul><li>RUNNING： 执行中</li><li>SUCCESS： 任务成功</li><li>TIMEOUT： 任务超时</li><li>FAILED： 任务失败</li><li>CANCELLED： 已取消</li></ul>
+   */
+  Status?: string
+  /**
+   * <p>定时任务所属账号名</p>
+   */
+  OwnerAccountName?: string
+  /**
+   * <p>定时任务所属账号appid</p>
+   */
+  OwnerAppId?: number
+  /**
+   * <p>定时任务所属账号uin</p>
+   */
+  OwnerUin?: string
+  /**
+   * <p>扫描镜像数</p>
+   */
+  ScanImageCount?: number
+  /**
+   * <p>扫描成功镜像数</p>
+   */
+  SuccessImageCount?: number
+  /**
+   * <p>扫描失败镜像数</p>
+   */
+  FailureImageCount?: number
+  /**
+   * <p>任务忽略的镜像数</p>
+   */
+  IgnoredImageCount?: number
+  /**
+   * <p>任务被取消镜像数</p>
+   */
+  CancelledImageCount?: number
+  /**
+   * <p>扫描启动时间</p><p>参数格式：hh:mm</p>
+   */
+  ScanStartTime?: string
+  /**
+   * <p>扫描停止时间</p><p>参数格式：hh:mm</p>
+   */
+  ScanEndTime?: string
+  /**
+   * <p>超时时间，单位秒</p>
+   */
+  Timeout?: number
+  /**
+   * <p>任务取消原因</p>
+   */
+  CancelReason?: string
+  /**
+   * <p>任务名</p>
+   */
+  Name?: string
+  /**
+   * <p>扫描任务调度配置</p>
+   */
+  Schedule?: ImageScanScheduleConfig
+  /**
+   * <p>扫描任务目标</p>
+   */
+  Target?: ImageScanAssetTarget
+  /**
+   * <p>扫描任务过滤配置</p>
+   */
+  Filter?: ImageScanRegistryFilter
+}
+
+/**
  * DescribeDspmSyncAssetsStatus返回参数结构体
  */
 export interface DescribeDspmSyncAssetsStatusResponse {
@@ -40443,6 +43692,20 @@ export interface DeleteDspmRestoreLogListResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DeleteImageSensitiveFileWhitelist请求参数结构体
+ */
+export interface DeleteImageSensitiveFileWhitelistRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>敏感信息白名单id</p>
+   */
+  RuleId?: Array<number | bigint>
 }
 
 /**
@@ -40622,6 +43885,20 @@ export interface DescribeUserInfoResponse {
 }
 
 /**
+ * DescribeLocalImageSensitiveFileDetail返回参数结构体
+ */
+export interface DescribeLocalImageSensitiveFileDetailResponse {
+  /**
+   * <p>敏感文件详情</p>
+   */
+  Detail?: LocalImageSensitiveFileDetail
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 主机标签信息
  */
 export interface Tags {
@@ -40636,37 +43913,51 @@ export interface Tags {
 }
 
 /**
- * DescribeAssetComponentList请求参数结构体
+ * DescribeLocalImageLayerList返回参数结构体
  */
-export interface DescribeAssetComponentListRequest {
+export interface DescribeLocalImageLayerListResponse {
   /**
-   * <p>集团账号的成员id</p>
+   * <p>总数</p>
    */
-  MemberId?: Array<string>
+  TotalCount?: number
   /**
-   * <p>筛选项</p>
+   * <p>镜像层信息</p>
    */
-  Filter?: Filter
+  LayerList?: Array<LocalImageLayer>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
- * ModifyShareUserAK请求参数结构体
+ * DeleteLocalImageTimedScanTaskConfig返回参数结构体
  */
-export interface ModifyShareUserAKRequest {
+export interface DeleteLocalImageTimedScanTaskConfigResponse {
   /**
-   * 集团账号的成员id
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  MemberId?: Array<string>
-  /**
-   * 增加监测账号
-   */
-  SharedAppIDList?: Array<number | bigint>
+  RequestId?: string
 }
 
 /**
- * DescribeLogAnalysisAccessConfig请求参数结构体
+ * CreateLocalImageAssociatedClusterListExportJob返回参数结构体
  */
-export interface DescribeLogAnalysisAccessConfigRequest {
+export interface CreateLocalImageAssociatedClusterListExportJobResponse {
+  /**
+   * <p>导出任务ID</p>
+   */
+  JobID?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DescribeLocalImageLastSyncTime请求参数结构体
+ */
+export interface DescribeLocalImageLastSyncTimeRequest {
   /**
    * <p>集团账号的成员id</p>
    */
@@ -40685,6 +43976,28 @@ export interface DescribeAbTestUserRequest {
    * 租户ID
    */
   UserAppIds: Array<number | bigint>
+}
+
+/**
+ * CreateImageBuildRiskListExportJob请求参数结构体
+ */
+export interface CreateImageBuildRiskListExportJobRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+  /**
+   * <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+   */
+  Save?: number
+  /**
+   * <p>导出文件名</p>
+   */
+  ExportName?: string
 }
 
 /**
@@ -40863,6 +44176,20 @@ export interface ExportCSIPMalwareScanTaskDetailResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeLocalImageTimedScanTaskConfig请求参数结构体
+ */
+export interface DescribeLocalImageTimedScanTaskConfigRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
 }
 
 /**
@@ -41128,6 +44455,101 @@ export interface ConditionMatch {
    * <p>节点名称匹配字符串</p>
    */
   NodeNameMatchString?: string
+}
+
+/**
+ * DescribeLocalImageBuildRiskList返回参数结构体
+ */
+export interface DescribeLocalImageBuildRiskListResponse {
+  /**
+   * <p>总数</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>构建风险列表</p>
+   */
+  BuildRiskList?: Array<LocalImageBuildRisk>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * 漏洞修复任务概要信息
+ */
+export interface VulFixTaskInfo {
+  /**
+   * 修复任务主键ID
+   */
+  Id?: number
+  /**
+   * 任务ID
+   */
+  TaskId?: number
+  /**
+   * 修复状态
+枚举值：
+0：初始化
+1：修复中
+2：修复成功
+3：部分修复失败
+4：全部修复失败
+5：停止修复
+   */
+  FixStatus?: number
+  /**
+   * 修复资产总数
+   */
+  AssetCount?: number
+  /**
+   * 修复成功数
+   */
+  SuccessCount?: number
+  /**
+   * 修复失败数
+   */
+  FailCount?: number
+  /**
+   * 修复中数量
+   */
+  FixingCount?: number
+  /**
+   * 排队中数量（等待下发或等待快照创建）
+   */
+  QueueCount?: number
+  /**
+   * 修复进度百分比
+取值范围：[0, 100]
+补充说明：计算方式为(SuccessCount+FailCount)/AssetCount×100
+   */
+  Progress?: number
+  /**
+   * 修复成功的漏洞数
+   */
+  SuccessVulCount?: number
+  /**
+   * 修复失败的漏洞数
+   */
+  FailVulCount?: number
+  /**
+   * 修复的漏洞名称列表
+   */
+  VulNames?: Array<string>
+  /**
+   * 修复启动时间
+参数格式：YYYY-MM-DDTHH:mm:ssZ（ISO8601格式）
+   */
+  StartTime?: string
+  /**
+   * 修复结束时间
+参数格式：YYYY-MM-DDTHH:mm:ssZ（ISO8601格式）
+   */
+  EndTime?: string
+  /**
+   * 漏洞维度修复状态列表，每个漏洞的修复状态详情
+   */
+  VulFixStatusList?: Array<VulFixStatusItem>
 }
 
 /**
@@ -41585,29 +45007,13 @@ export interface MachineDatabase {
 }
 
 /**
- * CreateImageComponentListExportJob请求参数结构体
+ * DeleteLocalImageBuildRiskWhitelist返回参数结构体
  */
-export interface CreateImageComponentListExportJobRequest {
+export interface DeleteLocalImageBuildRiskWhitelistResponse {
   /**
-   * <p>镜像id</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Id: string
-  /**
-   * <p>集团账号的成员id</p>
-   */
-  MemberId?: Array<string>
-  /**
-   * <p>筛选项</p>
-   */
-  Filter?: Filter
-  /**
-   * <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
-   */
-  Save?: number
-  /**
-   * <p>导出文件名</p>
-   */
-  ExportName?: string
+  RequestId?: string
 }
 
 /**
@@ -41779,6 +45185,20 @@ export interface DescribeCWPMachineWebLocationsRequest {
 }
 
 /**
+ * 主机所属项目
+ */
+export interface ProjectInfo {
+  /**
+   * <p>项目名</p>
+   */
+  ProjectName?: string
+  /**
+   * <p>项目id</p>
+   */
+  ProjectId?: number
+}
+
+/**
  * ModifyEnableShareSecurityLake请求参数结构体
  */
 export interface ModifyEnableShareSecurityLakeRequest {
@@ -41816,6 +45236,44 @@ export interface TrafficSandboxACLDstRule {
 入参限制：格式同 DstPort
    */
   DstPortExcept?: Array<string>
+}
+
+/**
+ * 本地镜像漏洞信息
+ */
+export interface LocalImageVul {
+  /**
+   * <p>所有者账号名</p>
+   */
+  OwnerAccountName?: string
+  /**
+   * <p>所有者账号uin</p>
+   */
+  OwnerUin?: string
+  /**
+   * <p>所有者账号appid</p>
+   */
+  OwnerAppId?: number
+  /**
+   * <p>记录id</p>
+   */
+  ID?: number
+  /**
+   * <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  FirstFoundTime?: string
+  /**
+   * <p>最后发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  LatestFoundTime?: string
+  /**
+   * <p>漏洞详情</p>
+   */
+  VulInfo?: ImageVulBaseInfo
+  /**
+   * <p>镜像id</p>
+   */
+  ImageId?: string
 }
 
 /**
@@ -42483,17 +45941,21 @@ export interface CosIdentifyCategoryDetail {
 }
 
 /**
- * 主机漏洞组件概要
+ * DescribeLoginWhiteCustomListEDR返回参数结构体
  */
-export interface VulComponentSummary {
+export interface DescribeLoginWhiteCustomListEDRResponse {
   /**
-   * <p>组件名称</p>
+   * <p>符合筛选条件的规则总数</p>
    */
-  Name: string
+  TotalCount?: number
   /**
-   * <p>关联主机数</p>
+   * <p>自定义白名单规则列表（Type 恒为 Custom），为空时返回 []</p>
    */
-  RelateHostCount?: number
+  List?: Array<LoginWhiteItem>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -42805,6 +46267,28 @@ export interface VulWhitelist {
 }
 
 /**
+ * 自定义隔离模式的告警类型字典条目（灰度规则系统下发）
+ */
+export interface QuaraTypeDictItem {
+  /**
+   * <p>告警类型标识，与 QuaraTypes 取值一致</p>
+   */
+  Code?: string
+  /**
+   * <p>展示类型名</p>
+   */
+  Name?: string
+  /**
+   * <p>是否推荐隔离</p>
+   */
+  Recommend?: boolean
+  /**
+   * <p>描述和建议</p>
+   */
+  Desc?: string
+}
+
+/**
  * ModifyAlarmRiskStatus请求参数结构体
  */
 export interface ModifyAlarmRiskStatusRequest {
@@ -42895,6 +46379,28 @@ export interface DescribeCWPMachinePlanTasksRequest {
 }
 
 /**
+ * CreateLocalImageVirusListExportJob请求参数结构体
+ */
+export interface CreateLocalImageVirusListExportJobRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+  /**
+   * <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+   */
+  Save?: number
+  /**
+   * <p>导出文件名</p>
+   */
+  ExportName?: string
+}
+
+/**
  * ModifySandboxACLRule返回参数结构体
  */
 export interface ModifySandboxACLRuleResponse {
@@ -42928,24 +46434,6 @@ export interface TableField {
    * 字段敏感信息
    */
   Sensitive?: SensitiveDetail
-}
-
-/**
- * DeleteAssetTag返回参数结构体
- */
-export interface DeleteAssetTagResponse {
-  /**
-   * 状态码
-   */
-  Code?: string
-  /**
-   * 信息
-   */
-  Message?: string
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
 }
 
 /**
@@ -43105,6 +46593,24 @@ export interface ModifyWebhookReceiverResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeDspmAssetAccountIdentify请求参数结构体
+ */
+export interface DescribeDspmAssetAccountIdentifyRequest {
+  /**
+   * 集团账号的成员id
+   */
+  MemberId?: Array<string>
+  /**
+   * 资产id
+   */
+  AssetId?: string
+  /**
+   * 筛选项
+   */
+  Filter?: Filter
 }
 
 /**
@@ -43869,6 +47375,44 @@ export interface AccessKeyAlarm {
 }
 
 /**
+ * CreateLocalImageVirusWhitelist请求参数结构体
+ */
+export interface CreateLocalImageVirusWhitelistRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>木马白名单md5</p>
+   */
+  Md5List?: Array<string>
+  /**
+   * <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+   */
+  Scope?: number
+  /**
+   * <p>镜像id</p>
+   */
+  ImageIds?: Array<number | bigint>
+  /**
+   * <p>备注</p>
+   */
+  Remark?: string
+  /**
+   * <p>木马id</p>
+   */
+  VirusId?: Array<number | bigint>
+  /**
+   * <p>木马白名单名</p>
+   */
+  Name?: string
+  /**
+   * <p>状态</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+   */
+  Status?: number
+}
+
+/**
  * CreateVulScanManual请求参数结构体
  */
 export interface CreateVulScanManualRequest {
@@ -44105,6 +47649,38 @@ export interface DeleteDspmAssetAccountRequest {
 }
 
 /**
+ * CreateLocalImageAssetComponentListExportJob请求参数结构体
+ */
+export interface CreateLocalImageAssetComponentListExportJobRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+  /**
+   * <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+   */
+  Save?: number
+  /**
+   * <p>保存文件名</p>
+   */
+  ExportName?: string
+}
+
+/**
+ * DescribeShareQuotaInfo请求参数结构体
+ */
+export interface DescribeShareQuotaInfoRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+}
+
+/**
  * UninstallClusterAgent返回参数结构体
  */
 export interface UninstallClusterAgentResponse {
@@ -44122,6 +47698,20 @@ export interface ModifyVulScanPeriodicResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DeleteLocalImageBuildRiskWhitelist请求参数结构体
+ */
+export interface DeleteLocalImageBuildRiskWhitelistRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>敏感信息白名单id</p>
+   */
+  RuleId?: Array<number | bigint>
 }
 
 /**
@@ -44257,6 +47847,48 @@ export interface LogAnalysisDeliveryConfig {
 }
 
 /**
+ * ModifyLocalImageTimedScanTaskConfig请求参数结构体
+ */
+export interface ModifyLocalImageTimedScanTaskConfigRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>任务id</p>
+   */
+  Id?: number
+  /**
+   * <p>任务名</p>
+   */
+  Name?: string
+  /**
+   * <p>是否启用</p>
+   */
+  Enable?: boolean
+  /**
+   * <p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+   */
+  ScanType?: Array<string>
+  /**
+   * <p>定时任务调度配置</p>
+   */
+  Schedule?: ImageScanScheduleConfig
+  /**
+   * <p>扫描目标镜像过滤配置</p>
+   */
+  Target?: ImageScanAssetTarget
+  /**
+   * <p>镜像过滤配置</p>
+   */
+  Filter?: ImageScanRegistryFilter
+  /**
+   * <p>超时时间，单位秒</p>
+   */
+  Timeout?: number
+}
+
+/**
  * 风险详情
  */
 export interface RiskDetailItem {
@@ -44327,33 +47959,21 @@ export interface RiskDetailItem {
 }
 
 /**
- * CreateAssetBaselineRiskExportJob请求参数结构体
+ * DescribeLocalImageAssociatedContainerList请求参数结构体
  */
-export interface CreateAssetBaselineRiskExportJobRequest {
-  /**
-   * <p>资产唯一标识（UUID），与 AssetType 组合定位具体资产。</p>
-   */
-  AssetUniqueID: string
-  /**
-   * <p>资产类型。取值：HOST（主机）、CLUSTER（集群）。</p>
-   */
-  AssetType: string
-  /**
-   * <p>资产所属appid</p>
-   */
-  AssetAppID: number
-  /**
-   * <p>导出任务名字</p>
-   */
-  Name: string
+export interface DescribeLocalImageAssociatedContainerListRequest {
   /**
    * <p>集团账号的成员id</p>
    */
   MemberId?: Array<string>
   /**
-   * <p>通用过滤条件。支持字段：ItemName（检测项名称，模糊）、PolicyName（所属基线名称，模糊）、InstanceName（主机名称，模糊）、InstanceID（实例ID，精准）、IP（IP 地址，模糊）。不同 Name 之间为且关系，同一 Name 下多个 Values 为或关系。</p>
+   * <p>镜像id</p>
    */
-  Filters?: Array<Filters>
+  Id?: number
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
 }
 
 /**
@@ -44409,6 +48029,64 @@ export interface EnableAIScheduleRequest {
 }
 
 /**
+ * 镜像关联超级节点
+ */
+export interface ImageAssociatedSuperNode {
+  /**
+   * <p>实例Id</p>
+   */
+  InstanceId?: string
+  /**
+   * <p>实例名</p>
+   */
+  InstanceName?: string
+  /**
+   * <p>pod所属账号名</p>
+   */
+  OwnerAccountName?: string
+  /**
+   * <p>pod所属账号appid</p>
+   */
+  OwnerAppId?: number
+  /**
+   * <p>pod所属账号uin</p>
+   */
+  OwnerUin?: string
+  /**
+   * <p>客户端状态</p>
+   */
+  ClientStatus?: string
+  /**
+   * <p>节点Id</p>
+   */
+  NodeId?: string
+  /**
+   * <p>节点名</p>
+   */
+  NodeName?: string
+  /**
+   * <p>节点状态</p>
+   */
+  RunStatus?: string
+  /**
+   * <p>集群id</p>
+   */
+  ClusterId?: string
+  /**
+   * <p>集群唯一Id</p>
+   */
+  ClusterCaMd5?: string
+  /**
+   * <p>节点唯一Id</p>
+   */
+  UniqueID?: string
+  /**
+   * <p>节点所在网段</p>
+   */
+  CidrBlock?: string
+}
+
+/**
  * DescribeEDRRuleList返回参数结构体
  */
 export interface DescribeEDRRuleListResponse {
@@ -44428,6 +48106,16 @@ export interface DescribeEDRRuleListResponse {
    * <p>检测方式对应的策略数量</p>
    */
   DetectTypeCounts?: Array<DetectTypeCount>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * ModifyLocalImageTimedScanTaskConfig返回参数结构体
+ */
+export interface ModifyLocalImageTimedScanTaskConfigResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -44461,6 +48149,11 @@ export interface DescribeDspmIdentifyRuleDetailRequest {
    */
   OperationSource?: string
 }
+
+/**
+ * DescribeNotifySetting请求参数结构体
+ */
+export type DescribeNotifySettingRequest = null
 
 /**
  * DescribeAssetViewVulRiskList请求参数结构体
@@ -44559,6 +48252,20 @@ export interface DescribeNotifyAssetConfigRequest {
 }
 
 /**
+ * ModifyImageRegistry返回参数结构体
+ */
+export interface ModifyImageRegistryResponse {
+  /**
+   * <p>镜像仓库id</p>
+   */
+  RegistryId?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * StopPreventUninstall返回参数结构体
  */
 export interface StopPreventUninstallResponse {
@@ -44617,9 +48324,13 @@ export interface ModifyDspmIdentifyLevelGroupRequest {
 }
 
 /**
- * ModifyDspmApplyingIdentifyComplianceGroup返回参数结构体
+ * CreateLocalImageSensitiveFileListExportJob返回参数结构体
  */
-export interface ModifyDspmApplyingIdentifyComplianceGroupResponse {
+export interface CreateLocalImageSensitiveFileListExportJobResponse {
+  /**
+   * <p>导出任务ID</p>
+   */
+  JobID?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -44690,6 +48401,43 @@ export interface DescribeCosBucketRiskRequest {
    * 过滤器
    */
   Filter?: Filter
+}
+
+/**
+ * 被剔除的账号及剔除原因
+ */
+export interface SkippedAppInfo {
+  /**
+   * 账号 AppID。
+   */
+  AppID?: number
+  /**
+   * 剔除原因
+枚举值：
+SELF：共享账号包含操作者自身
+NOT_MANAGED：该账号不在当前订单账号的可管理范围内
+SELF_BOUGHT：该账号已自行购买本模块配额
+SHARED_BY_OTHER：该账号已被其他账号共享本模块配额
+   */
+  Reason?: string
+}
+
+/**
+ * DescribeUserImageScanInfoList返回参数结构体
+ */
+export interface DescribeUserImageScanInfoListResponse {
+  /**
+   * 各账号的容器镜像扫描配额信息列表，按 AppID 升序返回，最多为组织成员数。
+   */
+  List?: Array<UserImageScanInfo>
+  /**
+   * 列表中的账号总数。
+   */
+  Count?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -44769,6 +48517,24 @@ export interface BruteAttackConfigRuleEDR {
 }
 
 /**
+ * BatchModifyLocalImageVirusWhitelist请求参数结构体
+ */
+export interface BatchModifyLocalImageVirusWhitelistRequest {
+  /**
+   * <p>木马白名单id</p>
+   */
+  RuleId: Array<number | bigint>
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+   */
+  Status?: number
+}
+
+/**
  * DescribeDspmIdentifyComplianceGroupList请求参数结构体
  */
 export interface DescribeDspmIdentifyComplianceGroupListRequest {
@@ -44787,33 +48553,13 @@ export interface DescribeDspmIdentifyComplianceGroupListRequest {
 }
 
 /**
- * DescribeRiskCenterScanPlans请求参数结构体
+ * CreateImageBuildRiskWhitelist返回参数结构体
  */
-export interface DescribeRiskCenterScanPlansRequest {
+export interface CreateImageBuildRiskWhitelistResponse {
   /**
-   * <p>集团账号的成员id</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  MemberId?: Array<string>
-  /**
-   * 排序类型
-   */
-  Order?: string
-  /**
-   * 排序字段
-   */
-  By?: string
-  /**
-   * 过滤内容
-   */
-  Filters?: Array<Filters>
-  /**
-   * 分页大小
-   */
-  Limit?: number
-  /**
-   * 偏移量
-   */
-  Offset?: number
+  RequestId?: string
 }
 
 /**
@@ -44955,6 +48701,20 @@ export interface ModifyAgentRunModePolicyResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeLocalImageVulSummaryList请求参数结构体
+ */
+export interface DescribeLocalImageVulSummaryListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
 }
 
 /**
@@ -45112,6 +48872,24 @@ export interface LogSearchErrors {
 }
 
 /**
+ * DescribeLocalImageScanTaskList返回参数结构体
+ */
+export interface DescribeLocalImageScanTaskListResponse {
+  /**
+   * <p>总数</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>扫描任务列表</p>
+   */
+  TaskList?: Array<LocalImageScanTaskInfo>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 容器组件信息
  */
 export interface ContainerComponentItem {
@@ -45125,6 +48903,20 @@ export interface ContainerComponentItem {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Version?: string
+}
+
+/**
+ * DescribeLocalImageVirusWhitelist请求参数结构体
+ */
+export interface DescribeLocalImageVirusWhitelistRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
 }
 
 /**
@@ -45273,6 +49065,62 @@ export interface TagItem {
    * <p>标签value</p>
    */
   Value?: string
+}
+
+/**
+ * CLB后端服务
+ */
+export interface ClbTargetItem {
+  /**
+   * <p>实例ID</p>
+   */
+  InstanceID?: string
+  /**
+   * <p>实例名称</p>
+   */
+  InstanceName?: string
+  /**
+   * <p>内网IP地址</p>
+   */
+  PrivateIpAddresses?: string
+  /**
+   * <p>网卡ID</p>
+   */
+  EniID?: string
+  /**
+   * <p>端口</p>
+   */
+  Port?: number
+}
+
+/**
+ * UpdateAccessKeyRemark请求参数结构体
+ */
+export interface UpdateAccessKeyRemarkRequest {
+  /**
+   * 备注
+   */
+  Remark: string
+  /**
+   * 集团账号的成员id
+   */
+  MemberId?: Array<string>
+  /**
+   * 源IP 名称
+   */
+  SourceIPList?: Array<string>
+  /**
+   * ak名称
+   */
+  AccessKeyList?: Array<string>
+  /**
+   * 源IP的ID
+   */
+  SourceIPIDList?: Array<number | bigint>
+  /**
+   * AK的ID
+   */
+  AccessKeyIDList?: Array<number | bigint>
 }
 
 /**
@@ -45674,6 +49522,20 @@ export interface ModifyBaselineUserWeakPasswordConfResponse {
 }
 
 /**
+ * DescribeImageSensitiveFileDetail返回参数结构体
+ */
+export interface DescribeImageSensitiveFileDetailResponse {
+  /**
+   * <p>敏感文件详情</p>
+   */
+  Detail?: ImageSensitiveFileDetail
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ModifyLogAnalysisStoreRegion请求参数结构体
  */
 export interface ModifyLogAnalysisStoreRegionRequest {
@@ -45723,6 +49585,36 @@ export interface AssetStatisticsInfo {
    * <p>主机资产数量</p>
    */
   CloudHostAssetCount?: number
+}
+
+/**
+ * BatchModifyLocalImageTimedScanTaskConfig请求参数结构体
+ */
+export interface BatchModifyLocalImageTimedScanTaskConfigRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>任务id</p>
+   */
+  Id?: Array<number | bigint>
+  /**
+   * <p>是否启用</p>
+   */
+  Enable?: boolean
+  /**
+   * <p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+   */
+  ScanType?: Array<string>
+  /**
+   * <p>定时任务调度配置</p>
+   */
+  Schedule?: ImageScanScheduleConfig
+  /**
+   * <p>超时时间，单位秒</p>
+   */
+  Timeout?: number
 }
 
 /**
@@ -45851,25 +49743,71 @@ export interface CWPOrderList {
 }
 
 /**
- * 命令沙箱文件访问规则基础信息
+ * BatchModifyLocalImageVulWhitelist返回参数结构体
  */
-export interface CommandSandboxFileRule {
+export interface BatchModifyLocalImageVulWhitelistResponse {
   /**
-   * <p>规则 ID</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  RuleID?: number
+  RequestId?: string
+}
+
+/**
+ * 镜像敏感文件信息详情
+ */
+export interface ImageSensitiveFileDetail {
   /**
-   * <p>规则来源类型</p><p>枚举值：</p><ul><li>SYSTEM ： 系统预置规则</li><li>CUSTOM： 自定义规则</li></ul>
+   * <p>镜像Id</p>
    */
-  RuleType?: string
+  Id?: number
   /**
-   * <p>规则更新时间</p>
+   * <p>敏感文件路径</p>
    */
-  UpdateTime?: string
+  FilePath?: string
   /**
-   * <p>规则内容</p>
+   * <p>敏感文件名</p>
    */
-  RuleContent?: CommandSandboxFileRuleBase
+  FileName?: string
+  /**
+   * <p>敏感文件md5</p>
+   */
+  FileMd5?: string
+  /**
+   * <p>镜像层Id</p>
+   */
+  LayerId?: string
+  /**
+   * <p>命中规则分类</p>
+   */
+  Category?: Array<string>
+  /**
+   * <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+   */
+  Level?: string
+  /**
+   * <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  FirstFoundTime?: string
+  /**
+   * <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  LatestFoundTime?: string
+  /**
+   * <p>敏感文件命中详情</p>
+   */
+  MatchDetails?: Array<ImageSensitiveFileMatchDetail>
+  /**
+   * <p>敏感文件聚合id</p>
+   */
+  SecretFileAggId?: string
+  /**
+   * <p>影响仓库镜像数</p>
+   */
+  AffectedRegistryImageCount?: number
+  /**
+   * <p>影响CICD镜像数</p>
+   */
+  AffectedCICDImageCount?: number
 }
 
 /**
@@ -46610,6 +50548,32 @@ export interface MachineTag {
 }
 
 /**
+ * 计费模块的共享配额信息
+ */
+export interface ShareQuotaModuleInfo {
+  /**
+   * <p>计费模块<br>枚举值：<br>AKSK：云API异常监测<br>DNS：DNS威胁监测<br>SDL：日志分析<br>DSPM：数据安全态势管理<br>CSPM：云安全态势管理<br>CWP：主机安全<br>IMAGE_SCAN：容器镜像扫描<br>CONTAINER：容器安全<br>NET_SCAN：网络漏洞扫描</p>
+   */
+  Module?: string
+  /**
+   * <p>该模块是否有有效订单。true 表示有有效订单、可共享，false 表示无有效订单、不可共享。</p>
+   */
+  HasOrder?: boolean
+  /**
+   * <p>该模块当前已共享的账号 AppID 列表。最多为组织成员数，不支持重复；无有效订单时返回空数组。</p>
+   */
+  SharedAppIDList?: Array<number | bigint>
+  /**
+   * <p>该模块可共享给目标账号集合的 AppID 列表。最多为组织成员数，已排除操作者自身、已自行购买该模块配额的账号、已被其他账号共享该模块配额的账号；操作者无有效订单时返回空数组。</p>
+   */
+  ShareableAppIDList?: Array<number | bigint>
+  /**
+   * <p>不能共享原因。仅当目标账号为单个成员时返回，可共享时为空字符串；不可共享时取值与 ModifyShareQuota 接口的剔除原因一致：<br>SELF：目标账号为操作者自身<br>SELF_BOUGHT：目标账号已自行购买该模块配额<br>SHARED_BY_OTHER：目标账号已被其他账号共享该模块配额<br>NO_ORDER：操作者无该模块有效订单<br>目标账号为多个成员时恒为空字符串，可共享账号请通过 ShareableAppIDList 判断。</p>
+   */
+  NonShareableReason?: string
+}
+
+/**
  * DescribeDspmDictionaryList请求参数结构体
  */
 export interface DescribeDspmDictionaryListRequest {
@@ -46983,6 +50947,24 @@ export interface RetryDspmExportLogResponse {
 }
 
 /**
+ * ModifyDspmApproveStatus请求参数结构体
+ */
+export interface ModifyDspmApproveStatusRequest {
+  /**
+   * 申请单id
+   */
+  OrderId: string
+  /**
+   * 状态。1-通过 2-拒绝
+   */
+  Status: number
+  /**
+   * 审批信息
+   */
+  Comment?: string
+}
+
+/**
  * 镜像敏感信息
  */
 export interface ImageSensitiveInfo {
@@ -47330,6 +51312,36 @@ export interface IPIntelInfo {
    * <p>反查域名列表</p>
    */
   Referer?: Array<DomainInfo>
+}
+
+/**
+ * ModifyImageBuildRiskWhitelist请求参数结构体
+ */
+export interface ModifyImageBuildRiskWhitelistRequest {
+  /**
+   * <p>木马白名单id</p>
+   */
+  RuleId: number
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>白名单生效范围</p>
+   */
+  Scope?: number
+  /**
+   * <p>备注</p>
+   */
+  Remark?: string
+  /**
+   * <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+   */
+  Status?: number
+  /**
+   * <p>白名单名称</p>
+   */
+  Name?: string
 }
 
 /**
@@ -47718,6 +51730,56 @@ export interface DeleteLoginWhiteListResponse {
 }
 
 /**
+ * 本地镜像敏感文件信息详情
+ */
+export interface LocalImageSensitiveFileDetail {
+  /**
+   * <p>镜像Id</p>
+   */
+  Id?: number
+  /**
+   * <p>敏感文件路径</p>
+   */
+  FilePath?: string
+  /**
+   * <p>敏感文件名</p>
+   */
+  FileName?: string
+  /**
+   * <p>敏感文件md5</p>
+   */
+  FileMd5?: string
+  /**
+   * <p>命中规则分类</p>
+   */
+  Category?: Array<string>
+  /**
+   * <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+   */
+  Level?: string
+  /**
+   * <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  FirstFoundTime?: string
+  /**
+   * <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  LatestFoundTime?: string
+  /**
+   * <p>敏感文件命中详情</p>
+   */
+  MatchDetails?: Array<ImageSensitiveFileMatchDetail>
+  /**
+   * <p>敏感文件聚合id</p>
+   */
+  SecretFileAggId?: string
+  /**
+   * <p>影响本地镜像数</p>
+   */
+  AffectedLocalImageCount?: number
+}
+
+/**
  * 仓库镜像列表
  */
 export interface RepositoryImageVO {
@@ -47810,6 +51872,36 @@ export interface UpdateClusterOwnerResponse {
 }
 
 /**
+ * ModifyLocalImageSensitiveFileWhitelist请求参数结构体
+ */
+export interface ModifyLocalImageSensitiveFileWhitelistRequest {
+  /**
+   * <p>木马白名单id</p>
+   */
+  RuleId: number
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>白名单生效范围</p>
+   */
+  Scope?: number
+  /**
+   * <p>备注</p>
+   */
+  Remark?: string
+  /**
+   * <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+   */
+  Status?: number
+  /**
+   * <p>白名单名称</p>
+   */
+  Name?: string
+}
+
+/**
  * DeleteDomainAndIp返回参数结构体
  */
 export interface DeleteDomainAndIpResponse {
@@ -47821,6 +51913,44 @@ export interface DeleteDomainAndIpResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 镜像漏洞信息
+ */
+export interface LocalImageVulSummary {
+  /**
+   * <p>所有者账号名</p>
+   */
+  OwnerAccountName?: string
+  /**
+   * <p>所有者账号uin</p>
+   */
+  OwnerUin?: string
+  /**
+   * <p>所有者账号appid</p>
+   */
+  OwnerAppId?: number
+  /**
+   * <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  FirstFoundTime?: string
+  /**
+   * <p>最后发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  LatestFoundTime?: string
+  /**
+   * <p>漏洞信息</p>
+   */
+  VulInfo?: ImageVulBaseInfo
+  /**
+   * <p>记录id</p>
+   */
+  ID?: number
+  /**
+   * <p>影响本地镜像数</p>
+   */
+  AffectedLocalImageCount?: number
 }
 
 /**
@@ -47842,29 +51972,37 @@ export interface DescribeSandboxDLPAlertListResponse {
 }
 
 /**
- * ModifyCosAuditObjectSampleRate请求参数结构体
+ * DescribeEDRRuleList请求参数结构体
  */
-export interface ModifyCosAuditObjectSampleRateRequest {
+export interface DescribeEDRRuleListRequest {
   /**
    * <p>集团账号的成员id</p>
    */
   MemberId?: Array<string>
   /**
-   * <p>存储桶资产id集合</p>
+   * <p>PolicyType - int - 是否必填：否 - 策略类型<br>PolicyName - string - 是否必填：否 - 策略名称<br>Domain - string - 是否必填：否 - 域名(先对域名做urlencode,再base64)<br>PolicyAction- int - 是否必填：否 - 策略动作<br>IsEnabled - int - 是否必填：否 - 是否生效</p>
    */
-  BucketIdSet?: Array<number | bigint>
+  Filters?: Array<EDRFilter>
   /**
-   * <p>采样率集合</p>
+   * <p>限制条数,默认10,最大100</p>
    */
-  SampleRateSet?: Array<number>
+  Limit?: number
   /**
-   * <p>appid；传 DefaultSampleRate 时必填；只修改已有桶时可选</p>
+   * <p>偏移量,默认0</p>
    */
-  TargetAppId?: number
+  Offset?: number
   /**
-   * <p>传入时修改 TargetAppId 的新增桶默认值； 不传时不修改默认值</p><p>取值范围：[0.001, 1]</p>
+   * <p>排序方式: [ASC:升序|DESC:降序]</p>
    */
-  DefaultSampleRate?: number
+  Order?: string
+  /**
+   * <p>可选排序列: [ModifyTime]</p>
+   */
+  By?: string
+  /**
+   * <p>文件操作规则，ContentType=file_operation 时填充（文件路径正则 AND 动作多选或）</p>
+   */
+  FileOperationRules?: RuleContentFileOperation
 }
 
 /**
@@ -47925,6 +52063,35 @@ export interface TrafficSandboxDLPFileSizeRange {
    * 上限，单位 Byte；0 表示无上限
    */
   Max?: number
+}
+
+/**
+ * 账号信息
+ */
+export interface ShareQuotaAppInfo {
+  /**
+   * 账号 AppID。
+   */
+  AppID?: number
+  /**
+   * 账号 UIN。
+   */
+  Uin?: string
+  /**
+   * 账号昵称。多云账号优先返回账号自填的标识名。
+   */
+  NickName?: string
+  /**
+   * 账号所属云类型
+枚举值：
+0：腾讯云
+1：亚马逊云
+2：微软云
+3：谷歌云
+4：阿里云
+5：华为云
+   */
+  CloudType?: number
 }
 
 /**
@@ -48236,17 +52403,25 @@ export interface DescribeEdrAlertCountForAssetResponse {
 }
 
 /**
- * ModifyImageRegistry返回参数结构体
+ * CreateImageSensitiveFileListExportJob请求参数结构体
  */
-export interface ModifyImageRegistryResponse {
+export interface CreateImageSensitiveFileListExportJobRequest {
   /**
-   * <p>镜像仓库id</p>
+   * <p>集团账号的成员id</p>
    */
-  RegistryId?: number
+  MemberId?: Array<string>
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>筛选项</p>
    */
-  RequestId?: string
+  Filter?: Filter
+  /**
+   * <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+   */
+  Save?: number
+  /**
+   * <p>导出文件名</p>
+   */
+  ExportName?: string
 }
 
 /**
@@ -48643,6 +52818,16 @@ export interface DescribeEDRScanRecordListRequest {
    * <p>通用查询参数（含Filters/Limit/Offset/Order/By）</p>
    */
   Filter?: Filter
+}
+
+/**
+ * BatchModifyLocalImageSensitiveFileWhitelist返回参数结构体
+ */
+export interface BatchModifyLocalImageSensitiveFileWhitelistResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -49326,17 +53511,21 @@ export interface DspmIdentifyCount {
 }
 
 /**
- * DescribeMandatoryVulSet请求参数结构体
+ * DescribeImageRegistryScanSubTaskList返回参数结构体
  */
-export interface DescribeMandatoryVulSetRequest {
+export interface DescribeImageRegistryScanSubTaskListResponse {
   /**
-   * 漏洞披露所属年份
+   * <p>总数</p>
    */
-  Year?: number
+  TotalCount?: number
   /**
-   * 漏洞披露所属月份
+   * <p>扫描子任务列表</p>
    */
-  Month?: number
+  SubTaskList?: Array<ImageRegistryScanSubTaskInfo>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -49441,21 +53630,17 @@ export interface DescribeDspmApproveHistoryRequest {
 }
 
 /**
- * DescribeClusterAssetList返回参数结构体
+ * DescribeImageBuildRiskDetail请求参数结构体
  */
-export interface DescribeClusterAssetListResponse {
+export interface DescribeImageBuildRiskDetailRequest {
   /**
-   * <p>总数</p>
+   * <p>集团账号的成员id</p>
    */
-  TotalCount?: number
+  MemberId?: Array<string>
   /**
-   * <p>列表</p>
+   * <p>风险id</p>
    */
-  List?: Array<ClusterListItem>
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
+  Id?: string
 }
 
 /**
@@ -49504,6 +53689,86 @@ export interface DescribeAIScheduleTaskListRequest {
    * <p>分页大小，默认 20，最大 100。</p>
    */
   Limit?: number
+}
+
+/**
+ * DeleteImageBuildRiskWhitelist返回参数结构体
+ */
+export interface DeleteImageBuildRiskWhitelistResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * 镜像构建指令风险
+ */
+export interface ImageBuildRisk {
+  /**
+   * <p>镜像Id</p>
+   */
+  Id?: number
+  /**
+   * <p>规则Id</p>
+   */
+  RuleId?: number
+  /**
+   * <p>规则名</p>
+   */
+  RuleName?: string
+  /**
+   * <p>规则描述</p>
+   */
+  Description?: string
+  /**
+   * <p>指令内容</p>
+   */
+  Instruction?: string
+  /**
+   * <p>镜像id</p>
+   */
+  ImageId?: number
+  /**
+   * <p>镜像层Id</p>
+   */
+  LayerId?: string
+  /**
+   * <p>镜像层序号</p>
+   */
+  LayerIndex?: number
+  /**
+   * <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+   */
+  Level?: string
+  /**
+   * <p>影响仓库镜像数</p>
+   */
+  AffectedRegistryImageCount?: number
+  /**
+   * <p>影响CICD镜像数</p>
+   */
+  AffectedCICDImageCount?: number
+  /**
+   * <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  FirstFoundTime?: string
+  /**
+   * <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  LatestFoundTime?: string
+  /**
+   * <p>所属账号名</p>
+   */
+  OwnerAccountName?: string
+  /**
+   * <p>所属账号appid</p>
+   */
+  OwnerAppId?: number
+  /**
+   * <p>所属账号uin</p>
+   */
+  OwnerUin?: string
 }
 
 /**
@@ -49605,25 +53870,17 @@ export interface DescribeIaCFileReportRequest {
 }
 
 /**
- * DescribeRiskRuleParams返回参数结构体
+ * DeleteAssetTag返回参数结构体
  */
-export interface DescribeRiskRuleParamsResponse {
+export interface DeleteAssetTagResponse {
   /**
-   * <p>规则ID</p>
+   * 状态码
    */
-  RuleID?: string
+  Code?: string
   /**
-   * <p>规则名称</p>
+   * 信息
    */
-  RuleName?: string
-  /**
-   * <p>自定义字段配置</p>
-   */
-  Fields?: Array<RiskRuleParamField>
-  /**
-   * <p>当前账号配置信息</p>
-   */
-  AccountParams?: Array<RiskRuleAccountParams>
+  Message?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -49659,6 +53916,56 @@ export interface ModifyLogAnalysisCLSDeliveryDetailResponse {
 }
 
 /**
+ * DescribeLogAnalysisSearch返回参数结构体
+ */
+export interface DescribeLogAnalysisSearchResponse {
+  /**
+   * <p>上下文</p>
+   */
+  Context?: string
+  /**
+   * <p>listover</p>
+   */
+  ListOver?: boolean
+  /**
+   * <p>是否采用分析</p>
+   */
+  Analysis?: boolean
+  /**
+   * <p>结果</p>
+   */
+  Results?: Array<LogSearchResult>
+  /**
+   * <p>列名</p>
+   */
+  ColNames?: Array<string>
+  /**
+   * <p>分析结果</p>
+   */
+  AnalysisResults?: Array<LogItems>
+  /**
+   * <p>分析记录</p>
+   */
+  AnalysisRecords?: Array<string>
+  /**
+   * <p>列名</p>
+   */
+  Columns?: Array<LogColumn>
+  /**
+   * <p>采样</p>
+   */
+  SamplingRate?: number
+  /**
+   * <p>主题信息</p>
+   */
+  Topics?: LogSearchTopics
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ModifyVulWhitelistConfig请求参数结构体
  */
 export interface ModifyVulWhitelistConfigRequest {
@@ -49682,6 +53989,42 @@ export interface ModifyVulWhitelistConfigRequest {
    * <p>资产列表（Quuid列表）</p>
    */
   AssetList?: Array<string>
+}
+
+/**
+ * DescribeLocalImageAssociatedHostList返回参数结构体
+ */
+export interface DescribeLocalImageAssociatedHostListResponse {
+  /**
+   * <p>镜像关联主机信息列表</p>
+   */
+  HostList?: Array<ImageAssociatedHostAsset>
+  /**
+   * <p>总数</p>
+   */
+  TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DescribeLocalImageComponentList请求参数结构体
+ */
+export interface DescribeLocalImageComponentListRequest {
+  /**
+   * <p>镜像id</p>
+   */
+  Id: string
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
 }
 
 /**
@@ -49731,33 +54074,13 @@ export interface LicenseStatusItem {
 }
 
 /**
- * 内存马扫描放行规则内容：5 个匹配字段的正则（空表示不限制该字段），字段间按 LogicalSymbol 组合；至少填写一个
+ * ModifyCosMarkInfo返回参数结构体
  */
-export interface RuleContentMemShellScan {
+export interface ModifyCosMarkInfoResponse {
   /**
-   * <p>内存马扫描规则匹配字段逻辑符</p><p>枚举值：</p><ul><li>0： 表示and，已填写的正则全部命中</li><li>1： 表示or，已填写的正则任一命中</li></ul>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  LogicalSymbol: number
-  /**
-   * <p>类名匹配正则</p>
-   */
-  ClassNameRegexp?: string
-  /**
-   * <p>父类名匹配正则</p>
-   */
-  SuperClassNameRegexp?: string
-  /**
-   * <p>继承的接口匹配正则</p>
-   */
-  InterfacesRegexp?: string
-  /**
-   * <p>注释匹配正则</p>
-   */
-  AnnotationsRegexp?: string
-  /**
-   * <p>所属类加载器</p>
-   */
-  LoaderClassNameRegexp?: string
+  RequestId?: string
 }
 
 /**
@@ -49776,6 +54099,16 @@ export interface DescribeLogAnalysisKafkaTopicsRequest {
    * <p>CKafka 资源所属账号的 UIN。当前账号调用时必须与登录账号 UIN 一致。</p>
    */
   CkafkaUin: string
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+}
+
+/**
+ * DescribeImageSensitiveFileCategoryList请求参数结构体
+ */
+export interface DescribeImageSensitiveFileCategoryListRequest {
   /**
    * <p>集团账号的成员id</p>
    */
@@ -50181,6 +54514,152 @@ export interface MachineProcess {
 }
 
 /**
+ * ip列表
+ */
+export interface IpAssetListVO {
+  /**
+   * 资产id
+   */
+  AssetId?: string
+  /**
+   * 资产name
+   */
+  AssetName?: string
+  /**
+   * 资产类型
+   */
+  AssetType?: string
+  /**
+   * 地域
+   */
+  Region?: string
+  /**
+   * 云防状态
+   */
+  CFWStatus?: number
+  /**
+   * 资产创建时间
+   */
+  AssetCreateTime?: string
+  /**
+   * 公网IP
+   */
+  PublicIp?: string
+  /**
+   * 公网ip类型
+   */
+  PublicIpType?: number
+  /**
+   * vpc
+   */
+  VpcId?: string
+  /**
+   * vpc名
+   */
+  VpcName?: string
+  /**
+   * appid
+   */
+  AppId?: number
+  /**
+   * 用户uin
+   */
+  Uin?: string
+  /**
+   * 名称
+   */
+  NickName?: string
+  /**
+   * 核心
+   */
+  IsCore?: number
+  /**
+   * 云上
+   */
+  IsCloud?: number
+  /**
+   * 网络攻击
+   */
+  Attack?: number
+  /**
+   * 网络访问
+   */
+  Access?: number
+  /**
+   * 网络拦截
+   */
+  Intercept?: number
+  /**
+   * 入向带宽
+   */
+  InBandwidth?: string
+  /**
+   * 出向带宽
+   */
+  OutBandwidth?: string
+  /**
+   * 入向流量
+   */
+  InFlow?: string
+  /**
+   * 出向流量
+   */
+  OutFlow?: string
+  /**
+   * 最近扫描时间
+   */
+  LastScanTime?: string
+  /**
+   * 端口风险
+   */
+  PortRisk?: number
+  /**
+   * 漏洞风险
+   */
+  VulnerabilityRisk?: number
+  /**
+   * 配置风险
+   */
+  ConfigurationRisk?: number
+  /**
+   * 扫描任务
+   */
+  ScanTask?: number
+  /**
+   * 弱口令
+   */
+  WeakPassword?: number
+  /**
+   * 内容风险
+   */
+  WebContentRisk?: number
+  /**
+   * 标签
+   */
+  Tag?: Array<Tag>
+  /**
+   * eip主键
+   */
+  AddressId?: string
+  /**
+   * MemberId信息
+   */
+  MemberId?: string
+  /**
+   * 风险服务暴露
+   */
+  RiskExposure?: number
+  /**
+   * 是否新资产 1新
+   */
+  IsNewAsset?: number
+  /**
+   * 资产认证状态，0-待认证，1-认证成功，2-认证中，3+-认证失败
+   */
+  VerifyStatus?: number
+}
+
+/**
  * 流量沙箱规则的生效范围
  */
 export interface TrafficSandboxEffectScope {
@@ -50236,6 +54715,32 @@ export interface DescribeSandboxLLMAuditAlertListResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * CreateLocalImageBuildRiskWhitelist请求参数结构体
+ */
+export interface CreateLocalImageBuildRiskWhitelistRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>构建风险规则id</p>
+   */
+  BuildRuleIds?: Array<number | bigint>
+  /**
+   * <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+   */
+  Scope?: number
+  /**
+   * <p>备注</p>
+   */
+  Remark?: string
+  /**
+   * <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+   */
+  Status?: number
 }
 
 /**
@@ -50452,6 +54957,68 @@ export interface DescribeDspmLogListRequest {
 }
 
 /**
+ * 本地镜像周期扫描任务信息
+ */
+export interface LocalImageTimedScanTaskInfo {
+  /**
+   * <p>任务id</p>
+   */
+  Id?: number
+  /**
+   * <p>任务名</p>
+   */
+  Name?: string
+  /**
+   * <p>是否启用</p>
+   */
+  Enable?: boolean
+  /**
+   * <p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+   */
+  ScanType?: Array<string>
+  /**
+   * <p>定时任务调度配置</p>
+   */
+  Schedule?: ImageScanScheduleConfig
+  /**
+   * <p>扫描目标镜像过滤配置</p>
+   */
+  Target?: ImageScanAssetTarget
+  /**
+   * <p>镜像过滤配置</p>
+   */
+  Filter?: ImageScanRegistryFilter
+  /**
+   * <p>超时时间，单位秒</p>
+   */
+  Timeout?: number
+  /**
+   * <p>最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  LastScanTime?: string
+  /**
+   * <p>定时任务所属账号名</p>
+   */
+  OwnerAccountName?: string
+  /**
+   * <p>定时任务所属账号appid</p>
+   */
+  OwnerAppId?: number
+  /**
+   * <p>定时任务所属账号uin</p>
+   */
+  OwnerUin?: string
+  /**
+   * <p>配置创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  CreateTime?: string
+  /**
+   * <p>配置更新时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  UpdateTime?: string
+}
+
+/**
  * DescribeImageRegistryTimedScanTaskPreview请求参数结构体
  */
 export interface DescribeImageRegistryTimedScanTaskPreviewRequest {
@@ -50568,21 +55135,61 @@ export interface ModifyDspmIdentifyLevelItemResponse {
 }
 
 /**
- * DescribeImageExportJobList返回参数结构体
+ * CreateRiskCenterScanTask请求参数结构体
  */
-export interface DescribeImageExportJobListResponse {
+export interface CreateRiskCenterScanTaskRequest {
   /**
-   * <p>总数</p>
+   * 任务名称
    */
-  TotalCount?: number
+  TaskName: string
   /**
-   * <p>任务列表</p>
+   * 0-全扫，1-指定资产扫，2-排除资产扫，3-手动填写扫；1和2则Assets字段必填，3则SelfDefiningAssets必填
    */
-  JobList?: Array<ImageRegistryExportJobInfo>
+  ScanAssetType: number
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * 扫描项目；port/poc/weakpass/webcontent/configrisk/exposedserver
    */
-  RequestId?: string
+  ScanItem: Array<string>
+  /**
+   * 0-周期任务,1-立即扫描,2-定时扫描,3-自定义；0,2,3则ScanPlanContent必填
+   */
+  ScanPlanType: number
+  /**
+   * 集团账号的成员id
+   */
+  MemberId?: Array<string>
+  /**
+   * 扫描资产信息列表
+   */
+  Assets?: Array<TaskAssetObject>
+  /**
+   * 扫描计划详情
+   */
+  ScanPlanContent?: string
+  /**
+   * ip/域名/url数组
+   */
+  SelfDefiningAssets?: Array<string>
+  /**
+   * 请求发起源，vss表示漏洞扫描服务，云安全中心的用户请填充csip，默认csip
+   */
+  ScanFrom?: string
+  /**
+   * 高级配置
+   */
+  TaskAdvanceCFG?: TaskAdvanceCFG
+  /**
+   * 体检模式，0-标准模式，1-快速模式，2-高级模式，默认标准模式
+   */
+  TaskMode?: number
+  /**
+   * 资产标签
+   */
+  Tags?: AssetTag
+  /**
+   * 任务完成回调webhook地址
+   */
+  FinishWebHook?: string
 }
 
 /**
@@ -50605,6 +55212,76 @@ export interface OrderDetail {
    * <p>订单类型</p>
    */
   SourceType?: number
+}
+
+/**
+ * 镜像构建指令风险详情
+ */
+export interface ImageBuildRiskDetail {
+  /**
+   * <p>镜像Id</p>
+   */
+  Id?: number
+  /**
+   * <p>构建风险规则Id</p>
+   */
+  RuleId?: number
+  /**
+   * <p>规则名</p>
+   */
+  RuleName?: string
+  /**
+   * <p>规则描述</p>
+   */
+  Description?: string
+  /**
+   * <p>指令内容</p>
+   */
+  Instruction?: string
+  /**
+   * <p>镜像id</p>
+   */
+  ImageId?: number
+  /**
+   * <p>镜像层Id</p>
+   */
+  LayerId?: string
+  /**
+   * <p>镜像层序号</p>
+   */
+  LayerIndex?: number
+  /**
+   * <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+   */
+  Level?: string
+  /**
+   * <p>影响仓库镜像数</p>
+   */
+  AffectedRegistryImageCount?: number
+  /**
+   * <p>影响CICD镜像数</p>
+   */
+  AffectedCICDImageCount?: number
+  /**
+   * <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  FirstFoundTime?: string
+  /**
+   * <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  LatestFoundTime?: string
+  /**
+   * <p>修复建议</p>
+   */
+  FixSuggestion?: string
+  /**
+   * <p>镜像名</p>
+   */
+  ImageName?: string
+  /**
+   * <p>镜像Tag</p>
+   */
+  ImageTag?: string
 }
 
 /**
@@ -50633,6 +55310,24 @@ export interface DeleteLoginWhiteLearnEDRResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeLocalImageLayerList请求参数结构体
+ */
+export interface DescribeLocalImageLayerListRequest {
+  /**
+   * <p>镜像id</p>
+   */
+  Id: string
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
 }
 
 /**
@@ -50827,6 +55522,16 @@ export interface RevertDspmAssetAccountRequest {
    * 风险id
    */
   RiskId?: string
+}
+
+/**
+ * CreateLocalImageTimedScanTaskConfig返回参数结构体
+ */
+export interface CreateLocalImageTimedScanTaskConfigResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -51287,6 +55992,20 @@ export interface DescribeDspmStatisticsRequest {
 }
 
 /**
+ * CreateImageAssociatedSuperNodeListExportJob返回参数结构体
+ */
+export interface CreateImageAssociatedSuperNodeListExportJobResponse {
+  /**
+   * <p>导出任务ID</p>
+   */
+  JobID?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeCFWAssetStatistics返回参数结构体
  */
 export interface DescribeCFWAssetStatisticsResponse {
@@ -51410,6 +56129,20 @@ export interface DescribeCosIdentifyFileListResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeImageBuildRiskList请求参数结构体
+ */
+export interface DescribeImageBuildRiskListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
 }
 
 /**
@@ -52346,17 +57079,41 @@ export interface DspmDbAsset {
 }
 
 /**
- * DescribeRiskItemList请求参数结构体
+ * CreateDynamicAssetsExportJob请求参数结构体
  */
-export interface DescribeRiskItemListRequest {
+export interface CreateDynamicAssetsExportJobRequest {
   /**
-   * 集团账号的成员id
+   * 云厂商
+   */
+  Provider: string
+  /**
+   * 资产类型
+   */
+  AssetType: string
+  /**
+   * <p>集团账号的成员id</p>
    */
   MemberId?: Array<string>
   /**
-   * 过滤器
+   * 过滤内容
    */
-  Filter?: Filter
+  Filters?: Array<Filters>
+  /**
+   * 分页大小
+   */
+  Limit?: number
+  /**
+   * 偏移量
+   */
+  Offset?: number
+  /**
+   * 排序类型
+   */
+  Order?: string
+  /**
+   * 排序字段
+   */
+  By?: string
 }
 
 /**
@@ -52399,6 +57156,32 @@ export interface ModifyBruteAttackConfigEDRResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * CreateImageAssociatedSuperNodeListExportJob请求参数结构体
+ */
+export interface CreateImageAssociatedSuperNodeListExportJobRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>镜像id</p>
+   */
+  Id?: number
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+  /**
+   * <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+   */
+  Save?: number
+  /**
+   * <p>导出文件名</p>
+   */
+  ExportName?: string
 }
 
 /**
@@ -52446,21 +57229,13 @@ export interface DescribeTagRuleAssetsRequest {
 }
 
 /**
- * DescribePodContainerList请求参数结构体
+ * DescribeBaselineSyncConf请求参数结构体
  */
-export interface DescribePodContainerListRequest {
+export interface DescribeBaselineSyncConfRequest {
   /**
-   * <p>集团账号的成员id</p>
+   * 集团账号场景下的成员账号 Appid 列表。非集团账号或仅查询当前账号时传空。
    */
   MemberId?: Array<string>
-  /**
-   * <p>Pod唯一标识ID</p>
-   */
-  PodUniqueID?: string
-  /**
-   * <p>通用过滤条件列表。支持的过滤字段：<br>ContainerId：容器ID，精确匹配。<br>ContainerName：容器名称，模糊匹配。<br>RunStatus：容器运行状态，精确匹配。取值：RUNNING、PAUSED、STOPPED、CREATED、DESTROYED、RESTARTING、REMOVING、DEAD、UNKNOWN。<br>ImageId：镜像ID，精确匹配。<br>ImageName：镜像名称，模糊匹配。<br>IsolateStatus：隔离状态，精确匹配。取值：NORMAL（未隔离）、ISOLATED（已隔离）、ISOLATING（隔离中）、ISOLATE_FAILED（隔离失败）、RESTORING（解除隔离中）、RESTORE_FAILED（解除隔离失败）。<br>NodeUniqueId：所属节点唯一ID，精确匹配（NodeAssetId 为等价别名）。<br>UUID：主机UUID，精确匹配。<br>NodeId：所属节点实例ID，精确匹配。<br>NodeType：节点类型，精确匹配。取值：SUPER、MASTER、WORKER。</p>
-   */
-  Filter?: Filter
 }
 
 /**
@@ -52479,6 +57254,56 @@ export interface DescribeCWPMachineInitServicesRequest {
    * <p>实例ID</p>
    */
   InstanceId?: string
+}
+
+/**
+ * 集群防护额度池。额度由订单账号购买，订单账号与全部共享账号共用。
+ */
+export interface ClusterDefendQuotaPool {
+  /**
+   * 是否存在有效订单。true 表示存在有效订单（含正常、隔离、试用中），false 表示无有效订单，此时其余数值字段为 0、SharedAppList 为空数组。
+   */
+  HasOrder?: boolean
+  /**
+   * 额度是否来自试用订单。true 表示试用中，此类额度不可共享、不可直接扩容，到期后额度失效。
+   */
+  IsTrial?: boolean
+  /**
+   * 额度池订单是否已开启弹性扩容，与计费方式无关。主机池取订单的自动扩容总开关（预付费自动加购与后付费弹性两种模式都为已开启），容器池取容器弹性扩容开关。true 表示订单已开启弹性扩容，false 表示未开启，无有效订单时也为 false。该字段仅回显订单开关，超额部分是否可继续使用及是否按量计费，还取决于订单状态、到期时间与后付费资源开通情况，由开启防护的额度校验与计费链路判定。
+   */
+  ElasticEnabled?: boolean
+  /**
+   * 订单账号 AppID。无有效订单时为 0。
+   */
+  OwnerAppID?: number
+  /**
+   * 订单账号 UIN。无有效订单时为空字符串。
+   */
+  OwnerUin?: string
+  /**
+   * 订单账号昵称。无有效订单时为空字符串。
+   */
+  OwnerNickName?: string
+  /**
+   * 是否可直接扩容。true 表示当前登录账号为订单账号且订单非试用订单；false 表示需前往订单账号扩容或试用订单需先购买转正。
+   */
+  CanExpand?: boolean
+  /**
+   * 购买量。主机旗舰版授权单位为个，容器防护核数单位为核。
+   */
+  Total?: number
+  /**
+   * 用量，为订单账号与全部共享账号的合计。主机旗舰版授权为已绑定授权数，单位为个；容器防护核数为已开启防护集群的计费核数之和（向上取整），单位为核。
+   */
+  Used?: number
+  /**
+   * 剩余量，等于购买量减用量，最小为 0。
+   */
+  Remain?: number
+  /**
+   * 共享账号列表，不含订单账号，不重复。无共享或无有效订单时为空数组。
+   */
+  SharedAppList?: Array<ClusterDefendQuotaShareApp>
 }
 
 /**
@@ -52528,22 +57353,35 @@ export interface DescribeAssetBaselineRiskListResponse {
 }
 
 /**
- * DescribeCspmShardConfig请求参数结构体
+ * DescribeLogAnalysisCategoryTree返回参数结构体
  */
-export type DescribeCspmShardConfigRequest = null
+export interface DescribeLogAnalysisCategoryTreeResponse {
+  /**
+   * 日志类型
+   */
+  CategoryList?: Array<LogAnalysisProductCategory>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
 
 /**
- * DescribeScanStatistic请求参数结构体
+ * BatchModifyLocalImageVulWhitelist请求参数结构体
  */
-export interface DescribeScanStatisticRequest {
+export interface BatchModifyLocalImageVulWhitelistRequest {
+  /**
+   * <p>漏洞白名单id</p>
+   */
+  RuleId: Array<number | bigint>
   /**
    * <p>集团账号的成员id</p>
    */
   MemberId?: Array<string>
   /**
-   * 体检任务id
+   * <p>白名单状态</p>
    */
-  TaskLogId?: string
+  Status?: number
 }
 
 /**
@@ -52646,6 +57484,20 @@ export interface BaselineSubTask {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ClusterAsset?: BaselineClusterAsset
+}
+
+/**
+ * DescribeLocalImageAssetList请求参数结构体
+ */
+export interface DescribeLocalImageAssetListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
 }
 
 /**
@@ -53577,6 +58429,32 @@ export interface DescribeCSPMPayInfoRequest {
 }
 
 /**
+ * CreateLocalImageAssetComponentRelatedImageListExportJob请求参数结构体
+ */
+export interface CreateLocalImageAssetComponentRelatedImageListExportJobRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>组件id</p>
+   */
+  Id?: string
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+  /**
+   * <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+   */
+  Save?: number
+  /**
+   * <p>导出文件名</p>
+   */
+  ExportName?: string
+}
+
+/**
  * ModifyEDRRulesAction请求参数结构体
  */
 export interface ModifyEDRRulesActionRequest {
@@ -53901,6 +58779,76 @@ export interface ProtectionDetail {
 }
 
 /**
+ * 账号的网络风险扫描配额信息
+ */
+export interface UserNetScanInfo {
+  /**
+   * 账号 AppID。
+   */
+  AppID?: number
+  /**
+   * 账号 UIN。账号不在集团成员中时为空字符串。
+   */
+  Uin?: string
+  /**
+   * 账号昵称。账号不在集团成员中时为空字符串。
+   */
+  NickName?: string
+  /**
+   * 所属订单的网络风险扫描配额，单位：次。试用订单为试用配额。无配额时为 0。
+   */
+  NetScanNum?: number
+  /**
+   * 所属订单在当前计费周期内已使用的配额，单位：次。按计费周期重置，包含共享账号的消耗。无配额时为 0。
+   */
+  UsedCount?: number
+  /**
+   * 是否被其他账号共享网络风险扫描配额
+枚举值：
+1：被共享
+2：未被共享
+账号已自行购买时恒为 2。
+   */
+  IsShared?: number
+  /**
+   * 是否自行购买网络风险扫描配额（包含正式、隔离、试用中的订单）
+枚举值：
+1：自行购买
+2：未自行购买
+   */
+  IsSelfBuy?: number
+  /**
+   * 配额所属订单的账号 AppID。自行购买时为账号自身，被共享时为共享来源账号，无配额时为 0。
+   */
+  ShareFromAppID?: number
+  /**
+   * 账号在集团中的角色
+枚举值：
+admin：管理员
+delegatedAdmin：委派管理员
+member：普通成员
+账号不在集团成员中时为空字符串。
+   */
+  Role?: string
+  /**
+   * 账号所属部门名称。未设置部门时为空字符串。
+   */
+  Department?: string
+  /**
+   * 账号所属云类型
+枚举值：
+0：腾讯云
+1：亚马逊云
+2：微软云
+3：谷歌云
+4：阿里云
+5：华为云
+6：腾讯私有云
+   */
+  CloudType?: number
+}
+
+/**
  * DescribeImageLayerList返回参数结构体
  */
 export interface DescribeImageLayerListResponse {
@@ -53919,13 +58867,35 @@ export interface DescribeImageLayerListResponse {
 }
 
 /**
- * CreateIaCFileReScanTask返回参数结构体
+ * ModifyUebaRuleSwitch返回参数结构体
  */
-export interface CreateIaCFileReScanTaskResponse {
+export interface ModifyUebaRuleSwitchResponse {
+  /**
+   * 0成功，1失败
+   */
+  Code?: number
+  /**
+   * 返回信息
+   */
+  Msg?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeLocalImageAssetComponentList请求参数结构体
+ */
+export interface DescribeLocalImageAssetComponentListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
 }
 
 /**
@@ -53944,6 +58914,68 @@ export interface ModifyDspmAssetSecurityAnalysisSwitchRequest {
    * 开关。1-打开 0-关闭
    */
   Enable?: number
+}
+
+/**
+ * 镜像仓库周期扫描任务信息
+ */
+export interface ImageRegistryTimedScanTaskInfo {
+  /**
+   * <p>任务id</p>
+   */
+  Id?: number
+  /**
+   * <p>任务名</p>
+   */
+  Name?: string
+  /**
+   * <p>是否启用</p>
+   */
+  Enable?: boolean
+  /**
+   * <p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+   */
+  ScanType?: Array<string>
+  /**
+   * <p>定时任务调度配置</p>
+   */
+  Schedule?: ImageScanScheduleConfig
+  /**
+   * <p>扫描目标镜像过滤配置</p>
+   */
+  Target?: ImageScanAssetTarget
+  /**
+   * <p>镜像过滤配置</p>
+   */
+  Filter?: ImageScanRegistryFilter
+  /**
+   * <p>超时时间，单位秒</p>
+   */
+  Timeout?: number
+  /**
+   * <p>最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  LastScanTime?: string
+  /**
+   * <p>定时任务所属账号名</p>
+   */
+  OwnerAccountName?: string
+  /**
+   * <p>定时任务所属账号appid</p>
+   */
+  OwnerAppId?: number
+  /**
+   * <p>定时任务所属账号uin</p>
+   */
+  OwnerUin?: string
+  /**
+   * <p>配置创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  CreateTime?: string
+  /**
+   * <p>配置更新时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+   */
+  UpdateTime?: string
 }
 
 /**
@@ -53984,6 +59016,20 @@ export interface DeleteCosAkAssetRequest {
    * <p>集团账号的成员id</p>
    */
   MemberId?: Array<string>
+}
+
+/**
+ * DescribeImageSensitiveFileList请求参数结构体
+ */
+export interface DescribeImageSensitiveFileListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
 }
 
 /**
@@ -54110,6 +59156,16 @@ export interface DescribeDspmPersonApplyHistoryResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DescribeDspmApplyOrderList请求参数结构体
+ */
+export interface DescribeDspmApplyOrderListRequest {
+  /**
+   * 过滤器
+   */
+  Filter?: Filter
 }
 
 /**
@@ -54252,6 +59308,20 @@ export interface StopVulScanTaskResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 操作系统信息
+ */
+export interface OsName {
+  /**
+   * <p>操作系统类型ID</p>
+   */
+  MachineOSType?: number
+  /**
+   * <p>操作系统名称</p>
+   */
+  Name?: string
 }
 
 /**
@@ -54572,6 +59642,16 @@ export interface ModifyProtectionSettingRequest {
 }
 
 /**
+ * BatchModifyLocalImageVirusWhitelist返回参数结构体
+ */
+export interface BatchModifyLocalImageVirusWhitelistResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ModifySandboxFileRuleStatus返回参数结构体
  */
 export interface ModifySandboxFileRuleStatusResponse {
@@ -54583,6 +59663,20 @@ export interface ModifySandboxFileRuleStatusResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * DeleteImageCICDAccessToken请求参数结构体
+ */
+export interface DeleteImageCICDAccessTokenRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>删除Token ID列表</p>
+   */
+  Id?: Array<number | bigint>
 }
 
 /**
@@ -55231,6 +60325,44 @@ export interface CosBucketId {
 }
 
 /**
+ * 本地镜像关联资产数
+ */
+export interface LocalImageAssociatedAssetCount {
+  /**
+   * <p>镜像id</p>
+   */
+  Id?: number
+  /**
+   * <p>镜像关联主机数</p>
+   */
+  HostCount?: number
+  /**
+   * <p>镜像关联容器数</p>
+   */
+  ContainerCount?: number
+  /**
+   * <p>镜像所属账号名</p>
+   */
+  OwnerAccountName?: string
+  /**
+   * <p>镜像所属账号appid</p>
+   */
+  OwnerAppId?: number
+  /**
+   * <p>镜像所属账号uin</p>
+   */
+  OwnerUin?: string
+  /**
+   * <p>镜像关联超级节点数</p>
+   */
+  SuperNodeHostCount?: number
+  /**
+   * <p>镜像关联集群数</p>
+   */
+  ClusterCount?: number
+}
+
+/**
  * DescribeNotifySetting返回参数结构体
  */
 export interface DescribeNotifySettingResponse {
@@ -55769,6 +60901,20 @@ export interface TrafficRuleState {
 }
 
 /**
+ * CreateImageCICDAccessToken返回参数结构体
+ */
+export interface CreateImageCICDAccessTokenResponse {
+  /**
+   * <p>接入Token</p>
+   */
+  Token?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribePortDetectList请求参数结构体
  */
 export interface DescribePortDetectListRequest {
@@ -55791,13 +60937,13 @@ export interface DescribePortDetectListRequest {
 }
 
 /**
- * DescribeEdrAlertMultiAttackStages返回参数结构体
+ * CreateLocalImageAssetComponentRelatedImageListExportJob返回参数结构体
  */
-export interface DescribeEdrAlertMultiAttackStagesResponse {
+export interface CreateLocalImageAssetComponentRelatedImageListExportJobResponse {
   /**
-   * <p>多攻击阶段详情</p>
+   * <p>导出任务ID</p>
    */
-  List?: Array<MultiAttackStageItem>
+  JobID?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -56482,21 +61628,17 @@ export interface ScanBaselineRiskListRequest {
 }
 
 /**
- * DescribeRiskCenterAssetViewVULRiskList请求参数结构体
+ * DeleteImageRegistryTimedScanTaskConfig请求参数结构体
  */
-export interface DescribeRiskCenterAssetViewVULRiskListRequest {
+export interface DeleteImageRegistryTimedScanTaskConfigRequest {
   /**
-   * 集团账号的成员id
+   * <p>集团账号的成员id</p>
    */
   MemberId?: Array<string>
   /**
-   * 过滤内容
+   * <p>定时任务id</p>
    */
-  Filter?: Filter
-  /**
-   * 资产标签
-   */
-  Tags?: Array<AssetTag>
+  Ids?: Array<number | bigint>
 }
 
 /**
@@ -56636,41 +61778,25 @@ export interface DeleteDspmBackupLogListRequest {
 }
 
 /**
- * CreateImageRegistryTimedScanTaskConfig请求参数结构体
+ * CreateLocalImageAssetListExportJob请求参数结构体
  */
-export interface CreateImageRegistryTimedScanTaskConfigRequest {
+export interface CreateLocalImageAssetListExportJobRequest {
   /**
    * <p>集团账号的成员id</p>
    */
   MemberId?: Array<string>
   /**
-   * <p>任务名</p>
+   * <p>筛选项</p>
    */
-  Name?: string
+  Filter?: Filter
   /**
-   * <p>是否启用</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 不启用</li></ul>
+   * <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
    */
-  Enable?: boolean
+  Save?: number
   /**
-   * <p>扫描类别</p><p>枚举值：</p><ul><li>VUL： 漏洞</li><li>VIRUS： 木马</li><li>RISK： 敏感信息</li></ul>
+   * <p>导出文件名</p>
    */
-  ScanType?: Array<string>
-  /**
-   * <p>定时任务调度配置</p>
-   */
-  Schedule?: ImageScanScheduleConfig
-  /**
-   * <p>扫描目标镜像过滤配置</p>
-   */
-  Target?: ImageScanAssetTarget
-  /**
-   * <p>镜像过滤配置</p>
-   */
-  Filter?: ImageScanRegistryFilter
-  /**
-   * <p>CreateImageRegistryTimedScanTaskConfig</p>
-   */
-  Timeout?: number
+  ExportName?: string
 }
 
 /**
@@ -57234,6 +62360,16 @@ export interface DescribeCosRiskEvidenceResponse {
 }
 
 /**
+ * DeleteImageSensitiveFileWhitelist返回参数结构体
+ */
+export interface DeleteImageSensitiveFileWhitelistResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeNotifyAgentOfflineDuration返回参数结构体
  */
 export interface DescribeNotifyAgentOfflineDurationResponse {
@@ -57321,6 +62457,24 @@ export interface DescribeVoucherEligibilityRequest {
    * 代金券批次 ID。
    */
   ActID: number
+}
+
+/**
+ * CreateImageCICDAccessToken请求参数结构体
+ */
+export interface CreateImageCICDAccessTokenRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>CI/CD名称</p>
+   */
+  Name?: string
+  /**
+   * <p>扫描结果存储时长(30/60/90/120/150/180天)</p><p>单位：天</p>
+   */
+  Period?: number
 }
 
 /**
@@ -57524,9 +62678,44 @@ export interface ClbListenerItem {
 }
 
 /**
- * DescribeSandboxLLMAuditSystemRuleList请求参数结构体
+ * DescribeLocalImageVulList返回参数结构体
  */
-export type DescribeSandboxLLMAuditSystemRuleListRequest = null
+export interface DescribeLocalImageVulListResponse {
+  /**
+   * <p>总数</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>漏洞列表</p>
+   */
+  ImageVulList?: Array<LocalImageVul>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * CreateLocalImageBuildRiskListExportJob请求参数结构体
+ */
+export interface CreateLocalImageBuildRiskListExportJobRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+  /**
+   * <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+   */
+  Save?: number
+  /**
+   * <p>导出文件名</p>
+   */
+  ExportName?: string
+}
 
 /**
  * CKafka 路由 VIP 配置
@@ -57857,21 +63046,17 @@ export interface StopRiskCenterTaskRequest {
 }
 
 /**
- * DescribeImageRegistryScanSubTaskList返回参数结构体
+ * DescribeMandatoryVulSet请求参数结构体
  */
-export interface DescribeImageRegistryScanSubTaskListResponse {
+export interface DescribeMandatoryVulSetRequest {
   /**
-   * <p>总数</p>
+   * 漏洞披露所属年份
    */
-  TotalCount?: number
+  Year?: number
   /**
-   * <p>扫描子任务列表</p>
+   * 漏洞披露所属月份
    */
-  SubTaskList?: Array<ImageRegistryScanSubTaskInfo>
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
+  Month?: number
 }
 
 /**
@@ -58072,6 +63257,31 @@ export interface DescribeVoucherEligibilityResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 单模块共享账号编辑项
+ */
+export interface ModifyShareQuotaModule {
+  /**
+   * 计费模块
+枚举值：
+AKSK：云API异常监测
+DNS：DNS威胁监测
+SDL：日志分析
+DSPM：数据安全态势管理
+CSPM：云安全态势管理
+CWP：主机安全
+IMAGE_SCAN：容器镜像扫描
+CONTAINER：容器安全
+NET_SCAN：网络漏洞扫描
+   */
+  Module: string
+  /**
+   * 该模块最终的共享账号 AppID 列表（全量替换）。
+入参限制：需为组织内成员账号，最多为组织成员数，重复账号自动去重；不可管理账号以 NOT_MANAGED 剔除。账号可以不在本次 MemberId 所选列表内，但必须在订单账号的可管理范围内。传空数组（或省略该字段）表示关闭该模块共享。
+   */
+  SharedAppIDList?: Array<number | bigint>
 }
 
 /**
@@ -58324,9 +63534,18 @@ export interface DescribeUebaUserSummaryRequest {
 }
 
 /**
- * DescribeNotifySetting请求参数结构体
+ * CreateLocalImageAssociatedSuperNodeListExportJob返回参数结构体
  */
-export type DescribeNotifySettingRequest = null
+export interface CreateLocalImageAssociatedSuperNodeListExportJobResponse {
+  /**
+   * <p>导出任务ID</p>
+   */
+  JobID?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
 
 /**
  * DescribeClusterContainerList请求参数结构体
@@ -58648,6 +63867,24 @@ export interface StartOrModifyPreventUninstallRequest {
    * <p>反选的quuid集合</p>
    */
   ExcludeQuuid?: Array<string>
+}
+
+/**
+ * DescribeClusterAssetList返回参数结构体
+ */
+export interface DescribeClusterAssetListResponse {
+  /**
+   * <p>总数</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>列表</p>
+   */
+  List?: Array<ClusterListItem>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -59000,6 +64237,20 @@ export interface ModifyVulWhitelistSwitchResponse {
 }
 
 /**
+ * CreateLocalImageAssetComponentListExportJob返回参数结构体
+ */
+export interface CreateLocalImageAssetComponentListExportJobResponse {
+  /**
+   * <p>导出任务ID</p>
+   */
+  JobID?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateCosRiskScanTask请求参数结构体
  */
 export interface CreateCosRiskScanTaskRequest {
@@ -59126,37 +64377,21 @@ export interface DescribeDspmAssetTableListResponse {
 }
 
 /**
- * DescribeEDRRuleList请求参数结构体
+ * DescribeImageSensitiveFileWhitelist返回参数结构体
  */
-export interface DescribeEDRRuleListRequest {
+export interface DescribeImageSensitiveFileWhitelistResponse {
   /**
-   * <p>集团账号的成员id</p>
+   * <p>总数</p>
    */
-  MemberId?: Array<string>
+  TotalCount?: number
   /**
-   * <p>PolicyType - int - 是否必填：否 - 策略类型<br>PolicyName - string - 是否必填：否 - 策略名称<br>Domain - string - 是否必填：否 - 域名(先对域名做urlencode,再base64)<br>PolicyAction- int - 是否必填：否 - 策略动作<br>IsEnabled - int - 是否必填：否 - 是否生效</p>
+   * <p>敏感信息白名单列表</p>
    */
-  Filters?: Array<EDRFilter>
+  WhiteList?: Array<ImageSensitiveFileWhitelist>
   /**
-   * <p>限制条数,默认10,最大100</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Limit?: number
-  /**
-   * <p>偏移量,默认0</p>
-   */
-  Offset?: number
-  /**
-   * <p>排序方式: [ASC:升序|DESC:降序]</p>
-   */
-  Order?: string
-  /**
-   * <p>可选排序列: [ModifyTime]</p>
-   */
-  By?: string
-  /**
-   * <p>文件操作规则，ContentType=file_operation 时填充（文件路径正则 AND 动作多选或）</p>
-   */
-  FileOperationRules?: RuleContentFileOperation
+  RequestId?: string
 }
 
 /**
@@ -59364,6 +64599,44 @@ export interface DescribeVulScanPeriodicResponse {
 }
 
 /**
+ * 镜像关联集群信息
+ */
+export interface ImageAssociatedCluster {
+  /**
+   * <p>集群id</p>
+   */
+  ClusterId?: string
+  /**
+   * <p>集群名</p>
+   */
+  ClusterName?: string
+  /**
+   * <p>pod所属账号名</p>
+   */
+  OwnerAccountName?: string
+  /**
+   * <p>pod所属账号appid</p>
+   */
+  OwnerAppId?: number
+  /**
+   * <p>pod所属账号uin</p>
+   */
+  OwnerUin?: string
+  /**
+   * <p>集群类型</p><p>枚举值：</p><ul><li>TKE_MANAGED_CLUSTER： TKE标准集群</li><li>TKE_INDEPENDENT_CLUSTER： TKE标准集群（Master 自维护）</li><li>TKE_SERVERLESS_CLUSTER： TKE Serverless 集群</li><li>SELF_BUILT： 腾讯云自建集群</li><li>SELF_BUILT_OTHER： 非腾讯云集群</li></ul>
+   */
+  ClusterType?: string
+  /**
+   * <p>集群唯一Id</p>
+   */
+  ClusterCaMd5?: string
+  /**
+   * <p>集群状态</p><p>枚举值：</p><ul><li>Running： 运行中</li><li>Exception： 异常</li><li>Unknown： 未知</li><li>Creating： 创建中</li></ul>
+   */
+  ClusterStatus?: string
+}
+
+/**
  * DescribeAgentRunMode请求参数结构体
  */
 export interface DescribeAgentRunModeRequest {
@@ -59495,6 +64768,20 @@ export interface ModifyRiskScanCronConfigRequest {
 }
 
 /**
+ * DescribeAssetComponentList请求参数结构体
+ */
+export interface DescribeAssetComponentListRequest {
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>筛选项</p>
+   */
+  Filter?: Filter
+}
+
+/**
  * DescribeCosAssetSyncTask请求参数结构体
  */
 export interface DescribeCosAssetSyncTaskRequest {
@@ -59502,6 +64789,20 @@ export interface DescribeCosAssetSyncTaskRequest {
    * 集团账号的成员id
    */
   MemberId?: Array<string>
+}
+
+/**
+ * ModifyShareUserAK请求参数结构体
+ */
+export interface ModifyShareUserAKRequest {
+  /**
+   * 集团账号的成员id
+   */
+  MemberId?: Array<string>
+  /**
+   * 增加监测账号
+   */
+  SharedAppIDList?: Array<number | bigint>
 }
 
 /**
@@ -59747,6 +65048,16 @@ export interface DeleteCSIPMalwareScanTaskResponse {
 }
 
 /**
+ * ModifyImageSensitiveFileWhitelist返回参数结构体
+ */
+export interface ModifyImageSensitiveFileWhitelistResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeCWPMachineApps返回参数结构体
  */
 export interface DescribeCWPMachineAppsResponse {
@@ -59793,65 +65104,21 @@ export interface DescribeAssetSyncTaskStatusRequest {
 }
 
 /**
- * 镜像仓库周期扫描任务信息
+ * DescribeImageCICDAccessTokenList返回参数结构体
  */
-export interface ImageRegistryTimedScanTaskInfo {
+export interface DescribeImageCICDAccessTokenListResponse {
   /**
-   * <p>任务id</p>
+   * <p>总数</p>
    */
-  Id?: number
+  TotalCount?: number
   /**
-   * <p>任务名</p>
+   * <p>CI/CD Token列表</p>
    */
-  Name?: string
+  TokenList?: Array<ImageCICDAccessToken>
   /**
-   * <p>是否启用</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Enable?: boolean
-  /**
-   * <p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
-   */
-  ScanType?: Array<string>
-  /**
-   * <p>定时任务调度配置</p>
-   */
-  Schedule?: ImageScanScheduleConfig
-  /**
-   * <p>扫描目标镜像过滤配置</p>
-   */
-  Target?: ImageScanAssetTarget
-  /**
-   * <p>镜像过滤配置</p>
-   */
-  Filter?: ImageScanRegistryFilter
-  /**
-   * <p>超时时间，单位秒</p>
-   */
-  Timeout?: number
-  /**
-   * <p>最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
-   */
-  LastScanTime?: string
-  /**
-   * <p>定时任务所属账号名</p>
-   */
-  OwnerAccountName?: string
-  /**
-   * <p>定时任务所属账号appid</p>
-   */
-  OwnerAppId?: number
-  /**
-   * <p>定时任务所属账号uin</p>
-   */
-  OwnerUin?: string
-  /**
-   * <p>配置创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
-   */
-  CreateTime?: string
-  /**
-   * <p>配置更新时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
-   */
-  UpdateTime?: string
+  RequestId?: string
 }
 
 /**
@@ -59873,13 +65140,21 @@ export interface DescribeImageRegistryListResponse {
 }
 
 /**
- * DescribeDspmApplyOrderList请求参数结构体
+ * DescribeLocalImageScanSubTaskList返回参数结构体
  */
-export interface DescribeDspmApplyOrderListRequest {
+export interface DescribeLocalImageScanSubTaskListResponse {
   /**
-   * 过滤器
+   * <p>总数</p>
    */
-  Filter?: Filter
+  TotalCount?: number
+  /**
+   * <p>扫描子任务列表</p>
+   */
+  SubTaskList?: Array<LocalImageScanSubTaskInfo>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -59994,6 +65269,20 @@ export interface CallRecord {
    * 调用请求客户端列表
    */
   ReqClient?: Array<string>
+}
+
+/**
+ * DescribeImageSensitiveFileCategoryList返回参数结构体
+ */
+export interface DescribeImageSensitiveFileCategoryListResponse {
+  /**
+   * <p>镜像敏感文件分类列表</p>
+   */
+  List?: Array<ImageSensitiveFileCategoryItem>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -60175,6 +65464,32 @@ export interface DescribeClusterContainerAppListRequest {
 }
 
 /**
+ * DescribeRiskRuleParams返回参数结构体
+ */
+export interface DescribeRiskRuleParamsResponse {
+  /**
+   * <p>规则ID</p>
+   */
+  RuleID?: string
+  /**
+   * <p>规则名称</p>
+   */
+  RuleName?: string
+  /**
+   * <p>自定义字段配置</p>
+   */
+  Fields?: Array<RiskRuleParamField>
+  /**
+   * <p>当前账号配置信息</p>
+   */
+  AccountParams?: Array<RiskRuleAccountParams>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ModifyCspmShardConfig请求参数结构体
  */
 export interface ModifyCspmShardConfigRequest {
@@ -60185,37 +65500,21 @@ export interface ModifyCspmShardConfigRequest {
 }
 
 /**
- * CreateScanStatisticExportJob请求参数结构体
+ * 共享账号信息
  */
-export interface CreateScanStatisticExportJobRequest {
+export interface ClusterDefendQuotaShareApp {
   /**
-   * <p>集团账号的成员id</p>
+   * 账号 AppID。
    */
-  MemberId?: Array<string>
+  AppID?: number
   /**
-   * 过滤内容
+   * 账号 UIN。
    */
-  Filter?: Filter
+  Uin?: string
   /**
-   * 分页大小
+   * 账号昵称。
    */
-  Limit?: number
-  /**
-   * 偏移量
-   */
-  Offset?: number
-  /**
-   * 排序类型
-   */
-  Order?: string
-  /**
-   * 排序字段
-   */
-  By?: string
-  /**
-   * 体检任务id
-   */
-  TaskLogId?: string
+  NickName?: string
 }
 
 /**
@@ -60558,13 +65857,21 @@ export interface DescribeLastScanTaskInfoResponse {
 }
 
 /**
- * DeleteDspmIdentifyComplianceCategoryRelation返回参数结构体
+ * DeleteDspmIdentifyCategory请求参数结构体
  */
-export interface DeleteDspmIdentifyComplianceCategoryRelationResponse {
+export interface DeleteDspmIdentifyCategoryRequest {
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>分类ID集合</p>
    */
-  RequestId?: string
+  Ids: Array<number | bigint>
+  /**
+   * <p>集团账号的成员id</p>
+   */
+  MemberId?: Array<string>
+  /**
+   * <p>操作来源：空/dspm=数据库风险监测入口，cos=对象存储风险监测入口</p>
+   */
+  OperationSource?: string
 }
 
 /**
@@ -60820,6 +66127,42 @@ export interface DescribeIaCFileOverviewRequest {
    * 集团账号的成员id
    */
   MemberId?: Array<string>
+}
+
+/**
+ * DescribeLocalImageVirusWhitelist返回参数结构体
+ */
+export interface DescribeLocalImageVirusWhitelistResponse {
+  /**
+   * <p>总数</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>木马白名单列表</p>
+   */
+  WhiteList?: Array<ImageVirusWhitelist>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DescribeLocalImageComponentList返回参数结构体
+ */
+export interface DescribeLocalImageComponentListResponse {
+  /**
+   * <p>总数</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>组件信息列表</p>
+   */
+  ComponentList?: Array<ImageComponent>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**

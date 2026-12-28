@@ -158,6 +158,16 @@ it("teo.v20220901.ModifyZone", async function () {
     }
 })
 
+it("teo.v20220901.ModifyFunction", async function () {
+    try {
+       const data = await client.ModifyFunction({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("teo.v20220901.DescribeWebSecurityTemplate", async function () {
     try {
        const data = await client.DescribeWebSecurityTemplate({})
@@ -1388,9 +1398,9 @@ it("teo.v20220901.CheckResource", async function () {
     }
 })
 
-it("teo.v20220901.ModifyFunction", async function () {
+it("teo.v20220901.DescribeL4Proxy", async function () {
     try {
-       const data = await client.ModifyFunction({})
+       const data = await client.DescribeL4Proxy({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -2428,9 +2438,9 @@ it("teo.v20220901.DescribeFunctionComponentBindings", async function () {
     }
 })
 
-it("teo.v20220901.DescribeL4Proxy", async function () {
+it("teo.v20220901.DescribeInferenceServiceInstances", async function () {
     try {
-       const data = await client.DescribeL4Proxy({})
+       const data = await client.DescribeInferenceServiceInstances({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

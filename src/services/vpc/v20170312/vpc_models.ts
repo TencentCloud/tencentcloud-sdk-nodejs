@@ -1480,79 +1480,79 @@ export type DescribeNatGatewayZonesRequest = null
  */
 export interface DescribeCrossBorderComplianceRequest {
   /**
-   * （精确匹配）服务商，可选值：`UNICOM`。
+   * <p>（精确匹配）服务商，可选值：<code>UNICOM</code>。</p>
    */
   ServiceProvider?: string
   /**
-   * （精确匹配）合规化审批单`ID`。
+   * <p>（精确匹配）合规化审批单<code>ID</code>。</p>
    */
   ComplianceId?: number
   /**
-   * （模糊查询）公司名称。
+   * <p>（模糊查询）公司名称。</p>
    */
   Company?: string
   /**
-   * （精确匹配）统一社会信用代码。
+   * <p>（精确匹配）统一社会信用代码。</p>
    */
   UniformSocialCreditCode?: string
   /**
-   * （模糊查询）法定代表人。
+   * <p>（模糊查询）法定代表人。</p>
    */
   LegalPerson?: string
   /**
-   * （精确查询）法人身份证号。
+   * <p>（精确查询）法人身份证号。</p>
    */
   LegalPersonId?: string
   /**
-   * （模糊查询）发证机关。
+   * <p>（模糊查询）发证机关。</p>
    */
   IssuingAuthority?: string
   /**
-   * （模糊查询）营业执照住所。
+   * <p>（模糊查询）营业执照住所。</p>
    */
   BusinessAddress?: string
   /**
-   * （精确匹配）邮编。
+   * <p>（精确匹配）邮编。</p>
    */
   PostCode?: number
   /**
-   * （模糊查询）经办人。
+   * <p>（模糊查询）经办人。</p>
    */
   Manager?: string
   /**
-   * （精确查询）经办人身份证号。
+   * <p>（精确查询）经办人身份证号。</p>
    */
   ManagerId?: string
   /**
-   * （模糊查询）经办人身份证地址。
+   * <p>（模糊查询）经办人身份证地址。</p>
    */
   ManagerAddress?: string
   /**
-   * （精确匹配）经办人联系电话。
+   * <p>（精确匹配）经办人联系电话。</p>
    */
   ManagerTelephone?: string
   /**
-   * （精确匹配）电子邮箱。
+   * <p>（精确匹配）电子邮箱。</p>
    */
   Email?: string
   /**
-   * （精确匹配）服务开始日期，如：`2020-07-28`。
+   * <p>（精确匹配）服务开始日期，如：<code>2020-07-28</code>。</p>
    */
   ServiceStartDate?: string
   /**
-   * （精确匹配）服务结束日期，如：`2021-07-28`。
+   * <p>（精确匹配）服务结束日期，如：<code>2021-07-28</code>。</p>
    */
   ServiceEndDate?: string
   /**
-   * （精确匹配）状态。待审批：`PENDING`，通过：`APPROVED `，拒绝：`DENY`。
+   * <p>（精确匹配）状态。待审批：<code>PENDING</code>，通过：<code>APPROVED</code>，拒绝：<code>DENY</code>。</p>
    */
   State?: string
   /**
-   * 偏移量
+   * <p>偏移量</p>
    */
   Offset?: number
   /**
-   * 返回数量
+   * <p>返回数量</p>
    */
   Limit?: number
 }
@@ -6192,9 +6192,26 @@ export interface DescribeCustomerGatewayVendorsResponse {
 }
 
 /**
- * DeleteCdcLDCXList请求参数结构体
+ * 弹性网卡连接跟踪超时时间配置
  */
-export type DeleteCdcLDCXListRequest = null
+export interface ConnectionTrackingSpecification {
+  /**
+   * <p>TCP ESTABLISHED 状态的连接跟踪超时时间，单位：秒。取值范围 [60, 432000]，默认值 1200。</p>
+   */
+  TcpEstablishedTimeout?: number
+  /**
+   * <p>TCP TIME_WAIT 状态的连接跟踪超时时间，单位：秒。取值范围 [10, 120]，默认值 60。</p>
+   */
+  TcpTimeWaitTimeout?: number
+  /**
+   * <p>TCP CLOSE 状态的连接跟踪超时时间，单位：秒。取值范围 [3, 30]，默认值 10。</p>
+   */
+  TcpClosedTimeout?: number
+  /**
+   * <p>UDP的连接跟踪超时时间，单位：秒。取值范围 [10, 180]，默认值 180。</p>
+   */
+  UdpTimeout?: number
+}
 
 /**
  * 路由冲突对象
@@ -9538,6 +9555,11 @@ export interface AssignIpv6CidrBlockResponse {
 }
 
 /**
+ * DeleteCdcLDCXList请求参数结构体
+ */
+export type DeleteCdcLDCXListRequest = null
+
+/**
  * CreateCcn请求参数结构体
  */
 export interface CreateCcnRequest {
@@ -10395,11 +10417,11 @@ export interface DescribeBandwidthPackageResourcesResponse {
  */
 export interface DescribeCrossBorderComplianceResponse {
   /**
-   * 合规化审批单列表。
+   * <p>合规化审批单列表。</p>
    */
   CrossBorderComplianceSet?: Array<CrossBorderCompliance>
   /**
-   * 合规化审批单总数。
+   * <p>合规化审批单总数。</p>
    */
   TotalCount?: number
   /**
@@ -19805,27 +19827,29 @@ VPN网关实例ID，形如，`vpn-ltjahce6`。
  */
 export interface ModifyNetworkInterfaceAttributeRequest {
   /**
-   * 弹性网卡实例ID，例如：eni-pxir56ns。可通过[DescribeNetworkInterfaces](https://cloud.tencent.com/document/product/215/15817)接口获取。
-
+   * <p>弹性网卡实例ID，例如：eni-pxir56ns。可通过<a href="https://cloud.tencent.com/document/product/215/15817">DescribeNetworkInterfaces</a>接口获取。</p>
    */
   NetworkInterfaceId: string
   /**
-   * 弹性网卡名称，最大长度不能超过60个字节。
+   * <p>弹性网卡名称，最大长度不能超过60个字节。</p>
    */
   NetworkInterfaceName?: string
   /**
-   * 弹性网卡描述，可任意命名，但不得超过60个字符。
+   * <p>弹性网卡描述，可任意命名，但不得超过60个字符。</p>
    */
   NetworkInterfaceDescription?: string
   /**
-   * 指定绑定的安全组，例如:['sg-1dd51d']。可通过[DescribeSecurityGroups](https://cloud.tencent.com/document/product/215/15808)接口获取。
-
+   * <p>指定绑定的安全组，例如:[&#39;sg-1dd51d&#39;]。可通过<a href="https://cloud.tencent.com/document/product/215/15808">DescribeSecurityGroups</a>接口获取。</p>
    */
   SecurityGroupIds?: Array<string>
   /**
-   * 网卡trunking模式设置，Enable-开启，Disable--关闭，默认关闭。
+   * <p>网卡trunking模式设置，Enable-开启，Disable--关闭，默认关闭。</p>
    */
   TrunkingFlag?: string
+  /**
+   * <p>连接跟踪超时时间配置，单位：秒。</p><p>只修改结构体内填写的字段，未填写的字段保持原值不变。</p>
+   */
+  ConnectionTrackingSpecification?: ConnectionTrackingSpecification
 }
 
 /**

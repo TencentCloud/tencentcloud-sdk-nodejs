@@ -147,6 +147,7 @@ import {
   DescribeRansomDefenseMachineListRequest,
   RecentLoginItem,
   ExportAssetCoreModuleListRequest,
+  RecoverMalwaresResponse,
   ExportAssetMachineDetailResponse,
   ProtectDirRelatedServer,
   ModifyNetAttackWhiteListResponse,
@@ -253,6 +254,7 @@ import {
   DescribeStrategyExistRequest,
   DescribeSecurityDynamicsRequest,
   CheckBashRuleParamsRequest,
+  ModifyBaselineWeakPasswordRequest,
   DescribeRiskDnsEventInfoRequest,
   DescribeIgnoreBaselineRuleRequest,
   DescribeAssetTypeTopRequest,
@@ -439,7 +441,7 @@ import {
   DescribeBaselineItemRiskTopRequest,
   DeleteMaliciousRequestsResponse,
   DescribeWebHookReceiverRequest,
-  RecoverMalwaresResponse,
+  RaspAutoOpenProtectionConfig,
   CreateIncidentBacktrackingRequest,
   DescribeVulDefencePluginStatusRequest,
   DescribeBashEventsInfoNewResponse,
@@ -640,6 +642,7 @@ import {
   FixBaselineDetectResponse,
   ExportVulDefenceListRequest,
   CreateScanMalwareSettingResponse,
+  ModifyRaspAutoOpenConfigResponse,
   DescribeRansomDefenseTrendResponse,
   CKafkaInstanceInfo,
   ExportProtectDirListResponse,
@@ -736,7 +739,7 @@ import {
   DescribePatchEffectHostListResponse,
   CheckLogKafkaConnectionStateRequest,
   ModifyNetAttackSettingRequest,
-  DescribeRiskDnsListResponse,
+  DescribeRaspAutoOpenConfigResponse,
   ExportRiskDnsPolicyListRequest,
   DescribeAssetWebAppListResponse,
   ExportAssetProcessInfoListRequest,
@@ -784,7 +787,7 @@ import {
   FullTextInfo,
   DescribeFileTamperRuleCountResponse,
   ExportAssetUserListRequest,
-  ModifyBaselineWeakPasswordRequest,
+  DescribeRaspAutoOpenConfigRequest,
   VulLevelInfo,
   CreateBanWhiteListResponse,
   DescribeLogStorageStatisticResponse,
@@ -1041,6 +1044,7 @@ import {
   DescribeRiskDnsEventInfoResponse,
   DescribeSecurityEventStatResponse,
   DescribeAssetDatabaseListRequest,
+  ModifyRaspAutoOpenConfigRequest,
   ModifyWebHookRuleStatusRequest,
   KeysLocalStorageResponse,
   DescribeAssetMachineListRequest,
@@ -1052,6 +1056,7 @@ import {
   DescribeAssetMachineTagTopRequest,
   VersionWhiteConfig,
   DescribeAgentInstallationTokenRequest,
+  DescribeRiskDnsListResponse,
   DescribeVulDefencePluginDetailResponse,
   JavaMemShellPluginInfo,
   DescribeAssetDatabaseListResponse,
@@ -3698,6 +3703,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 新增或修改新增资产自动开启应用防护的开关与防护配置
+   */
+  async ModifyRaspAutoOpenConfig(
+    req: ModifyRaspAutoOpenConfigRequest,
+    cb?: (error: string, rep: ModifyRaspAutoOpenConfigResponse) => void
+  ): Promise<ModifyRaspAutoOpenConfigResponse> {
+    return this.request("ModifyRaspAutoOpenConfig", req, cb)
+  }
+
+  /**
    * 查询漏洞防御白名单
    */
   async DescribeRaspRules(
@@ -4505,6 +4520,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeVulDefencePluginExceptionCountResponse) => void
   ): Promise<DescribeVulDefencePluginExceptionCountResponse> {
     return this.request("DescribeVulDefencePluginExceptionCount", req, cb)
+  }
+
+  /**
+   * 查询新增资产自动开启应用防护配置
+   */
+  async DescribeRaspAutoOpenConfig(
+    req?: DescribeRaspAutoOpenConfigRequest,
+    cb?: (error: string, rep: DescribeRaspAutoOpenConfigResponse) => void
+  ): Promise<DescribeRaspAutoOpenConfigResponse> {
+    return this.request("DescribeRaspAutoOpenConfig", req, cb)
   }
 
   /**

@@ -198,9 +198,9 @@ it("sqlserver.v20180328.ModifyMaintenanceSpan", async function () {
     }
 })
 
-it("sqlserver.v20180328.DescribeRegularBackupPlan", async function () {
+it("sqlserver.v20180328.DescribeLoginEventStatistics", async function () {
     try {
-       const data = await client.DescribeRegularBackupPlan({})
+       const data = await client.DescribeLoginEventStatistics({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -578,6 +578,16 @@ it("sqlserver.v20180328.CreateAccount", async function () {
     }
 })
 
+it("sqlserver.v20180328.ModifyDBInstancePasswordPolicy", async function () {
+    try {
+       const data = await client.ModifyDBInstancePasswordPolicy({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("sqlserver.v20180328.StopMigration", async function () {
     try {
        const data = await client.StopMigration({})
@@ -611,6 +621,16 @@ it("sqlserver.v20180328.DescribeRestoreTask", async function () {
 it("sqlserver.v20180328.DescribeInstanceParams", async function () {
     try {
        const data = await client.DescribeInstanceParams({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("sqlserver.v20180328.DescribeRestoreTimeRange", async function () {
+    try {
+       const data = await client.DescribeRestoreTimeRange({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -798,9 +818,9 @@ it("sqlserver.v20180328.ModifyInstanceParam", async function () {
     }
 })
 
-it("sqlserver.v20180328.DescribeRestoreTimeRange", async function () {
+it("sqlserver.v20180328.DescribeRegularBackupPlan", async function () {
     try {
-       const data = await client.DescribeRestoreTimeRange({})
+       const data = await client.DescribeRegularBackupPlan({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1228,6 +1248,16 @@ it("sqlserver.v20180328.DescribeOrders", async function () {
     }
 })
 
+it("sqlserver.v20180328.ModifyLoginStatus", async function () {
+    try {
+       const data = await client.ModifyLoginStatus({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("sqlserver.v20180328.CreateExportTask", async function () {
     try {
        const data = await client.CreateExportTask({})
@@ -1521,6 +1551,16 @@ it("sqlserver.v20180328.DescribeBackupByFlowId", async function () {
 it("sqlserver.v20180328.DescribeRollbackTime", async function () {
     try {
        const data = await client.DescribeRollbackTime({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("sqlserver.v20180328.DescribeLoginEventHistory", async function () {
+    try {
+       const data = await client.DescribeLoginEventHistory({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

@@ -494,7 +494,7 @@ export interface DetailCheckItem {
    */
   Description?: string
   /**
-   * pass(通过)，failed(失败), warning(校验有警告，但仍通过)
+   * <p>检查项结果</p><p>枚举值：</p><ul><li>pass： 通过</li><li>failed： 失败</li><li>warning： 校验有警告，但仍通过</li><li>error： 执行出错</li><li>skipped： 已跳过</li><li>notStarted： 未执行</li></ul>
    */
   CheckResult?: string
   /**
@@ -517,6 +517,18 @@ export interface DetailCheckItem {
    * 跳过风险文案
    */
   SkipInfo?: string
+  /**
+   * <p>检查项 ID</p>
+   */
+  CheckItemId?: number
+  /**
+   * <p>conductor 检查类型</p>
+   */
+  CheckItemType?: string
+  /**
+   * <p>是否允许跳过</p><p>仅 true 时输出</p>
+   */
+  Skippable?: boolean
 }
 
 /**
@@ -1407,25 +1419,37 @@ export interface ModifyCompareTaskNameResponse {
  */
 export interface IncCompareAbstractInfo {
   /**
-   * 增量起始位点
+   * <p>增量起始位点</p>
    */
   StartPosition?: string
   /**
-   * 增量当前位点
+   * <p>增量当前位点</p>
    */
   CurrentPosition?: string
   /**
-   * 已校验行数
+   * <p>已校验行数</p>
    */
   CheckedRecord?: number
   /**
-   * 不一致行数
+   * <p>不一致行数</p>
    */
   DiffRecord?: number
   /**
-   * 不一致表的数量
+   * <p>不一致表的数量</p>
    */
   DiffTable?: number
+  /**
+   * <p>时间范围增量校验起始时间，Unix 秒级时间戳</p><p>单位：秒</p>
+   */
+  StartPositionTime?: number
+  /**
+   * <p>时间范围增量校验当前进度时间，Unix 秒级时间戳</p><p>单位：秒</p>
+   */
+  CurrentPositionTime?: number
+  /**
+   * <p>跳过校验记录数：无主键表等场景未校验的记录数</p>
+   */
+  UnavailableRecord?: number
 }
 
 /**
@@ -2193,7 +2217,7 @@ export interface DescribeSubscribeDetailResponse {
    */
   InstanceStatus?: string
   /**
-   * <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
+   * <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng</p>
    */
   Status?: string
   /**
@@ -2336,6 +2360,10 @@ export interface DescribeSubscribeDetailResponse {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   HasUnpaidOrder?: boolean
+  /**
+   * <p>消费接入点安全组 ids</p>
+   */
+  ConsumerSecurityGroupIds?: Array<string>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -3775,6 +3803,26 @@ export interface ProcessStepTip {
    * <p>文档提示</p>
    */
   HelpDoc?: string
+  /**
+   * <p>检查项 ID</p>
+   */
+  CheckItemId?: number
+  /**
+   * <p>检查项名称</p>
+   */
+  CheckItemName?: string
+  /**
+   * <p>conductor 检查类型</p>
+   */
+  CheckItemType?: string
+  /**
+   * <p>检查项状态</p>
+   */
+  Status?: string
+  /**
+   * <p>是否允许跳过</p>
+   */
+  Skippable?: boolean
 }
 
 /**
@@ -4807,7 +4855,7 @@ export interface RateLimitOption {
    */
   DefaultDumpBps?: number
   /**
-   * <p>增量导入RPS，目前仅支持mongodb链路</p>
+   * <p>增量导入RPS，目前仅支持mongodb链路，注意：如果不设置或设置为0则表示保持当前值</p>
    */
   CurrentSinkerRps?: number
   /**
@@ -4815,19 +4863,19 @@ export interface RateLimitOption {
    */
   DefaultSinkerRps?: number
   /**
-   * <p>当前导入BPS，暂时只有redis在用，单位MB/s</p>
+   * <p>当前导入BPS，暂时只有redis在用，单位MB/s，注意：如果不设置或设置为0则表示保持当前值</p>
    */
   CurrentLoadBps?: number
   /**
-   * <p>目标库分片数，暂时只有redis在用</p>
+   * <p>目标库分片数，暂时只有redis在用，注意：如果不设置或设置为0则表示保持当前值</p>
    */
   CurrentDstShardCount?: number
   /**
-   * <p>全量导出BPS，目前仅支持mongodb链路，单位MB/s</p>
+   * <p>全量导出BPS，目前仅支持mongodb链路，单位MB/s，注意：如果不设置或设置为0则表示保持当前值</p>
    */
   CurrentDumpBps?: number
   /**
-   * <p>增量导入BPS，目前仅支持mongodb链路，单位MB/s</p>
+   * <p>增量导入BPS，目前仅支持mongodb链路，单位MB/s，注意：如果不设置或设置为0则表示保持当前值</p>
    */
   CurrentSinkerBps?: number
   /**
@@ -4948,7 +4996,7 @@ export interface CheckStep {
    */
   StepName?: string
   /**
-   * 此检查步骤的结果，pass(校验通过)、failed(校验失败)、notStarted(校验还未开始进行)、blocked(检验阻塞)、warning(校验有告警，但仍通过)
+   * <p>检查步骤结果</p><p>枚举值：</p><ul><li>pass： 校验通过</li><li>failed： 校验失败</li><li>warning： 校验有告警，但仍通过</li><li>notStarted： 校验还未开始进行</li><li>blocked： 检验阻塞</li><li>error： 执行出错</li><li>skipped： 已跳过</li><li>running： 执行中</li></ul>
    */
   StepStatus?: string
   /**
@@ -6022,6 +6070,10 @@ export interface ConfigureSubscribeJobRequest {
    * <p>subnet id</p>
    */
   ConsumerSubnetId?: string
+  /**
+   * <p>消费接入点安全组 ids</p>
+   */
+  ConsumerSecurityGroupIds?: Array<string>
 }
 
 /**

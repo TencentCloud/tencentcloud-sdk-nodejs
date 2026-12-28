@@ -23,7 +23,7 @@ import {
   DealInfo,
   DescribeDatabasesRequest,
   CrossRegionStatus,
-  StartMigrationCheckResponse,
+  ModifyDBInstancePasswordPolicyRequest,
   DescribeBackupStatisticalResponse,
   DeleteBackupMigrationRequest,
   DescribeInstanceTasksResponse,
@@ -43,9 +43,10 @@ import {
   DescribeSpecSellStatusResponse,
   RestoreInstanceResponse,
   InstanceTask,
-  ProductSpec,
+  LoginEventPerLogin,
   SSLConfig,
   DescribeFlowStatusRequest,
+  StartMigrationCheckResponse,
   ModifyAccountPrivilegeResponse,
   ModifyMigrationResponse,
   DescribeInstanceTasksRequest,
@@ -77,6 +78,7 @@ import {
   DBTDEEncrypt,
   CreateMigrationRequest,
   InterInstance,
+  DescribeLoginEventHistoryResponse,
   ModifyDBNameResponse,
   CosUploadBackupFile,
   ModifyDBNameRequest,
@@ -87,11 +89,13 @@ import {
   CloseLogResponse,
   CreateIncrementalMigrationResponse,
   RunMigrationResponse,
+  ProductSpec,
   DescribeZonesResponse,
   UpgradeDBInstanceRequest,
   ModifyDBInstanceSSLResponse,
   DBPrivilege,
   DescribeReadOnlyGroupDetailsResponse,
+  LoginEventRecord,
   ResourceTag,
   StartDBInstanceResponse,
   InquiryPriceRenewDBInstanceRequest,
@@ -128,6 +132,7 @@ import {
   ModifyBackupStrategyResponse,
   SlaveZones,
   DescribeBackupUploadSizeRequest,
+  ModifyLoginStatusRequest,
   StartInstanceXEventResponse,
   DescribeDBInstanceInterResponse,
   ModifyPublishSubscribeNameResponse,
@@ -163,6 +168,8 @@ import {
   MigrateSource,
   ModifyBackupMigrationResponse,
   ReadOnlyGroup,
+  QueryMigrationCheckProcessResponse,
+  ModifyLoginStatusResponse,
   DescribeDBsNormalResponse,
   InquiryPriceRenewDBInstanceResponse,
   StepDetail,
@@ -188,12 +195,12 @@ import {
   ModifyDatabaseCDCResponse,
   DBInstance,
   DescribeBackupCommandResponse,
-  CreateBasicDBInstancesRequest,
+  DescribeUploadBackupInfoRequest,
   DescribeDBInstancesAttributeResponse,
   ExportFile,
   Backup,
   OpenInterCommunicationRequest,
-  QueryMigrationCheckProcessResponse,
+  ModifyDBInstanceSecurityGroupsResponse,
   ModifyDBInstanceNameResponse,
   DescribeProductConfigResponse,
   DescribeOrdersRequest,
@@ -214,7 +221,7 @@ import {
   SlowLog,
   DescribeInquiryPriceParameterRequest,
   LogInstance,
-  DescribeUploadBackupInfoRequest,
+  CreateBasicDBInstancesRequest,
   DescribeAccountsResponse,
   DeleteDBInstanceResponse,
   DescribeDBInstancesAttributeRequest,
@@ -234,11 +241,13 @@ import {
   DeletePublishSubscribeRequest,
   StartBackupMigrationResponse,
   ModifyOpenWanIpResponse,
-  DescribeBackupCommandRequest,
+  PauseDBInstanceResponse,
   DeleteExportTaskRequest,
   OpenLogRequest,
   DescribeProductConfigRequest,
   CreateAccountRequest,
+  ModifyDBInstancePasswordPolicyResponse,
+  LoginEventOverall,
   DescribeReadOnlyGroupByReadOnlyInstanceResponse,
   ParameterDetail,
   DescribeBusinessIntelligenceFileResponse,
@@ -257,6 +266,7 @@ import {
   DeleteDBRequest,
   DescribeMigrationDatabasesResponse,
   CompleteExpansionResponse,
+  DescribeLoginEventStatisticsRequest,
   ModifyDatabaseCTRequest,
   ModifyAccountPrivilegeRequest,
   DescribeXEventsResponse,
@@ -365,12 +375,12 @@ import {
   ModifyCrossBackupStrategyResponse,
   DescribeCrossBackupStatisticalRequest,
   DeleteMigrationRequest,
+  DescribeLoginEventHistoryRequest,
   ModifyDBInstanceSecurityGroupsRequest,
   DescribeBackupMonitorRequest,
   RemoveBackupsResponse,
   ModifyCloseWanIpResponse,
   StartIncrementalMigrationResponse,
-  ModifyDBInstanceSecurityGroupsResponse,
   DescribeDBPrivilegeByAccountRequest,
   LogResult,
   ReadOnlyInstance,
@@ -379,6 +389,7 @@ import {
   SecurityGroup,
   InstanceDBDetail,
   BalanceReadOnlyGroupRequest,
+  DescribeLoginEventStatisticsResponse,
   ModifyInstanceParamResponse,
   DescribeRestoreTimeRangeRequest,
   DbRollbackTimeInfo,
@@ -391,7 +402,7 @@ import {
   OldVip,
   StartMigrationCheckRequest,
   Filter,
-  PauseDBInstanceResponse,
+  DescribeBackupCommandRequest,
   CrossSummaryDetailRes,
   DescribeBackupSummaryRequest,
   RenewDBInstanceResponse,
@@ -612,13 +623,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 本接口（DescribeRegularBackupPlan）用于查询实例定期备份保留计划
+   * 本接口（DescribeLoginEventStatistics）用于查询实例在指定时间窗口内的账号登录事件统计信息，返回两类结果集：OverallSet（整体概览，通常 1 行，不受分页影响）与 PerLoginSet（按账号聚合，分页后 ≤ PageSize 行），并返回 PerLoginEventSet 符合条件的总行数 TotalCount 便于前端分页。
    */
-  async DescribeRegularBackupPlan(
-    req: DescribeRegularBackupPlanRequest,
-    cb?: (error: string, rep: DescribeRegularBackupPlanResponse) => void
-  ): Promise<DescribeRegularBackupPlanResponse> {
-    return this.request("DescribeRegularBackupPlan", req, cb)
+  async DescribeLoginEventStatistics(
+    req: DescribeLoginEventStatisticsRequest,
+    cb?: (error: string, rep: DescribeLoginEventStatisticsResponse) => void
+  ): Promise<DescribeLoginEventStatisticsResponse> {
+    return this.request("DescribeLoginEventStatistics", req, cb)
   }
 
   /**
@@ -992,6 +1003,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 为实例开启密码增强：下发 Windows 密码策略并将 SQL Server 登录的 CHECK_POLICY 置为 ON，主实例与其全部只读副本一并开启。
+   */
+  async ModifyDBInstancePasswordPolicy(
+    req?: ModifyDBInstancePasswordPolicyRequest,
+    cb?: (error: string, rep: ModifyDBInstancePasswordPolicyResponse) => void
+  ): Promise<ModifyDBInstancePasswordPolicyResponse> {
+    return this.request("ModifyDBInstancePasswordPolicy", req, cb)
+  }
+
+  /**
    * 本接口（StopMigration）作用是中止一个迁移任务
    */
   async StopMigration(
@@ -1029,6 +1050,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeInstanceParamsResponse) => void
   ): Promise<DescribeInstanceParamsResponse> {
     return this.request("DescribeInstanceParams", req, cb)
+  }
+
+  /**
+   * 本接口(DescribeRestoreTimeRange)用于查询按照时间点可回档的时间范围。
+   */
+  async DescribeRestoreTimeRange(
+    req: DescribeRestoreTimeRangeRequest,
+    cb?: (error: string, rep: DescribeRestoreTimeRangeResponse) => void
+  ): Promise<DescribeRestoreTimeRangeResponse> {
+    return this.request("DescribeRestoreTimeRange", req, cb)
   }
 
   /**
@@ -1214,13 +1245,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 本接口(DescribeRestoreTimeRange)用于查询按照时间点可回档的时间范围。
+   * 本接口（DescribeRegularBackupPlan）用于查询实例定期备份保留计划
    */
-  async DescribeRestoreTimeRange(
-    req: DescribeRestoreTimeRangeRequest,
-    cb?: (error: string, rep: DescribeRestoreTimeRangeResponse) => void
-  ): Promise<DescribeRestoreTimeRangeResponse> {
-    return this.request("DescribeRestoreTimeRange", req, cb)
+  async DescribeRegularBackupPlan(
+    req: DescribeRegularBackupPlanRequest,
+    cb?: (error: string, rep: DescribeRegularBackupPlanResponse) => void
+  ): Promise<DescribeRegularBackupPlanResponse> {
+    return this.request("DescribeRegularBackupPlan", req, cb)
   }
 
   /**
@@ -1644,6 +1675,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 修改账号锁定状态
+   */
+  async ModifyLoginStatus(
+    req: ModifyLoginStatusRequest,
+    cb?: (error: string, rep: ModifyLoginStatusResponse) => void
+  ): Promise<ModifyLoginStatusResponse> {
+    return this.request("ModifyLoginStatus", req, cb)
+  }
+
+  /**
    * 创建日志下载任务
    */
   async CreateExportTask(
@@ -1942,6 +1983,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeRollbackTimeResponse) => void
   ): Promise<DescribeRollbackTimeResponse> {
     return this.request("DescribeRollbackTime", req, cb)
+  }
+
+  /**
+   * 本接口（DescribeLoginEventHistory）用于查询实例在指定时间窗口内的账号登录事件历史明细，支持按账号、事件类型过滤、分页与排序。时间窗口跨度需 < 14 天。
+   */
+  async DescribeLoginEventHistory(
+    req: DescribeLoginEventHistoryRequest,
+    cb?: (error: string, rep: DescribeLoginEventHistoryResponse) => void
+  ): Promise<DescribeLoginEventHistoryResponse> {
+    return this.request("DescribeLoginEventHistory", req, cb)
   }
 
   /**

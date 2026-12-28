@@ -3396,6 +3396,24 @@ export interface ExportAssetCoreModuleListRequest {
 }
 
 /**
+ * RecoverMalwares返回参数结构体
+ */
+export interface RecoverMalwaresResponse {
+  /**
+   * 恢复成功id数组，若无则返回空数组
+   */
+  SuccessIds?: Array<number | bigint>
+  /**
+   * 恢复失败id数组，若无则返回空数组
+   */
+  FailedIds?: Array<number | bigint>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ExportAssetMachineDetail返回参数结构体
  */
 export interface ExportAssetMachineDetailResponse {
@@ -5878,6 +5896,16 @@ export interface CheckBashRuleParamsRequest {
    * <p>编辑时传的规则id</p>
    */
   Id?: number
+}
+
+/**
+ * ModifyBaselineWeakPassword请求参数结构体
+ */
+export interface ModifyBaselineWeakPasswordRequest {
+  /**
+   * 无
+   */
+  Data: Array<BaselineWeakPassword>
 }
 
 /**
@@ -9989,21 +10017,41 @@ export interface DescribeWebHookReceiverRequest {
 }
 
 /**
- * RecoverMalwares返回参数结构体
+ * 新增资产自动开启应用防护时使用的防护配置
  */
-export interface RecoverMalwaresResponse {
+export interface RaspAutoOpenProtectionConfig {
   /**
-   * 恢复成功id数组，若无则返回空数组
+   * <p>应用攻击防护 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
    */
-  SuccessIds?: Array<number | bigint>
+  VulDefEnable: number
   /**
-   * 恢复失败id数组，若无则返回空数组
+   * <p>检测模式 0:标准 1:重保</p><p>枚举值：</p><ul><li>0： 标准</li><li>1： 重保</li></ul>
    */
-  FailedIds?: Array<number | bigint>
+  VulDefMode: number
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>拦截动作 0:仅告警 1:全量拦截 2:仅拦截标准模式告警</p><p>枚举值：</p><ul><li>0： 仅告警</li><li>1： 全量拦截</li><li>2： 仅拦截标准模式告警</li></ul>
    */
-  RequestId?: string
+  VulDefAction: number
+  /**
+   * <p>内存马扫描 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+   */
+  MemShellDefEnable: number
+  /**
+   * <p>更多防护 0:不注入会重启的进程 1:注入</p><p>枚举值：</p><ul><li>0： 不注入会重启的进程</li><li>1： 注入</li></ul>
+   */
+  SafeInject: number
+  /**
+   * <p>CPU阈值百分比 可配区间50-95</p><p>取值范围：[50, 95]</p><p>默认值：90</p>
+   */
+  PerformanceLimitCpu: number
+  /**
+   * <p>内存阈值百分比 可配区间50-95</p><p>取值范围：[50, 95]</p><p>默认值：90</p>
+   */
+  PerformanceLimitMem: number
+  /**
+   * <p>剩余内存阈值，单位MB，取值100-1024</p><p>取值范围：[100, 1024]</p><p>单位：MB</p><p>默认值：500</p>
+   */
+  PerformanceLimitMemAmount: number
 }
 
 /**
@@ -14760,6 +14808,16 @@ export interface CreateScanMalwareSettingResponse {
 }
 
 /**
+ * ModifyRaspAutoOpenConfig返回参数结构体
+ */
+export interface ModifyRaspAutoOpenConfigResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeRansomDefenseTrend返回参数结构体
  */
 export interface DescribeRansomDefenseTrendResponse {
@@ -17157,17 +17215,21 @@ export interface ModifyNetAttackSettingRequest {
 }
 
 /**
- * DescribeRiskDnsList返回参数结构体
+ * DescribeRaspAutoOpenConfig返回参数结构体
  */
-export interface DescribeRiskDnsListResponse {
+export interface DescribeRaspAutoOpenConfigResponse {
   /**
-   * 恶意请求列表数组
+   * <p>主机资产自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
    */
-  RiskDnsList?: Array<RiskDnsList>
+  HostSwitch?: number
   /**
-   * 总数量
+   * <p>容器资产(容器主机节点+超级节点)自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
    */
-  TotalCount?: number
+  ContainerSwitch?: number
+  /**
+   * <p>防护配置，未配置时为默认配置</p>
+   */
+  Config?: RaspAutoOpenProtectionConfig
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -18360,14 +18422,9 @@ PasswordLockDays
 }
 
 /**
- * ModifyBaselineWeakPassword请求参数结构体
+ * DescribeRaspAutoOpenConfig请求参数结构体
  */
-export interface ModifyBaselineWeakPasswordRequest {
-  /**
-   * 无
-   */
-  Data: Array<BaselineWeakPassword>
-}
+export type DescribeRaspAutoOpenConfigRequest = null
 
 /**
  * 漏洞数量按等级分布统计结果实体
@@ -22130,6 +22187,14 @@ export interface BashEventsInfoNew {
    * <p>高危命令事件类型</p><p>枚举值：</p><ul><li>filemon： 文件监控事件</li><li>connect： 外联行为事件</li><li>process： 进程启动事件</li></ul>
    */
   BashType?: string
+  /**
+   * <p>完整版执行命令</p>
+   */
+  LargeCmd?: string
+  /**
+   * <p>完整版执行命令(解码后)</p>
+   */
+  LargeCmdDecoded?: string
 }
 
 /**
@@ -24866,6 +24931,24 @@ export interface DescribeAssetDatabaseListRequest {
 }
 
 /**
+ * ModifyRaspAutoOpenConfig请求参数结构体
+ */
+export interface ModifyRaspAutoOpenConfigRequest {
+  /**
+   * <p>主机资产自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul><p>默认值：0</p>
+   */
+  HostSwitch: number
+  /**
+   * <p>容器资产自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul><p>默认值：0</p>
+   */
+  ContainerSwitch: number
+  /**
+   * <p>防护配置</p>
+   */
+  Config: RaspAutoOpenProtectionConfig
+}
+
+/**
  * ModifyWebHookRuleStatus请求参数结构体
  */
 export interface ModifyWebHookRuleStatusRequest {
@@ -25064,6 +25147,24 @@ export interface DescribeAgentInstallationTokenRequest {
    * token 过期时间
    */
   ExpireDate: string
+}
+
+/**
+ * DescribeRiskDnsList返回参数结构体
+ */
+export interface DescribeRiskDnsListResponse {
+  /**
+   * 恶意请求列表数组
+   */
+  RiskDnsList?: Array<RiskDnsList>
+  /**
+   * 总数量
+   */
+  TotalCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**

@@ -1237,6 +1237,40 @@ export interface DescribeDeploymentLogResponse {
 }
 
 /**
+ * ModifyDomainHttpConfig请求参数结构体
+ */
+export interface ModifyDomainHttpConfigRequest {
+  /**
+   * <p>Makers 站点 ID</p>
+   */
+  ZoneId: string
+  /**
+   * <p>要修改 HTTP 配置的域名</p>
+   */
+  Domain: string
+  /**
+   * <p>IPv6 开关</p>
+   */
+  Ipv6?: SwitchConfig
+  /**
+   * <p>HTTP/2 开关</p>
+   */
+  Http2?: SwitchConfig
+  /**
+   * <p>OCSP 装订开关</p>
+   */
+  OcspStapling?: SwitchConfig
+  /**
+   * <p>强制 HTTPS 跳转</p>
+   */
+  ForceRedirect?: ForceRedirectConfig
+  /**
+   * <p>HSTS 配置</p>
+   */
+  Hsts?: HstsConfig
+}
+
+/**
  * 项目最近一次部署
  */
 export interface ProjectDeployment {
@@ -1736,7 +1770,7 @@ export interface DescribeCloudFunctionProjectRequestCountRequest {
  */
 export interface SwitchConfig {
   /**
-   * <p>on 或 off</p>
+   * on 或 off
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Switch?: string
@@ -2966,6 +3000,16 @@ export interface ZoneDomain {
 }
 
 /**
+ * ModifyDomainHttpConfig返回参数结构体
+ */
+export interface ModifyDomainHttpConfigResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ExecuteDatabaseStatement返回参数结构体
  */
 export interface ExecuteDatabaseStatementResponse {
@@ -3129,12 +3173,12 @@ export interface RotateDatabaseCredentialRequest {
  */
 export interface ForceRedirectConfig {
   /**
-   * <p>on 或 off</p>
+   * on 或 off
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Switch?: string
   /**
-   * <p>301、302、307、308</p>
+   * 301、302、307、308
 注意：此字段可能返回 null，表示取不到有效值。
    */
   RedirectStatusCode?: number
@@ -3740,22 +3784,22 @@ export interface AnalysisFilter {
  */
 export interface HstsConfig {
   /**
-   * <p>on 或 off</p>
+   * on 或 off
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Switch?: string
   /**
-   * <p>有效期，秒</p>
+   * 有效期，秒
 注意：此字段可能返回 null，表示取不到有效值。
    */
   MaxAge?: number
   /**
-   * <p>on 或 off</p>
+   * on 或 off
 注意：此字段可能返回 null，表示取不到有效值。
    */
   IncludeSubDomains?: string
   /**
-   * <p>on 或 off</p>
+   * on 或 off
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Preload?: string
