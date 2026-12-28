@@ -155,7 +155,11 @@ const CvmClient = tencentcloud.cvm.v20170312.Client
 
 ## 代理
 
-如果是有代理的环境下，需要配置代理，请在创建 Client 时传入 [profile.httpProfile.proxy](src/common/interface.ts#L78) 参数，或设置系统环境变量 `http_proxy` ，否则可能无法正常调用，抛出连接超时的异常。
+如果所在环境需要代理，SDK 支持以下配置方式：
+
+- 环境变量：HTTP 请求优先使用 `http_proxy`，HTTPS 请求优先使用 `https_proxy`（均支持大写形式）；两者未配置时使用 `all_proxy` 兜底，HTTPS 请求还会兼容回退到小写 `http_proxy`。通过 `no_proxy` 配置不走代理的域名、IP 或 IPv4 CIDR 网段，多项用逗号分隔，支持前导点后缀匹配和 `*` 通配（不支持 `*.domain` 前缀通配）；条目不带端口时匹配该域名所有端口，带端口时仅匹配指定端口（未显式写端口时按协议默认端口 80/443 处理）。环境变量代理仅支持 `http://` 或 `https://` 地址；小写 `http_proxy` / `https_proxy` 存在但为空字符串时视为显式禁用该请求 scheme 的代理，不再回退到大写同名变量或其他代理变量；`no_proxy` 为空字符串时不再回退大写 `NO_PROXY`；`all_proxy` 为空字符串时视为未配置，不影响 scheme 代理及 HTTPS 兼容回退。
+- 显式配置：创建 Client 时传入 [profile.httpProfile.proxy](src/common/interface.ts#L84)（例如 `http://127.0.0.1:8899`），优先级高于环境变量。
+- 自定义 Agent：`httpProfile.agent` 传入自定义的 `HttpsProxyAgent` 实例，优先级最高。
 
 # 凭证管理
 
