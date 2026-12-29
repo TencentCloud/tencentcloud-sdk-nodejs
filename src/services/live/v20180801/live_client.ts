@@ -29,12 +29,14 @@ import {
   AuditGroupClassInfo,
   CasterMarkPicInfo,
   CreateLiveAvatarCloneFigureRequest,
+  DescribeLiveRecordTemplatesResponse,
   DeleteLiveRecordTemplateRequest,
   SendAvatarRealtimeCommandRequest,
+  DescribeLiveCloudEffectConfigRequest,
   ModifyLiveTimeShiftTemplateResponse,
   AuditImage,
   DescribeLiveTranscodeTemplatesRequest,
-  DescribeBackupStreamListResponse,
+  CreateManagedRealtimeSessionRequest,
   DescribeLiveSnapshotTemplateRequest,
   DescribeLiveAvatarCloneFigureListResponse,
   DescribePlayErrorCodeDetailInfoListRequest,
@@ -76,6 +78,7 @@ import {
   DescribeLiveCertsResponse,
   LiveEnhanceInfo,
   ResumeDelayLiveStreamRequest,
+  LiveAvatarRtcInfo,
   DescribeCallbackRecordsListRequest,
   CasterDisplayInfo,
   ModifyLiveRecordTemplateRequest,
@@ -95,7 +98,7 @@ import {
   ModifyLiveTranscodeTemplateResponse,
   ModifyPullStreamStatusRequest,
   DescribeStreamDayPlayInfoListRequest,
-  DeleteLiveTimeShiftRuleResponse,
+  DeleteCasterLayoutInfoResponse,
   DescribeSceneVideoTaskResponse,
   TimeShiftStreamInfo,
   DescribeLivePadRulesResponse,
@@ -111,7 +114,7 @@ import {
   DescribeLiveSmartEraseTemplatesResponse,
   InterruptAvatarRealtimeResponse,
   DescribeStreamPushInfoListResponse,
-  TimeShiftTemplate,
+  DescribeAvatarEditingSwitchResultRequest,
   WatermarkInfo,
   DeleteCasterLayoutInfoRequest,
   CasterInputInfo,
@@ -158,7 +161,7 @@ import {
   ResumeLiveStreamRequest,
   DescribeBillBandwidthAndFluxListResponse,
   DescribeLiveDomainPlayInfoListResponse,
-  DescribeLiveStreamMonitorListRequest,
+  DescribeBackupStreamListResponse,
   DescribeLivePullStreamTasksRequest,
   DeleteLiveStreamMonitorResponse,
   DeleteLiveCallbackTemplateRequest,
@@ -188,6 +191,7 @@ import {
   DescribeCustomDictTemplateResponse,
   CommonMixCropParams,
   DescribeLivePushAuthKeyRequest,
+  DescribeLiveStreamMonitorListRequest,
   DescribeCasterEmergencyStatusResponse,
   DescribeCasterTransitionTypesResponse,
   StartLiveAvatarRoomResponse,
@@ -269,7 +273,7 @@ import {
   ModifyLiveAvatarScriptResponse,
   StopScreenshotTaskResponse,
   CreateLivePadTemplateResponse,
-  DescribeLiveRecordTemplatesResponse,
+  CreateManagedEditingLiveRequest,
   DescribeScreenshotTaskRequest,
   BackupStreamGroupInfo,
   DescribeAuditKeywordLibsRequest,
@@ -281,7 +285,7 @@ import {
   InsertTaskTemporaryFilesResponse,
   DescribePlayErrorCodeDetailInfoListResponse,
   ModifyAuditTemplateRequest,
-  DescribeLiveCloudEffectConfigRequest,
+  DeleteLiveTimeShiftRuleResponse,
   PullPushWatermarkInfo,
   DescribeGroupProIspPlayInfoListRequest,
   CreateCasterPgmResponse,
@@ -315,6 +319,7 @@ import {
   DescribeLiveAvatarImageListRequest,
   TimeShiftWriteSizeData,
   SwitchBackupStreamRequest,
+  RecentPullInfo,
   DescribePullTransformPushInfoListRequest,
   DeleteLiveStreamMonitorRequest,
   DescribeLiveDelayInfoListResponse,
@@ -358,6 +363,7 @@ import {
   VideoRedrawInput,
   DescribeLiveDomainRequest,
   DescribeCasterLayoutInfosResponse,
+  EnhanceAvatarEditingPromptRequest,
   ModifyLiveCallbackTemplateResponse,
   DescribeLiveCallbackTemplatesResponse,
   DescribeLivePushAuthKeyResponse,
@@ -430,6 +436,7 @@ import {
   ModifyLiveSnapshotTemplateResponse,
   DeleteLivePadTemplateRequest,
   DescribeTimeShiftStreamListRequest,
+  CreateManagedEditingLiveResponse,
   DescribeLiveSmartEraseTemplateResponse,
   CasterLayoutInfo,
   DescribeLiveWatermarkRequest,
@@ -622,6 +629,7 @@ import {
   ModifyLiveSnapshotTemplateRequest,
   DescribeLiveRecordTemplateResponse,
   BillAreaInfo,
+  TimeShiftTemplate,
   LiveCertDomainInfo,
   DescribeLiveTimeShiftRulesRequest,
   DescribeOriginStreamInfoRequest,
@@ -666,7 +674,7 @@ import {
   StartLivePadStreamResponse,
   LiveStreamMonitorNotifyPolicy,
   LiveStreamMonitorInfo,
-  RecentPullInfo,
+  EnhanceAvatarEditingPromptResponse,
   DeleteAuditTemplateResponse,
   DeleteCasterInputInfoResponse,
   ForbidLiveStreamResponse,
@@ -676,6 +684,7 @@ import {
   CreateLiveAvatarRoomResponse,
   ResumeDelayLiveStreamResponse,
   ModifyLiveAvatarRoomRequest,
+  DescribeAvatarEditingSwitchResultResponse,
   DescribeCasterPlayUrlRequest,
   DescribeAreaBillBandwidthAndFluxListResponse,
   ForbidLiveDomainRequest,
@@ -684,6 +693,7 @@ import {
   DescribeCasterListResponse,
   RecordParam,
   DeleteAuditImagesRequest,
+  CreateManagedRealtimeSessionResponse,
   StartLivePadStreamRequest,
   DeleteLiveAvatarCloneFigureResponse,
   DescribeLiveDomainRefererRequest,
@@ -708,7 +718,6 @@ import {
   ModifyCustomDictTemplateResponse,
   ModifyLiveCallbackTemplateRequest,
   SwitchAvatarEditingSceneResponse,
-  DeleteCasterLayoutInfoResponse,
   DescribeAuditTemplatesRequest,
   RemuxStatisticsDataInfo,
   CreateAvatarEditingLiveRequest,
@@ -1044,13 +1053,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 获取截图模板列表。
+   * 调用该接口，用于创建托管实时编辑。
    */
-  async DescribeLiveSnapshotTemplates(
-    req?: DescribeLiveSnapshotTemplatesRequest,
-    cb?: (error: string, rep: DescribeLiveSnapshotTemplatesResponse) => void
-  ): Promise<DescribeLiveSnapshotTemplatesResponse> {
-    return this.request("DescribeLiveSnapshotTemplates", req, cb)
+  async CreateManagedEditingLive(
+    req: CreateManagedEditingLiveRequest,
+    cb?: (error: string, rep: CreateManagedEditingLiveResponse) => void
+  ): Promise<CreateManagedEditingLiveResponse> {
+    return this.request("CreateManagedEditingLive", req, cb)
   }
 
   /**
@@ -1923,6 +1932,16 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
   }
 
   /**
+   * 调用该接口，用于增强实时编辑提示词。
+   */
+  async EnhanceAvatarEditingPrompt(
+    req: EnhanceAvatarEditingPromptRequest,
+    cb?: (error: string, rep: EnhanceAvatarEditingPromptResponse) => void
+  ): Promise<EnhanceAvatarEditingPromptResponse> {
+    return this.request("EnhanceAvatarEditingPrompt", req, cb)
+  }
+
+  /**
      * 批量绑定证书对应的播放域名，并更新启用状态。
 新建自有证书将自动上传至腾讯云ssl。
      */
@@ -2407,6 +2426,16 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
     cb?: (error: string, rep: SendAvatarRealtimeCommandResponse) => void
   ): Promise<SendAvatarRealtimeCommandResponse> {
     return this.request("SendAvatarRealtimeCommand", req, cb)
+  }
+
+  /**
+   * 调用该接口，查询切换实时编辑场景后结果。
+   */
+  async DescribeAvatarEditingSwitchResult(
+    req: DescribeAvatarEditingSwitchResultRequest,
+    cb?: (error: string, rep: DescribeAvatarEditingSwitchResultResponse) => void
+  ): Promise<DescribeAvatarEditingSwitchResultResponse> {
+    return this.request("DescribeAvatarEditingSwitchResult", req, cb)
   }
 
   /**
@@ -3317,6 +3346,16 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
   }
 
   /**
+   * 获取截图模板列表。
+   */
+  async DescribeLiveSnapshotTemplates(
+    req?: DescribeLiveSnapshotTemplatesRequest,
+    cb?: (error: string, rep: DescribeLiveSnapshotTemplatesResponse) => void
+  ): Promise<DescribeLiveSnapshotTemplatesResponse> {
+    return this.request("DescribeLiveSnapshotTemplates", req, cb)
+  }
+
+  /**
    * 查询播放鉴权key。
    */
   async DescribeLivePlayAuthKey(
@@ -3709,6 +3748,16 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
     cb?: (error: string, rep: StartLivePadStreamResponse) => void
   ): Promise<StartLivePadStreamResponse> {
     return this.request("StartLivePadStream", req, cb)
+  }
+
+  /**
+   * 调用该接口，用于创建托管实时会话。
+   */
+  async CreateManagedRealtimeSession(
+    req: CreateManagedRealtimeSessionRequest,
+    cb?: (error: string, rep: CreateManagedRealtimeSessionResponse) => void
+  ): Promise<CreateManagedRealtimeSessionResponse> {
+    return this.request("CreateManagedRealtimeSession", req, cb)
   }
 
   /**

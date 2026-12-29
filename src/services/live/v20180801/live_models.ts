@@ -399,6 +399,20 @@ export interface CreateLiveAvatarCloneFigureRequest {
 }
 
 /**
+ * DescribeLiveRecordTemplates返回参数结构体
+ */
+export interface DescribeLiveRecordTemplatesResponse {
+  /**
+   * 录制模板信息列表。
+   */
+  Templates?: Array<RecordTemplateInfo>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DeleteLiveRecordTemplate请求参数结构体
  */
 export interface DeleteLiveRecordTemplateRequest {
@@ -433,6 +447,11 @@ export interface SendAvatarRealtimeCommandRequest {
    */
   SwitchVideos?: Array<string>
 }
+
+/**
+ * DescribeLiveCloudEffectConfig请求参数结构体
+ */
+export type DescribeLiveCloudEffectConfigRequest = null
 
 /**
  * ModifyLiveTimeShiftTemplate返回参数结构体
@@ -483,17 +502,33 @@ export interface DescribeLiveTranscodeTemplatesRequest {
 }
 
 /**
- * DescribeBackupStreamList返回参数结构体
+ * CreateManagedRealtimeSession请求参数结构体
  */
-export interface DescribeBackupStreamListResponse {
+export interface CreateManagedRealtimeSessionRequest {
   /**
-   * 主备流分组信息列表。
+   * <p>通道ID，这里是待编辑的直播流的源ID</p>
    */
-  StreamInfoList?: Array<BackupStreamGroupInfo>
+  ChannelId: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>各种编辑场景的参考图</p>
    */
-  RequestId?: string
+  ImageUrl: string
+  /**
+   * <p>数字人的人设</p><p>只指导数字人表现，最多 5 万字</p>
+   */
+  Persona?: string
+  /**
+   * <p>待机动作：不传则沿用平台默认</p><p>枚举值：</p><ul><li>true： 开启</li><li>false： 关闭</li></ul><p>默认值：true</p>
+   */
+  IdleMotionEnabled?: string
+  /**
+   * <p>输出的分辨率</p><p>枚举值：</p><ul><li>720p： 默认</li><li>1080p： 1080p</li></ul>
+   */
+  Resolution?: string
+  /**
+   * <p>实时会话视频转推的目的地址</p><p>可以为空，最多支持五个</p>
+   */
+  RtmpUrls?: Array<string>
 }
 
 /**
@@ -1350,6 +1385,36 @@ export interface ResumeDelayLiveStreamRequest {
 }
 
 /**
+ * 实时数字人RTC信息
+ */
+export interface LiveAvatarRtcInfo {
+  /**
+   * <p>RTC供应商</p><p>trtc / artc / agora / volcengine</p>
+   */
+  Provider?: string
+  /**
+   * <p>RTC 应用 ID</p>
+   */
+  AppId?: string
+  /**
+   * <p>RTC 频道 ID（房间号）</p>
+   */
+  ChannelId?: string
+  /**
+   * <p>结果流用户 ID</p>
+   */
+  UserId?: string
+  /**
+   * <p>与 user_id 匹配的鉴权凭证</p>
+   */
+  Token?: string
+  /**
+   * <p>秒级 Unix 过期时间</p>
+   */
+  TokenExpireAt?: string
+}
+
+/**
  * DescribeCallbackRecordsList请求参数结构体
  */
 export interface DescribeCallbackRecordsListRequest {
@@ -1801,9 +1866,9 @@ Oversea：则查询国外数据，
 }
 
 /**
- * DeleteLiveTimeShiftRule返回参数结构体
+ * DeleteCasterLayoutInfo返回参数结构体
  */
-export interface DeleteLiveTimeShiftRuleResponse {
+export interface DeleteCasterLayoutInfoResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -2185,51 +2250,17 @@ export interface DescribeStreamPushInfoListResponse {
 }
 
 /**
- * 直播时移模板配置
+ * DescribeAvatarEditingSwitchResult请求参数结构体
  */
-export interface TimeShiftTemplate {
+export interface DescribeAvatarEditingSwitchResultRequest {
   /**
-   * 模板名称。
+   * <p>通道ID，通常是待编辑的直播流的源ID</p>
    */
-  TemplateName: string
+  ChannelId: string
   /**
-   * 时移时长。
-单位：秒。
+   * <p>编辑ID</p><p>调用SwitchAvatarEditingScene接口返回的ID</p>
    */
-  Duration: number
-  /**
-   * 分片时长。
-可取3-10。
-单位：s。
-默认值：5。
-   */
-  ItemDuration: number
-  /**
-   * 模板id。
-   */
-  TemplateId?: number
-  /**
-   * 模板描述。
-   */
-  Description?: string
-  /**
-   * 地域：
-Mainland：中国大陆；
-Overseas：海外及港澳台地区；
-默认值：Mainland。
-   */
-  Area?: string
-  /**
-   * 是否去除水印。
-为true则将录制原始流。
-默认值：false。
-   */
-  RemoveWatermark?: boolean
-  /**
-   * 转码流id列表。
-此参数仅在 RemoveWatermark为false时生效。
-   */
-  TranscodeTemplateIds?: Array<number | bigint>
+  SwitchId?: string
 }
 
 /**
@@ -3357,17 +3388,17 @@ export interface DescribeLiveDomainPlayInfoListResponse {
 }
 
 /**
- * DescribeLiveStreamMonitorList请求参数结构体
+ * DescribeBackupStreamList返回参数结构体
  */
-export interface DescribeLiveStreamMonitorListRequest {
+export interface DescribeBackupStreamListResponse {
   /**
-   * 查询列表时的起始偏移。
+   * 主备流分组信息列表。
    */
-  Index: number
+  StreamInfoList?: Array<BackupStreamGroupInfo>
   /**
-   * 本次查询的记录个数。最小值为1。
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Count: number
+  RequestId?: string
 }
 
 /**
@@ -3963,6 +3994,20 @@ export interface DescribeLivePushAuthKeyRequest {
    * 推流域名。
    */
   DomainName: string
+}
+
+/**
+ * DescribeLiveStreamMonitorList请求参数结构体
+ */
+export interface DescribeLiveStreamMonitorListRequest {
+  /**
+   * 查询列表时的起始偏移。
+   */
+  Index: number
+  /**
+   * 本次查询的记录个数。最小值为1。
+   */
+  Count: number
 }
 
 /**
@@ -5770,17 +5815,45 @@ export interface CreateLivePadTemplateResponse {
 }
 
 /**
- * DescribeLiveRecordTemplates返回参数结构体
+ * CreateManagedEditingLive请求参数结构体
  */
-export interface DescribeLiveRecordTemplatesResponse {
+export interface CreateManagedEditingLiveRequest {
   /**
-   * 录制模板信息列表。
+   * <p>通道ID，这里是待编辑的直播流的源ID</p>
    */
-  Templates?: Array<RecordTemplateInfo>
+  ChannelId: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>各种编辑场景的参考图</p>
    */
-  RequestId?: string
+  ImageUrl?: string
+  /**
+   * <p>支持的编辑类型</p><p>枚举值：</p><ul><li>style_transfer： 整体风格迁移</li><li>virtual_tryon： 虚拟试穿</li><li>subject_replacement： 主体替换</li><li>background_replacement： 背景替换</li></ul><p>默认值：style_transfer</p>
+   */
+  EditingType?: string
+  /**
+   * <p>编辑后的结果转推的目的地址</p><p>可以为空，最多支持五个</p>
+   */
+  RtmpUrls?: Array<string>
+  /**
+   * <p>实时编辑模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>
+   */
+  Model?: string
+  /**
+   * <p>待编辑的内容提示词</p><p>仅V-avatar-s3支持</p>
+   */
+  Prompt?: string
+  /**
+   * <p>编辑所需要的源图片</p><p>仅V-avatar-s3使用</p>
+   */
+  Images?: Array<string>
+  /**
+   * <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
+   */
+  Enhance?: boolean
+  /**
+   * <p>生成编辑视频的分辨率</p><p>枚举值：</p><ul><li>540p： 仅V-avatar-s2支持</li><li>720p： V-avatar-s2/s3均支持</li><li>1080p： V-avatar-s2/s3均支持</li></ul>
+   */
+  Resolution?: string
 }
 
 /**
@@ -6008,9 +6081,14 @@ export interface ModifyAuditTemplateRequest {
 }
 
 /**
- * DescribeLiveCloudEffectConfig请求参数结构体
+ * DeleteLiveTimeShiftRule返回参数结构体
  */
-export type DescribeLiveCloudEffectConfigRequest = null
+export interface DeleteLiveTimeShiftRuleResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
 
 /**
  * 云转推水印信息。
@@ -6785,6 +6863,30 @@ export interface SwitchBackupStreamRequest {
    * 查询接口获取到该流所有在推的上行 Sequence。指定要切到的目标上行 Sequence。
    */
   UpstreamSequence: string
+}
+
+/**
+ * 直播拉流当前正在拉的文件信息。
+ */
+export interface RecentPullInfo {
+  /**
+   * 当前正在拉的文件地址。
+   */
+  FileUrl: string
+  /**
+   * 当前正在拉的文件偏移，单位：秒。
+   */
+  OffsetTime: number
+  /**
+   * 最新上报偏移信息时间。UTC格式。
+如：2020-07-23T03:20:39Z。
+注意：与北京时间相差八小时。
+   */
+  ReportTime: string
+  /**
+   * 已经轮播的次数。
+   */
+  LoopedTimes: number
 }
 
 /**
@@ -7716,6 +7818,24 @@ export interface DescribeCasterLayoutInfosResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * EnhanceAvatarEditingPrompt请求参数结构体
+ */
+export interface EnhanceAvatarEditingPromptRequest {
+  /**
+   * <p>通道ID，这里是待编辑的直播流的源ID</p>
+   */
+  ChannelId: string
+  /**
+   * <p>用户写的原始、口语化的编辑要求（自然语言），不是增强后的结果</p>
+   */
+  Prompt: string
+  /**
+   * <p>需要提示词增强的图片</p><p>最大只能支持两张</p>
+   */
+  ImageUrls?: Array<string>
 }
 
 /**
@@ -9385,6 +9505,40 @@ export interface DescribeTimeShiftStreamListRequest {
    * 指定拉取的页码，不传时默认为1。
    */
   PageNum?: number
+}
+
+/**
+ * CreateManagedEditingLive返回参数结构体
+ */
+export interface CreateManagedEditingLiveResponse {
+  /**
+   * <p>实时编辑会话ID</p>
+   */
+  LiveId?: string
+  /**
+   * <p>实时编辑会话的状态</p><p>枚举值：</p><ul><li>waiting： 等待中</li><li>on_live： 直播中</li><li>ending： 结束中</li><li>ended： 已结束</li><li>prepared： 准备中</li></ul>
+   */
+  Status?: string
+  /**
+   * <p>通道ID，这里是待编辑的直播流的源ID</p>
+   */
+  ChannelId?: string
+  /**
+   * <p>当前使用的模型</p>
+   */
+  Model?: string
+  /**
+   * <p>返回的托管rtc房间信息</p>
+   */
+  Rtc?: LiveAvatarRtcInfo
+  /**
+   * <p>渲染端进入RTC 房间时用的用户 ID</p><p>编辑好的视频就是用这个身份发布出来的。要看编辑结果，订阅这个用户的流就行。</p>
+   */
+  RenderUid?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -13957,6 +14111,54 @@ export interface BillAreaInfo {
 }
 
 /**
+ * 直播时移模板配置
+ */
+export interface TimeShiftTemplate {
+  /**
+   * 模板名称。
+   */
+  TemplateName: string
+  /**
+   * 时移时长。
+单位：秒。
+   */
+  Duration: number
+  /**
+   * 分片时长。
+可取3-10。
+单位：s。
+默认值：5。
+   */
+  ItemDuration: number
+  /**
+   * 模板id。
+   */
+  TemplateId?: number
+  /**
+   * 模板描述。
+   */
+  Description?: string
+  /**
+   * 地域：
+Mainland：中国大陆；
+Overseas：海外及港澳台地区；
+默认值：Mainland。
+   */
+  Area?: string
+  /**
+   * 是否去除水印。
+为true则将录制原始流。
+默认值：false。
+   */
+  RemoveWatermark?: boolean
+  /**
+   * 转码流id列表。
+此参数仅在 RemoveWatermark为false时生效。
+   */
+  TranscodeTemplateIds?: Array<number | bigint>
+}
+
+/**
  * 用作批量绑定域名和证书。
  */
 export interface LiveCertDomainInfo {
@@ -15074,27 +15276,17 @@ export interface LiveStreamMonitorInfo {
 }
 
 /**
- * 直播拉流当前正在拉的文件信息。
+ * EnhanceAvatarEditingPrompt返回参数结构体
  */
-export interface RecentPullInfo {
+export interface EnhanceAvatarEditingPromptResponse {
   /**
-   * 当前正在拉的文件地址。
+   * <p>平台做一次同步「改写/扩写」，产出一段可直接用于实时编辑的完整指令。</p><p>使用该提示词，创建以及切换都不再需要提示词增强，Enhance可以置为false</p>
    */
-  FileUrl: string
+  Prompt?: string
   /**
-   * 当前正在拉的文件偏移，单位：秒。
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  OffsetTime: number
-  /**
-   * 最新上报偏移信息时间。UTC格式。
-如：2020-07-23T03:20:39Z。
-注意：与北京时间相差八小时。
-   */
-  ReportTime: string
-  /**
-   * 已经轮播的次数。
-   */
-  LoopedTimes: number
+  RequestId?: string
 }
 
 /**
@@ -15245,6 +15437,56 @@ export interface ModifyLiveAvatarRoomRequest {
    * <p>房间类型。AIGC：AIGC形象房间；PRESET：预设形象房间</p><p>枚举值：</p><ul><li>AIGC： AIGC形象房间</li><li>PRESET： 预设形象房间</li></ul>
    */
   RoomType?: string
+}
+
+/**
+ * DescribeAvatarEditingSwitchResult返回参数结构体
+ */
+export interface DescribeAvatarEditingSwitchResultResponse {
+  /**
+   * <p>通道ID，通常是待编辑的直播流的源ID</p>
+   */
+  ChannelId?: string
+  /**
+   * <p>实时编辑会话ID</p>
+   */
+  LiveId?: string
+  /**
+   * <p>实时会话流的状态</p><p>枚举值：</p><ul><li>pending： 已受理</li><li>success： 成功</li><li>failed： 失败</li><li>timeout： 超时</li><li>not_found： 无该 SwitchId</li></ul>
+   */
+  Status?: string
+  /**
+   * <p>业务失败码</p><p>为空，表示成功</p>
+   */
+  Code?: string
+  /**
+   * <p>失败原因</p><p>成功时为空</p>
+   */
+  Message?: string
+  /**
+   * <p>该连接上发出的信令ID</p>
+   */
+  SeqId?: string
+  /**
+   * <p>该连接版本号</p>
+   */
+  ConnId?: string
+  /**
+   * <p>提交时间</p>
+   */
+  SubmitTime?: string
+  /**
+   * <p>任务完成的时间</p>
+   */
+  FinishTime?: string
+  /**
+   * <p>生成的编辑 ID</p>
+   */
+  SwitchId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -15412,6 +15654,32 @@ export interface DeleteAuditImagesRequest {
    * <p>图片 Id 列表。</p>
    */
   ImageIds: Array<string>
+}
+
+/**
+ * CreateManagedRealtimeSession返回参数结构体
+ */
+export interface CreateManagedRealtimeSessionResponse {
+  /**
+   * <p>实时会话ID</p>
+   */
+  LiveId?: string
+  /**
+   * <p>实时会话的状态</p><p>枚举值：</p><ul><li>waiting： 等待中</li><li>on_live： 直播中</li><li>ending： 结束中</li><li>ended： 已结束</li><li>prepared： 准备中</li></ul>
+   */
+  Status?: string
+  /**
+   * <p>频道ID，这里是实时会话的频道ID</p>
+   */
+  ChannelId?: string
+  /**
+   * <p>返回的托管rtc房间信息</p>
+   */
+  Rtc?: LiveAvatarRtcInfo
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -15884,16 +16152,6 @@ export interface SwitchAvatarEditingSceneResponse {
    * <p>编辑状态</p><p>枚举值：</p><ul><li>pending： 已受理</li><li>success： 成功</li><li>failed： 失败</li><li>timeout： 超时</li><li>not_found： 无该 SwitchId</li></ul>
    */
   Status?: string
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
-}
-
-/**
- * DeleteCasterLayoutInfo返回参数结构体
- */
-export interface DeleteCasterLayoutInfoResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */

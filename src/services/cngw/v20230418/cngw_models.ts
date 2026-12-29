@@ -1916,7 +1916,7 @@ export interface KongTarget {
    */
   CreatedTime?: string
   /**
-   * <p>CVM实例ID</p>
+   * <p>Target 对应的 CVM 实例 ID。查询时由网关按 Target IP 在当前 VPC 反查得到；非 CVM 后端为空。</p>
    */
   CvmInstanceId?: string
   /**
@@ -2967,6 +2967,29 @@ export interface DescribeCNGWServicesWithRoutesRequest {
    * <p>过滤条件，多个过滤条件之间是与的关系，支持 name,upstreamType</p>
    */
   Filters?: Array<ListFilter>
+}
+
+/**
+ * 路由 Host 维度证书状态
+ */
+export interface HostCertStatus {
+  /**
+   * <p>域名</p>
+   */
+  Host?: string
+  /**
+   * <p>证书状态</p>
+   */
+  Status?: string
+  /**
+   * <p>证书 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CertId?: string
+  /**
+   * <p>证书来源：ssl=可跳 / native=不可跳</p>
+   */
+  CertSource?: string
 }
 
 /**
@@ -4511,38 +4534,48 @@ export interface ModifyCloudNativeAPIGatewayLLMModelAPIResponse {
  */
 export interface KongServicePreview {
   /**
-   * 服务ID
+   * <p>服务ID</p>
    */
   ID: string
   /**
-   * 创建时间
+   * <p>创建时间</p>
    */
   CreatedTime?: string
   /**
-   * 是否可编辑
+   * <p>是否可编辑</p>
    */
   Editable?: boolean
   /**
-   * 服务名字
+   * <p>服务名字</p>
    */
   Name?: string
   /**
-   * 请求路径
+   * <p>请求路径</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Path?: string
   /**
-   * 标签
+   * <p>标签</p>
    */
   Tags?: Array<string>
   /**
-   * 后端配置
+   * <p>后端配置</p>
    */
   UpstreamInfo?: KongUpstreamInfo
   /**
-   * 后端类型
+   * <p>后端类型</p>
    */
   UpstreamType?: string
+  /**
+   * <p>该服务是否有服务级熔断策略。service=有，前端显示 [熔断]；空字符串=无，不显示</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BreakerBadge?: string
+  /**
+   * <p>该服务是否被别的熔断策略当作降级目标。referenced=被至少一个策略引用，前端显示 [降级目标]；空字符串=没有被引用，不显示</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FallbackTargetBadge?: string
 }
 
 /**
@@ -4734,95 +4767,115 @@ export interface DescribeCloudNativeAPIGatewayCertificatesResponse {
  */
 export interface KongUpstreamInfo {
   /**
-   * 负载均衡算法，默认为 round-robin，还支持 least-connections，consisten_hashing
+   * <p>负载均衡算法，默认为 round-robin，还支持 least-connections、consistent-hashing</p>
    */
   Algorithm?: string
   /**
-   * CVM弹性伸缩组端口
+   * <p>一致性哈希依据。取值 ip、header、cookie。仅 Algorithm 为 consistent-hashing 时有效</p>
+   */
+  HashOn?: string
+  /**
+   * <p>HashOn 为 header 时的请求 Header 名称，字符为数字、大小写字母、下划线和连字符</p>
+   */
+  HashOnHeader?: string
+  /**
+   * <p>HashOn 为 cookie 时的 Cookie 名称，字符为数字、大小写字母、下划线和连字符</p>
+   */
+  HashOnCookie?: string
+  /**
+   * <p>HashOn 为 cookie 时的 Cookie 路径。不传时为 /，必须以 / 开头</p>
+   */
+  HashOnCookiePath?: string
+  /**
+   * <p>一致性哈希的槽位数，范围 10 到 2147483647。仅 Algorithm 为 consistent-hashing 时有效</p>
+   */
+  Slots?: number
+  /**
+   * <p>CVM弹性伸缩组端口</p>
    */
   AutoScalingCvmPort?: number
   /**
-   * CVM弹性伸缩组ID
+   * <p>CVM 弹性伸缩组 ID，仅 UpstreamType 为 IPList 时有效。可通过弹性伸缩控制台或 DescribeAutoScalingGroups 获取，且伸缩组 VPC 须与网关 VPC 一致。</p>
    */
   AutoScalingGroupID?: string
   /**
-   * CVM弹性伸缩组生命周期挂钩状态
+   * <p>CVM弹性伸缩组生命周期挂钩状态</p>
    */
   AutoScalingHookStatus?: string
   /**
-   * CVM弹性伸缩组使用的CVM TAT命令状态
+   * <p>CVM弹性伸缩组使用的CVM TAT命令状态</p>
    */
   AutoScalingTatCmdStatus?: string
   /**
-   * upstream健康状态HEALTHY（健康）, UNHEALTHY（异常）, HEALTHCHECKS_OFF（未开启）和NONE（不支持健康检查）
+   * <p>upstream健康状态HEALTHY（健康）, UNHEALTHY（异常）, HEALTHCHECKS_OFF（未开启）和NONE（不支持健康检查）</p>
    */
   HealthStatus?: string
   /**
-   * IP或域名
+   * <p>IP或域名</p>
    */
   Host?: string
   /**
-   * 命名空间
+   * <p>命名空间</p>
    */
   Namespace?: string
   /**
-   * 端口
+   * <p>端口</p>
    */
   Port?: number
   /**
-   * 精确的服务来源类型，新建服务来源时候传入的类型
+   * <p>精确的服务来源类型，新建服务来源时候传入的类型</p>
    */
   RealSourceType?: string
   /**
-   * 云函数是否开启CAM鉴权，不填时默认为开启(true)
+   * <p>云函数是否开启CAM鉴权，不填时默认为开启(true)</p>
    */
   ScfCamAuthEnable?: boolean
   /**
-   * 云函数是否开启Base64编码，默认为false
+   * <p>云函数是否开启Base64编码，默认为false</p>
    */
   ScfIsBase64Encoded?: boolean
   /**
-   * 云函数是否开启响应集成，默认为false
+   * <p>云函数是否开启响应集成，默认为false</p>
    */
   ScfIsIntegratedResponse?: boolean
   /**
-   * SCF函数名
+   * <p>SCF函数名</p>
    */
   ScfLambdaName?: string
   /**
-   * SCF函数版本
+   * <p>SCF函数版本</p>
    */
   ScfLambdaQualifier?: string
   /**
-   * SCF函数命名空间
+   * <p>SCF函数命名空间</p>
    */
   ScfNamespace?: string
   /**
-   * SCF函数类型
+   * <p>SCF函数类型</p>
    */
   ScfType?: string
   /**
-   * 服务（注册中心或Kubernetes中的服务）名字
+   * <p>服务（注册中心或Kubernetes中的服务）名字</p>
    */
   ServiceName?: string
   /**
-   * 冷启动时间，单位秒
+   * <p>冷启动时间，单位秒</p>
    */
   SlowStart?: number
   /**
-   * 服务来源ID
+   * <p>服务来源 ID。可通过 DescribeNativeGatewayServiceSources（查询网关服务来源实例列表）获取，或在控制台查看。</p>
    */
   SourceID?: string
   /**
-   * 服务来源的名字
+   * <p>服务来源的名字</p>
    */
   SourceName?: string
   /**
-   * 服务来源类型
+   * <p>服务来源类型</p>
    */
   SourceType?: string
   /**
-   * 服务后端类型是IPList时提供
+   * <p>服务后端类型是IPList时提供</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Targets?: Array<KongTarget>
@@ -5136,7 +5189,7 @@ export interface KongRoutePreview {
    */
   DestinationPorts?: Array<number | bigint>
   /**
-   * <p>headers</p>
+   * <p>路由匹配的 Headers 键值列表</p>
    */
   Headers?: Array<KVMapping>
   /**
@@ -5172,6 +5225,15 @@ export interface KongRoutePreview {
    * <p>路由超时配置的来源。</p>
    */
   TimeoutSource?: string
+  /**
+   * <p>路由各 Host 的证书状态列表</p>
+   */
+  HostCerts?: Array<HostCertStatus>
+  /**
+   * <p>熔断标识：路由 route/inherited，服务 service；空串/缺失=无标识</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BreakerBadge?: string
 }
 
 /**

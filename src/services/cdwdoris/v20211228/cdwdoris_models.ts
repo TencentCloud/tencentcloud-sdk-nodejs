@@ -1115,11 +1115,11 @@ export interface ModifyNodeStatusRequest {
  */
 export interface RestartClusterForNodeResponse {
   /**
-   * 流程相关信息
+   * <p>流程相关信息</p>
    */
   FlowId?: number
   /**
-   * 错误信息
+   * <p>错误信息</p>
    */
   ErrorMsg?: string
   /**
@@ -2269,6 +2269,36 @@ export interface ModifyWorkloadGroupStatusRequest {
 }
 
 /**
+ * 实例可升级的内核版本信息及预约升级信息。
+ */
+export interface KernelUpgradeInfo {
+  /**
+   * <p>目标内核版本号</p>
+   */
+  TargetVersion?: string
+  /**
+   * <p>目标内核完整构建版本号</p>
+   */
+  TargetBuildVersion?: string
+  /**
+   * <p>内核版本升级内容说明</p>
+   */
+  UpgradeContent?: string
+  /**
+   * <p>升级风险提示</p>
+   */
+  RiskNotice?: string
+  /**
+   * <p>待执行的预约升级任务 ID</p>
+   */
+  TaskId?: number
+  /**
+   * <p>预约升级时间，格式为 YYYY-MM-DD HH:mm:ss</p>
+   */
+  ExecuteTime?: string
+}
+
+/**
  * CreateCoolDownPolicy请求参数结构体
  */
 export interface CreateCoolDownPolicyRequest {
@@ -2628,11 +2658,11 @@ export interface FrontEndRule {
  */
 export interface RestartClusterForConfigsResponse {
   /**
-   * 流程相关信息
+   * <p>流程相关信息</p>
    */
   FlowId?: number
   /**
-   * 错误信息
+   * <p>错误信息</p>
    */
   ErrorMsg?: string
   /**
@@ -2903,6 +2933,26 @@ export interface InstanceInfo {
    * <p>缓存盘介质：任一计算组为单副本SSD即ELASTIC_REMOTE_SSD（不支持变配多可用区部署等），否则为默认计算组介质；非存算分离为空</p>
    */
   CacheDiskType?: string
+  /**
+   * <p>SSL指纹</p>
+   */
+  SslFingerprint?: string
+  /**
+   * <p>SSL过期时间</p>
+   */
+  SslExpireTime?: string
+  /**
+   * <p>SSL证书来源</p>
+   */
+  SslCertSource?: string
+  /**
+   * <p>内核升级信息</p>
+   */
+  KernelUpgradeInfo?: KernelUpgradeInfo
+  /**
+   * <p>集群是否开启内表 Ranger 鉴权</p>
+   */
+  RangerDorisEnabled?: boolean
 }
 
 /**
@@ -3191,25 +3241,29 @@ export interface DescribeBackUpJobResponse {
  */
 export interface RestartClusterForNodeRequest {
   /**
-   * 集群ID，例如cdwch-xxxx
+   * <p>集群ID，例如cdwch-xxxx</p>
    */
   InstanceId: string
   /**
-   * 配置文件名称
+   * <p>配置文件名称</p>
    */
   ConfigName: string
   /**
-   * 每次重启的批次
+   * <p>每次重启的批次</p>
    */
   BatchSize?: number
   /**
-   * 重启节点
+   * <p>重启节点</p>
    */
   NodeList?: Array<string>
   /**
-   * false表示非滚动重启，true表示滚动重启
+   * <p>false表示非滚动重启，true表示滚动重启</p>
    */
   RollingRestart?: boolean
+  /**
+   * <p>滚动重启摘流等待时间，支持60、120、180秒，默认60秒</p>
+   */
+  GracefulWaitingTime?: number
 }
 
 /**
@@ -3755,17 +3809,21 @@ export interface DescribeCoolDownTableDataResponse {
  */
 export interface RestartClusterForConfigsRequest {
   /**
-   * 集群ID，例如cdwch-xxxx
+   * <p>集群ID，例如cdwch-xxxx</p>
    */
   InstanceId: string
   /**
-   * 配置文件名称
+   * <p>配置文件名称</p>
    */
   ConfigName: string
   /**
-   * grace_restart为优雅滚动重启 不填默认立刻重启
+   * <p>grace_restart为优雅滚动重启 不填默认立刻重启</p>
    */
   OperationType?: string
+  /**
+   * <p>滚动重启摘流等待时间，支持60、120、180秒，默认60秒</p>
+   */
+  GracefulWaitingTime?: number
 }
 
 /**

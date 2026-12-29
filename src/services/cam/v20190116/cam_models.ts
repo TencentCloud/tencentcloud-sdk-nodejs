@@ -56,6 +56,24 @@ export interface SubAccountUser {
 }
 
 /**
+ * SAML身份提供商的 X.509 证书概要信息
+ */
+export interface IdPMetadataCertificate {
+  /**
+   * <p>证书的 SHA-256 指纹。</p>
+   */
+  Fingerprint?: string
+  /**
+   * <p>证书生效时间，格式为 YYYY-MM-DD HH:mm:ss。</p>
+   */
+  NotBefore?: string
+  /**
+   * <p>证书过期时间，格式为 YYYY-MM-DD HH:mm:ss。</p>
+   */
+  NotAfter?: string
+}
+
+/**
  * ListAttachedRolePolicies返回参数结构体
  */
 export interface ListAttachedRolePoliciesResponse {
@@ -504,17 +522,21 @@ export interface GetSecurityLastUsedRequest {
  */
 export interface DescribeUserSAMLConfigResponse {
   /**
-   * SAML元数据文档
+   * <p>SAML元数据文档</p>
    */
   SAMLMetadata?: string
   /**
-   * 状态：0:未设置，11:已开启，2:已禁用
+   * <p>状态：0:未设置，11:已开启，2:已禁用</p>
    */
   Status?: number
   /**
-   * 辅助域名
+   * <p>辅助域名</p>
    */
   AuxiliaryDomain?: string
+  /**
+   * <p>SAML身份提供商的 X.509 证书概要信息</p>
+   */
+  Certificates?: Array<IdPMetadataCertificate>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -3009,54 +3031,58 @@ export interface DetachGroupPolicyResponse {
  */
 export interface GroupMemberInfo {
   /**
-   * 子用户 Uid。
+   * <p>子用户 Uid。</p>
    */
   Uid?: number
   /**
-   * 子用户 Uin。
+   * <p>子用户 Uin。</p>
    */
   Uin?: number
   /**
-   * 子用户名称。
+   * <p>子用户名称。</p>
    */
   Name?: string
   /**
-   * 手机号。
+   * <p>手机号。</p>
    */
   PhoneNum?: string
   /**
-   * 手机区域代码。
+   * <p>手机区域代码。</p>
    */
   CountryCode?: string
   /**
-   * 是否已验证手机。0-未验证  1-验证
+   * <p>是否已验证手机。0-未验证  1-验证</p>
    */
   PhoneFlag?: number
   /**
-   * 邮箱地址。
+   * <p>邮箱地址。</p>
    */
   Email?: string
   /**
-   * 是否已验证邮箱。0-未验证  1-验证
+   * <p>是否已验证邮箱。0-未验证  1-验证</p>
    */
   EmailFlag?: number
   /**
-   * 用户类型。1-全局协作者 2-项目协作者 3-消息接收者
+   * <p>用户类型。1-全局协作者 2-项目协作者 3-消息接收者</p>
    */
   UserType?: number
   /**
-   * 创建时间。
+   * <p>创建时间。</p>
    */
   CreateTime?: string
   /**
-   * 是否为主消息接收人。0-否 1-是
+   * <p>是否为主消息接收人。0-否 1-是</p>
    */
   IsReceiverOwner?: number
   /**
-   * 昵称
+   * <p>昵称</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Remark?: string
+  /**
+   * <p>用户组员添加时间。</p>
+   */
+  JoinTime?: string
 }
 
 /**
@@ -3234,25 +3260,29 @@ export interface CreateRoleResponse {
  */
 export interface GetSAMLProviderResponse {
   /**
-   * SAML身份提供商名称
+   * <p>SAML身份提供商名称</p>
    */
-  Name: string
+  Name?: string
   /**
-   * SAML身份提供商描述
+   * <p>SAML身份提供商描述</p>
    */
-  Description: string
+  Description?: string
   /**
-   * SAML身份提供商创建时间
+   * <p>SAML身份提供商创建时间</p>
    */
-  CreateTime: string
+  CreateTime?: string
   /**
-   * SAML身份提供商上次修改时间
+   * <p>SAML身份提供商上次修改时间</p>
    */
-  ModifyTime: string
+  ModifyTime?: string
   /**
-   * SAML身份提供商元数据文档
+   * <p>SAML身份提供商元数据文档</p>
    */
-  SAMLMetadata: string
+  SAMLMetadata?: string
+  /**
+   * <p>SAML身份提供商的 X.509 证书概要信息</p>
+   */
+  Certificates?: Array<IdPMetadataCertificate>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -3563,7 +3593,7 @@ export interface ListAttachedRolePoliciesRequest {
  */
 export interface GetSAMLProviderRequest {
   /**
-   * SAML身份提供商名称
+   * <p>SAML身份提供商名称</p>
    */
   Name: string
 }

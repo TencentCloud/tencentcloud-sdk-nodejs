@@ -138,6 +138,16 @@ it("ess.v20201111.DescribeBatchOrganizationRegistrationTasks", async function ()
     }
 })
 
+it("ess.v20201111.DeleteSealPolicies", async function () {
+    try {
+       const data = await client.DeleteSealPolicies({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("ess.v20201111.CreatePreparedPersonalEsign", async function () {
     try {
        const data = await client.CreatePreparedPersonalEsign({})
@@ -258,9 +268,9 @@ it("ess.v20201111.CreatePartnerAutoSignAuthUrl", async function () {
     }
 })
 
-it("ess.v20201111.DeleteSealPolicies", async function () {
+it("ess.v20201111.CreateFlowByFiles", async function () {
     try {
-       const data = await client.DeleteSealPolicies({})
+       const data = await client.CreateFlowByFiles({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -271,6 +281,16 @@ it("ess.v20201111.DeleteSealPolicies", async function () {
 it("ess.v20201111.CreateFlowForwards", async function () {
     try {
        const data = await client.CreateFlowForwards({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("ess.v20201111.CreateBatchSignPinsUrl", async function () {
+    try {
+       const data = await client.CreateBatchSignPinsUrl({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -731,16 +751,6 @@ it("ess.v20201111.ArchiveDynamicFlow", async function () {
 it("ess.v20201111.DescribeSignFaceVideo", async function () {
     try {
        const data = await client.DescribeSignFaceVideo({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("ess.v20201111.CreateFlowByFiles", async function () {
-    try {
-       const data = await client.CreateFlowByFiles({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

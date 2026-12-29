@@ -288,9 +288,9 @@ it("live.v20180801.CreateLivePadTemplate", async function () {
     }
 })
 
-it("live.v20180801.DescribeLiveSnapshotTemplates", async function () {
+it("live.v20180801.CreateManagedEditingLive", async function () {
     try {
-       const data = await client.DescribeLiveSnapshotTemplates({})
+       const data = await client.CreateManagedEditingLive({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -1138,6 +1138,16 @@ it("live.v20180801.DescribeSubtitleTemplates", async function () {
     }
 })
 
+it("live.v20180801.EnhanceAvatarEditingPrompt", async function () {
+    try {
+       const data = await client.EnhanceAvatarEditingPrompt({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("live.v20180801.ModifyLiveDomainCertBindings", async function () {
     try {
        const data = await client.ModifyLiveDomainCertBindings({})
@@ -1611,6 +1621,16 @@ it("live.v20180801.StopLiveSubtitle", async function () {
 it("live.v20180801.SendAvatarRealtimeCommand", async function () {
     try {
        const data = await client.SendAvatarRealtimeCommand({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("live.v20180801.DescribeAvatarEditingSwitchResult", async function () {
+    try {
+       const data = await client.DescribeAvatarEditingSwitchResult({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -2488,6 +2508,16 @@ it("live.v20180801.DescribeAllStreamPlayInfoList", async function () {
     }
 })
 
+it("live.v20180801.DescribeLiveSnapshotTemplates", async function () {
+    try {
+       const data = await client.DescribeLiveSnapshotTemplates({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("live.v20180801.DescribeLivePlayAuthKey", async function () {
     try {
        const data = await client.DescribeLivePlayAuthKey({})
@@ -2841,6 +2871,16 @@ it("live.v20180801.DescribeLiveStreamPushInfoList", async function () {
 it("live.v20180801.StartLivePadStream", async function () {
     try {
        const data = await client.StartLivePadStream({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("live.v20180801.CreateManagedRealtimeSession", async function () {
+    try {
+       const data = await client.CreateManagedRealtimeSession({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

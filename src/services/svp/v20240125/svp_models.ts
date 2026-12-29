@@ -28,7 +28,7 @@ export interface CreateSavingPlanOrderRequest {
    */
   ZoneId: number
   /**
-   * <p>预付费类型</p><p>枚举值：</p><ul><li>1： 全预费</li><li>2： 部分预付</li><li>3： 不预付</li></ul>
+   * <p>预付费类型</p><p>枚举值：</p><ul><li>1： 全预付</li><li>2： 部分预付</li><li>3： 不预付</li></ul>
    */
   PrePayType: string
   /**
@@ -56,7 +56,7 @@ export interface CreateSavingPlanOrderRequest {
    */
   ClientToken?: string
   /**
-   * <p>节省计划结算类型</p><p>枚举值：</p><ul><li>1： 小时结算包</li><li>2： 日结算包</li><li>3： 月结算包</li></ul><p>默认值：1</p><p>不填写是默认是小时结算包</p>
+   * <p>节省计划结算类型</p><p>枚举值：</p><ul><li>1： 小时结算包</li><li>2： 日结算包</li><li>3： 月结算包</li></ul><p>默认值：1</p><p>不填写时默认为小时结算包</p>
    */
   CommitmentPeriod?: number
 }
@@ -381,19 +381,19 @@ export interface SavingPlanCoverageDetail {
    */
   EndDate?: string
   /**
-   * <p>节省计划覆盖金额（即节省计划支付金额）</p>
+   * <p>节省计划覆盖金额（即节省计划支付金额）</p><p>单位：元</p>
    */
   SpCoveredAmount?: number
   /**
-   * <p>节省计划未覆盖金额（即优惠后总价）</p>
+   * <p>节省计划未覆盖金额（即优惠后总价）</p><p>单位：元</p>
    */
   SpUncoveredAmount?: number
   /**
-   * <p>总支出（即节省计划未覆盖金额 + 节省计划覆盖金额）</p>
+   * <p>总支出（即节省计划未覆盖金额 + 节省计划覆盖金额）</p><p>单位：元</p>
    */
   TotalRealAmount?: number
   /**
-   * <p>按量计费预期金额（即折前价 * 折扣）</p>
+   * <p>按量计费预期金额（即折前价 * 折扣）</p><p>单位：元</p>
    */
   ExpectedAmount?: number
   /**
@@ -539,7 +539,7 @@ export interface SavingPlanUsageDetail {
    */
   NetSavings?: string
   /**
-   * <p>使用率</p>
+   * <p>使用率</p><p>单位：%</p><p>取值范围为[0, 100]，保留两位小数</p>
    */
   UtilizationRate?: number
   /**

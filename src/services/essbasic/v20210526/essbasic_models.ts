@@ -1487,6 +1487,28 @@ export interface ChannelCreateFlowSignUrlRequest {
 }
 
 /**
+ * CreateBatchSignPinsUrl请求参数结构体
+ */
+export interface CreateBatchSignPinsUrlRequest {
+  /**
+   * <p>关于渠道应用的相关信息，包括渠道应用标识、第三方平台子客企业标识及第三方平台子客企业中的员工标识等内容，您可以参阅开发者中心所提供的 Agent 结构体以获取详细定义。</p><p>此接口下面信息必填。</p><ul><li>渠道应用标识:  Agent.AppId</li><li>第三方平台子客企业标识: Agent.ProxyOrganizationOpenId</li><li>第三方平台子客企业中的员工标识: Agent.ProxyOperator.OpenId</li></ul>第三方平台子客企业和员工必须已经过实名认证
+   */
+  Agent: Agent
+  /**
+   * <p>执行本接口操作的员工信息。<br>注: <code>在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。</code></p>
+   */
+  Operator?: UserInfo
+  /**
+   * <p>员工信息。</p>
+   */
+  UserInfo?: StaffInfo
+  /**
+   * <p>企业OpenId列表。</p><p>入参限制：企业OpenId数量范围: 1-50</p>
+   */
+  OrganizationOpenIds?: Array<string>
+}
+
+/**
  * ChannelCreateSealPolicy返回参数结构体
  */
 export interface ChannelCreateSealPolicyResponse {
@@ -6492,6 +6514,28 @@ export interface ChannelModifyRoleResponse {
 }
 
 /**
+ * CreateBatchSignPinsUrl返回参数结构体
+ */
+export interface CreateBatchSignPinsUrlResponse {
+  /**
+   * <p>链接到期时间，在此时间前该设置密码链接都有效。</p><p>单位：秒级时间戳。</p>
+   */
+  ExpireTime?: number
+  /**
+   * <p>跳转至腾讯电子签小程序批量设置pin码的<strong>长链接</strong>地址，格式类似于https://res.ess.tencent.cn/xxx。<br>打开此链接将会展示H5中间页面，随后唤起腾讯电子签小程序以进行批量设置pin码。</p><p>注意：</p><ol><li>该链接不支持小程序嵌入，仅支持<strong>移动端浏览器</strong>打开。</li><li><font color="red">生成的链路后面不能再增加参数</font>（会出现覆盖链接中已有参数导致错误）。</li></ol><p>链接默认有效时长为7天。</p>
+   */
+  OperateLongUrl?: string
+  /**
+   * <p>跳转至腾讯电子签小程序批量设置pin码的<strong>短链接</strong>地址，格式类似于 https://essurl.cn/xxx  打开此链接将会展示H5中间页面，随后唤起腾讯电子签小程序以进行批量设置pin码。<br>注意：</p><ol><li>该链接不支持小程序嵌入，仅支持<strong>移动端浏览器</strong>打开。</li><li><font color="red">生成的链路后面不能再增加参数</font>（会出现覆盖链接中已有参数导致错误）。</li></ol><p>链接默认有效时长为7天。</p>
+   */
+  OperateShortUrl?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 此结构体 (Filter) 用于描述查询过滤条件。
  */
 export interface Filter {
@@ -7159,6 +7203,24 @@ export interface CreateChannelSubOrganizationActiveResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 员工基本信息
+ */
+export interface StaffInfo {
+  /**
+   * <p>指定员工姓名。</p>
+   */
+  Name?: string
+  /**
+   * <p>指定员工手机号。</p>
+   */
+  Mobile?: string
+  /**
+   * <p>指定员工证件号。</p><p>证件号码，应符合以下规则</p><p>中国大陆居民身份证号码应为18位字符串，由数字和大写字母X组成(如存在X，请大写)。</p>
+   */
+  IdCardNumber?: string
 }
 
 /**

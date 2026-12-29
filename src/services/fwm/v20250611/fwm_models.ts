@@ -347,6 +347,10 @@ export interface DescribeVpcAclRulesResponse {
    */
   AllTotalCount?: number
   /**
+   * 已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。
+   */
+  OccupiedBitmap?: string
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -464,6 +468,30 @@ export interface OrganMemberItem {
    * <p>企业安全组免费额度领取态：0-未领用，1-已领用（永久领取态）</p>
    */
   SgFreeClaimed?: number
+  /**
+   * <p>waf 购买状态</p><p>枚举值：</p><ul><li>1： 已购买</li><li>0： 未购买</li></ul>
+   */
+  WafPayStatus?: number
+  /**
+   * <p>waf 角色</p>
+   */
+  WafShareRole?: string
+  /**
+   * <p>共享者信息</p>
+   */
+  WafSharer?: MemberInfo
+  /**
+   * <p>作为共享者时使用者列表</p>
+   */
+  WafSharedUsers?: Array<MemberInfo>
+  /**
+   * <p>该成员是否有进行中的 WAF 共享任务：0-无，1-有。为 1 时前端显示处理中并在变 0 后停止轮询</p><p>枚举值：</p><ul><li>0： 无</li><li>1： 有</li></ul>
+   */
+  WafShareTaskPending?: number
+  /**
+   * <p>设置waf共享使用者中的用户列表</p>
+   */
+  WafPendingUsers?: Array<MemberInfo>
 }
 
 /**
@@ -710,6 +738,10 @@ export interface DescribeNatAclRulesResponse {
    * 不过滤的总数
    */
   AllTotalCount?: number
+  /**
+   * 已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。
+   */
+  OccupiedBitmap?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -1006,6 +1038,10 @@ export interface DescribeOrganMembersResponse {
    * <p>集团成员列表</p>
    */
   Members?: Array<OrganMemberItem>
+  /**
+   * <p>共享者列表</p>
+   */
+  WafSharerCandidates?: Array<MemberInfo>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -2193,6 +2229,10 @@ export interface DescribeEdgeAclRulesResponse {
    */
   AllTotalCount?: number
   /**
+   * 已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。
+   */
+  OccupiedBitmap?: string
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -2278,6 +2318,10 @@ export interface DescribeSecurityGroupRulesResponse {
    * 不过滤的规则总数
    */
   AllTotalCount?: number
+  /**
+   * 已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。
+   */
+  OccupiedBitmap?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -2494,37 +2538,41 @@ export interface ModifyEdgeAclRuleResponse {
  */
 export interface Account {
   /**
-   * 租户appid
+   * <p>租户appid</p>
    */
   AppId?: string
   /**
-   * 租户uin
+   * <p>租户uin</p>
    */
   Uin?: string
   /**
-   * 剩余可用额度
+   * <p>剩余可用额度</p>
    */
   RemainQuota?: number
   /**
-   * 租户名称
+   * <p>租户名称</p>
    */
   Nickname?: string
   /**
-   * 下发规则数
+   * <p>下发规则数</p>
    */
   DispatchRuleNum?: number
   /**
-   * 产品已有规则数
+   * <p>产品已有规则数</p>
    */
   OriginRuleNum?: number
   /**
-   * 总额度
+   * <p>总额度</p>
    */
   TotalQuota?: number
   /**
-   * 成员Id
+   * <p>成员Id</p>
    */
   MemberId?: string
+  /**
+   * <p>成员信息</p>
+   */
+  Member?: MemberInfo
 }
 
 /**
@@ -3443,21 +3491,25 @@ export interface CancelIgnorePolicyRiskResponse {
  */
 export interface ReceiveAccount {
   /**
-   * 租户 uin
+   * <p>租户 uin</p>
    */
   Uin?: string
   /**
-   * 租户名称
+   * <p>租户名称</p>
    */
   Nickname?: string
   /**
-   * 0=账号uin，1=账号组
+   * <p>0=账号uin，1=账号组</p>
    */
   ReceiverType?: number
   /**
-   * 只有ReceiverType 是 1 时 才返回账号列表
+   * <p>只有ReceiverType 是 1 时 才返回账号列表</p>
    */
   Members?: Array<MemberInfo>
+  /**
+   * <p>用户Id</p>
+   */
+  AppId?: string
 }
 
 /**

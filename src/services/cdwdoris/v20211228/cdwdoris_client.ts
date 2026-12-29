@@ -103,6 +103,7 @@ import {
   DestroyInstanceResponse,
   ResizeDiskRequest,
   ModifyWorkloadGroupStatusRequest,
+  KernelUpgradeInfo,
   CreateCoolDownPolicyRequest,
   DescribeSqlApisResponse,
   ModifyInstanceRequest,

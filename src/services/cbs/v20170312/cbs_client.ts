@@ -55,9 +55,11 @@ import {
   AdvancedRetentionPolicy,
   CreateDisksRequest,
   AttachDisksRequest,
+  GetSnapOverviewResponse,
   DescribeDiskAssociatedAutoSnapshotPolicyRequest,
   DescribeSnapshotsRequest,
   ModifyAutoSnapshotPolicyAttributeRequest,
+  DeleteDiskSecurityConfigurationsRequest,
   DescribeDiskConfigQuotaResponse,
   SwitchParameterCreateRemoteDisksRequest,
   ApplyDiskBackupResponse,
@@ -77,6 +79,7 @@ import {
   ModifyDiskBackupQuotaResponse,
   InquiryPriceRenewDisksRequest,
   DescribeSnapshotSharePermissionRequest,
+  ModifyDiskSecurityConfigurationsResponse,
   CreateSnapshotGroupRequest,
   DeleteDiskBackupsResponse,
   DeleteSnapshotsRequest,
@@ -93,21 +96,24 @@ import {
   CopyAutoSnapshotPolicyCrossAccountRequest,
   ModifyDiskAttributesRequest,
   DescribeRemoteDisksDeniedActionsResponse,
-  GetSnapOverviewRequest,
+  CreateAutoSnapshotPolicyResponse,
   DetachRemoteDisksResponse,
+  DescribeDiskSecurityConfigurationsRequest,
   Image,
   ModifyAutoSnapshotPolicyAttributeResponse,
   TerminateDisksRequest,
   CdcSize,
   DescribeInstancesDiskNumResponse,
+  DeleteDiskSecurityConfigurationsResponse,
   InquirePriceCreateRemoteDisksRequest,
   ResizeDiskRequest,
   ApplyDiskBackupRequest,
   ModifyDisksChargeTypeRequest,
   InitializeDisksRequest,
-  CreateRemoteDisksRequest,
+  RenewRemoteDiskResponse,
   DiskConfig,
-  CreateAutoSnapshotPolicyResponse,
+  GetSnapOverviewRequest,
+  ModifyDiskSecurityConfigurationsRequest,
   ModifySnapshotAttributeRequest,
   UnbindAutoSnapshotPolicyRequest,
   DescribeRemoteDiskConfigQuotaRequest,
@@ -149,13 +155,13 @@ import {
   DescribeDiskConfigQuotaRequest,
   DescribeDiskAssociatedAutoSnapshotPolicyResponse,
   ApplySnapshotGroupRequest,
-  GetSnapOverviewResponse,
+  CreateRemoteDisksRequest,
   AutoMountConfiguration,
   CopySnapshotCrossRegionsRequest,
   PrepayPrice,
   RenewDiskResponse,
   TerminateRemoteDisksResponse,
-  RenewRemoteDiskResponse,
+  DescribeDiskSecurityConfigurationsResponse,
   DescribeAutoSnapshotPoliciesResponse,
   Cdc,
   ApplyDisk,
@@ -190,16 +196,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-     * 本接口（RenewDisk）用于续费云硬盘。
-
-* 只支持预付费的云硬盘。云硬盘类型可以通过[DescribeDisks](/document/product/362/16315)接口查询，见输出参数中DiskChargeType字段解释。
-* 支持与挂载实例一起续费的场景，需要在[DiskChargePrepaid](/document/product/362/15669#DiskChargePrepaid)参数中指定CurInstanceDeadline，此时会按对齐到子机续费后的到期时间来续费。
-     */
-  async RenewDisk(
-    req: RenewDiskRequest,
-    cb?: (error: string, rep: RenewDiskResponse) => void
-  ): Promise<RenewDiskResponse> {
-    return this.request("RenewDisk", req, cb)
+   * 本接口(DeleteDiskSecurityConfigurations)用于删除用户云盘安全配置
+   */
+  async DeleteDiskSecurityConfigurations(
+    req: DeleteDiskSecurityConfigurationsRequest,
+    cb?: (error: string, rep: DeleteDiskSecurityConfigurationsResponse) => void
+  ): Promise<DeleteDiskSecurityConfigurationsResponse> {
+    return this.request("DeleteDiskSecurityConfigurations", req, cb)
   }
 
   /**
@@ -338,6 +341,19 @@ export class Client extends AbstractClient {
   }
 
   /**
+     * 本接口（RenewDisk）用于续费云硬盘。
+
+* 只支持预付费的云硬盘。云硬盘类型可以通过[DescribeDisks](/document/product/362/16315)接口查询，见输出参数中DiskChargeType字段解释。
+* 支持与挂载实例一起续费的场景，需要在[DiskChargePrepaid](/document/product/362/15669#DiskChargePrepaid)参数中指定CurInstanceDeadline，此时会按对齐到子机续费后的到期时间来续费。
+     */
+  async RenewDisk(
+    req: RenewDiskRequest,
+    cb?: (error: string, rep: RenewDiskResponse) => void
+  ): Promise<RenewDiskResponse> {
+    return this.request("RenewDisk", req, cb)
+  }
+
+  /**
    * 本接口（ModifyDisksRenewFlag）用于修改云硬盘续费标识，支持批量修改。
    */
   async ModifyDisksRenewFlag(
@@ -447,6 +463,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeDiskBackupsResponse) => void
   ): Promise<DescribeDiskBackupsResponse> {
     return this.request("DescribeDiskBackups", req, cb)
+  }
+
+  /**
+   * 本接口用于查询单副本SSD硬盘机型搭配配额。可根据机型族、机型规格、可用区、付费方式等条件过滤查询结果。
+   */
+  async DescribeRemoteDiskConfigQuota(
+    req: DescribeRemoteDiskConfigQuotaRequest,
+    cb?: (error: string, rep: DescribeRemoteDiskConfigQuotaResponse) => void
+  ): Promise<DescribeRemoteDiskConfigQuotaResponse> {
+    return this.request("DescribeRemoteDiskConfigQuota", req, cb)
   }
 
   /**
@@ -662,13 +688,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 本接口用于查询单副本SSD硬盘机型搭配配额。可根据机型族、机型规格、可用区、付费方式等条件过滤查询结果。
+   * 本接口(DescribeDiskSecurityConfigurations)用来查询用户云硬盘安全配置
    */
-  async DescribeRemoteDiskConfigQuota(
-    req: DescribeRemoteDiskConfigQuotaRequest,
-    cb?: (error: string, rep: DescribeRemoteDiskConfigQuotaResponse) => void
-  ): Promise<DescribeRemoteDiskConfigQuotaResponse> {
-    return this.request("DescribeRemoteDiskConfigQuota", req, cb)
+  async DescribeDiskSecurityConfigurations(
+    req?: DescribeDiskSecurityConfigurationsRequest,
+    cb?: (error: string, rep: DescribeDiskSecurityConfigurationsResponse) => void
+  ): Promise<DescribeDiskSecurityConfigurationsResponse> {
+    return this.request("DescribeDiskSecurityConfigurations", req, cb)
   }
 
   /**
@@ -814,6 +840,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeSnapshotOverviewResponse) => void
   ): Promise<DescribeSnapshotOverviewResponse> {
     return this.request("DescribeSnapshotOverview", req, cb)
+  }
+
+  /**
+   * 本接口(ModifyDiskSecurityConfigurations)用于修改云硬盘安全配置
+   */
+  async ModifyDiskSecurityConfigurations(
+    req: ModifyDiskSecurityConfigurationsRequest,
+    cb?: (error: string, rep: ModifyDiskSecurityConfigurationsResponse) => void
+  ): Promise<ModifyDiskSecurityConfigurationsResponse> {
+    return this.request("ModifyDiskSecurityConfigurations", req, cb)
   }
 
   /**

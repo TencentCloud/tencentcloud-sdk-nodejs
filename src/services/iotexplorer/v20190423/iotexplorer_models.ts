@@ -2638,7 +2638,7 @@ export interface InvokeVisionRecognitionTaskOutput {
  */
 export interface DeleteDevicesRequest {
   /**
-   * 多个设备标识
+   * <p>多个设备标识</p>
    */
   DevicesItems: Array<DevicesItem>
 }
@@ -3131,11 +3131,11 @@ export interface GetBatchProductionsListRequest {
  */
 export interface DeleteDeviceResponse {
   /**
-   * 删除的结果代码
+   * <p>删除的结果代码</p>
    */
   ResultCode?: string
   /**
-   * 删除的结果信息
+   * <p>删除的结果信息</p>
    */
   ResultMessage?: string
   /**
@@ -7295,11 +7295,11 @@ export interface DescribeTWeSeeTaskResponse {
  */
 export interface DeleteDevicesResponse {
   /**
-   * 删除的结果代码
+   * <p>删除的结果代码</p>
    */
   ResultCode?: string
   /**
-   * 删除的结果信息
+   * <p>删除的结果信息</p>
    */
   ResultMessage?: string
   /**
@@ -8387,15 +8387,15 @@ export interface BatchProductionInfo {
  */
 export interface DeleteDeviceRequest {
   /**
-   * 产品ID。
+   * <p>产品ID。</p>
    */
   ProductId: string
   /**
-   * 设备名称。
+   * <p>设备名称。</p>
    */
   DeviceName: string
   /**
-   * 是否删除绑定设备
+   * <p>是否删除绑定设备</p>
    */
   ForceDelete?: boolean
 }

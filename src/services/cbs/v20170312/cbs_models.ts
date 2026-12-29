@@ -814,6 +814,32 @@ export interface AttachDisksRequest {
 }
 
 /**
+ * GetSnapOverview返回参数结构体
+ */
+export interface GetSnapOverviewResponse {
+  /**
+   * 用户快照总大小
+   */
+  TotalSize?: number
+  /**
+   * 用户快照总大小（用于计费）
+   */
+  RealTradeSize?: number
+  /**
+   * 快照免费额度
+   */
+  FreeQuota?: number
+  /**
+   * 快照总个数
+   */
+  TotalNums?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeDiskAssociatedAutoSnapshotPolicy请求参数结构体
  */
 export interface DescribeDiskAssociatedAutoSnapshotPolicyRequest {
@@ -890,6 +916,20 @@ export interface ModifyAutoSnapshotPolicyAttributeRequest {
    * 通过该定期快照策略创建的快照保留天数。如果指定本参数，则IsPermanent入参不可指定为TRUE，否则会产生冲突。
    */
   RetentionDays?: number
+}
+
+/**
+ * DeleteDiskSecurityConfigurations请求参数结构体
+ */
+export interface DeleteDiskSecurityConfigurationsRequest {
+  /**
+   * 是否删除BindAutoSnapshotPolicy项配置， 为true时，删除
+   */
+  BindAutoSnapshotPolicy?: boolean
+  /**
+   * 是否删除BackupDeleteDisk项配置， 为true时，删除
+   */
+  BackupDeleteDisk?: boolean
 }
 
 /**
@@ -1339,6 +1379,16 @@ export interface DescribeSnapshotSharePermissionRequest {
 }
 
 /**
+ * ModifyDiskSecurityConfigurations返回参数结构体
+ */
+export interface ModifyDiskSecurityConfigurationsResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateSnapshotGroup请求参数结构体
  */
 export interface CreateSnapshotGroupRequest {
@@ -1591,9 +1641,22 @@ export interface DescribeRemoteDisksDeniedActionsResponse {
 }
 
 /**
- * GetSnapOverview请求参数结构体
+ * CreateAutoSnapshotPolicy返回参数结构体
  */
-export type GetSnapOverviewRequest = null
+export interface CreateAutoSnapshotPolicyResponse {
+  /**
+   * 新创建的定期快照策略ID。
+   */
+  AutoSnapshotPolicyId?: string
+  /**
+   * 首次开始备份的时间。
+   */
+  NextTriggerTime?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
 
 /**
  * DetachRemoteDisks返回参数结构体
@@ -1604,6 +1667,11 @@ export interface DetachRemoteDisksResponse {
    */
   RequestId?: string
 }
+
+/**
+ * DescribeDiskSecurityConfigurations请求参数结构体
+ */
+export type DescribeDiskSecurityConfigurationsRequest = null
 
 /**
  * 镜像。
@@ -1665,6 +1733,16 @@ export interface DescribeInstancesDiskNumResponse {
    * <p>各个云服务器已挂载和可挂载弹性云盘的数量。</p>
    */
   AttachDetail?: Array<AttachDetail>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * DeleteDiskSecurityConfigurations返回参数结构体
+ */
+export interface DeleteDiskSecurityConfigurationsResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -1758,37 +1836,13 @@ export interface InitializeDisksRequest {
 }
 
 /**
- * CreateRemoteDisks请求参数结构体
+ * RenewRemoteDisk返回参数结构体
  */
-export interface CreateRemoteDisksRequest {
+export interface RenewRemoteDiskResponse {
   /**
-   * <p>单副本SSD硬盘计费类型。 </p><p>枚举值：</p><ul><li>PREPAID： 预付费，即包年包月</li><li>POSTPAID_BY_HOUR： 按小时后付费</li></ul>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  DiskChargeType: string
-  /**
-   * <p>单副本SSD硬盘大小，单位为GiB。</p><p>取值范围：[2000, 7000]</p>
-   */
-  DiskSize: number
-  /**
-   * <p>待挂载单副本SSD硬盘的CVM实例ID。</p>
-   */
-  InstanceId: string
-  /**
-   * <p>实例所在的位置。通过该参数可以指定实例所属可用区，所属项目。若不指定项目，将在默认项目下进行创建。</p>
-   */
-  Placement: Placement
-  /**
-   * <p>预付费模式，即包年包月相关参数设置。通过该参数指定包年包月单副本SSD硬盘的购买时长、是否设置自动续费等属性。 创建预付费单副本SSD硬盘该参数必传，创建按小时后付费单副本SSD硬盘无需传该参数。</p>
-   */
-  DiskChargePrepaid?: RemoteDiskChargePrepaid
-  /**
-   * <p>创建单副本SSD硬盘数量，不传则默认为1。</p>
-   */
-  DiskCount?: number
-  /**
-   * <p>单副本SSD的显示名称。</p>
-   */
-  DiskName?: string
+  RequestId?: string
 }
 
 /**
@@ -1855,21 +1909,22 @@ CLOUD_TSSD：表示极速型SSD云硬盘。
 }
 
 /**
- * CreateAutoSnapshotPolicy返回参数结构体
+ * GetSnapOverview请求参数结构体
  */
-export interface CreateAutoSnapshotPolicyResponse {
+export type GetSnapOverviewRequest = null
+
+/**
+ * ModifyDiskSecurityConfigurations请求参数结构体
+ */
+export interface ModifyDiskSecurityConfigurationsRequest {
   /**
-   * 新创建的定期快照策略ID。
+   * <p>默认绑定定期快照策略的可用区集合</p>
    */
-  AutoSnapshotPolicyId?: string
+  BindAutoSnapshotPolicy?: Array<string>
   /**
-   * 首次开始备份的时间。
+   * <p>默认执行被动销毁时快照备份的可用区集合</p>
    */
-  NextTriggerTime?: string
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
+  BackupDeleteDisk?: Array<string>
 }
 
 /**
@@ -2724,29 +2779,37 @@ export interface ApplySnapshotGroupRequest {
 }
 
 /**
- * GetSnapOverview返回参数结构体
+ * CreateRemoteDisks请求参数结构体
  */
-export interface GetSnapOverviewResponse {
+export interface CreateRemoteDisksRequest {
   /**
-   * 用户快照总大小
+   * <p>单副本SSD硬盘计费类型。 </p><p>枚举值：</p><ul><li>PREPAID： 预付费，即包年包月</li><li>POSTPAID_BY_HOUR： 按小时后付费</li></ul>
    */
-  TotalSize?: number
+  DiskChargeType: string
   /**
-   * 用户快照总大小（用于计费）
+   * <p>单副本SSD硬盘大小，单位为GiB。</p><p>取值范围：[2000, 7000]</p>
    */
-  RealTradeSize?: number
+  DiskSize: number
   /**
-   * 快照免费额度
+   * <p>待挂载单副本SSD硬盘的CVM实例ID。</p>
    */
-  FreeQuota?: number
+  InstanceId: string
   /**
-   * 快照总个数
+   * <p>实例所在的位置。通过该参数可以指定实例所属可用区，所属项目。若不指定项目，将在默认项目下进行创建。</p>
    */
-  TotalNums?: number
+  Placement: Placement
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>预付费模式，即包年包月相关参数设置。通过该参数指定包年包月单副本SSD硬盘的购买时长、是否设置自动续费等属性。 创建预付费单副本SSD硬盘该参数必传，创建按小时后付费单副本SSD硬盘无需传该参数。</p>
    */
-  RequestId?: string
+  DiskChargePrepaid?: RemoteDiskChargePrepaid
+  /**
+   * <p>创建单副本SSD硬盘数量，不传则默认为1。</p>
+   */
+  DiskCount?: number
+  /**
+   * <p>单副本SSD的显示名称。</p>
+   */
+  DiskName?: string
 }
 
 /**
@@ -2861,9 +2924,17 @@ export interface TerminateRemoteDisksResponse {
 }
 
 /**
- * RenewRemoteDisk返回参数结构体
+ * DescribeDiskSecurityConfigurations返回参数结构体
  */
-export interface RenewRemoteDiskResponse {
+export interface DescribeDiskSecurityConfigurationsResponse {
+  /**
+   * 默认绑定定期快照策略的可用区集合
+   */
+  BindAutoSnapshotPolicy?: Array<string>
+  /**
+   * 默认执行被动销毁时快照备份的可用区集合
+   */
+  BackupDeleteDisk?: Array<string>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */

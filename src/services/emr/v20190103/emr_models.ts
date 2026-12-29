@@ -12265,6 +12265,10 @@ export interface CreateCloudInstanceRequest {
    */
   ClientToken?: string
   /**
+   * <p>访问TCLake所使用的角色</p>
+   */
+  TCLakeApplicationRole?: string
+  /**
    * <p>私有网络相关信息配置。通过该参数可以指定私有网络的ID，子网ID等信息。</p>
    */
   VPCSettings?: VPCSettings
@@ -12344,6 +12348,18 @@ export interface CreateCloudInstanceRequest {
    * <p>多安全组绑定</p>
    */
   SgIds?: Array<string>
+  /**
+   * <p>Prometheus实例ID</p>
+   */
+  PrometheusInstanceId?: string
+  /**
+   * <p>开启指标采集的服务</p>
+   */
+  MetricsCollectionServices?: Array<string>
+  /**
+   * <p>开启日志采集的服务</p>
+   */
+  LogCollectionServices?: Array<string>
 }
 
 /**
@@ -13216,6 +13232,7 @@ export interface DescribeAutoScaleStrategiesResponse {
 export interface AirflowGitCredentialInput {
   /**
    * <p>用户名</p>
+   * @deprecated
    */
   Username?: string
   /**

@@ -38,6 +38,7 @@ import {
   RegisterTRTCVoicePrintResponse,
   STTConfig,
   Voice,
+  VoiceConversationADPConfig,
   DescribeTRTCMarketScaleDataRequest,
   McuLayoutVolume,
   VoiceCloneRequest,

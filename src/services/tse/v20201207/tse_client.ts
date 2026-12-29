@@ -132,6 +132,7 @@ import {
   ModifyCloudNativeAPIGatewayServiceRequest,
   DescribeCNGWServicesWithRoutesRequest,
   KongServiceRoute,
+  HostCertStatus,
   DescribeAutoScalerResourceStrategyBindingGroupsRequest,
   DescribeConfigFilesByGroupResponse,
   DeleteGovernanceLaneGroup,

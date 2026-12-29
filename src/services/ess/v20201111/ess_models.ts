@@ -5914,6 +5914,24 @@ export interface CreateDraftContractByPromptsTaskResponse {
 }
 
 /**
+ * 员工基本信息
+ */
+export interface StaffInfo {
+  /**
+   * <p>指定员工姓名。</p>
+   */
+  Name?: string
+  /**
+   * <p>指定员工手机号。</p>
+   */
+  Mobile?: string
+  /**
+   * <p>指定员工证件号。证件号码，应符合以下规则中国大陆居民身份证号码应为18位字符串，由数字和大写字母X组成(如存在X，请大写)。</p>
+   */
+  IdCardNumber?: string
+}
+
+/**
  * DeleteIntegrationDepartment请求参数结构体
  */
 export interface DeleteIntegrationDepartmentRequest {
@@ -6447,15 +6465,17 @@ export interface CreateFlowGroupSignReviewRequest {
  */
 export interface Admin {
   /**
-   * 超管名
+   * <p>超管名</p>
    */
   Name?: string
   /**
-   * 超管手机号，打码显示
-示例值：138****1569
-
+   * <p>超管手机号，打码显示<br>示例值：138****1569</p>
    */
   Mobile?: string
+  /**
+   * <p>超管UserId</p>
+   */
+  UserId?: string
 }
 
 /**
@@ -7402,6 +7422,24 @@ export interface ApproverPinCode {
 }
 
 /**
+ * CreateBatchSignPinsUrl请求参数结构体
+ */
+export interface CreateBatchSignPinsUrlRequest {
+  /**
+   * <p>执行本接口操作的员工信息。<br>注: <code>在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。</code></p>
+   */
+  Operator: UserInfo
+  /**
+   * <p>员工信息。</p>
+   */
+  UserInfo: StaffInfo
+  /**
+   * <p>企业ID列表。</p><p>入参限制：企业ID数量范围: 1-50</p>
+   */
+  OrganizationIds: Array<string>
+}
+
+/**
  * DescribeContractDiffTaskWebUrl返回参数结构体
  */
 export interface DescribeContractDiffTaskWebUrlResponse {
@@ -8021,6 +8059,28 @@ export interface CreateDocumentResponse {
    * <p>签署方信息，如角色ID、角色名称等</p>
    */
   Approvers?: Array<ApproverItem>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * CreateBatchSignPinsUrl返回参数结构体
+ */
+export interface CreateBatchSignPinsUrlResponse {
+  /**
+   * <p>跳转至腾讯电子签小程序批量设置pin码的<strong>长链接</strong>地址，格式类似于https://res.ess.tencent.cn/xxx。<br>打开此链接将会展示H5中间页面，随后唤起腾讯电子签小程序以进行批量设置pin码。</p><p>注意：</p><ol><li>该链接不支持小程序嵌入，仅支持<strong>移动端浏览器</strong>打开。</li><li><font color="red">生成的链路后面不能再增加参数</font>（会出现覆盖链接中已有参数导致错误）。</li></ol><p>链接默认有效时长为7天。</p>
+   */
+  OperateLongUrl?: string
+  /**
+   * <p>跳转至腾讯电子签小程序批量设置pin码的<strong>短链接</strong>地址，格式类似于 https://essurl.cn/xxx  打开此链接将会展示H5中间页面，随后唤起腾讯电子签小程序以进行批量设置pin码。<br>注意：</p><ol><li>该链接不支持小程序嵌入，仅支持<strong>移动端浏览器</strong>打开。</li><li><font color="red">生成的链路后面不能再增加参数</font>（会出现覆盖链接中已有参数导致错误）。</li></ol><p>链接默认有效时长为7天。</p>
+   */
+  OperateShortUrl?: string
+  /**
+   * <p>链接到期时间，在此时间前该设置密码链接都有效。</p><p>单位：秒级时间戳</p>
+   */
+  ExpireTime?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */

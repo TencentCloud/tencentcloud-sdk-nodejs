@@ -724,66 +724,81 @@ export interface GetGroupListRequest {
  */
 export interface HardwareInfo {
   /**
-   * 设备ID
+   * <p>设备ID</p>
    */
   DeviceId?: string
   /**
-   * 设备名称
+   * <p>设备名称</p>
    */
   DeviceName?: string
   /**
-   * 激活时间
+   * <p>激活时间</p>
    */
   ActiveTime?: string
   /**
-   * 最后在线时间
+   * <p>最后在线时间</p>
    */
   LastOnlineTime?: string
   /**
-   * 备注
+   * <p>备注</p>
    */
   Description?: string
   /**
-   * 厂商备注
+   * <p>厂商备注</p>
    */
   VendorDescription?: string
   /**
-   * license计费模式： 1，租户月付费 2，厂商月付费 3，license永久授权
-注：后续将废弃此参数，新接入请使用LicensePayMode和Payer
+   * <p>license计费模式： 1，租户月付费 2，厂商月付费 3，license永久授权<br>注：后续将废弃此参数，新接入请使用LicensePayMode和Payer</p>
    */
   LicenseChargingMode?: number
   /**
-   * 创建时间
+   * <p>创建时间</p>
    */
   CreateTime?: string
   /**
-   * 硬件序列号
+   * <p>硬件序列号</p>
    */
   SN?: string
   /**
-   * license授权有效期 
-0：月度授权 
-1：永久授权
+   * <p>license授权有效期<br>0：月度授权<br>1：永久授权</p>
    */
   LicensePayMode?: number
   /**
-   * 付费方 
-0：客户付费 
-1：厂商付费
+   * <p>付费方<br>0：客户付费<br>1：厂商付费</p>
    */
   Payer?: number
   /**
-   * 设备分组ID
+   * <p>设备分组ID</p>
    */
   GroupId?: string
   /**
-   * 设备分组名称
+   * <p>设备分组名称</p>
    */
   GroupName?: string
   /**
-   * 设备无流量包处理方式，0: 按量付费，1: 截断加速
+   * <p>设备无流量包处理方式，0: 按量付费，1: 截断加速</p>
    */
   FlowTrunc?: number
+  /**
+   * <p>厂商设备ID</p>
+   */
+  HardwareId?: string
+  /**
+   * <p>接入环境</p><p>枚举值：</p><ul><li>0： 公有云网关</li><li>1： 自有网关</li></ul>
+   */
+  AccessScope?: number
+  /**
+   * <p>生效的可接入自有网关集群 ID 列表</p>
+   */
+  AllowedClusterIds?: Array<string>
+  /**
+   * <p>可接入集群配置来源</p>
+   */
+  AccessClustersSource?: string
+  /**
+   * <p>可接入网关地域</p>
+   */
+  AllowedRegions?: Array<string>
 }
 
 /**
@@ -1911,15 +1926,15 @@ export interface DownloadActiveDeviceCountResponse {
  */
 export interface GetHardwareListRequest {
   /**
-   * 页码
+   * <p>页码</p>
    */
   PageNumber: number
   /**
-   * 页面设备数量
+   * <p>页面设备数量</p>
    */
   PageSize: number
   /**
-   * 关键字
+   * <p>关键字</p>
    */
   Keyword?: string
 }
@@ -2357,15 +2372,15 @@ export interface DownloadActiveDeviceCountRequest {
  */
 export interface GetHardwareListResponse {
   /**
-   * 硬件信息列表
+   * <p>硬件信息列表</p>
    */
   HardwareInfos?: Array<HardwareInfo>
   /**
-   * 硬件总数
+   * <p>硬件总数</p>
    */
   Length?: number
   /**
-   * 总页数
+   * <p>总页数</p>
    */
   TotalPage?: number
   /**

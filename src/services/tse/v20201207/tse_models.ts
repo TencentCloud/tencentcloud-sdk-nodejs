@@ -2152,7 +2152,7 @@ export interface KongTarget {
    */
   CreatedTime?: string
   /**
-   * <p>CVM实例ID</p>
+   * <p>Target 对应的 CVM 实例 ID。查询时由网关按 Target IP 在当前 VPC 反查得到；非 CVM 后端为空。</p>
    */
   CvmInstanceId?: string
   /**
@@ -3365,6 +3365,29 @@ export interface KongServiceRoute {
    * <p>路由信息</p>
    */
   Routes?: Array<KongRoutePreview>
+}
+
+/**
+ * 路由 Host 维度证书状态
+ */
+export interface HostCertStatus {
+  /**
+   * <p>域名</p>
+   */
+  Host?: string
+  /**
+   * <p>证书状态</p>
+   */
+  Status?: string
+  /**
+   * <p>证书 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CertId?: string
+  /**
+   * <p>证书来源：ssl=可跳 / native=不可跳</p>
+   */
+  CertSource?: string
 }
 
 /**
@@ -5249,6 +5272,16 @@ export interface KongServicePreview {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Path?: string
+  /**
+   * <p>该服务是否有服务级熔断策略。service=有，前端显示 [熔断]；空字符串=无，不显示</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BreakerBadge?: string
+  /**
+   * <p>该服务是否被别的熔断策略当作降级目标。referenced=被至少一个策略引用，前端显示 [降级目标]；空字符串=没有被引用，不显示</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FallbackTargetBadge?: string
 }
 
 /**
@@ -5422,96 +5455,116 @@ export interface DeleteEngineRequest {
  */
 export interface KongUpstreamInfo {
   /**
-   * IP或域名
+   * <p>IP或域名</p>
    */
   Host?: string
   /**
-   * 端口
+   * <p>端口</p>
    */
   Port?: number
   /**
-   * 服务来源ID
+   * <p>服务来源 ID。可通过 DescribeNativeGatewayServiceSources（查询网关服务来源实例列表）获取，或在控制台查看。</p>
    */
   SourceID?: string
   /**
-   * 命名空间
+   * <p>命名空间</p>
    */
   Namespace?: string
   /**
-   * 服务（注册中心或Kubernetes中的服务）名字
+   * <p>服务（注册中心或Kubernetes中的服务）名字</p>
    */
   ServiceName?: string
   /**
-   * 服务后端类型是IPList时提供
+   * <p>服务后端类型是IPList时提供</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Targets?: Array<KongTarget>
   /**
-   * 服务来源类型
+   * <p>服务来源类型</p>
    */
   SourceType?: string
   /**
-   * SCF函数类型
+   * <p>SCF函数类型</p>
    */
   ScfType?: string
   /**
-   * SCF函数命名空间
+   * <p>SCF函数命名空间</p>
    */
   ScfNamespace?: string
   /**
-   * SCF函数名
+   * <p>SCF函数名</p>
    */
   ScfLambdaName?: string
   /**
-   * SCF函数版本
+   * <p>SCF函数版本</p>
    */
   ScfLambdaQualifier?: string
   /**
-   * 冷启动时间，单位秒
+   * <p>冷启动时间，单位秒</p>
    */
   SlowStart?: number
   /**
-   * 负载均衡算法，默认为 round-robin，还支持 least-connections，consisten_hashing
+   * <p>负载均衡算法，默认为 round-robin，还支持 least-connections、consistent-hashing</p>
    */
   Algorithm?: string
   /**
-   * CVM弹性伸缩组ID
+   * <p>一致性哈希依据。取值 ip、header、cookie。仅 Algorithm 为 consistent-hashing 时有效</p>
+   */
+  HashOn?: string
+  /**
+   * <p>HashOn 为 header 时的请求 Header 名称，字符为数字、大小写字母、下划线和连字符</p>
+   */
+  HashOnHeader?: string
+  /**
+   * <p>HashOn 为 cookie 时的 Cookie 名称，字符为数字、大小写字母、下划线和连字符</p>
+   */
+  HashOnCookie?: string
+  /**
+   * <p>HashOn 为 cookie 时的 Cookie 路径。不传时为 /，必须以 / 开头</p>
+   */
+  HashOnCookiePath?: string
+  /**
+   * <p>一致性哈希的槽位数，范围 10 到 2147483647。仅 Algorithm 为 consistent-hashing 时有效</p>
+   */
+  Slots?: number
+  /**
+   * <p>CVM 弹性伸缩组 ID，仅 UpstreamType 为 IPList 时有效。可通过弹性伸缩控制台或 DescribeAutoScalingGroups 获取，且伸缩组 VPC 须与网关 VPC 一致。</p>
    */
   AutoScalingGroupID?: string
   /**
-   * CVM弹性伸缩组端口
+   * <p>CVM弹性伸缩组端口</p>
    */
   AutoScalingCvmPort?: number
   /**
-   * CVM弹性伸缩组使用的CVM TAT命令状态
+   * <p>CVM弹性伸缩组使用的CVM TAT命令状态</p>
    */
   AutoScalingTatCmdStatus?: string
   /**
-   * CVM弹性伸缩组生命周期挂钩状态
+   * <p>CVM弹性伸缩组生命周期挂钩状态</p>
    */
   AutoScalingHookStatus?: string
   /**
-   * 服务来源的名字
+   * <p>服务来源的名字</p>
    */
   SourceName?: string
   /**
-   * 精确的服务来源类型，新建服务来源时候传入的类型
+   * <p>精确的服务来源类型，新建服务来源时候传入的类型</p>
    */
   RealSourceType?: string
   /**
-   * upstream健康状态HEALTHY（健康）, UNHEALTHY（异常）, HEALTHCHECKS_OFF（未开启）和NONE（不支持健康检查）
+   * <p>upstream健康状态HEALTHY（健康）, UNHEALTHY（异常）, HEALTHCHECKS_OFF（未开启）和NONE（不支持健康检查）</p>
    */
   HealthStatus?: string
   /**
-   * 云函数是否开启CAM鉴权，不填时默认为开启(true)
+   * <p>云函数是否开启CAM鉴权，不填时默认为开启(true)</p>
    */
   ScfCamAuthEnable?: boolean
   /**
-   * 云函数是否开启Base64编码，默认为false
+   * <p>云函数是否开启Base64编码，默认为false</p>
    */
   ScfIsBase64Encoded?: boolean
   /**
-   * 云函数是否开启响应集成，默认为false
+   * <p>云函数是否开启响应集成，默认为false</p>
    */
   ScfIsIntegratedResponse?: boolean
 }
@@ -6045,38 +6098,38 @@ export interface KongRoutePreview {
    */
   Name?: string
   /**
-   * <p>无</p>
+   * <p>HTTP 方法列表。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Methods?: Array<string>
   /**
-   * <p>无</p>
+   * <p>路径列表。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Paths?: Array<string>
   /**
-   * <p>无</p>
+   * <p>域名列表。</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Hosts?: Array<string>
   /**
-   * <p>无</p>
+   * <p>协议列表。</p>
    */
   Protocols?: Array<string>
   /**
-   * <p>无</p>
+   * <p>是否保留 Host 头。</p>
    */
   PreserveHost?: boolean
   /**
-   * <p>无</p>
+   * <p>HTTPS 重定向状态码。</p>
    */
   HttpsRedirectStatusCode?: number
   /**
-   * <p>无</p>
+   * <p>是否去除匹配的路径前缀。</p>
    */
   StripPath?: boolean
   /**
-   * <p>无</p>
+   * <p>创建时间。</p>
    */
   CreatedTime?: string
   /**
@@ -6098,7 +6151,7 @@ export interface KongRoutePreview {
    */
   DestinationPorts?: Array<number | bigint>
   /**
-   * <p>路由的Headers</p>
+   * <p>路由匹配的 Headers 键值列表</p>
    */
   Headers?: Array<KVMapping>
   /**
@@ -6134,6 +6187,15 @@ export interface KongRoutePreview {
    * <p>路由超时配置的来源。</p>
    */
   TimeoutSource?: string
+  /**
+   * <p>路由各 Host 的证书状态列表</p>
+   */
+  HostCerts?: Array<HostCertStatus>
+  /**
+   * <p>熔断标识：路由 route/inherited，服务 service；空串/缺失=无标识</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  BreakerBadge?: string
 }
 
 /**
@@ -6835,98 +6897,130 @@ export interface UpdateCloudNativeAPIGatewaySpecResponse {
  */
 export interface CloudNativeAPIGatewayConfig {
   /**
-   * 控制台类型。
+   * <p>控制台类型。</p>
    */
   ConsoleType?: string
   /**
-   * HTTP链接地址。
+   * <p>HTTP链接地址。</p>
    */
   HttpUrl?: string
   /**
-   * HTTPS链接地址。
+   * <p>HTTPS链接地址。</p>
    */
   HttpsUrl?: string
   /**
-   * 网络类型, Open|Internal。
+   * <p>网络类型, Open|Internal。</p>
    */
   NetType?: string
   /**
-   * 管理员用户名。
+   * <p>管理员用户名。</p>
    */
   AdminUser?: string
   /**
-   * 管理员密码。
+   * <p>管理员密码。</p>
    */
   AdminPassword?: string
   /**
-   * 网络状态, Open|Closed|Updating
+   * <p>网络状态, Open|Closed|Updating</p>
    */
   Status?: string
   /**
-   * 网络访问策略
+   * <p>网络访问策略</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   AccessControl?: NetworkAccessControl
   /**
-   * 内网子网 ID
+   * <p>内网子网 ID</p>
    */
   SubnetId?: string
   /**
-   * 内网VPC ID
+   * <p>内网VPC ID</p>
    */
   VpcId?: string
   /**
-   * 负载均衡的描述
+   * <p>负载均衡的描述</p>
    */
   Description?: string
   /**
-   * 负载均衡的规格类型
+   * <p>负载均衡的规格类型</p>
    */
   SlaType?: string
   /**
-   * clb规格名称
+   * <p>clb规格名称</p>
    */
   SlaName?: string
   /**
-   * clb vip
+   * <p>clb vip</p>
    */
   Vip?: string
   /**
-   * 带宽
+   * <p>带宽</p>
    */
   InternetMaxBandwidthOut?: number
   /**
-   * 是否多可用区
+   * <p>是否多可用区</p>
    */
   MultiZoneFlag?: boolean
   /**
-   * 主可用区
+   * <p>主可用区</p>
    */
   MasterZoneId?: string
   /**
-   * 备可用区
+   * <p>备可用区</p>
    */
   SlaveZoneId?: string
   /**
-   * 主可用区名称
+   * <p>主可用区名称</p>
    */
   MasterZoneName?: string
   /**
-   * 备可用区名称
+   * <p>备可用区名称</p>
    */
   SlaveZoneName?: string
   /**
-   * 网络 id
+   * <p>网络 id</p>
    */
   NetworkId?: string
   /**
-   * 是否为新 ipv6 CLB
+   * <p>是否为新 ipv6 CLB</p>
    */
   IPV6FullChain?: boolean
   /**
-   * 负载均衡个性化配置内容
+   * <p>负载均衡个性化配置内容</p>
    */
   CustomizedConfigContent?: string
+  /**
+   * <p>是否开启了HTTPS强制跳转</p>
+   */
+  ForceHTTPSRedirect?: boolean
+  /**
+   * <p>HTTPS强制跳转任务的状态</p><p>枚举值：</p><ul><li>Finished： 任务完成</li><li>Updating： 任务更新中</li><li>Failed： 任务失败</li></ul>
+   */
+  ForceHTTPSRedirectTaskStatus?: string
+  /**
+   * <p>能否配置HTTPS强制跳转</p>
+   */
+  ForceHTTPSRedirectConfigurable?: boolean
+  /**
+   * <p>云防火墙终端节点 ID，空表示未绑定。只在公网 IPv4 上回显 ACL，不查询 CLB。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CloudFirewallEndPointId?: string
+  /**
+   * <p>云防火墙终端节点服务 ID，空表示未绑定。只在公网 IPv4 上回显 ACL，不查询 CLB。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CloudFirewallEndPointServiceId?: string
+  /**
+   * <p>内网 CLB 类型：L4 / L7（ResolveAclLoadBalancerType 权威口径）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LoadBalancerType?: string
+  /**
+   * <p>是否可切换类型（云梯=false、状态非 Open=false）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  LoadBalancerTypeEditable?: boolean
 }
 
 /**

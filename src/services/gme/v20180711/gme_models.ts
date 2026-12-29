@@ -299,77 +299,28 @@ export interface StartAIConversationResponse {
 }
 
 /**
- * 语音转文字参数
+ * CreateScanUser请求参数结构体
  */
-export interface STTConfig {
+export interface CreateScanUserRequest {
   /**
-   * 
-语音转文字支持识别的语言，默认是"zh" 中文
-
-可通过购买「AI智能识别时长包」解锁或领取包月套餐体验版解锁不同语言. 
-
-语音转文本不同套餐版本支持的语言如下：
-
-**基础版**：
-- "zh": 中文（简体）
-- "zh-TW": 中文（繁体）
-- "en": 英语
-
-**标准版：**
-- "8k_zh_large": 普方大模型引擎. 当前模型同时支持中文等语言的识别，模型参数量极大，语言模型性能增强，针对电话音频中各类场景、各类中文方言的识别准确率极大提升.
-- "16k_zh_large": 普方英大模型引擎. 当前模型同时支持中文、英文、多种中文方言等语言的识别，模型参数量极大，语言模型性能增强，针对噪声大、回音大、人声小、人声远等低质量音频的识别准确率极大提升.
-- "16k_multi_lang": 多语种大模型引擎. 当前模型同时支持英语、日语、韩语、阿拉伯语、菲律宾语、法语、印地语、印尼语、马来语、葡萄牙语、西班牙语、泰语、土耳其语、越南语、德语的识别，可实现15个语种的自动识别(句子/段落级别).
-- "16k_zh_en": 中英大模型引擎. 当前模型同时支持中文、英语识别，模型参数量极大，语言模型性能增强，针对噪声大、回音大、人声小、人声远等低质量音频的识别准确率极大提升.
-
-**高级版：**
-- "zh-dialect": 中国方言
-- "zh-yue": 中国粤语
-- "vi": 越南语
-- "ja": 日语
-- "ko": 韩语
-- "id": 印度尼西亚语
-- "th": 泰语
-- "pt": 葡萄牙语
-- "tr": 土耳其语
-- "ar": 阿拉伯语
-- "es": 西班牙语
-- "hi": 印地语
-- "fr": 法语
-- "ms": 马来语
-- "fil": 菲律宾语
-- "de": 德语
-- "it": 意大利语
-- "ru": 俄语
-- "sv": 瑞典语
-- "da": 丹麦语
-- "no": 挪威语
-
-**注意：**
-如果缺少满足您需求的语言，请联系我们技术人员。
+   * 应用ID，登录控制台 - 服务管理创建应用得到的AppID
    */
-  Language?: string
+  BizId: number
   /**
-   * **发起模糊识别为高级版能力,默认按照高级版收费,仅支持填写基础版和高级版语言.**
-注意：不支持填写"zh-dialect"
+   * 需要新增送检的用户号。示例：1234
+(若UserId不填，则UserIdString必填；两者选其一；两者都填以UserIdString为准)
    */
-  AlternativeLanguage?: Array<string>
+  UserId?: number
   /**
-   * 自定义参数，联系后台使用
-
+   * 需要新增送检的用户号，长度不超过1024字符。示例："1234"(若UserIdString不填，则UserId必填；两者选其一；两者都填以UserIdString为准)
    */
-  CustomParam?: string
+  UserIdString?: string
   /**
-   * 语音识别vad的时间，范围为240-2000，默认为1000，单位为ms。更小的值会让语音识别分句更快。
+   * 当前用户送检过期时间，单位：秒。
+若参数不为0，则在过期时间之后，用户不会被送检。
+若参数为0，则送检配置不会自动失效。 
    */
-  VadSilenceTime?: number
-  /**
-   * 热词表：该参数用于提升识别准确率。 单个热词限制："热词|权重"，单个热词不超过30个字符（最多10个汉字），权重[1-11]或者100，如：“腾讯云|5” 或 “ASR|11”； 热词表限制：多个热词用英文逗号分割，最多支持128个热词，如：“腾讯云|10,语音识别|5,ASR|11”；
-   */
-  HotWordList?: string
-  /**
-   * vad的远场人声抑制能力（不会对asr识别效果造成影响），范围为[0, 3]，默认为0。推荐设置为2，有较好的远场人声抑制能力。
-   */
-  VadLevel?: number
+  ExpirationTime?: number
 }
 
 /**
@@ -578,17 +529,13 @@ export interface VoiceFilterStatisticsItem {
 }
 
 /**
- * DescribeAgeDetectTask请求参数结构体
+ * UpdateAIConversation返回参数结构体
  */
-export interface DescribeAgeDetectTaskRequest {
+export interface UpdateAIConversationResponse {
   /**
-   * 应用id
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  BizId: number
-  /**
-   * [创建年龄语音识别任务](https://cloud.tencent.com/document/product/607/60620)时返回的taskid
-   */
-  TaskId: string
+  RequestId?: string
 }
 
 /**
@@ -1008,40 +955,6 @@ export interface DeleteCustomizationRequest {
 }
 
 /**
- * CreateAgeDetectTask请求参数结构体
- */
-export interface CreateAgeDetectTaskRequest {
-  /**
-   * 应用id
-   */
-  BizId: number
-  /**
-   * 语音检测子任务列表，列表最多支持100个检测子任务。结构体中包含：
-<li>DataId：数据的唯一ID</li>
-<li>Url：数据文件的url，为 urlencode 编码，流式则为拉流地址</li>
-   */
-  Tasks: Array<AgeDetectTask>
-  /**
-   * 任务结束时gme后台会自动触发回调
-   */
-  Callback?: string
-}
-
-/**
- * 离线语音服务配置数据
- */
-export interface VoiceMessageConf {
-  /**
-   * 离线语音服务开关，取值：open/close
-   */
-  Status?: string
-  /**
-   * 离线语音支持语种，取值： all-全部，cnen-中英文。默认为中英文
-   */
-  Language?: string
-}
-
-/**
  * DescribeAppStatistics返回参数结构体
  */
 export interface DescribeAppStatisticsResponse {
@@ -1237,42 +1150,6 @@ export interface DeleteResult {
    * 错误描述
    */
   ErrorMsg?: string
-}
-
-/**
- * 年龄语音任务结果
- */
-export interface AgeDetectTaskResult {
-  /**
-   * 数据唯一ID
-   */
-  DataId: string
-  /**
-   * 数据文件的url
-   */
-  Url: string
-  /**
-   * 任务状态，0: 已创建，1:运行中，2:正常结束，3:异常结束，4:运行超时
-   */
-  Status: number
-  /**
-   * 任务结果：0: 成年，1:未成年，100:未知
-   */
-  Age: number
-}
-
-/**
- * 年龄语音识别子任务
- */
-export interface AgeDetectTask {
-  /**
-   * 数据唯一ID
-   */
-  DataId: string
-  /**
-   * 数据文件的url，为 urlencode 编码,音频文件格式支持的类型：.wav、.m4a、.amr、.mp3、.aac、.wma、.ogg
-   */
-  Url: string
 }
 
 /**
@@ -2193,20 +2070,6 @@ export interface AppStatisticsItem {
 }
 
 /**
- * CreateAgeDetectTask返回参数结构体
- */
-export interface CreateAgeDetectTaskResponse {
-  /**
-   * 本次任务提交后唯一id，用于获取任务运行结果
-   */
-  TaskId?: string
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
-}
-
-/**
  * DescribeRealtimeScanConfig返回参数结构体
  */
 export interface DescribeRealtimeScanConfigResponse {
@@ -2369,28 +2232,77 @@ export interface InvokeLLM {
 }
 
 /**
- * CreateScanUser请求参数结构体
+ * 语音转文字参数
  */
-export interface CreateScanUserRequest {
+export interface STTConfig {
   /**
-   * 应用ID，登录控制台 - 服务管理创建应用得到的AppID
+   * 
+语音转文字支持识别的语言，默认是"zh" 中文
+
+可通过购买「AI智能识别时长包」解锁或领取包月套餐体验版解锁不同语言. 
+
+语音转文本不同套餐版本支持的语言如下：
+
+**基础版**：
+- "zh": 中文（简体）
+- "zh-TW": 中文（繁体）
+- "en": 英语
+
+**标准版：**
+- "8k_zh_large": 普方大模型引擎. 当前模型同时支持中文等语言的识别，模型参数量极大，语言模型性能增强，针对电话音频中各类场景、各类中文方言的识别准确率极大提升.
+- "16k_zh_large": 普方英大模型引擎. 当前模型同时支持中文、英文、多种中文方言等语言的识别，模型参数量极大，语言模型性能增强，针对噪声大、回音大、人声小、人声远等低质量音频的识别准确率极大提升.
+- "16k_multi_lang": 多语种大模型引擎. 当前模型同时支持英语、日语、韩语、阿拉伯语、菲律宾语、法语、印地语、印尼语、马来语、葡萄牙语、西班牙语、泰语、土耳其语、越南语、德语的识别，可实现15个语种的自动识别(句子/段落级别).
+- "16k_zh_en": 中英大模型引擎. 当前模型同时支持中文、英语识别，模型参数量极大，语言模型性能增强，针对噪声大、回音大、人声小、人声远等低质量音频的识别准确率极大提升.
+
+**高级版：**
+- "zh-dialect": 中国方言
+- "zh-yue": 中国粤语
+- "vi": 越南语
+- "ja": 日语
+- "ko": 韩语
+- "id": 印度尼西亚语
+- "th": 泰语
+- "pt": 葡萄牙语
+- "tr": 土耳其语
+- "ar": 阿拉伯语
+- "es": 西班牙语
+- "hi": 印地语
+- "fr": 法语
+- "ms": 马来语
+- "fil": 菲律宾语
+- "de": 德语
+- "it": 意大利语
+- "ru": 俄语
+- "sv": 瑞典语
+- "da": 丹麦语
+- "no": 挪威语
+
+**注意：**
+如果缺少满足您需求的语言，请联系我们技术人员。
    */
-  BizId: number
+  Language?: string
   /**
-   * 需要新增送检的用户号。示例：1234
-(若UserId不填，则UserIdString必填；两者选其一；两者都填以UserIdString为准)
+   * **发起模糊识别为高级版能力,默认按照高级版收费,仅支持填写基础版和高级版语言.**
+注意：不支持填写"zh-dialect"
    */
-  UserId?: number
+  AlternativeLanguage?: Array<string>
   /**
-   * 需要新增送检的用户号，长度不超过1024字符。示例："1234"(若UserIdString不填，则UserId必填；两者选其一；两者都填以UserIdString为准)
+   * 自定义参数，联系后台使用
+
    */
-  UserIdString?: string
+  CustomParam?: string
   /**
-   * 当前用户送检过期时间，单位：秒。
-若参数不为0，则在过期时间之后，用户不会被送检。
-若参数为0，则送检配置不会自动失效。 
+   * 语音识别vad的时间，范围为240-2000，默认为1000，单位为ms。更小的值会让语音识别分句更快。
    */
-  ExpirationTime?: number
+  VadSilenceTime?: number
+  /**
+   * 热词表：该参数用于提升识别准确率。 单个热词限制："热词|权重"，单个热词不超过30个字符（最多10个汉字），权重[1-11]或者100，如：“腾讯云|5” 或 “ASR|11”； 热词表限制：多个热词用英文逗号分割，最多支持128个热词，如：“腾讯云|10,语音识别|5,ASR|11”；
+   */
+  HotWordList?: string
+  /**
+   * vad的远场人声抑制能力（不会对asr识别效果造成影响），范围为[0, 3]，默认为0。推荐设置为2，有较好的远场人声抑制能力。
+   */
+  VadLevel?: number
 }
 
 /**
@@ -2404,25 +2316,17 @@ export interface StreamTextStatisticsItem {
 }
 
 /**
- * DescribeAgeDetectTask返回参数结构体
+ * 离线语音服务配置数据
  */
-export interface DescribeAgeDetectTaskResponse {
+export interface VoiceMessageConf {
   /**
-   * 任务ID
+   * 离线语音服务开关，取值：open/close
    */
-  TaskId?: string
+  Status?: string
   /**
-   * 语音检测返回。Results 字段是 JSON 数组，每一个元素包含：
-DataId： 请求中对应的 DataId。
-Url ：该请求中对应的 Url。
-Status ：子任务状态，0:已创建，1:运行中，2:已完成，3:任务异常，4:任务超时。
-Age ：子任务完成后的结果，0:成年人，1:未成年人，100:未知结果。
+   * 离线语音支持语种，取值： all-全部，cnen-中英文。默认为中英文
    */
-  Results?: Array<AgeDetectTaskResult>
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
+  Language?: string
 }
 
 /**
@@ -2529,16 +2433,6 @@ export interface DescribeApplicationDataResponse {
    * 应用统计数据
    */
   Data?: ApplicationDataStatistics
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
-}
-
-/**
- * UpdateAIConversation返回参数结构体
- */
-export interface UpdateAIConversationResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */

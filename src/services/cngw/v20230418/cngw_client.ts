@@ -113,6 +113,7 @@ import {
   DescribeAIGWCustomGuardrailHitsRequest,
   AddCloudNativeAPIGatewayAuthResourceToConsumerGroupRequest,
   DescribeCNGWServicesWithRoutesRequest,
+  HostCertStatus,
   AIGWToolGroupToolListResult,
   DescribeCloudNativeAPIGatewayMCPRouteListRequest,
   ModifyCloudNativeAPIGatewayMCPServerResponse,

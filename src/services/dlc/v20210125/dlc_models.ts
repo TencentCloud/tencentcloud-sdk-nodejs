@@ -21221,6 +21221,10 @@ export interface CreateApiKeyResponse {
    */
   DashboardUrl?: string
   /**
+   * <p>Key 用途。可选值 serve、ssh、dashboard、proxy。不传时按 serve 处理，但不能显式传 null 或空串</p>
+   */
+  Scope?: string
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -32853,4 +32857,8 @@ export interface CreateApiKeyRequest {
    * <p>lab 公钥</p>
    */
   PublicKey?: string
+  /**
+   * <p>Key 用途。可选值 serve、ssh、dashboard、proxy。不传时按 serve 处理，但不能显式传 null 或空串</p>
+   */
+  Scope?: string
 }

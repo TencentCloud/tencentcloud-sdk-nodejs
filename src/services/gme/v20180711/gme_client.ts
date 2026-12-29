@@ -28,7 +28,7 @@ import {
   ServerPushText,
   RoomUser,
   StartAIConversationResponse,
-  STTConfig,
+  CreateScanUserRequest,
   StartAIConversationRequest,
   DescribeScanResultListRequest,
   StartRecordRequest,
@@ -40,7 +40,7 @@ import {
   UpdateScanUsersResponse,
   ControlAIConversationResponse,
   VoiceFilterStatisticsItem,
-  DescribeAgeDetectTaskRequest,
+  UpdateAIConversationResponse,
   DeleteCustomizationResponse,
   DescribeApplicationListRequest,
   GetCustomizationListRequest,
@@ -63,8 +63,6 @@ import {
   DescribeAuditResultExternalRequest,
   ModifyCustomizationResponse,
   DeleteCustomizationRequest,
-  CreateAgeDetectTaskRequest,
-  VoiceMessageConf,
   DescribeAppStatisticsResponse,
   DescribeVoicePrintResponse,
   VoicePrintInfo,
@@ -75,8 +73,6 @@ import {
   SceneInfo,
   DescribeAIConversationResponse,
   DeleteResult,
-  AgeDetectTaskResult,
-  AgeDetectTask,
   DescribeVoicePrintRequest,
   DescribeTaskInfoRequest,
   RealtimeSpeechConf,
@@ -117,7 +113,6 @@ import {
   StatisticsItem,
   ScanVoiceResponse,
   AppStatisticsItem,
-  CreateAgeDetectTaskResponse,
   DescribeRealtimeScanConfigResponse,
   Task,
   DeleteRoomMemberRequest,
@@ -126,15 +121,14 @@ import {
   UpdateScanRoomsRequest,
   DescribeRealtimeScanConfigRequest,
   InvokeLLM,
-  CreateScanUserRequest,
+  STTConfig,
   StreamTextStatisticsItem,
-  DescribeAgeDetectTaskResponse,
+  VoiceMessageConf,
   StopAIConversationRequest,
   UpdateAIConversationRequest,
   CreateAppResp,
   UpdateScanRoomsResponse,
   DescribeApplicationDataResponse,
-  UpdateAIConversationResponse,
   UpdateVoicePrintResponse,
   UpdateScanUsersRequest,
   OverseaTextStatisticsItem,
@@ -318,28 +312,6 @@ GME AI对话功能内置语音转文本能力，同时提供通道服务，即�
     cb?: (error: string, rep: RegisterVoicePrintResponse) => void
   ): Promise<RegisterVoicePrintResponse> {
     return this.request("RegisterVoicePrint", req, cb)
-  }
-
-  /**
-     * 目前该功能底层能力已不具备，不对外提供，目前需要下线，走预下线流程。
-
-用于创建年龄语音识别任务的接口，请求频率10次/秒。该接口目前通过白名单开放试用，如有需求，请提交工单申请。
-</br>
-<h4><b>接口功能说明：</b></h4>
-<li>支持对语音文件进行检测，判断是否为未成年人。</li>
-<li>支持批量提交检测子任务。检测子任务列表最多支持100个。</li>
-</br>
-<h4><b>音频文件限制说明：</b></h4>
-<li>音频文件大小限制：10 M</li>
-<li>音频文件时长限制：3分钟</li>
-<li>音频文件格式支持的类型：.wav、.m4a、.amr、.mp3、.aac、.wma、.ogg</li>
-</br>
-     */
-  async CreateAgeDetectTask(
-    req: CreateAgeDetectTaskRequest,
-    cb?: (error: string, rep: CreateAgeDetectTaskResponse) => void
-  ): Promise<CreateAgeDetectTaskResponse> {
-    return this.request("CreateAgeDetectTask", req, cb)
   }
 
   /**
@@ -684,17 +656,5 @@ GME AI对话功能内置语音转文本能力，同时提供通道服务，即�
     cb?: (error: string, rep: ModifyAppStatusResponse) => void
   ): Promise<ModifyAppStatusResponse> {
     return this.request("ModifyAppStatus", req, cb)
-  }
-
-  /**
-     * 目前该功能底层能力已不具备，不对外提供，目前需要下线，走预下线流程。
-
-查询年龄语音识别任务结果，请求频率10次/秒。该接口目前通过白名单开放试用，如有需求，请提交工单申请。
-     */
-  async DescribeAgeDetectTask(
-    req: DescribeAgeDetectTaskRequest,
-    cb?: (error: string, rep: DescribeAgeDetectTaskResponse) => void
-  ): Promise<DescribeAgeDetectTaskResponse> {
-    return this.request("DescribeAgeDetectTask", req, cb)
   }
 }

@@ -178,16 +178,6 @@ it("gme.v20180711.RegisterVoicePrint", async function () {
     }
 })
 
-it("gme.v20180711.CreateAgeDetectTask", async function () {
-    try {
-       const data = await client.CreateAgeDetectTask({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
 it("gme.v20180711.UpdateVoicePrint", async function () {
     try {
        const data = await client.UpdateVoicePrint({})
@@ -391,16 +381,6 @@ it("gme.v20180711.StartRecord", async function () {
 it("gme.v20180711.ModifyAppStatus", async function () {
     try {
        const data = await client.ModifyAppStatus({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("gme.v20180711.DescribeAgeDetectTask", async function () {
-    try {
-       const data = await client.DescribeAgeDetectTask({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

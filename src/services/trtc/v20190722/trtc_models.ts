@@ -580,6 +580,65 @@ export interface Voice {
 }
 
 /**
+ * 腾讯云智能体开发平台（ADP）对话端专用配置。
+详见 https://cloud.tencent.com/document/product/1759/129202 。
+ */
+export interface VoiceConversationADPConfig {
+  /**
+   * <p>ADP 应用密钥 AppKey。</p>
+   */
+  AppKey: string
+  /**
+   * <p>ADP 对话端请求地址。</p>
+   */
+  Url: string
+  /**
+   * <p>支持在对话的过程中传入指定模型， 同一个 ConversationId 下传入不同的模型名称可以保持上下文之间的关联。<br>空=跟随应用配置。</p>
+   */
+  ModelName?: string
+  /**
+   * <p>角色指令（提示词）, 为空时使用应用配置默认设定，填写时取当前值。</p>
+   */
+  SystemRole?: string
+  /**
+   * <p>用户 ID（外部输入，建议唯一，标识当前接入会话的用户，在应用中作为 API 参数 VisitorBizId 的值，可以在应用中被引用）。</p>
+   */
+  UserId?: string
+  /**
+   * <p>用户名（外部输入，在应用中作为 API 参数 VisitorUserAccount 的值，可以在应用中被引用）。</p>
+   */
+  UserName?: string
+  /**
+   * <p>会话 ID，用于标识一个会话（外部系统提供，建议不同的用户端会话传入不同的ConversationId，否则同一个应用下的不同用户的消息记录会串掉）。</p>
+   */
+  ConversationId?: string
+  /**
+   * <p>是否开启联网搜索。<br>取值范围：<br>空字符串：跟随应用配置<br>enable：打开联网搜索<br>disable：关闭联网搜索</p>
+   */
+  SearchNetwork?: string
+  /**
+   * <p>是否开启工作流。<br>取值范围：<br>空字符串：跟随应用配置（页面无配置工作流开关的入口，默认是开启）<br>enable：开启工作流<br>disable：关闭工作流</p>
+   */
+  WorkflowStatus?: string
+  /**
+   * <p>是否开启流式传输。<br>取值范围：<br>空字符串：跟随应用配置<br>enable：流式传输<br>disable：非流式传输</p>
+   */
+  Stream?: string
+  /**
+   * <p>流式回复频率控制：控制应用回包频率。该值表示应用每积攒多少字符向调用方回包一次，值越小回包越频繁（体验上越流畅，但流量开销也越大）。当不传值或者为 0 时以系统配置为准。<br>业务限制最大值1000，建议最大值100。<br>注意：<br>该设置项也不会加快大模型输出的时间，只是改变了向调用方回包的频率。因此如果设置很大，则会出现很长时间没有回包的现象。</p>
+   */
+  StreamingThrottle?: number
+  /**
+   * <p>是否开启多意图。默认false。</p>
+   */
+  EnableMultiIntent?: boolean
+  /**
+   * <p>自定义变量信息。<br>注意：<br>自定义变量对应的是应用配置中的 API 参数，如果应用配置中的参数名称是 API.xxx，在请求中的格式就是：&quot;xxx&quot;:&quot;value&quot;。</p>
+   */
+  CustomVariables?: Array<KeyValueItem>
+}
+
+/**
  * DescribeTRTCMarketScaleData请求参数结构体
  */
 export interface DescribeTRTCMarketScaleDataRequest {
@@ -4582,9 +4641,13 @@ export interface ModifyVoiceConversationRequest {
    */
   SequenceNumber: number
   /**
-   * <p>大模型配置。<strong>仅 <code>Cascade</code> 模式生效</strong>；<code>S2S</code> 模式报错。</p>
+   * <p>大模型配置。<strong>仅 <code>Cascade</code> 模式生效</strong>；<code>S2S</code> 模式报错。<br>该参数和ADPConfig互斥，只能填写一个。</p>
    */
   LLMConfig?: VoiceConversationLLMConfig
+  /**
+   * <p>腾讯云智能体开发平台（ADP）对话端专用配置。<strong>仅 <code>Cascade</code> 模式需要填写</strong>；<code>S2S</code> 模式报错。<br>该参数和LLMConfig互斥，只能填写一个。</p>
+   */
+  ADPConfig?: VoiceConversationADPConfig
   /**
    * <p>端到端语音大模型配置。仅 <strong><code>S2S</code> 模式</strong>生效；<code>Cascade</code> 报错。</p>
    */
@@ -5323,9 +5386,13 @@ export interface CreateVoiceConversationRequest {
    */
   STTConfig?: VoiceConversationSTTConfig
   /**
-   * <p>大模型配置。<strong>仅 <code>Cascade</code> 模式必填</strong>；<code>S2S</code> 模式忽略。</p>
+   * <p>大模型配置。<strong>仅 <code>Cascade</code> 模式需要填写</strong>；<code>S2S</code> 模式忽略。<br>该参数和ADPConfig互斥，只能填写一个。</p>
    */
   LLMConfig?: VoiceConversationLLMConfig
+  /**
+   * <p>腾讯云智能体开发平台（ADP）对话端专用配置。<strong>仅 <code>Cascade</code> 模式需要填写</strong>；<code>S2S</code> 模式忽略。<br>该参数和LLMConfig互斥，只能填写一个。</p>
+   */
+  ADPConfig?: VoiceConversationADPConfig
   /**
    * <p>语音合成配置。<strong>仅 <code>Cascade</code> 模式必填</strong>；<code>S2S</code> 模式忽略。</p>
    */

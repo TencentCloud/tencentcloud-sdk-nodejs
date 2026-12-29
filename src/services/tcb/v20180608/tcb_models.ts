@@ -6564,9 +6564,13 @@ export interface ModifyEnvAccessControlRequest {
    */
   EnvId: string
   /**
-   * <p>本次要设置的来源集合</p><p>入参限制：SourceType = PUBLIC 时，标识操作公网开关SourceType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单</p>
+   * <p>本次要设置的来源集合</p><p>入参限制：SourceType = PUBLIC 时，开启/关闭公网访问；SourceType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单</p>
    */
-  Sources: Array<AccessSourceSetting>
+  Sources?: Array<AccessSourceSetting>
+  /**
+   * <p>本次要设置的来源网络集合</p><p>入参限制：SourceNetworkType = PUBLIC 时，开启/关闭公网访问；SourceNetworkType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单</p>
+   */
+  SourceNetworks?: Array<AccessSourceSetting>
 }
 
 /**
@@ -7552,7 +7556,11 @@ export interface AccessSourceSetting {
   /**
    * <p>来源类型</p><p>枚举值：</p><ul><li>PUBLIC： 公网请求</li><li>VPC： VPC 请求</li></ul>
    */
-  SourceType: string
+  SourceType?: string
+  /**
+   * <p>来源网络类型</p><p>枚举值：</p><ul><li>PUBLIC： 公网请求</li><li>VPC： VPC请求</li></ul>
+   */
+  SourceNetworkType?: string
   /**
    * <p>来源请求状态</p><p>枚举值：</p><ul><li>OPEN： 放通</li><li>CLOSE： 拦截</li></ul>
    */

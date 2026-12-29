@@ -751,128 +751,134 @@ export interface NodeConfigParams {
  */
 export interface InstanceInfo {
   /**
-   * ID值
+   * <p>ID值</p>
+   * @deprecated
    */
   ID?: number
   /**
-   * 内核版本类型
+   * <p>Id</p>
+   */
+  Id?: number
+  /**
+   * <p>内核版本类型</p>
    */
   InstanceType?: string
   /**
-   * 集群名字
+   * <p>集群名字</p>
    */
   InstanceName?: string
   /**
-   * 集群状态
+   * <p>集群状态</p>
    */
   Status?: string
   /**
-   * 集群状态详情
+   * <p>集群状态详情</p>
    */
   StatusDesc?: string
   /**
-   * 集群状态信息
+   * <p>集群状态信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   InstanceStateInfo?: InstanceStateInfo
   /**
-   * 集群id
+   * <p>集群id</p>
+   * @deprecated
    */
   InstanceID?: string
   /**
-   * 创建时间
+   * <p>创建时间</p>
    */
   CreateTime?: string
   /**
-   * 地域
+   * <p>地域</p>
    */
   Region?: string
   /**
-   * 地区
+   * <p>地区</p>
    */
   Zone?: string
   /**
-   * 地域详情
+   * <p>地域详情</p>
    */
   RegionDesc?: string
   /**
-   * 地区详情
+   * <p>地区详情</p>
    */
   ZoneDesc?: string
   /**
-   * 标签
+   * <p>标签</p>
    */
   Tags?: Array<Tag>
   /**
-   * 内核版本
+   * <p>内核版本</p>
    */
   Version?: string
   /**
-   * 字符集
+   * <p>字符集</p>
    */
   Charset?: string
   /**
-   * CN节点列表
+   * <p>CN节点列表</p>
    */
   CNNodes?: Array<InstanceNodeGroup>
   /**
-   * DN节点列表
+   * <p>DN节点列表</p>
    */
   DNNodes?: Array<InstanceNodeGroup>
   /**
-   * 地域id
+   * <p>地域id</p>
    */
   RegionId?: number
   /**
-   * 地区id
+   * <p>地区id</p>
    */
   ZoneId?: number
   /**
-   * 私有网络
+   * <p>私有网络</p>
    */
   VpcId?: string
   /**
-   * 子网
+   * <p>子网</p>
    */
   SubnetId?: string
   /**
-   * 过期时间
+   * <p>过期时间</p>
    */
   ExpireTime?: string
   /**
-   * 计费方式
+   * <p>计费方式</p>
    */
   PayMode?: string
   /**
-   * 自动续费
+   * <p>自动续费</p>
    */
   RenewFlag?: boolean
   /**
-   * 集群id
+   * <p>集群id</p>
    */
   InstanceId?: string
   /**
-   * 访问信息
+   * <p>访问信息</p>
    */
   AccessDetails?: Array<AccessInfo>
   /**
-   * 集群是否跨az，为0不跨az；为1跨az
+   * <p>集群是否跨az，为0不跨az；为1跨az</p>
    */
   IsAz?: number
   /**
-   * 备可用区
+   * <p>备可用区</p>
    */
   SecondaryZone?: string
   /**
-   * 备子网
+   * <p>备子网</p>
    */
   SecondarySubnet?: string
   /**
-   * 访问信息
+   * <p>访问信息</p>
    */
   AccessInfo?: string
   /**
-   * GTM节点信息
+   * <p>GTM节点信息</p>
    */
   GTMNodes?: Array<InstanceNodeGroup>
 }
@@ -1575,67 +1581,82 @@ export interface HbaConfig {
  */
 export interface SimpleInstanceInfo {
   /**
-   * ID
+   * <p>ID</p>
+   * @deprecated
    */
   ID?: number
   /**
-   * 集群Id
+   * <p>Id</p>
+   */
+  Id?: number
+  /**
+   * <p>集群Id</p>
    */
   InstanceId?: string
   /**
-   * 集群名字
+   * <p>集群名字</p>
    */
   InstanceName?: string
   /**
-   * 内核版本
+   * <p>内核版本</p>
    */
   Version?: string
   /**
-   * 地域
+   * <p>地域</p>
    */
   Region?: string
   /**
-   * 地区
+   * <p>地区</p>
    */
   Zone?: string
   /**
-   * 私有网络
+   * <p>私有网络</p>
+   * @deprecated
    */
   UserVPCID?: string
   /**
-   * 子网
+   * <p>私有网络</p>
+   */
+  UserVPCId?: string
+  /**
+   * <p>子网</p>
+   * @deprecated
    */
   UserSubnetID?: string
   /**
-   * 开始时间
+   * <p>子网</p>
+   */
+  UserSubnetId?: string
+  /**
+   * <p>开始时间</p>
    */
   CreateTime?: string
   /**
-   * 到期时间
+   * <p>到期时间</p>
    */
   ExpireTime?: string
   /**
-   * 访问地址
+   * <p>访问地址</p>
    */
   AccessInfo?: string
   /**
-   * 自动续费开关，0为不自动续费，1为自动续费
+   * <p>自动续费开关，0为不自动续费，1为自动续费</p>
    */
   RenewFlag?: number
   /**
-   * 计费方式
+   * <p>计费方式</p>
    */
   ChargeProperties?: ChargeProperties
   /**
-   * 资源集合
+   * <p>资源集合</p>
    */
   Resources?: Array<ResourceInfo>
   /**
-   * 标签列表
+   * <p>标签列表</p>
    */
   Tags?: Array<Tag>
   /**
-   * 集群状态
+   * <p>集群状态</p>
    */
   Status?: number
 }
@@ -1878,71 +1899,76 @@ export interface InstanceOperation {
  */
 export interface InstanceSimpleInfoNew {
   /**
-   * ID
+   * <p>ID</p>
+   * @deprecated
    */
   ID?: number
   /**
-   * 集群Id
+   * <p>Id</p>
+   */
+  Id?: number
+  /**
+   * <p>集群Id</p>
    */
   InstanceId?: string
   /**
-   * 集群名字
+   * <p>集群名字</p>
    */
   InstanceName?: string
   /**
-   * 内核版本
+   * <p>内核版本</p>
    */
   Version?: string
   /**
-   * 地域
+   * <p>地域</p>
    */
   Region?: string
   /**
-   * 地域Id
+   * <p>地域Id</p>
    */
   RegionId?: number
   /**
-   * 地域详情
+   * <p>地域详情</p>
    */
   RegionDesc?: string
   /**
-   * 地区
+   * <p>地区</p>
    */
   Zone?: string
   /**
-   * 地区id
+   * <p>地区id</p>
    */
   ZoneId?: number
   /**
-   * 地区详情
+   * <p>地区详情</p>
    */
   ZoneDesc?: string
   /**
-   * 私有网络
+   * <p>私有网络</p>
    */
   VpcId?: string
   /**
-   * 子网
+   * <p>子网</p>
    */
   SubnetId?: string
   /**
-   * 开始时间
+   * <p>开始时间</p>
    */
   CreateTime?: string
   /**
-   * 过期时间
+   * <p>过期时间</p>
    */
   ExpireTime?: string
   /**
-   * 访问地址
+   * <p>访问地址</p>
    */
   AccessInfo?: string
   /**
-   * 计费方式
+   * <p>计费方式</p>
    */
   PayMode?: string
   /**
-   * 自动续费
+   * <p>自动续费</p>
    */
   RenewFlag?: boolean
 }

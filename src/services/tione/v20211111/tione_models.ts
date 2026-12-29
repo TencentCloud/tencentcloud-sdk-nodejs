@@ -579,6 +579,18 @@ export interface CosPathInfo {
    * <p>COSFS 自定义挂载参数，用于覆盖 cosfs2 默认配置。</p>
    */
   MountParams?: string
+  /**
+   * <p>COS 高性能桶（Rapid Bucket）所在可用区</p>
+   */
+  Zone?: string
+  /**
+   * <p>COS 高性能桶所在私有网络 ID</p>
+   */
+  VpcId?: string
+  /**
+   * <p>COS 高性能桶所在子网 ID</p>
+   */
+  SubnetId?: string
 }
 
 /**
@@ -1241,9 +1253,37 @@ export interface ModifyNotebookRequest {
    */
   Envs?: Array<EnvVar>
   /**
+   * <p>暴露容器端口配置</p>
+   */
+  ExposePortConfig?: ExposePortConfig
+  /**
+   * <p>系统盘信息</p>
+   */
+  SystemDiskConfig?: SystemDiskConfig
+  /**
    * <p>描述</p>
    */
   Description?: string
+  /**
+   * <p>Isaac Sim GUI 配置</p>
+   */
+  IsaacSimConfig?: IsaacSimConfig
+  /**
+   * <p>开发机 worker 配置</p>
+   */
+  WorkerConfig?: WorkerConfig
+  /**
+   * <p>资源供应属性</p>
+   */
+  ResourceSupplyAttribute?: ResourceSupplyAttribute
+  /**
+   * <p>队列ID</p>
+   */
+  Queues?: Array<string>
+  /**
+   * <p>开发机调度策略</p>
+   */
+  SchedulePolicy?: NotebookSchedulePolicy
 }
 
 /**
@@ -8961,6 +9001,19 @@ export interface SSHConfig {
    */
   PodSSHInfo?: PodSSHInfo
   /**
+   * <p>VPC内访问信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  VpcSSHInfoList?: Array<VpcSSHInfo>
+  /**
+   * <p>SSH登陆时系统用户名称</p>
+   */
+  SSHUserName?: string
+  /**
+   * <p>共享网关SSH登陆IP</p>
+   */
+  IP?: string
+  /**
    * <p>SSH凭证列表</p>
    */
   UserCredentialIdList?: Array<string>
@@ -11772,6 +11825,20 @@ export interface CreatePerformanceEvaluationResponse {
 }
 
 /**
+ * 开发机调度策略
+ */
+export interface NotebookSchedulePolicy {
+  /**
+   * <p>优先级，取值 p0~p9，p0 最高。只在 EnableQueue=true 时生效；不传就用资源组的默认优先级</p>
+   */
+  PriorityClass?: string
+  /**
+   * <p>资源组资源不足时是否排队。true：进入排队中（Pending）等待调度；false：直接失败。只支持包年包月，默认 false</p>
+   */
+  EnableQueue?: boolean
+}
+
+/**
  * DescribeRoleUsers返回参数结构体
  */
 export interface DescribeRoleUsersResponse {
@@ -14402,6 +14469,36 @@ export interface ModifyNotebookTagsResponse {
 }
 
 /**
+ * Notebook SSH配置私有连接详细信息
+ */
+export interface VpcSSHInfo {
+  /**
+   * vpc id
+   */
+  VpcId?: string
+  /**
+   * 子网Id
+   */
+  SubnetId?: string
+  /**
+   * 用户自定义映射域名
+   */
+  MappingDomain?: string
+  /**
+   * 终端节点VIP
+   */
+  PrivateLinkVip?: string
+  /**
+   * SSH端口
+   */
+  Port?: number
+  /**
+   * ssh访问命令
+   */
+  LoginCommand?: string
+}
+
+/**
  * StartTrainingTask返回参数结构体
  */
 export interface StartTrainingTaskResponse {
@@ -15802,6 +15899,22 @@ export interface ModifyObjectiveEvaluationMetricsWeightsRequest {
    * 数据集与指标权重
    */
   DatasetWeights?: Array<WeightsOfDataset>
+}
+
+/**
+ * 任务生命周期中的非致命错误信息
+ */
+export interface Warning {
+  /**
+   * <p>warning原因</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Reason?: string
+  /**
+   * <p>warning详细信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Message?: string
 }
 
 /**
@@ -19323,6 +19436,11 @@ export interface NotebookDetail {
    */
   VolumeSourceGooseFS?: GooseFS
   /**
+   * <p>告警信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Warnings?: Array<Warning>
+  /**
    * <p>子用户ID</p>
    */
   SubUin?: string
@@ -19344,14 +19462,67 @@ export interface NotebookDetail {
    */
   AppId?: string
   /**
+   * <p>自定义环境变量</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Envs?: Array<EnvVar>
+  /**
+   * <p>自定义端口暴露</p>
+   */
+  ExposePortConfig?: ExposePortConfig
+  /**
+   * <p>系统盘信息</p>
+   */
+  SystemDiskConfig?: SystemDiskConfig
+  /**
+   * <p>项目ID</p>
+   */
+  TiProjectId?: string
+  /**
    * <p>描述</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Description?: string
   /**
+   * <p>Isaac Sim GUI 配置</p>
+   */
+  IsaacSimConfig?: IsaacSimConfig
+  /**
+   * <p>运行记录列表</p>
+   */
+  RunRecords?: Array<NotebookRunRecord>
+  /**
    * <p>最后操作者信息</p>
    */
   LatestOperatorInfo?: OperatorInfo
+  /**
+   * <p>Worker配置</p>
+   */
+  WorkerConfig?: WorkerConfig
+  /**
+   * <p>是否有 worker 实例</p>
+   */
+  HasWorkerInstance?: boolean
+  /**
+   * <p>错误标题说明</p>
+   */
+  FailureTitle?: string
+  /**
+   * <p>发生错误的实例 ID</p>
+   */
+  FailureInstanceIds?: Array<string>
+  /**
+   * <p>开发机调度策略</p>
+   */
+  SchedulePolicy?: NotebookSchedulePolicy
+  /**
+   * <p>开始排队时间</p>
+   */
+  StartScheduleTime?: string
+  /**
+   * <p>资源供应属性</p>
+   */
+  ResourceSupplyAttribute?: ResourceSupplyAttribute
 }
 
 /**
@@ -19986,6 +20157,36 @@ export interface AggregatedMetricConfig {
    * 聚合指标
    */
   AggregatedMetrics?: Array<AggregatedMetric>
+}
+
+/**
+ * 开发机单次运行记录
+ */
+export interface NotebookRunRecord {
+  /**
+   * <p>执行ID (Job 实例ID)</p>
+   */
+  InstanceId?: string
+  /**
+   * <p>运行开始时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  StartTime?: string
+  /**
+   * <p>结束时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  EndTime?: string
+  /**
+   * <p>停止原因</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  StopReason?: string
+  /**
+   * <p>Job 状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Status?: string
 }
 
 /**

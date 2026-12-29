@@ -228,7 +228,7 @@ FORECAST 预测金额
    */
   CalType: string
   /**
-   * 阈值（大于等于0）
+   * <p>阈值（大于等于0），CalType 为 PERCENTAGE 时为百分比，CalType 为 ABS 时单位为元</p>
    */
   ThresholdValue: string
 }
@@ -330,27 +330,27 @@ export interface BillTagInfo {
  */
 export interface AllocationOverviewTotal {
   /**
-   * 总费用：现金费用合计+分成金费用合计+赠送金费用合计+优惠券费用合计
+   * <p>优惠后总价，单位为元</p><p>总费用：现金费用合计+分成金费用合计+赠送金费用合计+优惠券费用合计</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   RealTotalCost?: string
   /**
-   * 现金： 现金费用合计
+   * <p>现金支付金额，单位为元</p><p>现金： 现金费用合计</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   CashPayAmount?: string
   /**
-   * 赠送金：赠送金费用合计
+   * <p>激励支付金额，单位为元</p><p>赠送金：赠送金费用合计</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   IncentivePayAmount?: string
   /**
-   * 优惠券：优惠券费用合计
+   * <p>代金券支付金额，单位为元</p><p>优惠券：优惠券费用合计</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   VoucherPayAmount?: string
   /**
-   * 分成金：分成金费用合计
+   * <p>分成金支付金额，单位为元</p><p>分成金：分成金费用合计</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TransferPayAmount?: string
@@ -384,7 +384,7 @@ export interface BudgetExtend {
    */
   BudgetName: string
   /**
-   * 预算额度
+   * <p>预算额度，单位：元</p>
    */
   BudgetQuota: string
   /**
@@ -400,11 +400,11 @@ export interface BudgetExtend {
    */
   FeeType: string
   /**
-   * 有效期起始时间 2025-01-01
+   * <p>有效期起始时间</p><p>周期为天时格式为 2025-01-01；周期为月时格式为 2025-01</p>
    */
   PeriodBegin: string
   /**
-   * 有效期结束时间  2025-12-01
+   * <p>有效期结束时间</p><p>周期为天时格式为 2025-12-01；周期为月时格式为 2025-12</p>
    */
   PeriodEnd: string
   /**
@@ -473,7 +473,7 @@ FORECAST_HAS_DATA(设置了预测,且有预测数据)
    */
   HasForecast?: string
   /**
-   * 预测费用
+   * <p>预测费用，单位：元</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   ForecastCost?: string
@@ -483,7 +483,7 @@ FORECAST_HAS_DATA(设置了预测,且有预测数据)
    */
   ForecastProgress?: string
   /**
-   * 实际费用
+   * <p>实际费用，单位：元</p>
    */
   RealCost?: string
   /**
@@ -751,7 +751,7 @@ export interface DescribeAllocationTreeResponse {
  */
 export interface AllocationMonthOverviewDetail {
   /**
-   * 归集费用(现金)：基于归集规则直接归集到分账单元的现金
+   * <p>归集现金支付金额，单位为元</p><p>归集费用(现金)：基于归集规则直接归集到分账单元的现金</p>
    */
   GatherCashPayAmount?: string
   /**
@@ -795,19 +795,19 @@ export interface AllocationMonthOverviewDetail {
    */
   TotalIncentivePayAmount?: string
   /**
-   * 合计费用(分成金)：分账单元总费用，归集费用(分成金)+分摊费用(分成金)
+   * <p>转账支付总额，单位为元</p><p>合计费用(分成金)：分账单元总费用，归集费用(分成金)+分摊费用(分成金)</p>
    */
   TotalTransferPayAmount?: string
   /**
-   * 归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价
+   * <p>归集实际成本，单位为元</p><p>归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价</p>
    */
   GatherRealCost?: string
   /**
-   * 分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价
+   * <p>分摊实际成本，单位为元</p><p>分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价</p>
    */
   AllocateRealCost?: string
   /**
-   * 合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)
+   * <p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>
    */
   RealTotalCost?: string
   /**
@@ -1020,7 +1020,7 @@ export interface AdjustInfoDetail {
    */
   AdjustCompletionTime?: string
   /**
-   * 调整金额
+   * <p>调整金额</p><p>单位：元</p>
    */
   AdjustAmount?: number
 }
@@ -1120,7 +1120,7 @@ export interface ConsumptionRegionSummaryDataItem {
    */
   RegionName?: string
   /**
-   * <p>折后总价</p>
+   * <p>折后总价，单位：元</p>
    */
   RealTotalCost?: string
   /**
@@ -1132,23 +1132,23 @@ export interface ConsumptionRegionSummaryDataItem {
    */
   Business?: Array<ConsumptionBusinessSummaryDataItem>
   /**
-   * <p>现金</p>
+   * <p>现金，单位：元</p>
    */
   CashPayAmount?: string
   /**
-   * <p>代金券</p>
+   * <p>代金券，单位：元</p>
    */
   VoucherPayAmount?: string
   /**
-   * <p>赠送金</p>
+   * <p>赠送金，单位：元</p>
    */
   IncentivePayAmount?: string
   /**
-   * <p>分成金</p>
+   * <p>分成金，单位：元</p>
    */
   TransferPayAmount?: string
   /**
-   * <p>待分摊金额</p><p>剩余待分摊的折后总金额</p>
+   * <p>待分摊金额，单位：元</p><p>剩余待分摊的折后总金额</p>
    */
   LeftRealTotalCost?: string
 }
@@ -1332,7 +1332,7 @@ export interface AllocationSummaryByItem {
    */
   AllocationType?: number
   /**
-   * 组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式
+   * <p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式</p>
    */
   TotalCost?: string
   /**
@@ -1340,11 +1340,11 @@ export interface AllocationSummaryByItem {
    */
   RiTimeSpan?: string
   /**
-   * 预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额
+   * <p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额</p>
    */
   RiCost?: string
   /**
-   * 优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率
+   * <p>优惠后总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率</p>
    */
   RealTotalCost?: string
   /**
@@ -1400,7 +1400,7 @@ export interface AllocationSummaryByItem {
    */
   FeeEndTime?: string
   /**
-   * 节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率
+   * <p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率</p>
    */
   SPCost?: string
   /**
@@ -1462,7 +1462,7 @@ export interface AllocationSummaryByItem {
    */
   BlendedDiscount?: string
   /**
-   * 价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息
+   * <p>价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息</p>
    */
   PriceInfo?: Array<string>
   /**
@@ -1478,7 +1478,7 @@ export interface AllocationSummaryByItem {
    */
   ComponentConfig?: string
   /**
-   * SPDeduction
+   * <p>节省计划抵扣金额</p>
    */
   SPDeduction?: string
   /**
@@ -1486,7 +1486,7 @@ export interface AllocationSummaryByItem {
    */
   SPDeductionRate?: string
   /**
-   * AssociatedOrder
+   * <p>关联单据ID</p>
    */
   AssociatedOrder?: string
   /**
@@ -1632,7 +1632,7 @@ export interface DistributionBillDetail {
    */
   OperateUin?: string
   /**
-   * 标签信息
+   * <p>标签信息</p>
    */
   Tags?: Array<BillTagInfo>
   /**
@@ -1656,7 +1656,7 @@ export interface DistributionBillDetail {
    */
   ProjectId?: number
   /**
-   * 价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息
+   * <p>价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息</p>
    */
   PriceInfo?: Array<string>
   /**
@@ -1736,11 +1736,11 @@ export interface DeleteAllocationTagRequest {
  */
 export interface DescribeCostSummaryByTagRequest {
   /**
-   * 目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2025-12，EndTime 为 2025-12，查询结果是 2025 年 12 月数据。
+   * <p>周期开始时间</p><p>参数格式：yyyy-mm-dd hh:ii:ss</p><p>需传入时分秒，目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据（传入的时分秒不参与范围裁剪），例如 BeginTime为2025-12-01 00:00:00，EndTime 为 2025-12-31 23:59:59，查询结果是 2025 年 12 月数据。</p>
    */
   BeginTime: string
   /**
-   * 目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2025-12，EndTime 为 2025-12，查询结果是 2025 年 12 月数据。
+   * <p>周期结束时间</p><p>参数格式：yyyy-mm-dd hh:ii:ss</p><p>需传入时分秒，目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据（传入的时分秒不参与范围裁剪），例如 BeginTime为2025-12-01 00:00:00，EndTime 为 2025-12-31 23:59:59，查询结果是 2025 年 12 月数据。</p>
    */
   EndTime: string
   /**
@@ -2226,7 +2226,7 @@ export interface DescribeVoucherUsageDetailsResponse {
  */
 export interface ConsumptionSummaryTotal {
   /**
-   * 折后总价
+   * <p>折后总价，单位：元</p>
    */
   RealTotalCost?: string
 }
@@ -2459,11 +2459,11 @@ export interface DescribeAllocationSummaryByResourceRequest {
    */
   ProductCodes?: Array<string>
   /**
-   * <p>地域ID，用作筛选</p>
+   * <p>地域ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Region 地域筛选列表获取，或在控制台地域列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
    */
   RegionIds?: Array<string>
   /**
-   * <p>可用区ID，用作筛选</p>
+   * <p>可用区ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Zone 可用区筛选列表获取，或在控制台可用区列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
    */
   ZoneIds?: Array<string>
   /**
@@ -2682,7 +2682,7 @@ export interface ModifyBudgetResponse {
    */
   Data?: BudgetInfoApiResponse
   /**
-   * update success
+   * <p>更新预算结果信息提示</p><p>成功时返回 update success</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Message?: string
@@ -2813,7 +2813,7 @@ export interface AnalyseProjectDetail {
    */
   ProjectId?: string
   /**
-   * 默认项目
+   * <p>项目名称</p>
    */
   ProjectName?: string
 }
@@ -3065,11 +3065,11 @@ export interface DescribeAllocationSummaryByItemRequest {
    */
   ProductCodes?: Array<string>
   /**
-   * <p>地域ID，用作筛选</p>
+   * <p>地域ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Region 地域筛选列表获取，或在控制台地域列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
    */
   RegionIds?: Array<string>
   /**
-   * <p>可用区ID，用作筛选</p>
+   * <p>可用区ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Zone 可用区筛选列表获取，或在控制台可用区列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
    */
   ZoneIds?: Array<string>
   /**
@@ -3464,7 +3464,7 @@ export interface ConsumptionSummaryTrend {
    */
   Type?: string
   /**
-   * 趋势值，Type为none是该字段值为null
+   * <p>环比变化率，单位：%（百分比），取绝对值并保留两位小数</p><p>趋势值，Type为none时该字段值为null</p>
    */
   Value?: string
 }
@@ -3581,7 +3581,7 @@ export interface CreateBudgetResponse {
    */
   Data?: BudgetInfoApiResponse
   /**
-   * create success
+   * <p>创建预算结果信息提示</p><p>创建成功时返回 create success；创建失败时返回对应错误信息</p>
    */
   Message?: string
   /**
@@ -3826,7 +3826,7 @@ export interface AllocationSummaryByResource {
    */
   AllocationType?: number
   /**
-   * 组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式
+   * <p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式</p>
    */
   TotalCost?: string
   /**
@@ -3834,11 +3834,11 @@ export interface AllocationSummaryByResource {
    */
   RiTimeSpan?: string
   /**
-   * 预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额
+   * <p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额</p>
    */
   RiCost?: string
   /**
-   * 优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率
+   * <p>优惠后总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率</p>
    */
   RealTotalCost?: string
   /**
@@ -3878,7 +3878,7 @@ export interface AllocationSummaryByResource {
    */
   FeeEndTime?: string
   /**
-   * 节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率
+   * <p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率</p>
    */
   SPCost?: string
   /**
@@ -3894,7 +3894,7 @@ export interface AllocationSummaryByResource {
    */
   ComponentConfig?: string
   /**
-   * SPDeduction
+   * <p>节省计划抵扣金额</p>
    */
   SPDeduction?: string
   /**
@@ -3988,7 +3988,7 @@ export interface BillProductLink {
  */
 export interface AllocationTreeNode {
   /**
-   * 分账单元唯一标识
+   * <p>分账单元唯一标识</p>
    */
   TreeNodeUniqKey?: string
   /**
@@ -4822,7 +4822,7 @@ export interface CostComponentSet {
    */
   UsedAmountUnit?: string
   /**
-   * <p>原价</p>
+   * <p>原价，单位：元</p>
    */
   Cost?: string
   /**
@@ -4830,19 +4830,19 @@ export interface CostComponentSet {
    */
   Discount?: string
   /**
-   * <p>折后价</p>
+   * <p>折后价，单位：元</p>
    */
   RealCost?: string
   /**
-   * <p>代金券支付金额</p>
+   * <p>代金券支付金额，单位：元</p>
    */
   VoucherPayAmount?: string
   /**
-   * <p>现金支付金额</p>
+   * <p>现金支付金额，单位：元</p>
    */
   CashPayAmount?: string
   /**
-   * <p>赠送金支付金额</p>
+   * <p>赠送金支付金额，单位：元</p>
    */
   IncentivePayAmount?: string
   /**
@@ -4960,11 +4960,11 @@ export interface AllocationOverviewDetail {
    */
   AllocateTransferPayAmount?: string
   /**
-   * 合计费用(现金)：分账单元总费用，归集费用(现金) + 分摊费用(现金)
+   * <p>现金支付总额，单位为元</p><p>合计费用(现金)：分账单元总费用，归集费用(现金) + 分摊费用(现金)</p>
    */
   TotalCashPayAmount?: string
   /**
-   * 合计费用(优惠券)：分账单元总费用，归集费用(优惠券) + 分摊费用(优惠券)
+   * <p>代金券支付总额，单位为元</p><p>合计费用(优惠券)：分账单元总费用，归集费用(优惠券) + 分摊费用(优惠券)</p>
    */
   TotalVoucherPayAmount?: string
   /**
@@ -4976,15 +4976,15 @@ export interface AllocationOverviewDetail {
    */
   TotalTransferPayAmount?: string
   /**
-   * 归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价
+   * <p>归集实际成本，单位为元</p><p>归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价</p>
    */
   GatherRealCost?: string
   /**
-   * 分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价
+   * <p>分摊实际成本，单位为元</p><p>分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价</p>
    */
   AllocateRealCost?: string
   /**
-   * 合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)
+   * <p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>
    */
   RealTotalCost?: string
   /**
@@ -5052,7 +5052,7 @@ export interface AllocationBillTrendDetail {
    */
   Name?: string
   /**
-   * 合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)
+   * <p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>
    */
   RealTotalCost?: string
 }
@@ -5080,12 +5080,12 @@ export interface DescribeBillSummaryResponse {
  */
 export interface TagsForm {
   /**
-   * key
+   * <p>分账标签键</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TagKey?: string
   /**
-   * value
+   * <p>分账标签值列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   TagValue?: Array<string>
@@ -5870,7 +5870,7 @@ export interface AllocationSummaryByBusiness {
    */
   AllocateRealCost?: string
   /**
-   * 合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)
+   * <p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>
    */
   RealTotalCost?: string
   /**
@@ -5897,15 +5897,15 @@ none - 平稳
    */
   BusinessCodeName?: string
   /**
-   * 组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式
+   * <p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式</p>
    */
   TotalCost?: string
   /**
-   * 预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额
+   * <p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额</p>
    */
   RICost?: string
   /**
-   * 节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率
+   * <p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率</p>
    */
   SPCost?: string
   /**
@@ -5926,7 +5926,7 @@ none - 平稳
    */
   TransferPayAmount?: string
   /**
-   * 优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率
+   * <p>分摊后实际总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率</p>
    */
   AllocationRealTotalCost?: string
 }
@@ -6024,9 +6024,7 @@ export interface ModifyBudgetRequest {
    */
   PlanType: string
   /**
-   * 预算值额度 
-预算计划类型固定预算时设为定值；
-预算计划类型为CYCLE(计划预算)时传[{"dateDesc":"2025-07","quota":"1000"},{"dateDesc":"2025-08","quota":"2000"}]；
+   * <p>预算值额度，单位：元</p><p>预算计划类型固定预算时设为定值；预算计划类型为CYCLE(计划预算)时传[{&quot;dateDesc&quot;:&quot;2025-07&quot;,&quot;quota&quot;:&quot;1000&quot;},{&quot;dateDesc&quot;:&quot;2025-08&quot;,&quot;quota&quot;:&quot;2000&quot;}]</p>
    */
   BudgetQuota: string
   /**
@@ -6112,23 +6110,23 @@ export interface ActionSummaryOverviewItem {
    */
   RealTotalCostRatio?: string
   /**
-   * 优惠后总价
+   * <p>优惠后总价，单位：元</p>
    */
   RealTotalCost?: string
   /**
-   * 现金账户支出：通过现金账户支付的金额
+   * <p>现金账户支出：通过现金账户支付的金额，单位：元</p>
    */
   CashPayAmount?: string
   /**
-   * 赠送账户支出：使用赠送金支付的金额
+   * <p>赠送账户支出：使用赠送金支付的金额，单位：元</p>
    */
   IncentivePayAmount?: string
   /**
-   * 优惠券支出：使用各类优惠券（如代金券、现金券等）支付的金额
+   * <p>优惠券支出：使用各类优惠券（如代金券、现金券等）支付的金额，单位：元</p>
    */
   VoucherPayAmount?: string
   /**
-   * 分成金账户支出：通过分成金账户支付的金额
+   * <p>分成金账户支出：通过分成金账户支付的金额，单位：元</p>
    */
   TransferPayAmount?: string
   /**
@@ -6466,7 +6464,7 @@ export interface AllocationAverageData {
    */
   EndMonth?: string
   /**
-   * 合计费用(折后总额)平均值
+   * <p>优惠后总价，单位为元</p><p>合计费用(折后总额)平均值</p>
    */
   RealTotalCost?: string
 }
@@ -6556,7 +6554,7 @@ export interface DescribeCostDetailRequest {
    */
   PayMode?: string
   /**
-   * <p>查询指定资源信息</p>
+   * <p>资源ID，用于查询指定资源信息</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/41006">DescribeCostSummaryByResource</a></p><p>可通过 DescribeCostSummaryByResource 接口返回的 Data.ResourceId 获取，或在控制台资源页查看</p>
    */
   ResourceId?: string
   /**
@@ -6568,7 +6566,7 @@ export interface DescribeCostDetailRequest {
    */
   ProjectId?: string
   /**
-   * <p>地域ID</p>
+   * <p>地域ID</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/41007">DescribeCostSummaryByRegion</a></p><p>可通过 DescribeCostSummaryByRegion 接口返回的 Data.RegionId 获取，或在控制台地域列表查看</p>
    */
   RegionId?: string
 }
@@ -6578,11 +6576,7 @@ export interface DescribeCostDetailRequest {
  */
 export interface BudgetSendInfoDto {
   /**
-   * 通知周期,逗号隔开。
-枚举值:
-周一:1,
-周二:2,
-周天:7
+   * <p>通知周期，使用数字表示星期几（1-7），多个用逗号隔开</p><p>枚举值：</p><ul><li>1： 周一</li><li>2： 周二</li><li>3： 周三</li><li>4： 周四</li><li>5： 周五</li><li>6： 周六</li><li>7： 周日</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   WeekDays?: Array<number | bigint>
@@ -6624,7 +6618,7 @@ QYWX 企业微信;
    */
   StartTime?: string
   /**
-   * id
+   * <p>预算提醒配置记录 ID（唯一标识）</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   Id?: string
@@ -6695,12 +6689,12 @@ export interface ModifyAccountWarningResponse {
    * 余额阈值（单位：国内分、国际美分）
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  Threshold: string
+  Threshold?: string
   /**
    * 是否开启余额告警 1 开启 0 关闭
 注意：此字段可能返回 null，表示取不到有效值。
    */
-  Open: string
+  Open?: string
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -7102,11 +7096,11 @@ export interface AnalyseConditions {
    */
   ComponentCode?: string
   /**
-   * <p>可用区ID：资源所属可用区ID</p>
+   * <p>可用区ID:资源所属可用区 ID</p><p>可通过控制台「地域与可用区」页面获取</p>
    */
   ZoneIds?: string
   /**
-   * <p>地域ID:资源所属地域ID</p>
+   * <p>地域 ID:资源所属地域 ID</p><p>可通过查询接口DescribeBillDetail的RegionId字段获取或控制台「地域与可用区」页面获取</p>
    */
   RegionIds?: string
   /**
@@ -7330,19 +7324,19 @@ export interface DescribeAllocationRuleSummaryRequest {
  */
 export interface UinTempAmountModel {
   /**
-   * 用户uin
+   * <p>用户uin</p>
    */
   Uin?: string
   /**
-   * 临时额度
+   * <p>临时额度</p><p>单位：分</p>
    */
   TempAmount?: number
   /**
-   * 开始时间
+   * <p>开始时间</p>
    */
   StartTime?: string
   /**
-   * 结束时间
+   * <p>结束时间</p>
    */
   EndTime?: string
 }
@@ -7366,7 +7360,7 @@ export interface DetailSet {
    */
   Domain?: string
   /**
-   * 使用数据明细
+   * <p>使用数据明细</p>
    */
   DetailPoints?: Array<DetailPoint>
   /**
@@ -7407,11 +7401,11 @@ export interface ConsumptionResourceSummaryDataItem {
    */
   ResourceName?: string
   /**
-   * <p>折后总价</p>
+   * <p>折后总价，单位：元</p>
    */
   RealTotalCost?: string
   /**
-   * <p>现金花费</p>
+   * <p>现金花费，单位：元</p>
    */
   CashPayAmount?: string
   /**
@@ -7451,7 +7445,7 @@ export interface ConsumptionResourceSummaryDataItem {
    */
   ConsumptionTypeName?: string
   /**
-   * <p>折前价</p>
+   * <p>折前价，单位：元</p>
    */
   RealCost?: string
   /**
@@ -7467,7 +7461,7 @@ export interface ConsumptionResourceSummaryDataItem {
    */
   DayDiff?: string
   /**
-   * <p>每日消耗</p>
+   * <p>每日消耗，单位：元</p>
    */
   DailyTotalCost?: string
   /**
@@ -7475,15 +7469,15 @@ export interface ConsumptionResourceSummaryDataItem {
    */
   OrderId?: string
   /**
-   * <p>代金券</p>
+   * <p>代金券，单位：元</p>
    */
   VoucherPayAmount?: string
   /**
-   * <p>赠送金</p>
+   * <p>赠送金，单位：元</p>
    */
   IncentivePayAmount?: string
   /**
-   * <p>分成金</p>
+   * <p>分成金，单位：元</p>
    */
   TransferPayAmount?: string
   /**
@@ -7559,7 +7553,7 @@ export interface ConsumptionResourceSummaryDataItem {
    */
   Tags?: string
   /**
-   * <p>待分摊金额</p><p>剩余待分摊的折后总金额</p>
+   * <p>待分摊金额，单位：元</p><p>剩余待分摊的折后总金额</p>
    */
   LeftRealTotalCost?: string
 }
@@ -8046,7 +8040,7 @@ export interface DescribeVoucherInfoRequest {
    */
   Offset: number
   /**
-   * <p>券状态：待使用：unUsed，已使用：xa0used，已发货：delivered，已作废：xa0cancel，已过期：overdue</p>
+   * <p>券状态：待使用：unUsed，已使用：used，已发货：delivered，已作废：cancel，已过期：overdue</p>
    */
   Status?: string
   /**
@@ -8253,7 +8247,7 @@ export interface BudgetRemindRecordList {
    */
   Orders?: Array<OrderDto>
   /**
-   * xml 自定义 count 查询的 statementId 也可以不用指定在分页 statementId 后面加上 _mpCount 例如分页 selectPageById 指定 count 的查询 statementId 设置为 selectPageById_mpCount 即可默认找到该 SQL 执行
+   * <p>分页查询计数标识</p><p>用于预算提醒历史列表分页统计总记录数，由分页组件自动生成，业务侧无需传入</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   CountId?: string
@@ -8658,10 +8652,7 @@ actionType - 交易类型
    */
   RuleKey?: string
   /**
-   * 分账维度规则
-枚举值：
-in - 是
-not in - 不是
+   * <p>操作符</p><p>分账维度规则<br>枚举值：<br>in - 是<br>not in - 不是</p>
    */
   Operator?: string
   /**
@@ -8844,7 +8835,7 @@ export interface DescribeDosageDetail {
    */
   RemainValue?: number
   /**
-   * sdkAppId
+   * <p>应用/资源实例 ID</p>
    */
   SdkAppId?: string
   /**

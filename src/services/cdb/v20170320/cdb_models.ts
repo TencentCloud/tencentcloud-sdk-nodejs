@@ -1364,7 +1364,16 @@ export interface CreateCdbProxyAddressRequest {
 /**
  * UnlockAccount请求参数结构体
  */
-export type UnlockAccountRequest = null
+export interface UnlockAccountRequest {
+  /**
+   * <p>实例ID，格式如：cdb-c1nl9rpv</p>
+   */
+  InstanceId: string
+  /**
+   * <p>待解锁的账号列表，支持批量操作</p>
+   */
+  Accounts: Array<Account>
+}
 
 /**
  * DeleteRotationPassword返回参数结构体
@@ -11450,7 +11459,16 @@ export interface DeleteTimeWindowRequest {
 /**
  * LockAccount请求参数结构体
  */
-export type LockAccountRequest = null
+export interface LockAccountRequest {
+  /**
+   * <p>实例ID，格式如：cdb-c1nl9rpv</p>
+   */
+  InstanceId: string
+  /**
+   * <p>待锁定的账号列表，支持批量操作</p>
+   */
+  Accounts: Array<Account>
+}
 
 /**
  * SwitchCDBProxy返回参数结构体

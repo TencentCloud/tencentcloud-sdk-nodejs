@@ -220,6 +220,7 @@ import {
   CreateOrganizationBatchSignUrlRequest,
   IntegrateRole,
   CreateDraftContractByPromptsTaskResponse,
+  StaffInfo,
   DeleteIntegrationDepartmentRequest,
   MiniAppCreateApproverInfo,
   ExportContractReviewResultRequest,
@@ -270,6 +271,7 @@ import {
   CreateIntegrationEmployeesRequest,
   CreateFlowOption,
   ApproverPinCode,
+  CreateBatchSignPinsUrlRequest,
   DescribeContractDiffTaskWebUrlResponse,
   OrganizationInfo,
   ArchiveDynamicApproverData,
@@ -288,6 +290,7 @@ import {
   TemplateInfo,
   DescribeEnterpriseContractReviewChecklistsRequest,
   CreateDocumentResponse,
+  CreateBatchSignPinsUrlResponse,
   CreateIntegrationUserRolesResponse,
   CreateEmbedWebUrlResponse,
   StaffRole,
@@ -678,6 +681,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 本接口（DeleteSealPolicies）用于撤销企业员工持有的印章权限
+   */
+  async DeleteSealPolicies(
+    req: DeleteSealPoliciesRequest,
+    cb?: (error: string, rep: DeleteSealPoliciesResponse) => void
+  ): Promise<DeleteSealPoliciesResponse> {
+    return this.request("DeleteSealPolicies", req, cb)
+  }
+
+  /**
    * 本接口（CreatePreparedPersonalEsign）用于创建导入个人印章（处方单场景专用，使用此接口请与客户经理确认）。
    */
   async CreatePreparedPersonalEsign(
@@ -953,13 +966,40 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 本接口（DeleteSealPolicies）用于撤销企业员工持有的印章权限
-   */
-  async DeleteSealPolicies(
-    req: DeleteSealPoliciesRequest,
-    cb?: (error: string, rep: DeleteSealPoliciesResponse) => void
-  ): Promise<DeleteSealPoliciesResponse> {
-    return this.request("DeleteSealPolicies", req, cb)
+     * 此接口（CreateFlowByFiles）用来通过上传后的pdf资源编号来创建待签署的合同流程。<br/>
+适用场景：适用非制式的合同文件签署。一般开发者自己有完整的签署文件，可以通过该接口传入完整的PDF文件及流程信息生成待签署的合同流程。<br/>
+
+## 传参方式指引
+
+| 签署方类型 | ApproverType | 需要提前准备的信息 | 对应 Approvers 关键字段 |
+|------|------|------|------|
+| 本企业员工（未认证加入） | 0 | 签署企业名、员工真实姓名、员工触达手机号、证件号（非必传） | OrganizationName + ApproverName + ApproverMobile |
+| 本企业员工（已认证加入） | 0 | 签署企业名、员工在电子签平台的 ID（UserId） | OrganizationName + UserId |
+| 他方企业员工 | 0 | 签署企业名、员工真实姓名、员工触达手机号、证件号（非必传） | OrganizationName + ApproverName + ApproverMobile |
+| 个人（自然人） | 1 | 个人真实姓名、个人触达手机号、身份证号（非必传） | ApproverName + ApproverMobile |
+
+
+该接口需要依赖[上传文件](https://qian.tencent.com/developers/companyApis/templatesAndFiles/UploadFiles)接口生成pdf资源编号（FileIds）进行使用。（如果非pdf文件需要调用[创建文件转换任务](https://qian.tencent.com/developers/companyApis/templatesAndFiles/CreateFileConvertTask)接口转换成pdf资源）<br/>
+
+## 整体流程图
+![image](https://qcloudimg.tencent-cloud.cn/raw/9bf547fe0bc738f9a97b4b619dea0633.svg)
+
+注：
+-  合同<font color="red">发起后就会扣减合同的额度</font> , 只有撤销没有参与方签署过或只有“授权签”签署过的合同，且<font color="red">有撤销合同额度</font>的情形下，才会返还合同额度。（**过期，拒签，签署完成，解除完成等状态不会返还额度**）。具体可以参考[合同撤销返还额度说明](https://qian.tencent.com/developers/company/contract_cancel_quota)。
+- 支持的证件类型可以参考[支持的证件类型](https://qian.tencent.com/developers/company/id_card_support)。
+- 合同发起方需要【组织管理】->【角色管理】中拥有<font color="red">接口发起合同</font>的权限
+![image](https://qcloudimg.tencent-cloud.cn/raw/c8553d1823ca1323e82c11f01c86e8cd.png)
+
+
+<font color="red">相关视频指引</font> <br>
+1. <a href="https://dyn.ess.tencent.cn/guide/apivideo/ess_uploadfiles.mp4" target="_blank">上传用于合同发起的PDF文件代码编写示例</a><br>
+2.  <a href="https://dyn.ess.tencent.cn/guide/apivideo/ess-CreateFlowByFiles.mp4" target="_blank">用PDF文件创建签署流程编写示例</a><br>
+     */
+  async CreateFlowByFiles(
+    req: CreateFlowByFilesRequest,
+    cb?: (error: string, rep: CreateFlowByFilesResponse) => void
+  ): Promise<CreateFlowByFilesResponse> {
+    return this.request("CreateFlowByFiles", req, cb)
   }
 
   /**
@@ -976,6 +1016,20 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CreateFlowForwardsResponse) => void
   ): Promise<CreateFlowForwardsResponse> {
     return this.request("CreateFlowForwards", req, cb)
+  }
+
+  /**
+     * 通过此接口，可以创建小程序的批量设置员工授权pin码链接，企业员工可通过此链接跳转至小程序进行批量设置pin码。请确保生成链接时，该员工已经**加入**对应企业。
+
+注意事项：
+- 使用此接口生成链接，需要贵企业先开通 <font color="red">企业授权签署</font>功能。您可以在 <b>【腾讯电子签网页端控制台】->【更多】->【高级签署能力】</b>中找到该功能。
+- 一次最多可以对**50**个企业设置pin码。
+     */
+  async CreateBatchSignPinsUrl(
+    req: CreateBatchSignPinsUrlRequest,
+    cb?: (error: string, rep: CreateBatchSignPinsUrlResponse) => void
+  ): Promise<CreateBatchSignPinsUrlResponse> {
+    return this.request("CreateBatchSignPinsUrl", req, cb)
   }
 
   /**
@@ -1752,43 +1806,6 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeSignFaceVideoResponse) => void
   ): Promise<DescribeSignFaceVideoResponse> {
     return this.request("DescribeSignFaceVideo", req, cb)
-  }
-
-  /**
-     * 此接口（CreateFlowByFiles）用来通过上传后的pdf资源编号来创建待签署的合同流程。<br/>
-适用场景：适用非制式的合同文件签署。一般开发者自己有完整的签署文件，可以通过该接口传入完整的PDF文件及流程信息生成待签署的合同流程。<br/>
-
-## 传参方式指引
-
-| 签署方类型 | ApproverType | 需要提前准备的信息 | 对应 Approvers 关键字段 |
-|------|------|------|------|
-| 本企业员工（未认证加入） | 0 | 签署企业名、员工真实姓名、员工触达手机号、证件号（非必传） | OrganizationName + ApproverName + ApproverMobile |
-| 本企业员工（已认证加入） | 0 | 签署企业名、员工在电子签平台的 ID（UserId） | OrganizationName + UserId |
-| 他方企业员工 | 0 | 签署企业名、员工真实姓名、员工触达手机号、证件号（非必传） | OrganizationName + ApproverName + ApproverMobile |
-| 个人（自然人） | 1 | 个人真实姓名、个人触达手机号、身份证号（非必传） | ApproverName + ApproverMobile |
-
-
-该接口需要依赖[上传文件](https://qian.tencent.com/developers/companyApis/templatesAndFiles/UploadFiles)接口生成pdf资源编号（FileIds）进行使用。（如果非pdf文件需要调用[创建文件转换任务](https://qian.tencent.com/developers/companyApis/templatesAndFiles/CreateFileConvertTask)接口转换成pdf资源）<br/>
-
-## 整体流程图
-![image](https://qcloudimg.tencent-cloud.cn/raw/9bf547fe0bc738f9a97b4b619dea0633.svg)
-
-注：
--  合同<font color="red">发起后就会扣减合同的额度</font> , 只有撤销没有参与方签署过或只有“授权签”签署过的合同，且<font color="red">有撤销合同额度</font>的情形下，才会返还合同额度。（**过期，拒签，签署完成，解除完成等状态不会返还额度**）。具体可以参考[合同撤销返还额度说明](https://qian.tencent.com/developers/company/contract_cancel_quota)。
-- 支持的证件类型可以参考[支持的证件类型](https://qian.tencent.com/developers/company/id_card_support)。
-- 合同发起方需要【组织管理】->【角色管理】中拥有<font color="red">接口发起合同</font>的权限
-![image](https://qcloudimg.tencent-cloud.cn/raw/c8553d1823ca1323e82c11f01c86e8cd.png)
-
-
-<font color="red">相关视频指引</font> <br>
-1. <a href="https://dyn.ess.tencent.cn/guide/apivideo/ess_uploadfiles.mp4" target="_blank">上传用于合同发起的PDF文件代码编写示例</a><br>
-2.  <a href="https://dyn.ess.tencent.cn/guide/apivideo/ess-CreateFlowByFiles.mp4" target="_blank">用PDF文件创建签署流程编写示例</a><br>
-     */
-  async CreateFlowByFiles(
-    req: CreateFlowByFilesRequest,
-    cb?: (error: string, rep: CreateFlowByFilesResponse) => void
-  ): Promise<CreateFlowByFilesResponse> {
-    return this.request("CreateFlowByFiles", req, cb)
   }
 
   /**

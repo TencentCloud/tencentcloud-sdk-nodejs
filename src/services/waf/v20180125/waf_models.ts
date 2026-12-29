@@ -7030,15 +7030,15 @@ export interface DescribeApiSecEventListRequest {
  */
 export interface DescribeDomainDetailsSaasRequest {
   /**
-   * 域名
+   * <p>域名</p>
    */
   Domain: string
   /**
-   * 域名id
+   * <p>域名id</p>
    */
   DomainId: string
   /**
-   * 实例id
+   * <p>实例id</p>
    */
   InstanceId: string
 }
@@ -13802,7 +13802,7 @@ export interface DescribeBatchIpAccessControlResponse {
  */
 export interface DescribeDomainDetailsSaasResponse {
   /**
-   * 域名详情
+   * <p>域名详情</p>
    */
   DomainsPartInfo?: DomainsPartInfo
   /**

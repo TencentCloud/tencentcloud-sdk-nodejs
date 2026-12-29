@@ -28,9 +28,9 @@ it("cbs.v20170312.ModifyDiskExtraPerformance", async function () {
     }
 })
 
-it("cbs.v20170312.RenewDisk", async function () {
+it("cbs.v20170312.DeleteDiskSecurityConfigurations", async function () {
     try {
-       const data = await client.RenewDisk({})
+       const data = await client.DeleteDiskSecurityConfigurations({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -158,6 +158,16 @@ it("cbs.v20170312.DescribeRemoteDisks", async function () {
     }
 })
 
+it("cbs.v20170312.RenewDisk", async function () {
+    try {
+       const data = await client.RenewDisk({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("cbs.v20170312.ModifyDisksRenewFlag", async function () {
     try {
        const data = await client.ModifyDisksRenewFlag({})
@@ -251,6 +261,16 @@ it("cbs.v20170312.InquiryPriceCreateDisks", async function () {
 it("cbs.v20170312.DescribeDiskBackups", async function () {
     try {
        const data = await client.DescribeDiskBackups({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cbs.v20170312.DescribeRemoteDiskConfigQuota", async function () {
+    try {
+       const data = await client.DescribeRemoteDiskConfigQuota({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -438,9 +458,9 @@ it("cbs.v20170312.DescribeSnapshots", async function () {
     }
 })
 
-it("cbs.v20170312.DescribeRemoteDiskConfigQuota", async function () {
+it("cbs.v20170312.DescribeDiskSecurityConfigurations", async function () {
     try {
-       const data = await client.DescribeRemoteDiskConfigQuota({})
+       const data = await client.DescribeDiskSecurityConfigurations({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -561,6 +581,16 @@ it("cbs.v20170312.ModifySnapshotsSharePermission", async function () {
 it("cbs.v20170312.DescribeSnapshotOverview", async function () {
     try {
        const data = await client.DescribeSnapshotOverview({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("cbs.v20170312.ModifyDiskSecurityConfigurations", async function () {
+    try {
+       const data = await client.ModifyDiskSecurityConfigurations({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

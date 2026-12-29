@@ -3203,8 +3203,13 @@ export interface DescribeGrafanaNotificationChannelsRequest {
   ChannelName?: string
   /**
    * <p>告警通道 ID，例如：nchannel-abcd1234</p>
+   * @deprecated
    */
   ChannelIDs?: Array<string>
+  /**
+   * <p>告警通道 ID</p>
+   */
+  ChannelIds?: Array<string>
   /**
    * <p>告警通道状态</p>
    */
@@ -7742,13 +7747,18 @@ export interface DescribeGrafanaInstancesResponse {
  */
 export interface DeleteGrafanaNotificationChannelRequest {
   /**
-   * <p>通道 ID 数组。例如：nchannel-abcd1234，通过 DescribeGrafanaChannels 获取</p>
-   */
-  ChannelIDs: Array<string>
-  /**
    * <p>Grafana 实例 ID，例如：grafana-abcdefgh</p>
    */
   InstanceId: string
+  /**
+   * <p>通道 ID 数组</p><p>通过 DescribeGrafanaChannels 获取</p>
+   * @deprecated
+   */
+  ChannelIDs?: Array<string>
+  /**
+   * <p>通道 ID 数组</p><p>通过 DescribeGrafanaChannels 获取</p>
+   */
+  ChannelIds?: Array<string>
 }
 
 /**
@@ -7783,6 +7793,16 @@ export interface IntegrationConfiguration {
    * <p>dashboard 的 URL</p>
    */
   GrafanaDashboardURL?: string
+  /**
+   * <p>Target名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MonitorName?: string
+  /**
+   * <p>监控类型。值包括 PodMonitor、ServiceMonitor、Probe、RawJob</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  MonitorType?: string
 }
 
 /**

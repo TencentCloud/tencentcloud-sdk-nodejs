@@ -158,6 +158,16 @@ it("essbasic.v20210526.CreatePartnerAutoSignAuthUrl", async function () {
     }
 })
 
+it("essbasic.v20210526.CreateBatchSignPinsUrl", async function () {
+    try {
+       const data = await client.CreateBatchSignPinsUrl({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("essbasic.v20210526.ChannelCreateWebThemeConfig", async function () {
     try {
        const data = await client.ChannelCreateWebThemeConfig({})

@@ -1054,7 +1054,7 @@ export class Client extends AbstractClient {
    * 本接口（UnlockAccount）用于解锁云数据库MySQL账号。解锁后账号恢复正常登录。仅本地盘实例（MySQL 5.7/8.0/8.4）支持
    */
   async UnlockAccount(
-    req?: UnlockAccountRequest,
+    req: UnlockAccountRequest,
     cb?: (error: string, rep: UnlockAccountResponse) => void
   ): Promise<UnlockAccountResponse> {
     return this.request("UnlockAccount", req, cb)
@@ -2273,7 +2273,7 @@ export class Client extends AbstractClient {
    * 本接口（LockAccount）用于锁定云数据库MySQL账号。锁定后账号无法登录，并自动断开主实例所有存量连接。然后尝试依次断开RO、DR的存量链接。仅本地盘实例（MySQL 5.7/8.0/8.4）支持。
    */
   async LockAccount(
-    req?: LockAccountRequest,
+    req: LockAccountRequest,
     cb?: (error: string, rep: LockAccountResponse) => void
   ): Promise<LockAccountResponse> {
     return this.request("LockAccount", req, cb)
