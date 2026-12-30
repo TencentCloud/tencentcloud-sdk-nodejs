@@ -1653,7 +1653,7 @@ export interface Label {
  */
 export interface DescribeCloudNativeAPIGatewayRoutesResponse {
   /**
-   * <p>无</p>
+   * <p>云原生网关路由列表。</p>
    */
   Result?: KongServiceRouteList
   /**
@@ -7543,7 +7543,7 @@ export interface BetaLabelMatchString {
  */
 export interface KongServiceRouteList {
   /**
-   * 无
+   * 路由列表。
    */
   RouteList?: Array<KongRoutePreview>
   /**
@@ -10614,6 +10614,10 @@ export interface DescribeCloudNativeAPIGatewayRoutesRequest {
    * <p>按标签 K:V 过滤路由（AND 语义，前端下拉直传场景），最多 10 个。与 TagIds 同时传时取交集</p>
    */
   TagFilters?: Array<TagKVFilter>
+  /**
+   * <p>按路由名称或路由 ID 模糊查询。</p>
+   */
+  RouteNameOrID?: string
 }
 
 /**

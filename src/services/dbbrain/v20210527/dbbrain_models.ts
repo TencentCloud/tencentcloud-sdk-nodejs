@@ -810,7 +810,7 @@ export interface DescribeDatabaseAutonomyStatusRequest {
  */
 export interface DescribeSqlExplainV2Request {
   /**
-   * <p>服务产品类型。取值：mysql（云数据库 MySQL）、cynosdb（TDSQL-C MySQL 版）、dcdb（TDSQL MySQL 版）、mariadb（TDSQL MariaDB 版）。</p>
+   * <p>服务产品类型。取值：mysql（云数据库 MySQL）、cynosdb（TDSQL-C MySQL 版）、dcdb（TDSQL MySQL 版）、mariadb（TDSQL MariaDB 版）、tdstore、 sqlserver。</p>
    */
   Product: string
   /**

@@ -339,6 +339,16 @@ export interface DescribeTimingFunctionAnalysisDataResponse {
 }
 
 /**
+ * DescribePlatformMiddlewareKvBinds请求参数结构体
+ */
+export interface DescribePlatformMiddlewareKvBindsRequest {
+  /**
+   * 站点 ID，须显式指定，至少包含一个非空白字符。
+   */
+  ZoneId: string
+}
+
+/**
  * DescribeAgentMetricsByZone请求参数结构体
  */
 export interface DescribeAgentMetricsByZoneRequest {
@@ -919,6 +929,20 @@ export interface DeleteTokensRequest {
    * <p>租户 ID。传了就作废该租户下的全部子 Token</p>
    */
   TenantId?: string
+}
+
+/**
+ * 平台请求中间件 KV 绑定的保存项
+ */
+export interface PlatformMiddlewareKvBindItem {
+  /**
+   * <p>本站点 KV 命名空间 ID，用于指定请求中间件 KV 绑定关联的命名空间。</p>
+   */
+  NamespaceId?: string
+  /**
+   * <p>脚本里使用的全局变量名，不能为 MAKERS_KV_CACHE。</p>
+   */
+  VarName?: string
 }
 
 /**
@@ -1535,6 +1559,36 @@ export interface ModifyPlatformMiddlewareRequest {
 }
 
 /**
+ * ModifyZoneCustomDomainEnv返回参数结构体
+ */
+export interface ModifyZoneCustomDomainEnvResponse {
+  /**
+   * <p>域名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Domain?: string
+  /**
+   * <p>切换后的环境 slug</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Env?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * ModifyPlatformMiddlewareEnvs返回参数结构体
+ */
+export interface ModifyPlatformMiddlewareEnvsResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateKVNamespace返回参数结构体
  */
 export interface CreateKVNamespaceResponse {
@@ -1854,6 +1908,20 @@ export interface BlockProjectResponse {
 }
 
 /**
+ * ModifyPlatformMiddlewareKvBinds请求参数结构体
+ */
+export interface ModifyPlatformMiddlewareKvBindsRequest {
+  /**
+   * <p>站点 ID，须显式指定，至少包含一个非空白字符。</p>
+   */
+  ZoneId: string
+  /**
+   * <p>完整目标绑定列表；传空数组清空全部绑定。</p>
+   */
+  Binds: Array<PlatformMiddlewareKvBindItem>
+}
+
+/**
  * Blob 请求与流量时序点
  */
 export interface BlobTimeSeriesItem {
@@ -2091,14 +2159,13 @@ export interface DescribePlatformMiddlewareRequest {
 }
 
 /**
- * RevertDeployment返回参数结构体
+ * ModifyPlatformMiddlewareKvBinds返回参数结构体
  */
-export interface RevertDeploymentResponse {
+export interface ModifyPlatformMiddlewareKvBindsResponse {
   /**
-   * <p>切换后的生产部署 ID</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>完整绑定列表。</p>
    */
-  DeploymentId?: string
+  Binds?: Array<PlatformMiddlewareKvBind>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -2196,6 +2263,28 @@ export interface DescribeCloudFunctionMetricsResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 平台请求中间件环境变量的保存项
+ */
+export interface PlatformMiddlewareEnvItem {
+  /**
+   * <p>变量名，1–63 位字母、数字、下划线，且不能以数字开头。</p>
+   */
+  Key?: string
+  /**
+   * <p>变量值。明文必填且非空；加密变量新建时必填，更新时可省略或留空以沿用原密文。单个值最多 5 KB（UTF-8 字节）。</p>
+   */
+  Value?: string
+  /**
+   * <p>是否加密存储。创建后不可修改，需删除后按新类型重建。</p>
+   */
+  IsSecret?: boolean
+  /**
+   * <p>加密变量改名时填原来的变量名，用于沿用原密文。</p>
+   */
+  SourceKey?: string
 }
 
 /**
@@ -2333,6 +2422,16 @@ export interface DescribeDeploymentsRequest {
 }
 
 /**
+ * DescribePlatformMiddlewareEnvs返回参数结构体
+ */
+export interface DescribePlatformMiddlewareEnvsResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 环境
  */
 export interface Environment {
@@ -2410,37 +2509,13 @@ export interface AgentZoneProjectMetric {
 }
 
 /**
- * ModifyEnvironment请求参数结构体
+ * DescribePlatformMiddlewareEnvs请求参数结构体
  */
-export interface ModifyEnvironmentRequest {
+export interface DescribePlatformMiddlewareEnvsRequest {
   /**
-   * <p>Makers 站点 ID</p>
+   * 站点 ID，须显式指定，至少包含一个非空白字符。
    */
   ZoneId: string
-  /**
-   * <p>项目 ID</p>
-   */
-  ProjectId: string
-  /**
-   * <p>要修改的环境标识（不区分大小写），内置环境为 Production、Preview</p>
-   */
-  Slug: string
-  /**
-   * <p>环境名称，2~32 个字符；内置环境不允许修改</p>
-   */
-  Name?: string
-  /**
-   * <p>关联的 Git 分支规则列表，支持 glob 通配符，单条最长 255 个字符；传入即整体替换，不能与项目内其他环境重叠</p>
-   */
-  Branches?: Array<string>
-  /**
-   * <p>推送关联分支时是否自动部署；对 Production 环境不生效</p>
-   */
-  AutoDeploy?: boolean
-  /**
-   * <p>环境专属环境变量。不传则保持不变；传入（包括空数组）则全量替换：未出现在列表中的变量会被删除，新 Key 会新增</p>
-   */
-  EnvVars?: Array<EnvironmentVariableInput>
 }
 
 /**
@@ -2562,6 +2637,40 @@ export interface DatabaseBinding {
 注意：此字段可能返回 null，表示取不到有效值。
    */
   CreatedOn?: string
+}
+
+/**
+ * 平台请求中间件的 KV 命名空间绑定
+ */
+export interface PlatformMiddlewareKvBind {
+  /**
+   * <p>绑定记录 ID。</p>
+   */
+  Id?: string
+  /**
+   * <p>所属站点 ID。</p>
+   */
+  ZoneId?: string
+  /**
+   * <p>命名空间 ID，与其它 KV 接口里的 OeKvNsId 相同。</p>
+   */
+  NamespaceId?: string
+  /**
+   * <p>脚本里使用的全局变量名。</p>
+   */
+  VarName?: string
+  /**
+   * <p>命名空间名称。</p>
+   */
+  Namespace?: string
+  /**
+   * <p>创建时间。</p>
+   */
+  CreatedOn?: string
+  /**
+   * <p>最近修改时间。</p>
+   */
+  ModifiedOn?: string
 }
 
 /**
@@ -2723,6 +2832,20 @@ export interface DeleteProjectCustomDomainsResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * ModifyPlatformMiddlewareEnvs请求参数结构体
+ */
+export interface ModifyPlatformMiddlewareEnvsRequest {
+  /**
+   * 站点 ID，须显式指定，至少包含一个非空白字符。
+   */
+  ZoneId: string
+  /**
+   * 完整目标环境变量列表，最多 64 项；传空数组清空全部变量。
+   */
+  Envs: Array<PlatformMiddlewareEnvItem>
 }
 
 /**
@@ -3651,6 +3774,21 @@ export interface Database {
 }
 
 /**
+ * RevertDeployment返回参数结构体
+ */
+export interface RevertDeploymentResponse {
+  /**
+   * <p>切换后的生产部署 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  DeploymentId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * ModifyProject返回参数结构体
  */
 export interface ModifyProjectResponse {
@@ -4011,23 +4149,37 @@ export interface ModifyProjectRequest {
 }
 
 /**
- * ModifyZoneCustomDomainEnv返回参数结构体
+ * ModifyEnvironment请求参数结构体
  */
-export interface ModifyZoneCustomDomainEnvResponse {
+export interface ModifyEnvironmentRequest {
   /**
-   * <p>域名</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>Makers 站点 ID</p>
    */
-  Domain?: string
+  ZoneId: string
   /**
-   * <p>切换后的环境 slug</p>
-注意：此字段可能返回 null，表示取不到有效值。
+   * <p>项目 ID</p>
    */
-  Env?: string
+  ProjectId: string
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>要修改的环境标识（不区分大小写），内置环境为 Production、Preview</p>
    */
-  RequestId?: string
+  Slug: string
+  /**
+   * <p>环境名称，2~32 个字符；内置环境不允许修改</p>
+   */
+  Name?: string
+  /**
+   * <p>关联的 Git 分支规则列表，支持 glob 通配符，单条最长 255 个字符；传入即整体替换，不能与项目内其他环境重叠</p>
+   */
+  Branches?: Array<string>
+  /**
+   * <p>推送关联分支时是否自动部署；对 Production 环境不生效</p>
+   */
+  AutoDeploy?: boolean
+  /**
+   * <p>环境专属环境变量。不传则保持不变；传入（包括空数组）则全量替换：未出现在列表中的变量会被删除，新 Key 会新增</p>
+   */
+  EnvVars?: Array<EnvironmentVariableInput>
 }
 
 /**
@@ -4494,6 +4646,16 @@ export interface DescribeTimingL7StatusCategoryDataRequest {
    * <p>指定域名列表（优先于 ProjectId 自动查域名）</p>
    */
   Hosts?: Array<string>
+}
+
+/**
+ * DescribePlatformMiddlewareKvBinds返回参数结构体
+ */
+export interface DescribePlatformMiddlewareKvBindsResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**

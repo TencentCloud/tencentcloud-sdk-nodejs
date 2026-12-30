@@ -8883,7 +8883,7 @@ export interface CreateFlowGroupByFilesRequest {
    */
   FlowGroupName: string
   /**
-   * <p>合同（流程）组的子合同信息，支持2-50个子合同</p>
+   * <p>合同（流程）组的子合同信息，支持<font color="red">2-20</font>个子合同</p>
    */
   FlowGroupInfos: Array<FlowGroupInfo>
   /**
@@ -8989,7 +8989,7 @@ export interface FlowGroupOptions {
    */
   SignComponentLimits?: Array<EmbedSignComponentLimit>
   /**
-   * <p>隐藏操作步骤: 具体的控件类型如下</p><ul><li>2 : 补充文件内容</li><li>4 : 发起前合同信息与设置确认</li></ul>注：仅对新版页面生效
+   * <p>隐藏操作步骤: 具体的枚举类型如下</p><ul><li>2 : 补充文件内容</li><li>4 : 发起前合同信息与设置确认</li></ul>注：仅对新版页面生效
    */
   HideOperationSteps?: Array<number | bigint>
 }
@@ -10067,7 +10067,7 @@ export interface CreateFlowGroupByTemplatesRequest {
    */
   FlowGroupName: string
   /**
-   * <p>合同（流程）组的子合同信息，支持2-50个子合同</p>
+   * <p>合同（流程）组的子合同信息，支持<font color="red">2-20</font>个子合同</p>
    */
   FlowGroupInfos: Array<FlowGroupInfo>
   /**

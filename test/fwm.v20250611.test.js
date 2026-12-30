@@ -18,6 +18,16 @@ const client = new tencentcloud.fwm.v20250611.Client({
 })
 describe("fwm.v20250611.test.js", function () {
 
+it("fwm.v20250611.DescribeAclTemplates", async function () {
+    try {
+       const data = await client.DescribeAclTemplates({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("fwm.v20250611.CreateAccountGroup", async function () {
     try {
        const data = await client.CreateAccountGroup({})
@@ -118,6 +128,16 @@ it("fwm.v20250611.CreateSecurityGroupRule", async function () {
     }
 })
 
+it("fwm.v20250611.ModifyAclPriorityConfig", async function () {
+    try {
+       const data = await client.ModifyAclPriorityConfig({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("fwm.v20250611.DeleteNatAclRule", async function () {
     try {
        const data = await client.DeleteNatAclRule({})
@@ -131,6 +151,26 @@ it("fwm.v20250611.DeleteNatAclRule", async function () {
 it("fwm.v20250611.ModifyAccountGroup", async function () {
     try {
        const data = await client.ModifyAccountGroup({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("fwm.v20250611.ModifySecurityGroupRuleSequence", async function () {
+    try {
+       const data = await client.ModifySecurityGroupRuleSequence({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("fwm.v20250611.DeleteAclTemplate", async function () {
+    try {
+       const data = await client.DeleteAclTemplate({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -308,6 +348,16 @@ it("fwm.v20250611.DeleteEdgeAclRule", async function () {
     }
 })
 
+it("fwm.v20250611.DescribeAclPriorityConfig", async function () {
+    try {
+       const data = await client.DescribeAclPriorityConfig({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("fwm.v20250611.DescribeRuleGroups", async function () {
     try {
        const data = await client.DescribeRuleGroups({})
@@ -341,6 +391,16 @@ it("fwm.v20250611.DeleteRuleGroup", async function () {
 it("fwm.v20250611.CreateNatAclRule", async function () {
     try {
        const data = await client.CreateNatAclRule({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("fwm.v20250611.ModifyAclTemplate", async function () {
+    try {
+       const data = await client.ModifyAclTemplate({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -411,6 +471,16 @@ it("fwm.v20250611.DescribeOrganSummary", async function () {
 it("fwm.v20250611.CreateEdgeAclRule", async function () {
     try {
        const data = await client.CreateEdgeAclRule({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("fwm.v20250611.ModifyVpcAclRule", async function () {
+    try {
+       const data = await client.ModifyVpcAclRule({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -498,9 +568,9 @@ it("fwm.v20250611.CreateEdgeAclRuleGroup", async function () {
     }
 })
 
-it("fwm.v20250611.DeleteSecurityGroupRule", async function () {
+it("fwm.v20250611.CreateAclTemplate", async function () {
     try {
-       const data = await client.DeleteSecurityGroupRule({})
+       const data = await client.CreateAclTemplate({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -518,9 +588,9 @@ it("fwm.v20250611.ModifyEdgeAclRule", async function () {
     }
 })
 
-it("fwm.v20250611.ModifyVpcAclRule", async function () {
+it("fwm.v20250611.DeleteSecurityGroupRule", async function () {
     try {
-       const data = await client.ModifyVpcAclRule({})
+       const data = await client.DeleteSecurityGroupRule({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

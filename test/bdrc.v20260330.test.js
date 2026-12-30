@@ -108,9 +108,9 @@ it("bdrc.v20260330.ModifyBackupAttribute", async function () {
     }
 })
 
-it("bdrc.v20260330.DeleteSecurityGroupMapping", async function () {
+it("bdrc.v20260330.CreateFileBackupSource", async function () {
     try {
-       const data = await client.DeleteSecurityGroupMapping({})
+       const data = await client.CreateFileBackupSource({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -298,9 +298,9 @@ it("bdrc.v20260330.RunInstancesWithBackupGroup", async function () {
     }
 })
 
-it("bdrc.v20260330.ModifyAutoBackupPolicyAttribute", async function () {
+it("bdrc.v20260330.DescribeFileBackups", async function () {
     try {
-       const data = await client.ModifyAutoBackupPolicyAttribute({})
+       const data = await client.DescribeFileBackups({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -388,9 +388,9 @@ it("bdrc.v20260330.DeleteBackupGroups", async function () {
     }
 })
 
-it("bdrc.v20260330.DescribeFileBackups", async function () {
+it("bdrc.v20260330.DeleteFileBackupSources", async function () {
     try {
-       const data = await client.DescribeFileBackups({})
+       const data = await client.DeleteFileBackupSources({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -518,6 +518,26 @@ it("bdrc.v20260330.ModifyFileBackupPlan", async function () {
     }
 })
 
+it("bdrc.v20260330.StopCopyPairTasks", async function () {
+    try {
+       const data = await client.StopCopyPairTasks({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("bdrc.v20260330.DescribeFileBackupSourcesDeniedActions", async function () {
+    try {
+       const data = await client.DescribeFileBackupSourcesDeniedActions({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("bdrc.v20260330.BindAutoBackupPolicy", async function () {
     try {
        const data = await client.BindAutoBackupPolicy({})
@@ -531,6 +551,16 @@ it("bdrc.v20260330.BindAutoBackupPolicy", async function () {
 it("bdrc.v20260330.DescribeDrillPairs", async function () {
     try {
        const data = await client.DescribeDrillPairs({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("bdrc.v20260330.DeleteSecurityGroupMapping", async function () {
+    try {
+       const data = await client.DeleteSecurityGroupMapping({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -608,19 +638,9 @@ it("bdrc.v20260330.CreateBackupGroup", async function () {
     }
 })
 
-it("bdrc.v20260330.FinishFailoverCopyPairs", async function () {
+it("bdrc.v20260330.ModifyFileBackupSource", async function () {
     try {
-       const data = await client.FinishFailoverCopyPairs({})
-       expect(data).to.be.ok
-    } catch(error) {
-      expect(error.requestId).to.be.ok
-      expect(error.code).to.be.ok
-    }
-})
-
-it("bdrc.v20260330.StopCopyPairTasks", async function () {
-    try {
-       const data = await client.StopCopyPairTasks({})
+       const data = await client.ModifyFileBackupSource({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -631,6 +651,36 @@ it("bdrc.v20260330.StopCopyPairTasks", async function () {
 it("bdrc.v20260330.ModifyCopyPairAttribute", async function () {
     try {
        const data = await client.ModifyCopyPairAttribute({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("bdrc.v20260330.FinishFailoverCopyPairs", async function () {
+    try {
+       const data = await client.FinishFailoverCopyPairs({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("bdrc.v20260330.DescribeFileBackupSources", async function () {
+    try {
+       const data = await client.DescribeFileBackupSources({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("bdrc.v20260330.ModifyAutoBackupPolicyAttribute", async function () {
+    try {
+       const data = await client.ModifyAutoBackupPolicyAttribute({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

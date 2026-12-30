@@ -96,95 +96,95 @@ export interface DescribeInstanceCLSLogDeliveryResponse {
  */
 export interface LibraInstanceSet {
   /**
-   * 数据库模式
+   * <p>数据库模式</p>
    */
   DbMode?: string
   /**
-   * cpu核数
+   * <p>cpu核数</p>
    */
   InstanceCpu?: number
   /**
-   * 实例类型
+   * <p>实例类型</p>
    */
   InstanceDeviceType?: string
   /**
-   * 组id
+   * <p>组id</p>
    */
   InstanceGroupId?: string
   /**
-   * 实例id
+   * <p>实例id</p>
    */
   InstanceId?: string
   /**
-   * 内存
+   * <p>内存</p>
    */
   InstanceMemory?: number
   /**
-   * 实例名称
+   * <p>实例名称</p>
    */
   InstanceName?: string
   /**
-   * 付费模式
+   * <p>付费模式</p>
    */
   InstancePayMode?: number
   /**
-   * 付费结束时间
+   * <p>付费结束时间</p>
    */
   InstancePeriodEndTime?: string
   /**
-   * 实例角色
+   * <p>实例角色</p>
    */
   InstanceRole?: string
   /**
-   * 实例状态
+   * <p>实例状态</p>
    */
   InstanceStatus?: string
   /**
-   * 实例状态描述
+   * <p>实例状态描述</p>
    */
   InstanceStatusDesc?: string
   /**
-   * 网络类型
+   * <p>网络类型</p>
    */
   NetType?: string
   /**
-   * 子网id
+   * <p>子网id</p>
    */
   UniqSubnetId?: string
   /**
-   * vpcid
+   * <p>vpcid</p>
    */
   UniqVpcId?: string
   /**
-   * 虚拟ip
+   * <p>虚拟ip</p>
    */
   Vip?: string
   /**
-   * 虚拟端口
+   * <p>虚拟端口</p>
    */
   Vport?: number
   /**
-   * 外网区域
+   * <p>外网区域</p>
    */
   WanDomain?: string
   /**
-   * 外网ip
+   * <p>外网ip</p>
    */
   WanIP?: string
   /**
-   * 外网port
+   * <p>外网port</p>
    */
   WanPort?: number
   /**
-   * 外网状态
+   * <p>外网状态</p>
    */
   WanStatus?: string
   /**
-   * 硬盘
+   * <p>硬盘</p>
    */
   InstanceStorage?: number
   /**
-   * 硬盘类型
+   * <p>硬盘类型</p>
    */
   InstanceStorageType?: string
 }
@@ -1861,6 +1861,10 @@ export interface CynosdbInstance {
    * <p>实例Serverless弹性信息</p>
    */
   ServerlessQuotaInfo?: InstanceServerlessQuotaInfo
+  /**
+   * <p>横弹组ID</p>
+   */
+  ServerlessGroupId?: string
 }
 
 /**
@@ -2298,35 +2302,35 @@ export interface DescribeBinlogListByVaultRequest {
  */
 export interface PolicyRule {
   /**
-   * 策略，ACCEPT或者DROP
+   * <p>策略，ACCEPT或者DROP</p>
    */
   Action?: string
   /**
-   * 来源Ip或Ip段，例如192.168.0.0/16
+   * <p>来源Ip或Ip段，例如192.168.0.0/16</p>
    */
   CidrIp?: string
   /**
-   * 端口
+   * <p>端口</p>
    */
   PortRange?: string
   /**
-   * 网络协议，支持udp、tcp等
+   * <p>网络协议，支持udp、tcp等</p>
    */
   IpProtocol?: string
   /**
-   * 协议端口ID或者协议端口组ID。
+   * <p>协议端口ID或者协议端口组ID。</p>
    */
   ServiceModule?: string
   /**
-   * IP地址ID或者ID地址组ID。
+   * <p>IP地址ID或者IP地址组ID。</p>
    */
   AddressModule?: string
   /**
-   * id
+   * <p>id</p>
    */
   Id?: string
   /**
-   * 描述
+   * <p>描述</p>
    */
   Desc?: string
 }
@@ -2504,43 +2508,43 @@ export interface AddLibraDBInstancesResponse {
  */
 export interface AuditRuleTemplateInfo {
   /**
-   * 规则模板ID。
+   * <p>规则模板ID。</p>
    */
   RuleTemplateId?: string
   /**
-   * 规则模板名称。
+   * <p>规则模板名称。</p>
    */
   RuleTemplateName?: string
   /**
-   * 规则模板的过滤条件
+   * <p>规则模板的过滤条件</p>
    */
   RuleFilters?: Array<RuleFilters>
   /**
-   * 规则模板描述。
+   * <p>规则模板描述。</p>
    */
   Description?: string
   /**
-   * 规则模板创建时间。
+   * <p>规则模板创建时间。</p>
    */
   CreateAt?: string
   /**
-   * 规则模板修改时间。
+   * <p>规则模板修改时间。</p>
    */
   UpdateAt?: string
   /**
-   * 告警等级。1-低风险，2-中风险，3-高风险。
+   * <p>告警等级。1-低风险，2-中风险，3-高风险。</p>
    */
   AlarmLevel?: number
   /**
-   * 告警策略。0-不告警，1-告警。
+   * <p>告警策略。0-不告警，1-告警。</p>
    */
   AlarmPolicy?: number
   /**
-   * 模板状态。0-无任务 ，1-修改中。
+   * <p>模板状态。0-无任务 ，1-修改中。</p>
    */
   Status?: number
   /**
-   * 规则模板应用在哪些在实例。
+   * <p>规则模板应用在哪些实例。</p>
    */
   AffectedInstances?: Array<string>
 }
@@ -2590,9 +2594,14 @@ export interface OpenReadOnlyInstanceExclusiveAccessRequest {
  */
 export interface AIOptimizerTaskData {
   /**
-   * <p>模板ID</p>
+   * <p>模板id</p>
+   * @deprecated
    */
   TemplateID?: string
+  /**
+   * <p>模板id</p>
+   */
+  TemplateId?: string
 }
 
 /**
@@ -3014,35 +3023,35 @@ export interface OpenAuditServiceResponse {
  */
 export interface SnapshotBackupConfig {
   /**
-   * 系统自动时间
+   * <p>系统自动时间</p>
    */
   BackupCustomAutoTime?: boolean
   /**
-   * 表示全备开始时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200
+   * <p>表示全备开始时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200</p>
    */
   BackupTimeBeg?: number
   /**
-   * 表示全备结束时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200
+   * <p>表示全备结束时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200</p>
    */
   BackupTimeEnd?: number
   /**
-   * 该参数目前不支持修改，无需填写。备份频率，长度为7的数组，分别对应周日到周六的备份方式，full-全量备份，increment-增量备份
+   * <p>该参数目前不支持修改，无需填写。备份频率，长度为7的数组，分别对应周日到周六的备份方式，full-全量备份，increment-增量备份</p>
    */
   BackupWeekDays?: Array<string>
   /**
-   * 间隔时间
+   * <p>间隔时间</p>
    */
   BackupIntervalTime?: number
   /**
-   * 表示保留备份时长, 单位秒，超过该时间将被清理, 七天表示为3600247=604800，最大为158112000
+   * <p>表示保留备份时长, 单位秒，超过该时间将被清理, 七天表示为3600247=604800，最大为158112000</p>
    */
   ReserveDuration?: number
   /**
-   * 自动数据备份触发策略，periodically:自动周期备份,frequent:高频备份
+   * <p>自动数据备份触发策略，periodically:自动周期备份,frequent:高频备份</p>
    */
   BackupTriggerStrategy?: string
   /**
-   * 保险箱信息
+   * <p>保险箱信息</p>
    */
   AutoCopyVaults?: Array<CreateBackupVaultItem>
 }
@@ -3113,7 +3122,7 @@ export interface ProxyGroupRwInfo {
    */
   InstanceWeights?: Array<ProxyInstanceWeight>
   /**
-   * <p>是否开通读写节点，yse-是，no-否</p>
+   * <p>是否开通读写节点</p><p>枚举值：</p><ul><li>yes： 是</li><li>no： 否</li></ul>
    */
   OpenRw?: string
   /**
@@ -4019,63 +4028,63 @@ export interface DescribeRedoLogsRequest {
  */
 export interface LibraDBClusterSrcInfo {
   /**
-   * 源端类型
+   * <p>源端类型</p>
    */
   SrcInstanceType: string
   /**
-   * 网络类型
+   * <p>网络类型</p>
    */
   AccessType?: string
   /**
-   * 源端实例ID
+   * <p>源端实例ID</p>
    */
   SrcInstanceId?: string
   /**
-   * 源端集群ID
+   * <p>源端集群ID</p>
    */
   SrcClusterId?: string
   /**
-   * 地址
+   * <p>地址</p>
    */
   IP?: string
   /**
-   * 端口
+   * <p>端口</p>
    */
   Port?: string
   /**
-   * 用户名
+   * <p>用户名</p>
    */
   User?: string
   /**
-   * 密码
+   * <p>密码</p>
    */
   Password?: string
   /**
-   * 源端sql_mode
+   * <p>源端sql_mode</p>
    */
   SqlMode?: string
   /**
-   * 源端应用id
+   * <p>源端应用id</p>
    */
   SrcAppId?: number
   /**
-   * 源端账号
+   * <p>源端账号</p>
    */
   SrcUin?: string
   /**
-   * 源端子账号
+   * <p>源端子账号</p>
    */
   SrcSubAccountUin?: string
   /**
-   * 账号
+   * <p>账号</p>
    */
   AccountMode?: string
   /**
-   * 源端实例地域
+   * <p>源端实例地域</p>
    */
   Region?: string
   /**
-   * 对源端实例的操作
+   * <p>对源端实例的操作</p>
    */
   Operation?: string
 }
@@ -5154,47 +5163,47 @@ export interface CloseProxyEndPointRequest {
  */
 export interface LibraDBInstanceInitInfo {
   /**
-   * cpu
+   * <p>cpu</p>
    */
   Cpu?: number
   /**
-   * 内存
+   * <p>内存</p>
    */
   Memory?: number
   /**
-   * 硬盘
+   * <p>硬盘</p>
    */
   StorageSize?: number
   /**
-   * 存储类型
+   * <p>存储类型</p>
    */
   StorageType?: string
   /**
-   * 实例类型
+   * <p>实例类型</p>
    */
   InstanceType?: string
   /**
-   * 实例版本
+   * <p>实例版本</p>
    */
   LibraDBVersion?: string
   /**
-   * 实例数量
+   * <p>实例数量</p>
    */
   InstanceCount?: number
   /**
-   * vpc id
+   * <p>vpc id</p>
    */
   VpcId?: string
   /**
-   * subnet id
+   * <p>subnet id</p>
    */
   SubnetId?: string
   /**
-   * 端口
+   * <p>端口</p>
    */
   Port?: number
   /**
-   * 购买实例副本数
+   * <p>购买实例副本数</p>
    */
   ReplicasNum?: number
 }
@@ -5385,11 +5394,11 @@ export interface ProxyEndPointItem {
    */
   OpenConnectionPool?: string
   /**
-   * <p>连接池类型</p><p>枚举值：</p><ul><li>SessionConnectionPool： 会话级连接池</li><li>TransactionConnectionPool： 事物级连接池</li></ul>
+   * <p>连接池类型</p><p>枚举值：</p><ul><li>SessionConnectionPool： 会话级连接池</li><li>TransactionConnectionPool： 事务级连接池</li></ul>
    */
   ConnectionPoolType?: string
   /**
-   * <p>连接池阀值</p>
+   * <p>连接池阈值</p>
    */
   ConnectionPoolTimeOut?: number
 }
@@ -7712,71 +7721,71 @@ export interface SaleZone {
  */
 export interface InstanceSet {
   /**
-   * 数据库模式
+   * <p>数据库模式</p>
    */
   DbMode?: string
   /**
-   * cpu核数
+   * <p>cpu核数</p>
    */
   InstanceCpu?: number
   /**
-   * 实例类型
+   * <p>实例类型</p>
    */
   InstanceDeviceType?: string
   /**
-   * 实例ID
+   * <p>实例ID</p>
    */
   InstanceId?: string
   /**
-   * 内存
+   * <p>内存</p>
    */
   InstanceMemory?: number
   /**
-   * 实例名称
+   * <p>实例名称</p>
    */
   InstanceName?: string
   /**
-   * 实例角色
+   * <p>实例角色</p>
    */
   InstanceRole?: string
   /**
-   * 实例状态
+   * <p>实例状态</p>
    */
   InstanceStatus?: string
   /**
-   * 状态描述
+   * <p>状态描述</p>
    */
   InstanceStatusDesc?: string
   /**
-   * 硬盘
+   * <p>硬盘</p>
    */
   InstanceStorage?: number
   /**
-   * 硬盘类型
+   * <p>硬盘类型</p>
    */
   InstanceStorageType?: string
   /**
-   * 引擎类型
+   * <p>引擎类型</p>
    */
   InstanceType?: string
   /**
-   * 持续的时间
+   * <p>持续的时间</p>
    */
   MaintainDuration?: number
   /**
-   * 执行开始时间(距离0点的秒数)
+   * <p>执行开始时间(距离0点的秒数)</p>
    */
   MaintainStartTime?: number
   /**
-   * 可以执行的时间，枚举值：["Mon","Tue","Wed","Thu","Fri", "Sat", "Sun"]
+   * <p>可以执行的时间，枚举值：[&quot;Mon&quot;,&quot;Tue&quot;,&quot;Wed&quot;,&quot;Thu&quot;,&quot;Fri&quot;, &quot;Sat&quot;, &quot;Sun&quot;]</p>
    */
   MaintainWeekDays?: Array<string>
   /**
-   * 节点列表
+   * <p>节点列表</p>
    */
   NodeList?: Array<string>
   /**
-   * 实例任务
+   * <p>实例任务</p>
    */
   InstanceTasks?: Array<ObjectTask>
 }
@@ -8397,6 +8406,10 @@ export interface CynosdbInstanceDetail {
    * <p>实例Serverless弹性信息</p>
    */
   ServerlessQuotaInfo?: InstanceServerlessQuotaInfo
+  /**
+   * <p>横弹组ID</p>
+   */
+  ServerlessGroupId?: string
 }
 
 /**
@@ -10000,15 +10013,15 @@ export interface ModifyResourcePackageClustersRequest {
  */
 export interface RuleFilters {
   /**
-   * 审计规则过滤条件的参数名称。可选值：host – 客户端 IP；user – 数据库账户；dbName – 数据库名称；sqlType-SQL类型；sql-sql语句；affectRows -影响行数；sentRows-返回行数；checkRows-扫描行数；execTime-执行时间。
+   * <p>审计规则过滤条件的参数名称。可选值：host – 客户端 IP；user – 数据库账户；dbName – 数据库名称；sqlType-SQL类型；sql-sql语句；affectRows -影响行数；sentRows-返回行数；checkRows-扫描行数；execTime-执行时间。</p>
    */
   Type: string
   /**
-   * 审计规则过滤条件的匹配类型。可选值：INC – 包含；EXC – 不包含；EQS – 等于；NEQ – 不等于；REG-正则；GT-大于；LT-小于。
+   * <p>审计规则过滤条件的匹配类型。可选值：INC – 包含；EXC – 不包含；EQS – 等于；NEQ – 不等于；REG-正则；GT-大于；LT-小于。</p>
    */
   Compare: string
   /**
-   * 审计规则过滤条件的匹配值。
+   * <p>审计规则过滤条件的匹配值。</p>
    */
   Value: Array<string>
 }
@@ -11929,39 +11942,39 @@ export interface DescribeBackupDownloadUrlResponse {
  */
 export interface TradePrice {
   /**
-   * 预付费模式下资源总价，不包含优惠，单位:分
+   * <p>预付费模式下资源总价，不包含优惠，单位:分</p>
    */
   TotalPrice?: number
   /**
-   * 总的折扣，100表示100%不打折
+   * <p>总的折扣，100表示100%不打折</p>
    */
   Discount?: number
   /**
-   * 预付费模式下的优惠后总价, 单位: 分,例如用户享有折扣 =TotalPrice × Discount
+   * <p>预付费模式下的优惠后总价, 单位: 分,例如用户享有折扣 =TotalPrice × Discount</p>
    */
   TotalPriceDiscount?: number
   /**
-   * 后付费模式下的单位资源价格，不包含优惠，单位:分
+   * <p>后付费模式下的单位资源价格，不包含优惠，单位:分</p>
    */
   UnitPrice?: number
   /**
-   * 优惠后后付费模式下的单位资源价格, 单位: 分,例如用户享有折扣=UnitPricet × Discount
+   * <p>优惠后，后付费模式下的单位资源价格, 单位: 分,例如用户享有折扣=UnitPrice × Discount</p>
    */
   UnitPriceDiscount?: number
   /**
-   * 计费价格单位
+   * <p>计费价格单位</p>
    */
   ChargeUnit?: string
   /**
-   * 高精度下不包含优惠价格
+   * <p>高精度下不包含优惠价格</p>
    */
   UnitPriceHighPrecision?: string
   /**
-   * 高精度下优惠后价格
+   * <p>高精度下优惠后价格</p>
    */
   UnitPriceDiscountHighPrecision?: string
   /**
-   * 货币单位
+   * <p>货币单位</p>
    */
   AmountUnit?: string
 }
@@ -14351,29 +14364,29 @@ export interface CreateBackupVaultItem {
  */
 export interface ClusterSlaveData {
   /**
-   * 旧主可用区
+   * <p>旧主可用区</p>
    */
   OldMasterZone?: string
   /**
-   * 旧从可用区
+   * <p>旧从可用区</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   OldSlaveZone?: Array<string>
   /**
-   * 新主可用区
+   * <p>新主可用区</p>
    */
   NewMasterZone?: string
   /**
-   * 新从可用区
+   * <p>新从可用区</p>
 注意：此字段可能返回 null，表示取不到有效值。
    */
   NewSlaveZone?: Array<string>
   /**
-   * 新从可用区属性
+   * <p>新从可用区属性</p>
    */
   NewSlaveZoneAttr?: Array<SlaveZoneAttrItem>
   /**
-   * 旧可用区属性
+   * <p>旧可用区属性</p>
    */
   OldSlaveZoneAttr?: Array<SlaveZoneAttrItem>
 }
@@ -14691,6 +14704,10 @@ export interface ProxyGroup {
    * <p>读写节点开通数据库代理</p>
    */
   OpenRw?: string
+  /**
+   * <p>横弹组ID</p>
+   */
+  ServerlessGroupId?: string
   /**
    * <p>创建时间</p>
    */
@@ -15427,23 +15444,23 @@ export interface ModifyAccountDescriptionRequest {
  */
 export interface IntegrateInstanceInfo {
   /**
-   * 实例cpu
+   * <p>实例cpu</p>
    */
   Cpu: number
   /**
-   * 实例内存
+   * <p>实例内存</p>
    */
   Memory: number
   /**
-   * 实例类型 rw/ro
+   * <p>实例类型 rw/ro</p>
    */
   InstanceType: string
   /**
-   * 实例个数,范围[1,15]
+   * <p>实例个数,范围[1,15]</p>
    */
   InstanceCount: number
   /**
-   * 实例机器类型 common-公通用型,exclusive-独享型
+   * <p>实例机器类型。</p><p>枚举值：</p><ul><li>common： 通用型</li><li>exclusive： 独享型</li></ul>
    */
   DeviceType?: string
 }
@@ -15778,7 +15795,7 @@ export interface BackupConfigInfo {
    */
   ReserveDuration?: number
   /**
-   * <p>跨地域备份开启<br>yes-开启<br>no-关闭</p>
+   * <p>跨地域备份开启情况。</p><p>枚举值：</p><ul><li>ON： 开启</li><li>OFF： 关闭</li></ul>
    */
   CrossRegionsEnable?: string
   /**
@@ -15971,15 +15988,15 @@ export interface UpgradeClusterVersionRequest {
  */
 export interface AuditInstanceFilters {
   /**
-   * 过滤条件值。支持InstanceId-实例ID，InstanceName-实例名称，ProjectId-项目ID，TagKey-标签键，Tag-标签（以竖线分割，例：Tagkey|Tagvalue）。
+   * <p>过滤条件值。支持InstanceId-实例ID，InstanceName-实例名称，ProjectId-项目ID，TagKey-标签键，Tag-标签（以竖线分割，例：Tagkey|Tagvalue）。</p>
    */
   Name: string
   /**
-   * true表示精确查找，false表示模糊匹配。
+   * <p>true表示精确查找，false表示模糊匹配。</p>
    */
   ExactMatch: boolean
   /**
-   * 筛选值
+   * <p>筛选值</p>
    */
   Values: Array<string>
 }
@@ -15989,67 +16006,67 @@ export interface AuditInstanceFilters {
  */
 export interface ParamInfo {
   /**
-   * 当前值
+   * <p>当前值</p>
    */
   CurrentValue?: string
   /**
-   * 默认值
+   * <p>默认值</p>
    */
   Default?: string
   /**
-   * 参数为enum/string/bool时，可选值列表
+   * <p>参数为enum/string/bool时，可选值列表</p>
    */
   EnumValue?: Array<string>
   /**
-   * 参数类型为float/integer时的最大值
+   * <p>参数类型为float/integer时的最大值</p>
    */
   Max?: string
   /**
-   * 参数类型为float/integer时的最小值
+   * <p>参数类型为float/integer时的最小值</p>
    */
   Min?: string
   /**
-   * 参数名称
+   * <p>参数名称</p>
    */
   ParamName?: string
   /**
-   * 是否需要重启生效
+   * <p>修改参数后，是否需要重启数据库以使参数生效。</p><p>枚举值：</p><ul><li>0： 不需要重启</li><li>1： 需要重启</li></ul>
    */
   NeedReboot?: number
   /**
-   * 参数类型：integer/float/string/enum/bool
+   * <p>参数类型：integer/float/string/enum/bool</p>
    */
   ParamType?: string
   /**
-   * 匹配类型，multiVal, regex在参数类型是string时使用
+   * <p>匹配类型，multiVal, regex在参数类型是string时使用</p>
    */
   MatchType?: string
   /**
-   * 匹配目标值，当multiVal时，各个key用;分割
+   * <p>匹配目标值，当multiVal时，各个key用;分割</p>
    */
   MatchValue?: string
   /**
-   * 参数描述
+   * <p>参数描述</p>
    */
   Description?: string
   /**
-   * 是否为全局参数
+   * <p>是否为全局参数</p>
    */
   IsGlobal?: number
   /**
-   * 参数是否可修改
+   * <p>参数是否可修改</p>
    */
   ModifiableInfo?: ModifiableInfo
   /**
-   * 是否为函数
+   * <p>是否为函数</p>
    */
   IsFunc?: boolean
   /**
-   * 函数
+   * <p>函数</p>
    */
   Func?: string
   /**
-   * 支持公式的参数的默认公式样式
+   * <p>支持公式的参数的默认公式样式</p>
    */
   FuncPattern?: string
 }
@@ -16215,23 +16232,23 @@ export interface SparseBackupConfigInfo {
  */
 export interface BackupLimitRestriction {
   /**
-   * 限制类型
+   * <p>限制类型</p>
    */
   LimitType?: string
   /**
-   * 该参数仅支持 In， 表示 LimitVpc 指定的vpc可以下载。默认为In
+   * <p>该参数仅支持 In， 表示 LimitVpc 指定的vpc可以下载。默认为In</p>
    */
   VpcComparisonSymbol?: string
   /**
-   * In: 指定的ip可以下载； NotIn: 指定的ip不可以下载
+   * <p>In: 指定的ip可以下载； NotIn: 指定的ip不可以下载</p>
    */
   IpComparisonSymbol?: string
   /**
-   * 限制下载的vpc设置
+   * <p>限制下载的vpc设置</p>
    */
   LimitVpcs?: Array<BackupLimitVpcItem>
   /**
-   * 限制下载的ip设置
+   * <p>限制下载的ip设置</p>
    */
   LimitIps?: Array<string>
 }

@@ -1396,6 +1396,10 @@ export interface Attachments {
    * <p>图片类型</p>
    */
   MimeType?: string
+  /**
+   * <p>原始文件名</p>
+   */
+  FileName?: string
 }
 
 /**

@@ -32079,6 +32079,18 @@ export interface UserItem {
    * <p>是否试用订单</p>
    */
   IsTrialOrder?: number
+  /**
+   * <p>是否到期30天内</p>
+   */
+  IsExpireWithinOneMonth?: number
+  /**
+   * <p>多账号场景下管理者是否购买</p>
+   */
+  ManagerHasOrder?: boolean
+  /**
+   * <p>自购订单是否过期</p>
+   */
+  IsSelfBoughtExpired?: boolean
 }
 
 /**
@@ -41487,6 +41499,10 @@ export interface PublicAssetInfo {
    * <p>资产类型图标</p>
    */
   AssetTypeIconURL?: string
+  /**
+   * <p>DNS验证状态</p><p>枚举值：</p><ul><li>0： 不适用</li><li>1： 验证成功</li><li>2： 验证失败</li></ul>
+   */
+  DNSCheckStatus?: number
 }
 
 /**

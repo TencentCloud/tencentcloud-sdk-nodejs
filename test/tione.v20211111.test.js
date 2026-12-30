@@ -1358,6 +1358,16 @@ it("tione.v20211111.ModifyObjectiveEvaluationMetricsWeights", async function () 
     }
 })
 
+it("tione.v20211111.DestroyBillingResource", async function () {
+    try {
+       const data = await client.DestroyBillingResource({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("tione.v20211111.CreateModelService", async function () {
     try {
        const data = await client.CreateModelService({})
@@ -1511,6 +1521,16 @@ it("tione.v20211111.DescribePresetImageList", async function () {
 it("tione.v20211111.DeleteEvaluationJudgeTemplate", async function () {
     try {
        const data = await client.DeleteEvaluationJudgeTemplate({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("tione.v20211111.DeleteBillingResourceGroup", async function () {
+    try {
+       const data = await client.DeleteBillingResourceGroup({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

@@ -40,6 +40,7 @@ import {
   ServiceCallInfo,
   CosPathInfo,
   BaselineComparisonBrief,
+  DeleteBillingResourceGroupResponse,
   DescribeEvaluationPathNameRequest,
   MountInstanceInfo,
   ResourceInstanceRunningJobInfo,
@@ -77,6 +78,7 @@ import {
   DescribeEvaluationCustomSpecListResponse,
   ClsHighLightItem,
   DescribeRolesResponse,
+  FailResource,
   CreateAggregatedMetricConfigResponse,
   DeleteExportResponse,
   LocalDiskType,
@@ -127,12 +129,13 @@ import {
   DescribeObjectiveEvaluationReuseCandidatesResponse,
   TCPSocketAction,
   ModifyRoleUserGrantResponse,
-  ModifyPerformanceEvaluationConclusionConfigResponse,
+  DeleteBillingResourceGroupRequest,
   GroupResource,
   ScheduledAction,
   EvaluationModelDetailedStatus,
   CreateRoleResponse,
   PodSSHInfo,
+  ModifyBillingResourceGroupPresetResourceRequest,
   ResourceInstanceInfo,
   ModifyBillingResourceGroupEnableModelsRequest,
   DescribeBillingResourceInstanceRunningJobsRequest,
@@ -237,6 +240,7 @@ import {
   ModifyEvaluationModelInfoResponse,
   DeleteEvaluationTemplateRequest,
   DataPoint,
+  ModifyRoleAccessRulesRequest,
   CreateTrainingModelRequest,
   StartCmdInfo,
   Event,
@@ -282,7 +286,7 @@ import {
   CreatePresignedNotebookUrlRequest,
   CreateEvaluationModelInfoResponse,
   DeleteEvaluationModelInfoResponse,
-  ModifyBillingResourceGroupPresetResourceRequest,
+  DestroyBillingResourceRequest,
   MemberInfo,
   DescribeBuildInImagesResponse,
   WorkspaceBriefInfo,
@@ -292,7 +296,7 @@ import {
   DescribeBillingSpecsPriceRequest,
   WhichModel,
   DescribeAnnotatedTaskListResponse,
-  ModifyRoleAccessRulesRequest,
+  DestroyBillingResourceResponse,
   DeleteEvaluationSetResponse,
   DescribeEventsResponse,
   EvaluationCountByDataset,
@@ -697,6 +701,7 @@ import {
   EvalModelInfo,
   SmartRouterComponent,
   CreateSubjectiveEvaluationRequest,
+  ModifyPerformanceEvaluationConclusionConfigResponse,
   SpotOptions,
   DescribeEvaluationComparisonResultsResponse,
   ResourceGroupInfo,
@@ -2128,6 +2133,16 @@ https://cloud.tencent.com/document/product/1278/85305
   }
 
   /**
+   * 释放资源组节点; 适用场景：运行中和异常状态的节点
+   */
+  async DestroyBillingResource(
+    req: DestroyBillingResourceRequest,
+    cb?: (error: string, rep: DestroyBillingResourceResponse) => void
+  ): Promise<DestroyBillingResourceResponse> {
+    return this.request("DestroyBillingResource", req, cb)
+  }
+
+  /**
    * 用于创建、发布一个新的模型服务
    */
   async CreateModelService(
@@ -2285,6 +2300,16 @@ https://cloud.tencent.com/document/product/1278/85305
     cb?: (error: string, rep: DeleteEvaluationJudgeTemplateResponse) => void
   ): Promise<DeleteEvaluationJudgeTemplateResponse> {
     return this.request("DeleteEvaluationJudgeTemplate", req, cb)
+  }
+
+  /**
+   * 删除资源组，支持场景：资源组下节点不存在部署中，运行中，释放中状态
+   */
+  async DeleteBillingResourceGroup(
+    req: DeleteBillingResourceGroupRequest,
+    cb?: (error: string, rep: DeleteBillingResourceGroupResponse) => void
+  ): Promise<DeleteBillingResourceGroupResponse> {
+    return this.request("DeleteBillingResourceGroup", req, cb)
   }
 
   /**

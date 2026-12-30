@@ -18,8 +18,11 @@
 import { AbstractClient } from "../../../common/abstract_client"
 import { ClientConfig } from "../../../common/interface"
 import {
+  AclRuleGroupRef,
+  ModifySecurityGroupRuleSequenceResponse,
   DescribeSecurityGroupRulesRequest,
   CreateNatAclRuleGroupResponse,
+  ModifyAclTemplateResponse,
   ModifyStrategySequenceRequest,
   DispatchStrategyRequest,
   DescribeStrategiesRequest,
@@ -27,26 +30,30 @@ import {
   DescribeRiskListResponse,
   DeleteAccountGroupRequest,
   DescribeNatAclRulesRequest,
+  ModifySecurityGroupRuleSequenceRequest,
   ModifyStrategyRequest,
   DeleteStrategyRequest,
+  AclTemplateInfo,
   ModifyRuleGroupRequest,
   ModifyEdgeAclRuleSequenceResponse,
   DescribeAccountGroupsRequest,
   ModifySecurityGroupRuleRequest,
-  DescribeVpcAclRulesRequest,
+  Account,
   DescribePolicyRiskAccountProductStatsResponse,
   DescribeVpcAclRulesResponse,
   OrganMemberItem,
+  AclTemplateReplica,
   DescribeStrategyResponse,
   DescribeEdgeAclRulesRequest,
+  DescribeAclTemplatesResponse,
   DescribeStrategiesResponse,
   DeleteAccountGroupResponse,
-  DescribeStrategyAccountsRequest,
+  CreateRuleGroupRequest,
   DescribeStrategyDispatchStatusRequest,
-  DeleteStrategyResponse,
+  CreateAclTemplateRequest,
   SecurityGroupRule,
   DeleteSecurityGroupRuleResponse,
-  CreateRuleGroupRequest,
+  DescribeStrategyAccountsRequest,
   SequenceIndex,
   DescribeNatAclRulesResponse,
   CreateAccountGroupRequest,
@@ -58,7 +65,7 @@ import {
   ModifyCfwShareRoleResponse,
   DescribeOrganSummaryResponse,
   DeleteVpcAclRuleRequest,
-  ModifyEdgeAclRuleSequenceRequest,
+  DeleteStrategyResponse,
   StrategyResp,
   RuleGroupResp,
   ModifyAccountGroupRequest,
@@ -72,13 +79,15 @@ import {
   ModifyVpcAclRuleResponse,
   NatAclRuleResp,
   CreateStrategyRequest,
+  DeleteAclTemplateRequest,
   ModifyMemberGroupResponse,
   VpcAclRule,
   CommonFilter,
   ModifyVpcAclRuleSequenceResponse,
-  DeleteRuleGroupResponse,
+  DescribeAclPriorityConfigRequest,
   ModifyCfwManagedRequest,
   CancelIgnorePolicyRiskRequest,
+  DeleteRuleGroupResponse,
   DeleteVpcAclRuleResponse,
   CreateSecurityGroupRuleGroupResponse,
   ModifyMemberGroupRequest,
@@ -91,7 +100,7 @@ import {
   DispatchStrategyResponse,
   DescribeRiskListRequest,
   DescribeSecurityGroupRuleResponse,
-  ModifyCfwShareRoleRequest,
+  ModifyAclPriorityConfigResponse,
   DescribeRiskCategoryStatsResponse,
   MemberInfo,
   ModifyAccountGroupResponse,
@@ -125,35 +134,44 @@ import {
   DeleteNatAclRuleRequest,
   CreateRuleGroupResponse,
   ModifyEdgeAclRuleResponse,
-  Account,
+  DescribeVpcAclRulesRequest,
+  CreateAclTemplateResponse,
   VpcAclRuleResp,
   SecurityGroupRiskPolicy,
   SecGroupRuleResp,
+  AclRuleRef,
   DescribeRiskAnalysisDetailsResponse,
   EdgeAclRuleResp,
-  ModifyRuleGroupResponse,
+  ModifyEdgeAclRuleSequenceRequest,
   CreateEdgeAclRuleRequest,
   CreateVpcAclRuleRequest,
   DescribeRuleGroupsRequest,
   CreateSecurityGroupRuleGroupRequest,
+  DescribeAclPriorityConfigResponse,
   CreateNatAclRuleResponse,
+  ModifyAclTemplateRequest,
   IgnorePolicyRiskRequest,
   CreateAnalyzePolicyTaskResponse,
   PolicyRisk,
   DeleteSecurityGroupRuleRequest,
+  DeleteAclTemplateResponse,
   CreateEdgeAclRuleGroupResponse,
   CreateAnalyzePolicyTaskRequest,
   AccountProductDetailStats,
+  ModifyAclPriorityConfigRequest,
   AccountStatsGroup,
+  ModifyRuleGroupResponse,
   CreateSecurityGroupRuleRequest,
   CreateAccountGroupResponse,
   RiskCategoryItem,
   CancelIgnorePolicyRiskResponse,
   ReceiveAccount,
   AccountGroup,
+  ModifyCfwShareRoleRequest,
   EdgeAclRuleInfo,
   DeleteRuleGroupRequest,
   CreateEdgeAclRuleGroupRequest,
+  DescribeAclTemplatesRequest,
   CreateNatAclRuleRequest,
 } from "./fwm_models"
 
@@ -164,6 +182,16 @@ import {
 export class Client extends AbstractClient {
   constructor(clientConfig: ClientConfig) {
     super("fwm.tencentcloudapi.com", "2025-06-11", clientConfig)
+  }
+
+  /**
+   * 分页查询共享地址模板列表，支持按可使用范围 Scope、模板类型 TmplType、名称/ID 关键字过滤。返回列表元素包含条目数与引用统计。
+   */
+  async DescribeAclTemplates(
+    req: DescribeAclTemplatesRequest,
+    cb?: (error: string, rep: DescribeAclTemplatesResponse) => void
+  ): Promise<DescribeAclTemplatesResponse> {
+    return this.request("DescribeAclTemplates", req, cb)
   }
 
   /**
@@ -267,6 +295,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 修改当前账号的规则优先级生成方式。该配置为全账号级，同时作用于互联网边界、NAT 边界、VPC 边界与企业安全组四类规则组。切换为 auto 时，若存量序号不连续，系统会异步把全部规则组的序号重排为 1..N（顺序不变、数字改变），重排期间禁止修改规则；切换为 manual 不改写任何存量数据。仅集团管理员与委派管理员可调用。
+   */
+  async ModifyAclPriorityConfig(
+    req: ModifyAclPriorityConfigRequest,
+    cb?: (error: string, rep: ModifyAclPriorityConfigResponse) => void
+  ): Promise<ModifyAclPriorityConfigResponse> {
+    return this.request("ModifyAclPriorityConfig", req, cb)
+  }
+
+  /**
    * 删除NAT ACL规则
    */
   async DeleteNatAclRule(
@@ -284,6 +322,26 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: ModifyAccountGroupResponse) => void
   ): Promise<ModifyAccountGroupResponse> {
     return this.request("ModifyAccountGroup", req, cb)
+  }
+
+  /**
+   * 快速排序修改优先级
+   */
+  async ModifySecurityGroupRuleSequence(
+    req: ModifySecurityGroupRuleSequenceRequest,
+    cb?: (error: string, rep: ModifySecurityGroupRuleSequenceResponse) => void
+  ): Promise<ModifySecurityGroupRuleSequenceResponse> {
+    return this.request("ModifySecurityGroupRuleSequence", req, cb)
+  }
+
+  /**
+   * 删除一条共享地址模板。删除前会校验规则引用：若还有 ACL 规则或安全组规则引用该模板则拒绝删除，需先解除引用。删除成功后会同步清理所有成员账号侧的副本(边界防火墙场景直接删 CFW 副本；企业安全组场景标记关联策略 rule_status=3 待用户下发时同步)。
+   */
+  async DeleteAclTemplate(
+    req: DeleteAclTemplateRequest,
+    cb?: (error: string, rep: DeleteAclTemplateResponse) => void
+  ): Promise<DeleteAclTemplateResponse> {
+    return this.request("DeleteAclTemplate", req, cb)
   }
 
   /**
@@ -457,6 +515,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 查询当前账号的规则优先级生成方式。该配置为全账号级，同时作用于互联网边界、NAT 边界、VPC 边界与企业安全组四类规则组。从未配置过的账号返回默认值 auto，此时不落库；只有调用修改接口才会真正写入配置。
+   */
+  async DescribeAclPriorityConfig(
+    req?: DescribeAclPriorityConfigRequest,
+    cb?: (error: string, rep: DescribeAclPriorityConfigResponse) => void
+  ): Promise<DescribeAclPriorityConfigResponse> {
+    return this.request("DescribeAclPriorityConfig", req, cb)
+  }
+
+  /**
    * 查询规则组列表
    */
   async DescribeRuleGroups(
@@ -494,6 +562,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CreateNatAclRuleResponse) => void
   ): Promise<CreateNatAclRuleResponse> {
     return this.request("CreateNatAclRule", req, cb)
+  }
+
+  /**
+   * 修改一条共享地址模板的名称、描述、内容等。内容变更会同步刷新所有已下发的成员账号副本(边界防火墙场景通过 CFW 内部接口 ModifyAddressTemplate；企业安全组场景标记关联策略 rule_status=3 待用户下发时同步)。修改不允许变更 TmplType 和 Scope。
+   */
+  async ModifyAclTemplate(
+    req: ModifyAclTemplateRequest,
+    cb?: (error: string, rep: ModifyAclTemplateResponse) => void
+  ): Promise<ModifyAclTemplateResponse> {
+    return this.request("ModifyAclTemplate", req, cb)
   }
 
   /**
@@ -564,6 +642,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CreateEdgeAclRuleResponse) => void
   ): Promise<CreateEdgeAclRuleResponse> {
     return this.request("CreateEdgeAclRule", req, cb)
+  }
+
+  /**
+   * 修改VPC ACL规则
+   */
+  async ModifyVpcAclRule(
+    req: ModifyVpcAclRuleRequest,
+    cb?: (error: string, rep: ModifyVpcAclRuleResponse) => void
+  ): Promise<ModifyVpcAclRuleResponse> {
+    return this.request("ModifyVpcAclRule", req, cb)
   }
 
   /**
@@ -647,13 +735,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 删除规则（规则组管理）
+   * 创建一条共享地址模板。集团场景下由管理员创建，成功后模板持有于 admin_appid；创建时会同步在所有已开通 CFW 能力的成员账号(CfwCapable=1)上创建 CFW 副本用于规则引用；任一成员副本创建失败将回滚整个创建流程。类型受 Scope 约束：企业安全组(Scope=2)不支持域名模板(TmplType=5)。返回新模板 ID(fwmipt-/fwmdnt-/fwmpt- 前缀)。
    */
-  async DeleteSecurityGroupRule(
-    req: DeleteSecurityGroupRuleRequest,
-    cb?: (error: string, rep: DeleteSecurityGroupRuleResponse) => void
-  ): Promise<DeleteSecurityGroupRuleResponse> {
-    return this.request("DeleteSecurityGroupRule", req, cb)
+  async CreateAclTemplate(
+    req: CreateAclTemplateRequest,
+    cb?: (error: string, rep: CreateAclTemplateResponse) => void
+  ): Promise<CreateAclTemplateResponse> {
+    return this.request("CreateAclTemplate", req, cb)
   }
 
   /**
@@ -667,13 +755,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 修改VPC ACL规则
+   * 删除规则（规则组管理）
    */
-  async ModifyVpcAclRule(
-    req: ModifyVpcAclRuleRequest,
-    cb?: (error: string, rep: ModifyVpcAclRuleResponse) => void
-  ): Promise<ModifyVpcAclRuleResponse> {
-    return this.request("ModifyVpcAclRule", req, cb)
+  async DeleteSecurityGroupRule(
+    req: DeleteSecurityGroupRuleRequest,
+    cb?: (error: string, rep: DeleteSecurityGroupRuleResponse) => void
+  ): Promise<DeleteSecurityGroupRuleResponse> {
+    return this.request("DeleteSecurityGroupRule", req, cb)
   }
 
   /**

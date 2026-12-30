@@ -616,6 +616,20 @@ export interface BaselineComparisonBrief {
 }
 
 /**
+ * DeleteBillingResourceGroup返回参数结构体
+ */
+export interface DeleteBillingResourceGroupResponse {
+  /**
+   * 资源组id
+   */
+  ResourceGroupId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeEvaluationPathName请求参数结构体
  */
 export interface DescribeEvaluationPathNameRequest {
@@ -1593,6 +1607,22 @@ export interface DescribeRolesResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 错误资源信息
+ */
+export interface FailResource {
+  /**
+   * 资源组节点id
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  ResourceId?: string
+  /**
+   * 失败原因
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FailMsg?: string
 }
 
 /**
@@ -2856,13 +2886,17 @@ export interface ModifyRoleUserGrantResponse {
 }
 
 /**
- * ModifyPerformanceEvaluationConclusionConfig返回参数结构体
+ * DeleteBillingResourceGroup请求参数结构体
  */
-export interface ModifyPerformanceEvaluationConclusionConfigResponse {
+export interface DeleteBillingResourceGroupRequest {
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * 资源组id
    */
-  RequestId?: string
+  ResourceGroupId: string
+  /**
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+   */
+  TiProjectId?: string
 }
 
 /**
@@ -2955,6 +2989,16 @@ export interface PodSSHInfo {
    * ssh访问命令
    */
   LoginCommand?: string
+}
+
+/**
+ * ModifyBillingResourceGroupPresetResource请求参数结构体
+ */
+export interface ModifyBillingResourceGroupPresetResourceRequest {
+  /**
+   * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+   */
+  TiProjectId?: string
 }
 
 /**
@@ -5664,6 +5708,11 @@ export interface DataPoint {
 }
 
 /**
+ * ModifyRoleAccessRules请求参数结构体
+ */
+export type ModifyRoleAccessRulesRequest = null
+
+/**
  * CreateTrainingModel请求参数结构体
  */
 export interface CreateTrainingModelRequest {
@@ -7122,9 +7171,18 @@ export interface DeleteEvaluationModelInfoResponse {
 }
 
 /**
- * ModifyBillingResourceGroupPresetResource请求参数结构体
+ * DestroyBillingResource请求参数结构体
  */
-export interface ModifyBillingResourceGroupPresetResourceRequest {
+export interface DestroyBillingResourceRequest {
+  /**
+   * 资源组节点id列表
+注意: 单次最多100个
+   */
+  ResourceIds: Array<string>
+  /**
+   * 资源组id
+   */
+  ResourceGroupId: string
   /**
    * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
    */
@@ -7287,9 +7345,19 @@ export interface DescribeAnnotatedTaskListResponse {
 }
 
 /**
- * ModifyRoleAccessRules请求参数结构体
+ * DestroyBillingResource返回参数结构体
  */
-export type ModifyRoleAccessRulesRequest = null
+export interface DestroyBillingResourceResponse {
+  /**
+   * 节点失败详情
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  FailResources?: Array<FailResource>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
 
 /**
  * DeleteEvaluationSet返回参数结构体
@@ -17744,6 +17812,16 @@ export interface CreateSubjectiveEvaluationRequest {
    * <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
    */
   ResourceSupplyAttribute?: ResourceSupplyAttribute
+}
+
+/**
+ * ModifyPerformanceEvaluationConclusionConfig返回参数结构体
+ */
+export interface ModifyPerformanceEvaluationConclusionConfigResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**

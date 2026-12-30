@@ -5070,10 +5070,6 @@ export interface ModifyLiveSmartEraseTemplateRequest {
    */
   AudioTextBizType?: string
   /**
-   * <p>展示模式，取值 1:延时稳态展示; 3.实时动态展示。默认1 。</p>
-   */
-  DisplayMode?: number
-  /**
    * <p>字幕延迟展示时间,单位毫秒。默认10000。</p>
    */
   DisplayDelayTime?: number
@@ -7011,10 +7007,6 @@ export interface CreateLiveSmartEraseTemplateRequest {
    * <p>天御音频文本审核策略BizType  ShortAudio 。</p><p>取值为DescribeAuditTemplates返回的SceneInfos下BizInfos里面的对应的StrategyType为&quot;Text&quot;的BizType值</p>
    */
   AudioTextBizType?: string
-  /**
-   * <p>展示模式，取值 1:延时稳态展示; 3.实时动态展示。默认1 。</p>
-   */
-  DisplayMode?: number
   /**
    * <p>字幕延迟展示时间,单位毫秒。默认10000。</p>
    */

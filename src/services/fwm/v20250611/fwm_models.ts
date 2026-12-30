@@ -16,6 +16,34 @@
  */
 
 /**
+ * 引用了某共享模板的规则组信息
+ */
+export interface AclRuleGroupRef {
+  /**
+   * <p>规则组Id</p>
+   */
+  GroupId?: string
+  /**
+   * <p>规则组名称</p>
+   */
+  GroupName?: string
+  /**
+   * <p>所属产品</p>
+   */
+  Product?: string
+}
+
+/**
+ * ModifySecurityGroupRuleSequence返回参数结构体
+ */
+export interface ModifySecurityGroupRuleSequenceResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeSecurityGroupRules请求参数结构体
  */
 export interface DescribeSecurityGroupRulesRequest {
@@ -45,6 +73,16 @@ export interface CreateNatAclRuleGroupResponse {
    * 创建的规则组ID
    */
   GroupId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
+ * ModifyAclTemplate返回参数结构体
+ */
+export interface ModifyAclTemplateResponse {
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -182,6 +220,20 @@ export interface DescribeNatAclRulesRequest {
 }
 
 /**
+ * ModifySecurityGroupRuleSequence请求参数结构体
+ */
+export interface ModifySecurityGroupRuleSequenceRequest {
+  /**
+   * 优先级列表
+   */
+  Sequences?: Array<SequenceIndex>
+  /**
+   * 规则组Id
+   */
+  GroupId?: string
+}
+
+/**
  * ModifyStrategy请求参数结构体
  */
 export interface ModifyStrategyRequest {
@@ -215,6 +267,68 @@ export interface DeleteStrategyRequest {
    * 策略Id列表
    */
   StrategyIds?: Array<string>
+}
+
+/**
+ * 共享地址模板信息，用于列表页返回单条模板
+ */
+export interface AclTemplateInfo {
+  /**
+   * <p>模板Id</p>
+   */
+  TemplateId?: string
+  /**
+   * <p>模板类型</p><p>枚举值：</p><ul><li>1： IP模板</li><li>5： 域名模板</li><li>6： 端口模板</li></ul>
+   */
+  TemplateType?: number
+  /**
+   * <p>可使用范围: 1-边界防火墙, 2-企业安全组</p>
+   */
+  Scope?: number
+  /**
+   * <p>模板名称</p>
+   */
+  TemplateName?: string
+  /**
+   * <p>模板内容</p>
+   */
+  TemplateContent?: string
+  /**
+   * <p>模板副本列表</p>
+   */
+  Replicas?: Array<AclTemplateReplica>
+  /**
+   * <p>协议类型(端口模板专用): TCP/UDP/ANY</p>
+   */
+  ProtocolType?: string
+  /**
+   * <p>IP版本(IP模板专用): 0-IPv4, 1-IPv6</p>
+   */
+  IpVersion?: number
+  /**
+   * <p>模板描述</p>
+   */
+  TemplateDesc?: string
+  /**
+   * <p>模板条目数量</p>
+   */
+  ItemCount?: number
+  /**
+   * <p>关联规则</p>
+   */
+  RelatedRules?: Array<AclRuleRef>
+  /**
+   * <p>关联规则组</p>
+   */
+  RelatedRuleGroups?: Array<AclRuleGroupRef>
+  /**
+   * <p>创建时间</p>
+   */
+  CreateTime?: string
+  /**
+   * <p>更新时间</p>
+   */
+  UpdateTime?: string
 }
 
 /**
@@ -282,25 +396,45 @@ export interface ModifySecurityGroupRuleRequest {
 }
 
 /**
- * DescribeVpcAclRules请求参数结构体
+ * 账号基本信息，主要有 Uin 和 AppId
  */
-export interface DescribeVpcAclRulesRequest {
+export interface Account {
   /**
-   * 规则组ID
+   * <p>租户appid</p>
    */
-  GroupId: string
+  AppId?: string
   /**
-   * 过滤条件
+   * <p>租户uin</p>
    */
-  Filters?: Array<CommonFilter>
+  Uin?: string
   /**
-   * 偏移量
+   * <p>剩余可用额度</p>
    */
-  Offset?: number
+  RemainQuota?: number
   /**
-   * 数量
+   * <p>租户名称</p>
    */
-  Limit?: number
+  Nickname?: string
+  /**
+   * <p>下发规则数</p>
+   */
+  DispatchRuleNum?: number
+  /**
+   * <p>产品已有规则数</p>
+   */
+  OriginRuleNum?: number
+  /**
+   * <p>总额度</p>
+   */
+  TotalQuota?: number
+  /**
+   * <p>成员Id</p>
+   */
+  MemberId?: string
+  /**
+   * <p>成员信息</p>
+   */
+  Member?: MemberInfo
 }
 
 /**
@@ -495,6 +629,24 @@ export interface OrganMemberItem {
 }
 
 /**
+ * 共享地址模板副本
+ */
+export interface AclTemplateReplica {
+  /**
+   * <p>成员信息</p>
+   */
+  Member?: MemberInfo
+  /**
+   * <p>模板副本CFW侧uuid</p>
+   */
+  CfwUuid?: string
+  /**
+   * <p>模板副本CFW侧tmplId</p>
+   */
+  CfwTmplId?: string
+}
+
+/**
  * DescribeStrategy返回参数结构体
  */
 export interface DescribeStrategyResponse {
@@ -543,6 +695,40 @@ export interface DescribeEdgeAclRulesRequest {
 }
 
 /**
+ * DescribeAclTemplates返回参数结构体
+ */
+export interface DescribeAclTemplatesResponse {
+  /**
+   * <p>总记录数</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>共享地址模板列表</p>
+   */
+  AclTemplates?: Array<AclTemplateInfo>
+  /**
+   * <p>模板名称列表</p>
+   */
+  NameList?: Array<string>
+  /**
+   * <p>ip模板个数</p>
+   */
+  IpTemplateCount?: number
+  /**
+   * <p>域名模板个数</p>
+   */
+  DomainTemplateCount?: number
+  /**
+   * <p>端口模板个数</p>
+   */
+  PortTemplateCount?: number
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeStrategies返回参数结构体
  */
 export interface DescribeStrategiesResponse {
@@ -571,17 +757,17 @@ export interface DeleteAccountGroupResponse {
 }
 
 /**
- * DescribeStrategyAccounts请求参数结构体
+ * CreateRuleGroup请求参数结构体
  */
-export interface DescribeStrategyAccountsRequest {
+export interface CreateRuleGroupRequest {
   /**
-   * 下发产品 secgroup // 企业安全组
+   * <p>规则组名称，不可为空，最长50字符（按字符数计，中文按1个字符计）</p>
    */
-  Product: string
+  GroupName?: string
   /**
-   * 筛选器
+   * <p>规则组归属产品。enterprise_sg-企业安全组，cfw_vpc_acl-VPC边界防火墙，cfw_nat_acl-NAT边界防火墙，cfw_edge_acl-互联网边界防火墙。必填，不接受 all</p>
    */
-  Filters?: Array<CommonFilter>
+  Product?: string
 }
 
 /**
@@ -595,13 +781,37 @@ export interface DescribeStrategyDispatchStatusRequest {
 }
 
 /**
- * DeleteStrategy返回参数结构体
+ * CreateAclTemplate请求参数结构体
  */
-export interface DeleteStrategyResponse {
+export interface CreateAclTemplateRequest {
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>可使用范围: 1-边界防火墙(互联网/VPC/NAT), 2-企业安全组。不传默认1</p>
    */
-  RequestId?: string
+  Scope?: number
+  /**
+   * <p>模板类型 1-IP, 5-域名, 6-端口</p><p>枚举值：</p><ul><li>1： IP</li><li>5： 域名</li><li>6： 端口</li></ul>
+   */
+  TemplateType?: number
+  /**
+   * <p>模板名称</p>
+   */
+  TemplateName?: string
+  /**
+   * <p>模板描述</p>
+   */
+  TemplateDesc?: string
+  /**
+   * <p>模板内容</p>
+   */
+  TemplateContent?: string
+  /**
+   * <p>协议类型(端口模板专用): TCP/UDP/ANY。非端口模板留空</p>
+   */
+  ProtocolType?: string
+  /**
+   * <p>IP版本(IP模板专用): 0-IPv4, 1-IPv6。非IP模板留0</p>
+   */
+  IpVersion?: number
 }
 
 /**
@@ -693,17 +903,17 @@ export interface DeleteSecurityGroupRuleResponse {
 }
 
 /**
- * CreateRuleGroup请求参数结构体
+ * DescribeStrategyAccounts请求参数结构体
  */
-export interface CreateRuleGroupRequest {
+export interface DescribeStrategyAccountsRequest {
   /**
-   * <p>规则组名称，不可为空，最长50字符（按字符数计，中文按1个字符计）</p>
+   * 下发产品 secgroup // 企业安全组
    */
-  GroupName?: string
+  Product: string
   /**
-   * <p>规则组归属产品。enterprise_sg-企业安全组，cfw_vpc_acl-VPC边界防火墙，cfw_nat_acl-NAT边界防火墙，cfw_edge_acl-互联网边界防火墙。必填，不接受 all</p>
+   * 筛选器
    */
-  Product?: string
+  Filters?: Array<CommonFilter>
 }
 
 /**
@@ -859,21 +1069,13 @@ export interface DeleteVpcAclRuleRequest {
 }
 
 /**
- * ModifyEdgeAclRuleSequence请求参数结构体
+ * DeleteStrategy返回参数结构体
  */
-export interface ModifyEdgeAclRuleSequenceRequest {
+export interface DeleteStrategyResponse {
   /**
-   * 出入站方向 0=出向，1=入向
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  Direction: number
-  /**
-   * 规则组ID
-   */
-  GroupId?: string
-  /**
-   * 规则序号调整列表，必须包含所有受影响的规则
-   */
-  Sequences?: Array<SequenceIndex>
+  RequestId?: string
 }
 
 /**
@@ -1388,6 +1590,16 @@ export interface CreateStrategyRequest {
 }
 
 /**
+ * DeleteAclTemplate请求参数结构体
+ */
+export interface DeleteAclTemplateRequest {
+  /**
+   * <p>模板Id</p>
+   */
+  TemplateId?: string
+}
+
+/**
  * ModifyMemberGroup返回参数结构体
  */
 export interface ModifyMemberGroupResponse {
@@ -1491,14 +1703,9 @@ export interface ModifyVpcAclRuleSequenceResponse {
 }
 
 /**
- * DeleteRuleGroup返回参数结构体
+ * DescribeAclPriorityConfig请求参数结构体
  */
-export interface DeleteRuleGroupResponse {
-  /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-   */
-  RequestId?: string
-}
+export type DescribeAclPriorityConfigRequest = null
 
 /**
  * ModifyCfwManaged请求参数结构体
@@ -1526,6 +1733,16 @@ export interface CancelIgnorePolicyRiskRequest {
    * 成员Id
    */
   MemberId?: string
+}
+
+/**
+ * DeleteRuleGroup返回参数结构体
+ */
+export interface DeleteRuleGroupResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -1713,21 +1930,21 @@ export interface DescribeSecurityGroupRuleResponse {
 }
 
 /**
- * ModifyCfwShareRole请求参数结构体
+ * ModifyAclPriorityConfig返回参数结构体
  */
-export interface ModifyCfwShareRoleRequest {
+export interface ModifyAclPriorityConfigResponse {
   /**
-   * 云防火墙共享角色，取值：sharer（共享者）、user（使用者）、none（无共享角色）。共享者→使用者禁止直接变更，需先设为 none
+   * 修改后实际生效的优先级生成方式
    */
-  CfwShareRole: string
+  Mode?: string
   /**
-   * 使用者Id
+   * 重刷相关错误信息。为空串表示无错误；非空时可能为「任务已创建但入队失败，将自动重试」或具体错误原因。仅用于排查与提示，不影响配置本身是否生效
    */
-  UserMemberId: string
+  RenumberError?: string
   /**
-   * 共享者账号ID，CfwShareRole 为 user 时必填
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  SharerMemberId?: string
+  RequestId?: string
 }
 
 /**
@@ -2534,45 +2751,39 @@ export interface ModifyEdgeAclRuleResponse {
 }
 
 /**
- * 账号基本信息，主要有 Uin 和 AppId
+ * DescribeVpcAclRules请求参数结构体
  */
-export interface Account {
+export interface DescribeVpcAclRulesRequest {
   /**
-   * <p>租户appid</p>
+   * 规则组ID
    */
-  AppId?: string
+  GroupId: string
   /**
-   * <p>租户uin</p>
+   * 过滤条件
    */
-  Uin?: string
+  Filters?: Array<CommonFilter>
   /**
-   * <p>剩余可用额度</p>
+   * 偏移量
    */
-  RemainQuota?: number
+  Offset?: number
   /**
-   * <p>租户名称</p>
+   * 数量
    */
-  Nickname?: string
+  Limit?: number
+}
+
+/**
+ * CreateAclTemplate返回参数结构体
+ */
+export interface CreateAclTemplateResponse {
   /**
-   * <p>下发规则数</p>
+   * <p>模板Id</p>
    */
-  DispatchRuleNum?: number
+  TemplateId?: string
   /**
-   * <p>产品已有规则数</p>
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  OriginRuleNum?: number
-  /**
-   * <p>总额度</p>
-   */
-  TotalQuota?: number
-  /**
-   * <p>成员Id</p>
-   */
-  MemberId?: string
-  /**
-   * <p>成员信息</p>
-   */
-  Member?: MemberInfo
+  RequestId?: string
 }
 
 /**
@@ -2875,6 +3086,32 @@ export interface SecGroupRuleResp {
 }
 
 /**
+ * 引用了某共享模板的单条规则信息
+ */
+export interface AclRuleRef {
+  /**
+   * <p>规则Id</p>
+   */
+  RuleId?: string
+  /**
+   * <p>规则组Id</p>
+   */
+  GroupId?: string
+  /**
+   * <p>规则组名称</p>
+   */
+  GroupName?: string
+  /**
+   * <p>所属产品</p>
+   */
+  Product?: string
+  /**
+   * <p>规则描述</p>
+   */
+  Description?: string
+}
+
+/**
  * DescribeRiskAnalysisDetails返回参数结构体
  */
 export interface DescribeRiskAnalysisDetailsResponse {
@@ -3047,13 +3284,21 @@ export interface EdgeAclRuleResp {
 }
 
 /**
- * ModifyRuleGroup返回参数结构体
+ * ModifyEdgeAclRuleSequence请求参数结构体
  */
-export interface ModifyRuleGroupResponse {
+export interface ModifyEdgeAclRuleSequenceRequest {
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * 出入站方向 0=出向，1=入向
    */
-  RequestId?: string
+  Direction: number
+  /**
+   * 规则组ID
+   */
+  GroupId?: string
+  /**
+   * 规则序号调整列表，必须包含所有受影响的规则
+   */
+  Sequences?: Array<SequenceIndex>
 }
 
 /**
@@ -3133,6 +3378,24 @@ export interface CreateSecurityGroupRuleGroupRequest {
 }
 
 /**
+ * DescribeAclPriorityConfig返回参数结构体
+ */
+export interface DescribeAclPriorityConfigResponse {
+  /**
+   * 优先级生成方式。auto=系统自动分配，序号始终保持 1..N 连续，插入冲突时自动让位、删除时自动收敛；manual=手动指定，序号由用户自行填写，仅要求同一规则组内唯一，可不连续
+   */
+  Mode?: string
+  /**
+   * 是否为系统默认值。true 表示该账号从未配置过，当前返回的是默认的 auto
+   */
+  IsDefault?: boolean
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateNatAclRule返回参数结构体
  */
 export interface CreateNatAclRuleResponse {
@@ -3144,6 +3407,32 @@ export interface CreateNatAclRuleResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * ModifyAclTemplate请求参数结构体
+ */
+export interface ModifyAclTemplateRequest {
+  /**
+   * <p>模板Id</p>
+   */
+  TemplateId?: string
+  /**
+   * <p>模板名称</p>
+   */
+  TemplateName?: string
+  /**
+   * <p>模板描述</p>
+   */
+  TemplateDesc?: string
+  /**
+   * <p>模板内容</p>
+   */
+  TemplateContent?: string
+  /**
+   * <p>协议类型(端口模板专用): TCP/UDP/ANY。非端口模板留空</p>
+   */
+  ProtocolType?: string
 }
 
 /**
@@ -3265,6 +3554,16 @@ export interface DeleteSecurityGroupRuleRequest {
 }
 
 /**
+ * DeleteAclTemplate返回参数结构体
+ */
+export interface DeleteAclTemplateResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * CreateEdgeAclRuleGroup返回参数结构体
  */
 export interface CreateEdgeAclRuleGroupResponse {
@@ -3352,6 +3651,16 @@ export interface AccountProductDetailStats {
 }
 
 /**
+ * ModifyAclPriorityConfig请求参数结构体
+ */
+export interface ModifyAclPriorityConfigRequest {
+  /**
+   * 优先级生成方式，必填。auto=系统自动分配；manual=手动指定。从 manual 切换为 auto 时，系统会异步将该账号下全部规则组的存量序号重排为 1..N
+   */
+  Mode: string
+}
+
+/**
  * 按账号分组的风险统计数据
  */
 export interface AccountStatsGroup {
@@ -3374,6 +3683,16 @@ export interface AccountStatsGroup {
    * 整改率
    */
   RectifyRate?: string
+}
+
+/**
+ * ModifyRuleGroup返回参数结构体
+ */
+export interface ModifyRuleGroupResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -3544,6 +3863,24 @@ export interface AccountGroup {
 }
 
 /**
+ * ModifyCfwShareRole请求参数结构体
+ */
+export interface ModifyCfwShareRoleRequest {
+  /**
+   * 云防火墙共享角色，取值：sharer（共享者）、user（使用者）、none（无共享角色）。共享者→使用者禁止直接变更，需先设为 none
+   */
+  CfwShareRole: string
+  /**
+   * 使用者Id
+   */
+  UserMemberId: string
+  /**
+   * 共享者账号ID，CfwShareRole 为 user 时必填
+   */
+  SharerMemberId?: string
+}
+
+/**
  * 互联网边界规则
  */
 export interface EdgeAclRuleInfo {
@@ -3631,6 +3968,32 @@ export interface CreateEdgeAclRuleGroupRequest {
    * <p>规则列表</p>
    */
   Rules?: Array<EdgeAclRuleInfo>
+}
+
+/**
+ * DescribeAclTemplates请求参数结构体
+ */
+export interface DescribeAclTemplatesRequest {
+  /**
+   * <p>Filters 统一筛选条件，支持以下 Name：      </p><ul><li>&quot;Scope&quot;        Values=[&quot;1&quot;]          可使用范围: 1-边界防火墙, 2-企业安全组（不传=全部）       </li><li>&quot;TemplateType&quot; Values=[&quot;1&quot;]          模板类型: 1-IP, 5-域名, 6-端口（不传=全部）     </li><li>&quot;TemplateId&quot;   Values=[&quot;fwmipt-xxx&quot;] 模板ID（OperatorType=9 模糊 / 1,7 精确）     </li><li>&quot;TemplateName&quot; Values=[&quot;xxx&quot;]        模板名称（OperatorType=9 模糊 / 1,7 精确）     </li><li>&quot;TemplateDesc&quot; Values=[&quot;xxx&quot;]        模板描述（同上）     </li><li>&quot;Common&quot;       Values=[&quot;关键词&quot;]     名称/ID/描述 全局模糊   OperatorType: 1=等于, 7=in, 9=模糊匹配。</li><li>不传或空数组时返回该 admin 名下全部模板。</li></ul>
+   */
+  Filters?: Array<CommonFilter>
+  /**
+   * <p>分页偏移，默认0</p>
+   */
+  Offset?: number
+  /**
+   * <p>分页大小，默认20，最大100</p>
+   */
+  Limit?: number
+  /**
+   * <p>排序顺序 ASC DESC</p>
+   */
+  Order?: string
+  /**
+   * <p>排序字段 CreateTime/UpadteTime/ReplicaCount</p>
+   */
+  By?: string
 }
 
 /**

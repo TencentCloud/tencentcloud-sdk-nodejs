@@ -108,6 +108,16 @@ it("makers.v20261113.DescribeKVKeys", async function () {
     }
 })
 
+it("makers.v20261113.DescribePlatformMiddlewareEnvs", async function () {
+    try {
+       const data = await client.DescribePlatformMiddlewareEnvs({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("makers.v20261113.DescribePlatformMiddlewareToken", async function () {
     try {
        const data = await client.DescribePlatformMiddlewareToken({})
@@ -241,6 +251,16 @@ it("makers.v20261113.CancelDeployment", async function () {
 it("makers.v20261113.CreateKVNamespace", async function () {
     try {
        const data = await client.CreateKVNamespace({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.DescribePlatformMiddlewareKvBinds", async function () {
+    try {
+       const data = await client.DescribePlatformMiddlewareKvBinds({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok
@@ -618,6 +638,16 @@ it("makers.v20261113.ModifyZoneCustomDomainEnv", async function () {
     }
 })
 
+it("makers.v20261113.ModifyPlatformMiddlewareEnvs", async function () {
+    try {
+       const data = await client.ModifyPlatformMiddlewareEnvs({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
 it("makers.v20261113.DescribeProjectDatabases", async function () {
     try {
        const data = await client.DescribeProjectDatabases({})
@@ -661,6 +691,16 @@ it("makers.v20261113.DeleteTokens", async function () {
 it("makers.v20261113.DescribeTimingFunctionAnalysisData", async function () {
     try {
        const data = await client.DescribeTimingFunctionAnalysisData({})
+       expect(data).to.be.ok
+    } catch(error) {
+      expect(error.requestId).to.be.ok
+      expect(error.code).to.be.ok
+    }
+})
+
+it("makers.v20261113.ModifyPlatformMiddlewareKvBinds", async function () {
+    try {
+       const data = await client.ModifyPlatformMiddlewareKvBinds({})
        expect(data).to.be.ok
     } catch(error) {
       expect(error.requestId).to.be.ok

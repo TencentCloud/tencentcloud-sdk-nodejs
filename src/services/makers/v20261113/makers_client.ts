@@ -33,6 +33,7 @@ import {
   DescribeZoneL7AnalysisDataResponse,
   BindKVNamespaceToProjectRequest,
   DescribeTimingFunctionAnalysisDataResponse,
+  DescribePlatformMiddlewareKvBindsRequest,
   DescribeAgentMetricsByZoneRequest,
   DescribeProjectDatabasesResponse,
   DescribeTimingFunctionAnalysisDataRequest,
@@ -50,6 +51,7 @@ import {
   PutKVRecordRequest,
   EventSubscription,
   DeleteTokensRequest,
+  PlatformMiddlewareKvBindItem,
   CreateEnvironmentResponse,
   CreateZoneCustomDomainRequest,
   DeleteKVNamespaceResponse,
@@ -74,6 +76,8 @@ import {
   AgentMetricPoint,
   DeleteEventSubscriptionsResponse,
   ModifyPlatformMiddlewareRequest,
+  ModifyZoneCustomDomainEnvResponse,
+  ModifyPlatformMiddlewareEnvsResponse,
   CreateKVNamespaceResponse,
   DescribeDatabaseQuotaRequest,
   CloudFunctionStatusCodePoint,
@@ -91,6 +95,7 @@ import {
   DescribeDatabaseObjectsRequest,
   MetricTypeValue,
   BlockProjectResponse,
+  ModifyPlatformMiddlewareKvBindsRequest,
   BlobTimeSeriesItem,
   CloudFunctionMetricsScope,
   FileVerification,
@@ -104,24 +109,27 @@ import {
   CloudFunctionMemDurationPoint,
   ModifyEventSubscriptionsResponse,
   DescribePlatformMiddlewareRequest,
-  RevertDeploymentResponse,
+  ModifyPlatformMiddlewareKvBindsResponse,
   CreateEnvironmentRequest,
   CreateTenantTokenResponse,
   DescribeDatabaseDetailRequest,
   DescribeCloudFunctionMetricsResponse,
+  PlatformMiddlewareEnvItem,
   DescribePlatformMiddlewareTokenResponse,
   CloudFunctionRequestCountPoint,
   ModifyPlatformMiddlewareResponse,
   DescribeDeploymentsRequest,
+  DescribePlatformMiddlewareEnvsResponse,
   Environment,
   AgentZoneProjectMetric,
-  ModifyEnvironmentRequest,
+  DescribePlatformMiddlewareEnvsRequest,
   DeleteEnvironmentResponse,
   DescribeDatabaseObjectsResponse,
   CloudFunctionMaxAvgPoint,
   BlockProjectRequest,
   DescribeKVBindingsRequest,
   DatabaseBinding,
+  PlatformMiddlewareKvBind,
   CancelDeploymentRequest,
   CloudFunctionPathTopItem,
   ModifyProjectEnvsRequest,
@@ -131,6 +139,7 @@ import {
   DescribeBlobStatsResponse,
   ModifyDatabaseBindingResponse,
   DeleteProjectCustomDomainsResponse,
+  ModifyPlatformMiddlewareEnvsRequest,
   CreateDeploymentResponse,
   CreateDeploymentRequest,
   DeleteDatabaseRequest,
@@ -170,6 +179,7 @@ import {
   DescribeProjectsResponse,
   DeleteTokensResponse,
   Database,
+  RevertDeploymentResponse,
   ModifyProjectResponse,
   Deployment,
   AnalysisFilter,
@@ -180,7 +190,7 @@ import {
   BlobStoragePoint,
   DescribeZoneCustomDomainsResponse,
   ModifyProjectRequest,
-  ModifyZoneCustomDomainEnvResponse,
+  ModifyEnvironmentRequest,
   DescribeKVKeysResponse,
   DatabaseFilter,
   DescribeBlobStatsRequest,
@@ -196,6 +206,7 @@ import {
   DescribeDatabaseDetailResponse,
   DescribeEventSubscriptionsResponse,
   DescribeTimingL7StatusCategoryDataRequest,
+  DescribePlatformMiddlewareKvBindsResponse,
   ModifyEnvironmentResponse,
   UnbindDatabaseResponse,
   CreateZoneCustomDomainResponse,
@@ -302,6 +313,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeKVKeysResponse) => void
   ): Promise<DescribeKVKeysResponse> {
     return this.request("DescribeKVKeys", req, cb)
+  }
+
+  /**
+   * 查询指定工作空间（站点）下平台请求中间件的环境变量列表，按创建时间倒序。加密变量的 Value 固定返回空字符串；环境变量注入到 fetch(request, env, ctx) 的 env 上，最多 64 个。
+   */
+  async DescribePlatformMiddlewareEnvs(
+    req: DescribePlatformMiddlewareEnvsRequest,
+    cb?: (error: string, rep: DescribePlatformMiddlewareEnvsResponse) => void
+  ): Promise<DescribePlatformMiddlewareEnvsResponse> {
+    return this.request("DescribePlatformMiddlewareEnvs", req, cb)
   }
 
   /**
@@ -442,6 +463,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: CreateKVNamespaceResponse) => void
   ): Promise<CreateKVNamespaceResponse> {
     return this.request("CreateKVNamespace", req, cb)
+  }
+
+  /**
+   * 查询指定工作空间（站点）下平台请求中间件的 KV 命名空间绑定列表。绑定变量名会以 js_binding 注入运行时成为全局变量，供中间件脚本调用 KV 方法；NamespaceId 即其它 KV 接口里的 OeKvNsId。
+   */
+  async DescribePlatformMiddlewareKvBinds(
+    req: DescribePlatformMiddlewareKvBindsRequest,
+    cb?: (error: string, rep: DescribePlatformMiddlewareKvBindsResponse) => void
+  ): Promise<DescribePlatformMiddlewareKvBindsResponse> {
+    return this.request("DescribePlatformMiddlewareKvBinds", req, cb)
   }
 
   /**
@@ -822,6 +853,16 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 按完整目标列表全量覆盖本站点平台请求中间件的环境变量，最多 64 项；漏传的变量会被删除。保存成功后若中间件已发布，会从 COS 重读原文并重新编译下发 js_mod，不刷新泛域名。成功时返回与查询接口相同的 Envs 结构。
+   */
+  async ModifyPlatformMiddlewareEnvs(
+    req: ModifyPlatformMiddlewareEnvsRequest,
+    cb?: (error: string, rep: ModifyPlatformMiddlewareEnvsResponse) => void
+  ): Promise<ModifyPlatformMiddlewareEnvsResponse> {
+    return this.request("ModifyPlatformMiddlewareEnvs", req, cb)
+  }
+
+  /**
    * 列出某项目已绑定的库，按绑定时间降序。已删除的库不出现。
    */
   async DescribeProjectDatabases(
@@ -869,5 +910,15 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeTimingFunctionAnalysisDataResponse) => void
   ): Promise<DescribeTimingFunctionAnalysisDataResponse> {
     return this.request("DescribeTimingFunctionAnalysisData", req, cb)
+  }
+
+  /**
+   * 按完整目标列表全量覆盖本站点平台请求中间件的 KV 绑定，并刷新本站点全部平台泛域名；传空数组清空全部绑定。一个命名空间在同一站点只能绑定一次，变量名也不能重复。
+   */
+  async ModifyPlatformMiddlewareKvBinds(
+    req: ModifyPlatformMiddlewareKvBindsRequest,
+    cb?: (error: string, rep: ModifyPlatformMiddlewareKvBindsResponse) => void
+  ): Promise<ModifyPlatformMiddlewareKvBindsResponse> {
+    return this.request("ModifyPlatformMiddlewareKvBinds", req, cb)
   }
 }

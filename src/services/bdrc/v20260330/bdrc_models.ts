@@ -16,6 +16,20 @@
  */
 
 /**
+ * CreateFileBackupSource返回参数结构体
+ */
+export interface CreateFileBackupSourceResponse {
+  /**
+   * <p>备份源 ID（bs-xxx）</p>
+   */
+  BackupSourceId?: string
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * DescribeCopyPairsDeniedActions返回参数结构体
  */
 export interface DescribeCopyPairsDeniedActionsResponse {
@@ -199,9 +213,17 @@ export interface DescribeCopyPairsDeniedActionsRequest {
 }
 
 /**
- * ModifySitePairAttribute返回参数结构体
+ * DescribeFileBackupSources返回参数结构体
  */
-export interface ModifySitePairAttributeResponse {
+export interface DescribeFileBackupSourcesResponse {
+  /**
+   * <p>符合条件的总数量。</p>
+   */
+  TotalCount?: number
+  /**
+   * <p>数据源详情</p>
+   */
+  BackupSourceSet?: Array<FileBackupSource>
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -566,6 +588,36 @@ export interface CrossCloudDetails {
 }
 
 /**
+ * CreateFileBackupSource请求参数结构体
+ */
+export interface CreateFileBackupSourceRequest {
+  /**
+   * <p>资源类型（值域=BrcProductType）：云上仅 CFS_AGENT；云下 LOCAL_CVM_AGENT / LOCAL_CFS_AGENT / LOCAL_COS_AGENT。本接口不支持 CVM_AGENT/COS_AGENT。</p><p>枚举值：</p><ul><li>CFS_AGENT： 文件系统备份</li><li>LOCAL_CVM_AGENT： 云下本地虚拟机/物理机备份</li><li>LOCAL_CFS_AGENT： 云下本地NAS备份</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储备份</li></ul>
+   */
+  ResourceType: string
+  /**
+   * <p>云上资源 ID：ResourceType=CFS_AGENT 时必填，为 CFS 文件系统 ID（cfs-xxx）；云下资源（LOCAL_*_AGENT）无需传入</p>
+   */
+  ResourceId?: string
+  /**
+   * <p>备份源名称，最长128个字符</p>
+   */
+  BackupSourceName?: string
+  /**
+   * <p>备份代理与资源网络打通所用 VPC ID：云上 CFS_AGENT 作为网络锚点（可选，缺省经挂载点解析）；云下为代理部署 VPC</p>
+   */
+  VpcId?: string
+  /**
+   * <p>备份代理与资源网络打通所用子网 ID：云上 CFS_AGENT 作为网络锚点（可选，缺省经挂载点解析）；云下为代理部署子网</p>
+   */
+  SubnetId?: string
+  /**
+   * <p>云下 NAS 连接配置，ResourceType=LOCAL_CFS_AGENT 时必填；云上 CFS_AGENT 可选，不传则后端自动解析挂载，传入则以自定义挂载命令覆盖挂载段</p>
+   */
+  FileStorageConfig?: FileStorageConfig
+}
+
+/**
  * CreateDisasterRecoveryVpcMapping返回参数结构体
  */
 export interface CreateDisasterRecoveryVpcMappingResponse {
@@ -708,6 +760,16 @@ export interface VaultDeniedAction {
    * 被禁止的操作列表
    */
   DeniedActions?: Array<DeniedAction>
+}
+
+/**
+ * ModifySitePairAttribute返回参数结构体
+ */
+export interface ModifySitePairAttributeResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -1071,6 +1133,20 @@ export interface ModifyFileBackupPlanRequest {
 }
 
 /**
+ * 数据源操作掩码
+ */
+export interface BackupSourceDeniedAction {
+  /**
+   * <p>数据源ID</p>
+   */
+  BackupSourceId?: string
+  /**
+   * <p>操作掩码列表</p>
+   */
+  DeniedActions?: Array<DeniedAction>
+}
+
+/**
  * RunInstancesWithBackupGroup请求参数结构体
  */
 export interface RunInstancesWithBackupGroupRequest {
@@ -1092,6 +1168,20 @@ export interface DeleteDisasterRecoveryProtectGroupsRequest {
    * 删除容灾保护组ID列表，最多10个
    */
   ProtectGroups: Array<string>
+}
+
+/**
+ * 演练对操作掩码
+ */
+export interface DrillPairDeniedAction {
+  /**
+   * 演练对ID
+   */
+  DrillPairId?: string
+  /**
+   * 被禁止的操作列表（Action名称数组）
+   */
+  DeniedActions?: Array<DeniedAction>
 }
 
 /**
@@ -1180,6 +1270,16 @@ export interface DiskKmsInfo {
    * <p>目标端云盘使用的 KMS ID，只有生产端为加密盘时需要传，不传使用默认 KMS。</p>
    */
   TargetKmsKeyId?: string
+}
+
+/**
+ * DescribeFileBackupSourcesDeniedActions请求参数结构体
+ */
+export interface DescribeFileBackupSourcesDeniedActionsRequest {
+  /**
+   * <p>数据源ID</p>
+   */
+  BackupSourceIds?: Array<string>
 }
 
 /**
@@ -1614,17 +1714,23 @@ export interface ModifyBackupVaultAttributeResponse {
 }
 
 /**
- * 演练对操作掩码
+ * ModifyFileBackupSource返回参数结构体
  */
-export interface DrillPairDeniedAction {
+export interface ModifyFileBackupSourceResponse {
   /**
-   * 演练对ID
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  DrillPairId?: string
+  RequestId?: string
+}
+
+/**
+ * DeleteFileBackupSources返回参数结构体
+ */
+export interface DeleteFileBackupSourcesResponse {
   /**
-   * 被禁止的操作列表（Action名称数组）
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
-  DeniedActions?: Array<DeniedAction>
+  RequestId?: string
 }
 
 /**
@@ -1838,6 +1944,20 @@ export interface DescribeFileBackupObjectsRequest {
    * <p>返回模式</p><p>枚举值：</p><ul><li>all： 返回目录和文件</li><li>dir： 仅返回目录</li><li>file： 仅返回文件（含符号连接）</li></ul>
    */
   ObjectType?: string
+}
+
+/**
+ * DescribeFileBackupSourcesDeniedActions返回参数结构体
+ */
+export interface DescribeFileBackupSourcesDeniedActionsResponse {
+  /**
+   * <p>数据源操作掩码</p>
+   */
+  BackupSourceDeniedActionSet?: Array<BackupSourceDeniedAction>
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
 }
 
 /**
@@ -2083,6 +2203,16 @@ export interface DescribeFileBackupObjectsResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 云下NAS存储备份连接配置
+ */
+export interface FileStorageConfig {
+  /**
+   * <p>挂载云下 NAS 的自定义命令（敏感信息，加密存储；LOCAL_CFS_AGENT 的资源定位键）</p>
+   */
+  MountCommand: string
 }
 
 /**
@@ -2458,6 +2588,16 @@ export interface DescribeDisasterRecoverySupportRegionResponse {
 }
 
 /**
+ * DescribeJobs返回参数结构体
+ */
+export interface DescribeJobsResponse {
+  /**
+   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   */
+  RequestId?: string
+}
+
+/**
  * 演练组关联的演练资源的状态数量统计
  */
 export interface DrilledResourceStatus {
@@ -2730,6 +2870,52 @@ export interface ModifyFileBackupAttributeResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 备份源/恢复目标详情
+ */
+export interface FileBackupSource {
+  /**
+   * <p>数据源ID</p>
+   */
+  BackupSourceId?: string
+  /**
+   * <p>数据源名称</p>
+   */
+  BackupSourceName?: string
+  /**
+   * <p>数据源类型</p><p>枚举值：</p><ul><li>CFS_AGENT： 腾讯云文件存储</li><li>LOCAL_CVM_AGENT： 本地服务器文件（云下虚拟机/物理机）</li><li>LOCAL_CFS_AGENT： 非腾讯云文件存储（云下本地 NAS）</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储</li></ul>
+   */
+  ResourceType?: string
+  /**
+   * <p>备份客户端状态。仅本地服务器文件（LOCAL_CVM_AGENT）场景有值，其余资源类型为空串。</p><p>枚举值：</p><ul><li>online： 已安装在线</li><li>offline： 已安装离线</li><li>uninstalled： 未安装</li><li>installing： 安装中</li><li>unknown： 未知（agent_status 缺失时兜底）</li></ul>
+   */
+  AgentStatus?: string
+  /**
+   * <p>备份点数量</p>
+   */
+  BackupCount?: number
+  /**
+   * <p>最近备份时间</p>
+   */
+  LatestBackupTime?: string
+  /**
+   * <p>数据源注册信息</p>
+   */
+  MediaConfig?: MediaConfig
+  /**
+   * <p>数据源对应的腾讯云资源ID</p>
+   */
+  CloudResourceId?: string
+  /**
+   * <p>创建时间</p>
+   */
+  CreatedTime?: string
+  /**
+   * <p>数据源对应的产品类型。CFS 资源返回文件系统存储类型；非 CFS 资源无存储类型，返回资源类型标识（resourceType）。</p><p>枚举值：</p><ul><li>SD： CFS标准型</li><li>HP： CFS性能型</li><li>TB： CFS Turbo标准型</li><li>TP： CFS Turbo性能型</li><li>THP： CFS Turbo吞吐型</li><li>CFS_AGENT： 腾讯云文件存储（非 CFS 存储类型时返回）</li><li>LOCAL_CVM_AGENT： 本地服务器（非 CFS 时返回）</li><li>LOCAL_CFS_AGENT： 非腾讯云文件存储（非 CFS 时返回）</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储（非 CFS 时返回）</li></ul>
+   */
+  ProductType?: string
 }
 
 /**
@@ -3570,6 +3756,16 @@ export interface ModifyDrillPairAttributeRequest {
 }
 
 /**
+ * DeleteFileBackupSources请求参数结构体
+ */
+export interface DeleteFileBackupSourcesRequest {
+  /**
+   * <p>备份源 ID 列表（bs-xxx/cfs-xxx/ins-xxx），单次最多 100 个</p>
+   */
+  BackupSourceIds: Array<string>
+}
+
+/**
  * CreateAutoBackupPolicy返回参数结构体
  */
 export interface CreateAutoBackupPolicyResponse {
@@ -3803,6 +3999,47 @@ export interface FileInfo {
    * 文件类型。取值包含"dir"、"file"、"symlink"
    */
   Type?: string
+}
+
+/**
+ * 数据源配置信息
+ */
+export interface MediaConfig {
+  /**
+   * <p>所属 VPC ID。云上 CFS 介质为注册期解析的挂载点网络归属，云下介质为注册时落库值。</p>
+   */
+  VpcId?: string
+  /**
+   * <p>所属子网 ID。云上 CFS 介质为注册期解析的挂载点网络归属，云下介质为注册时落库值。</p>
+   */
+  SubnetId?: string
+  /**
+   * <p>挂载命令。仅云下 NAS（LOCAL_CFS_AGENT）类型回显完整挂载命令，其余类型为空串。</p><p>默认值：&quot;&quot;</p>
+   */
+  MountCommand?: string
+  /**
+   * <p>可用区。</p>
+   */
+  Zone?: string
+  /**
+   * <p>该子网已被占用的 IP 列表（由 VpcId、SubnetId 反查得到的跨租户 ENI 占用 IP）。</p>
+   */
+  OccupiedSubnetIps?: Array<string>
+  /**
+   * <p>CFS 文件系统场景；AgentSandbox 标识 AgentCFS，其余值或空串表示普通 TurboFS。</p><p>参数格式：AgentSandbox</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  Scenario?: string
+  /**
+   * <p>挂载点网络形态；CCN 标识挂载点位于 CFS 大账号网络，VPC 或空串表示租户网络。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  NetworkInterface?: string
+  /**
+   * <p>CCN 挂载点关联的云联网 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+   */
+  CcnId?: string
 }
 
 /**
@@ -4243,6 +4480,24 @@ export interface DescribeProtectedInstancesResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * ModifyFileBackupSource请求参数结构体
+ */
+export interface ModifyFileBackupSourceRequest {
+  /**
+   * <p>备份源 ID（bs-xxx/cfs-xxx/ins-xxx）</p>
+   */
+  BackupSourceId: string
+  /**
+   * <p>备份源新名称，最长128个字符；与 FileStorageConfig 至少传入其一</p>
+   */
+  BackupSourceName?: string
+  /**
+   * <p>新的云下 NAS 连接配置（结构体，覆盖式更新）；对 LOCAL_CFS_AGENT 与云上 CFS_AGENT 均生效</p>
+   */
+  FileStorageConfig?: FileStorageConfig
 }
 
 /**
@@ -4873,13 +5128,29 @@ export interface AutomationServiceEnabled {
 }
 
 /**
- * DescribeJobs返回参数结构体
+ * DescribeFileBackupSources请求参数结构体
  */
-export interface DescribeJobsResponse {
+export interface DescribeFileBackupSourcesRequest {
   /**
-   * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+   * <p>过滤条件容器。支持 Name：backup-source-id（bs-xxx 视图ID 单查详情模式，非 bs- 前缀 PARAM_ERROR，凭证字段一律为空）/ cloud-resource-id（腾讯云资源 ID 精确过滤，如cfs-xxx，命中注册行 cloudResourceId 列）/ resource-type（CFS_AGENT / LOCAL_CVM_AGENT / LOCAL_CFS_AGENT / LOCAL_COS_AGENT，非法值 PARAM_ERROR）/backup-type（备份类型大类综合过滤，CVM/CFS/COS，映 resource-type 组合：CFS→CFS_AGENT+LOCAL_CFS_AGENT与 resource-type 同传取交集，非法值 PARAM_ERROR）/backup-source-name（资源名称模糊匹配，与出 BackupSourceName 对齐；多关键词 OR，每个关键词 LIK 模糊匹配）；非法 Name 一律 PARAM_ERROR。</p><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
    */
-  RequestId?: string
+  Filters?: Array<FilterModel>
+  /**
+   * <p>偏移量，默认0</p>
+   */
+  Offset?: number
+  /**
+   * <p>返回数量，默认20，最大100</p>
+   */
+  Limit?: number
+  /**
+   * <p>排序方式</p><p>枚举值：</p><ul><li>ASC： 升序排序</li><li>DESC： 降序排序</li></ul><p>默认值：DESC</p>
+   */
+  Order?: string
+  /**
+   * <p>排序字段</p><p>枚举值：</p><ul><li>CREATE_TIME： 创建时间</li></ul><p>默认值：CREATE_TIME</p>
+   */
+  OrderField?: string
 }
 
 /**

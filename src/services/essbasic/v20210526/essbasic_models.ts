@@ -2061,41 +2061,27 @@ export interface DescribeResourceUrlsByFlowsResponse {
  */
 export interface ChannelCreateFlowGroupByFilesRequest {
   /**
-   * 合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过50个合同。
+   * <p>合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过<font color="red">20</font>个合同。</p>
    */
   FlowFileInfos: Array<FlowFileInfo>
   /**
-   * 合同组的名称（可自定义此名称），长度不能超过200，只能由中文、字母、数字和下划线组成。
+   * <p>合同组的名称（可自定义此名称），长度不能超过200，只能由中文、字母、数字和下划线组成。</p>
    */
   FlowGroupName: string
   /**
-   * 合同的发起企业和发起人信息，<a href="https://qcloudimg.tencent-cloud.cn/raw/b69f8aad306c40b7b78d096e39b2edbb.png" target="_blank">点击查看合同发起企业和人展示的位置</a>
-
-此接口下面信息必填。
-<ul>
-<li>渠道应用标识: <a href="https://qcloudimg.tencent-cloud.cn/raw/a71872de3d540d55451e3e73a2ad1a6e.png" target="_blank">Agent.AppId</a></li>
-<li>第三方平台子客企业标识: Agent.ProxyOrganizationOpenId（合同的发起企业）</li>
-<li>第三方平台子客企业中的员工标识: Agent.ProxyOperator.OpenId （合同的发起人）</li>
-</ul>
-
-合同的发起企业和发起人必需已经完成实名，并加入企业
+   * <p>合同的发起企业和发起人信息，<a href="https://qcloudimg.tencent-cloud.cn/raw/b69f8aad306c40b7b78d096e39b2edbb.png" target="_blank">点击查看合同发起企业和人展示的位置</a></p><p>此接口下面信息必填。</p><ul><li>渠道应用标识: <a href="https://qcloudimg.tencent-cloud.cn/raw/a71872de3d540d55451e3e73a2ad1a6e.png" target="_blank">Agent.AppId</a></li><li>第三方平台子客企业标识: Agent.ProxyOrganizationOpenId（合同的发起企业）</li><li>第三方平台子客企业中的员工标识: Agent.ProxyOperator.OpenId （合同的发起人）</li></ul><p>合同的发起企业和发起人必需已经完成实名，并加入企业</p>
    */
   Agent?: Agent
   /**
-   * 合同组中签署人校验和认证的方式：
-<ul><li>**VerifyCheck**：人脸识别（默认）</li>
-<li>**MobileCheck**：手机号验证</li></ul>
-注意：
-`1. MobileCheck 方式，未实名的个人/自然人签署方无需进行人脸识别实名认证即可查看合同（但签署合同时仍然需要人脸实名），企业签署方需经过人脸认证。`
-`2. 合同组的校验和认证的方式会优先使用，会覆盖合同组中单个合同和合同签署方认证方式的限制配置。`
+   * <p>合同组中签署人校验和认证的方式：</p><ul><li>**VerifyCheck**：人脸识别（默认）</li><li>**MobileCheck**：手机号验证</li></ul>注意：<code>1. MobileCheck 方式，未实名的个人/自然人签署方无需进行人脸识别实名认证即可查看合同（但签署合同时仍然需要人脸实名），企业签署方需经过人脸认证。</code><code>2. 合同组的校验和认证的方式会优先使用，会覆盖合同组中单个合同和合同签署方认证方式的限制配置。</code>
    */
   ApproverVerifyType?: string
   /**
-   * 合同组的签署配置项信息，例如在合同组签署过程中，是否需要对每个子合同进行独立的意愿确认。
+   * <p>合同组的签署配置项信息，例如在合同组签署过程中，是否需要对每个子合同进行独立的意愿确认。</p>
    */
   FlowGroupOptions?: FlowGroupOptions
   /**
-   * 操作者的信息，此参数不用传
+   * <p>操作者的信息，此参数不用传</p>
    * @deprecated
    */
   Operator?: UserInfo
@@ -2963,7 +2949,7 @@ export interface DeleteOrganizationAuthorizationsResponse {
  */
 export interface ChannelCreatePrepareFlowGroupRequest {
   /**
-   * <p>合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过50个合同。</p>
+   * <p>合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过<font color="red">20</font>个合同。</p>
    */
   BaseFlowInfos: Array<BaseFlowInfo>
   /**
@@ -4125,7 +4111,7 @@ export interface FlowGroupOptions {
    */
   SignComponentLimits?: Array<EmbedSignComponentLimit>
   /**
-   * <p>隐藏操作步骤: 具体的控件类型如下</p><ul><li>2 : 补充文件内容</li><li>4 : 发起前合同信息与设置确认</li></ul>注：仅对新版页面生效
+   * <p>隐藏操作步骤: 具体的枚举类型如下</p><ul><li>2 : 补充文件内容</li><li>4 : 发起前合同信息与设置确认</li></ul>注：仅对新版页面生效
    */
   HideOperationSteps?: Array<number | bigint>
 }
@@ -7351,19 +7337,15 @@ export interface DeleteOrganizationAuthorizationsRequest {
  */
 export interface ChannelCreateFlowGroupByFilesResponse {
   /**
-   * 合同组ID，为32位字符串。
-建议开发者妥善保存此合同组ID，以便于顺利进行后续操作。
+   * <p>合同组ID，为32位字符串。<br>建议开发者妥善保存此合同组ID，以便于顺利进行后续操作。</p>
    */
   FlowGroupId?: string
   /**
-   * 合同组中每个合同流程ID，每个ID均为32位字符串。
-
-注:
-`此数组的顺序和入参中的FlowGroupInfos顺序一致`
+   * <p>合同组中每个合同流程ID，每个ID均为32位字符串。</p><p>注:<br><code>此数组的顺序和入参中的FlowGroupInfos顺序一致</code></p>
    */
   FlowIds?: Array<string>
   /**
-   * 合同组签署方信息。
+   * <p>合同组签署方信息。</p>
    */
   Approvers?: Array<FlowGroupApprovers>
   /**
@@ -8038,7 +8020,7 @@ export interface ChannelCreateFlowGroupByTemplatesRequest {
    */
   Agent: Agent
   /**
-   * <p>合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过50个合同。</p>
+   * <p>合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过<font color="red">20</font>个合同。</p>
    */
   FlowInfos: Array<FlowInfo>
   /**

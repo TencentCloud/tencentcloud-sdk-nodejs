@@ -18,6 +18,7 @@
 import { AbstractClient } from "../../../common/abstract_client"
 import { ClientConfig } from "../../../common/interface"
 import {
+  CreateFileBackupSourceResponse,
   DescribeCopyPairsDeniedActionsResponse,
   BackupDetail,
   DescribeFileBackupPlansRequest,
@@ -27,7 +28,7 @@ import {
   AdvancedRetentionPolicy,
   UnbindAutoBackupPolicyRequest,
   DescribeCopyPairsDeniedActionsRequest,
-  ModifySitePairAttributeResponse,
+  DescribeFileBackupSourcesResponse,
   BasicServicesSettings,
   RunSecurityServiceEnabled,
   ModifyCopyPairAttributeRequest,
@@ -43,9 +44,11 @@ import {
   ModifySitePairAttributeRequest,
   RunCopyPairTasksResponse,
   CrossCloudDetails,
+  CreateFileBackupSourceRequest,
   CreateDisasterRecoveryVpcMappingResponse,
   DisasterRecoveryDrillGroup,
   VaultDeniedAction,
+  ModifySitePairAttributeResponse,
   ReportJobProgressRequest,
   BackupDeniedAction,
   ModifyDrillGroupAttributeRequest,
@@ -62,14 +65,17 @@ import {
   ModifyAutoBackupPolicyAttributeResponse,
   DescribeFileBackupsDeniedActionsRequest,
   ModifyFileBackupPlanRequest,
+  BackupSourceDeniedAction,
   RunInstancesWithBackupGroupRequest,
   DeleteDisasterRecoveryProtectGroupsRequest,
+  DrillPairDeniedAction,
   ProtectedResourceStatus,
   CreateBackupGroupRequest,
   CreateSecurityGroupMappingRequest,
   ResourceProtectStat,
   ModifyCopyPairAttributeResponse,
   DiskKmsInfo,
+  DescribeFileBackupSourcesDeniedActionsRequest,
   DescribeBackupGroupsDeniedActionsResponse,
   DescribeVpcMappingsResponse,
   ProtectGroup,
@@ -81,7 +87,8 @@ import {
   DescribeBackupPlansResponse,
   Policy,
   ModifyBackupVaultAttributeResponse,
-  DrillPairDeniedAction,
+  ModifyFileBackupSourceResponse,
+  DeleteFileBackupSourcesResponse,
   CreateFileBackupResponse,
   ApplyBackupGroupResponse,
   BackupInstance,
@@ -93,6 +100,7 @@ import {
   DeleteBackupVaultsResponse,
   DescribeCommonBackupPointsRequest,
   DescribeFileBackupObjectsRequest,
+  DescribeFileBackupSourcesDeniedActionsResponse,
   CreateDisasterRecoverySitePairRequest,
   DescribeDisksResponse,
   DescribePriceCreateCopyPairsRequest,
@@ -104,6 +112,7 @@ import {
   CopyPairDeniedAction,
   CreateFileBackupRequest,
   DescribeFileBackupObjectsResponse,
+  FileStorageConfig,
   DescribeFileRestoreTasksResponse,
   DescribeFileBackupPlansResponse,
   BackupGroup,
@@ -113,6 +122,7 @@ import {
   DescribeDrillPairsDeniedActionsRequest,
   CopyPair,
   DescribeDisasterRecoverySupportRegionResponse,
+  DescribeJobsResponse,
   DrilledResourceStatus,
   BackupResourceInfo,
   ReportJobProgressResponse,
@@ -125,6 +135,7 @@ import {
   CreateFileBackupPlanRequest,
   ReportAgentMetricsResponse,
   ModifyFileBackupAttributeResponse,
+  FileBackupSource,
   LoginSettings,
   BackupGroupDeniedAction,
   CreateDisasterRecoveryProtectGroupResponse,
@@ -157,6 +168,7 @@ import {
   RestoreTask,
   CreateFileRestoreTaskResponse,
   ModifyDrillPairAttributeRequest,
+  DeleteFileBackupSourcesRequest,
   CreateAutoBackupPolicyResponse,
   DescribeDisasterRecoveryProtectGroupsResponse,
   DescribeSecurityGroupMappingsRequest,
@@ -165,6 +177,7 @@ import {
   DeleteSecurityGroupMappingRequest,
   CreateInstanceModel,
   FileInfo,
+  MediaConfig,
   DrillPair,
   DescribeDisasterRecoveryOverviewRequest,
   ModifyAutoBackupPolicyAttributeRequest,
@@ -186,6 +199,7 @@ import {
   ModifyBackupAttributeResponse,
   ModifyProtectGroupAttributeRequest,
   DescribeProtectedInstancesResponse,
+  ModifyFileBackupSourceRequest,
   CreateBackupVaultResponse,
   InstanceBackupOverview,
   DescribeDrillPairsDeniedActionsResponse,
@@ -217,7 +231,7 @@ import {
   RunFailoverCopyPairsRequest,
   DescribeFileBackupsResponse,
   AutomationServiceEnabled,
-  DescribeJobsResponse,
+  DescribeFileBackupSourcesRequest,
   BackupPolicyOverview,
   DisasterRecoveryOverview,
   DescribeBackupGroupRollbackTasksResponse,
@@ -339,13 +353,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 本接口用于删除站点对已添加的安全组映射
+   * 本接口用于创建备份数据源实例
    */
-  async DeleteSecurityGroupMapping(
-    req: DeleteSecurityGroupMappingRequest,
-    cb?: (error: string, rep: DeleteSecurityGroupMappingResponse) => void
-  ): Promise<DeleteSecurityGroupMappingResponse> {
-    return this.request("DeleteSecurityGroupMapping", req, cb)
+  async CreateFileBackupSource(
+    req: CreateFileBackupSourceRequest,
+    cb?: (error: string, rep: CreateFileBackupSourceResponse) => void
+  ): Promise<CreateFileBackupSourceResponse> {
+    return this.request("CreateFileBackupSource", req, cb)
   }
 
   /**
@@ -529,13 +543,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 修改备份策略
+   * 本接口用来浏览已有备份点详情
    */
-  async ModifyAutoBackupPolicyAttribute(
-    req: ModifyAutoBackupPolicyAttributeRequest,
-    cb?: (error: string, rep: ModifyAutoBackupPolicyAttributeResponse) => void
-  ): Promise<ModifyAutoBackupPolicyAttributeResponse> {
-    return this.request("ModifyAutoBackupPolicyAttribute", req, cb)
+  async DescribeFileBackups(
+    req: DescribeFileBackupsRequest,
+    cb?: (error: string, rep: DescribeFileBackupsResponse) => void
+  ): Promise<DescribeFileBackupsResponse> {
+    return this.request("DescribeFileBackups", req, cb)
   }
 
   /**
@@ -619,13 +633,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 本接口用来浏览已有备份点详情
+   * 删除已注册的数据源
    */
-  async DescribeFileBackups(
-    req: DescribeFileBackupsRequest,
-    cb?: (error: string, rep: DescribeFileBackupsResponse) => void
-  ): Promise<DescribeFileBackupsResponse> {
-    return this.request("DescribeFileBackups", req, cb)
+  async DeleteFileBackupSources(
+    req: DeleteFileBackupSourcesRequest,
+    cb?: (error: string, rep: DeleteFileBackupSourcesResponse) => void
+  ): Promise<DeleteFileBackupSourcesResponse> {
+    return this.request("DeleteFileBackupSources", req, cb)
   }
 
   /**
@@ -749,6 +763,26 @@ export class Client extends AbstractClient {
   }
 
   /**
+   * 停止复制对
+   */
+  async StopCopyPairTasks(
+    req: StopCopyPairTasksRequest,
+    cb?: (error: string, rep: StopCopyPairTasksResponse) => void
+  ): Promise<StopCopyPairTasksResponse> {
+    return this.request("StopCopyPairTasks", req, cb)
+  }
+
+  /**
+   * 本接口用来查询数据源操作掩码
+   */
+  async DescribeFileBackupSourcesDeniedActions(
+    req: DescribeFileBackupSourcesDeniedActionsRequest,
+    cb?: (error: string, rep: DescribeFileBackupSourcesDeniedActionsResponse) => void
+  ): Promise<DescribeFileBackupSourcesDeniedActionsResponse> {
+    return this.request("DescribeFileBackupSourcesDeniedActions", req, cb)
+  }
+
+  /**
    * 将实例绑定到备份策略上
    */
   async BindAutoBackupPolicy(
@@ -766,6 +800,16 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: DescribeDrillPairsResponse) => void
   ): Promise<DescribeDrillPairsResponse> {
     return this.request("DescribeDrillPairs", req, cb)
+  }
+
+  /**
+   * 本接口用于删除站点对已添加的安全组映射
+   */
+  async DeleteSecurityGroupMapping(
+    req: DeleteSecurityGroupMappingRequest,
+    cb?: (error: string, rep: DeleteSecurityGroupMappingResponse) => void
+  ): Promise<DeleteSecurityGroupMappingResponse> {
+    return this.request("DeleteSecurityGroupMapping", req, cb)
   }
 
   /**
@@ -839,23 +883,13 @@ export class Client extends AbstractClient {
   }
 
   /**
-   * 完成切换
+   * 本接口用于修改已注册的数据源配置
    */
-  async FinishFailoverCopyPairs(
-    req: FinishFailoverCopyPairsRequest,
-    cb?: (error: string, rep: FinishFailoverCopyPairsResponse) => void
-  ): Promise<FinishFailoverCopyPairsResponse> {
-    return this.request("FinishFailoverCopyPairs", req, cb)
-  }
-
-  /**
-   * 停止复制对
-   */
-  async StopCopyPairTasks(
-    req: StopCopyPairTasksRequest,
-    cb?: (error: string, rep: StopCopyPairTasksResponse) => void
-  ): Promise<StopCopyPairTasksResponse> {
-    return this.request("StopCopyPairTasks", req, cb)
+  async ModifyFileBackupSource(
+    req: ModifyFileBackupSourceRequest,
+    cb?: (error: string, rep: ModifyFileBackupSourceResponse) => void
+  ): Promise<ModifyFileBackupSourceResponse> {
+    return this.request("ModifyFileBackupSource", req, cb)
   }
 
   /**
@@ -866,6 +900,36 @@ export class Client extends AbstractClient {
     cb?: (error: string, rep: ModifyCopyPairAttributeResponse) => void
   ): Promise<ModifyCopyPairAttributeResponse> {
     return this.request("ModifyCopyPairAttribute", req, cb)
+  }
+
+  /**
+   * 完成切换
+   */
+  async FinishFailoverCopyPairs(
+    req: FinishFailoverCopyPairsRequest,
+    cb?: (error: string, rep: FinishFailoverCopyPairsResponse) => void
+  ): Promise<FinishFailoverCopyPairsResponse> {
+    return this.request("FinishFailoverCopyPairs", req, cb)
+  }
+
+  /**
+   * 查询数据源列表
+   */
+  async DescribeFileBackupSources(
+    req: DescribeFileBackupSourcesRequest,
+    cb?: (error: string, rep: DescribeFileBackupSourcesResponse) => void
+  ): Promise<DescribeFileBackupSourcesResponse> {
+    return this.request("DescribeFileBackupSources", req, cb)
+  }
+
+  /**
+   * 修改备份策略
+   */
+  async ModifyAutoBackupPolicyAttribute(
+    req: ModifyAutoBackupPolicyAttributeRequest,
+    cb?: (error: string, rep: ModifyAutoBackupPolicyAttributeResponse) => void
+  ): Promise<ModifyAutoBackupPolicyAttributeResponse> {
+    return this.request("ModifyAutoBackupPolicyAttribute", req, cb)
   }
 
   /**

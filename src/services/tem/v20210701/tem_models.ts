@@ -24,11 +24,11 @@ export interface CreateResourceRequest {
    */
   EnvironmentId: string
   /**
-   * 资源类型，目前支持文件系统：CFS；注册中心：TSE_SRE
+   * 资源类型，目前支持文件系统：CFS；注册中心：nacos
    */
   ResourceType: string
   /**
-   * 资源 Id
+   * 资源 ID，可通过对应云产品的资源列表接口查询，或在对应的云产品控制台查看
    */
   ResourceId?: string
   /**
@@ -305,7 +305,7 @@ export interface IngressTls {
    */
   SecretName: string
   /**
-   * SSL Certificate Id
+   * SSL 证书 ID，可在 SSL 证书控制台证书管理页面查看，或通过 SSL 证书列表接口获取
    */
   CertificateId?: string
 }
@@ -315,7 +315,7 @@ export interface IngressTls {
  */
 export interface DeployServicePodDetail {
   /**
-   * pod Id
+   * Pod ID
    */
   PodId?: string
   /**
@@ -357,11 +357,11 @@ export interface LogOutputConf {
    */
   ClsLogsetName?: string
   /**
-   * cls日志主题
+   * 日志服务 CLS 日志主题 ID，可在 CLS 控制台日志主题页面查看，或通过查询日志主题接口获取
    */
   ClsLogTopicId?: string
   /**
-   * cls日志集id
+   * 日志服务 CLS 日志集 ID，可在 CLS 控制台日志集页面查看，或通过查询日志集接口获取
    */
   ClsLogsetId?: string
   /**
@@ -617,7 +617,7 @@ export interface DeployStrategyConf {
    */
   DeployStrategyType?: number
   /**
-   * 每批暂停间隔
+   * 每批暂停间隔，单位：秒
    */
   BatchInterval?: number
   /**
@@ -753,7 +753,7 @@ export interface ServiceVersionBrief {
    */
   DeployMode?: string
   /**
-   * 建构任务ID
+   * 构建任务ID
    */
   BuildTaskId?: string
   /**
@@ -850,7 +850,7 @@ export interface LogConfigExtractRule {
    */
   UnMatchedKey?: string
   /**
-   * tracking
+   * 回溯解析行数
    */
   Backtracking?: string
   /**
@@ -880,7 +880,7 @@ export interface CreateEnvironmentRequest {
    */
   SubnetIds?: Array<string>
   /**
-   * K8s version
+   * Kubernetes 版本号，如 1.16.9
    */
   K8sVersion?: string
   /**
@@ -912,11 +912,11 @@ export interface CreateEnvironmentRequest {
    */
   SetupPrometheus?: boolean
   /**
-   * prometheus 实例 id
+   * Prometheus 实例 ID，可在 Prometheus 控制台实例列表中查看，或通过 Prometheus 实例列表接口获取
    */
   PrometheusId?: string
   /**
-   * apm id
+   * APM 实例 ID，可在 APM 控制台实例列表中查看，或通过 APM 实例列表接口获取
    */
   ApmId?: string
 }
@@ -934,7 +934,7 @@ export interface NodeInfo {
    */
   Zone?: string
   /**
-   * node子网ID
+   * 节点子网 ID，可在私有网络控制台子网页查看，或通过查询子网列表接口获取
    */
   SubnetId?: string
   /**
@@ -1077,7 +1077,7 @@ export interface EsInfo {
    */
   EsStrategy: number
   /**
-   * 弹性扩缩容条件值
+   * 弹性扩缩容条件值，单位：%
    */
   Threshold: number
   /**
@@ -1203,11 +1203,11 @@ export interface TemServiceVersionInfo {
    */
   InitPodNum: number
   /**
-   * cpu规格
+   * cpu规格，单位：核
    */
   CpuSpec: number
   /**
-   * 内存规格
+   * 内存规格，单位：GiB
    */
   MemorySpec: number
   /**
@@ -1554,19 +1554,19 @@ export interface ServicePortMapping {
    */
   ClusterIp?: string
   /**
-   * 集群外方位vip
+   * 集群外访问vip
    */
   ExternalIp?: string
   /**
-   * 子网id
+   * 子网 ID，可在私有网络控制台子网页查看，或通过查询子网列表接口获取
    */
   SubnetId?: string
   /**
-   * vpc id
+   * 私有网络 VPC ID，可在私有网络控制台 VPC 页面查看，或通过查询私有网络列表接口获取
    */
   VpcId?: string
   /**
-   * LoadBalance Id
+   * 负载均衡实例 ID，可在负载均衡 CLB 控制台实例页面查看，或通过查询负载均衡实例列表接口获取
    */
   LoadBalanceId?: string
   /**
@@ -1596,11 +1596,11 @@ export interface IngressInfo {
    */
   EnvironmentId: string
   /**
-   * ip version
+   * IP 地址版本，如 IPV4、IPV6
    */
   AddressIPVersion: string
   /**
-   * ingress name
+   * Ingress 名称
    */
   IngressName: string
   /**
@@ -1608,7 +1608,7 @@ export interface IngressInfo {
    */
   Rules: Array<IngressRule>
   /**
-   * clb ID
+   * 负载均衡实例 ID，可在负载均衡 CLB 控制台实例页面查看，或通过查询负载均衡实例列表接口获取
    */
   ClbId: string
   /**
@@ -1787,11 +1787,11 @@ export interface CreateLogConfigRequest {
    */
   ApplicationId: string
   /**
-   * 日志集 ID
+   * 日志集 ID，可在日志服务 CLS 控制台日志集页面查看，或通过查询日志集接口获取
    */
   LogsetId?: string
   /**
-   * 日志主题 ID
+   * 日志主题 ID，可在日志服务 CLS 控制台日志主题页面查看，或通过查询日志主题接口获取
    */
   TopicId?: string
   /**
@@ -1811,7 +1811,7 @@ export interface CreateLogConfigRequest {
    */
   FilePattern?: string
   /**
-   * 导出规则
+   * 日志提取规则
    */
   ExtractRule?: LogConfigExtractRule
 }
@@ -2560,7 +2560,7 @@ export interface TemService {
  */
 export interface IngressRule {
   /**
-   * ingress rule value
+   * HTTP 转发规则取值配置
    */
   Http: IngressRuleValue
   /**
@@ -2609,7 +2609,7 @@ export interface CronHorizontalAutoscaler {
  */
 export interface DescribeApplicationServiceListRequest {
   /**
-   * namespace id
+   * 环境 ID
    */
   EnvironmentId: string
   /**
@@ -2729,7 +2729,7 @@ export interface TemNamespaceInfo {
    */
   EnableTswTraceService?: boolean
   /**
-   * 环境锁，1为上锁，0则为上锁
+   * 环境锁，1为上锁，0则为未上锁
    */
   Locked?: number
   /**
@@ -2983,7 +2983,7 @@ export interface HealthCheckConfig {
    */
   Exec?: string
   /**
-   * 仅当健康检查类型为 HttpGet\TcpSocket 时有效，表示请求路径
+   * 仅当健康检查类型为 HttpGet\TcpSocket 时有效，表示请求端口
    */
   Port?: number
   /**
@@ -3217,7 +3217,7 @@ export interface DeployApplicationRequest {
    */
   JdkVersion?: string
   /**
-   * 安全组ID s
+   * 安全组 ID 列表，可在私有网络控制台安全组页面查看，或通过查询安全组列表接口获取
    */
   SecurityGroupIds?: Array<string>
   /**
@@ -3325,7 +3325,7 @@ export interface DeployApplicationRequest {
    */
   EnableMetrics?: number
   /**
-   * 镜像部署时，选择的tcr实例id
+   * 镜像部署时选择的 TCR 实例 ID，可在容器镜像服务 TCR 控制台实例列表中查看，或通过 TCR 实例列表接口获取
    */
   TcrInstanceId?: string
   /**
@@ -3465,11 +3465,11 @@ export interface CreateApplicationRequest {
    */
   UseDefaultImageService?: number
   /**
-   * 如果是绑定仓库，绑定的仓库类型，0-个人版，1-企业版
+   * 如果是绑定仓库，绑定的仓库类型，0-个人版，1-企业版，2-公共仓库，3-CUSTOM_REGISTRY
    */
   RepoType?: number
   /**
-   * 企业版镜像服务的实例id
+   * 企业版镜像服务实例 ID，可在容器镜像服务 TCR 控制台实例列表中查看，或通过 TCR 实例列表接口获取
    */
   InstanceId?: string
   /**
@@ -3492,6 +3492,10 @@ export interface CreateApplicationRequest {
    * 编程语言 
 - JAVA
 - OTHER
+- GO
+- PYTHON
+- NODE
+- C/C++
    */
   CodingLanguage?: string
   /**
@@ -3528,7 +3532,7 @@ export interface NamespaceStatusInfo {
    */
   EnvironmentName: string
   /**
-   * TCB envId | EKS clusterId
+   * 集群 ID（TCB 环境 ID 或 EKS 集群 ID），可在容器服务控制台集群列表中查看，或通过查询集群列表接口获取
    */
   ClusterId?: string
   /**
@@ -3622,7 +3626,7 @@ export interface UseDefaultRepoParameters {
    */
   EnterpriseInstanceChargeType?: number
   /**
-   * 企业版规格：basic-基础班 ，standard-标准版，premium-高级版
+   * 企业版规格：basic-基础版，standard-标准版，premium-高级版
    */
   EnterpriseInstanceType?: string
 }
@@ -3632,7 +3636,7 @@ export interface UseDefaultRepoParameters {
  */
 export interface CronHorizontalAutoscalerSchedule {
   /**
-   * 触发事件，小时分钟，用:分割
+   * 触发时间，小时分钟，用:分割
 例如
 00:00（零点零分触发）
    */
@@ -3996,11 +4000,11 @@ export interface LogConfig {
    */
   InputType?: string
   /**
-   * 日志集 ID
+   * 日志集 ID，可在日志服务 CLS 控制台日志集页面查看，或通过查询日志集接口获取
    */
   LogsetId?: string
   /**
-   * 日志主题 ID
+   * 日志主题 ID，可在日志服务 CLS 控制台日志主题页面查看，或通过查询日志主题接口获取
    */
   TopicId?: string
   /**
@@ -4159,7 +4163,7 @@ export interface EnableApplicationAutoscalerRequest {
  */
 export interface EksService {
   /**
-   * service name
+   * 服务名称
    */
   Name?: string
   /**
@@ -4194,11 +4198,11 @@ export interface EksService {
    */
   Type?: string
   /**
-   * 子网ID，只在类型为vpc访问时才有值
+   * 子网 ID，只在类型为 vpc 访问时才有值，可在私有网络控制台子网页查看，或通过查询子网列表接口获取
    */
   SubnetId?: string
   /**
-   * 负载均衡ID，只在外网访问和vpc内访问才有值，默认自动创建
+   * 负载均衡实例 ID，只在外网访问和 vpc 内访问时才有值（默认自动创建），可在负载均衡 CLB 控制台实例页面查看，或通过查询负载均衡实例列表接口获取
    */
   LoadBalanceId?: string
   /**
@@ -4241,7 +4245,7 @@ export interface Pair {
    */
   Key: string
   /**
-   * 值
+   * 值。请勿在此填入真实口令、Token 等凭据明文。
    */
   Value: string
   /**
