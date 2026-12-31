@@ -59,7 +59,7 @@ import {
   DescribeDiskAssociatedAutoSnapshotPolicyRequest,
   DescribeSnapshotsRequest,
   ModifyAutoSnapshotPolicyAttributeRequest,
-  DeleteDiskSecurityConfigurationsRequest,
+  DiskBackup,
   DescribeDiskConfigQuotaResponse,
   SwitchParameterCreateRemoteDisksRequest,
   ApplyDiskBackupResponse,
@@ -105,6 +105,7 @@ import {
   CdcSize,
   DescribeInstancesDiskNumResponse,
   DeleteDiskSecurityConfigurationsResponse,
+  DefaultEncryptionInput,
   InquirePriceCreateRemoteDisksRequest,
   ResizeDiskRequest,
   ApplyDiskBackupRequest,
@@ -137,10 +138,11 @@ import {
   SnapshotGroup,
   BindAutoSnapshotPolicyResponse,
   SwitchParameterRenewRemoteDisksResponse,
-  DiskBackup,
+  DeleteDiskSecurityConfigurationsRequest,
   DescribeDisksRequest,
   DetachDisksResponse,
   DedicatedClusterDiskStatistic,
+  DefaultEncryption,
   ModifyRemoteDiskAttributesResponse,
   CreateRemoteDisksResponse,
   InquiryPriceRenewDisksResponse,
@@ -691,7 +693,7 @@ export class Client extends AbstractClient {
    * 本接口(DescribeDiskSecurityConfigurations)用来查询用户云硬盘安全配置
    */
   async DescribeDiskSecurityConfigurations(
-    req?: DescribeDiskSecurityConfigurationsRequest,
+    req: DescribeDiskSecurityConfigurationsRequest,
     cb?: (error: string, rep: DescribeDiskSecurityConfigurationsResponse) => void
   ): Promise<DescribeDiskSecurityConfigurationsResponse> {
     return this.request("DescribeDiskSecurityConfigurations", req, cb)

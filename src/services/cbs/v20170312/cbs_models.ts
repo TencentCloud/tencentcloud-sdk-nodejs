@@ -919,17 +919,52 @@ export interface ModifyAutoSnapshotPolicyAttributeRequest {
 }
 
 /**
- * DeleteDiskSecurityConfigurations请求参数结构体
+ * 云硬盘备份点。
  */
-export interface DeleteDiskSecurityConfigurationsRequest {
+export interface DiskBackup {
   /**
-   * 是否删除BindAutoSnapshotPolicy项配置， 为true时，删除
+   * 云硬盘备份点的ID。
    */
-  BindAutoSnapshotPolicy?: boolean
+  DiskBackupId?: string
   /**
-   * 是否删除BackupDeleteDisk项配置， 为true时，删除
+   * 云硬盘备份点关联的云硬盘ID。
    */
-  BackupDeleteDisk?: boolean
+  DiskId?: string
+  /**
+   * 云硬盘大小，单位GiB。
+   */
+  DiskSize?: number
+  /**
+   * 云硬盘类型。取值范围：<br>
+<li>SYSTEM_DISK：系统盘</li>
+<li>DATA_DISK：数据盘。</li>
+   */
+  DiskUsage?: string
+  /**
+   * 备份点名称。
+   */
+  DiskBackupName?: string
+  /**
+   * <p>云硬盘备份点状态。取值范围：</p>
+<ul>
+  <li>NORMAL：正常</li>
+  <li>CREATING：创建中</li>
+  <li>ROLLBACKING：回滚中</li>
+</ul>
+   */
+  DiskBackupState?: string
+  /**
+   * 云硬盘备份点创建百分比。
+   */
+  Percent?: number
+  /**
+   * 云硬盘备份点的创建时间。
+   */
+  CreateTime?: string
+  /**
+   * 云盘是否为加密盘。取值范围：<br><li>false:表示非加密盘<br></li>true:表示加密盘。
+   */
+  Encrypt?: boolean
 }
 
 /**
@@ -1383,6 +1418,10 @@ export interface DescribeSnapshotSharePermissionRequest {
  */
 export interface ModifyDiskSecurityConfigurationsResponse {
   /**
+   * <p>仅修改默认加密时返回当前地域保存的配置。</p>
+   */
+  DefaultEncryption?: DefaultEncryption
+  /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
@@ -1671,7 +1710,12 @@ export interface DetachRemoteDisksResponse {
 /**
  * DescribeDiskSecurityConfigurations请求参数结构体
  */
-export type DescribeDiskSecurityConfigurationsRequest = null
+export interface DescribeDiskSecurityConfigurationsRequest {
+  /**
+   * <p>额外返回的配置类型列表；当前唯一合法值为 DEFAULT_ENCRYPTION。只选择额外返回的配置，不过滤两个旧列表。</p>
+   */
+  ConfigurationTypes?: Array<string>
+}
 
 /**
  * 镜像。
@@ -1747,6 +1791,16 @@ export interface DeleteDiskSecurityConfigurationsResponse {
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
   RequestId?: string
+}
+
+/**
+ * 开启或更换当前地域的默认加密密钥。空串或空对象表示云产品默认密钥，非空为自定义密钥。
+ */
+export interface DefaultEncryptionInput {
+  /**
+   * <p>为空表示云产品默认密钥，非空为当前地域的自定义密钥 ID；</p>
+   */
+  KmsKeyId?: string
 }
 
 /**
@@ -1925,6 +1979,10 @@ export interface ModifyDiskSecurityConfigurationsRequest {
    * <p>默认执行被动销毁时快照备份的可用区集合</p>
    */
   BackupDeleteDisk?: Array<string>
+  /**
+   * <p>开启或更换当前地域的默认加密配置。省略 DefaultEncryption 时保留现有默认加密配置。传入空对象 {} 或将 KmsKeyId 设为空字符串时，使用云产品默认密钥。修改默认加密须单独请求：同时传入 BindAutoSnapshotPolicy 或 BackupDeleteDisk（即使为空数组）会返回 InvalidParameter，两类配置均不写入。当前地域未开放此功能或主账号未命中白名单时，返回 ResourceUnavailable.NotSupported。</p>
+   */
+  DefaultEncryption?: DefaultEncryptionInput
 }
 
 /**
@@ -2416,52 +2474,21 @@ export interface SwitchParameterRenewRemoteDisksResponse {
 }
 
 /**
- * 云硬盘备份点。
+ * DeleteDiskSecurityConfigurations请求参数结构体
  */
-export interface DiskBackup {
+export interface DeleteDiskSecurityConfigurationsRequest {
   /**
-   * 云硬盘备份点的ID。
+   * <p>是否删除BindAutoSnapshotPolicy项配置， 为true时，删除</p>
    */
-  DiskBackupId?: string
+  BindAutoSnapshotPolicy?: boolean
   /**
-   * 云硬盘备份点关联的云硬盘ID。
+   * <p>是否删除BackupDeleteDisk项配置， 为true时，删除</p>
    */
-  DiskId?: string
+  BackupDeleteDisk?: boolean
   /**
-   * 云硬盘大小，单位GiB。
+   * <p>需要额外关闭的配置类型列表。</p><p>枚举值：</p><ul><li>DEFAULT_ENCRYPTION： 关闭当前地域的默认加密配置</li></ul><p>不传或传空数组表示不关闭默认加密。包含 DEFAULT_ENCRYPTION 时不能同时传入 BindAutoSnapshotPolicy 或 BackupDeleteDisk，否则返回 InvalidParameter。</p>
    */
-  DiskSize?: number
-  /**
-   * 云硬盘类型。取值范围：<br>
-<li>SYSTEM_DISK：系统盘</li>
-<li>DATA_DISK：数据盘。</li>
-   */
-  DiskUsage?: string
-  /**
-   * 备份点名称。
-   */
-  DiskBackupName?: string
-  /**
-   * <p>云硬盘备份点状态。取值范围：</p>
-<ul>
-  <li>NORMAL：正常</li>
-  <li>CREATING：创建中</li>
-  <li>ROLLBACKING：回滚中</li>
-</ul>
-   */
-  DiskBackupState?: string
-  /**
-   * 云硬盘备份点创建百分比。
-   */
-  Percent?: number
-  /**
-   * 云硬盘备份点的创建时间。
-   */
-  CreateTime?: string
-  /**
-   * 云盘是否为加密盘。取值范围：<br><li>false:表示非加密盘<br></li>true:表示加密盘。
-   */
-  Encrypt?: boolean
+  ConfigurationTypes?: Array<string>
 }
 
 /**
@@ -2528,6 +2555,20 @@ export interface DedicatedClusterDiskStatistic {
    * <p>可用的云硬盘容量。</p><p>单位：GiB</p>
    */
   AvailableDiskSize?: number
+}
+
+/**
+ * 本次请求地域（公共参数 Region）的默认加密配置。
+ */
+export interface DefaultEncryption {
+  /**
+   * 该地域保存的一段式密钥 ID，不代表密钥当前可用；关闭或云产品默认密钥时为空。
+   */
+  KmsKeyId?: string
+  /**
+   * 已保存默认加密为 ENABLED，未保存为 DISABLED。
+   */
+  State?: string
 }
 
 /**
@@ -2928,13 +2969,17 @@ export interface TerminateRemoteDisksResponse {
  */
 export interface DescribeDiskSecurityConfigurationsResponse {
   /**
-   * 默认绑定定期快照策略的可用区集合
+   * <p>默认绑定定期快照策略的可用区集合</p>
    */
   BindAutoSnapshotPolicy?: Array<string>
   /**
-   * 默认执行被动销毁时快照备份的可用区集合
+   * <p>默认执行被动销毁时快照备份的可用区集合</p>
    */
   BackupDeleteDisk?: Array<string>
+  /**
+   * <p>当前请求地域的默认加密配置。ConfigurationTypes 包含 DEFAULT_ENCRYPTION、主账号命中白名单且成功读取地域配置时返回。未请求该配置、主账号未命中白名单或读取地域配置失败时，响应省略此字段，两个原有配置列表照常返回。只有明确返回 State=DISABLED 才表示本地域已关闭默认加密。已关闭时的返回示例：{&quot;State&quot;:&quot;DISABLED&quot;,&quot;KmsKeyId&quot;:&quot;&quot;}。</p>
+   */
+  DefaultEncryption?: DefaultEncryption
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */

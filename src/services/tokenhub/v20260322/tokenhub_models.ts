@@ -370,15 +370,15 @@ export interface DescribeTokenPlanPersonalPackageResponse {
    */
   ResourceId?: string
   /**
-   * <p>总额度。</p>
+   * <p>总额度，计量单位：积分（Credits）。</p>
    */
   TotalCredits?: string
   /**
-   * <p>已使用额度。</p>
+   * <p>已使用额度，计量单位：积分（Credits）。</p>
    */
   TotalUsed?: string
   /**
-   * <p>单周期额度。</p>
+   * <p>单周期额度，计量单位：积分（Credits）。</p>
    */
   CycleCredits?: string
   /**
@@ -421,6 +421,14 @@ export interface DescribeTokenPlanPersonalPackageResponse {
    * <p>缓存命中token数</p><p>单位：token</p>
    */
   CacheToken?: number
+  /**
+   * <p>写缓存（5 分钟 TTL）Token 用量</p>
+   */
+  CacheWrite5mToken?: number
+  /**
+   * <p>写缓存（1 小时 TTL）Token 用量</p>
+   */
+  CacheWrite1hToken?: number
   /**
    * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
    */
@@ -634,7 +642,7 @@ export interface DescribeTokenPlanResponse {
    */
   Status?: string
   /**
-   * <p>关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。</p>
+   * <p>关停原因。取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。</p>
    */
   StopReason?: string
   /**
@@ -1850,7 +1858,7 @@ export interface Model {
    */
   Summary?: string
   /**
-   * <p>模型类型。取值：Text（文本）、Vision（视觉）、Multimodal（多模态）、Speech（语音）、Embedding（向量）。</p><p>枚举值：</p><ul><li>Text： 语言模型</li><li>Vision： 视觉模型</li><li>Multimodal： 多模态模型</li></ul>
+   * <p>模型类型。取值：Text（文本）、Vision（视觉）、Multimodal（多模态）、Speech（语音）、Embedding（向量）、Tool（多媒体工具）。</p><p>枚举值：</p><ul><li>Text： 语言模型</li><li>Vision： 视觉模型</li><li>Multimodal： 多模态模型</li><li>Speech： 语音模型</li><li>Embedding： 向量模型</li><li>Tool： 多媒体工具</li></ul>
    */
   ModelType?: string
   /**
@@ -1870,7 +1878,7 @@ export interface Model {
    */
   ProviderIntroduction?: string
   /**
-   * <p>模型状态。取值：online（上线）、offline（下线）。</p><p>枚举值：</p><ul><li>online ： 上线</li><li>pre-offline： 预下线</li><li>discontinued： 停止新购</li><li>maintenance： 维护中</li></ul>
+   * <p>模型状态。取值：online（上线）、pre-offline（预下线）、discontinued（停止新购）、maintenance（维护中）、offline（已下线）</p><p>枚举值：</p><ul><li>online ： 上线</li><li>pre-offline： 预下线</li><li>discontinued： 停止新购</li><li>maintenance： 维护中</li><li>offline： 下线</li></ul>
    */
   Status?: string
   /**
